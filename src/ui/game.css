@@ -2552,3 +2552,121 @@ html, body {
   color: #1d3f8f;
   font-weight: 700;
 }
+
+/* はじめの案内（配達の草案 38.3）: 光らせる所の輪と、説明の吹き出し */
+.hud-root .coach-ring {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  border: 3px solid #ffd84a;
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px rgba(255, 216, 74, 0.35), 0 0 18px rgba(255, 216, 74, 0.8);
+  animation: coach-blink 1.4s ease-in-out infinite;
+}
+@keyframes coach-blink {
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 216, 74, 0.15), 0 0 26px rgba(255, 216, 74, 0.5);
+  }
+}
+.hud-root .coach-bubble {
+  position: fixed;
+  z-index: 51;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 8px 8px 8px 6px;
+  border-radius: 16px;
+  background: #fffdf5;
+  color: #1f2a24;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.coach-face {
+  flex: none;
+  width: 48px;
+  height: 50px;
+}
+.coach-face svg {
+  width: 100%;
+  height: 100%;
+}
+.coach-text {
+  flex: 1;
+}
+.hud-root .coach-ok {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: #2fbf71;
+  color: #fff;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-root .coach-ring {
+    animation: none;
+  }
+}
+
+/* NPC の言葉（配達の草案 38.2）: 小さい顔・立場・1 行 */
+.talk-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.talk-face {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #dfe7ee;
+  overflow: hidden;
+}
+.talk-face svg {
+  width: 100%;
+  height: 100%;
+}
+.talk-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.4;
+}
+.talk-who {
+  font-size: 11px;
+  color: #6b7280;
+}
+.talk-line {
+  font-size: 13px;
+}
+.phone-talk {
+  margin: 0 0 6px;
+  padding: 6px 7px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #1f2937;
+}
+.hud-root .talk-toast {
+  position: fixed;
+  z-index: 40;
+  /* 縦: 「受け取った」の知らせの下、配達アプリの左。横: 走りの数字の下（配達の草案 38.7） */
+  top: calc(env(safe-area-inset-top) + 262px);
+  left: calc(env(safe-area-inset-left) + 8px);
+  box-sizing: border-box;
+  max-width: min(320px, calc(100vw - 232px));
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f2937;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .hud-root .talk-toast {
+    top: calc(env(safe-area-inset-top) + 108px);
+    max-width: min(320px, 40vw);
+  }
+}

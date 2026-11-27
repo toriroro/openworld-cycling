@@ -4,6 +4,8 @@
 import { platform } from "../platform/index.ts";
 import { type DeliveryOrder, ORDER_KIND_LABELS, ORDER_SOURCE_LABELS } from "../shared/delivery.ts";
 import { fmtDuration } from "./delivery-panel.ts";
+import type { Talk, TalkLook } from "../shared/talk.ts";
+import { talkRow } from "./talk-view.ts";
 import { chip, el, kpi, kpis, line, yen } from "./widgets.ts";
 
 /** アプリの下のタブ（配達の草案 32 章）: 注文（届いた物の一覧）・配達中（持っている注文）・記録（今日と合わせての数） */
@@ -47,6 +49,8 @@ export interface PhoneItem {
   here?: boolean;
   /** 持っている注文と同じ方面（配達の草案 36.8 の 81） */
   sameWay?: boolean;
+  /** 頼む人の言葉（目の前の頼み事・家からの発送。配達の草案 38.2） */
+  talk?: { talk: Talk; look: TalkLook } | null;
 }
 
 interface Row {
@@ -237,7 +241,7 @@ export class OrderPhone {
     for (const it of items) {
       let r = this.rows.get(it.order.no);
       if (!r || r.gone) {
-        r = this.makeRow(it.order);
+        r = this.makeRow(it.order, it.talk ?? null);
         this.rows.set(it.order.no, r);
         // 新しい物は上（prev の後ろ、無ければ先頭）
         if (prev) prev.after(r.root);
@@ -259,9 +263,10 @@ export class OrderPhone {
     }
   }
 
-  private makeRow(o: DeliveryOrder): Row {
+  private makeRow(o: DeliveryOrder, talk: PhoneItem["talk"] = null): Row {
     const root = h("div", "phone-item new");
     setTimeout(() => root.classList.remove("new"), 600);
+    if (talk) root.append(talkRow(talk.talk, talk.look, "talk-row phone-talk"));
     const top = h("div", "phone-top", "", root);
     h("span", "phone-reward", `${o.reward} 円`, top);
     h("span", "phone-kind", o.source === "app" ? ORDER_KIND_LABELS[o.kind] : `${ORDER_KIND_LABELS[o.kind]}・${ORDER_SOURCE_LABELS[o.source]}`, top);

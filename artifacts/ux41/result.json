@@ -1,0 +1,30 @@
+{
+  "errors": [],
+  "errand": {
+    "kind": "forgot",
+    "x": 22.432221507607125,
+    "z": -144.96430209435943
+  },
+  "requestTalk": "\n\n\n\n\n\n頼む人大通東5丁目まで、この充電器を届けてほしい。8 分以内で",
+  "order": {
+    "pickup": "ラーメン（南1西4）",
+    "dropoff": "北1条東2丁目"
+  },
+  "pickupTalk": "\n\n\n\n\n\n店の人できてるよ。北1条東2丁目までお願い",
+  "dropoffTalk": "\n\n\n\n\n\n受け取る人はい、確かに",
+  "toastBox": {
+    "left": 8,
+    "top": 262,
+    "right": 129.109375,
+    "bottom": 311.578125,
+    "overPhone": false
+  },
+  "landscape": {
+    "top": 108,
+    "bottom": 175.765625,
+    "right": 328,
+    "overPhone": false,
+    "overPace": false,
+    "overStatus": false
+  }
+}

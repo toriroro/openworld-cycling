@@ -1,0 +1,92 @@
+{
+  "portrait": {
+    "errors": [],
+    "steps": [
+      {
+        "step": "1-pace",
+        "id": "pace",
+        "text": "ペースのボタンを押すと、その速さで漕ぎ続けます。「止まる」で止まります。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "2-order",
+        "id": "order",
+        "text": "注文を押して受けます。受けると、受け取りの店まで経路を自動で引きます。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "3-handoff",
+        "id": "handoff",
+        "text": "受け取り・届け先の円に入ると、減速して受け渡しをします。小地図の印が行き先です。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "4-area",
+        "id": "area",
+        "text": "ここを押すと、地区の寄る所へ向かいます。寄ると地区が開いて、そこの注文も来ます。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "5-carrier-menu",
+        "id": "carrier",
+        "text": "リアキャリアが買えます。メニューの「装備」で買うと、同時に 2 件持てます。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "6-carrier-gear",
+        "id": "carrier",
+        "text": "リアキャリアが買えます。メニューの「装備」で買うと、同時に 2 件持てます。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      }
+    ],
+    "paceShown": true,
+    "paceClosed": true,
+    "orderShown": true,
+    "orderClosed": true,
+    "handoffShown": true,
+    "handoffClosed": true,
+    "areaShown": true,
+    "tipAtArea": "phone-tip tappable 地区を開ける 札幌駅・道庁（北海道庁旧本庁舎に寄る）",
+    "carrierShown": true,
+    "carrierInMenu": true,
+    "guideSelect": true,
+    "carrierClosed": true,
+    "saved": "{\"seen\":[\"pace\",\"order\",\"handoff\",\"branch\",\"area\",\"carrier\"],\"off\":false}"
+  },
+  "landscape": {
+    "errors": [],
+    "steps": [
+      {
+        "step": "1-pace",
+        "id": "pace",
+        "text": "ペースのボタンを押すと、その速さで漕ぎ続けます。「止まる」で止まります。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "2-order",
+        "id": "order",
+        "text": "注文を押して受けます。受けると、受け取りの店まで経路を自動で引きます。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      }
+    ],
+    "paceShown": true,
+    "paceClosed": true,
+    "orderShown": true
+  }
+}

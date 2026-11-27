@@ -31,6 +31,9 @@ import { creditLine } from "./ui/credit.ts";
 import { ControlsHelp, TitleScreen } from "./ui/title.ts";
 import type { Cafe } from "./render/town-layout.ts";
 import { Minimap } from "./ui/minimap.ts";
+import { Coach, type CoachStep } from "./ui/coach.ts";
+import { TalkToast } from "./ui/talk-view.ts";
+import { type Talk, talkHash, talkLine, talkLook, type TalkLook } from "./shared/talk.ts";
 import { compass, LandmarkBook } from "./ui/landmark-book.ts";
 import { arrivedAt, isLandmarkStamp, type LandmarkData, landmarkStampId } from "./shared/world/landmarks.ts";
 import { nearestOnNetwork } from "./sim/route-plan.ts";
@@ -50,7 +53,7 @@ import { AddressBook, type AddressPoint, D0_STREET_BOX, parseAddressName, shortA
 import type { Junction } from "./shared/world/types.ts";
 import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, REGULAR_AFTER, sameWay } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
-import { Arena, type EconomyState, openCompany, ownCompany, windUp } from "./shared/economy.ts";
+import { Arena, type EconomyState, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownCompany, windUp } from "./shared/economy.ts";
 import { Market } from "./sim/market.ts";
 import { type FreightDest, truckState } from "./shared/freight.ts";
 import { RankingPanel } from "./ui/ranking-panel.ts";
@@ -398,6 +401,13 @@ export class Game {
   /** 済んだ段（段が済んだ時の知らせ用。読み込んだ時の段は知らせない） */
   private careerSeen: Set<CareerId> | null = null;
   private careerCheckAt = 0;
+  /** 受け取り・受け渡し・店の人の言葉（配達の草案 38.2） */
+  private talkToast: TalkToast | null = null;
+  /** はじめの案内（配達の草案 38.3）。配達の時だけ */
+  coach: Coach | null = null;
+  private guideCheckAt = 0;
+  /** 地区の案内を出した時の開いた地区の数（増えたら閉じる） */
+  private guideAreas = 0;
   private myPage = new MyPage();
   private lastCarHit = -Infinity;
 
@@ -502,6 +512,7 @@ export class Game {
     this.deliveryStrip = new DeliveryStrip(this.hud.root);
     this.offerCard = new OfferCard(this.hud.root);
     this.phone = new OrderPhone(this.hud.root);
+    this.talkToast = new TalkToast(this.hud.root);
     this.phone.onAccept = (no) => this.acceptFromPhone(no);
     this.restCard = new RestCard(this.hud.root);
     // 円を押す・クリックする（ドラッグで視点を回した時は除く）
@@ -1521,6 +1532,27 @@ export class Game {
       this.hud.toggleMenu(false);
       this.openCompany();
     });
+    // はじめの案内（配達の草案 38.3）
+    {
+      const coach = (this.coach = new Coach(this.hud.root));
+      const sel = this.hud.addSelect(
+        "はじめの案内",
+        [
+          ["on", "出す"],
+          ["off", "出さない"],
+          ["again", "もう一度出す"],
+        ],
+        "on",
+        (v) => {
+          if (v === "again") {
+            coach.reset();
+            sel.value = "on";
+          } else coach.setOff(v === "off");
+        },
+        "mode",
+      );
+      void coach.load().then(() => (sel.value = coach.disabled ? "off" : "on"));
+    }
     this.companyPanel.onChange = () => {
       this.market?.touch(this.worldToday());
       void this.save();
@@ -1695,6 +1727,7 @@ export class Game {
     this.phone.show(!!area && !this.watching && !this.restCard.isOpen);
     if (area && ride) this.phone.setInfo(this.phoneInfo(time));
     this.checkCareer();
+    this.updateGuide();
     {
       const m = Math.floor((((this.view.env.hour % 24) + 24) % 24) * 60);
       this.phone.setClock(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`);
@@ -1732,11 +1765,33 @@ export class Game {
       block: this.full ? `持てるのは ${limit} 件まで` : this.blockOf(it.order),
       here: false,
       sameWay: this.deliveries.length > 0 && sameWay(it.order, this.deliveries),
+      talk: null as { talk: Talk; look: TalkLook } | null,
     }));
     // 目の前の頼み事・家からの発送も配達アプリの一覧の先頭に出す（受ける所をアプリにそろえる。30 章）
     const c = this.cardOffer;
-    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? `持てるのは ${limit} 件まで` : this.blockOf(c.order), here: true, sameWay: false });
+    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? `持てるのは ${limit} 件まで` : this.blockOf(c.order), here: true, sameWay: false, talk: this.requestTalk(c.order) });
     this.phone.update(items, "");
+  }
+
+  /** 場所の種（同じ所の人は同じ見た目・言い方） */
+  private placeSeed(pl: Place): number {
+    return talkHash(Math.round(pl.x), Math.round(pl.z));
+  }
+
+  /** 目の前の頼み事・家からの発送の、頼む人の言葉（配達の草案 38.2） */
+  private requestTalk(o: DeliveryOrder): { talk: Talk; look: TalkLook } | null {
+    const seed = this.placeSeed(o.pickedAtStart ? o.pickup : o.dropoff);
+    const minutes = Math.max(1, Math.round(o.limit / 60));
+    const t =
+      o.source === "house"
+        ? talkLine({ scene: "ship", seed, dest: o.dropoff.name, minutes })
+        : talkLine({ scene: "request", seed, kind: o.kind, dest: o.kind === "shopping" ? o.pickup.name : o.dropoff.name, minutes });
+    return t ? { talk: t, look: talkLook(seed) } : null;
+  }
+
+  /** 人の言葉を一時だけ出す */
+  private say(t: Talk | null, seed: number) {
+    if (t && this.talkToast && !this.watching) this.talkToast.show(t, talkLook(seed));
   }
 
   /** 配達アプリの一覧から受ける */
@@ -2312,6 +2367,12 @@ export class Game {
         this.steeredToZone = false;
       }
       if (r === "picked") {
+        // 店の人の言葉（その店から届けた件数で変わる。配達の草案 38.2）
+        const shop = d.order.pickup;
+        if (shop.kind === "shop" && shop.id) {
+          const seed = this.placeSeed(shop);
+          this.say(talkLine({ scene: "pickup", seed, dest: d.order.dropoff.name, count: this.regulars[shop.id] ?? 0, regularAt: REGULAR_AFTER }), seed);
+        }
         this.deliveryNote = { text: "受け取った", until: performance.now() + 4000 };
         this.hud.flash("受け取った", "ok");
         if (d === this.delivery) this.guideTo(d.target);
@@ -2742,6 +2803,114 @@ export class Game {
     this.phone.setTip(at === null ? "" : `次の地区まで あと ${at - this.delivered} 件（地区 ${this.areas.size} / ${AREAS.length}）`, null);
   }
 
+  /** メニューのボタン（メニューを開いていればその中の label のボタン、閉じていればメニューのボタン） */
+  private menuTarget(label: string): HTMLElement | null {
+    const root = this.hud.root;
+    if (!this.hud.menuOpen) return root.querySelector<HTMLElement>(".menu-btn");
+    return [...root.querySelectorAll<HTMLElement>(".menu button")].find((b) => b.textContent === label) ?? null;
+  }
+
+  /**
+   * はじめの案内（配達の草案 38.3）: その操作が要る時に初めて 1 回だけ出す。毎フレーム置き直し、0.5 秒に 1 回出す物を探す。
+   * 順は 38.3 の表。出している間は次を出さない
+   */
+  private updateGuide() {
+    const coach = this.coach;
+    const ride = this.ride;
+    if (!coach || !ride || this.watching || !this.deliveryArea) return;
+    coach.tick();
+    const now = performance.now();
+    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen) return;
+    this.guideCheckAt = now;
+    const root = this.hud.root;
+    const own = this.market?.own() ?? null;
+    const head = this.delivery;
+    const pose = ride.road ? ride.pose() : null;
+    const z = head ? this.zoneOf(head.target) : null;
+    const steps: (CoachStep & { when: () => boolean })[] = [
+      {
+        id: "pace",
+        when: () => this.manual.pace === 0 && !this.deliveries.length,
+        text: "ペースのボタンを押すと、その速さで漕ぎ続けます。「止まる」で止まります。",
+        target: () => root.querySelectorAll<HTMLElement>(".pace-btn")[2] ?? null,
+        done: () => this.manual.pace !== 0,
+      },
+      {
+        id: "order",
+        when: () => !this.deliveries.length && !!root.querySelector(".phone-item"),
+        text: "注文を押して受けます。受けると、受け取りの店まで経路を自動で引きます。",
+        target: () => root.querySelector<HTMLElement>(".phone-item"),
+        done: () => this.deliveries.length > 0,
+      },
+      {
+        id: "handoff",
+        when: () => !!(head && z && pose && Math.hypot(pose.x - z.zone.x, pose.z - z.zone.z) < 150),
+        text: this.driving ? "受け取り・届け先の円の中で止まると、降りて渡します。小地図の印が行き先です。" : "受け取り・届け先の円に入ると、減速して受け渡しをします。小地図の印が行き先です。",
+        target: () => this.minimap.root,
+        done: () => !head || head.phase !== "pickup" || !this.deliveries.includes(head),
+      },
+      {
+        id: "legs",
+        when: () => !this.driving && this.stamina.legsShare < 0.5,
+        text: "脚は急ぐ・上り坂で減り、ゆっくり走ると戻ります。尽きると速さが落ちます。",
+        target: () => root.querySelector<HTMLElement>(".gauge-legs"),
+        seconds: 12,
+      },
+      {
+        id: "energy",
+        when: () => !this.driving && this.stamina.energyShare < 0.5,
+        text: "体力は走るほど減ります。自販機・店（小地図の水色の点・橙の丸）で食べると戻ります。",
+        target: () => root.querySelector<HTMLElement>(".gauge-energy"),
+        seconds: 12,
+      },
+      {
+        id: "area",
+        when: () => {
+          const ok = !!root.querySelector(".phone-tip.tappable:not(.hidden)");
+          if (ok) this.guideAreas = this.areas.size;
+          return ok;
+        },
+        text: "ここを押すと、地区の寄る所へ向かいます。寄ると地区が開いて、そこの注文も来ます。",
+        target: () => root.querySelector<HTMLElement>(".phone-tip.tappable"),
+        done: () => this.areas.size > this.guideAreas,
+      },
+      {
+        id: "branch",
+        when: () => !this.driving && root.querySelectorAll(".branch .choice").length >= 2,
+        text: "次の分岐の向きです。経路と違う向きを押すと、そちらへ曲がって経路を引き直します。",
+        target: () => root.querySelector<HTMLElement>(".branch"),
+        // 分岐を過ぎたら閉じる（次の分岐で選べる向きが 2 つ未満、または消えた）
+        done: () => root.querySelectorAll(".branch .choice").length < 2 || !!root.querySelector(".branch.hidden"),
+        seconds: 15,
+      },
+      {
+        id: "carrier",
+        when: () => !own && this.gear === "bag" && this.wallet >= CARRIER_COST,
+        text: "リアキャリアが買えます。メニューの「装備」で買うと、同時に 2 件持てます。",
+        target: () => this.menuTarget("装備"),
+        closeOnPress: false,
+        done: () => this.deliveryPanel.isOpen || this.gear !== "bag",
+      },
+      {
+        id: "car",
+        when: () => !own && !this.ownCar && this.gear === "carrier" && this.wallet >= USED_KEI.price,
+        text: "中古の軽自動車が買えます。メニューの「装備」から。車で 2 件、車の注文も受けられます。",
+        target: () => this.menuTarget("装備"),
+        closeOnPress: false,
+        done: () => this.deliveryPanel.isOpen || this.ownCar,
+      },
+      {
+        id: "open",
+        when: () => !own && this.wallet >= OPEN_MONEY && this.delivered >= OPEN_DELIVERED,
+        text: "開業できます。メニューの「経営」で営業所を開くと、配達員を雇えます。",
+        target: () => this.menuTarget("経営"),
+        closeOnPress: false,
+        done: () => this.companyPanel.isOpen || !!this.market?.own(),
+      },
+    ];
+    for (const s of steps) if (!coach.wasShown(s.id) && s.when() && coach.offer(s)) break;
+  }
+
   /** 段の道筋（配達の草案 36 章 D8b） */
   career() {
     const own = this.market?.own() ?? null;
@@ -2912,6 +3081,11 @@ export class Game {
     const p = ride.pose();
     this.setPace(0);
     this.restAction = { stop: st, item: it, t0: performance.now(), ms: st.kind === "vending" ? 3000 : 5000, bike: { x: p.x, y: p.y, z: p.z } };
+    // 店の人の言葉（自販機は無し。配達の草案 38.2）
+    if (st.kind !== "vending") {
+      const seed = talkHash(Math.round(st.roadX), Math.round(st.roadZ));
+      this.say(talkLine({ scene: "rest", seed, item: it.name, price: it.price }), seed);
+    }
   }
 
   /** 演出を進める。終わったら払って体力を戻す */
@@ -3340,6 +3514,12 @@ export class Game {
     } else {
       ride.setGoal(null);
       this.setPace(0);
+    }
+    // 受け取る人の言葉（早い・期限内・遅れ。配達の草案 38.2）
+    {
+      const seed = this.placeSeed(r.order.dropoff);
+      const lateMin = r.late ? Math.max(1, Math.ceil((r.elapsed - r.order.limit) / 60)) : 0;
+      this.say(talkLine({ scene: "dropoff", seed, share: r.elapsed / r.order.limit, lateMin }), seed);
     }
     this.deliveryPanel.showResult(r, this.money, this.delivered, this.onTime, extra);
     void this.save();
