@@ -83,6 +83,8 @@ const UTURN_SPEED = 3;
 /** U ターンを待つ間、接続点を曲がり終えるまで漕ぐ出力 (W) */
 const UTURN_CRAWL_W = 60;
 const UTURN_AHEAD = 2;
+/** 経路で U ターンを選ぶのは、今の向きの先に経路が無いか、U ターンした方がこれだけ短い時 (m)【初期値】（配達の草案 37 章） */
+const UTURN_PLAN_GAIN = 200;
 
 /** ペースの速さまで前へ押す力 (N) と、弱め始める速さの差 (m/s)【初期値】（配達の草案 26 章）。平らな道で 0→36km/h が約 10 秒 */
 export const CRUISE_FORCE = 110;
@@ -141,6 +143,8 @@ export class Ride {
   plan: RoutePlan | null = null;
   /** 経路の引き方（配達の草案 14.1） */
   routeStyle: RouteStyle = "short";
+  /** 経路を引く時に、後ろ向きの経路も比べて、そちらなら U ターンする（眺める乗り方では使わない。配達の草案 37 章） */
+  autoUTurn = false;
   goalReached = false;
   private replanT = 0;
   private replanAfterJunction = false;
@@ -251,8 +255,24 @@ export class Ride {
 
   private replan() {
     this.replanT = 30;
-    this.plan = this.goal ? planRoute(this.net, this.pos, this.goal.x, this.goal.z, this.routeStyle, !!this.car) : null;
+    const goal = this.goal;
+    const plan = (dir: 1 | -1) => (goal ? planRoute(this.net, { ...this.pos, dir }, goal.x, goal.z, this.routeStyle, !!this.car) : null);
+    // U ターンを待っている間は、回った後の向きで引く
+    const dir = this.uTurnPending ? ((-this.pos.dir) as 1 | -1) : this.pos.dir;
+    this.plan = plan(dir);
     if (this.upcoming && this.upcoming.selected !== null && this.upcoming.byPlan) this.upcoming.selected = null;
+    // 今の向きの先に経路が無い（行き止まりの脇道など）か、後ろ向きの方がずっと短ければ U ターンする（前は今の向きにしか経路を探さず、
+    // 行き止まりの脇道に入ると経路が引けないまま走っていた。配達の草案 36.13・37 章）
+    if (this.autoUTurn && goal && !this.uTurnPending && this.road) {
+      const back = plan((-dir) as 1 | -1);
+      if (back && (!this.plan || back.length + UTURN_PLAN_GAIN < this.plan.length)) {
+        this.plan = back;
+        this.upcoming = null;
+        // 止まっていればその場で向きを変えて引き直す。走っていれば減速して回る（回り始める時に引き直す）
+        this.uTurn();
+        return;
+      }
+    }
     this.applyPlan();
   }
 
@@ -656,6 +676,7 @@ export class Ride {
       this.pos.dir = (-this.pos.dir) as 1 | -1;
       this.speed = Math.min(this.speed, 2);
       this.uTurns++;
+      if (this.goal) this.replanAfterJunction = true;
       return;
     }
     if (!turning && (pick.arm.road !== this.pos.road || pick.arm.dir !== this.pos.dir)) {

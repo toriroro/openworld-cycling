@@ -831,6 +831,7 @@ export class Game {
     const ride = new Ride(this.roads.net, pos, this.powerSource());
     ride.ridden = this.ridden;
     ride.routeStyle = this.routeStyle;
+    ride.autoUTurn = !this.watching;
     ride.bike.mass = this.settings.bodyMass + this.settings.bikeMass;
     const res = this.resume;
     if (res) {
@@ -910,6 +911,7 @@ export class Game {
   /** 眺める乗り方の開始・終了: 自動の入力元、画面の常時点灯（視点は選んだままにする。2026-11-17 ユーザー） */
   setWatching(on: boolean) {
     this.watching = on;
+    if (this.ride) this.ride.autoUTurn = !on;
     // 眺めるのをやめたら旅も終わる（冒険の草案 4）
     if (!on && this.adventure) this.adventure.journey = null;
     if (this.ride) this.ride.power = this.powerSource();

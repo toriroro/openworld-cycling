@@ -208,7 +208,9 @@ while (Date.now() - wall0 < Math.max(40, (MINUTES / 6) * 1.4) * 60_000) {
       // 行ったり来たりしないよう、今の行き先より 200m 以上近い時だけ切り替える
       if (d && d !== gm.deliveries[0] && dist(d) + 200 < dist(gm.deliveries[0])) gm.phone.onFocus(d.order.no);
     });
-  // 段を進める（career）: 何も持っていない時に、買える物を買い、開業できれば開業する
+  // 段を進める（career）: 買える物を買い、開業できれば開業する。リアキャリアは何も持っていない時だけ（装備の画面から）。
+  // 中古の軽自動車を買う・開業は、注文を持っていてもする（ゲームでも持ったままできる。前は何も持っていない時だけにしていて、
+  // 車で 2 件持ち続けると開業しなかった。配達の草案 37 章）
   // 中古の軽自動車に乗り換えるのは、注文を持っていてもする（止まってから。持っている数が車で持てる数以下なら乗れる）
   if (RIDE === "career" && s.ownCar && !s.driving && !s.own && !s.resting) {
     const ok = await g(() => {
@@ -221,13 +223,13 @@ while (Date.now() - wall0 < Math.max(40, (MINUTES / 6) * 1.4) * 60_000) {
     });
     if (ok) events.push({ at: Math.round(s.t - s0.t), what: "中古の軽自動車に乗る", money: s.wallet });
   }
-  if (RIDE === "career" && !s.holding && !s.resting) {
-    const step = await g(async () => {
+  if (RIDE === "career" && !s.resting) {
+    const step = await g(async (holding) => {
       const gm = window.__dev.game;
       const D = await import("/src/shared/delivery.ts");
       const C = await import("/src/shared/car-care.ts");
       const E = await import("/src/shared/economy.ts");
-      if (!gm.market.own() && gm.gear === "bag" && gm.wallet >= D.CARRIER_COST) {
+      if (!holding && !gm.market.own() && gm.gear === "bag" && gm.wallet >= D.CARRIER_COST) {
         gm.deliveryPanel.onBuyGear();
         gm.deliveryPanel.hide();
         return "リアキャリア";
@@ -238,7 +240,7 @@ while (Date.now() - wall0 < Math.max(40, (MINUTES / 6) * 1.4) * 60_000) {
       }
       if (!gm.market.own() && gm.ownCar && gm.wallet >= E.OPEN_MONEY && gm.delivered >= E.OPEN_DELIVERED) return "open";
       return null;
-    });
+    }, s.holding);
     if (step === "open") {
       await g(() => window.__dev.game.openCompany());
       await page.waitForTimeout(300);

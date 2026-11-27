@@ -19,8 +19,11 @@ const TRUCK_BUFFER = Number(process.env.TRUCK_BUFFER || 50_000);
 const TUNE = JSON.parse(process.env.TUNE || "{}");
 // 乗り物の値段の上書き（JSON、例 TUNE_VEH='{"truck":400000}'）
 const TUNE_VEH = JSON.parse(process.env.TUNE_VEH || "{}");
+// 開業の時の資金（既定は OPEN_MONEY。配達の草案 37 章）
+const OPEN = process.env.OPEN ? Number(process.env.OPEN) : null;
 mkdirSync(out, { recursive: true });
-const PLACES = ["南5条東3丁目", "南7条西2丁目", "北4条西7丁目"];
+// 開業する丁目（PLACES に読点区切りで上書き）
+const PLACES = process.env.PLACES ? process.env.PLACES.split(",") : ["南5条東3丁目", "南7条西2丁目", "北4条西7丁目"];
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const page = await (await browser.newContext({ viewport: { width: 1000, height: 700 } })).newPage();
@@ -31,7 +34,7 @@ await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.game.market && window.__dev.game.roads?.world?.local, null, { timeout: 240000, polling: 250 });
 
 const runs = await page.evaluate(
-  async ({ PLACES, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH }) => {
+  async ({ PLACES, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN }) => {
     const E = await import("/src/shared/economy.ts");
     const F = await import("/src/shared/freight.ts");
     const W = await import("/src/shared/world/weather.ts");
@@ -59,7 +62,7 @@ const runs = await page.evaluate(
       const s = JSON.parse(JSON.stringify(s0));
       E.advance(arena, s, s.day + 28);
       const today = s.day + 1;
-      const c = E.openCompany(arena, s, today, place, E.nameChoices(s, today)[0], E.OPEN_MONEY);
+      const c = E.openCompany(arena, s, today, place, E.nameChoices(s, today)[0], OPEN ?? E.OPEN_MONEY);
       if (!c) {
         out.push({ place, error: E.depotCheck(arena, s, place, null) });
         continue;
@@ -144,7 +147,7 @@ const runs = await page.evaluate(
     for (const [k, p] of Object.entries(prices)) E.VEHICLES[k].price = p;
     return out;
   },
-  { PLACES, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH },
+  { PLACES, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN },
 );
 writeFileSync(`${out}/result-${RIDE_H}h.json`, JSON.stringify({ errors, weeks: WEEKS, rideH: RIDE_H, rideYen: RIDE_YEN, runs }, null, 2));
 for (const r of runs) {

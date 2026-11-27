@@ -11,9 +11,9 @@
       "odori→odori"
     ],
     "first": [
-      "398/642",
-      "136/507",
-      "398/600"
+      "136/468",
+      "184/495",
+      "136/337"
     ]
   },
   "openable": "地区を開ける 札幌駅・道庁（北海道庁旧本庁舎に寄る）",
@@ -25,7 +25,7 @@
     "landmark": "北海道庁旧本庁舎",
     "note": "北海道庁旧本庁舎へ経路を引いた"
   },
-  "rideSec": 86,
+  "rideSec": 87,
   "visit": {
     "opened": true,
     "areas": [
@@ -41,29 +41,27 @@
     "seen": true,
     "feed": [
       "odori→eki(車)",
-      "eki→odori",
-      "eki→odori",
+      "odori→eki",
       "eki→odori",
       "eki→eki",
-      "eki→odori"
+      "eki→eki"
     ],
     "rows": [
-      "1350 円 車の注文（自分の車に乗ると受けられる） （押せない）"
+      "1410 円 車の注文（自分の車に乗ると受けられる） （押せない）"
     ]
   },
   "second": {
     "held": 1,
     "rows": [
-      false,
-      false,
-      true,
       true,
       false,
-      true
+      false,
+      false,
+      false
     ],
-    "sameWay": 3,
-    "limitBefore": 650,
-    "limitAfter": 1250,
-    "cutin": "牛丼 たつ屋（北7西1） → 大通西2丁目　470 円　期限 +10 分"
+    "sameWay": 1,
+    "limitBefore": 790,
+    "limitAfter": 1280,
+    "cutin": "寿司（北7西8） → 南2条西1丁目　570 円　期限 +8 分"
   }
 }

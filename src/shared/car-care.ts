@@ -25,7 +25,7 @@ export const FUEL_PRICE = 170;
 export const CAR_WEAR_PER_KM: Record<CarPart, number> = { tire: 0.0015, oil: 0.0008, brake: 0.0005 };
 
 /** 開業の前に個人で買う中古の軽自動車（配達の草案 36.8 の 74）【初期値】: 値段、同時に持てる注文の数 */
-export const USED_KEI = { price: 12_000, carry: 2 };
+export const USED_KEI = { price: 10_000, carry: 2 };
 
 export const freshCar = (k: DriveKind): CarCare => ({ fuel: TANK[k], tire: 1, oil: 1, brake: 1 });
 

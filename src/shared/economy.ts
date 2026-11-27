@@ -717,7 +717,7 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
 // ---- プレイヤーの業者（D4。配達の草案 21 章） ----
 
 /** 開業の条件（21.1 の 31）、営業所を開く費用、収支を残す日数、値段の幅【初期値】 */
-export const OPEN_MONEY = 20_000;
+export const OPEN_MONEY = 15_000;
 export const OPEN_DELIVERED = 30;
 export const DEPOT_OPEN = 20_000;
 const LEDGER_DAYS = 14;
