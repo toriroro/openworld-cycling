@@ -1,0 +1,167 @@
+{
+  "ride": "truck",
+  "minutes": 60,
+  "errors": [],
+  "start": {
+    "t": 10.033333333333404,
+    "money": 2000000,
+    "delivered": 40,
+    "onTime": 40,
+    "energy": 1,
+    "legs": 1,
+    "odo": 0,
+    "fuel": 70,
+    "carry": 2,
+    "holding": 0,
+    "areas": 6,
+    "resting": false
+  },
+  "end": {
+    "t": 3611.758333322849,
+    "money": 2020880,
+    "delivered": 47,
+    "onTime": 47,
+    "energy": 1,
+    "legs": 1,
+    "odo": 35542.484809108064,
+    "fuel": 65.55718939886884,
+    "carry": 2,
+    "holding": 2,
+    "areas": 6,
+    "resting": false
+  },
+  "accepted": [
+    {
+      "at": 6,
+      "no": 2,
+      "reward": 3560,
+      "kind": "moving",
+      "km": 2.1,
+      "second": false,
+      "rows": 2
+    },
+    {
+      "at": 231,
+      "no": 23,
+      "reward": 3170,
+      "kind": "moving",
+      "km": 1.3,
+      "second": true,
+      "rows": 6
+    },
+    {
+      "at": 335,
+      "no": 29,
+      "reward": 3890,
+      "kind": "moving",
+      "km": 2.8,
+      "second": true,
+      "rows": 6
+    },
+    {
+      "at": 736,
+      "no": 64,
+      "reward": 4050,
+      "kind": "moving",
+      "km": 3.1,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 1274,
+      "no": 112,
+      "reward": 1390,
+      "kind": "cargo",
+      "km": 1.6,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 2050,
+      "no": 179,
+      "reward": 1700,
+      "kind": "cargo",
+      "km": 2.7,
+      "second": true,
+      "rows": 6
+    },
+    {
+      "at": 2573,
+      "no": 219,
+      "reward": 3120,
+      "kind": "moving",
+      "km": 1.2,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 3075,
+      "no": 261,
+      "reward": 3220,
+      "kind": "moving",
+      "km": 1.4,
+      "second": true,
+      "rows": 9
+    },
+    {
+      "at": 3474,
+      "no": 299,
+      "reward": 1380,
+      "kind": "cargo",
+      "km": 1.6,
+      "second": true,
+      "rows": 7
+    }
+  ],
+  "events": [
+    {
+      "at": 335,
+      "what": "届けた 1 件目",
+      "money": 2003560
+    },
+    {
+      "at": 736,
+      "what": "届けた 2 件目",
+      "money": 2006730
+    },
+    {
+      "at": 1274,
+      "what": "届けた 3 件目",
+      "money": 2010620
+    },
+    {
+      "at": 2050,
+      "what": "届けた 4 件目",
+      "money": 2014670
+    },
+    {
+      "at": 2573,
+      "what": "届けた 5 件目",
+      "money": 2016060
+    },
+    {
+      "at": 3075,
+      "what": "届けた 6 件目",
+      "money": 2017760
+    },
+    {
+      "at": 3474,
+      "what": "届けた 7 件目",
+      "money": 2020880
+    }
+  ],
+  "summary": {
+    "hours": 1,
+    "delivered": 7,
+    "late": 0,
+    "second": 8,
+    "earned": 20880,
+    "perHour": 20870,
+    "km": 35.5,
+    "fuelYen": 755,
+    "perHourAfterFuel": 20115,
+    "energyEnd": null,
+    "areas": 6,
+    "wallMin": 10.02
+  }
+}

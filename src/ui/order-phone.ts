@@ -45,12 +45,15 @@ export interface PhoneItem {
   block: string | null;
   /** 目の前の頼み事・家からの発送（止まった所で頼まれた。消える時間の帯を出さない。配達の草案 30 章） */
   here?: boolean;
+  /** 持っている注文と同じ方面（配達の草案 36.8 の 81） */
+  sameWay?: boolean;
 }
 
 interface Row {
   root: HTMLElement;
   bar: HTMLElement;
   remain: HTMLElement;
+  way: HTMLElement;
   from: HTMLElement;
   ok: HTMLButtonElement;
   why: HTMLElement;
@@ -65,6 +68,9 @@ export class OrderPhone {
   private clock: HTMLElement;
   private list: HTMLElement;
   private empty: HTMLElement;
+  /** 注文の一覧の上の帯（地区を開ける・次の地区まで。配達の草案 36.7） */
+  private tip: HTMLButtonElement;
+  private tipTap: (() => void) | null = null;
   private rows = new Map<number, Row>();
   private selected: number | null = null;
   open = true;
@@ -96,6 +102,10 @@ export class OrderPhone {
     this.state = h("span", "phone-state", "", this.head);
     this.head.addEventListener("click", () => this.setOpen(!this.open));
     this.list = h("div", "phone-list", "", screen);
+    // 地区の帯は一覧の先頭に置く（一覧と一緒に送られる。横画面では一覧の高さが 1 件分ほどしか無いため）
+    this.tip = h("button", "phone-tip hidden", "", this.list);
+    this.tip.type = "button";
+    this.tip.addEventListener("click", () => this.tipTap?.());
     this.empty = h("div", "phone-empty", "", this.list);
     // 配達中・記録のタブの中身（一覧と同じ所に、どちらかを出す）
     this.pane = h("div", "phone-list phone-pane hidden", "", screen);
@@ -180,6 +190,18 @@ export class OrderPhone {
     p.scrollTop = top;
   }
 
+  /** 一覧の上の帯。text が空なら隠す。onTap があれば押せる（押すと経路を引く） */
+  setTip(text: string, onTap: (() => void) | null) {
+    if (this.tip.textContent !== text) {
+      this.tip.textContent = text;
+      this.tip.title = text;
+    }
+    this.tip.classList.toggle("hidden", !text || this.tab !== "orders");
+    this.tip.classList.toggle("tappable", !!onTap);
+    this.tip.disabled = !onTap;
+    this.tipTap = onTap;
+  }
+
   /** 上の帯の時刻（世界の時計。「11:24」） */
   setClock(text: string) {
     if (this.clock.textContent !== text) this.clock.textContent = text;
@@ -219,7 +241,7 @@ export class OrderPhone {
         this.rows.set(it.order.no, r);
         // 新しい物は上（prev の後ろ、無ければ先頭）
         if (prev) prev.after(r.root);
-        else this.list.prepend(r.root);
+        else this.tip.after(r.root);
       }
       prev = r.root;
       const left = it.here ? "目の前" : `残り ${fmtDuration(it.remain)}`;
@@ -227,6 +249,7 @@ export class OrderPhone {
       r.bar.style.transform = `scaleX(${it.here ? 1 : Math.max(0, Math.min(1, it.remain / it.life))})`;
       r.root.classList.toggle("soon", !it.here && it.remain < 15);
       r.root.classList.toggle("here", !!it.here);
+      r.way.classList.toggle("hidden", !it.sameWay);
       const from = it.order.pickedAtStart ? "受け取り その場で" : `受け取り ${it.order.pickup.name}  ${km(it.fromHere)}`;
       if (r.from.textContent !== from) r.from.textContent = from;
       r.ok.disabled = !!it.block;
@@ -243,6 +266,8 @@ export class OrderPhone {
     h("span", "phone-reward", `${o.reward} 円`, top);
     h("span", "phone-kind", o.source === "app" ? ORDER_KIND_LABELS[o.kind] : `${ORDER_KIND_LABELS[o.kind]}・${ORDER_SOURCE_LABELS[o.source]}`, top);
     if (o.big) h("span", "phone-kind", "大きめ", top);
+    if (o.car) h("span", "phone-kind car-only", "車", top);
+    const way = h("span", "phone-kind same-way hidden", "同じ方面", top);
     const remain = h("span", "phone-remain", "", top);
     const from = h("div", "phone-line", "", root);
     h("div", "phone-line", `届け先 ${o.dropoff.name}  ${km(o.distance)}`, root);
@@ -261,6 +286,6 @@ export class OrderPhone {
       this.selected = this.selected === o.no ? null : o.no;
       for (const [no, r] of this.rows) r.root.classList.toggle("open", this.selected === no);
     });
-    return { root, bar, remain, from, ok, why, gone: false };
+    return { root, bar, remain, way, from, ok, why, gone: false };
   }
 }

@@ -382,7 +382,7 @@ export class CompanyPanel {
   private renderVehicles(ctx: CompanyContext, c: Company) {
     const plan = crewPlan(c, ctx.today);
     // 自分で乗る車（D7a）
-    const me = this.item(c.drive ? `自分で乗っている: ${VEHICLES[c.drive].label}` : "自分は自転車", [this.driveNote, "軽自動車・軽バンを持っていれば、1 台を自分で乗れる。その 1 台は配達員に割り当てない。止まっている時だけ乗り換える"], undefined, {
+    const me = this.item(c.drive ? `自分で乗っている: ${VEHICLES[c.drive].label}` : "自分は自転車", [this.driveNote, "軽自動車・軽バン・2 トン（便に付けていない物）を持っていれば、1 台を自分で乗れる。その 1 台は配達員・便に割り当てない。2 トンは大きい荷だけを運ぶ。止まっている時だけ乗り換える"], undefined, {
       right: c.drive ? `同時に ${this.carryNow() || DRIVE_CARRY[c.drive]} 件` : "",
       chips: c.drive ? [["円の中で止まって歩いて渡す", "warn"], ["体力を使わない", "good"]] : [],
     });
@@ -390,7 +390,7 @@ export class CompanyPanel {
       this.driveNote = this.onDrive(k) ?? "";
       this.changed();
     };
-    for (const k of ["kei", "van"] as DriveKind[]) if (c.drive !== k) this.button(me, `${VEHICLES[k].label}に乗る`, () => drive(k), !(c.fleet?.[k] ?? 0));
+    for (const k of ["kei", "van", "truck"] as DriveKind[]) if (c.drive !== k && (k !== "truck" || (c.fleet?.truck ?? 0) > 0)) this.button(me, `${VEHICLES[k].label}に乗る`, () => drive(k), !(c.fleet?.[k] ?? 0));
     if (c.drive) this.button(me, "自転車に戻る", () => drive(null));
     this.sub(`乗り物の費用 1 日 ${yen(plan.vehicles)}  届く距離 ${plan.reach.toFixed(2)} 倍（配達員の平均）`);
     for (const k of VEHICLE_KINDS) {

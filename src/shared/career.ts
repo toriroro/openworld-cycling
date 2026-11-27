@@ -1,0 +1,138 @@
+// 段の道筋（配達の草案 36 章 D8b）: 自転車の配達から大手・10 トンまでの段を並べ、済んだか・条件の進み具合・その段で使えるようになる物を出す。
+// 画面（マイページ）と、段が済んだ時の知らせ（カットイン）が使う。純粋な関数（後でサーバーでも同じ計算をするため）。
+
+import { USED_KEI } from "./car-care.ts";
+import { CARRIER_COST, type Gear } from "./delivery.ts";
+import { BALANCE, type Fleet, OPEN_DELIVERED, OPEN_MONEY, VEHICLES } from "./economy.ts";
+
+export type CareerId = "start" | "areas" | "carrier" | "open" | "mid" | "car" | "freight" | "large" | "t10";
+
+export interface CareerRow {
+  label: string;
+  now: number;
+  goal: number;
+  unit: "yen" | "count" | "person" | "area";
+}
+
+export interface CareerStep {
+  id: CareerId;
+  title: string;
+  /** その段で使えるようになる物 */
+  unlocks: string;
+  done: boolean;
+  /** 条件（済んでいない時の進み具合） */
+  rows: CareerRow[];
+}
+
+export interface CareerInput {
+  /** 届けた件数（通算） */
+  delivered: number;
+  /** 個人の所持金 */
+  money: number;
+  gear: Gear;
+  /** 経営している業者（していなければ null） */
+  company: { cash: number; staff: number; fleet: Fleet; contracts: number } | null;
+  /** 開業の前に個人で買った中古の軽自動車を持っているか（配達の草案 36.8 の 74） */
+  ownCar?: boolean;
+  /** 開いた地区の数と全部の数（配達の草案 36.7。無ければ段に出さない） */
+  areas?: { open: number; total: number };
+}
+
+/** 段の並び（ふつうに進めた時に届く順。36.12: 自転車 → 中古の軽自動車 → 開業 → 中堅 → 便 → 大手 → 10 トン） */
+export function careerSteps(i: CareerInput): CareerStep[] {
+  const c = i.company;
+  const cash = c?.cash ?? 0;
+  const staff = c?.staff ?? 0;
+  const has = (k: keyof Fleet) => (c?.fleet?.[k] ?? 0) > 0;
+  const steps: CareerStep[] = [
+    { id: "start", title: "自転車で配達", unlocks: "背負い鞄で 1 件ずつ。配達アプリで注文を受ける", done: true, rows: [] },
+    {
+      id: "carrier",
+      title: "リアキャリア",
+      unlocks: "同時に 2 件。大きめの小包",
+      done: i.gear === "carrier",
+      rows: [{ label: c ? "業者の資金" : "所持金", now: c ? cash : i.money, goal: CARRIER_COST, unit: "yen" }],
+    },
+    {
+      id: "car",
+      title: "自分の車",
+      // 開業の前は個人の中古の軽自動車（同時に 2 件）、開業の後は業者の軽自動車・軽バン（36.8 の 74）
+      unlocks: c ? "業者の軽自動車・軽バンに自分で乗る。同時に 3〜4 件。車の注文" : `中古の軽自動車（${USED_KEI.price / 10_000} 万円）。同時に ${USED_KEI.carry} 件。車の注文`,
+      done: has("kei") || has("van") || !!i.ownCar,
+      rows: [c ? { label: "業者の資金", now: cash, goal: VEHICLES.kei.price, unit: "yen" } : { label: "所持金", now: i.money, goal: USED_KEI.price, unit: "yen" }],
+    },
+    {
+      id: "open",
+      title: "開業",
+      unlocks: "営業所を開き、配達員を雇う",
+      done: c !== null,
+      rows: [
+        { label: "所持金", now: i.money, goal: OPEN_MONEY, unit: "yen" },
+        { label: "届けた件数", now: i.delivered, goal: OPEN_DELIVERED, unit: "count" },
+      ],
+    },
+    {
+      id: "mid",
+      title: "中堅",
+      unlocks: `営業所 ${BALANCE.playerDepotMax[1]} か所まで。長距離の便 ${BALANCE.contractMax[1]} 本まで（運転手も配達員の数に入る）`,
+      done: c !== null && staff >= BALANCE.kindStaff[0],
+      rows: [{ label: "配達員", now: staff, goal: BALANCE.kindStaff[0], unit: "person" }],
+    },
+    {
+      id: "freight",
+      title: "長距離の便",
+      unlocks: `トラックで町と町を結ぶ便（2 トン ${VEHICLES.truck.price / 10_000} 万円）。便に付けていない 2 トンには自分で乗れる`,
+      done: (c?.contracts ?? 0) > 0,
+      rows: [
+        { label: "配達員", now: staff, goal: BALANCE.kindStaff[0], unit: "person" },
+        { label: "業者の資金", now: cash, goal: VEHICLES.truck.price, unit: "yen" },
+      ],
+    },
+    {
+      id: "large",
+      title: "大手",
+      unlocks: `営業所 ${BALANCE.playerDepotMax[2]} か所まで。便 ${BALANCE.contractMax[2]} 本まで。10 トン`,
+      done: c !== null && staff >= BALANCE.kindStaff[1],
+      rows: [{ label: "配達員", now: staff, goal: BALANCE.kindStaff[1], unit: "person" }],
+    },
+    {
+      id: "t10",
+      title: "10 トン",
+      unlocks: "8 トンまでの荷の便",
+      done: has("t10"),
+      rows: [
+        { label: "配達員", now: staff, goal: BALANCE.kindStaff[1], unit: "person" },
+        { label: "業者の資金", now: cash, goal: VEHICLES.t10.price, unit: "yen" },
+      ],
+    },
+  ];
+  // 地区（はじめの 1 時間で開いていく。配達の草案 36.7）は自転車の次に置く
+  if (i.areas)
+    steps.splice(1, 0, {
+      id: "areas",
+      title: "地区を開く",
+      unlocks: "配達の範囲の全部で注文が来る",
+      done: i.areas.open >= i.areas.total,
+      rows: [{ label: "開いた地区", now: i.areas.open, goal: i.areas.total, unit: "area" }],
+    });
+  return steps;
+}
+
+/** 前に済んでいた段（ids）から見て、新しく済んだ段 */
+export const newlyDone = (before: ReadonlySet<CareerId>, steps: readonly CareerStep[]): CareerStep[] => steps.filter((s) => s.done && !before.has(s.id));
+
+/** 直近の日ごとの稼ぎ（マイページの棒）。並びは古い順、最大 DAYS_KEPT 日 */
+export const DAYS_KEPT = 14;
+export interface DayRecord {
+  day: number;
+  delivered: number;
+  earned: number;
+}
+
+/** 日が変わった時に、前の日の記録を足す（同じ日は置き換え、古い物は落とす） */
+export function pushDay(days: readonly DayRecord[], d: DayRecord): DayRecord[] {
+  if (d.day < 0) return [...days];
+  const out = days.filter((x) => x.day !== d.day && x.day < d.day);
+  out.push({ day: d.day, delivered: d.delivered, earned: d.earned });
+  return out.slice(-DAYS_KEPT);
+}

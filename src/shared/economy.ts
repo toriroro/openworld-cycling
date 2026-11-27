@@ -35,7 +35,7 @@ const LOW_SHARE = 0.005;
  * shrinkUtil: NPC が配達員を減らし始める、運べる件数に対する使った割合。closeDays: 資金のマイナス・シェアの低さが続くと廃業する日数
  * playerDepotMax: プレイヤーの業者の営業所の上限（個人・中堅・大手。25.3 の 62 で 2・4・8 → 4・6・8）
  */
-export const BALANCE = { depotCost: DEPOT_COST, staffRoot: 4, npcStaffMax: Infinity, npcDepotGap: 300, playerDepotGap: 300, shrinkUtil: 0.6, closeDays: MONTH, playerDepotMax: [4, 6, 8] };
+export const BALANCE = { depotCost: DEPOT_COST, staffRoot: 4, npcStaffMax: Infinity, npcDepotGap: 300, playerDepotGap: 300, shrinkUtil: 0.6, closeDays: MONTH, playerDepotMax: [4, 6, 8], contractMax: [0, 8, 12], kindStaff: [7, 20] };
 
 export type CompanyKind = "large" | "mid" | "solo";
 export type Policy = "cheap" | "fast" | "wide";
@@ -173,15 +173,16 @@ export interface Crew {
 export type Vehicle = "ebike" | "moto" | "kei" | "van" | "truck" | "t3" | "t10";
 export type TruckKind = "truck" | "t3" | "t10";
 export type Fleet = Partial<Record<Vehicle, number>>;
-/** 経営者が自分で乗れる車（D7a。配達の草案 29.5 の 68・33 章） */
-export type DriveKind = "kei" | "van";
-export const DRIVE_KINDS: DriveKind[] = ["kei", "van"];
-/** 自分で乗る時に同時に持てる注文の数【初期値】 */
-export const DRIVE_CARRY: Record<DriveKind, number> = { kei: 3, van: 4 };
+/** 経営者が自分で乗れる車（D7a。配達の草案 29.5 の 68・33 章）。truck は 2 トン（便に付けていない物。36.8 の 75） */
+export type DriveKind = "kei" | "van" | "truck";
+export const DRIVE_KINDS: DriveKind[] = ["kei", "van", "truck"];
+/** 自分で乗る時に同時に持てる注文の数【初期値】。2 トンは大きい荷だけを運ぶ */
+export const DRIVE_CARRY: Record<DriveKind, number> = { kei: 3, van: 4, truck: 2 };
 
 /** 自分で乗れるか。乗れなければ理由 */
 export function driveCheck(c: Company, v: DriveKind): string | null {
-  if (!(c.fleet?.[v] ?? 0)) return "持っていない（乗り物のタブで買う）";
+  if (!(c.fleet?.[v] ?? 0)) return v === "truck" ? "持っていない（便のタブで買う）" : "持っていない（乗り物のタブで買う）";
+  if (v === "truck" && (c.fleet?.truck ?? 0) <= runsOfKind(c, "truck")) return "2 トンはどれも便に付けている";
   return null;
 }
 
@@ -252,7 +253,8 @@ export interface EconomyState {
   player: { company: string | null; days: PlayerDay[] };
 }
 
-export const kindOf = (staff: number): CompanyKind => (staff >= 25 ? "large" : staff >= 7 ? "mid" : "solo");
+/** 中堅・大手になる配達員の数（BALANCE.kindStaff） */
+export const kindOf = (staff: number): CompanyKind => (staff >= BALANCE.kindStaff[1] ? "large" : staff >= BALANCE.kindStaff[0] ? "mid" : "solo");
 
 // ---- 経済の場（丁目の並び） ----
 
@@ -715,7 +717,7 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
 // ---- プレイヤーの業者（D4。配達の草案 21 章） ----
 
 /** 開業の条件（21.1 の 31）、営業所を開く費用、収支を残す日数、値段の幅【初期値】 */
-export const OPEN_MONEY = 30_000;
+export const OPEN_MONEY = 20_000;
 export const OPEN_DELIVERED = 30;
 export const DEPOT_OPEN = 20_000;
 const LEDGER_DAYS = 14;
@@ -735,7 +737,7 @@ export const VEHICLES: Record<Vehicle | "own", { label: string; price: number; d
   moto: { label: "バイク", price: 200_000, daily: 900, cap: 34, reach: 1.4 },
   kei: { label: "軽自動車", price: 600_000, daily: 1_500, cap: 32, reach: 1.3 },
   van: { label: "軽バン", price: 900_000, daily: 2_500, cap: 40, reach: 1.3 },
-  truck: { label: "2 トン", price: 1_000_000, daily: 2_500, cap: 0, reach: 1, tons: 2, fuel: 40 },
+  truck: { label: "2 トン", price: 500_000, daily: 2_500, cap: 0, reach: 1, tons: 2, fuel: 40 },
   t3: { label: "3 トン", price: 1_600_000, daily: 3_500, cap: 0, reach: 1, tons: 3, fuel: 50 },
   t10: { label: "10 トン", price: 5_000_000, daily: 9_000, cap: 0, reach: 1, tons: 10, fuel: 80 },
 };
@@ -904,7 +906,7 @@ export function dismiss(c: Company, id: string): boolean {
 
 /** 乗り物を買えるか（できなければ理由）。10 トンは大手から（22.6 の 52） */
 export function vehicleCheck(c: Company, v: Vehicle): string | null {
-  if (v === "t10" && kindOf(c.staff) !== "large") return `10 トンは大手（配達員 25 人）から。今 ${c.staff} 人`;
+  if (v === "t10" && kindOf(c.staff) !== "large") return `10 トンは大手（配達員 ${BALANCE.kindStaff[1]} 人）から。今 ${c.staff} 人`;
   if (c.cash < VEHICLES[v].price) return "資金が足りない";
   return null;
 }
@@ -1147,7 +1149,7 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
       if (Array.isArray(c.contracts)) co.contracts = sanitizeContracts(c.contracts);
       if (Array.isArray(c.freight)) co.freight = sanitizeFreight(c.freight);
       if (typeof c.freightAt === "number") co.freightAt = num(c.freightAt, 0);
-      if ((c.drive === "kei" || c.drive === "van") && (co.fleet[c.drive] ?? 0) > 0) co.drive = c.drive;
+      if ((c.drive === "kei" || c.drive === "van" || c.drive === "truck") && (co.fleet[c.drive] ?? 0) > 0) co.drive = c.drive;
     }
   }
   const history = (Array.isArray(o.history) ? o.history : [])

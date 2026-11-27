@@ -79,6 +79,12 @@ export interface WorkSave {
   bike?: BikeCare;
   /** 世界の今日の数（マイページ・配達アプリの記録。配達の草案 32 章）。日が変わると 0 から */
   day?: { day: number; delivered: number; earned: number; onTime: number };
+  /** 前の日までの日ごとの稼ぎ（古い順、14 日まで。配達の草案 36 章 D8b） */
+  days?: { day: number; delivered: number; earned: number }[];
+  /** 開いた地区（配達の草案 36.7）。無ければ届けた件数から決める（areasFromJSON） */
+  areas?: string[];
+  /** 開業の前に個人で買った中古の軽自動車（配達の草案 36.8 の 74）。drive は乗っているか */
+  ownCar?: { drive: boolean } | null;
   /** 自分の車の燃料と傷み（車の種類ごと。D7b、配達の草案 34 章）。無ければ満タン・整備したて */
   car?: Partial<Record<DriveKind, CarCare>>;
   /** 自分の車の付け替え（車の種類ごと。D7c、配達の草案 35 章） */
@@ -118,16 +124,25 @@ export function sanitizeWork(value: unknown): WorkSave {
     gear: w.gear === "carrier" ? "carrier" : "bag",
     bike: careFromJSON(w.bike),
     day: sanitizeDay(w.day),
+    ownCar: w.ownCar && typeof w.ownCar === "object" ? { drive: rec(w.ownCar).drive === true } : undefined,
+    areas: Array.isArray(w.areas) ? w.areas.filter((x): x is string => typeof x === "string").slice(0, 16) : undefined,
+    days: Array.isArray(w.days)
+      ? w.days
+          .map((x) => sanitizeDay({ ...rec(x), onTime: 0 }))
+          .filter((x): x is NonNullable<WorkSave["day"]> => !!x)
+          .slice(-14)
+          .map(({ day, delivered, earned }) => ({ day, delivered, earned }))
+      : undefined,
     car: (() => {
       const c = rec(w.car);
       const out: Partial<Record<DriveKind, CarCare>> = {};
-      for (const k of ["kei", "van"] as DriveKind[]) if (c[k]) out[k] = carFromJSON(c[k], k);
+      for (const k of ["kei", "van", "truck"] as DriveKind[]) if (c[k]) out[k] = carFromJSON(c[k], k);
       return out;
     })(),
     carMods: (() => {
       const c = rec(w.carMods);
       const out: Partial<Record<DriveKind, CarMods>> = {};
-      for (const k of ["kei", "van"] as DriveKind[]) if (c[k]) out[k] = modsFromJSON(c[k]);
+      for (const k of ["kei", "van", "truck"] as DriveKind[]) if (c[k]) out[k] = modsFromJSON(c[k]);
       return out;
     })(),
   };

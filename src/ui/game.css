@@ -1455,6 +1455,7 @@ html, body {
   background: rgba(243, 244, 246, 0.96);
 }
 .phone.folded .phone-list,
+.phone.folded .phone-tip,
 .phone.folded .phone-status,
 .phone.folded .phone-home {
   display: none;
@@ -2489,4 +2490,65 @@ html, body {
 }
 .phone-active .w-chip {
   margin: 0;
+}
+
+/* 段の道筋（配達の草案 36 章 D8b） */
+.career-step.career-done {
+  opacity: 0.62;
+}
+.career-step.career-later {
+  opacity: 0.5;
+}
+.career-step.career-now {
+  background: rgba(255, 211, 77, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 211, 77, 0.45);
+}
+.career-step .w-card-head {
+  margin-bottom: 2px;
+}
+
+/* 配達アプリの地区の帯（配達の草案 36.7） */
+.phone-tip {
+  display: block;
+  width: 100%;
+  flex: none;
+  margin: 0;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: #e8edf3;
+  color: #374151;
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.phone-tip.tappable {
+  background: #fff4cc;
+  color: #5b4300;
+  font-weight: 700;
+  cursor: pointer;
+}
+.phone-tip.hidden {
+  display: none;
+}
+
+/* 配達アプリの「同じ方面」（配達の草案 36.8 の 81） */
+.phone-kind.same-way {
+  background: #d9f5e6;
+  color: #0b6b3a;
+  font-weight: 700;
+}
+.phone-kind.same-way.hidden {
+  display: none;
+}
+
+/* 車だけの注文（配達の草案 36.8 の 82） */
+.phone-kind.car-only {
+  background: #dbe7ff;
+  color: #1d3f8f;
+  font-weight: 700;
 }

@@ -17,12 +17,15 @@ export interface CarCare {
 }
 
 /** 燃料の入る量 (L)・1L で走る距離 (km)【初期値】。軽自動車 30L・18km、軽バン 35L・14km */
-export const TANK: Record<DriveKind, number> = { kei: 30, van: 35 };
-export const KM_PER_L: Record<DriveKind, number> = { kei: 18, van: 14 };
+export const TANK: Record<DriveKind, number> = { kei: 30, van: 35, truck: 70 };
+export const KM_PER_L: Record<DriveKind, number> = { kei: 18, van: 14, truck: 8 };
 /** 燃料 1L の値段 (円)【初期値】 */
 export const FUEL_PRICE = 170;
 /** 1km 走るごとに減る量【初期値】。自転車（29 章）の約 1/10。配達で 1 日 80km 走ると空気 88%・オイル 94%・ブレーキ 96% */
 export const CAR_WEAR_PER_KM: Record<CarPart, number> = { tire: 0.0015, oil: 0.0008, brake: 0.0005 };
+
+/** 開業の前に個人で買う中古の軽自動車（配達の草案 36.8 の 74）【初期値】: 値段、同時に持てる注文の数 */
+export const USED_KEI = { price: 12_000, carry: 2 };
 
 export const freshCar = (k: DriveKind): CarCare => ({ fuel: TANK[k], tire: 1, oil: 1, brake: 1 });
 

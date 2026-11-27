@@ -1,0 +1,237 @@
+{
+  "ride": "used",
+  "minutes": 60,
+  "errors": [],
+  "start": {
+    "t": 11.000000000000016,
+    "money": 100000,
+    "delivered": 40,
+    "onTime": 40,
+    "energy": 1,
+    "legs": 1,
+    "odo": 0.010798391358393937,
+    "fuel": 29.99999940008937,
+    "carry": 2,
+    "holding": 0,
+    "areas": 6,
+    "resting": false
+  },
+  "end": {
+    "t": 3612.933333322832,
+    "money": 115560,
+    "delivered": 52,
+    "onTime": 51,
+    "energy": 1,
+    "legs": 1,
+    "odo": 33330.681375746084,
+    "fuel": 28.14829547912403,
+    "carry": 2,
+    "holding": 2,
+    "areas": 6,
+    "resting": false
+  },
+  "accepted": [
+    {
+      "at": 0,
+      "no": 1,
+      "reward": 330,
+      "kind": "meal",
+      "km": 0.4,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 12,
+      "no": 3,
+      "reward": 1420,
+      "kind": "cargo",
+      "km": 1.7,
+      "second": true,
+      "rows": 2
+    },
+    {
+      "at": 131,
+      "no": 6,
+      "reward": 1650,
+      "kind": "cargo",
+      "km": 2.5,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 628,
+      "no": 58,
+      "reward": 1710,
+      "kind": "cargo",
+      "km": 2.7,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 1009,
+      "no": 90,
+      "reward": 1920,
+      "kind": "cargo",
+      "km": 3.4,
+      "second": true,
+      "rows": 7
+    },
+    {
+      "at": 1096,
+      "no": 96,
+      "reward": 1720,
+      "kind": "cargo",
+      "km": 2.7,
+      "second": true,
+      "rows": 6
+    },
+    {
+      "at": 1533,
+      "no": 131,
+      "reward": 450,
+      "kind": "meal",
+      "km": 1,
+      "second": true,
+      "rows": 6
+    },
+    {
+      "at": 2179,
+      "no": 189,
+      "reward": 1670,
+      "kind": "cargo",
+      "km": 2.6,
+      "second": true,
+      "rows": 9
+    },
+    {
+      "at": 2324,
+      "no": 200,
+      "reward": 460,
+      "kind": "meal",
+      "km": 1,
+      "second": true,
+      "rows": 6
+    },
+    {
+      "at": 2588,
+      "no": 215,
+      "reward": 1490,
+      "kind": "cargo",
+      "km": 2,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 2859,
+      "no": 243,
+      "reward": 1430,
+      "kind": "cargo",
+      "km": 1.8,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 2959,
+      "no": 252,
+      "reward": 1440,
+      "kind": "cargo",
+      "km": 1.8,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 3354,
+      "no": 287,
+      "reward": 480,
+      "kind": "meal",
+      "km": 1.2,
+      "second": true,
+      "rows": 7
+    },
+    {
+      "at": 3441,
+      "no": 299,
+      "reward": 1590,
+      "kind": "cargo",
+      "km": 2.3,
+      "second": true,
+      "rows": 7
+    }
+  ],
+  "events": [
+    {
+      "at": 131,
+      "what": "届けた 1 件目",
+      "money": 100330
+    },
+    {
+      "at": 429,
+      "what": "届けた 2 件目",
+      "money": 101750
+    },
+    {
+      "at": 1009,
+      "what": "届けた 3 件目",
+      "money": 103460
+    },
+    {
+      "at": 1096,
+      "what": "届けた 4 件目",
+      "money": 105110
+    },
+    {
+      "at": 1533,
+      "what": "届けた 5 件目",
+      "money": 106830
+    },
+    {
+      "at": 2179,
+      "what": "届けた 6 件目",
+      "money": 108750
+    },
+    {
+      "at": 2324,
+      "what": "届けた 7 件目",
+      "money": 109070
+    },
+    {
+      "at": 2588,
+      "what": "届けた 8 件目",
+      "money": 109530
+    },
+    {
+      "at": 2859,
+      "what": "届けた 9 件目",
+      "money": 111020
+    },
+    {
+      "at": 2959,
+      "what": "届けた 10 件目",
+      "money": 112690
+    },
+    {
+      "at": 3354,
+      "what": "届けた 11 件目",
+      "money": 114120
+    },
+    {
+      "at": 3441,
+      "what": "届けた 12 件目",
+      "money": 115560
+    }
+  ],
+  "summary": {
+    "hours": 1,
+    "delivered": 12,
+    "late": 1,
+    "second": 13,
+    "earned": 15560,
+    "perHour": 15552,
+    "km": 33.3,
+    "fuelYen": 315,
+    "perHourAfterFuel": 15237,
+    "energyEnd": null,
+    "areas": 6,
+    "wallMin": 10.03
+  }
+}

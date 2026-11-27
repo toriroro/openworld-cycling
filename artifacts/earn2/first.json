@@ -1,0 +1,260 @@
+{
+  "ride": "first",
+  "minutes": 60,
+  "errors": [],
+  "start": {
+    "t": 13.083333333333231,
+    "money": 1000,
+    "delivered": 0,
+    "onTime": 0,
+    "energy": 0.9999858333333326,
+    "legs": 1,
+    "odo": 0.02375014816066932,
+    "fuel": null,
+    "carry": 1,
+    "holding": 0,
+    "areas": 1,
+    "resting": false
+  },
+  "end": {
+    "t": 3614.074999989482,
+    "money": 9770,
+    "delivered": 10,
+    "onTime": 10,
+    "energy": 0.15293895833723314,
+    "legs": 1,
+    "odo": 32247.824756464957,
+    "fuel": null,
+    "carry": 1,
+    "holding": 1,
+    "areas": 5,
+    "resting": false
+  },
+  "accepted": [
+    {
+      "at": 0,
+      "no": 1,
+      "reward": 390,
+      "kind": "meal",
+      "km": 0.7,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 336,
+      "no": 18,
+      "reward": 340,
+      "kind": "meal",
+      "km": 0.4,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 429,
+      "no": 22,
+      "reward": 340,
+      "kind": "meal",
+      "km": 0.4,
+      "second": false,
+      "rows": 4
+    },
+    {
+      "at": 799,
+      "no": 46,
+      "reward": 500,
+      "kind": "meal",
+      "km": 1.2,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 1123,
+      "no": 63,
+      "reward": 560,
+      "kind": "meal",
+      "km": 1.5,
+      "second": false,
+      "rows": 5
+    },
+    {
+      "at": 1394,
+      "no": 83,
+      "reward": 540,
+      "kind": "meal",
+      "km": 1.4,
+      "second": false,
+      "rows": 6
+    },
+    {
+      "at": 1890,
+      "no": 120,
+      "reward": 570,
+      "kind": "meal",
+      "km": 1.6,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 2285,
+      "no": 140,
+      "reward": 590,
+      "kind": "meal",
+      "km": 1.7,
+      "second": false,
+      "rows": 8
+    },
+    {
+      "at": 2567,
+      "no": 162,
+      "reward": 470,
+      "kind": "meal",
+      "km": 1.1,
+      "second": false,
+      "rows": 7
+    },
+    {
+      "at": 2942,
+      "no": 188,
+      "reward": 470,
+      "kind": "meal",
+      "km": 1.1,
+      "second": false,
+      "rows": 8
+    },
+    {
+      "at": 3338,
+      "no": 218,
+      "reward": 590,
+      "kind": "meal",
+      "km": 1.7,
+      "second": false,
+      "rows": 1
+    }
+  ],
+  "events": [
+    {
+      "at": 188,
+      "what": "届けた 1 件目",
+      "money": 1390
+    },
+    {
+      "at": 188,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 289,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 293,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 296,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 299,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 340,
+      "what": "地区 2",
+      "money": 2390
+    },
+    {
+      "at": 429,
+      "what": "届けた 2 件目",
+      "money": 2730
+    },
+    {
+      "at": 531,
+      "what": "届けた 3 件目",
+      "money": 3070
+    },
+    {
+      "at": 531,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 799,
+      "what": "地区 3",
+      "money": 4070
+    },
+    {
+      "at": 1123,
+      "what": "届けた 4 件目",
+      "money": 4570
+    },
+    {
+      "at": 1394,
+      "what": "届けた 5 件目",
+      "money": 5130
+    },
+    {
+      "at": 1650,
+      "what": "届けた 6 件目",
+      "money": 5670
+    },
+    {
+      "at": 1650,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 1887,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 1890,
+      "what": "地区 4",
+      "money": 6670
+    },
+    {
+      "at": 2285,
+      "what": "届けた 7 件目",
+      "money": 7240
+    },
+    {
+      "at": 2567,
+      "what": "届けた 8 件目",
+      "money": 7830
+    },
+    {
+      "at": 2942,
+      "what": "届けた 9 件目",
+      "money": 8300
+    },
+    {
+      "at": 3162,
+      "what": "届けた 10 件目",
+      "money": 8770
+    },
+    {
+      "at": 3162,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 3336,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 3338,
+      "what": "地区 5",
+      "money": 9770
+    }
+  ],
+  "summary": {
+    "hours": 1,
+    "delivered": 10,
+    "late": 0,
+    "second": 0,
+    "earned": 8770,
+    "perHour": 8768,
+    "km": 32.2,
+    "fuelYen": 0,
+    "perHourAfterFuel": 8768,
+    "energyEnd": 15,
+    "areas": 5,
+    "wallMin": 10.06
+  }
+}

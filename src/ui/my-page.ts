@@ -1,8 +1,9 @@
 // マイページ（配達の草案 32 章）: 今の自分の様子を一通り見る画面。メニューの上の列の「マイページ」から開く。
-// 段（アルバイト・個人・経営）、お金と今日の稼ぎ、届けた件数、体の具合、自転車、装備、持っている注文、次の目標。
+// 段（アルバイト・個人・経営）、お金と今日の稼ぎ、届けた件数、体の具合、自転車、装備、持っている注文、段の道筋（36 章）、直近の稼ぎ。
 // 数字は src/game.ts が集めて渡す。この画面は表示だけ。文言は操作・状態・事実情報だけ。
 
-import { chip, el, kpi, kpis, meter, progress, section, yen } from "./widgets.ts";
+import type { CareerStep, DayRecord } from "../shared/career.ts";
+import { bars, chip, el, kpi, kpis, meter, progress, section, yen } from "./widgets.ts";
 
 export interface MyPageInfo {
   /** 段の札（「アルバイト」「経営 ○○便（中堅）」など）と、その色 */
@@ -26,11 +27,15 @@ export interface MyPageInfo {
   gear: string;
   carry: number;
   deliveries: { phase: "pickup" | "dropoff"; target: string; reward: number; remaining: number }[];
-  /** 次の目標（開業の条件・次の段の人数など） */
-  goal: { title: string; rows: { label: string; now: number; goal: number; unit: "yen" | "count" | "person" }[] } | null;
+  /** 段の道筋（配達の草案 36 章 D8b）。並びの順に、済んだか・条件・使えるようになる物 */
+  career: CareerStep[];
+  /** 直近の日ごとの稼ぎ（古い順、今日を含む） */
+  days: DayRecord[];
+  /** 世界の日の数から曜日の字 */
+  weekdayOf: (day: number) => string;
 }
 
-const fmtUnit = (u: "yen" | "count" | "person") => (n: number) => (u === "yen" ? yen(n) : u === "count" ? `${Math.round(n)} 件` : `${Math.round(n)} 人`);
+const fmtUnit = (u: "yen" | "count" | "person" | "area") => (n: number) => (u === "yen" ? yen(n) : u === "count" ? `${Math.round(n)} 件` : u === "area" ? `${Math.round(n)} 地区` : `${Math.round(n)} 人`);
 const mmss = (s: number) => {
   const t = Math.max(0, Math.round(s));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
@@ -110,9 +115,30 @@ export class MyPage {
       el("div", "w-note", `残り ${mmss(d.remaining)}`, card).classList.toggle("my-late", d.remaining < 60);
     }
 
-    if (i.goal) {
-      const g = section(this.body, "次の目標", i.goal.title);
-      for (const r of i.goal.rows) progress(g, r.label, r.now, r.goal, fmtUnit(r.unit));
+    if (i.days.length) {
+      const sum = i.days.reduce((a, d) => a + d.earned, 0);
+      const n = i.days.reduce((a, d) => a + d.delivered, 0);
+      const s = section(this.body, `直近 ${i.days.length} 日の稼ぎ`, `${yen(sum)}・${n} 件`);
+      const last = i.days.length - 1;
+      bars(
+        s,
+        i.days.map((d) => d.earned),
+        i.days.map((d, k) => (k === last ? "今日" : i.weekdayOf(d.day))),
+        (v) => (v >= 10_000 ? `${Math.round(v / 1000)}k` : v ? `${Math.round(v / 100) / 10}k` : ""),
+      );
+    }
+
+    const now = i.career.find((c) => !c.done) ?? null;
+    const done = i.career.filter((c) => c.done).length;
+    const road = section(this.body, "段の道筋", `${done} / ${i.career.length}`);
+    for (const c of i.career) {
+      const state = c.done ? "done" : c === now ? "now" : "later";
+      const card = el("div", `w-card career-step career-${state}`, "", road);
+      const head = el("div", "w-card-head", "", card);
+      chip(head, c.done ? "済み" : c === now ? "次" : "先", c.done ? "good" : c === now ? "accent" : "plain");
+      el("span", "w-card-title", c.title, head);
+      el("div", "w-note", c.unlocks, card);
+      if (c === now) for (const r of c.rows) progress(card, r.label, r.now, r.goal, fmtUnit(r.unit));
     }
     this.body.scrollTop = top;
   }

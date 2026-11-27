@@ -45,9 +45,9 @@ export interface Place {
 /** 注文の出どころ（草案 14.3） */
 export type OrderSource = "app" | "street" | "house" | "regular";
 /** 注文の種類 */
-export type OrderKind = "meal" | "forgot" | "shopping" | "papers" | "parcel";
+export type OrderKind = "meal" | "forgot" | "shopping" | "papers" | "parcel" | "cargo" | "moving";
 
-export const ORDER_KIND_LABELS: Record<OrderKind, string> = { meal: "出前", forgot: "忘れ物を届ける", shopping: "買い物", papers: "急ぎの書類", parcel: "小包" };
+export const ORDER_KIND_LABELS: Record<OrderKind, string> = { meal: "出前", forgot: "忘れ物を届ける", shopping: "買い物", papers: "急ぎの書類", parcel: "小包", cargo: "大きい荷", moving: "家具・家電" };
 export const ORDER_SOURCE_LABELS: Record<OrderSource, string> = { app: "配達アプリ", street: "頼み事", house: "家からの発送", regular: "店から（常連）" };
 
 /**
@@ -59,6 +59,10 @@ const KIND_TERMS: Record<OrderKind, { limit: number; base: number; perKm: number
   shopping: { limit: 1.1, base: 300, perKm: 200, withApproach: true },
   papers: { limit: 0.8, base: 350, perKm: 300, withApproach: false },
   parcel: { limit: 1.6, base: 300, perKm: 150, withApproach: false },
+  // 車だけが受けられる大きい荷（家具・家電の小さめの物。配達の草案 36.8 の 82）。出前の 2〜3 倍
+  cargo: { limit: 1.3, base: 900, perKm: 300, withApproach: false },
+  // 2 トンで運ぶ家具・家電（配達の草案 36.8 の 75）。積み下ろしに時間がかかる分、期限は長い
+  moving: { limit: 1.6, base: 1800, perKm: 350, withApproach: false },
 };
 
 /** 道端の頼み事・家からの発送で、届け先までの直線距離の範囲 (m)【初期値】 */
@@ -88,13 +92,38 @@ export interface DeliveryOrder {
   reward: number;
   /** 大きめの小包（家からの発送の一部。リアキャリアが要る。配達の草案 22.6 の 49） */
   big?: boolean;
+  /** 車だけが受けられる（配達の草案 36.8 の 82） */
+  car?: boolean;
+  /** 2 トンだけが受けられる（配達の草案 36.8 の 75） */
+  truck?: boolean;
 }
+
+/** 2 トンの注文【初期値】: 受け取り・届け先の距離 (m)。2 トンに乗っている時に配達アプリへ出る注文の半分 */
+export const TRUCK_PICKUP_RANGE: [number, number] = [200, 1500];
+export const TRUCK_DROP_RANGE: [number, number] = [1000, 4000];
+export const TRUCK_ORDER_SHARE = 1 / 2;
+/** 乗っている物で受けられない注文なら理由（ride: 自転車は null、車は種類） */
+export function rideBlocks(o: DeliveryOrder, ride: "kei" | "van" | "truck" | null): string | null {
+  if (o.truck && ride !== "truck") return "2 トンの荷（2 トンに乗ると受けられる）";
+  if (o.car && !ride) return "車の注文（自分の車に乗ると受けられる）";
+  if (ride === "truck" && !o.car && !o.truck) return "2 トンでは大きい荷だけを運ぶ";
+  return null;
+}
+
+/** 車だけの注文【初期値】: 配達アプリの注文に混ぜる割合（車に乗っている時・いない時）、受け取り・届け先の距離 (m) */
+export const CAR_ORDER_SHARE = { driving: 1 / 2, bike: 1 / 6 };
+export const CAR_PICKUP_RANGE: [number, number] = [200, 1200];
+export const CAR_DROP_RANGE: [number, number] = [1500, 4000];
+/** 開いた地区が狭く、遠い届け先が無い時に使う届け先の距離 (m) */
+export const CAR_NEAR_DROP: [number, number] = [600, 4000];
+/** 車の注文を自転車で受けようとした時の理由 */
+export const carBlocks = (o: DeliveryOrder, driving: boolean): string | null => (o.car && !driving ? "車の注文（自分の車に乗ると受けられる）" : null);
 
 /** 自転車の装備（22.6 の 49）: 背負い鞄（初期）とリアキャリア */
 export type Gear = "bag" | "carrier";
 export const GEAR_LABELS: Record<Gear, string> = { bag: "背負い鞄", carrier: "リアキャリア" };
 /** リアキャリアの値段 (円)、大きめの小包の割合と報酬の倍率【初期値】 */
-export const CARRIER_COST = 15_000;
+export const CARRIER_COST = 8_000;
 const BIG_SHARE = 0.4;
 const BIG_BONUS = 1.25;
 /** 同時に持てる注文の数 */
@@ -122,6 +151,41 @@ const within = (p: { x: number; z: number }, from: { x: number; z: number }, r: 
 export function orderLimit(approach: number, distance: number, factor = 1): number {
   return Math.ceil((((approach + distance) * ROUTE_FACTOR) / PLAN_SPEED / 10) * factor) * 10 + LIMIT_SLACK;
 }
+
+/** 持っている注文（受け取りの前・後） */
+export interface Held {
+  phase: DeliveryPhase;
+  order: { pickup: { x: number; z: number }; dropoff: { x: number; z: number } };
+}
+
+/**
+ * 注文を受けた時に期限に足す時間 (s)（配達の草案 36.8 の 81）: 持っている注文を先に回る分の見込み。
+ * 今いる所からそれぞれの残りの行き先（受け取り前なら受け取り → 届け先）までの直線を足し、期限と同じ速さの見込みで時間にし、受け渡しの回数 × walk を足す
+ */
+export function heldExtra(from: { x: number; z: number }, held: readonly Held[], walk: number = HANDOVER_S): number {
+  if (!held.length) return 0;
+  let m = 0;
+  let stops = 0;
+  for (const h of held) {
+    const o = h.order;
+    if (h.phase === "pickup") {
+      m += d2s(from, o.pickup) + d2s(o.pickup, o.dropoff);
+      stops += 2;
+    } else {
+      m += d2s(from, o.dropoff);
+      stops += 1;
+    }
+  }
+  return orderLimit(0, m) - LIMIT_SLACK + stops * walk;
+}
+
+/** 同じ方面か（配達の草案 36.8 の 81）: 注文の受け取りが持っている注文の行き先から SAME_WAY_PICKUP m 以内、または届け先が持っている注文の届け先から SAME_WAY_DROP m 以内 */
+export const SAME_WAY_PICKUP = 500;
+export const SAME_WAY_DROP = 600;
+export function sameWay(o: { pickup: { x: number; z: number }; dropoff: { x: number; z: number } }, held: readonly Held[]): boolean {
+  return held.some((h) => d2s(o.pickup, h.phase === "pickup" ? h.order.pickup : h.order.dropoff) <= SAME_WAY_PICKUP || d2s(o.dropoff, h.order.dropoff) <= SAME_WAY_DROP);
+}
+const d2s = (a: { x: number; z: number }, b: { x: number; z: number }) => Math.hypot(a.x - b.x, a.z - b.z);
 
 /** 報酬 (円)。10 円単位 */
 export function orderReward(distance: number, kind: OrderKind = "meal", approach = 0, factor = 1): number {
@@ -151,19 +215,23 @@ function finish(no: number, source: OrderSource, kind: OrderKind, pickup: Place,
  * 配達アプリ・常連の店の注文（出前）を作る。candidates は届け先にしてよい丁目。
  * pickups を渡せば受け取りはその中（店の前）から、無ければ丁目から選ぶ。条件に合う場所が無ければ null
  */
-export function makeOrder(candidates: Place[], x: number, z: number, no: number, seed: number, opts: { pickups?: Place[]; source?: "app" | "regular" } = {}): DeliveryOrder | null {
+export function makeOrder(candidates: Place[], x: number, z: number, no: number, seed: number, opts: { pickups?: Place[]; source?: "app" | "regular"; pickupRange?: [number, number]; dropRange?: [number, number]; kind?: "meal" | "cargo" | "moving" } = {}): DeliveryOrder | null {
   const here = { x, z };
   const pick = <T>(list: T[], k: number) => (list.length ? list[hash(seed, no, k) % list.length] : null);
-  const pickups = (opts.pickups ?? candidates).filter((p) => within(p, here, PICKUP_RANGE));
+  const pickups = (opts.pickups ?? candidates).filter((p) => within(p, here, opts.pickupRange ?? PICKUP_RANGE));
   const source = opts.source ?? "app";
   // 受け取りを何回か選び直して、届け先の候補がある物にする
   for (let k = 0; k < 8; k++) {
     const pickup = pick(pickups, k * 2);
     if (!pickup) return null;
-    const drops = candidates.filter((p) => p !== pickup && within(p, pickup, DROP_RANGE));
+    const drops = candidates.filter((p) => p !== pickup && within(p, pickup, opts.dropRange ?? DROP_RANGE));
     const dropoff = pick(drops, k * 2 + 1);
     if (!dropoff) continue;
-    return finish(no, source, "meal", pickup, dropoff, here, false, source === "regular" ? REGULAR_BONUS : 1);
+    const kind = opts.kind ?? "meal";
+    const o = finish(no, source, kind, pickup, dropoff, here, false, source === "regular" ? REGULAR_BONUS : 1);
+    if (kind === "cargo") o.car = true;
+    if (kind === "moving") o.truck = true;
+    return o;
   }
   return null;
 }

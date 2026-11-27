@@ -34,6 +34,9 @@ export class DeliveryPanel {
   onFocus: (i: number) => void = () => {};
   /** リアキャリアを買う */
   onBuyGear: () => void = () => {};
+  /** 個人の中古の軽自動車を買う・乗る・降りる（配達の草案 36.8 の 74） */
+  onBuyCar: () => void = () => {};
+  onRideCar: (on: boolean) => void = () => {};
 
   constructor() {
     this.root = h("div", "stop-panel delivery-panel hidden");
@@ -100,16 +103,24 @@ export class DeliveryPanel {
   }
 
   /** 自転車の装備（22.6 の 49） */
-  showGear(gear: string, carry: number, money: number, price: number, has: boolean, care: [string, string][] = []) {
+  /**
+   * car: 開業の前の個人の中古の軽自動車（経営している時は null。業者の車は経営の画面で乗る）。
+   * has は持っているか、driving は乗っているか、note は乗り換えられない理由など
+   */
+  showGear(gear: string, carry: number, money: number, price: number, has: boolean, care: [string, string][] = [], car: { has: boolean; driving: boolean; price: number; carry: number; note: string } | null = null) {
     this.fill("装備", [
       ["今の装備", gear],
       ["同時に持てる注文", `${carry} 件`],
       ["大きめの小包（家からの発送）", has ? "運べる" : "リアキャリアが要る（自転車店でも買える）"],
       ...care,
+      ...(car ? ([["中古の軽自動車", car.has ? (car.driving ? "乗っている" : "持っている") : `${car.price.toLocaleString("ja-JP")} 円。同時に ${car.carry} 件、車の注文を受けられる。開業すると業者の車になる`]] as [string, string][]) : []),
+      ...(car?.note ? ([["", car.note]] as [string, string][]) : []),
       ["所持金", `${money} 円`],
     ]);
     if (!has) this.button(`リアキャリアを買う ${price.toLocaleString("ja-JP")} 円`, () => this.onBuyGear(), true, money < price);
-    this.button("閉じる", () => this.onClose(), has);
+    if (car && !car.has) this.button(`中古の軽自動車を買う ${car.price.toLocaleString("ja-JP")} 円`, () => this.onBuyCar(), has, money < car.price);
+    if (car?.has) this.button(car.driving ? "自転車に戻る" : "軽自動車に乗る", () => this.onRideCar(!car.driving), true);
+    this.button("閉じる", () => this.onClose(), has && !car);
   }
 
   /** 配達を受けられる範囲の外にいる */
@@ -209,6 +220,7 @@ export class OfferCard {
       ["期限", fmtDuration(o.limit)],
       ["報酬", `${o.reward} 円`],
       ...(o.big ? [["大きさ", "大きめ"]] : []),
+      ...(o.car ? [["運ぶ物", "車だけ"]] : []),
       ...(block ? [["受けられない", block]] : []),
     ]) {
       h("dt", "", k, this.body);

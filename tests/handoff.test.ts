@@ -251,10 +251,11 @@ describe("ペースの補助と車に当たった時", () => {
     expect(ride.watts).toBeCloseTo(paceWatts(2, 200), 6);
   });
 
-  it("車に当たると体力が量の 5% 減り、0 より下にはならない", () => {
+  it("車に当たると体力が量の CAR_HIT（3%。配達の草案 36.12）減り、0 より下にはならない", () => {
     const st = new Stamina();
     st.hit(CAR_HIT);
-    expect(st.energyShare).toBeCloseTo(0.95, 6);
+    expect(CAR_HIT).toBe(0.03);
+    expect(st.energyShare).toBeCloseTo(1 - CAR_HIT, 6);
     st.energy = 1000;
     st.hit(CAR_HIT);
     expect(st.energy).toBe(0);

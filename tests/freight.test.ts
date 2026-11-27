@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applicants, Arena, buyVehicle, CARRIER_FACTOR, CARRIER_PRICE, type Contract, createEconomy, crewPlan, giveCarrier, hire, MONTH, nameChoices, openCompany, sanitizeEconomy, sellVehicle, vehicleCheck, VEHICLES, windUp } from "../src/shared/economy.ts";
+import { applicants, Arena, BALANCE, buyVehicle, CARRIER_FACTOR, CARRIER_PRICE, type Contract, createEconomy, crewPlan, giveCarrier, hire, MONTH, nameChoices, openCompany, sanitizeEconomy, sellVehicle, vehicleCheck, VEHICLES, windUp } from "../src/shared/economy.ts";
 import {
   addTruck,
   canRenew,
@@ -68,6 +68,10 @@ describe("長距離の便（配達の草案 22 章、D5）", () => {
     for (const a of applicants(s, c, TODAY - 1)) hire(s, c, TODAY - 1, a.id);
     for (const a of applicants(s, c, TODAY - 2)) hire(s, c, TODAY - 2, a.id);
     expect(c.staff).toBeGreaterThanOrEqual(7);
+    // 中堅の契約の上限（配達の草案 36.8 の 83 で 2 → 8）。上限で止まるのを見るため、この試しでは 2 にする
+    expect(contractMax(c.staff)).toBe(BALANCE.contractMax[1]);
+    const saved = BALANCE.contractMax;
+    BALANCE.contractMax = [0, 2, 5];
     expect(contractMax(c.staff)).toBe(2);
     for (const o of offers) {
       expect(o.loads).toBeGreaterThanOrEqual(1);
@@ -83,6 +87,7 @@ describe("長距離の便（配達の草案 22 章、D5）", () => {
     expect(takeContract(s, c, TODAY, T0, DESTS, offers[2].id)).toBeNull();
     // 契約した申し込みは出ない
     expect(freightOffers(s, c, TODAY, DESTS).map((o) => o.id)).toEqual([offers[2].id]);
+    BALANCE.contractMax = saved;
   });
 
   it("トラックを付けると、遅い配達員から運転手に回り、町の配達から外れる。付けたトラックは売れない", () => {

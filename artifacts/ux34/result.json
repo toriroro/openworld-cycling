@@ -1,0 +1,34 @@
+{
+  "errors": [],
+  "afterDrive": {
+    "driving": "kei",
+    "carry": 3,
+    "labels": [
+      "止まる",
+      "30km/h",
+      "40km/h",
+      "50km/h",
+      "60km/h"
+    ],
+    "card": "自分で乗っている: 軽自動車 同時に 3 件 円の中で止まって歩いて渡す体力を使わない 軽自動車・軽バンを持っていれば、1 台を自分で乗れる。その 1 台は配達員に割り当てない。止まっている時だけ乗り換える 軽バンに乗る 自転車に戻る"
+  },
+  "speed40": 40,
+  "pickup": {
+    "picked": true,
+    "sec": 36,
+    "speedAtPick": 1.18,
+    "handover": 30
+  },
+  "back": null,
+  "afterBack": {
+    "driving": null,
+    "labels": [
+      "止まる",
+      "ゆっくり",
+      "ふつう",
+      "急ぐ",
+      "全力"
+    ],
+    "playerVisible": true
+  }
+}

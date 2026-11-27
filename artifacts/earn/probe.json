@@ -1,0 +1,2656 @@
+{
+ "errors": [],
+ "order": [
+  {
+   "no": 3,
+   "pickup": "焼肉（南5西4）",
+   "dropoff": "南12条西12丁目",
+   "reward": 550
+  },
+  {
+   "no": 2,
+   "pickup": "寿司（大通東2）",
+   "dropoff": "北11条西1丁目",
+   "reward": 560
+  },
+  {
+   "no": 1,
+   "pickup": "寿司（南3東1）",
+   "dropoff": "北4条東3丁目",
+   "reward": 450
+  }
+ ],
+ "log": [
+  {
+   "t": 30,
+   "road": "h634020353_5",
+   "s": 52,
+   "cls": 1,
+   "v": 25,
+   "goal": [
+    206,
+    638
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 9,
+    "goalRoad": "h1126466079_4",
+    "goalS": 96
+   },
+   "phase": "3:pickup",
+   "held": "3:pickup,2:pickup,1:pickup",
+   "zoneRoad": "h1126466079_4",
+   "zoneD": 611,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 42,
+   "road": "h634020353_3",
+   "s": 24,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    206,
+    638
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 7,
+    "goalRoad": "h1126466079_4",
+    "goalS": 96
+   },
+   "phase": "3:pickup",
+   "held": "3:pickup,2:pickup,1:pickup",
+   "zoneRoad": "h1126466079_4",
+   "zoneD": 470,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 54,
+   "road": "h634020353_1",
+   "s": 51,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    206,
+    638
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 5,
+    "goalRoad": "h1126466079_4",
+    "goalS": 96
+   },
+   "phase": "3:pickup",
+   "held": "3:pickup,2:pickup,1:pickup",
+   "zoneRoad": "h1126466079_4",
+   "zoneD": 333,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 66,
+   "road": "h634020353_0",
+   "s": 28,
+   "cls": 1,
+   "v": 8,
+   "goal": [
+    206,
+    638
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 4,
+    "goalRoad": "h1126466079_4",
+    "goalS": 96
+   },
+   "phase": "3:pickup",
+   "held": "3:pickup,2:pickup,1:pickup",
+   "zoneRoad": "h1126466079_4",
+   "zoneD": 282,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 79,
+   "road": "h1137274126_2",
+   "s": 43,
+   "cls": 1,
+   "v": 49,
+   "goal": [
+    206,
+    638
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 2,
+    "goalRoad": "h1126466079_4",
+    "goalS": 96
+   },
+   "phase": "3:pickup",
+   "held": "3:pickup,2:pickup,1:pickup",
+   "zoneRoad": "h1126466079_4",
+   "zoneD": 226,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 91,
+   "road": "h1126466079_3",
+   "s": 66,
+   "cls": 1,
+   "v": 44,
+   "goal": [
+    206,
+    638
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 1,
+    "goalRoad": "h1126466079_4",
+    "goalS": 96
+   },
+   "phase": "3:pickup",
+   "held": "3:pickup,2:pickup,1:pickup",
+   "zoneRoad": "h1126466079_4",
+   "zoneD": 154,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 103,
+   "road": "h1126466079_4",
+   "s": 50,
+   "cls": 1,
+   "v": 40,
+   "goal": [
+    206,
+    638
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 0,
+    "goalRoad": "h1126466079_4",
+    "goalS": 96
+   },
+   "phase": "3:pickup",
+   "held": "3:pickup,2:pickup,1:pickup",
+   "zoneRoad": "h1126466079_4",
+   "zoneD": 42,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 115,
+   "road": "h1126466079_4",
+   "s": 80,
+   "cls": 1,
+   "v": 1,
+   "goal": [
+    206,
+    638
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 0,
+    "goalRoad": "h1126466079_4",
+    "goalS": 96
+   },
+   "phase": "3:pickup",
+   "held": "3:pickup,2:pickup,1:pickup",
+   "zoneRoad": "h1126466079_4",
+   "zoneD": 12,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 127,
+   "road": "h1126466079_4",
+   "s": 84,
+   "cls": 1,
+   "v": 0,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 30,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1510,
+   "delivered": 40,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 139,
+   "road": "h1126466079_5",
+   "s": 63,
+   "cls": 1,
+   "v": 27,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 29,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1429,
+   "delivered": 40,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 151,
+   "road": "h1126466079_6",
+   "s": 14,
+   "cls": 1,
+   "v": 22,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 28,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1375,
+   "delivered": 40,
+   "turn": true,
+   "brake": 1
+  },
+  {
+   "t": 163,
+   "road": "h1126466079_6",
+   "s": 86,
+   "cls": 1,
+   "v": 23,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 28,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1323,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 175,
+   "road": "h1126466079_7",
+   "s": 32,
+   "cls": 1,
+   "v": 21,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 27,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1275,
+   "delivered": 40,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 187,
+   "road": "h1126466079_7",
+   "s": 108,
+   "cls": 1,
+   "v": 23,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 27,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1228,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 199,
+   "road": "h1126466079_8",
+   "s": 54,
+   "cls": 1,
+   "v": 21,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 26,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1186,
+   "delivered": 40,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 212,
+   "road": "h154289100_1",
+   "s": 159,
+   "cls": 2,
+   "v": 18,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 25,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1136,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 224,
+   "road": "h154289100_1",
+   "s": 85,
+   "cls": 2,
+   "v": 19,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 25,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1100,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 236,
+   "road": "h154289100_1",
+   "s": 23,
+   "cls": 2,
+   "v": 17,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 25,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1078,
+   "delivered": 40,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 248,
+   "road": "h154289100_0",
+   "s": 76,
+   "cls": 2,
+   "v": 19,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 24,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1059,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 260,
+   "road": "h154289100_0",
+   "s": 31,
+   "cls": 2,
+   "v": 2,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 24,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1048,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 272,
+   "road": "h154289100_0",
+   "s": 26,
+   "cls": 2,
+   "v": 2,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 24,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1047,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 284,
+   "road": "h1137274116_4",
+   "s": 19,
+   "cls": 0,
+   "v": 21,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 22,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 1022,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 296,
+   "road": "h1350500823_0",
+   "s": 26,
+   "cls": 0,
+   "v": 26,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 21,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 949,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 308,
+   "road": "h651625495_25",
+   "s": 13,
+   "cls": 0,
+   "v": 24,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 19,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 870,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 320,
+   "road": "h651625495_23",
+   "s": 22,
+   "cls": 0,
+   "v": 24,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 17,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 785,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 332,
+   "road": "h651625495_22",
+   "s": 27,
+   "cls": 0,
+   "v": 33,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 16,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 693,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 344,
+   "road": "h651625495_20",
+   "s": 18,
+   "cls": 0,
+   "v": 23,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 14,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 611,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 356,
+   "road": "h651625495_18",
+   "s": 56,
+   "cls": 0,
+   "v": 21,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 12,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 536,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 369,
+   "road": "h651625495_17",
+   "s": 35,
+   "cls": 0,
+   "v": 33,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 11,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 445,
+   "delivered": 40,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 381,
+   "road": "h651625495_14",
+   "s": 59,
+   "cls": 0,
+   "v": 50,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 8,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 350,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 393,
+   "road": "h651625495_12",
+   "s": 59,
+   "cls": 0,
+   "v": 50,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 6,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 222,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 405,
+   "road": "h166666477_0",
+   "s": 16,
+   "cls": 2,
+   "v": 30,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 2,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 161,
+   "delivered": 40,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 417,
+   "road": "h166666467_0",
+   "s": 21,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    -725,
+    1818
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 1,
+    "goalRoad": "h166666467_1",
+    "goalS": 16
+   },
+   "phase": "3:dropoff",
+   "held": "3:dropoff,2:pickup,1:pickup",
+   "zoneRoad": "h166666467_1",
+   "zoneD": 36,
+   "delivered": 40,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 429,
+   "road": "h166666467_1",
+   "s": 76,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 46,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2571,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 441,
+   "road": "h146312873_8",
+   "s": 10,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 44,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2552,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 453,
+   "road": "h146312873_9",
+   "s": 53,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 43,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2458,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 465,
+   "road": "h146312873_13",
+   "s": 18,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 39,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2369,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 477,
+   "road": "h146312873_16",
+   "s": 9,
+   "cls": 2,
+   "v": 13,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 36,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2295,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 489,
+   "road": "h146312873_19",
+   "s": 11,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 33,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2221,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 501,
+   "road": "h146312873_22",
+   "s": 15,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 30,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2145,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 513,
+   "road": "h146312873_26",
+   "s": 7,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 26,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2074,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 525,
+   "road": "h146312873_28",
+   "s": 79,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 24,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 2010,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 538,
+   "road": "h146312873_29",
+   "s": 14,
+   "cls": 2,
+   "v": 15,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 23,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1998,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 550,
+   "road": "h146312873_29",
+   "s": 71,
+   "cls": 2,
+   "v": 17,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 23,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1973,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 562,
+   "road": "h146312873_29",
+   "s": 130,
+   "cls": 2,
+   "v": 19,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 23,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1949,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 574,
+   "road": "h146312873_29",
+   "s": 187,
+   "cls": 2,
+   "v": 16,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 23,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1927,
+   "delivered": 41,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 586,
+   "road": "h146312873_29",
+   "s": 234,
+   "cls": 2,
+   "v": 2,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 23,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1911,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 598,
+   "road": "h228319748_2",
+   "s": 55,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 21,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1880,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 610,
+   "road": "h228319748_0",
+   "s": 53,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 19,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1844,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 622,
+   "road": "h37373612_4",
+   "s": 42,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 17,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1760,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 634,
+   "road": "h37373612_5",
+   "s": 81,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 16,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1593,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 646,
+   "road": "h37373612_6",
+   "s": 87,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 15,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1472,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 658,
+   "road": "h37373612_7",
+   "s": 113,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 14,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1306,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 671,
+   "road": "h37373612_9",
+   "s": 12,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 12,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 1154,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 683,
+   "road": "h37373612_10",
+   "s": 45,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 11,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 992,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 695,
+   "road": "h37373612_11",
+   "s": 83,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 10,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 830,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 707,
+   "road": "h1158340697_0",
+   "s": 18,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 8,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 669,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 719,
+   "road": "h1158340696_0",
+   "s": 14,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 7,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 539,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 731,
+   "road": "h966612081_0",
+   "s": 38,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 6,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 390,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 743,
+   "road": "h689878238_0",
+   "s": 55,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 4,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 266,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 755,
+   "road": "h64733641_0",
+   "s": 125,
+   "cls": 2,
+   "v": 21,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 1,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 212,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 767,
+   "road": "h64733641_0",
+   "s": 29,
+   "cls": 2,
+   "v": 24,
+   "goal": [
+    776,
+    -215
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 1,
+    "goalRoad": "h111877575_1",
+    "goalS": 32
+   },
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 107,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 779,
+   "road": "h111877575_1",
+   "s": 35,
+   "cls": 2,
+   "v": 11,
+   "goal": null,
+   "reached": true,
+   "plan": null,
+   "phase": "2:pickup",
+   "held": "2:pickup,1:pickup",
+   "zoneRoad": "h111877575_1",
+   "zoneD": 5,
+   "delivered": 41,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 792,
+   "road": "h111877575_0",
+   "s": 30,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 19,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 1432,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 804,
+   "road": "h417139868_1",
+   "s": 28,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 18,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 1303,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 816,
+   "road": "h417139868_0",
+   "s": 27,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 17,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 1173,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 828,
+   "road": "h64733639_1",
+   "s": 29,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 16,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 1044,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 840,
+   "road": "h64733639_0",
+   "s": 29,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 15,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 916,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 852,
+   "road": "h1099763670_0",
+   "s": 61,
+   "cls": 2,
+   "v": 17,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 13,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 805,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 864,
+   "road": "h1131557856_0",
+   "s": 14,
+   "cls": 1,
+   "v": 49,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 11,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 729,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 876,
+   "road": "h38714519_1",
+   "s": 20,
+   "cls": 1,
+   "v": 28,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 10,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 620,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 888,
+   "road": "h222077216_0",
+   "s": 120,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 9,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 583,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 900,
+   "road": "h1350507447_0",
+   "s": 12,
+   "cls": 1,
+   "v": 21,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 8,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 573,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 912,
+   "road": "h1350507447_1",
+   "s": 40,
+   "cls": 1,
+   "v": 30,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 7,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 479,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 925,
+   "road": "h1350507447_3",
+   "s": 12,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 5,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 329,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 937,
+   "road": "h845500133_0",
+   "s": 39,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 3,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 169,
+   "delivered": 41,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 949,
+   "road": "h131994315_0",
+   "s": 116,
+   "cls": 2,
+   "v": 22,
+   "goal": [
+    210,
+    -1635
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 0,
+    "goalRoad": "h131994315_0",
+    "goalS": 64
+   },
+   "phase": "2:dropoff",
+   "held": "2:dropoff,1:pickup",
+   "zoneRoad": "h131994315_0",
+   "zoneD": 70,
+   "delivered": 41,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 961,
+   "road": "h131994315_0",
+   "s": 50,
+   "cls": 2,
+   "v": 30,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": null,
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1874,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 973,
+   "road": "h131994315_0",
+   "s": 63,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": null,
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1872,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 985,
+   "road": "h131994315_1",
+   "s": 64,
+   "cls": 2,
+   "v": 40,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": null,
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1888,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 997,
+   "road": "h1057788521_8",
+   "s": 12,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 21,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1849,
+   "delivered": 42,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 1009,
+   "road": "h1057788521_10",
+   "s": 14,
+   "cls": 1,
+   "v": 33,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 19,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1698,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1021,
+   "road": "h1113001004_0",
+   "s": 23,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 17,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1564,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1033,
+   "road": "h222077225_0",
+   "s": 10,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 15,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1401,
+   "delivered": 42,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 1046,
+   "road": "h222077225_0",
+   "s": 150,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 15,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1315,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1058,
+   "road": "h222077216_0",
+   "s": 101,
+   "cls": 1,
+   "v": 9,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 14,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1294,
+   "delivered": 42,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 1070,
+   "road": "h222077216_0",
+   "s": 115,
+   "cls": 1,
+   "v": 1,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 14,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1292,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1082,
+   "road": "h222077216_0",
+   "s": 126,
+   "cls": 1,
+   "v": 2,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 14,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1291,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1094,
+   "road": "h38714519_1",
+   "s": 127,
+   "cls": 1,
+   "v": 23,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 13,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1290,
+   "delivered": 42,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 1106,
+   "road": "h38714519_1",
+   "s": 19,
+   "cls": 1,
+   "v": 29,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 13,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1289,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1118,
+   "road": "h220332819_3",
+   "s": 34,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 11,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1172,
+   "delivered": 42,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 1130,
+   "road": "h220332819_2",
+   "s": 14,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 10,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 1041,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1142,
+   "road": "h220332819_0",
+   "s": 115,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 8,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 873,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1154,
+   "road": "h37037129_0",
+   "s": 81,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 7,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 707,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1166,
+   "road": "h219858934_0",
+   "s": 41,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 6,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 539,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1179,
+   "road": "h64742254_4",
+   "s": 79,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 4,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 373,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1191,
+   "road": "h64742254_3",
+   "s": 51,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 3,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 211,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1203,
+   "road": "h64742254_2",
+   "s": 20,
+   "cls": 1,
+   "v": 29,
+   "goal": [
+    716,
+    168
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 2,
+    "goalRoad": "h171582120_2",
+    "goalS": 24
+   },
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 77,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1215,
+   "road": "h171582120_2",
+   "s": 16,
+   "cls": 2,
+   "v": 3,
+   "goal": null,
+   "reached": true,
+   "plan": null,
+   "phase": "1:pickup",
+   "held": "1:pickup",
+   "zoneRoad": "h171582120_2",
+   "zoneD": 4,
+   "delivered": 42,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 1227,
+   "road": "h171582120_2",
+   "s": 114,
+   "cls": 2,
+   "v": 21,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 14,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 1097,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1239,
+   "road": "h1057493728_0",
+   "s": 53,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 11,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 1080,
+   "delivered": 42,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 1251,
+   "road": "h219858881_2",
+   "s": 71,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 10,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 1015,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1263,
+   "road": "h219858881_1",
+   "s": 32,
+   "cls": 1,
+   "v": 45,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 9,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 848,
+   "delivered": 42,
+   "turn": false,
+   "brake": 1
+  },
+  {
+   "t": 1275,
+   "road": "h219858881_0",
+   "s": 53,
+   "cls": 1,
+   "v": 42,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 8,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 733,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1287,
+   "road": "h219858889_1",
+   "s": 84,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 6,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 586,
+   "delivered": 42,
+   "turn": true,
+   "brake": 0
+  },
+  {
+   "t": 1299,
+   "road": "h219858889_0",
+   "s": 71,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 5,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 424,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1311,
+   "road": "h220971902_0",
+   "s": 36,
+   "cls": 1,
+   "v": 50,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 4,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 269,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1323,
+   "road": "h1131557872_6",
+   "s": 15,
+   "cls": 1,
+   "v": 26,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 3,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 151,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1336,
+   "road": "h1117511865_4",
+   "s": 45,
+   "cls": 1,
+   "v": 24,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 1,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 63,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1348,
+   "road": "h170096715_0",
+   "s": 88,
+   "cls": 2,
+   "v": 2,
+   "goal": [
+    855,
+    -829
+   ],
+   "reached": false,
+   "plan": {
+    "steps": 0,
+    "goalRoad": "h170096715_0",
+    "goalS": 71
+   },
+   "phase": "1:dropoff",
+   "held": "1:dropoff",
+   "zoneRoad": "h170096715_0",
+   "zoneD": 19,
+   "delivered": 42,
+   "turn": false,
+   "brake": 0
+  },
+  {
+   "t": 1360,
+   "road": "h170096715_0",
+   "s": 73,
+   "cls": 2,
+   "v": 0,
+   "goal": null,
+   "reached": false,
+   "plan": null,
+   "phase": null,
+   "held": "",
+   "zoneRoad": null,
+   "zoneD": null,
+   "delivered": 43,
+   "turn": false,
+   "brake": 0
+  }
+ ]
+}

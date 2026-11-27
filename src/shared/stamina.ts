@@ -51,7 +51,7 @@ export const PACE_ASSIST = [1, 1.08, 1.63, 2.24, 2.24] as const;
 export const PACE_SPEED = [0, 30, 40, 50, 56] as const;
 
 /** 車に当たった時に減る体力（体力の量に対する割合）【初期値】 */
-export const CAR_HIT = 0.05;
+export const CAR_HIT = 0.03;
 
 /** 食べ物（喫茶店）: 値段 (円) と戻る体力 (J)【初期値】 */
 export const FOODS = [

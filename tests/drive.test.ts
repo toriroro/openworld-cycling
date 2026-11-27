@@ -113,6 +113,16 @@ describe("車の走り（D7a）", () => {
     expect(bike.steps.some((s) => s.arm.road === "cyc")).toBe(true);
     expect(car.steps.some((s) => s.arm.road === "cyc")).toBe(false);
   });
+
+  it("行き先が自転車道のすぐ脇でも、車は車の道の上に行き先を置いて経路を引く（配達の草案 36.13）", () => {
+    const net = fork();
+    // 自転車道の真ん中のすぐ脇（車の道からは 50m ほど離れている）
+    const bike = planRoute(net, { road: "in", s: 10, dir: 1 }, 300, 2, "short", false)!;
+    const car = planRoute(net, { road: "in", s: 10, dir: 1 }, 300, 2, "short", true);
+    expect(bike.goal.road).toBe("cyc");
+    expect(car).not.toBeNull();
+    expect(car!.goal.road).not.toBe("cyc");
+  });
 });
 
 describe("止めて歩いて渡す（D7a）", () => {
@@ -132,6 +142,9 @@ describe("止めて歩いて渡す（D7a）", () => {
     const st = (drive: string, fleet: Record<string, number>) => sanitizeEconomy({ v: 1, day: 1, companies: [{ id: "p", name: "試し便", color: "#123456", depots: ["c"], staff: 0, cash: 0, trust: 1, price: 500, opened: 0, closed: null, profit: 0, negDays: 0, lowDays: 0, player: true, crew: [], fleet, drive }], player: { company: "p" } } as never);
     expect(st("kei", { kei: 1 })?.companies[0]?.drive).toBe("kei");
     expect(st("kei", {})?.companies[0]?.drive).toBeUndefined();
-    expect(st("truck", { truck: 1 })?.companies[0]?.drive).toBeUndefined();
+    // 2 トンにも乗れる（配達の草案 36.8 の 75）。持っていなければ乗っていない
+    expect(st("truck", { truck: 1 })?.companies[0]?.drive).toBe("truck");
+    expect(st("truck", {})?.companies[0]?.drive).toBeUndefined();
+    expect(st("t3", { t3: 1 })?.companies[0]?.drive).toBeUndefined();
   });
 });

@@ -1,0 +1,86 @@
+{
+  "ride": "van",
+  "minutes": 60,
+  "errors": [],
+  "start": {
+    "t": 13.833333333333188,
+    "money": 2000000,
+    "delivered": 40,
+    "onTime": 0,
+    "energy": 1,
+    "legs": 1,
+    "odo": 0,
+    "fuel": 35,
+    "carry": 4,
+    "holding": 0
+  },
+  "stuck": {
+    "state": {
+      "t": 1515.4500000054907,
+      "money": 2000000,
+      "delivered": 40,
+      "onTime": 0,
+      "energy": 1,
+      "legs": 1,
+      "odo": 17818.75944571179,
+      "fuel": 33.727231468171446,
+      "carry": 4,
+      "holding": 4
+    },
+    "goal": null
+  },
+  "end": {
+    "t": 1517.6583333388521,
+    "money": 2000000,
+    "delivered": 40,
+    "onTime": 0,
+    "energy": 1,
+    "legs": 1,
+    "odo": 17841.656611935225,
+    "fuel": 33.72559595629834,
+    "carry": 4,
+    "holding": 4
+  },
+  "accepted": [
+    {
+      "at": 0,
+      "no": 1,
+      "reward": 580,
+      "kind": "meal",
+      "km": 1.7
+    },
+    {
+      "at": 3,
+      "no": 2,
+      "reward": 590,
+      "kind": "meal",
+      "km": 1.7
+    },
+    {
+      "at": 5,
+      "no": 3,
+      "reward": 590,
+      "kind": "meal",
+      "km": 1.7
+    },
+    {
+      "at": 21,
+      "no": 4,
+      "reward": 410,
+      "kind": "meal",
+      "km": 0.8
+    }
+  ],
+  "summary": {
+    "hours": 0.42,
+    "delivered": 0,
+    "late": 0,
+    "earned": 0,
+    "perHour": 0,
+    "km": 17.8,
+    "fuelYen": 217,
+    "perHourAfterFuel": -519,
+    "energyUsed": null,
+    "wallMin": 4.21
+  }
+}

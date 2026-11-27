@@ -1,0 +1,323 @@
+{
+  "ride": "first",
+  "minutes": 60,
+  "errors": [],
+  "start": {
+    "t": 11.399999999999993,
+    "money": 1000,
+    "delivered": 0,
+    "onTime": 0,
+    "energy": 1,
+    "legs": 1,
+    "odo": 0,
+    "fuel": null,
+    "carry": 1,
+    "holding": 0,
+    "areas": 1,
+    "resting": false
+  },
+  "end": {
+    "t": 3611.749999989516,
+    "money": 10050,
+    "delivered": 14,
+    "onTime": 14,
+    "energy": 0.30066638888928005,
+    "legs": 1,
+    "odo": 34325.27674617938,
+    "fuel": null,
+    "carry": 1,
+    "holding": 1,
+    "areas": 5,
+    "resting": false
+  },
+  "accepted": [
+    {
+      "at": 0,
+      "no": 1,
+      "reward": 350,
+      "kind": "meal",
+      "km": 0.5,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 188,
+      "no": 9,
+      "reward": 350,
+      "kind": "meal",
+      "km": 0.5,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 340,
+      "no": 20,
+      "reward": 370,
+      "kind": "meal",
+      "km": 0.6,
+      "second": false,
+      "rows": 7
+    },
+    {
+      "at": 541,
+      "no": 33,
+      "reward": 520,
+      "kind": "meal",
+      "km": 1.4,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 843,
+      "no": 53,
+      "reward": 590,
+      "kind": "meal",
+      "km": 1.7,
+      "second": false,
+      "rows": 7
+    },
+    {
+      "at": 1097,
+      "no": 69,
+      "reward": 520,
+      "kind": "meal",
+      "km": 1.4,
+      "second": false,
+      "rows": 4
+    },
+    {
+      "at": 1540,
+      "no": 89,
+      "reward": 360,
+      "kind": "meal",
+      "km": 0.5,
+      "second": false,
+      "rows": 2
+    },
+    {
+      "at": 1693,
+      "no": 100,
+      "reward": 450,
+      "kind": "meal",
+      "km": 1,
+      "second": false,
+      "rows": 6
+    },
+    {
+      "at": 1861,
+      "no": 109,
+      "reward": 400,
+      "kind": "meal",
+      "km": 0.8,
+      "second": false,
+      "rows": 7
+    },
+    {
+      "at": 2013,
+      "no": 119,
+      "reward": 550,
+      "kind": "meal",
+      "km": 1.5,
+      "second": false,
+      "rows": 5
+    },
+    {
+      "at": 2437,
+      "no": 151,
+      "reward": 470,
+      "kind": "meal",
+      "km": 1.1,
+      "second": false,
+      "rows": 6
+    },
+    {
+      "at": 2631,
+      "no": 165,
+      "reward": 500,
+      "kind": "meal",
+      "km": 1.2,
+      "second": false,
+      "rows": 7
+    },
+    {
+      "at": 2821,
+      "no": 182,
+      "reward": 480,
+      "kind": "meal",
+      "km": 1.2,
+      "second": false,
+      "rows": 7
+    },
+    {
+      "at": 3111,
+      "no": 202,
+      "reward": 570,
+      "kind": "meal",
+      "km": 1.6,
+      "second": false,
+      "rows": 6
+    },
+    {
+      "at": 3406,
+      "no": 220,
+      "reward": 530,
+      "kind": "meal",
+      "km": 1.4,
+      "second": false,
+      "rows": 8
+    }
+  ],
+  "events": [
+    {
+      "at": 154,
+      "what": "届けた 1 件目",
+      "money": 1350
+    },
+    {
+      "at": 154,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 188,
+      "what": "地区 2",
+      "money": 2350
+    },
+    {
+      "at": 340,
+      "what": "届けた 2 件目",
+      "money": 2700
+    },
+    {
+      "at": 448,
+      "what": "届けた 3 件目",
+      "money": 3070
+    },
+    {
+      "at": 448,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 541,
+      "what": "地区 3",
+      "money": 4070
+    },
+    {
+      "at": 843,
+      "what": "届けた 4 件目",
+      "money": 4590
+    },
+    {
+      "at": 1097,
+      "what": "届けた 5 件目",
+      "money": 5180
+    },
+    {
+      "at": 1301,
+      "what": "届けた 6 件目",
+      "money": 5700
+    },
+    {
+      "at": 1301,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 1416,
+      "what": "食べる・飲む（gyudon 80m）",
+      "energy": 22
+    },
+    {
+      "at": 1457,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 1530,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 1533,
+      "what": "地区 4",
+      "money": 6220
+    },
+    {
+      "at": 1693,
+      "what": "届けた 7 件目",
+      "money": 6580
+    },
+    {
+      "at": 1861,
+      "what": "届けた 8 件目",
+      "money": 7030
+    },
+    {
+      "at": 2013,
+      "what": "届けた 9 件目",
+      "money": 7430
+    },
+    {
+      "at": 2262,
+      "what": "届けた 10 件目",
+      "money": 7980
+    },
+    {
+      "at": 2262,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 2339,
+      "what": "食べる・飲む（teishoku 174m）",
+      "energy": 21
+    },
+    {
+      "at": 2387,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 2437,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 2441,
+      "what": "地区 5",
+      "money": 8130
+    },
+    {
+      "at": 2631,
+      "what": "届けた 11 件目",
+      "money": 8600
+    },
+    {
+      "at": 2821,
+      "what": "届けた 12 件目",
+      "money": 9100
+    },
+    {
+      "at": 3111,
+      "what": "届けた 13 件目",
+      "money": 9580
+    },
+    {
+      "at": 3361,
+      "what": "届けた 14 件目",
+      "money": 10150
+    },
+    {
+      "at": 3361,
+      "what": "食べる・飲む（vending 73m）",
+      "energy": 23
+    }
+  ],
+  "summary": {
+    "hours": 1,
+    "delivered": 14,
+    "late": 0,
+    "second": 0,
+    "earned": 9050,
+    "perHour": 9049,
+    "km": 34.3,
+    "fuelYen": 0,
+    "perHourAfterFuel": 9049,
+    "energyEnd": 30,
+    "areas": 5,
+    "wallMin": 10.03
+  }
+}

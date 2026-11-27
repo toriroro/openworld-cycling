@@ -3,7 +3,7 @@
 // 便の結果は荷の番号と契約から決まるハッシュと、行き先の天候で決まり、閉じていた間もまとめて同じ結果になる。
 // 分岐に関わる計算は加減乗除と floor・min・max だけ（モック 4.2）。
 
-import { type Company, type Contract, type EconomyState, type FreightDay, kindOf, MONTH, ownCompany, runsOf, runsOfKind, TRUCK_KINDS, type TruckKind, VEHICLES, WEEK } from "./economy.ts";
+import { BALANCE, type Company, type Contract, type EconomyState, type FreightDay, kindOf, MONTH, ownCompany, runsOf, runsOfKind, TRUCK_KINDS, type TruckKind, VEHICLES, WEEK } from "./economy.ts";
 import { hash, hashString, hashUnit } from "./world/hash.ts";
 import { DAY_MS, weatherAt, worldDay } from "./world/weather.ts";
 
@@ -71,7 +71,7 @@ export interface FreightOffer {
 }
 
 /** 契約の数の上限（6.7・22.1 の 44）。個人は 0 */
-export const contractMax = (staff: number) => (kindOf(staff) === "large" ? 5 : kindOf(staff) === "mid" ? 2 : 0);
+export const contractMax = (staff: number) => BALANCE.contractMax[kindOf(staff) === "large" ? 2 : kindOf(staff) === "mid" ? 1 : 0];
 /** 1 往復にかかる時間 (ms。晴れ、積み・降ろしを含む) */
 export const cycleMs = (min: number) => 2 * min * 60_000 + 2 * LOAD_MS;
 /** 荷の出る間隔 (ms) */
@@ -81,7 +81,7 @@ export const contractEnd = (k: Contract) => k.t0 + k.total * periodOf(k);
 
 /** 便を始められるか（できなければ理由） */
 export function freightCheck(c: Company): string | null {
-  if (contractMax(c.staff) === 0) return `長距離の便は中堅（配達員 7 人）から。今 ${c.staff} 人`;
+  if (contractMax(c.staff) === 0) return `長距離の便は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人`;
   if ((c.contracts ?? []).length >= contractMax(c.staff)) return `契約の数が上限（${contractMax(c.staff)} 本）`;
   return null;
 }
@@ -130,7 +130,8 @@ export const truckFor = (tons: number): TruckKind | null => TRUCK_KINDS.find((v)
 
 /** 空いている（便に付けていない）トラックのうち、荷の量を積めるいちばん小さい段 */
 export function freeTruckFor(c: Company, tons: number): TruckKind | null {
-  return TRUCK_KINDS.find((v) => (VEHICLES[v].tons ?? 0) >= tons && (c.fleet?.[v] ?? 0) > runsOfKind(c, v)) ?? null;
+  // 自分で乗っている 2 トンは便に付けない（配達の草案 36.8 の 75）
+  return TRUCK_KINDS.find((v) => (VEHICLES[v].tons ?? 0) >= tons && (c.fleet?.[v] ?? 0) - (c.drive === v ? 1 : 0) > runsOfKind(c, v)) ?? null;
 }
 
 /** トラックを付けられるか（できなければ理由） */

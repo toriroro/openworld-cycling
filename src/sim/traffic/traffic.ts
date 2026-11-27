@@ -162,6 +162,9 @@ export interface TrafficOptions {
 export const TRAFFIC_STANDARD: TrafficOptions = { radius: 500, max: 150 };
 export const TRAFFIC_LIGHT: TrafficOptions = { radius: 320, max: 50 };
 
+/** 横切ってくるプレイヤーを、何秒先の位置まで見て止まるか【初期値】 */
+const CROSS_AHEAD = 1.5;
+
 export class Traffic {
   readonly vehicles: Vehicle[] = [];
   options: TrafficOptions = TRAFFIC_STANDARD;
@@ -592,12 +595,12 @@ export class Traffic {
     return Math.max(5, lim);
   }
 
-  /** 進む向きで前にいる相手と隙間。世界座標で見るので、道路をまたいでも働く */
+  /** 進む向きで前にいる相手と隙間。世界座標で見るので、道路をまたいでも働く。プレイヤーは CROSS_AHEAD 秒先の通り道でも見る */
   private leader(v: Vehicle, rider: Rider | null): { gap: number; speed: number; bike: boolean; id: number; lat: number; width: number; length: number; cross: boolean } {
     let best = { gap: Infinity, speed: 0, bike: false, id: 0, lat: 0, width: 0, length: 0, cross: false };
     const ignoreCross = this.t < v.ignoreCrossUntil;
     const look = 90;
-    const consider = (id: number, x: number, z: number, hx: number, hz: number, speed: number, len: number, wid: number, bike: boolean) => {
+    const consider = (id: number, x: number, z: number, hx: number, hz: number, speed: number, len: number, wid: number, bike: boolean, predict = false) => {
       const rx = x - v.x;
       const rz = z - v.z;
       const lon = rx * v.dx + rz * v.dz;
@@ -606,14 +609,21 @@ export class Traffic {
       const same = hx * v.dx + hz * v.dz;
       if (same <= 0.3 && ignoreCross && !bike) return;
       const margin = same > 0.3 ? 0.3 : 0.12;
-      if (Math.abs(lat) > (v.width + wid) / 2 + margin) return;
+      if (Math.abs(lat) > (v.width + wid) / 2 + margin) {
+        // プレイヤーが横切ってくる時は、CROSS_AHEAD 秒先に通り道へ入るなら前の相手として見る（交差点で横から当たっていた。配達の草案 36.12）
+        if (!predict || Math.abs(same) > 0.7 || lon > 30) return;
+        const ahead = CROSS_AHEAD * speed;
+        const lat2 = lat + (-hx * v.dz + hz * v.dx) * ahead;
+        const reach = (v.width + wid) / 2 + 0.6;
+        if (Math.sign(lat2) === Math.sign(lat) && Math.abs(lat2) > reach) return;
+      }
       // 追い越し中の相手は、横に十分離れたら前の相手として見ない
       const gap = lon - (v.length + len) / 2;
       const sp = same > 0.3 ? speed * same : 0;
       if (gap < best.gap) best = { gap, speed: sp, bike, id, lat, width: wid, length: len, cross: same <= 0.3 };
     };
     for (const o of this.vehicles) if (o !== v) consider(o.id, o.x, o.z, o.dx, o.dz, o.speed, o.length, o.width, o.type === "courier");
-    if (rider) consider(-1, rider.x, rider.z, rider.dx, rider.dz, rider.speed, rider.car?.length ?? BIKE_LENGTH, rider.car?.width ?? BIKE_WIDTH, !rider.car);
+    if (rider) consider(-1, rider.x, rider.z, rider.dx, rider.dz, rider.speed, rider.car?.length ?? BIKE_LENGTH, rider.car?.width ?? BIKE_WIDTH, !rider.car, true);
     return best;
   }
 

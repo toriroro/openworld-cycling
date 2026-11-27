@@ -26,13 +26,13 @@ export class OrderFeed {
 
   /**
    * time まで進める: 期限の過ぎた物を消し、届く頃なら make（注文の番号を渡す）で 1 件足す。
-   * 足した物を返す。make が null なら作れなかったとして、次の間隔を置く
+   * 足した物を返す。make が null なら作れなかったとして、次の間隔を置く。gapFactor は間隔に掛ける倍率（開いた地区が少ない間は長い。36.7）
    */
-  tick(time: number, nextNo: () => number, make: (no: number) => DeliveryOrder | null): FeedItem | null {
+  tick(time: number, nextNo: () => number, make: (no: number) => DeliveryOrder | null, gapFactor = 1): FeedItem | null {
     this.items = this.items.filter((x) => x.until > time);
     if (time < this.nextAt) return null;
     const no = nextNo();
-    this.nextAt = time + pick(FEED_GAP, no, 0xfe1);
+    this.nextAt = time + pick(FEED_GAP, no, 0xfe1) * gapFactor;
     if (this.items.length >= FEED_MAX) return null;
     const order = make(no);
     if (!order) return null;

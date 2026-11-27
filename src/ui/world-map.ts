@@ -70,6 +70,8 @@ export interface GameMapLayer {
   route?: () => number[] | null;
   /** 縄張り: 丁目ごとに持ち主の業者の色を塗った画像と、それが覆う世界の範囲（配達の草案 18 章） */
   territory?: () => { image: CanvasImageSource; x0: number; z0: number; x1: number; z1: number } | null;
+  /** まだ開いていない地区を薄く塗った画像（灰: まだ開けない、黄: 寄れば開く。配達の草案 36.7） */
+  areaShade?: () => { image: CanvasImageSource; x0: number; z0: number; x1: number; z1: number } | null;
   /** 業者の営業所 */
   depots?: () => { x: number; z: number; color: string; company: string }[];
   /** 縄張りの凡例（商圏の広い順） */
@@ -601,6 +603,17 @@ export class WorldMap {
       ctx.globalAlpha = 0.42;
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(terr.image, ax, ay, (terr.x1 - terr.x0) / this.mpp, (terr.z1 - terr.z0) / this.mpp);
+      ctx.restore();
+    }
+
+    // まだ開いていない地区（配達の草案 36.7）
+    const shade = this.opts.game?.areaShade?.();
+    if (shade) {
+      const [ax, ay] = [(shade.x0 - v.x0) / this.mpp, (shade.z0 - v.z0) / this.mpp];
+      ctx.save();
+      ctx.globalAlpha = 0.38;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(shade.image, ax, ay, (shade.x1 - shade.x0) / this.mpp, (shade.z1 - shade.z0) / this.mpp);
       ctx.restore();
     }
 

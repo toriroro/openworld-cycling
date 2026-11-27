@@ -22,10 +22,11 @@ export interface RoutePlan {
  * (x, z) に最も近い道路上の点。skipIslands で、道路網の一番大きなつながりに入らない道路（Road.island）を除く
  * （その上に行き先を置くと、つながっていないので経路が無い）
  */
-export function nearestOnNetwork(net: RoadNetwork, x: number, z: number, skipIslands = false): { road: string; s: number; d: number } | null {
+export function nearestOnNetwork(net: RoadNetwork, x: number, z: number, skipIslands = false, skipCycleway = false): { road: string; s: number; d: number } | null {
   let best: { road: string; s: number; d: number } | null = null;
   for (const r of net.roads.values()) {
     if (skipIslands && r.island) continue;
+    if (skipCycleway && r.kind === "cycleway") continue;
     const n = r.points.length / 3;
     const ds = r.length / (n - 1);
     for (let i = 0; i < n; i += 4) {
@@ -116,7 +117,8 @@ const GOAL_EPS = 0.5;
 /** 今の位置から行き先までの経路。行けなければ null */
 export function planRoute(net: RoadNetwork, from: RoadPosition, goalX: number, goalZ: number, style: RouteStyle = "short", noCycleway = false): RoutePlan | null {
   // 今いる道路が切れ端の上でなければ、行き先も切れ端の上に置かない
-  const goal = nearestOnNetwork(net, goalX, goalZ, !net.roads.get(from.road)?.island);
+  // 車は自転車道の上に行き先を置かない（川沿いの自転車道の上の行き先へは経路が無く、行き先なしで町の外まで走り続けていた。配達の草案 36.13）
+  const goal = nearestOnNetwork(net, goalX, goalZ, !net.roads.get(from.road)?.island, noCycleway);
   if (!goal) return null;
   // 頂点: 接続点と、そこへ来た道路・向き（来た道をそのまま戻る経路を作らないため）。始点は "@start"、終点は "@goal"
   const dist = new Map<string, number>();

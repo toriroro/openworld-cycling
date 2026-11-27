@@ -1,0 +1,451 @@
+{
+  "ride": "career",
+  "minutes": 240,
+  "errors": [],
+  "start": {
+    "driving": null,
+    "own": false,
+    "wallet": 1000,
+    "gear": "bag",
+    "ownCar": false,
+    "t": 7.233333333333483,
+    "money": 1000,
+    "delivered": 0,
+    "onTime": 0,
+    "energy": 1,
+    "legs": 1,
+    "odo": 0,
+    "fuel": null,
+    "carry": 1,
+    "holding": 0,
+    "areas": 1,
+    "resting": false
+  },
+  "stuck": {
+    "state": {
+      "driving": null,
+      "own": false,
+      "wallet": 5620,
+      "gear": "carrier",
+      "ownCar": false,
+      "t": 7179.041666604272,
+      "money": 5620,
+      "delivered": 19,
+      "onTime": 18,
+      "energy": 0.030756458332548614,
+      "legs": 1,
+      "odo": 64439.976264736404,
+      "fuel": null,
+      "carry": 2,
+      "holding": 2,
+      "areas": 6,
+      "resting": false
+    },
+    "goal": null
+  },
+  "end": {
+    "driving": null,
+    "own": false,
+    "wallet": 5620,
+    "gear": "carrier",
+    "ownCar": false,
+    "t": 7180.341666604253,
+    "money": 5620,
+    "delivered": 19,
+    "onTime": 18,
+    "energy": 0.030572291665882264,
+    "legs": 1,
+    "odo": 64453.8044166959,
+    "fuel": null,
+    "carry": 2,
+    "holding": 2,
+    "areas": 6,
+    "resting": false
+  },
+  "accepted": [
+    {
+      "at": 0,
+      "no": 1,
+      "reward": 370,
+      "kind": "meal",
+      "km": 0.6,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 553,
+      "no": 12,
+      "reward": 410,
+      "kind": "meal",
+      "km": 0.8,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 799,
+      "no": 25,
+      "reward": 350,
+      "kind": "meal",
+      "km": 0.5,
+      "second": false,
+      "rows": 6
+    },
+    {
+      "at": 910,
+      "no": 35,
+      "reward": 340,
+      "kind": "meal",
+      "km": 0.5,
+      "second": false,
+      "rows": 8
+    },
+    {
+      "at": 1245,
+      "no": 51,
+      "reward": 450,
+      "kind": "meal",
+      "km": 1,
+      "second": false,
+      "rows": 2
+    },
+    {
+      "at": 1509,
+      "no": 69,
+      "reward": 410,
+      "kind": "meal",
+      "km": 0.8,
+      "second": false,
+      "rows": 5
+    },
+    {
+      "at": 2054,
+      "no": 106,
+      "reward": 420,
+      "kind": "meal",
+      "km": 0.8,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 2291,
+      "no": 118,
+      "reward": 440,
+      "kind": "meal",
+      "km": 1,
+      "second": false,
+      "rows": 7
+    },
+    {
+      "at": 2552,
+      "no": 140,
+      "reward": 460,
+      "kind": "meal",
+      "km": 1.1,
+      "second": false,
+      "rows": 5
+    },
+    {
+      "at": 2875,
+      "no": 160,
+      "reward": 380,
+      "kind": "meal",
+      "km": 0.6,
+      "second": false,
+      "rows": 7
+    },
+    {
+      "at": 2984,
+      "no": 169,
+      "reward": 350,
+      "kind": "meal",
+      "km": 0.5,
+      "second": false,
+      "rows": 6
+    },
+    {
+      "at": 2987,
+      "no": 172,
+      "reward": 400,
+      "kind": "meal",
+      "km": 0.8,
+      "second": true,
+      "rows": 7
+    },
+    {
+      "at": 3182,
+      "no": 184,
+      "reward": 430,
+      "kind": "meal",
+      "km": 0.9,
+      "second": true,
+      "rows": 6
+    },
+    {
+      "at": 3369,
+      "no": 195,
+      "reward": 490,
+      "kind": "meal",
+      "km": 1.2,
+      "second": true,
+      "rows": 4
+    },
+    {
+      "at": 3463,
+      "no": 204,
+      "reward": 410,
+      "kind": "meal",
+      "km": 0.8,
+      "second": true,
+      "rows": 6
+    },
+    {
+      "at": 3718,
+      "no": 222,
+      "reward": 380,
+      "kind": "meal",
+      "km": 0.7,
+      "second": true,
+      "rows": 8
+    },
+    {
+      "at": 3896,
+      "no": 238,
+      "reward": 420,
+      "kind": "meal",
+      "km": 0.9,
+      "second": true,
+      "rows": 7
+    },
+    {
+      "at": 5185,
+      "no": 316,
+      "reward": 460,
+      "kind": "meal",
+      "km": 1,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 5195,
+      "no": 317,
+      "reward": 600,
+      "kind": "meal",
+      "km": 1.7,
+      "second": true,
+      "rows": 1
+    },
+    {
+      "at": 5644,
+      "no": 351,
+      "reward": 370,
+      "kind": "meal",
+      "km": 0.6,
+      "second": true,
+      "rows": 7
+    },
+    {
+      "at": 5671,
+      "no": 353,
+      "reward": 450,
+      "kind": "meal",
+      "km": 1,
+      "second": true,
+      "rows": 8
+    }
+  ],
+  "events": [
+    {
+      "at": 178,
+      "what": "届けた 1 件目",
+      "money": 1370
+    },
+    {
+      "at": 178,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 294,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 295,
+      "what": "地区 2",
+      "money": 2370
+    },
+    {
+      "at": 799,
+      "what": "届けた 2 件目",
+      "money": 2780
+    },
+    {
+      "at": 910,
+      "what": "届けた 3 件目",
+      "money": 3130
+    },
+    {
+      "at": 1113,
+      "what": "届けた 4 件目",
+      "money": 3470
+    },
+    {
+      "at": 1113,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 1232,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 1235,
+      "what": "地区 3",
+      "money": 4470
+    },
+    {
+      "at": 1509,
+      "what": "届けた 5 件目",
+      "money": 4920
+    },
+    {
+      "at": 1769,
+      "what": "届けた 6 件目",
+      "money": 5330
+    },
+    {
+      "at": 1769,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 2051,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 2054,
+      "what": "地区 4",
+      "money": 6330
+    },
+    {
+      "at": 2291,
+      "what": "届けた 7 件目",
+      "money": 6750
+    },
+    {
+      "at": 2552,
+      "what": "届けた 8 件目",
+      "money": 7190
+    },
+    {
+      "at": 2875,
+      "what": "届けた 9 件目",
+      "money": 7650
+    },
+    {
+      "at": 2984,
+      "what": "届けた 10 件目",
+      "money": 8030
+    },
+    {
+      "at": 2984,
+      "what": "リアキャリア",
+      "money": 8030
+    },
+    {
+      "at": 3182,
+      "what": "届けた 11 件目",
+      "money": 380
+    },
+    {
+      "at": 3369,
+      "what": "届けた 12 件目",
+      "money": 780
+    },
+    {
+      "at": 3463,
+      "what": "届けた 13 件目",
+      "money": 1210
+    },
+    {
+      "at": 3718,
+      "what": "届けた 14 件目",
+      "money": 1620
+    },
+    {
+      "at": 3896,
+      "what": "届けた 15 件目",
+      "money": 2000
+    },
+    {
+      "at": 4200,
+      "what": "届けた 16 件目",
+      "money": 2420
+    },
+    {
+      "at": 4412,
+      "what": "届けた 17 件目",
+      "money": 2760
+    },
+    {
+      "at": 4412,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 4415,
+      "what": "食べる・飲む（vending 217m）",
+      "energy": 18
+    },
+    {
+      "at": 4574,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 4939,
+      "what": "地区 5",
+      "money": 3660
+    },
+    {
+      "at": 4939,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 5081,
+      "what": "食べる・飲む（vending 14m）",
+      "energy": 25
+    },
+    {
+      "at": 5103,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 5182,
+      "what": "地区の寄る所へ"
+    },
+    {
+      "at": 5185,
+      "what": "地区 6",
+      "money": 4560
+    },
+    {
+      "at": 5644,
+      "what": "届けた 18 件目",
+      "money": 5160
+    },
+    {
+      "at": 5671,
+      "what": "届けた 19 件目",
+      "money": 5620
+    }
+  ],
+  "summary": {
+    "hours": 1.99,
+    "delivered": 19,
+    "late": 1,
+    "second": 9,
+    "earned": 4620,
+    "perHour": 2319,
+    "km": 64.5,
+    "fuelYen": 0,
+    "perHourAfterFuel": 2319,
+    "energyEnd": 3,
+    "areas": 6,
+    "wallMin": 19.94
+  }
+}

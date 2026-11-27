@@ -1,0 +1,155 @@
+{
+  "ride": "bag",
+  "minutes": 60,
+  "errors": [],
+  "start": {
+    "t": 12.016666666666625,
+    "money": 1000,
+    "delivered": 0,
+    "onTime": 0,
+    "energy": 0.9999858333333326,
+    "legs": 1,
+    "odo": 0.02375014816066932,
+    "fuel": null,
+    "carry": 1,
+    "holding": 0
+  },
+  "end": {
+    "t": 3612.224999989509,
+    "money": 8300,
+    "delivered": 15,
+    "onTime": 15,
+    "energy": 0,
+    "legs": 1,
+    "odo": 31969.20255733852,
+    "fuel": null,
+    "carry": 1,
+    "holding": 1
+  },
+  "accepted": [
+    {
+      "at": 0,
+      "no": 1,
+      "reward": 570,
+      "kind": "meal",
+      "km": 1.6
+    },
+    {
+      "at": 269,
+      "no": 23,
+      "reward": 530,
+      "kind": "meal",
+      "km": 1.4
+    },
+    {
+      "at": 477,
+      "no": 44,
+      "reward": 490,
+      "kind": "meal",
+      "km": 1.2
+    },
+    {
+      "at": 741,
+      "no": 68,
+      "reward": 500,
+      "kind": "meal",
+      "km": 1.3
+    },
+    {
+      "at": 954,
+      "no": 81,
+      "reward": 580,
+      "kind": "meal",
+      "km": 1.7
+    },
+    {
+      "at": 1170,
+      "no": 100,
+      "reward": 570,
+      "kind": "meal",
+      "km": 1.6
+    },
+    {
+      "at": 1408,
+      "no": 121,
+      "reward": 540,
+      "kind": "meal",
+      "km": 1.5
+    },
+    {
+      "at": 1657,
+      "no": 146,
+      "reward": 400,
+      "kind": "meal",
+      "km": 0.7
+    },
+    {
+      "at": 1812,
+      "no": 157,
+      "reward": 530,
+      "kind": "meal",
+      "km": 1.4
+    },
+    {
+      "at": 2065,
+      "no": 180,
+      "reward": 390,
+      "kind": "meal",
+      "km": 0.7
+    },
+    {
+      "at": 2248,
+      "no": 194,
+      "reward": 370,
+      "kind": "meal",
+      "km": 0.6
+    },
+    {
+      "at": 2408,
+      "no": 209,
+      "reward": 480,
+      "kind": "meal",
+      "km": 1.2
+    },
+    {
+      "at": 2667,
+      "no": 231,
+      "reward": 550,
+      "kind": "meal",
+      "km": 1.5
+    },
+    {
+      "at": 3080,
+      "no": 262,
+      "reward": 440,
+      "kind": "meal",
+      "km": 1
+    },
+    {
+      "at": 3321,
+      "no": 291,
+      "reward": 360,
+      "kind": "meal",
+      "km": 0.5
+    },
+    {
+      "at": 3523,
+      "no": 306,
+      "reward": 540,
+      "kind": "meal",
+      "km": 1.4
+    }
+  ],
+  "summary": {
+    "hours": 1,
+    "delivered": 15,
+    "late": 0,
+    "earned": 7300,
+    "perHour": 7300,
+    "km": 32,
+    "fuelYen": 0,
+    "perHourAfterFuel": 7300,
+    "energyUsed": 100,
+    "wallMin": 10.04
+  }
+}
