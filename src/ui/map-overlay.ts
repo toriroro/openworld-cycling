@@ -72,7 +72,7 @@ export class MapOverlay {
   open(x: number, z: number, layer: GameMapLayer) {
     if (this.map) return;
     this.root.classList.remove("hidden");
-    this.map = new WorldMap(this.canvas, { seed: this.seed, world: this.world?.id === "hokkaido" ? "hokkaido" : undefined, x, z, mpp: this.mpp, game: layer });
+    this.map = new WorldMap(this.canvas, { seed: this.seed, world: this.world?.local ? "hokkaido" : undefined, base: this.world?.local ? this.world.base : undefined, x, z, mpp: this.mpp, game: layer });
   }
 
   close() {

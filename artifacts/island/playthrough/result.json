@@ -1,0 +1,62 @@
+{
+  "errors": [],
+  "A": {
+    "deliveries": [
+      {
+        "wait": 4,
+        "ride": 83,
+        "reward": 320,
+        "late": false,
+        "km": 0.7,
+        "energyUsed": 1,
+        "offer": "meal / 受け取り ラーメン（北1西2） / 届け先 南2条東1丁目 / 320 円"
+      },
+      {
+        "wait": 0,
+        "ride": 85,
+        "reward": 310,
+        "late": false,
+        "km": 0.8,
+        "energyUsed": 1.1,
+        "offer": "meal / 受け取り ラーメン（北1西2） / 届け先 北1条東2丁目 / 310 円"
+      },
+      {
+        "wait": 0,
+        "ride": 100,
+        "reward": 330,
+        "late": false,
+        "km": 1,
+        "energyUsed": 1.2,
+        "offer": "meal / 受け取り 定食 まんぷく亭（南1東1） / 届け先 南2条西3丁目 / 330 円"
+      },
+      {
+        "wait": 0,
+        "ride": 82,
+        "reward": 330,
+        "late": false,
+        "km": 0.8,
+        "energyUsed": 1,
+        "offer": "meal / 受け取り 焼肉（南1西3） / 届け先 北1条東1丁目 / 330 円"
+      }
+    ],
+    "meals": [],
+    "stops": [],
+    "summary": {
+      "n": 4,
+      "hours": 0.1,
+      "net": 1290,
+      "perHour": 13050,
+      "avgReward": 323,
+      "avgRideMin": 1.5,
+      "avgWaitS": 1,
+      "late": 0,
+      "km": 3.4,
+      "foodSpent": 0,
+      "toOpen": {
+        "deliveries": 90,
+        "hours": 2.2
+      }
+    },
+    "wallMin": 0.99
+  }
+}

@@ -1,5 +1,5 @@
 // 入口。起動画面から走るゲームを始める。
-// 世界: ?world=hokkaido|generated（省くと最後に選んだ世界。北海道の草案 2.1）。
+// 世界: ?world=hokkaido|generated|island（省くと最後に選んだ世界。北海道の草案 2.1。island は初期の島、島の草案）。
 // 開発・検証用: ?mode=m2（M2 の道路に沿って進むカメラ）、?notitle=1（起動画面を出さない）、?fresh=1（保存を使わない）、?x=&z=（場所を指定）、?time=&weather=（時刻・天候を決める）。
 // 計測の表示: ?perf=1（フレーム時間・三角形・描画命令。スマホの実機で読むため）。
 // 計測・検証用の窓口 window.__dev は、開発サーバー・?dev=1・自動操作のブラウザ（navigator.webdriver）の時だけ置く。
@@ -15,7 +15,7 @@ import { groundProbe, rayCheck } from "./render/raycheck.ts";
 import { type Quality, WorldView } from "./render/world-view.ts";
 import { WORLD_SEED } from "./shared/world/constants.ts";
 import { RoadClient } from "./workers/road-client.ts";
-import { generatedWorld, hokkaidoWorld, PLAY_KEY, type PlayMode, WORLD_KEY, type WorldChoice, type WorldId } from "./world-choice.ts";
+import { generatedWorld, hokkaidoWorld, islandWorld, PLAY_KEY, type PlayMode, WORLD_KEY, type WorldChoice, type WorldId } from "./world-choice.ts";
 
 const q = new URLSearchParams(location.search);
 const num = (k: string, d: number) => (q.has(k) ? Number(q.get(k)) : d);
@@ -29,7 +29,15 @@ let playMode: PlayMode = qp === "delivery" || qp === "cycling" ? qp : storedPlay
 async function chooseWorld(): Promise<WorldChoice> {
   const qw = q.get("world");
   // 配達は北海道の世界だけ。?world=generated を指定した時はサイクリングにする
-  const id = qw === "hokkaido" || qw === "generated" ? qw : playMode === "delivery" ? "hokkaido" : await platform.storage.load(WORLD_KEY);
+  const id = qw === "hokkaido" || qw === "generated" || qw === "island" ? qw : playMode === "delivery" ? "hokkaido" : await platform.storage.load(WORLD_KEY);
+  // 初期の島（島の草案。I-a の試作の間は ?world=island の時だけ）
+  if (id === "island") {
+    try {
+      return await islandWorld(seed);
+    } catch (e) {
+      console.error("島を読めない（npx tsx scripts/hokkaido/build.ts island）", e);
+    }
+  }
   if (id === "hokkaido") {
     try {
       return await hokkaidoWorld(seed);
@@ -62,7 +70,7 @@ function reloadClean() {
 }
 
 const world = await chooseWorld();
-if (world.id !== "hokkaido") playMode = "cycling";
+if (!world.delivery) playMode = "cycling";
 const startX = num("x", world.origin.x);
 const startZ = num("z", world.origin.z);
 

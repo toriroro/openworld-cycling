@@ -289,8 +289,8 @@ export class TerrainStreamer {
       districts: t.level < 2 && this.towns ? this.towns.surfacesIn(this.tileRect(t, step)) : null,
       vegDetail: t.level === 0 ? 2 : t.level === 1 ? 1 : 0,
       vegDensity: this.vegDensity,
-      waterSheet: this.world?.id === "hokkaido",
-      townBlend: this.world?.id === "hokkaido",
+      waterSheet: !!this.world?.local,
+      townBlend: !!this.world?.local,
     };
   }
 

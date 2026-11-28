@@ -49,7 +49,7 @@ import { readActivityFile } from "./shared/activity-file.ts";
 import { AdventurePanel, type PreviewRow } from "./ui/adventure-panel.ts";
 import { JOURNEY_MAX_S, JourneySim } from "./sim/journey.ts";
 import { JourneyPanel } from "./ui/journey-panel.ts";
-import { AddressBook, type AddressPoint, D0_STREET_BOX, parseAddressName, shortAddress } from "./shared/world/address.ts";
+import { AddressBook, type AddressPoint, parseAddressName, shortAddress } from "./shared/world/address.ts";
 import type { Junction } from "./shared/world/types.ts";
 import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, REGULAR_AFTER, sameWay } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
@@ -69,8 +69,6 @@ import type { HandoffKind, HandoffMark } from "./render/handoff-marks.ts";
 import type { AddressSign } from "./render/address-signs.ts";
 import { junctionCorners, junctionShape } from "./sim/junction-shape.ts";
 import { hash } from "./shared/world/hash.ts";
-import { project } from "./shared/geo/projection.ts";
-import { HOKKAIDO_BASE } from "./shared/world/hokkaido.ts";
 import type { PlayMode } from "./world-choice.ts";
 import { autoItem, type FoodKind, isFood, type RestItem, restBlock, REST_MENU, type RestStop, restStopAt, restStopsNear, REST_STOP_RANGE } from "./shared/rest-stops.ts";
 import { type CardEntry, fmtSeconds, RestCard } from "./ui/rest-card.ts";
@@ -420,8 +418,8 @@ export class Game {
     opts: { resume?: boolean; title?: boolean; dev?: boolean; mode?: PlayMode } = {},
   ) {
     this.anchor = { ...start };
-    // 配達は北海道の世界だけ（配達の草案 28 章）
-    this.mode = opts.mode === "delivery" && view.world.id === "hokkaido" ? "delivery" : "cycling";
+    // 配達は配達の範囲のある世界だけ（札幌・初期の島。配達の草案 28 章、島の草案）
+    this.mode = opts.mode === "delivery" && view.world.delivery ? "delivery" : "cycling";
     this.title = new TitleScreen(view.world, this.mode);
     this.help = new ControlsHelp(this.mode);
     // 出典（北海道の世界は走っている間も見える所に出す。北海道の草案 3.1・3.2）
@@ -1433,9 +1431,12 @@ export class Game {
   // ---- 配達（配達の草案 13 章、D0） ----
 
   private setupDelivery() {
-    const a = project(D0_STREET_BOX.north, D0_STREET_BOX.west);
-    const b = project(D0_STREET_BOX.south, D0_STREET_BOX.east);
-    void fetch(`${HOKKAIDO_BASE}addresses.json`)
+    // 配達の範囲と住所は世界ごと（札幌は D0 の範囲、島は島の草案 4 章）
+    // 配達の遊び方は配達の範囲のある世界だけ（constructor の mode）
+    const place = this.view.world.delivery ?? { box: { x0: 0, z0: 0, x1: 0, z1: 0 }, home: "", text: "" };
+    const a = { x: place.box.x0, z: place.box.z0 };
+    const b = { x: place.box.x1, z: place.box.z1 };
+    void fetch(`${this.view.world.base}addresses.json`)
       .then((r) => (r.ok ? (r.json() as Promise<AddressPoint[]>) : null))
       .then((list) => {
         if (!list) return;
@@ -1519,7 +1520,7 @@ export class Game {
     });
     this.deliveryPanel.onMove = () => {
       this.deliveryPanel.hide();
-      const p = this.addresses?.byName.get("大通西4丁目");
+      const p = this.addresses?.byName.get(this.view.world.delivery?.home ?? "");
       if (p) this.teleport(p.x, p.z);
     };
     this.hud.addButton("配達", () => {
@@ -2069,7 +2070,7 @@ export class Game {
   private buildMarket(list: AddressPoint[], a: { x: number; z: number }, b: { x: number; z: number }) {
     const book = this.addresses;
     if (!book) return;
-    const center = book.byName.get("大通西4丁目") ?? { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 };
+    const center = book.byName.get(this.view.world.delivery?.home ?? "") ?? { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 };
     const arena = new Arena(list, { x0: a.x, z0: a.z, x1: b.x, z1: b.z }, center, (x, z) => book.at(x, z), this.roads.seed);
     this.market = new Market(arena, this.roads.seed, this.worldToday(), this.economySaved, this.nowMs());
     this.checkClosed();
@@ -2174,7 +2175,7 @@ export class Game {
   openCompany(tab?: CompanyTab) {
     const m = this.market;
     if (!m) {
-      this.deliveryPanel.showOutside("大通の周り 約 4km 四方（北14条〜南16条、西20丁目〜東13丁目あたり）");
+      this.deliveryPanel.showOutside(this.view.world.delivery?.text ?? "");
       return;
     }
     m.update(this.worldToday(), this.nowMs());
@@ -2200,7 +2201,7 @@ export class Game {
   openRanking() {
     const m = this.market;
     if (!m) {
-      this.deliveryPanel.showOutside("大通の周り 約 4km 四方（北14条〜南16条、西20丁目〜東13丁目あたり）");
+      this.deliveryPanel.showOutside(this.view.world.delivery?.text ?? "");
       return;
     }
     m.update(this.worldToday());
@@ -2228,7 +2229,7 @@ export class Game {
     }
     // 持っている注文が無ければ、配達アプリを開く（範囲の外ならそう出す）
     const p = this.ride?.road ? this.ride.pose() : this.anchor;
-    if (!this.inDeliveryArea(p.x, p.z)) this.deliveryPanel.showOutside("大通の周り 約 4km 四方（北14条〜南16条、西20丁目〜東13丁目あたり）");
+    if (!this.inDeliveryArea(p.x, p.z)) this.deliveryPanel.showOutside(this.view.world.delivery?.text ?? "");
     else this.phone.setOpen(true, false);
   }
 

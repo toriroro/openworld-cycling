@@ -3,9 +3,23 @@
 import { SAVE_KEY } from "./shared/save.ts";
 import { GENERATOR_VERSION, ORIGIN } from "./shared/world/constants.ts";
 import { HOKKAIDO_BASE, HOKKAIDO_GENERATOR, type HokkaidoWorld } from "./shared/world/hokkaido.ts";
+import { ISLAND_BASE, ISLAND_DELIVERY_BOX, ISLAND_DELIVERY_TEXT, ISLAND_GENERATOR, ISLAND_HOME, ISLAND_ORIGIN } from "./shared/world/island.ts";
+import { D0_STREET_BOX } from "./shared/world/address.ts";
+import { project } from "./shared/geo/projection.ts";
 import { loadHokkaidoWorld } from "./workers/hokkaido-load.ts";
 
-export type WorldId = "generated" | "hokkaido";
+/** island = 初期の島（島の草案）。変換データの形は北海道の世界と同じで、同じ読み込み・描画を使う */
+export type WorldId = "generated" | "hokkaido" | "island";
+
+/** 配達の範囲（世界ごと。配達の草案 13 章・島の草案 4 章） */
+export interface DeliveryPlace {
+  /** 範囲（世界座標） */
+  box: { x0: number; z0: number; x1: number; z1: number };
+  /** 範囲へ移る時の行き先の丁目 */
+  home: string;
+  /** 範囲の外にいる時に出す、範囲の説明 */
+  text: string;
+}
 
 /**
  * 遊び方（配達の草案 28 章）: 配達（北海道の世界だけ）とサイクリング（どちらの世界でも）。
@@ -36,15 +50,20 @@ export interface WorldChoice {
   local: HokkaidoWorld | null;
   /** 出典（画面に出す。北海道の草案 3.1・3.2） */
   attribution: { text: string; url: string }[];
+  /** 配達のできる世界なら、その範囲 */
+  delivery: DeliveryPlace | null;
 }
 
-export const WORLD_LABELS: Record<WorldId, string> = { generated: "生成の世界", hokkaido: "北海道（札幌）" };
+export const WORLD_LABELS: Record<WorldId, string> = { generated: "生成の世界", hokkaido: "北海道（札幌）", island: "島" };
 
 /** 世界ごとの保存の鍵（アカウントでログインしている時は、後ろに account.ts の scopeSuffix を付ける） */
-export const SAVE_KEYS: Record<WorldId, string> = { generated: SAVE_KEY, hokkaido: `${SAVE_KEY}-hokkaido` };
+export const SAVE_KEYS: Record<WorldId, string> = { generated: SAVE_KEY, hokkaido: `${SAVE_KEY}-hokkaido`, island: `${SAVE_KEY}-island` };
+
+/** 変換データを読む世界（北海道・島）か */
+export const isMapWorld = (w: WorldChoice | undefined | null): boolean => !!w?.local;
 
 export function generatedWorld(seed: number): WorldChoice {
-  return { id: "generated", seed, base: "", saveKey: SAVE_KEYS.generated, origin: { x: ORIGIN.x, z: ORIGIN.z }, generator: GENERATOR_VERSION, label: WORLD_LABELS.generated, local: null, attribution: [] };
+  return { id: "generated", seed, base: "", saveKey: SAVE_KEYS.generated, origin: { x: ORIGIN.x, z: ORIGIN.z }, generator: GENERATOR_VERSION, label: WORLD_LABELS.generated, local: null, attribution: [], delivery: null };
 }
 
 /** 北海道の世界（変換データを読む。読めなければ例外） */
@@ -67,10 +86,33 @@ export async function hokkaidoWorld(seed: number, base = HOKKAIDO_BASE): Promise
       { text: "標高 国土地理院 標高タイルを加工して作成", url: "https://maps.gsi.go.jp/development/ichiran.html" },
       { text: "建物 3D都市モデル（Project PLATEAU）札幌市／国土交通省（CC BY 4.0）を加工して作成", url: "https://www.geospatial.jp/ckan/dataset/plateau-01100-sapporo-shi-2020" },
     ],
+    delivery: (() => {
+      const a = project(D0_STREET_BOX.north, D0_STREET_BOX.west);
+      const b = project(D0_STREET_BOX.south, D0_STREET_BOX.east);
+      return { box: { x0: a.x, z0: a.z, x1: b.x, z1: b.z }, home: "大通西4丁目", text: "大通の周り 約 4km 四方（北14条〜南16条、西20丁目〜東13丁目あたり）" };
+    })(),
   };
 }
 
-/** Worker の init に足す項目 */
+/** 初期の島（島の草案。変換データを読む。読めなければ例外）。データは自作なので出典は無い */
+export async function islandWorld(seed: number, base = ISLAND_BASE): Promise<WorldChoice> {
+  const local = await loadHokkaidoWorld(base, seed, true);
+  await local.ensureAround(ISLAND_ORIGIN.x, ISLAND_ORIGIN.z);
+  return {
+    id: "island",
+    seed,
+    base,
+    saveKey: SAVE_KEYS.island,
+    origin: { ...ISLAND_ORIGIN },
+    generator: ISLAND_GENERATOR,
+    label: WORLD_LABELS.island,
+    local,
+    attribution: [],
+    delivery: { box: { ...ISLAND_DELIVERY_BOX }, home: ISLAND_HOME, text: ISLAND_DELIVERY_TEXT },
+  };
+}
+
+/** Worker の init に足す項目（島も北海道の世界と同じ読み方で、置き場だけ違う） */
 export function workerInit(w: WorldChoice | undefined): { world?: "hokkaido"; base?: string } {
-  return w?.id === "hokkaido" ? { world: "hokkaido", base: w.base } : {};
+  return w?.local ? { world: "hokkaido", base: w.base } : {};
 }

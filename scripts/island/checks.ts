@@ -1,0 +1,142 @@
+// 島の変換の結果を数える（島の草案 9 章 I-a: 区画からはみ出す建物 0、歩道の切れ目 0）。
+// - はみ出し: 描く建物（変換後の向きのある長方形）の角が、建物のある区画（敷地の境）の外へ出る物。0.05m までは丸めの誤差として数えない
+// - 路面・歩道との重なり: 建物の長方形の上に 1m ごとに置いた点が、走る道の路面の端から、その側の歩道の幅（無ければ 0）より内にある物（0.2m を超える深さ。App Store の草案 3.5）
+// - 歩道の切れ目: 走る道の片側の口から口までの 4m ごとの点で、前後に歩道があるのに歩道の無い点の並び（橋・トンネルを除く）
+// - 歩道の無い側: 口から口までずっと歩道の無い道の片側
+
+import { BUILDING_REC } from "../../src/shared/world/hokkaido.ts";
+import type { BuildingStats } from "../hokkaido/buildings.ts";
+import type { BuiltRoad } from "../hokkaido/roads.ts";
+import type { RoadsideSample } from "../hokkaido/sidewalks.ts";
+import type { Town } from "./town.ts";
+
+export function islandChecks(town: Town, roads: BuiltRoad[], data: Float32Array, roadside: Map<string, RoadsideSample[]>, bstats: BuildingStats | null) {
+  const n = data.length / BUILDING_REC;
+  const corners = (o: number) => {
+    const [cx, cz, w, d, , a] = [data[o], data[o + 1], data[o + 2], data[o + 3], data[o + 4], data[o + 5]];
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    return [
+      [w / 2, d / 2],
+      [-w / 2, d / 2],
+      [w / 2, -d / 2],
+      [-w / 2, -d / 2],
+    ].map(([u, v]) => [cx + u * ca - v * sa, cz + u * sa + v * ca]);
+  };
+  // 建物の区画（重心が中にある区画）
+  const blockOf = (x: number, z: number) => town.blocks.findIndex((b) => x >= b.rect.x0 && x <= b.rect.x1 && z >= b.rect.z0 && z <= b.rect.z1);
+  let outside = 0;
+  let noBlock = 0;
+  let worstOut = 0;
+  const outsideList: { x: number; z: number; by: number }[] = [];
+  for (let k = 0; k < n; k++) {
+    const o = k * BUILDING_REC;
+    const bi = blockOf(data[o], data[o + 1]);
+    if (bi < 0) {
+      noBlock++;
+      continue;
+    }
+    const r = town.blocks[bi].rect;
+    let by = 0;
+    for (const [x, z] of corners(o)) by = Math.max(by, r.x0 - x, x - r.x1, r.z0 - z, z - r.z1);
+    if (by > 0.05) {
+      outside++;
+      outsideList.push({ x: +data[o].toFixed(1), z: +data[o + 1].toFixed(1), by: +by.toFixed(2) });
+    }
+    worstOut = Math.max(worstOut, by);
+  }
+
+  // 路面・歩道との重なり: 道の片側の 4m ごとの点（roadside）から、外向きに歩道の幅までの帯
+  const bands: { x: number; z: number; nx: number; nz: number; tx: number; tz: number; hw: number; walk: number }[] = [];
+  const roadOf = new Map<string, BuiltRoad>();
+  roads.forEach((r, i) => roadOf.set(String(i), r));
+  for (const [key, list] of roadside) {
+    const road = roadOf.get(key.split("|")[0]);
+    if (!road) continue;
+    for (const p of list) bands.push({ x: p.x, z: p.z, nx: p.nx, nz: p.nz, tx: p.nz, tz: -p.nx, hw: road.width / 2, walk: p.walk });
+  }
+  const cell = 20;
+  const grid = new Map<string, number[]>();
+  bands.forEach((b, i) => {
+    const k = `${Math.floor(b.x / cell)},${Math.floor(b.z / cell)}`;
+    (grid.get(k) ?? grid.set(k, []).get(k)!).push(i);
+  });
+  let overlap = 0;
+  let worstDepth = 0;
+  const overlapList: { x: number; z: number; depth: number }[] = [];
+  for (let k = 0; k < n; k++) {
+    const o = k * BUILDING_REC;
+    const [cx, cz, w, d, , a] = [data[o], data[o + 1], data[o + 2], data[o + 3], data[o + 4], data[o + 5]];
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    let depth = 0;
+    const nu = Math.max(2, Math.ceil(w) + 1);
+    const nv = Math.max(2, Math.ceil(d) + 1);
+    for (let iu = 0; iu < nu; iu++)
+      for (let iv = 0; iv < nv; iv++) {
+        if (iu > 0 && iu < nu - 1 && iv > 0 && iv < nv - 1) continue; // 外周だけ
+        const u = -w / 2 + (w * iu) / (nu - 1);
+        const v = -d / 2 + (d * iv) / (nv - 1);
+        const x = cx + u * ca - v * sa;
+        const z = cz + u * sa + v * ca;
+        for (let gx = Math.floor(x / cell) - 1; gx <= Math.floor(x / cell) + 1; gx++)
+          for (let gz = Math.floor(z / cell) - 1; gz <= Math.floor(z / cell) + 1; gz++)
+            for (const i of grid.get(`${gx},${gz}`) ?? []) {
+              const b = bands[i];
+              const along = (x - b.x) * b.tx + (z - b.z) * b.tz;
+              if (Math.abs(along) > 2) continue; // 4m ごとの点の受け持ち
+              const out = (x - b.x) * b.nx + (z - b.z) * b.nz;
+              const inner = b.hw + b.walk - out;
+              if (out > -b.hw && inner > depth) depth = inner;
+            }
+      }
+    if (depth > 0.2) {
+      overlap++;
+      if (overlapList.length < 20) overlapList.push({ x: +cx.toFixed(1), z: +cz.toFixed(1), depth: +depth.toFixed(2) });
+    }
+    worstDepth = Math.max(worstDepth, depth);
+  }
+
+  // 歩道の切れ目
+  let gaps = 0;
+  let gapPoints = 0;
+  let bareSides = 0;
+  let sides = 0;
+  let walkKm = 0;
+  const gapList: { road: string; x: number; z: number; points: number }[] = [];
+  for (const [key, list0] of roadside) {
+    const list = list0.filter((p) => !p.span);
+    if (!list.length) continue;
+    sides++;
+    const has = list.map((p) => p.walk >= 1.2);
+    if (!has.some(Boolean)) {
+      bareSides++;
+      continue;
+    }
+    for (let i = 1; i < list.length; i++) if (has[i] && has[i - 1]) walkKm += Math.hypot(list[i].x - list[i - 1].x, list[i].z - list[i - 1].z) / 1000;
+    const first = has.indexOf(true);
+    const last = has.lastIndexOf(true);
+    for (let i = first; i <= last; i++) {
+      if (has[i]) continue;
+      let j = i;
+      while (!has[j]) j++;
+      gaps++;
+      gapPoints += j - i;
+      if (gapList.length < 30) gapList.push({ road: roads[Number(key.split("|")[0])]?.id ?? key, x: +list[i].x.toFixed(1), z: +list[i].z.toFixed(1), points: j - i });
+      i = j;
+    }
+  }
+  return {
+    buildingsInput: town.buildings.length,
+    buildingsDrawn: n,
+    buildingsDropped: bstats ? { onRoad: bstats.onRoad, tooSmall: bstats.tooSmall, skipped: bstats.skipped } : null,
+    outsideBlock: outside,
+    outsideBlockMaxM: +worstOut.toFixed(3),
+    outsideList: outsideList.slice(0, 20),
+    noBlock,
+    overlapRoadOrWalk: overlap,
+    overlapMaxDepthM: +worstDepth.toFixed(2),
+    overlapList,
+    sidewalk: { sides, bareSides, gaps, gapPoints, km: +walkKm.toFixed(2), gapList },
+  };
+}

@@ -1,0 +1,377 @@
+{
+  "builtAt": "2026-11-28T13:01:09.101Z",
+  "area": {
+    "x0": -1000,
+    "x1": 1000,
+    "z0": -1000,
+    "z1": 1000
+  },
+  "options": {
+    "includeMinor": true,
+    "mergeJunction": 12,
+    "stub": 25,
+    "sigma": 12,
+    "junctionBlend": 30,
+    "mergeDual": true
+  },
+  "withMinor": {
+    "roads": 32,
+    "km": 8,
+    "byClass": [
+      {
+        "cls": 0,
+        "name": "幹線",
+        "roads": 8,
+        "km": 2
+      },
+      {
+        "cls": 1,
+        "name": "一般道",
+        "roads": 24,
+        "km": 6
+      },
+      {
+        "cls": 2,
+        "name": "山道",
+        "roads": 0,
+        "km": 0
+      },
+      {
+        "cls": 3,
+        "name": "林道",
+        "roads": 0,
+        "km": 0
+      },
+      {
+        "cls": 4,
+        "name": "自転車道",
+        "roads": 0,
+        "km": 0
+      }
+    ],
+    "junctions": {
+      "total": 25,
+      "deg3plus": 15,
+      "deadEnds": 10,
+      "deg2": 0
+    },
+    "junctionToJunction": {
+      "all": {
+        "count": 22,
+        "p10": 250,
+        "p25": 250,
+        "median": 250,
+        "p75": 250,
+        "under50": 0,
+        "under150": 0
+      },
+      "main": {
+        "count": 22,
+        "p10": 250,
+        "p25": 250,
+        "median": 250,
+        "p75": 250,
+        "under50": 0,
+        "under150": 0
+      }
+    },
+    "components": {
+      "count": 1,
+      "largestShare": 1
+    },
+    "grade": {
+      "overLimitKm": 0,
+      "overLimitKmByClass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roadsSteeperThan15": 0
+    },
+    "roadMinusGround": {
+      "p50": 0,
+      "p90": 0,
+      "p99": 0.01,
+      "max": 0.02
+    },
+    "bridges": {
+      "count": 0,
+      "km": 0
+    },
+    "tunnels": {
+      "count": 0,
+      "km": 0
+    },
+    "onewayMainKm": 0,
+    "build": {
+      "dual": {
+        "keptWays": 0,
+        "droppedWays": 0,
+        "keptKm": 0,
+        "droppedKm": 0,
+        "reattachedNodes": 0,
+        "lostNodes": 0,
+        "colorConflicts": 0
+      },
+      "shallowTunnels": 0,
+      "minorWays": 0,
+      "streetWays": 0,
+      "selectedWays": 8,
+      "pieces": 32,
+      "segments": 32,
+      "mergedJunctionLinks": 0,
+      "removedStubs": 0
+    }
+  },
+  "withoutMinor": {
+    "roads": 144,
+    "km": 18,
+    "byClass": [
+      {
+        "cls": 0,
+        "name": "幹線",
+        "roads": 16,
+        "km": 2
+      },
+      {
+        "cls": 1,
+        "name": "一般道",
+        "roads": 48,
+        "km": 6
+      },
+      {
+        "cls": 2,
+        "name": "山道",
+        "roads": 80,
+        "km": 10
+      },
+      {
+        "cls": 3,
+        "name": "林道",
+        "roads": 0,
+        "km": 0
+      },
+      {
+        "cls": 4,
+        "name": "自転車道",
+        "roads": 0,
+        "km": 0
+      }
+    ],
+    "junctions": {
+      "total": 81,
+      "deg3plus": 77,
+      "deadEnds": 0,
+      "deg2": 4
+    },
+    "junctionToJunction": {
+      "all": {
+        "count": 136,
+        "p10": 125,
+        "p25": 125,
+        "median": 125,
+        "p75": 125,
+        "under50": 0,
+        "under150": 136
+      },
+      "main": {
+        "count": 60,
+        "p10": 125,
+        "p25": 125,
+        "median": 125,
+        "p75": 125,
+        "under50": 0,
+        "under150": 60
+      }
+    },
+    "components": {
+      "count": 1,
+      "largestShare": 1
+    },
+    "grade": {
+      "overLimitKm": 0,
+      "overLimitKmByClass": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "roadsSteeperThan15": 0
+    },
+    "roadMinusGround": {
+      "p50": 0,
+      "p90": 0,
+      "p99": 0.01,
+      "max": 0.02
+    },
+    "bridges": {
+      "count": 0,
+      "km": 0
+    },
+    "tunnels": {
+      "count": 0,
+      "km": 0
+    },
+    "onewayMainKm": 0,
+    "build": {
+      "dual": {
+        "keptWays": 0,
+        "droppedWays": 0,
+        "keptKm": 0,
+        "droppedKm": 0,
+        "reattachedNodes": 0,
+        "lostNodes": 0,
+        "colorConflicts": 0
+      },
+      "shallowTunnels": 0,
+      "minorWays": 0,
+      "streetWays": 10,
+      "selectedWays": 18,
+      "pieces": 144,
+      "segments": 144,
+      "mergedJunctionLinks": 0,
+      "removedStubs": 0
+    }
+  },
+  "water": {
+    "riverKm2": 0,
+    "lakeKm2": 0
+  },
+  "landuseShare": {
+    "urban": 0.319,
+    "farm": 0,
+    "forest": 0.172,
+    "open": 0
+  },
+  "places": {
+    "nodes": 1,
+    "cafes": 1,
+    "cafesKept": 1,
+    "cafesThinned": 0,
+    "cafesFarFromRoad": 0,
+    "cafeCell": 1500,
+    "viewpoints": 0,
+    "passes": 0
+  },
+  "buildings": {
+    "input": 1943,
+    "kept": 1943,
+    "tooSmall": 0,
+    "onRoad": 0,
+    "skipped": 0,
+    "byStyle": {
+      "oldhouse": 236,
+      "house": 951,
+      "shop": 406,
+      "oldshop": 139,
+      "tenant": 171,
+      "mansion": 24,
+      "apartment": 6,
+      "strip": 10
+    },
+    "withLevels": 1943,
+    "plateau": 0,
+    "plateauSheds": 0
+  },
+  "plateau": null,
+  "streets": {
+    "ways": 10,
+    "km": [
+      10,
+      0
+    ],
+    "pieces": 0,
+    "clippedPoints": 2570
+  },
+  "sidewalks": {
+    "km": 32.8,
+    "trees": 608,
+    "runs": 1475,
+    "cornerKm": 3.9,
+    "corners": 285,
+    "crosswalks": 192,
+    "junctionsWithCrosswalks": 53,
+    "ramps": 192
+  },
+  "poles": {
+    "poles": 272,
+    "lamps": 126,
+    "transformers": 9,
+    "streetlights": 215,
+    "wireKm": 5.5,
+    "MB": 0
+  },
+  "signs": {
+    "stop": 0,
+    "streetStop": 0,
+    "crosswalk": 384,
+    "oneway": 0,
+    "noEntry": 0,
+    "speed": 0,
+    "speedFromOsm": 0,
+    "guide": 0,
+    "guideSkippedNear": 0,
+    "yabane": 0,
+    "fencePanels": 0,
+    "fenceKm": 0,
+    "stopLine": 0,
+    "rideStopLine": 0,
+    "roadText": 0,
+    "MB": 0
+  },
+  "island": {
+    "generate": {
+      "seconds": 0.03,
+      "roadsWays": 18,
+      "blocks": 64,
+      "lots": 2187,
+      "buildings": 1943,
+      "addresses": 64,
+      "seaCells10m": 17484,
+      "centerHeight": 7.5
+    },
+    "checks": {
+      "buildingsInput": 1943,
+      "buildingsDrawn": 1943,
+      "buildingsDropped": {
+        "onRoad": 0,
+        "tooSmall": 0,
+        "skipped": 0
+      },
+      "outsideBlock": 0,
+      "outsideBlockMaxM": 0,
+      "outsideList": [],
+      "noBlock": 0,
+      "overlapRoadOrWalk": 0,
+      "overlapMaxDepthM": 0,
+      "overlapList": [],
+      "sidewalk": {
+        "sides": 288,
+        "bareSides": 0,
+        "gaps": 0,
+        "gapPoints": 0,
+        "km": 28.87,
+        "gapList": []
+      }
+    }
+  },
+  "coverage": {
+    "over06": 0.271,
+    "over25": 0.088,
+    "commercialOver15": 0.102
+  },
+  "files": {
+    "terrainPagesMB": 0.2,
+    "overviewMB": 0,
+    "terrainPages": 1,
+    "buildingsMB": 0.1,
+    "buildingPages": 1,
+    "streetsMB": 0,
+    "sidewalksMB": 0.3,
+    "roadsMB": 0.1,
+    "worldJsonMB": 0
+  }
+}

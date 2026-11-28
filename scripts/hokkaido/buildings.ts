@@ -322,7 +322,13 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
     const pHeight = Number(b.tags["plateau:height"] ?? 0);
     const pick = usage ? plateauPick(usage, fa, pStoreys, pHeight, Number(b.tags["plateau:year"] ?? 0), r) : null;
     let shopUse = false;
-    if (pick) {
+    // 島の生成（scripts/island/town.ts）は型と階数を決めて渡す。階数は下の building:levels で入る
+    const given = b.tags["island:style"] as BuildingStyle | undefined;
+    if (given && BUILDING_STYLES.includes(given)) {
+      style = given;
+      floors = 1;
+      shopUse = b.tags["island:shop"] === "yes";
+    } else if (pick) {
       style = pick.style;
       floors = pick.floors;
       shopUse = pick.shopUse;
@@ -421,7 +427,7 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
     const roof = style === "house" ? (v < 0.55 ? 3 : v < 0.8 ? 0 : v < 0.92 ? 2 : 1) : style === "oldhouse" || style === "oldshop" ? (v < 0.85 ? 0 : 1) : style === "shop" && v < 0.4 ? 0 : 3;
     const tile = (style === "oldhouse" || style === "oldshop") && r(9) < 0.2;
     const plaster = r(10) > 0.7;
-    const shop = style === "shop" || style === "oldshop" || (style === "tenant" && (usage ? shopUse : mainRoad));
+    const shop = style === "shop" || style === "oldshop" || (style === "tenant" && (usage || given ? shopUse : mainRoad));
     st.byStyle[style] = (st.byStyle[style] ?? 0) + 1;
     const flags = (tile ? 1 : 0) | (plaster ? 2 : 0) | (shop ? 4 : 0);
     const v16 = [cx, cz, w, d, h, angle, lo - 0.3, hi + 0.15, roadY + 0.1, gap, front, floors, BUILDING_STYLES.indexOf(style), roof, flags, seed];

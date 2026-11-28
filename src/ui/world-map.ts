@@ -35,6 +35,8 @@ export interface MapOptions {
   seed: number;
   /** 北海道の世界（北海道の草案 2.2）。省くと生成の世界 */
   world?: "hokkaido";
+  /** 変換データの置き場（省くと札幌。島は ISLAND_BASE） */
+  base?: string;
   x: number;
   z: number;
   mpp: number;
@@ -193,7 +195,7 @@ export class WorldMap {
   private spawn(): Worker {
     const w = new Worker(new URL("../workers/world.worker.ts", import.meta.url), { type: "module" });
     w.onmessage = (ev: MessageEvent<WorldResponse>) => this.onWorker(ev.data);
-    w.postMessage({ type: "init", seed: this.seed, world: this.opts.world } satisfies WorldRequest);
+    w.postMessage({ type: "init", seed: this.seed, world: this.opts.world, ...(this.opts.base ? { base: this.opts.base } : {}) } satisfies WorldRequest);
     return w;
   }
 

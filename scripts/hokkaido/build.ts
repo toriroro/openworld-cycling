@@ -1,12 +1,13 @@
 // 北海道の世界の変換（北海道の草案 4 章・7 章・18.1・20 章）。
 //   npx tsx scripts/hokkaido/build.ts h2   札幌圏 約 60km 四方（既定）
 //   npx tsx scripts/hokkaido/build.ts h0   札幌の中心 約 20km 四方（比べる用）
+//   npx tsx scripts/hokkaido/build.ts island   初期の島（scripts/island/ で生成した道・建物・標高を同じ変換に通す。島の草案 2 章）
 // 入力: assets-source/hokkaido/ の標高タイル（h0/dem・h2/dem）と北海道の PBF（pbf/）
 // 出力: public/data/hokkaido/{h0,h2}/（world.json・roads.bin・overview.bin・pages/）と artifacts/hokkaido/{h0,h2}-report.json
 //
 // 変換データは OSM の派生データベース（ODbL 1.0）。標高は国土地理院の標高タイルを加工したもの。
 
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { convertBuildings, type Seg } from "./buildings.ts";
 import { BUILDING_REC } from "../../src/shared/world/hokkaido.ts";
 import { buildSidewalks, buildingCoverage, coverageAt, junctionShapesOf, PadIndex } from "./sidewalks.ts";
@@ -25,12 +26,17 @@ import { fillRings, type Raster, strokeLine } from "./raster.ts";
 import { type BuiltJunction, type BuiltRoad, buildRoads, DEFAULT_ROAD_OPTIONS } from "./roads.ts";
 import { ROAD_CLASSES } from "../../src/shared/world/constants.ts";
 import { HOKKAIDO_LANDUSE, HOKKAIDO_WATER, type HokkaidoMeta } from "../../src/shared/world/hokkaido.ts";
+import { ISLAND_AREA } from "../../src/shared/world/island.ts";
+import { generateIsland, ISLAND_TOWN_NAME } from "../island/generate.ts";
+import { islandChecks } from "../island/checks.ts";
 
 const AREA = process.argv[2] ?? "h2";
-if (AREA !== "h0" && AREA !== "h2") throw new Error(`範囲は h0 か h2（${AREA}）`);
+if (AREA !== "h0" && AREA !== "h2" && AREA !== "island") throw new Error(`範囲は h0・h2・island（${AREA}）`);
+/** 初期の島: 入れる物（道・水・土地利用・地名・建物・標高）を生成の側から受け取る。変換は札幌と同じ（島の草案 2 章） */
+const ISLAND = AREA === "island" ? generateIsland() : null;
 const BOX = AREA === "h2" ? H2_BOX : H0_BOX;
-const OUT = `public/data/hokkaido/${AREA}`;
-const REPORT = "artifacts/hokkaido";
+const OUT = ISLAND ? `public/data/island/${ISLAND_AREA}` : `public/data/hokkaido/${AREA}`;
+const REPORT = ISLAND ? "artifacts/island" : "artifacts/hokkaido";
 const log = (...a: unknown[]) => console.log(...a);
 let t0 = performance.now();
 const lap = (what: string) => {
@@ -51,7 +57,7 @@ function worldRect(b: LatLonBox) {
     z1: Math.floor(Math.min(sw.z, se.z) / 10) * 10,
   };
 }
-const { x0: X0, x1: X1, z0: Z0, z1: Z1 } = worldRect(BOX);
+const { x0: X0, x1: X1, z0: Z0, z1: Z1 } = ISLAND ? ISLAND.rect : worldRect(BOX);
 log(`${AREA}: 範囲 x ${X0}〜${X1}、z ${Z0}〜${Z1}（${((X1 - X0) / 1000).toFixed(1)} × ${((Z1 - Z0) / 1000).toFixed(1)} km）`);
 
 // ---- 標高: 10m 格子（地形）と、H0 の範囲の 5m 格子（道路の縦断。dem5.fine） ----
@@ -61,7 +67,7 @@ const H0R = worldRect(H0_BOX);
 const LAND_MIN = 0.3;
 const manifests = [`${SOURCE_DIR}/h0/dem/manifest.json`, ...(AREA === "h2" ? [`${SOURCE_DIR}/h2/dem/manifest.json`] : [])];
 const fineArea = AREA === "h2" ? { ...H0R, blend: 300 } : undefined;
-const dem10 = buildGrid(manifests, X0, Z0, X1, Z1, 10, { fine: fineArea, allowMissing: AREA === "h2" });
+const dem10 = ISLAND ? ISLAND.dem10 : buildGrid(manifests, X0, Z0, X1, Z1, 10, { fine: fineArea, allowMissing: AREA === "h2" });
 const nx = dem10.nx;
 const nz = dem10.nz;
 const seaMask = new Uint8Array(nx * nz);
@@ -88,7 +94,7 @@ for (let i = 0; i < nx * nz; i++) if (Number.isNaN(dem10.heights[i])) seaMask[i]
   for (let i = 0; i < nx * nz; i++) dem10.heights[i] = seaMask[i] ? -Math.min(16, 1 + d[i] * 10 * 0.03) : Math.max(LAND_MIN, dem10.heights[i]);
 }
 lap(`標高 10m 格子（海 ${((dem10.missing * 100) / 1e6).toFixed(1)}km²）`);
-const fine = buildGrid(manifests, Math.max(X0, H0R.x0), Math.max(Z0, H0R.z0), Math.min(X1, H0R.x1), Math.min(Z1, H0R.z1), 5, { fine: fineArea });
+const fine = ISLAND ? ISLAND.fine : buildGrid(manifests, Math.max(X0, H0R.x0), Math.max(Z0, H0R.z0), Math.min(X1, H0R.x1), Math.min(Z1, H0R.z1), 5, { fine: fineArea });
 for (let i = 0; i < fine.heights.length; i++) fine.heights[i] = Math.max(LAND_MIN, fine.heights[i]);
 if (AREA === "h0") {
   // H0 だけの時は 10m 格子も 5m 格子から取る（今までと同じ値）
@@ -99,9 +105,9 @@ const dem5: Grid = { ...dem10, fine };
 lap("標高 5m 格子（H0 の範囲）");
 
 // ---- OSM（北海道の PBF から範囲を取り出す） ----
-const pbfName = readdirSync(`${SOURCE_DIR}/pbf`).filter((f) => f.endsWith(".osm.pbf")).sort().at(-1);
+const pbfName = ISLAND ? "（島の生成）" : readdirSync(`${SOURCE_DIR}/pbf`).filter((f) => f.endsWith(".osm.pbf")).sort().at(-1);
 if (!pbfName) throw new Error(`${SOURCE_DIR}/pbf に .osm.pbf が無い`);
-const osm = loadPbfArea(`${SOURCE_DIR}/pbf/${pbfName}`, BOX);
+const osm = ISLAND ? ISLAND.osm : loadPbfArea(`${SOURCE_DIR}/pbf/${pbfName}`, BOX);
 lap(`PBF ${pbfName}（${JSON.stringify(osm.stats)}）`);
 
 // ---- 水と土地利用（10m 格子の格子点で判定） ----
@@ -171,7 +177,8 @@ const inTown = (x: number, z: number) => {
 };
 // 配達の試作 D0: 大通の周りでは住宅街の道も走る道にする（配達の草案 13 章）
 const D0R = worldRect(D0_STREET_BOX);
-const streetsAt = (x: number, z: number) => x >= D0R.x0 && x <= D0R.x1 && z >= D0R.z0 && z <= D0R.z1;
+// 島は全部の住宅街の道を走る道にする
+const streetsAt = ISLAND ? () => true : (x: number, z: number) => x >= D0R.x0 && x <= D0R.x1 && z >= D0R.z0 && z <= D0R.z1;
 const minorOpt = { ...DEFAULT_ROAD_OPTIONS, includeMinor: true, minorAt: (x: number, z: number) => !inTown(x, z), minorMinLength: 150, streetsAt };
 // 1 回目: 市街地の外の等級 2・3 を全部入れて作り、一番大きなつながり（走る道の網）に入る道の way を集める。
 // 2 回目: その way の等級 2・3 だけ入れる（どこにもつながらない林道の切れ端を除く）
@@ -350,7 +357,7 @@ for (const p of placeElements.sort((a, b) => a.id - b.id)) {
   if (!near) continue;
   // 名前は一般名（決定 2026-11-17）。店名は使わない
   const area =
-    (kind === "cafe" ? nearestName(p.x, p.z, neighbourhoods, 400) : null) ?? nearestName(p.x, p.z, quarters, 3000) ?? nearestName(p.x, p.z, suburbs, 20000) ?? "札幌";
+    (kind === "cafe" ? nearestName(p.x, p.z, neighbourhoods, 400) : null) ?? nearestName(p.x, p.z, quarters, 3000) ?? nearestName(p.x, p.z, suburbs, 20000) ?? (ISLAND ? ISLAND_TOWN_NAME : "札幌");
   const base = kind === "cafe" ? `喫茶店（${area}）` : kind === "viewpoint" ? `展望地（${area}）` : (t.name ?? `峠（${area}）`);
   const k = (usedNames.get(base) ?? 0) + 1;
   usedNames.set(base, k);
@@ -391,7 +398,7 @@ for (const r of built.roads) {
     const b = project(D0_STREET_BOX.south, D0_STREET_BOX.east);
     return { x0: a.x, z0: a.z, x1: b.x, z1: b.z };
   })();
-  const pl = loadPlateau(pr);
+  const pl = ISLAND ? null : loadPlateau(pr);
   let raw = osm.buildings;
   if (pl) {
     const centroid = (ring: number[]) => {
@@ -508,11 +515,13 @@ const buildingPages = buildingOut ? writeBuildingPages(OUT, gridInfo, buildingOu
 const meta: HokkaidoMeta = {
   version: 2,
   area: AREA,
-  attribution: [
+  attribution: ISLAND
+    ? []
+    : [
     "© OpenStreetMap contributors（ODbL 1.0）",
     "出典：国土地理院ウェブサイト 標高タイル（https://maps.gsi.go.jp/development/ichiran.html）を加工して作成",
     ...(plateauStats ? ["3D都市モデル（Project PLATEAU）札幌市／国土交通省（CC BY 4.0）を加工して作成（配達の範囲の建物）"] : []),
-  ],
+      ],
   builtAt: new Date().toISOString(),
   grid: { x0: X0, z0: Z0, step: 10, nx, nz },
   pages: { ...terrainPages.pages, buildings: buildingPages.pages, streets: streetPages.pages, sidewalks: sidewalkPages.pages },
@@ -530,6 +539,9 @@ writeFileSync(`${OUT}/addresses.json`, JSON.stringify(addressOut.points));
 lap(`丁目の点 ${addressOut.stats.points}（碁盤 ${addressOut.stats.grid}）`);
 // 地形・建物の Worker が読む小さい方（格子と頁だけ）
 writeFileSync(`${OUT}/terrain.json`, JSON.stringify({ version: 2, area: meta.area, grid: meta.grid, pages: meta.pages, overview: meta.overview }));
+// 島の名所は I-d で作る。それまでは空の名所の一覧を置く（読み込み側が index.html を JSON として読まないように）
+if (ISLAND && !existsSync(`${OUT}/../landmarks-${ISLAND_AREA}.json`))
+  writeFileSync(`${OUT}/../landmarks-${ISLAND_AREA}.json`, JSON.stringify({ version: 1, area: ISLAND_AREA, builtAt: new Date().toISOString(), attribution: "", landmarks: [] }));
 lap("書き出し");
 
 // ---- 検査（北海道の草案 4.4） ----
@@ -627,6 +639,7 @@ const report = {
   sidewalks: sidewalkOut.stats,
   poles: poleOut.stats,
   signs: signOut.stats,
+  island: ISLAND ? { generate: ISLAND.osm.stats, checks: islandChecks(ISLAND.town, built.roads, buildingOut?.data ?? new Float32Array(0), sidewalkOut.roadside, buildingOut?.stats ?? null) } : null,
   coverage: {
     over06: +(coverage.v.filter((v) => v >= 0.06).length / coverage.v.length).toFixed(3),
     over25: +(coverage.v.filter((v) => v >= 0.25).length / coverage.v.length).toFixed(3),

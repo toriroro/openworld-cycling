@@ -1,7 +1,7 @@
 // 画面の置き方の確認（配達の草案 27.6）。実機に近い大きさで、走る画面の部品が重なっていないかを数え、撮る。
 // 縦 402×680（iPhone のブラウザの縦の見える所）、横 874×342 で左右の安全領域 61px（--safe-l・--safe-r を上書き）。
 // 配達中（注文 1 件）、配達アプリの画面を畳んだ時・開いた時、詳しい数字を開いた時。
-// 開発サーバーが動いている前提（MAP_BASE、既定 5180）。node scripts/layout-check.mjs。結果は artifacts/layout。
+// 開発サーバーが動いている前提（MAP_BASE、既定 5180）。node scripts/layout-check.mjs。WORLD=island で初期の島。結果は artifacts/layout。
 
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -14,7 +14,7 @@ const page = await (await browser.newContext({ viewport: { width: 402, height: 6
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 const g = (fn, arg) => page.evaluate(fn, arg);
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 // 注文を 1 件持って走る（一覧に届いた物を受ける）
 await g(() => {

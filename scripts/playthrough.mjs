@@ -7,7 +7,7 @@
 //    経営者は自分では走らない。12 週（現実の 12 日）分。
 //
 // 開発サーバーが動いている前提（MAP_BASE、既定 5180）。node scripts/playthrough.mjs。結果は artifacts/playthrough。
-// DELIVERIES（既定 10）、WEEKS（既定 12）、PART=A|B|AB（既定 AB）。CAUTIOUS=1 で「資金が日給の 15 日分ある時だけ雇う」（3 人までの先払いをしない）。ADAPT=0 で人が余っても辞めてもらわない。OPEN_AT=丁目 で開業の丁目。
+// WORLD=island で初期の島（島の草案）。DELIVERIES（既定 10）、WEEKS（既定 12）、PART=A|B|AB（既定 AB）。CAUTIOUS=1 で「資金が日給の 15 日分ある時だけ雇う」（3 人までの先払いをしない）。ADAPT=0 で人が余っても辞めてもらわない。OPEN_AT=丁目 で開業の丁目。
 
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -29,16 +29,15 @@ const snap = (name) => page.screenshot({ path: `${out}/${name}.png` });
 const result = { errors };
 const save = () => writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 2));
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
 
 // ---------------- A. アルバイト ----------------
 if (PART.includes("A")) {
-  await page.click(".menu-btn");
-  await page.selectOption("label.menu-row:has-text('配達の案内') select", "route");
-  await page.click(".menu-btn");
+  // 案内はいつも「経路を自動で引く」（メニューの欄は 2026-11-26 に無くなった。game.ts の deliveryGuide）
   await g(() => {
     const gm = window.__dev.game;
+    gm.deliveryGuide = "route";
     gm.timeScale = 6;
     gm.appOn = true;
   });

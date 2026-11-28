@@ -18,6 +18,8 @@ assets-source/hokkaido/**/osm/*.json
 !assets-source/hokkaido/**/manifest.json
 # 北海道の変換データ（scripts/hokkaido/build-h0.ts で作り直せる。配信の方法は北海道の草案 5.1）
 public/data/hokkaido/
+# 初期の島の変換データ（npx tsx scripts/hokkaido/build.ts island で数秒で作り直せる。島の草案 9 章）
+public/data/island/
 assets-source/hokkaido/pbf/*.osm.pbf
 assets-source/hokkaido/**/buildings.json
 assets-source/hokkaido/plateau/
