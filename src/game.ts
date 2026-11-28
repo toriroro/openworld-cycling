@@ -362,6 +362,8 @@ export class Game {
   private steeredToZone = false;
   /** 車に当たった時刻（同じ車で続けて減らさない） */
   private carHits = new Map<number, number>();
+  /** 「横」で押した回数（配達員ごと。相手の一言を選ぶ。配達の草案 39 章） */
+  private yoseCount = new Map<number, number>();
   /** 体力を戻す所（配達の草案 28 章）: 近くの物（描く・止まって買う）と、建物ごとに決めた所の覚え */
   restStops: RestStop[] = [];
   private restCache = new Map<number, RestStop | null>();
@@ -3012,10 +3014,22 @@ export class Game {
     // 相手は自分から離れる向き（世界の向きで自分の右 × dir）へ。相手の右（-dz, dx）に映す
     const sx = -p.dz * dir;
     const sz = p.dx * dir;
-    const left = this.traffic.shove(best, sx * -best.dz + sz * best.dx >= 0 ? 1 : -1);
+    const side: 1 | -1 = sx * -best.dz + sz * best.dx >= 0 ? 1 : -1;
+    const before = best.energy;
+    const left = this.traffic.shove(best, side);
     // 寄った時に重なっても、当たったことにしない
     this.carHits.set(best.id, now);
     this.hud.flash(`横　配達員の体力 ${left}`, "ok");
+    // 演出（配達の草案 39 章）: 自分は相手の方へ肩を入れ、相手はよろける。当たった所の印、減った数と体力の棒、音、振動、相手の一言
+    this.player.nudge(-dir * 0.16, 0, 0.5);
+    this.view.npcRiders.stagger(best.id, side);
+    this.view.yoseFx.hit({ x: (p.x + best.x) / 2, y: p.y + 1.15, z: (p.z + best.z) / 2 }, best.id, before, left);
+    this.sound.play("yose");
+    platform.vibrate(25);
+    const n = (this.yoseCount.get(best.id) ?? 0) + 1;
+    this.yoseCount.set(best.id, n);
+    const say = talkLine({ scene: "shoved", seed: best.id, count: n, energy: left });
+    if (say && this.talkToast && !this.watching) this.talkToast.show(say, { ...talkLook(best.id), shirt: best.color }, 2500, dir < 0);
     return true;
   }
 
@@ -3949,11 +3963,16 @@ export class Game {
     }
     this.updateSky(dt);
     this.updateTraffic(dt, pose);
+    // 「横」が当たった時の小さい揺れ（配達の草案 39 章。動きを減らす設定では無し）
+    const sh = this.view.yoseFx.shake();
+    eye = { x: eye.x + sh.x, y: eye.y + sh.y, z: eye.z + sh.z };
+    target = { x: target.x + sh.x, y: target.y + sh.y, z: target.z + sh.z };
     this.view.frame(eye, target, fov, () => {
       const env = this.view.env;
       const lights = 2.2 * Math.max(1 - env.daylight, env.mist * 0.7);
       // 近くの配達員は人の形で描き、その分の箱の形を隠す（配達の草案 30 章）
       this.view.npcRiders.update(this.traffic, this.view.originX, this.view.originZ, this.anchor.x, this.anchor.z, this.paused ? 0 : dt, this.mode === "delivery" && !!pose);
+      this.view.yoseFx.update(this.paused ? 0 : dt, this.traffic, this.view.originX, this.view.originZ);
       this.view.trafficView.update(this.traffic, this.view.originX, this.view.originZ, lights, eye.x, eye.z, this.view.npcRiders.drawn);
       this.drawPeople(pose);
       this.view.handoff.update(this.handoffMarks(pose), this.view.originX, this.view.originZ, this.paused ? 0 : dt);

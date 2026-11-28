@@ -1,0 +1,175 @@
+{
+  "errors": [],
+  "portrait": {
+    "hit0": {
+      "id": 14,
+      "energyBefore": 100,
+      "energyAfter": 97,
+      "fx": {
+        "burst": true,
+        "labels": [
+          {
+            "id": 14,
+            "hit": 3,
+            "before": 100,
+            "after": 97,
+            "t": 0.03330000000000109
+          }
+        ],
+        "shake": true
+      },
+      "talk": "\n\n\n\n\n\n配達員うわっ、寄りすぎ！",
+      "sound": "yose",
+      "after": {
+        "burst": false,
+        "labels": [
+          {
+            "id": 14,
+            "hit": 3,
+            "before": 100,
+            "after": 97,
+            "t": 1.2169999999999985
+          }
+        ],
+        "shake": false
+      }
+    },
+    "hit1": {
+      "id": 39,
+      "energyBefore": 100,
+      "energyAfter": 100,
+      "fx": {
+        "burst": false,
+        "labels": [],
+        "shake": false
+      },
+      "talk": null,
+      "sound": "yose",
+      "after": {
+        "burst": false,
+        "labels": [],
+        "shake": false
+      }
+    },
+    "hit2": {
+      "id": 39,
+      "energyBefore": 100,
+      "energyAfter": 97,
+      "fx": {
+        "burst": true,
+        "labels": [
+          {
+            "id": 39,
+            "hit": 3,
+            "before": 100,
+            "after": 97,
+            "t": 0.033400000000001456
+          }
+        ],
+        "shake": true
+      },
+      "talk": "\n\n\n\n\n\n配達員うわっ、寄りすぎ！",
+      "sound": "yose",
+      "after": {
+        "burst": false,
+        "labels": [
+          {
+            "id": 39,
+            "hit": 3,
+            "before": 100,
+            "after": 97,
+            "t": 0.6504000000000012
+          }
+        ],
+        "shake": false
+      }
+    },
+    "flash": "横　配達員の体力 97"
+  },
+  "landscape": {
+    "hit0": {
+      "id": 23,
+      "energyBefore": 100,
+      "energyAfter": 97,
+      "fx": {
+        "burst": true,
+        "labels": [
+          {
+            "id": 23,
+            "hit": 3,
+            "before": 100,
+            "after": 97,
+            "t": 0.03330000000000109
+          }
+        ],
+        "shake": true
+      },
+      "talk": "\n\n\n\n\n\n配達員うわっ、寄りすぎ！",
+      "sound": "yose",
+      "after": {
+        "burst": false,
+        "labels": [
+          {
+            "id": 23,
+            "hit": 3,
+            "before": 100,
+            "after": 97,
+            "t": 1.2170000000000025
+          }
+        ],
+        "shake": false
+      }
+    },
+    "hit1": {
+      "id": 23,
+      "energyBefore": 97,
+      "energyAfter": 94,
+      "fx": {
+        "burst": true,
+        "labels": [
+          {
+            "id": 23,
+            "hit": 3,
+            "before": 97,
+            "after": 94,
+            "t": 0.033299999999999275
+          }
+        ],
+        "shake": true
+      },
+      "talk": null,
+      "sound": "yose",
+      "after": {
+        "burst": false,
+        "labels": [
+          {
+            "id": 23,
+            "hit": 3,
+            "before": 97,
+            "after": 94,
+            "t": 0.6501999999999991
+          }
+        ],
+        "shake": false
+      }
+    },
+    "hit2": {
+      "id": 35,
+      "energyBefore": 100,
+      "energyAfter": 100,
+      "fx": {
+        "burst": false,
+        "labels": [],
+        "shake": false
+      },
+      "talk": null,
+      "sound": "yose",
+      "after": {
+        "burst": false,
+        "labels": [],
+        "shake": false
+      }
+    },
+    "flash": "横　配達員の体力 94"
+  }
+}

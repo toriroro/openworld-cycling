@@ -46,9 +46,11 @@ export class TalkToast {
     parent.append(this.root);
   }
 
-  show(talk: Talk, look: TalkLook, ms = 4500) {
+  /** right: 右に出す（縦の画面で、左にいる人の頭の上の物を隠さないように。配達の草案 39 章） */
+  show(talk: Talk, look: TalkLook, ms = 4500, right = false) {
     this.root.replaceChildren(talkRow(talk, look));
     this.root.classList.remove("hidden");
+    this.root.classList.toggle("right", right);
     clearTimeout(this.timer);
     this.timer = window.setTimeout(() => this.hide(), ms);
   }

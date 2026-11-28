@@ -56,6 +56,10 @@ export class SoundSystem {
   private gravel: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private cars: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private wave = new Float32Array(512);
+  /** 効果音の素材（短い雑音） */
+  private burst: AudioBuffer | null = null;
+  /** 確認用: 最近鳴らした効果音 */
+  readonly played: string[] = [];
   private volume = 0.3;
   private muted = false;
   /** 使えない環境（AudioContext がない・作れない） */
@@ -91,7 +95,12 @@ export class SoundSystem {
     const env = ctx.createGain();
     env.connect(this.master);
     this.buses.set("env", env);
-    const loop = (buf: AudioBuffer, type: BiquadFilterType, freq: number, q = 0.7) => {
+    // 効果音（一度だけ鳴る音。配達の草案 39 章）
+    const sfx = ctx.createGain();
+    sfx.connect(this.master);
+    this.buses.set("sfx", sfx);
+    this.burst = noiseBuffer(ctx, 0.4, 0.3, 1.5);
+    const loop =(buf: AudioBuffer, type: BiquadFilterType, freq: number, q = 0.7) => {
       const src = ctx.createBufferSource();
       src.buffer = buf;
       src.loop = true;
@@ -147,6 +156,60 @@ export class SoundSystem {
       this.cars.gain.gain.setTargetAtTime(0.05 * k, now, 0.15);
       this.cars.filter.frequency.setTargetAtTime(300 + 700 * k, now, 0.2);
     }
+  }
+
+  /**
+   * 効果音を 1 回鳴らす（配達の草案 39 章）。
+   * yose: 「横」が当たった。低く短いぶつかる音（下がっていく低音と、こもった雑音）と、少し遅れてブレーキのきしみ
+   */
+  play(name: "yose") {
+    const ctx = this.ctx;
+    const bus = this.buses.get("sfx");
+    if (!ctx || !bus || !this.burst || ctx.state !== "running") return;
+    const t0 = ctx.currentTime + 0.005;
+    if (name === "yose") {
+      // ぶつかる低音: 150Hz → 55Hz を 0.14 秒
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(150, t0);
+      osc.frequency.exponentialRampToValueAtTime(55, t0 + 0.14);
+      const og = ctx.createGain();
+      og.gain.setValueAtTime(0.0001, t0);
+      og.gain.exponentialRampToValueAtTime(0.5, t0 + 0.008);
+      og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+      osc.connect(og).connect(bus);
+      osc.start(t0);
+      osc.stop(t0 + 0.2);
+      // こもった雑音（肩と鞄が当たる音）
+      const n = ctx.createBufferSource();
+      n.buffer = this.burst;
+      const nf = ctx.createBiquadFilter();
+      nf.type = "lowpass";
+      nf.frequency.value = 900;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.35, t0);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+      n.connect(nf).connect(ng).connect(bus);
+      n.start(t0);
+      n.stop(t0 + 0.12);
+      // ブレーキのきしみ（狭い帯の雑音）
+      const s = ctx.createBufferSource();
+      s.buffer = this.burst;
+      const sf = ctx.createBiquadFilter();
+      sf.type = "bandpass";
+      sf.frequency.setValueAtTime(2900, t0 + 0.06);
+      sf.frequency.linearRampToValueAtTime(2500, t0 + 0.32);
+      sf.Q.value = 18;
+      const sg = ctx.createGain();
+      sg.gain.setValueAtTime(0.0001, t0 + 0.06);
+      sg.gain.exponentialRampToValueAtTime(0.5, t0 + 0.09);
+      sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+      s.connect(sf).connect(sg).connect(bus);
+      s.start(t0 + 0.06);
+      s.stop(t0 + 0.36);
+    }
+    this.played.push(name);
+    if (this.played.length > 8) this.played.shift();
   }
 
   /** 確認用: 鳴っている音の大きさ（RMS）と状態 */

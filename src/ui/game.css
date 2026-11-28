@@ -2664,9 +2664,20 @@ html, body {
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
 }
 
+/* 「横」で押した相手が左にいる時は右に出す（相手の頭の上の減った数と体力の棒を隠さない。配達の草案 39 章） */
+.hud-root .talk-toast.right {
+  left: auto;
+  right: calc(env(safe-area-inset-right) + 8px);
+}
+
 @media (orientation: landscape) and (max-height: 500px) {
   .hud-root .talk-toast {
     top: calc(env(safe-area-inset-top) + 108px);
     max-width: min(320px, 40vw);
+  }
+  /* 横のスマホは右に小地図があるので、いつも左（頭の上の物はこの札より下に出る） */
+  .hud-root .talk-toast.right {
+    left: calc(env(safe-area-inset-left) + 8px);
+    right: auto;
   }
 }

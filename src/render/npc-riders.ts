@@ -92,4 +92,19 @@ export class NpcRiderView {
     }
     for (const s of this.slots) if (s.id === null) s.model.group.visible = false;
   }
+
+  /**
+   * 「横」で押された配達員をよろけさせる（配達の草案 39 章）。side は押された向き（相手の右が 1）。
+   * 押された向きへ傾き、ハンドルを振って戻る。人の形で描いていなければ何もしない
+   */
+  stagger(id: number, side: 1 | -1) {
+    const s = this.slots.find((x) => x.id === id);
+    // 傾きは左が正なので、右（side 1）へ傾ける時は負
+    s?.model.nudge(-side * STAGGER_LEAN, STAGGER_WOBBLE, STAGGER_S);
+  }
 }
+
+/** よろけ: 傾き (rad)・ハンドルの振れ (rad)・時間 (s)【初期値】 */
+const STAGGER_LEAN = 0.3;
+const STAGGER_WOBBLE = 0.3;
+const STAGGER_S = 0.9;

@@ -19,6 +19,7 @@ import { HandoffView } from "./handoff-marks.ts";
 import { AddressSignView } from "./address-signs.ts";
 import { RestStopView } from "./rest-stops.ts";
 import { NpcRiderView } from "./npc-riders.ts";
+import { YoseFx } from "./yose-fx.ts";
 import { CutWallView } from "./cut-walls.ts";
 import { RealBuildings } from "./real-buildings.ts";
 import { RealStreets } from "./real-streets.ts";
@@ -74,6 +75,8 @@ export class WorldView {
   readonly restStops = new RestStopView();
   /** 近くの NPC の配達員を人の形で（配達の草案 30 章） */
   readonly npcRiders = new NpcRiderView();
+  /** 「横」の演出（配達の草案 39 章） */
+  readonly yoseFx = new YoseFx();
   /** 掘割の擁壁とアンダーパスの天井（北海道の世界。配達の草案 31 章） */
   readonly cutWalls = new CutWallView();
   private pruneT = 0;
@@ -202,7 +205,7 @@ export class WorldView {
           this.realBuildings.refresh();
         }
       });
-    this.scene.add(this.terrain.group, this.roadMeshes.group, this.vegetation.group, this.buildings.group, this.districts.group, this.trafficView.group, this.pedestrians.group, this.handoff.group, this.addressSigns.group, this.restStops.group, this.npcRiders.group, this.cutWalls.group);
+    this.scene.add(this.terrain.group, this.roadMeshes.group, this.vegetation.group, this.buildings.group, this.districts.group, this.trafficView.group, this.pedestrians.group, this.handoff.group, this.addressSigns.group, this.restStops.group, this.npcRiders.group, this.yoseFx.group, this.cutWalls.group);
     // 自販機・置き看板は街路樹の幹を避ける（ビジュアルの点検 2026-11-26）
     this.restStops.avoid = (x, z) => this.streetTreeNear(x, z, 0.8);
     this.setQuality(matchMedia("(pointer: coarse)").matches ? "light" : "standard");

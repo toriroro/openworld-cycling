@@ -57,6 +57,11 @@ export class CyclistModel {
   private phase = 0;
   private lean = 0;
   private steer = 0;
+  /** 一時の傾きとハンドルの振れ（「横」の演出。配達の草案 39 章）。lean は左が正 (rad)、wobble はハンドルの振れ幅 (rad) */
+  private nudgeLean = 0;
+  private nudgeWobble = 0;
+  private nudgeS = 0;
+  private nudgeT = 0;
   /** 最近の位置（進む向きを求める） */
   private trail: { t: number; x: number; z: number }[] = [];
   private clock = 0;
@@ -189,7 +194,17 @@ export class CyclistModel {
     this.group.rotation.set(0, 0, 0);
     this.group.rotateY(yaw);
     this.group.rotateX(-Math.atan(grade));
-    this.group.rotateZ(-(this.lean + rock));
+    // 一時の傾き（「横」）: すぐ傾いて、残りの時間で戻る。ハンドルは減りながら 3 回振れる
+    let nLean = 0;
+    let nSteer = 0;
+    if (this.nudgeT > 0) {
+      const u = 1 - this.nudgeT / this.nudgeS;
+      const env = u < 0.15 ? u / 0.15 : (1 - u) / 0.85;
+      nLean = this.nudgeLean * env * env * (3 - 2 * env);
+      nSteer = this.nudgeWobble * (1 - u) * Math.sin(u * Math.PI * 6);
+      this.nudgeT = Math.max(0, this.nudgeT - dt);
+    }
+    this.group.rotateZ(-(this.lean + rock + nLean));
     // ケイデンスは出力から（漕いでいない時は止める）。トレーナーのケイデンスがあればそれを使う（トレーナー連携の草案 3.4）
     const cadence = this.cadenceOverride ?? (watts > 0 ? 75 + Math.min(1, watts / 400) * 25 : 0);
     this.phase = (this.phase + (cadence / 60) * Math.PI * 2 * dt) % (Math.PI * 2);
@@ -202,7 +217,17 @@ export class CyclistModel {
       }
     }
     this.lookTime += dt;
-    this.pose(dt, { phase: this.phase, speed, watts, distance, steer: this.steer + wobble, lean: this.lean, firstPerson, headYaw: this.headYaw, look: this.lookAmount() });
+    this.pose(dt, { phase: this.phase, speed, watts, distance, steer: this.steer + wobble + nSteer, lean: this.lean + nLean, firstPerson, headYaw: this.headYaw, look: this.lookAmount() });
+  }
+
+  /**
+   * 一時だけ傾けてハンドルを振る（「横」の演出。配達の草案 39 章）。lean は左が正 (rad)。描く時だけの動きで、走りには効かない
+   */
+  nudge(lean: number, wobble: number, seconds: number) {
+    this.nudgeLean = lean;
+    this.nudgeWobble = wobble;
+    this.nudgeS = Math.max(0.05, seconds);
+    this.nudgeT = this.nudgeS;
   }
 
   /** 力み（0..1）。swayFrom から swayFrom × EFFORT_FULL_RATIO まで */

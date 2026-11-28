@@ -4,7 +4,7 @@
 
 import type { OrderKind } from "./delivery.ts";
 
-export type TalkScene = "request" | "ship" | "pickup" | "dropoff" | "rest";
+export type TalkScene = "request" | "ship" | "pickup" | "dropoff" | "rest" | "shoved";
 
 export interface TalkInput {
   scene: TalkScene;
@@ -26,6 +26,8 @@ export interface TalkInput {
   /** 品の名前と値段（体力を戻す店） */
   item?: string;
   price?: number;
+  /** 「横」で押された配達員の、押された後の体力（0〜100） */
+  energy?: number;
 }
 
 export interface Talk {
@@ -85,6 +87,15 @@ export function talkLine(i: TalkInput): Talk | null {
     }
     case "rest":
       return { who: "店の人", line: fill(pick(["{item}ですね。{price} 円です", "{item}、{price} 円になります"], i.seed, 5), i) };
+    case "shoved": {
+      // 「横」で押された配達員（配達の草案 39 章）。count はこの人を押した回数（今回を含む）。
+      // 1 回目と、体力が尽きた時は必ず。ほかは 3 回に 1 回ほど（種と回数で決まる）
+      const n = i.count ?? 1;
+      if ((i.energy ?? 100) <= 0) return { who: "配達員", line: pick(["もう脚が残ってない。ゆっくり行くよ", "勘弁して。もう速く走れない"], i.seed, 6) };
+      if (n > 1 && talkHash(i.seed, 60 + n) % 3 !== 0) return null;
+      if (n >= 3) return { who: "配達員", line: pick(["何回押すんだ！", "しつこいな、もう！"], i.seed, 6 + n) };
+      return { who: "配達員", line: pick(["危ないな！", "うわっ、寄りすぎ！", "ちょっと、押さないで！"], i.seed, 6 + n) };
+    }
   }
 }
 

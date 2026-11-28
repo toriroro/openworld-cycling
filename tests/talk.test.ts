@@ -41,4 +41,15 @@ describe("NPC の言葉", () => {
     expect(talkLook(9)).toEqual(talkLook(9));
     for (let s = -5; s < 5; s++) expect(Number.isInteger(talkHash(s, 1)) && talkHash(s, 1) >= 0).toBe(true);
   });
+  it("「横」で押された配達員: 1 回目と体力が尽きた時は必ず言い、ほかは時々。同じ人・同じ回数は同じ", () => {
+    for (let s = 0; s < 20; s++) {
+      expect(talkLine({ scene: "shoved", seed: s, count: 1, energy: 97 })?.who).toBe("配達員");
+      expect(talkLine({ scene: "shoved", seed: s, count: 4, energy: 0 })!.line).toMatch(/速く走れない|脚が残ってない/);
+    }
+    let said = 0;
+    for (let s = 0; s < 60; s++) if (talkLine({ scene: "shoved", seed: s, count: 2, energy: 94 })) said++;
+    expect(said).toBeGreaterThan(5);
+    expect(said).toBeLessThan(40);
+    expect(talkLine({ scene: "shoved", seed: 5, count: 3, energy: 91 })).toEqual(talkLine({ scene: "shoved", seed: 5, count: 3, energy: 91 }));
+  });
 });
