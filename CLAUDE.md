@@ -5,6 +5,7 @@
 ## 最初に読むもの
 
 - いまの方向: `docs/history/specs/2026-11-24-delivery-draft.md`（D0 から順に進める）
+- 1.0 の舞台: `docs/history/specs/2026-11-28-island-draft.md`（架空の初期の島。札幌の配達は後の拡張。2026-11-28 の決定）と、公開の準備 `docs/history/specs/2026-11-28-app-store-draft.md`（App Store だけで出す）
 - 全体の仕様（土台の技術・iOS の規則・運用）: `docs/history/specs/2026-11-13-openworld-cycling-overview.md`
 - モックの仕様: `docs/history/specs/2026-11-13-mock.md`
 
