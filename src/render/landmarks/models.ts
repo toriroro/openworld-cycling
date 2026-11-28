@@ -189,6 +189,16 @@ export function buildLandmark(
     case "hitsujigaoka":
       b.hitsujigaoka();
       break;
+    // はまなす島（島の草案 14 章）
+    case "harbor":
+      b.harbor();
+      break;
+    case "arcadegate":
+      b.arcadeGate();
+      break;
+    case "lighthouse":
+      b.lighthouse();
+      break;
   }
   return parts;
 }
@@ -2365,6 +2375,119 @@ class Builder {
         beam(S, p, add(p, UP, 0.45), 0.09, dark);
       }
       placed++;
+    }
+  }
+
+  // ---- はまなす島の名所（島の草案 14 章）。架空の名所なので寸法は目安 ----
+
+  /** 浜風れんが倉庫とフェリー乗り場: れんがの倉庫（切妻・アーチの戸）、乗り場（白い 2 階と硝子の帯）、桟橋 */
+  harbor() {
+    const S = this.P.solid;
+    const brick = hex("#8f3f2e"),
+      brickDark = hex("#6e2f23"),
+      roof = hex("#4a4d52"),
+      door = hex("#3b2a22");
+    for (const f of this.feats("building")) {
+      const fp = this.poly(f);
+      const r = minRect(fp);
+      const y0 = this.base(fp) - 0.2;
+      const H = 7.5;
+      block(S, v3(r.cx, y0, r.cz), r.X, r.w, 0.6, r.d, C.granite);
+      block(S, v3(r.cx, y0 + 0.6, r.cz), r.X, r.w - 0.3, H - 0.6, r.d - 0.3, brick);
+      // 軒の帯と、長い面のアーチの戸・小窓
+      block(S, v3(r.cx, y0 + H - 0.5, r.cz), r.X, r.w, 0.5, r.d, brickDark);
+      const Z = v3(-r.X.z, 0, r.X.x);
+      for (const s of [1, -1]) {
+        const n = v3(Z.x * s, 0, Z.z * s);
+        const p0 = add(add(v3(r.cx, 0, r.cz), n, r.d / 2 - 0.1), v3(r.X.x, 0, r.X.z), (-s * r.w) / 2);
+        windows(S, s > 0 ? p0 : add(p0, v3(r.X.x, 0, r.X.z), 0), s > 0 ? n : n, r.w, y0 + 0.7, 3.6, 2.6, 7.5, door, brickDark);
+        windows(S, p0, n, r.w, y0 + 5, 1.1, 0.9, 3.75, hex("#2e3338"), brickDark);
+      }
+      gableRoof(S, v3(r.cx, y0 + H, r.cz), r.X, r.w, r.d, r.d * 0.28, 0.5, roof, brick);
+    }
+    for (const f of this.feats("station")) {
+      const fp = this.poly(f);
+      const r = minRect(fp);
+      const y0 = this.base(fp) - 0.2;
+      block(S, v3(r.cx, y0, r.cz), r.X, r.w, 4.2, r.d, C.white);
+      block(this.P.shiny, v3(r.cx, y0 + 4.2, r.cz), r.X, r.w - 0.4, 3.4, r.d - 0.4, C.glass);
+      block(S, v3(r.cx, y0 + 7.6, r.cz), r.X, r.w + 1.6, 0.6, r.d + 1.6, hex("#2f5d8a"));
+      // 入口の庇（道の側）
+      const Z = v3(-r.X.z, 0, r.X.x);
+      for (const s of [1, -1]) windows(this.P.shiny, add(add(v3(r.cx, 0, r.cz), v3(Z.x * s, 0, Z.z * s), r.d / 2), v3(r.X.x, 0, r.X.z), (-s * r.w) / 2 + (s < 0 ? r.w : 0) * 0), v3(Z.x * s, 0, Z.z * s), r.w, y0 + 0.6, 2.8, 2.2, 3.2, C.glass, C.frameWhite);
+    }
+    for (const f of this.feats("path")) {
+      // 桟橋: 岸の高さで海へ延びる板と杭
+      const fp = this.poly(f);
+      const r = minRect(fp);
+      const y = Math.max(...fp.map((p) => this.g(p[0], p[1]))) + 0.1;
+      block(S, v3(r.cx, y - 0.5, r.cz), r.X, r.w, 0.5, r.d, C.wood);
+      const Z = v3(-r.X.z, 0, r.X.x);
+      for (let a = -r.w / 2 + 2; a < r.w / 2; a += 6)
+        for (const s of [1, -1]) {
+          const px = r.cx + r.X.x * a + Z.x * s * (r.d / 2 - 0.4);
+          const pz = r.cz + r.X.z * a + Z.z * s * (r.d / 2 - 0.4);
+          block(S, v3(px, y - 5, pz), r.X, 0.4, 4.6, 0.4, C.woodDark);
+          // 手すり
+          beam(S, v3(px, y, pz), v3(px, y + 1.1, pz), 0.08, C.white);
+        }
+    }
+  }
+
+  /** 商店街の門: 2 本の柱と、道をまたぐ梁・看板・小さな屋根。柱は歩道の外（敷地の端） */
+  arcadeGate() {
+    const S = this.P.solid;
+    const red = hex("#a8352b"),
+      dark = hex("#2d2a28"),
+      gold = hex("#d8b24a");
+    for (const f of this.feats("gate")) {
+      const p = this.poly(f);
+      const a = p[0],
+        b = p[p.length - 1];
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const X = v3((b[0] - a[0]) / l, 0, (b[1] - a[1]) / l);
+      const mid = v3((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2);
+      const y0 = Math.min(this.g(a[0], a[1]), this.g(b[0], b[1]));
+      const H = 6.4;
+      for (const q of [a, b]) {
+        block(S, v3(q[0], y0 - 0.3, q[1]), X, 0.9, 0.8, 0.9, C.granite);
+        block(S, v3(q[0], y0 + 0.5, q[1]), X, 0.6, H - 0.5, 0.6, red);
+        // 提灯
+        block(this.P.glow, v3(q[0], y0 + 3.2, q[1]), X, 0.5, 0.8, 0.5, C.lampOn);
+      }
+      block(S, v3(mid.x, y0 + H, mid.z), X, l + 1.6, 0.5, 0.7, dark);
+      block(S, v3(mid.x, y0 + H - 1.6, mid.z), X, l * 0.55, 1.3, 0.25, red);
+      block(S, v3(mid.x, y0 + H - 1.45, mid.z), X, l * 0.5, 1.0, 0.3, gold);
+      gableRoof(S, v3(mid.x, y0 + H + 0.5, mid.z), X, l + 1.2, 1.6, 0.6, 0.3, dark, null);
+    }
+  }
+
+  /** 灯台: 白い塔（上ほど細い）・回廊・硝子の灯室・赤い屋根。脇の小屋 */
+  lighthouse() {
+    const S = this.P.solid;
+    for (const f of this.replaced()) {
+      const fp = this.poly(f);
+      const r = minRect(fp);
+      const y0 = this.base(fp) - 0.3;
+      if (f.tags.man_made === "lighthouse") {
+        const H = Number(f.tags.height ?? 16);
+        const c = v3(r.cx, y0, r.cz);
+        cylinder(S, v3(c.x, y0 - 0.5, c.z), 4.2, 1.2, C.granite, 14);
+        cylinder(S, v3(c.x, y0 + 0.7, c.z), 3.2, H, C.white, 14, 2.3);
+        cylinder(S, v3(c.x, y0 + 0.7 + H, c.z), 3.3, 0.35, C.black, 14);
+        cylinder(this.P.shiny, v3(c.x, y0 + 1.05 + H, c.z), 1.8, 2.2, C.glassLight, 12);
+        cylinder(this.P.glow, v3(c.x, y0 + 1.6 + H, c.z), 0.8, 1.0, C.lampOn, 8);
+        cylinder(S, v3(c.x, y0 + 3.25 + H, c.z), 2.1, 1.6, hex("#b5392f"), 12, 0.2);
+        for (let i = 0; i < 12; i++) {
+          const t = (i / 12) * Math.PI * 2;
+          const px = c.x + Math.cos(t) * 3.1,
+            pz = c.z + Math.sin(t) * 3.1;
+          beam(S, v3(px, y0 + 1.05 + H, pz), v3(px, y0 + 2.1 + H, pz), 0.07, C.black);
+        }
+      } else {
+        block(S, v3(r.cx, y0, r.cz), r.X, r.w, 3.2, r.d, C.white);
+        gableRoof(S, v3(r.cx, y0 + 3.2, r.cz), r.X, r.w, r.d, 1.8, 0.4, hex("#b5392f"), C.white);
+      }
     }
   }
 }

@@ -7,7 +7,7 @@ import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
 import { FIXED_WEATHER, type Weather, type WeatherKind, WEATHER_LABELS, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
 import { type CareerId, careerSteps, type DayRecord, newlyDone, pushDay } from "./shared/career.ts";
-import { AREA_BONUS, type AreaDef, type AreaId, areaOf, AREAS, areasFromJSON, CAFE_REACH, FIRST_DROP, FIRST_ORDERS, FIRST_PICKUP, feedGapFactor, nextAreaAt, openableAreas, START_AREA, VISIT_SPEED } from "./shared/areas.ts";
+import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, CAFE_REACH, FIRST_DROP, FIRST_ORDERS, FIRST_PICKUP, feedGapFactor, nextAreaAt, openableAreas, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
 import { RiddenLog } from "./sim/ridden.ts";
 import { watchChoice } from "./sim/watch.ts";
 import { CRR, DT } from "./sim/bicycle.ts";
@@ -36,6 +36,7 @@ import { TalkToast } from "./ui/talk-view.ts";
 import { type Talk, talkHash, talkLine, talkLook, type TalkLook } from "./shared/talk.ts";
 import { compass, LandmarkBook } from "./ui/landmark-book.ts";
 import { arrivedAt, isLandmarkStamp, type LandmarkData, landmarkStampId } from "./shared/world/landmarks.ts";
+import { achievements, isFast, isPerfectDay } from "./shared/achievements.ts";
 import { nearestOnNetwork } from "./sim/route-plan.ts";
 import type { RoadClient } from "./workers/road-client.ts";
 import { type BleDevice, DEFAULT_CW, type DeviceRole, TrainerLink } from "./sim/trainer/link.ts";
@@ -49,7 +50,7 @@ import { readActivityFile } from "./shared/activity-file.ts";
 import { AdventurePanel, type PreviewRow } from "./ui/adventure-panel.ts";
 import { JOURNEY_MAX_S, JourneySim } from "./sim/journey.ts";
 import { JourneyPanel } from "./ui/journey-panel.ts";
-import { AddressBook, type AddressPoint, parseAddressName, shortAddress } from "./shared/world/address.ts";
+import { AddressBook, type AddressPoint, banchiAt, parseAddressName, shortAddress } from "./shared/world/address.ts";
 import type { Junction } from "./shared/world/types.ts";
 import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, REGULAR_AFTER, sameWay } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
@@ -264,10 +265,17 @@ export class Game {
   private mapNote: { text: string; until: number } | null = null;
   /** 住所（北海道の世界。配達の草案 13 章） */
   addresses: AddressBook | null = null;
+  /** 碁盤の番地（島。丁目ごとの [x, z, 番地, ...]） */
+  private banchi: Record<string, number[]> | null = null;
+  /** 実績の記録（島の草案 6 章） */
+  private record = { fast: 0, perfectDays: 0, perfectDay: -1, places: new Set<string>(), landmarks: new Set<string>() };
+  private landmarkCheckAt = 0;
   /** 配達の注文を出す丁目と、配達を受けられる範囲（世界座標） */
   private deliveryArea: { x0: number; z0: number; x1: number; z1: number; points: AddressPoint[] } | null = null;
   /** 開いた地区（配達の草案 36.7）。注文はこの地区の中だけ */
-  areas = new Set<AreaId>([START_AREA]);
+  /** 地区の決め事（世界ごと。札幌・はまなす島） */
+  areaRules: AreaRules = SAPPORO_AREA_RULES;
+  areas = new Set<AreaId>([SAPPORO_AREA_RULES.start]);
   private openPts: { n: number; list: AddressPoint[] } | null = null;
   /** 配達の範囲の丁目ごとの止まる所（道路の全部から。面した走れる道の無い丁目は無い。配達の草案 24.4） */
   private spots: Map<string, RoadSpot> | null = null;
@@ -420,6 +428,8 @@ export class Game {
     this.anchor = { ...start };
     // 配達は配達の範囲のある世界だけ（札幌・初期の島。配達の草案 28 章、島の草案）
     this.mode = opts.mode === "delivery" && view.world.delivery ? "delivery" : "cycling";
+    this.areaRules = view.world.delivery?.areas ?? SAPPORO_AREA_RULES;
+    this.areas = new Set<AreaId>([this.areaRules.start]);
     this.title = new TitleScreen(view.world, this.mode);
     this.help = new ControlsHelp(this.mode);
     // 出典（北海道の世界は走っている間も見える所に出す。北海道の草案 3.1・3.2）
@@ -792,7 +802,7 @@ export class Game {
       outfit: this.outfit,
       watching: this.watching,
       adventure: this.adventure?.toJSON() ?? this.keptAdventure ?? null,
-      work: { money: this.wallet, delivered: this.delivered, onTime: this.onTime, stamina: this.stamina.toJSON(), guide: this.deliveryGuide, routeStyle: this.routeStyle, app: this.appOn, regulars: this.regulars, economy: this.market?.state ?? this.economySaved, gear: this.gear, bike: { ...this.care }, day: { ...this.dayStats }, days: this.dayLog, areas: [...this.areas], ownCar: this.ownCar ? { drive: this.ownDrive } : null, car: { ...this.carCare }, carMods: { ...this.carMods } },
+      work: { money: this.wallet, delivered: this.delivered, onTime: this.onTime, stamina: this.stamina.toJSON(), guide: this.deliveryGuide, routeStyle: this.routeStyle, app: this.appOn, regulars: this.regulars, economy: this.market?.state ?? this.economySaved, gear: this.gear, bike: { ...this.care }, day: { ...this.dayStats }, days: this.dayLog, areas: [...this.areas], ownCar: this.ownCar ? { drive: this.ownDrive } : null, car: { ...this.carCare }, carMods: { ...this.carMods }, record: { fast: this.record.fast, perfectDays: this.record.perfectDays, perfectDay: this.record.perfectDay, places: [...this.record.places], landmarks: [...this.record.landmarks] } },
     };
   }
 
@@ -1433,7 +1443,12 @@ export class Game {
   private setupDelivery() {
     // 配達の範囲と住所は世界ごと（札幌は D0 の範囲、島は島の草案 4 章）
     // 配達の遊び方は配達の範囲のある世界だけ（constructor の mode）
-    const place = this.view.world.delivery ?? { box: { x0: 0, z0: 0, x1: 0, z1: 0 }, home: "", text: "" };
+    const place = this.view.world.delivery ?? { box: { x0: 0, z0: 0, x1: 0, z1: 0 }, home: "", text: "", areas: SAPPORO_AREA_RULES, gridOnly: true };
+    // 番地（島。札幌には無い）
+    void fetch(`${this.view.world.base}banchi.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<Record<string, number[]>>) : null))
+      .then((b) => (this.banchi = b && typeof b === "object" && !Array.isArray(b) ? b : null))
+      .catch(() => (this.banchi = null));
     const a = { x: place.box.x0, z: place.box.z0 };
     const b = { x: place.box.x1, z: place.box.z1 };
     void fetch(`${this.view.world.base}addresses.json`)
@@ -1442,7 +1457,7 @@ export class Game {
         if (!list) return;
         this.addresses = new AddressBook(list);
         const m = DELIVERY_MARGIN;
-        let points = list.filter((p) => p.jo !== undefined && p.x > a.x + m && p.x < b.x - m && p.z > a.z + m && p.z < b.z - m);
+        let points = list.filter((p) => (p.jo !== undefined || !place.gridOnly) && p.x > a.x + m && p.x < b.x - m && p.z > a.z + m && p.z < b.z - m);
         // 面した走れる道の無い丁目（北大の構内など）は、注文の届け先にしない。道路は全部を持っている北海道の世界から引く
         const local = this.view.world.local;
         const book = this.addresses;
@@ -1647,7 +1662,9 @@ export class Game {
     this.fuelWarned = 1;
     this.dayStats = w?.day ? { ...w.day } : { day: -1, delivered: 0, earned: 0, onTime: 0 };
     this.dayLog = w?.days ? [...w.days] : [];
-    this.areas = new Set(areasFromJSON(w?.areas, this.delivered));
+    this.areas = new Set(areasFromJSON(w?.areas, this.delivered, this.areaRules));
+    const rc = w?.record;
+    this.record = { fast: rc?.fast ?? 0, perfectDays: rc?.perfectDays ?? 0, perfectDay: rc?.perfectDay ?? -1, places: new Set(rc?.places ?? []), landmarks: new Set(rc?.landmarks ?? []) };
     this.ownCar = !!w?.ownCar;
     this.ownDrive = !!w?.ownCar?.drive;
     this.openPts = null;
@@ -1757,7 +1774,7 @@ export class Game {
           if (regular.length) return makeOrder(this.openPoints(), p.x, p.z, no, seed, { pickups: regular.filter((r) => this.inOpenArea(r.x, r.z)), source: "regular" });
           return this.appOn ? this.appOrder(p.x, p.z, no, seed) : null;
         },
-        feedGapFactor(this.areas.size),
+        feedGapFactor(this.areas.size, this.areaRules.areas.length),
       );
     const limit = this.carry();
     const items = this.feed.items.map((it) => ({
@@ -2012,14 +2029,15 @@ export class Game {
     if (!m || i === undefined || !nodes) return null;
     const p = m.arena.chomes[i];
     // 配達の範囲の外の市町（札幌市と区を除く）
-    const towns = nodes.filter((n) => n.kind === "town" && n.name !== "札幌市" && !n.name.endsWith("区"));
+    const ferry = this.view.world.delivery?.freight;
+    const towns = ferry ? ferry.map((f) => ({ name: f.name, x: f.x, z: f.z, extraKm: f.extraKm, extraMin: f.extraMin })) : nodes.filter((n) => n.kind === "town" && n.name !== "札幌市" && !n.name.endsWith("区")).map((n) => ({ name: n.name, x: n.x, z: n.z, extraKm: 0, extraMin: 0 }));
     this.freightDests.set(from, "pending");
     void Promise.all(towns.map((t) => this.roads.truckRoute(p.x, p.z, t.x, t.z))).then((routes) => {
       const out: FreightDest[] = [];
       routes.forEach((r, j) => {
         if (!r) return;
         const t = towns[j];
-        out.push({ town: t.name, x: t.x, z: t.z, km: Math.round(r.m / 100) / 10, min: Math.round(r.s / 60) });
+        out.push({ town: t.name, x: t.x, z: t.z, km: Math.round(r.m / 100) / 10 + t.extraKm, min: Math.round(r.s / 60) + t.extraMin });
         const cum = [0];
         for (let q = 2; q < r.path.length; q += 2) cum.push(cum[cum.length - 1] + Math.hypot(r.path[q] - r.path[q - 2], r.path[q + 1] - r.path[q - 1]));
         this.freightPaths.set(`${from}|${t.name}`, { path: r.path, cum });
@@ -2098,7 +2116,8 @@ export class Game {
     if (!pose) return { address: null, owner: null, heading: 0 };
     const at = this.addresses?.at(pose.x, pose.z);
     const heading = ((Math.atan2(pose.dx, -pose.dz) * 180) / Math.PI + 360) % 360;
-    return { address: at?.name ?? null, owner: (at && this.market?.ownerOf(at.name)?.name) ?? null, heading };
+    const no = at ? banchiAt(this.banchi?.[at.name], pose.x, pose.z) : null;
+    return { address: at ? (no ? `${at.name}${no}番地` : at.name) : null, owner: (at && this.market?.ownerOf(at.name)?.name) ?? null, heading };
   }
 
   /** 縄張りの画像（持ち主が変わった時だけ塗り直す） */
@@ -2106,8 +2125,8 @@ export class Game {
   /** まだ開いていない地区を塗る画像（経済の場の升を使う。配達の草案 36.7） */
   private areaLayer() {
     const m = this.market;
-    if (!m || this.areas.size >= AREAS.length) return null;
-    const can = new Set(openableAreas(this.areas, this.delivered).map((a) => a.id));
+    if (!m || this.areas.size >= this.areaRules.areas.length) return null;
+    const can = new Set(openableAreas(this.areas, this.delivered, this.areaRules).map((a) => a.id));
     const key = `${[...this.areas].join()}|${[...can].join()}`;
     const r = m.arena.raster;
     let img = this.areaImg;
@@ -2119,7 +2138,7 @@ export class Game {
       const data = ctx.createImageData(r.nx, r.nz);
       const of = m.arena.chomes.map((c) => {
         const g = parseAddressName(c.name);
-        return g ? areaOf({ name: c.name, x: c.x, z: c.z, ...g }) : null;
+        return g ? this.areaRules.areaOf({ name: c.name, x: c.x, z: c.z, ...g }) : null;
       });
       for (let i = 0; i < r.idx.length; i++) {
         const c = r.idx[i];
@@ -2689,7 +2708,7 @@ export class Game {
   /** (x, z) の地区（住所の無い所は null） */
   private areaAt(x: number, z: number): AreaId | null {
     const p = this.addresses?.at(x, z);
-    return p ? areaOf(p) : null;
+    return p ? this.areaRules.areaOf(p) : null;
   }
 
   /** (x, z) が開いた地区か（配達の草案 36.7） */
@@ -2704,13 +2723,13 @@ export class Game {
     // 車で乗っている時は、車で止まれる所のある丁目だけ（配達の草案 36.13）
     const n = this.areas.size * 2 + (this.driving ? 1 : 0);
     const car = this.driving ? this.carSpots : null;
-    if (this.openPts?.n !== n) this.openPts = { n, list: all.filter((p) => this.areas.has(areaOf(p)) && (!car || car.has(p.name))) };
+    if (this.openPts?.n !== n) this.openPts = { n, list: all.filter((p) => this.areas.has(this.areaRules.areaOf(p)) && (!car || car.has(p.name))) };
     return this.openPts.list;
   }
 
   /** 寄った名所・喫茶店が、開けられる地区の寄る所なら開く */
   private visitArea(at: { landmark: string } | { cafe: string }) {
-    for (const a of openableAreas(this.areas, this.delivered)) {
+    for (const a of openableAreas(this.areas, this.delivered, this.areaRules)) {
       const s = a.stop;
       if (!s) continue;
       if (("landmark" in s && "landmark" in at && s.landmark === at.landmark) || ("cafe" in s && "cafe" in at && s.cafe === at.cafe)) {
@@ -2730,7 +2749,7 @@ export class Game {
     const now = performance.now();
     if (!ride?.road || now - this.areaCheckAt < 300 || ride.speed >= VISIT_SPEED) return;
     this.areaCheckAt = now;
-    const can = openableAreas(this.areas, this.delivered);
+    const can = openableAreas(this.areas, this.delivered, this.areaRules);
     if (!can.length) return;
     const p = ride.pose();
     for (const a of can) {
@@ -2778,7 +2797,7 @@ export class Game {
 
   /** 地区の寄る所へ経路を引いて、着いたら止まる */
   goToArea(id: AreaId) {
-    const a = AREAS.find((x) => x.id === id);
+    const a = this.areaRules.areas.find((x) => x.id === id);
     const st = a && this.areaStop(a);
     if (!st || !this.ride) return;
     this.goalLandmark = st.landmark;
@@ -2790,7 +2809,7 @@ export class Game {
 
   /** 配達アプリの上の帯: 開けられる地区（押すと近い寄る所へ）か、次の地区まであと何件か */
   private updateAreaTip() {
-    const can = openableAreas(this.areas, this.delivered);
+    const can = openableAreas(this.areas, this.delivered, this.areaRules);
     if (can.length) {
       const p = this.ride?.pose();
       const near = can
@@ -2802,8 +2821,8 @@ export class Game {
         return;
       }
     }
-    const at = nextAreaAt(this.areas, this.delivered);
-    this.phone.setTip(at === null ? "" : `次の地区まで あと ${at - this.delivered} 件（地区 ${this.areas.size} / ${AREAS.length}）`, null);
+    const at = nextAreaAt(this.areas, this.delivered, this.areaRules);
+    this.phone.setTip(at === null ? "" : `次の地区まで あと ${at - this.delivered} 件（地区 ${this.areas.size} / ${this.areaRules.areas.length}）`, null);
   }
 
   /** メニューのボタン（メニューを開いていればその中の label のボタン、閉じていればメニューのボタン） */
@@ -2917,7 +2936,7 @@ export class Game {
   /** 段の道筋（配達の草案 36 章 D8b） */
   career() {
     const own = this.market?.own() ?? null;
-    return careerSteps({ delivered: this.delivered, money: this.wallet, gear: this.gear, ownCar: this.ownCar, areas: { open: this.areas.size, total: AREAS.length }, company: own ? { cash: own.cash, staff: own.staff, fleet: own.fleet ?? {}, contracts: (own.contracts ?? []).length } : null });
+    return careerSteps({ delivered: this.delivered, money: this.wallet, gear: this.gear, ownCar: this.ownCar, areas: { open: this.areas.size, total: this.areaRules.areas.length }, company: own ? { cash: own.cash, staff: own.staff, fleet: own.fleet ?? {}, contracts: (own.contracts ?? []).length } : null });
   }
 
   /** 段が済んだら知らせる（1 秒に 1 回見る。読み込んだ時に済んでいた段は知らせない） */
@@ -2964,6 +2983,7 @@ export class Game {
       carry: this.carry(),
       deliveries: this.deliveries.map((d) => ({ phase: d.phase, target: d.target.name, reward: d.order.reward, remaining: ride ? d.remaining(ride.time) : 0 })),
       career: this.career(),
+      achievements: this.achievementList(),
       days: [...this.dayLog.slice(-13), { day: ds.day, delivered: ds.delivered, earned: ds.earned }],
       weekdayOf: (d) => WEEKDAYS[d - Math.floor(d / 7) * 7],
     };
@@ -3507,6 +3527,12 @@ export class Game {
     ds.delivered++;
     ds.earned += r.reward;
     if (!r.late) ds.onTime++;
+    // 実績の記録（島の草案 6 章）
+    if (isFast(r.elapsed, r.order.limit)) this.record.fast++;
+    if (isPerfectDay(ds) && this.record.perfectDay !== ds.day) {
+      this.record.perfectDays++;
+      this.record.perfectDay = ds.day;
+    }
     // 店から受け取った配達は、店ごとに数える（常連。配達の草案 16 章）
     const extra: [string, string][] = [];
     const shop = r.order.pickup;
@@ -3518,6 +3544,7 @@ export class Game {
     // 届け先の丁目の件数に入れる（所属の業者、無ければ個人。縄張り）
     const dropAt = this.addresses.at(r.order.dropoff.x, r.order.dropoff.z);
     if (dropAt && this.market) this.market.record(this.worldToday(), dropAt.name, r.reward, r.late);
+    if (dropAt) this.record.places.add(dropAt.name);
     this.deliveries = this.deliveries.filter((x) => x !== d);
     if (d.order.no === this.waitingNo) this.waitingPerson = null;
     this.deliveryNote = null;
@@ -3612,7 +3639,7 @@ export class Game {
     const goal = this.ride?.goal;
     const out = list.map((lm) => ({ x: lm.x, z: lm.z, name: lm.name, visited: this.stampSet.has(landmarkStampId(lm.id)), goal: !!goal && goal.x === lm.x && goal.z === lm.z }));
     // 地区の寄る所の喫茶店（まだ開いていない地区だけ。配達の草案 36.7）
-    for (const a of AREAS) {
+    for (const a of this.areaRules.areas) {
       if (this.areas.has(a.id) || !a.stop || !("cafe" in a.stop)) continue;
       const st = this.areaStop(a);
       if (st) out.push({ x: st.x, z: st.z, name: a.stopName, visited: false, goal: !!goal && Math.hypot(goal.x - st.x, goal.z - st.z) < 1 });
@@ -3621,6 +3648,54 @@ export class Game {
   }
 
   /** 止まった所が名所の区域のそば（名所の草案）なら、名所の立ち寄りにする */
+  /** 配達の間に名所に寄ったか（実績。止まっている時に名所の区域の近く。1 秒ごと） */
+  private noteLandmark() {
+    const ride = this.ride;
+    const list = this.view.landmarks?.list;
+    const now = performance.now();
+    if (!ride?.road || !list?.length || ride.speed > VISIT_SPEED || now - this.landmarkCheckAt < 1000) return;
+    this.landmarkCheckAt = now;
+    const p = ride.pose();
+    for (const lm of list)
+      if (!this.record.landmarks.has(lm.id) && arrivedAt(lm, p.x, p.y, p.z)) {
+        this.record.landmarks.add(lm.id);
+        void this.save();
+      }
+  }
+
+  /** 実績（島の草案 6 章）の入力を集める */
+  private achievementList() {
+    const m = this.market;
+    const own = m?.own() ?? null;
+    const points = this.deliveryArea?.points ?? [];
+    // 地区ごとの丁目の持ち主の数。自分の業者がいちばん多い地区を数える
+    let top = 0;
+    if (own && m)
+      for (const a of this.areaRules.areas) {
+        const count = new Map<string, number>();
+        for (const p of points) {
+          if (this.areaRules.areaOf(p) !== a.id) continue;
+          const o = m.ownerOf(p.name);
+          if (o) count.set(o.name, (count.get(o.name) ?? 0) + 1);
+        }
+        const mine = count.get(own.name) ?? 0;
+        if (mine > 0 && [...count].every(([k, v]) => k === own.name || v < mine)) top++;
+      }
+    return achievements({
+      delivered: this.delivered,
+      fast: this.record.fast,
+      perfectDays: this.record.perfectDays,
+      places: { done: points.filter((p) => this.record.places.has(p.name)).length, total: points.length },
+      landmarks: { done: (this.view.landmarks?.list ?? []).filter((l) => this.record.landmarks.has(l.id)).length, total: this.view.landmarks?.list.length ?? 0 },
+      regulars: Object.values(this.regulars).filter((n) => n >= REGULAR_AFTER).length,
+      carrier: this.gear === "carrier" || !!own,
+      ownCar: this.ownCar || !!own,
+      opened: !!own,
+      mid: !!own && kindOf(own.staff) !== "solo",
+      areasTop: { top, total: this.areaRules.areas.length },
+    });
+  }
+
   private checkLandmark(t: number) {
     const ride = this.ride;
     const list = this.view.landmarks?.list;
@@ -3838,6 +3913,7 @@ export class Game {
       this.checkCafe(t);
       // 名所の立ち寄り（回って眺める視点）はサイクリングだけ（配達の草案 28 章）
       if (this.mode === "cycling") this.checkLandmark(t);
+      else this.noteLandmark();
     }
     // 眺めている間の立ち寄り（冒険の距離が尽きて止まった所など）は、20 秒見せてから出発する（冒険の草案 4.1）
     if (this.watching && this.stop && !this.paused && t - this.stop.t0 > WATCH_STOP_MS) this.depart();

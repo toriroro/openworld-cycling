@@ -4,7 +4,7 @@
 // - 長距離の便: 便を持てる（中堅）ようになり、資金が 2 トンの値段 + TRUCK_BUFFER（既定 5 万円）を超えたら、2 トンで運べる申し込みのうち見込みの利益が最大の物を 1 本ずつ（上限まで）
 // - 10 トン: 大手になり、資金が 10 トンの値段を超えた日を記録する（買わない）
 // 日数は世界の日（世界の 7 日 = 現実の 1 日）。RIDE_H（既定 0）: 経営者が現実の 1 日に自分で走る時間。RIDE_YEN（既定 5500）: 走った 1 時間の稼ぎ。業者の資金に足す。
-// 開発サーバーが動いている前提（MAP_BASE、既定 5180）。node scripts/career-sim.mjs。結果は artifacts/career/result-<RIDE_H>h.json。
+// WORLD=island で、はまなす島（島の草案）。開発サーバーが動いている前提（MAP_BASE、既定 5180）。node scripts/career-sim.mjs。結果は artifacts/career/result-<RIDE_H>h.json。
 
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -30,7 +30,7 @@ const page = await (await browser.newContext({ viewport: { width: 1000, height: 
 await page.routeWebSocket(/.*/, () => {});
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.game.market && window.__dev.game.roads?.world?.local, null, { timeout: 240000, polling: 250 });
 
 const runs = await page.evaluate(

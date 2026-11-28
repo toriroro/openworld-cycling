@@ -89,6 +89,8 @@ export interface WorkSave {
   car?: Partial<Record<DriveKind, CarCare>>;
   /** 自分の車の付け替え（車の種類ごと。D7c、配達の草案 35 章） */
   carMods?: Partial<Record<DriveKind, CarMods>>;
+  /** 実績の記録（島の草案 6 章）: 期限の半分で届けた件数、遅れ 0 の日の数と最後のその日、届けた丁目・番地、寄った名所 */
+  record?: { fast: number; perfectDays: number; perfectDay: number; places: string[]; landmarks: string[] };
 }
 
 /** 仕事を始めた時の所持金 (円)【初期値】（最初から喫茶店で食べられるように） */
@@ -145,6 +147,19 @@ export function sanitizeWork(value: unknown): WorkSave {
       for (const k of ["kei", "van", "truck"] as DriveKind[]) if (c[k]) out[k] = modsFromJSON(c[k]);
       return out;
     })(),
+    record: w.record
+      ? (() => {
+          const r = rec(w.record);
+          const strs = (v: unknown, max: number) => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string" && x.length <= 32))].slice(0, max) : []);
+          return {
+            fast: Math.round(num(r.fast, 0, 0, 1e9)),
+            perfectDays: Math.round(num(r.perfectDays, 0, 0, 1e6)),
+            perfectDay: Math.round(num(r.perfectDay, -1, -1, 1e9)),
+            places: strs(r.places, 3000),
+            landmarks: strs(r.landmarks, 64),
+          };
+        })()
+      : undefined,
   };
 }
 

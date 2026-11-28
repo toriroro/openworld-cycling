@@ -43,6 +43,24 @@ export function shortAddress(p: AddressPoint): string {
   return `${p.ns === "大通" ? "大通" : `${p.ns}${p.jo}`}${p.ew}${p.chome}`;
 }
 
+/**
+ * 番地（島の草案 4 章、I3 a）。丁目ごとの敷地の真ん中と番地の並び [x, z, 番地, ...]（scripts/island の banchi.json）から、
+ * (x, z) にいちばん近い敷地の番地。maxD (m) より遠ければ null。距離は 2 乗のまま比べる
+ */
+export function banchiAt(list: readonly number[] | undefined, x: number, z: number, maxD = 30): number | null {
+  if (!list) return null;
+  let best: number | null = null;
+  let bd = maxD * maxD;
+  for (let i = 0; i + 2 < list.length; i += 3) {
+    const d = (list[i] - x) * (list[i] - x) + (list[i + 1] - z) * (list[i + 1] - z);
+    if (d < bd) {
+      bd = d;
+      best = list[i + 2];
+    }
+  }
+  return best;
+}
+
 /** 点を引く格子の一辺 (m) */
 const CELL = 250;
 

@@ -7,7 +7,7 @@
 //
 // 変換データは OSM の派生データベース（ODbL 1.0）。標高は国土地理院の標高タイルを加工したもの。
 
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { convertBuildings, type Seg } from "./buildings.ts";
 import { BUILDING_REC } from "../../src/shared/world/hokkaido.ts";
 import { buildSidewalks, buildingCoverage, coverageAt, junctionShapesOf, PadIndex } from "./sidewalks.ts";
@@ -29,6 +29,7 @@ import { HOKKAIDO_LANDUSE, HOKKAIDO_WATER, type HokkaidoMeta } from "../../src/s
 import { ISLAND_AREA } from "../../src/shared/world/island.ts";
 import { generateIsland, ISLAND_TOWN_NAME } from "../island/generate.ts";
 import { islandChecks } from "../island/checks.ts";
+import { islandWalkCoverage } from "../island/walk.ts";
 
 const AREA = process.argv[2] ?? "h2";
 if (AREA !== "h0" && AREA !== "h2" && AREA !== "island") throw new Error(`範囲は h0・h2・island（${AREA}）`);
@@ -43,6 +44,26 @@ const lap = (what: string) => {
   log(`${what} ${((performance.now() - t0) / 1000).toFixed(1)}s`);
   t0 = performance.now();
 };
+
+/** 格子の値の、周り r 格子の最大（縦・横に分けて） */
+function maxFilter<T extends { nx: number; nz: number; v: Float32Array }>(g: T, r: number): T {
+  const { nx, nz } = g;
+  const a = new Float32Array(nx * nz);
+  for (let j = 0; j < nz; j++)
+    for (let i = 0; i < nx; i++) {
+      let m = 0;
+      for (let k = Math.max(0, i - r); k <= Math.min(nx - 1, i + r); k++) m = Math.max(m, g.v[j * nx + k]);
+      a[j * nx + i] = m;
+    }
+  const b = new Float32Array(nx * nz);
+  for (let j = 0; j < nz; j++)
+    for (let i = 0; i < nx; i++) {
+      let m = 0;
+      for (let k = Math.max(0, j - r); k <= Math.min(nz - 1, j + r); k++) m = Math.max(m, a[k * nx + i]);
+      b[j * nx + i] = m;
+    }
+  return { ...g, v: b };
+}
 
 // ---- 範囲（世界座標で、元データが全部ある内側の矩形。10m に丸める） ----
 function worldRect(b: LatLonBox) {
@@ -435,7 +456,10 @@ const pads = new PadIndex(junctionShapesOf(built.roads, built.junctions));
 const streetOut = buildStreets(rd, dem5, rideSegs, new Set(built.roads.filter((r) => !r.minor && !r.street).flatMap((r) => r.ways)), 250, (x, z) => coverageAt(coverage, x, z), pads);
 lap(`走らない道 ${streetOut.stats.km.join("km・")}km`);
 // 幹線の歩道と街路樹
-const sidewalkOut = buildSidewalks(built.roads, built.junctions, buildingOut?.data ?? new Float32Array(0), coverage, 250, streetOut);
+// 島: 歩道を出すかを道 1 本ごとに決める（150m の範囲の最大の込み具合で、道の半分以上が足りるか。島の草案 15 章）
+const islandWalk = ISLAND ? islandWalkCoverage(maxFilter(coverage, 15), built.roads) : null;
+const walkCoverage = islandWalk?.grid ?? coverage;
+const sidewalkOut = buildSidewalks(built.roads, built.junctions, buildingOut?.data ?? new Float32Array(0), walkCoverage, 250, streetOut);
 lap(`歩道 ${sidewalkOut.stats.km}km（角 ${sidewalkOut.stats.corners} か所）、街路樹 ${sidewalkOut.stats.trees}、横断歩道 ${sidewalkOut.stats.crosswalks}`);
 // 電柱・電線と街灯（北海道の草案 26 章）
 const poleOut = buildPoles(built.roads, sidewalkOut.roadside, streetOut, sidewalkOut.indexes, sidewalkOut.trees, coverage, commercial, 250);
@@ -539,9 +563,11 @@ writeFileSync(`${OUT}/addresses.json`, JSON.stringify(addressOut.points));
 lap(`丁目の点 ${addressOut.stats.points}（碁盤 ${addressOut.stats.grid}）`);
 // 地形・建物の Worker が読む小さい方（格子と頁だけ）
 writeFileSync(`${OUT}/terrain.json`, JSON.stringify({ version: 2, area: meta.area, grid: meta.grid, pages: meta.pages, overview: meta.overview }));
-// 島の名所は I-d で作る。それまでは空の名所の一覧を置く（読み込み側が index.html を JSON として読まないように）
-if (ISLAND && !existsSync(`${OUT}/../landmarks-${ISLAND_AREA}.json`))
-  writeFileSync(`${OUT}/../landmarks-${ISLAND_AREA}.json`, JSON.stringify({ version: 1, area: ISLAND_AREA, builtAt: new Date().toISOString(), attribution: "", landmarks: [] }));
+// 島の名所（scripts/island/landmarks.ts）と碁盤の番地（実行時の今いる所の表示）
+if (ISLAND) {
+  writeFileSync(`${OUT}/../landmarks-${ISLAND_AREA}.json`, JSON.stringify({ version: 1, area: ISLAND_AREA, builtAt: new Date().toISOString(), attribution: "", landmarks: ISLAND.landmarks }));
+  writeFileSync(`${OUT}/banchi.json`, JSON.stringify(ISLAND.banchi));
+}
 lap("書き出し");
 
 // ---- 検査（北海道の草案 4.4） ----
@@ -639,7 +665,7 @@ const report = {
   sidewalks: sidewalkOut.stats,
   poles: poleOut.stats,
   signs: signOut.stats,
-  island: ISLAND ? { generate: ISLAND.osm.stats, checks: islandChecks(ISLAND.town, built.roads, buildingOut?.data ?? new Float32Array(0), sidewalkOut.roadside, buildingOut?.stats ?? null) } : null,
+  island: ISLAND ? { generate: ISLAND.osm.stats, walk: { roadsWith: islandWalk?.roadsWith, roadsWithout: islandWalk?.roadsWithout }, checks: islandChecks(ISLAND, built.roads, buildingOut?.data ?? new Float32Array(0), sidewalkOut.roadside, buildingOut?.stats ?? null, (x, z) => ({ walkCov: +coverageAt(walkCoverage, x, z).toFixed(3), cov: +coverageAt(coverage, x, z).toFixed(3) })) } : null,
   coverage: {
     over06: +(coverage.v.filter((v) => v >= 0.06).length / coverage.v.length).toFixed(3),
     over25: +(coverage.v.filter((v) => v >= 0.25).length / coverage.v.length).toFixed(3),

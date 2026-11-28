@@ -2,6 +2,7 @@
 // 段（アルバイト・個人・経営）、お金と今日の稼ぎ、届けた件数、体の具合、自転車、装備、持っている注文、段の道筋（36 章）、直近の稼ぎ。
 // 数字は src/game.ts が集めて渡す。この画面は表示だけ。文言は操作・状態・事実情報だけ。
 
+import type { Achievement } from "../shared/achievements.ts";
 import type { CareerStep, DayRecord } from "../shared/career.ts";
 import { bars, chip, el, kpi, kpis, meter, progress, section, yen } from "./widgets.ts";
 
@@ -29,6 +30,8 @@ export interface MyPageInfo {
   deliveries: { phase: "pickup" | "dropoff"; target: string; reward: number; remaining: number }[];
   /** 段の道筋（配達の草案 36 章 D8b）。並びの順に、済んだか・条件・使えるようになる物 */
   career: CareerStep[];
+  /** 実績（島の草案 6 章） */
+  achievements: Achievement[];
   /** 直近の日ごとの稼ぎ（古い順、今日を含む） */
   days: DayRecord[];
   /** 世界の日の数から曜日の字 */
@@ -139,6 +142,18 @@ export class MyPage {
       el("span", "w-card-title", c.title, head);
       el("div", "w-note", c.unlocks, card);
       if (c === now) for (const r of c.rows) progress(card, r.label, r.now, r.goal, fmtUnit(r.unit));
+    }
+
+    // 実績: 取った物を先に、取っていない物は進み具合
+    const got = i.achievements.filter((a) => a.done);
+    const ach = section(this.body, "実績", `${got.length} / ${i.achievements.length}`);
+    for (const a of [...got, ...i.achievements.filter((x) => !x.done)]) {
+      const card = el("div", `w-card achievement ${a.done ? "career-done" : "career-later"}`, "", ach);
+      const head = el("div", "w-card-head", "", card);
+      chip(head, a.done ? "済み" : "まだ", a.done ? "good" : "plain");
+      el("span", "w-card-title", a.title, head);
+      el("div", "w-note", a.detail, card);
+      if (!a.done && a.goal) progress(card, "進み具合", a.now ?? 0, a.goal, (n) => `${Math.round(n)}`);
     }
     this.body.scrollTop = top;
   }

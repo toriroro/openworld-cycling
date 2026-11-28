@@ -13,7 +13,11 @@ export type LandmarkKind =
   | "moiwa"
   | "moere"
   | "okurayama"
-  | "hitsujigaoka";
+  | "hitsujigaoka"
+  // はまなす島（島の草案 14 章）
+  | "harbor"
+  | "arcadegate"
+  | "lighthouse";
 
 /** 名所の部品。pts は世界座標の [x, z, ...]（点は 1 組、面は閉じた多角形で最後の点を繰り返さない） */
 export interface LandmarkFeature {

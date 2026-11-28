@@ -1,0 +1,46 @@
+// はまなす島の名所と町の所々を撮る（島の草案 15 章）。開発サーバーが動いている前提（MAP_BASE、既定 5183）。
+// 名所 6 か所は斜め（名所の点から 70m）、ほかに島の全体を高い所から。出力: artifacts/island/tour/<名前>.png
+//   node scripts/island-tour.mjs        ONLY=灯台 のように名前の一部で絞れる
+
+import { chromium } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+
+const base = process.env.MAP_BASE || "http://localhost:5183";
+const out = process.env.OUT || "artifacts/island/tour";
+mkdirSync(out, { recursive: true });
+const file = await (await fetch(`${base}/data/island/landmarks-main.json`)).json();
+const shots = [
+  ...file.landmarks.map((l) => {
+    const c = l.zone.reduce((a, v, i) => (i % 2 ? { ...a, z: a.z + v } : { ...a, x: a.x + v }), { x: 0, z: 0 });
+    const n = l.zone.length / 2;
+    return { name: l.name, start: { x: l.x, z: l.z }, at: { x: c.x / n, z: c.z / n }, dist: l.kind === "lighthouse" ? 60 : l.kind === "arcadegate" ? 35 : 75 };
+  }),
+  { name: "全体（南から）", start: { x: 40, z: -8 }, at: { x: 0, z: -300 }, cam: { e: { x: 200, y: 2600, z: 4600 }, t: { x: 0, y: 0, z: -200 }, fov: 50 } },
+  { name: "中心（北東から）", start: { x: 40, z: -8 }, at: { x: 0, z: 0 }, cam: { e: { x: 700, y: 420, z: -900 }, t: { x: 0, y: 0, z: 0 }, fov: 50 } },
+  { name: "港（北から）", start: { x: 0, z: 2195 }, at: { x: -500, z: 2100 }, cam: { e: { x: -350, y: 220, z: 1700 }, t: { x: -450, y: 0, z: 2150 }, fov: 55 } },
+  { name: "丘の住宅（東から）", start: { x: -1600, z: -1000 }, at: { x: -2000, z: -1100 }, cam: { e: { x: -1450, y: 200, z: -900 }, t: { x: -2000, y: 50, z: -1100 }, fov: 55 } },
+].filter((s) => !process.env.ONLY || s.name.includes(process.env.ONLY));
+
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
+for (const s of shots) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=11&weather=clear&x=${s.start.x}&z=${s.start.z}`);
+  await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
+  await page.evaluate(() => {
+    const v = window.__dev.view;
+    v._f = v.frame.bind(v);
+    v.frame = (e, t, f, cb) => (v._cam ? v._f(v._cam.e, v._cam.t, v._cam.fov ?? 45, cb) : v._f(e, t, f, cb));
+    for (const e of document.body.children) if (e.id !== "view" && !e.contains(document.getElementById("view"))) e.style.visibility = "hidden";
+  });
+  await page.waitForTimeout(3000);
+  const gy = await page.evaluate(({ x, z }) => window.__dev.groundAt([[x, z]])[0] ?? 0, s.at);
+  const cam = s.cam ?? { e: { x: s.at.x + s.dist * 0.7, y: gy + s.dist * 0.5, z: s.at.z + s.dist * 0.7 }, t: { x: s.at.x, y: gy + 4, z: s.at.z }, fov: 55 };
+  await page.evaluate((c) => (window.__dev.view._cam = c), cam);
+  await page.waitForTimeout(6000);
+  await page.screenshot({ path: `${out}/${s.name}.png` });
+  console.log(`${out}/${s.name}.png`, errors.length ? errors.slice(0, 3) : "");
+  await page.close();
+}
+await browser.close();

@@ -29,8 +29,8 @@ let playMode: PlayMode = qp === "delivery" || qp === "cycling" ? qp : storedPlay
 async function chooseWorld(): Promise<WorldChoice> {
   const qw = q.get("world");
   // 配達は北海道の世界だけ。?world=generated を指定した時はサイクリングにする
-  const id = qw === "hokkaido" || qw === "generated" || qw === "island" ? qw : playMode === "delivery" ? "hokkaido" : await platform.storage.load(WORLD_KEY);
-  // 初期の島（島の草案。I-a の試作の間は ?world=island の時だけ）
+  // 配達の舞台は、はまなす島（1.0。島の草案）。札幌は ?world=hokkaido で開発の確かめに使う
+  const id = qw === "hokkaido" || qw === "generated" || qw === "island" ? qw : playMode === "delivery" ? "island" : await platform.storage.load(WORLD_KEY);
   if (id === "island") {
     try {
       return await islandWorld(seed);

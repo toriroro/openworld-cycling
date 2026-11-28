@@ -4,7 +4,8 @@
 
 import { type AddressPoint, gridIndex } from "./world/address.ts";
 
-export type AreaId = "odori" | "eki" | "hokudai" | "susukino" | "east" | "west";
+/** 札幌の 6 地区と、はまなす島の 6 地区（島の草案 5 章） */
+export type AreaId = "odori" | "eki" | "hokudai" | "susukino" | "east" | "west" | "center" | "arcade" | "port" | "hill" | "forest" | "cape";
 
 export interface AreaDef {
   id: AreaId;
@@ -54,33 +55,77 @@ export const VISIT_SPEED = 2;
 /** 今いくつの地区を（はじめの地区のほかに）開けてよいか */
 export const areasAllowed = (delivered: number) => AREA_AT.filter((n) => delivered >= n).length;
 
+/** 世界ごとの地区の決め事（札幌・はまなす島） */
+export interface AreaRules {
+  areas: readonly AreaDef[];
+  start: AreaId;
+  areaOf(p: AddressPoint): AreaId;
+}
+
+export const SAPPORO_AREA_RULES: AreaRules = { areas: AREAS, start: START_AREA, areaOf };
+
 /** 開けられる地区（届けた件数が足りていれば、まだ開いていない地区のどれでも。足りなければ無い） */
-export function openableAreas(opened: ReadonlySet<AreaId>, delivered: number): AreaDef[] {
-  const extra = [...opened].filter((a) => a !== START_AREA).length;
+export function openableAreas(opened: ReadonlySet<AreaId>, delivered: number, rules: AreaRules = SAPPORO_AREA_RULES): AreaDef[] {
+  const extra = [...opened].filter((a) => a !== rules.start).length;
   if (extra >= areasAllowed(delivered)) return [];
-  return AREAS.filter((a) => !opened.has(a.id));
+  return rules.areas.filter((a) => !opened.has(a.id));
 }
 
 /** 次の地区を開けられるようになる件数（全部開いた・今開けられるなら null） */
-export function nextAreaAt(opened: ReadonlySet<AreaId>, delivered: number): number | null {
-  const extra = [...opened].filter((a) => a !== START_AREA).length;
-  if (opened.size >= AREAS.length) return null;
+export function nextAreaAt(opened: ReadonlySet<AreaId>, delivered: number, rules: AreaRules = SAPPORO_AREA_RULES): number | null {
+  const extra = [...opened].filter((a) => a !== rules.start).length;
+  if (opened.size >= rules.areas.length) return null;
   if (extra < areasAllowed(delivered)) return null;
   return AREA_AT[extra] ?? null;
 }
 
-/** 前からの保存（地区の無かった版）: 届けた件数の分だけ、近い順（AREAS の並び）に開いていることにする */
-export function areasFromJSON(v: unknown, delivered: number): AreaId[] {
-  const ids = new Set(AREAS.map((a) => a.id));
+/** 前からの保存（地区の無かった版）: 届けた件数の分だけ、近い順（areas の並び）に開いていることにする */
+export function areasFromJSON(v: unknown, delivered: number, rules: AreaRules = SAPPORO_AREA_RULES): AreaId[] {
+  const ids = new Set(rules.areas.map((a) => a.id));
   if (Array.isArray(v)) {
     const out = v.filter((x): x is AreaId => typeof x === "string" && ids.has(x as AreaId));
-    return [...new Set<AreaId>([START_AREA, ...out])];
+    return [...new Set<AreaId>([rules.start, ...out])];
   }
-  return AREAS.slice(0, 1 + areasAllowed(delivered)).map((a) => a.id);
+  return rules.areas.slice(0, 1 + areasAllowed(delivered)).map((a) => a.id);
 }
 
 /** 配達アプリの注文の間隔に掛ける倍率: はじめ（1 地区）1.5 倍、全部開くと 1 倍【初期値】 */
-export const feedGapFactor = (openCount: number) => 1 + (0.5 * (AREAS.length - Math.min(AREAS.length, openCount))) / (AREAS.length - 1);
+export const feedGapFactor = (openCount: number, total: number = AREAS.length) => 1 + (0.5 * (total - Math.min(total, openCount))) / (total - 1);
+
+// ---- はまなす島（島の草案 5 章・14 章） ----
+
+/** 島の 6 地区。寄る所は島の名所（scripts/island/landmarks.ts の識別子） */
+export const ISLAND_AREAS: readonly AreaDef[] = [
+  { id: "center", name: "中心", stop: null, stopName: "" },
+  { id: "arcade", name: "商店街", stop: { landmark: "isl-gate" }, stopName: "すずらん横丁の門" },
+  { id: "port", name: "港", stop: { landmark: "isl-harbor" }, stopName: "浜風れんが倉庫" },
+  { id: "hill", name: "丘", stop: { landmark: "isl-lookout" }, stopName: "潮見ヶ丘展望台" },
+  { id: "forest", name: "森", stop: { landmark: "isl-shrine" }, stopName: "浜梨神社" },
+  { id: "cape", name: "岬", stop: { landmark: "isl-lighthouse" }, stopName: "凪ヶ岬灯台" },
+];
+
+/**
+ * 島の丁目・番地の地区【初期値】。碁盤（北・東が正）: 北4条〜南4条・西4〜東4丁目が中心、その外は向きで
+ * 東 → 商店街、西 → 丘、北 → 森、南 → 港（東西と南北の数の大きい方。同じなら東西）。
+ * 碁盤の外は町名で: 港町・南町 → 港、緑ヶ丘・西町 → 丘、北山町 → 森、岬町・東町 → 岬
+ */
+export function islandAreaOf(p: AddressPoint): AreaId {
+  const g = gridIndex(p);
+  if (!g) {
+    if (p.name.startsWith("港町") || p.name.startsWith("南町")) return "port";
+    if (p.name.startsWith("緑ヶ丘") || p.name.startsWith("西町")) return "hill";
+    if (p.name.startsWith("北山町")) return "forest";
+    if (p.name.startsWith("岬町") || p.name.startsWith("東町")) return "cape";
+    return "center";
+  }
+  const an = g.n < 0 ? -g.n : g.n;
+  const ae = g.e < 0 ? -g.e : g.e;
+  if (an <= 4 && ae <= 4) return "center";
+  if (ae >= an) return g.e > 0 ? "arcade" : "hill";
+  return g.n > 0 ? "forest" : "port";
+}
+
+export const ISLAND_AREA_RULES: AreaRules = { areas: ISLAND_AREAS, start: "center", areaOf: islandAreaOf };
 
 /** はじめの 3 件は近い注文だけ（受け取り・届け先の距離の範囲 m）【初期値】 */
 export const FIRST_ORDERS = 3;

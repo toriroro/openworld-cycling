@@ -11,7 +11,7 @@
 // 2 件以上持っている時は、いちばん近い行き先へ向かう（配達アプリの「向かう」）。
 // 自転車は体力が 25% を切って何も持っていなければ、いちばん近い自販機・食べ物の店へ行って自動で頼む。車は燃料が切れたら救援を呼ぶ。
 // 自転車はペース「ふつう」、車は 50km/h の段。時計は 6 倍（時間は世界の中の秒）。
-// 開発サーバーが動いている前提（MAP_BASE、既定 5180）。node scripts/earn-check.mjs。MINUTES（世界の中の分、既定 60）。結果は artifacts/earn/<RIDE>.json。
+// WORLD=island で、はまなす島（島の草案）。開発サーバーが動いている前提（MAP_BASE、既定 5180）。node scripts/earn-check.mjs。MINUTES（世界の中の分、既定 60）。結果は artifacts/earn/<RIDE>.json。
 
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -34,7 +34,7 @@ const g = (fn, arg) => page.evaluate(fn, arg);
 const result = { ride: RIDE, minutes: MINUTES, errors };
 const save = () => writeFileSync(`${out}/${RIDE}.json`, JSON.stringify(result, null, 2));
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
 await page.waitForTimeout(1500);
 

@@ -1,6 +1,7 @@
-// 初期の島の形と標高（島の草案 2・3 章）。I-a 試作: 中心の碁盤 1km 四方の周りに陸、その外を海にする。
-// 生成の側の計算（scripts）なので三角関数を使ってよい（実行時の分岐には通らない。変換の出力だけが実行時に使われる）。
-// 座標は北海道の世界と同じ向き: x = 東、z = 南 [m]。中心の基準線の交わる所を (0, 0) にする。
+// はまなす島の形と標高（島の草案 2・3 章、I-b）。
+// 東西 約 6km・南北 約 5km。中心の碁盤（約 2.5km 四方）はほぼ平らで、北に森の山、北西に丘、東に岬、南に港。
+// 生成の側の計算（scripts）なので三角関数・exp を使ってよい（実行時の分岐には通らない。変換の出力だけが実行時に使われる）。
+// 座標は北海道の世界と同じ向き: x = 東、z = 南 [m]。中心の基準線（中央通・本町通）の交わる所を (0, 0) にする。
 
 import type { Grid } from "../hokkaido/dem.ts";
 
@@ -11,32 +12,60 @@ export interface Rect {
   z1: number;
 }
 
-/** 変換の範囲（地形の格子の外枠）。I-a は 2km 四方（地形の頁 1 枚） */
-export const ISLAND_RECT: Rect = { x0: -1000, z0: -1000, x1: 1000, z1: 1000 };
+/** 変換の範囲（地形の格子の外枠。海を含む） */
+export const ISLAND_RECT: Rect = { x0: -3600, z0: -3000, x1: 3800, z1: 3000 };
 
-/** 陸の外形の半径（東西・南北）。超楕円 |x/A|^4 + |z/B|^4 = 1 を少し揺らす */
-const A = 800;
-const B = 770;
+/** 陸の外形の半径（東西・南北） */
+const A = 3000;
+const B = 2500;
+
+/** 丘（北西。展望台）・森の山（北。神社）・岬（東。灯台）の中心と大きさ【初期値】 */
+export const HILL = { x: -2000, z: -1100, h: 60, r: 450 };
+export const FOREST = { x: 200, z: -2050, h: 100, r: 600 };
+export const CAPE = { x: 3150, z: -150 };
+/** 港の岸壁（南。中央通の先）。この範囲は平らにする */
+export const PORT = { x0: -1500, x1: 400, z0: 1950, z1: 2300, quay: 2260, h: 2.5 };
+
+const sstep = (e0: number, e1: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+const bump = (x: number, z: number, c: { x: number; z: number }, r: number) => {
+  const d2 = (x - c.x) ** 2 + (z - c.z) ** 2;
+  return Math.exp(-d2 / (2 * r * r));
+};
 
 /** 陸の値: 1 未満が陸。中心で 0 */
 export function landValue(x: number, z: number, seed: number): number {
+  // 岸壁の所は真っ直ぐな岸にする
+  if (x > PORT.x0 && x < PORT.x1 && z > PORT.quay - 400) return z < PORT.quay ? 0.5 : 1.2;
   const th = Math.atan2(z, x);
   const p1 = (seed % 97) * 0.13;
   const p2 = (seed % 89) * 0.29;
-  const wob = 1 + 0.07 * Math.sin(3 * th + p1) + 0.04 * Math.sin(7 * th + p2);
-  const u = Math.abs(x) / (A * wob);
+  const p3 = (seed % 83) * 0.41;
+  const wob = 1 + 0.05 * Math.sin(3 * th + p1) + 0.035 * Math.sin(5 * th + p2) + 0.02 * Math.sin(11 * th + p3);
+  // 岬: 東へ細く突き出す
+  const cape = 1 + 0.1 * bump(x, z, { x: 3000, z: -150 }, 300);
+  const u = Math.abs(x) / (A * wob * (x > 0 ? cape : 1));
   const v = Math.abs(z) / (B * wob);
-  return u * u * u * u + v * v * v * v;
+  return u ** 4 + v ** 4;
 }
 
 /** 高さ (m)。海は NaN（変換が海にする。build.ts の欠けの扱いと同じ） */
 export function heightAt(x: number, z: number, seed: number): number {
   const s = landValue(x, z, seed);
   if (s >= 1) return Number.NaN;
-  // 岸で 1m、内へ向かって上がる。北（z が負）ほど少し高い（I-b で丘を足す）
   const inland = Math.sqrt(1 - s);
-  const north = Math.min(1, Math.max(0, (-z + 800) / 1600));
-  return 1 + 5 * inland + 3 * north;
+  // 岸の近くで山を下げる
+  const coast = sstep(0, 0.3, 1 - s);
+  let h = 1 + 9 * inland;
+  h += coast * (HILL.h * bump(x, z, HILL, HILL.r) + FOREST.h * bump(x, z, FOREST, FOREST.r) + 22 * bump(x, z, CAPE, 220));
+  // 港の岸壁の辺りは平らに
+  const px = Math.max(PORT.x0 - x, 0, x - PORT.x1);
+  const pz = Math.max(PORT.z0 - z, 0);
+  const near = 1 - sstep(0, 250, Math.hypot(px, pz));
+  h = h * (1 - near) + PORT.h * near;
+  return h;
 }
 
 /** 格子を作る（dem.ts の buildGrid と同じ形。missing は海の格子点の数） */
@@ -52,4 +81,23 @@ export function islandGrid(r: Rect, step: number, seed: number): Grid & { missin
       if (Number.isNaN(h)) missing++;
     }
   return { x0: r.x0, z0: r.z0, step, nx, nz, heights, missing };
+}
+
+/** 一周する等値線（landValue = v）の点の並び */
+export function contour(v: number, seed: number, n = 160): [number, number][] {
+  const out: [number, number][] = [];
+  for (let k = 0; k < n; k++) {
+    const th = (k / n) * Math.PI * 2;
+    const dx = Math.cos(th);
+    const dz = Math.sin(th);
+    let lo = 0;
+    let hi = 4000;
+    for (let it = 0; it < 40; it++) {
+      const m = (lo + hi) / 2;
+      if (landValue(dx * m, dz * m, seed) < v) lo = m;
+      else hi = m;
+    }
+    out.push([Math.round(dx * lo * 10) / 10, Math.round(dz * lo * 10) / 10]);
+  }
+  return out;
 }

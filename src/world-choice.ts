@@ -3,8 +3,9 @@
 import { SAVE_KEY } from "./shared/save.ts";
 import { GENERATOR_VERSION, ORIGIN } from "./shared/world/constants.ts";
 import { HOKKAIDO_BASE, HOKKAIDO_GENERATOR, type HokkaidoWorld } from "./shared/world/hokkaido.ts";
-import { ISLAND_BASE, ISLAND_DELIVERY_BOX, ISLAND_DELIVERY_TEXT, ISLAND_GENERATOR, ISLAND_HOME, ISLAND_ORIGIN } from "./shared/world/island.ts";
+import { ISLAND_BASE, ISLAND_DELIVERY_BOX, ISLAND_DELIVERY_TEXT, ISLAND_FREIGHT, ISLAND_GENERATOR, ISLAND_HOME, ISLAND_ORIGIN } from "./shared/world/island.ts";
 import { D0_STREET_BOX } from "./shared/world/address.ts";
+import { type AreaRules, ISLAND_AREA_RULES, SAPPORO_AREA_RULES } from "./shared/areas.ts";
 import { project } from "./shared/geo/projection.ts";
 import { loadHokkaidoWorld } from "./workers/hokkaido-load.ts";
 
@@ -19,6 +20,15 @@ export interface DeliveryPlace {
   home: string;
   /** 範囲の外にいる時に出す、範囲の説明 */
   text: string;
+  /** 地区の決め事 */
+  areas: AreaRules;
+  /** 注文の行き先を碁盤の丁目だけにする（札幌。OSM の丁目の点には碁盤でない名前も混ざる） */
+  gridOnly: boolean;
+  /**
+   * 長距離の便の行き先（配達の草案 22 章）。省くと世界の市町（札幌の周りの町）。
+   * 島は本土へのフェリー便（島の草案 7 章）: 乗り場までの道のりに、船の分の距離と時間を足す
+   */
+  freight?: { name: string; x: number; z: number; extraKm: number; extraMin: number }[];
 }
 
 /**
@@ -54,7 +64,7 @@ export interface WorldChoice {
   delivery: DeliveryPlace | null;
 }
 
-export const WORLD_LABELS: Record<WorldId, string> = { generated: "生成の世界", hokkaido: "北海道（札幌）", island: "島" };
+export const WORLD_LABELS: Record<WorldId, string> = { generated: "生成の世界", hokkaido: "北海道（札幌）", island: "はまなす島" };
 
 /** 世界ごとの保存の鍵（アカウントでログインしている時は、後ろに account.ts の scopeSuffix を付ける） */
 export const SAVE_KEYS: Record<WorldId, string> = { generated: SAVE_KEY, hokkaido: `${SAVE_KEY}-hokkaido`, island: `${SAVE_KEY}-island` };
@@ -89,7 +99,7 @@ export async function hokkaidoWorld(seed: number, base = HOKKAIDO_BASE): Promise
     delivery: (() => {
       const a = project(D0_STREET_BOX.north, D0_STREET_BOX.west);
       const b = project(D0_STREET_BOX.south, D0_STREET_BOX.east);
-      return { box: { x0: a.x, z0: a.z, x1: b.x, z1: b.z }, home: "大通西4丁目", text: "大通の周り 約 4km 四方（北14条〜南16条、西20丁目〜東13丁目あたり）" };
+      return { box: { x0: a.x, z0: a.z, x1: b.x, z1: b.z }, home: "大通西4丁目", text: "大通の周り 約 4km 四方（北14条〜南16条、西20丁目〜東13丁目あたり）", areas: SAPPORO_AREA_RULES, gridOnly: true };
     })(),
   };
 }
@@ -108,7 +118,7 @@ export async function islandWorld(seed: number, base = ISLAND_BASE): Promise<Wor
     label: WORLD_LABELS.island,
     local,
     attribution: [],
-    delivery: { box: { ...ISLAND_DELIVERY_BOX }, home: ISLAND_HOME, text: ISLAND_DELIVERY_TEXT },
+    delivery: { box: { ...ISLAND_DELIVERY_BOX }, home: ISLAND_HOME, text: ISLAND_DELIVERY_TEXT, areas: ISLAND_AREA_RULES, gridOnly: false, freight: ISLAND_FREIGHT },
   };
 }
 

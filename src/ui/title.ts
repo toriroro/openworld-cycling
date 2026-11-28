@@ -55,12 +55,12 @@ export class TitleScreen {
     const current = world?.id ?? "generated";
     if (mode === "cycling") {
       const ws = h("div", "title-world", "", panel);
-      for (const id of ["generated", "hokkaido"] as WorldId[]) {
+      for (const id of ["island", "hokkaido", "generated"] as WorldId[]) {
         const b = btn(WORLD_LABELS[id], ws, id === current ? "current" : "");
         b.setAttribute("aria-pressed", String(id === current));
         if (id !== current) b.addEventListener("click", () => this.onWorld(id));
       }
-    } else h("div", "title-place", `${WORLD_LABELS.hokkaido}・大通の周り 約 4km 四方`, panel);
+    } else h("div", "title-place", world?.delivery ? `${world.label}・${world.delivery.text}` : WORLD_LABELS.island, panel);
     // アカウント（ログインしているか・同期の状態）
     this.account = btn("アカウント", h("div", "title-account", "", panel));
     this.account.addEventListener("click", () => this.onAccount());
