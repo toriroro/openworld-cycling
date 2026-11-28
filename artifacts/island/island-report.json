@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T13:37:11.909Z",
+  "builtAt": "2026-11-28T14:46:23.914Z",
   "area": {
     "x0": -3600,
     "x1": 3800,
@@ -275,7 +275,7 @@
     "withLevels": 15299,
     "plateau": 0,
     "plateauSheds": 0,
-    "shrunk": 0,
+    "shrunk": 80,
     "cleared": 0
   },
   "plateau": null,
@@ -326,7 +326,7 @@
   },
   "island": {
     "generate": {
-      "seconds": 0.77,
+      "seconds": 0.71,
       "roadsWays": 68,
       "blocks": 400,
       "lots": 16767,
@@ -354,7 +354,7 @@
       "outsideLot": 0,
       "outsideLotMaxM": 0,
       "outsideList": [],
-      "noLot": 0,
+      "noLot": 21,
       "buildingPairsOverlapping": 0,
       "overlapRoadOrWalk": 0,
       "overlapMaxDepthM": 0,
