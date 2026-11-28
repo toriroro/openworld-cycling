@@ -24,7 +24,7 @@ export interface Seg {
   ride: boolean;
 }
 
-class SegIndex {
+export class SegIndex {
   private cells = new Map<string, number[]>();
   constructor(
     readonly segs: Seg[],
@@ -60,6 +60,102 @@ class SegIndex {
         }
     return best;
   }
+
+  /**
+   * (x, z) が道から空けるべき幅にどれだけ入っているか（町の見た目の草案 4 章）。
+   * 走る道は路面の端から RIDE_CLEAR（歩道の幅と余白）、走らない道は STREET_CLEAR。入っていなければ null。
+   * 一番深く入っている道について、入っている深さ (m) と、その道の最寄りの点を返す
+   */
+  intrusion(x: number, z: number): { depth: number; px: number; pz: number } | null {
+    let best: { depth: number; px: number; pz: number } | null = null;
+    const cx = Math.floor(x / this.cell);
+    const cz = Math.floor(z / this.cell);
+    for (let a = -1; a <= 1; a++)
+      for (let b = -1; b <= 1; b++)
+        for (const i of this.cells.get(`${cx + a},${cz + b}`) ?? []) {
+          const s = this.segs[i];
+          const dx = s.bx - s.ax;
+          const dz = s.bz - s.az;
+          const l2 = dx * dx + dz * dz || 1;
+          const t = Math.max(0, Math.min(1, ((x - s.ax) * dx + (z - s.az) * dz) / l2));
+          const px = s.ax + dx * t;
+          const pz = s.az + dz * t;
+          const depth = s.hw + (s.ride ? RIDE_CLEAR : STREET_CLEAR) - Math.hypot(px - x, pz - z);
+          if (depth > 0 && (!best || depth > best.depth)) best = { depth, px, pz };
+        }
+    return best;
+  }
+}
+
+/**
+ * 建物を道から空ける幅 (m)【初期値】（町の見た目の草案 4 章）: 走る道は路面の端から、歩道（広い所で 3m、sidewalks.ts）と余白 0.3m。
+ * 走らない道（住宅街の道・敷地の道）は 0.5m。
+ * 前は走る道の路面の端から 0.5m 以内の建物を捨てるだけで、歩道の上に建物・敷地の地面が載り、歩道は建物に当たる所で切っていた
+ */
+export const RIDE_CLEAR = 3.3;
+const STREET_CLEAR = 0.5;
+/** 空けた後の幅・奥行きの下限 (m) と、元の大きさに対する下限の割合。下回れば建物を置かない【初期値】 */
+const CLEAR_MIN = 3;
+const CLEAR_KEEP = 0.45;
+/** 正面の駐車場の長さの上限 (m)（city-build.ts の pad の一番長い 14m） */
+const APRON_MAX = 14;
+
+/**
+ * 向きのある長方形（中心・幅 w（X 向き）・奥行き d（Z 向き）・向き）を、道から空ける幅に入らないよう、入っている側から縮める。
+ * 2m 以下の間隔で並べた点ごとに、入っている道の向きにいちばん近い辺を、その点より道の側を切り落とす分だけ下げる。
+ * 縮めすぎる（CLEAR_MIN・CLEAR_KEEP を下回る）なら null
+ */
+export function clearOfRoads(idx: SegIndex, r: { cx: number; cz: number; w: number; d: number; angle: number }) {
+  const w0 = r.w;
+  const d0 = r.d;
+  let { cx, cz, w, d } = r;
+  const ca = Math.cos(r.angle);
+  const sa = Math.sin(r.angle);
+  for (let iter = 0; iter < 4; iter++) {
+    // 辺ごとに下げる量: +X・−X・+Z・−Z
+    const cut = [0, 0, 0, 0];
+    const nu = Math.max(2, Math.ceil(w / 2) + 1);
+    const nv = Math.max(2, Math.ceil(d / 2) + 1);
+    let any = false;
+    for (let iu = 0; iu < nu; iu++)
+      for (let iv = 0; iv < nv; iv++) {
+        const u = -w / 2 + (w * iu) / (nu - 1);
+        const v = -d / 2 + (d * iv) / (nv - 1);
+        const x = cx + u * ca - v * sa;
+        const z = cz + u * sa + v * ca;
+        const hit = idx.intrusion(x, z);
+        if (!hit) continue;
+        any = true;
+        // 道の最寄りの点への向きを、長方形の向き（X・Z）に映す
+        const rx = hit.px - x;
+        const rz = hit.pz - z;
+        const lu = rx * ca + rz * sa;
+        const lv = -rx * sa + rz * ca;
+        let side: number;
+        let depth: number;
+        if (Math.abs(lu) >= Math.abs(lv)) {
+          side = lu > 0 ? 0 : 1;
+          // 辺からその点までの深さ + 道へ入っている深さ
+          depth = (lu > 0 ? w / 2 - u : u + w / 2) + hit.depth;
+        } else {
+          side = lv > 0 ? 2 : 3;
+          depth = (lv > 0 ? d / 2 - v : v + d / 2) + hit.depth;
+        }
+        cut[side] = Math.max(cut[side], depth);
+      }
+    if (!any) break;
+    const nw = w - cut[0] - cut[1];
+    const nd = d - cut[2] - cut[3];
+    if (nw < Math.max(CLEAR_MIN, w0 * CLEAR_KEEP) || nd < Math.max(CLEAR_MIN, d0 * CLEAR_KEEP)) return null;
+    // 中心を、縮めた分の差の半分だけ動かす（+X の辺を下げると中心は −X へ）
+    const du = (cut[1] - cut[0]) / 2;
+    const dv = (cut[3] - cut[2]) / 2;
+    cx += du * ca - dv * sa;
+    cz += du * sa + dv * ca;
+    w = nw;
+    d = nd;
+  }
+  return { cx, cz, w, d, cut: w0 * d0 - w * d };
 }
 
 /** 凸包（単調連鎖法） */
@@ -153,6 +249,9 @@ export interface BuildingStats {
   /** PLATEAU から作った棟と、用途不明の小さな物置として省いた棟 */
   plateau: number;
   plateauSheds: number;
+  /** 道から空けるために縮めた棟と、縮めきれずに置かなかった棟（町の見た目の草案 4 章） */
+  shrunk: number;
+  cleared: number;
 }
 
 /** PLATEAU の用途（bldg:usage）で物置として省く: 用途不明・その他で外形 40m² 未満（配達の草案 20 章） */
@@ -220,7 +319,7 @@ function plateauPick(usage: string, fa: number, storeys: number, height: number,
  */
 export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cell: number) {
   const idx = new SegIndex(segs);
-  const st: BuildingStats = { input: raw.length, kept: 0, tooSmall: 0, onRoad: 0, skipped: 0, byStyle: {}, withLevels: 0, plateau: 0, plateauSheds: 0 };
+  const st: BuildingStats = { input: raw.length, kept: 0, tooSmall: 0, onRoad: 0, skipped: 0, byStyle: {}, withLevels: 0, plateau: 0, plateauSheds: 0, shrunk: 0, cleared: 0 };
   const recs: { key: string; v: number[] }[] = [];
   for (const b of raw) {
     const tag = b.tags.building ?? "yes";
@@ -244,8 +343,8 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
     const k = Math.sqrt(Math.max(0.55, fill));
     let w = o.w * k;
     let d = o.d * k;
-    const cx = o.cx;
-    const cz = o.cz;
+    let cx = o.cx;
+    let cz = o.cz;
     let angle = o.angle;
     // 走る道に重なる建物は捨てる（長方形の上に 4m 以下の間隔で並べた点のどれかが路面の端から 0.5m 以内）。
     // 前は角・辺の中点・中心の 9 点だけで、長い建物（365m の商店街の屋根など）が、点の間を横切る道を塞いでいた（北海道の草案 30 章）
@@ -267,6 +366,18 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
       st.onRoad++;
       continue;
     }
+    // 道から空ける（走る道は歩道の分、走らない道は 0.5m）。入っている側の辺を下げる。縮めきれなければ置かない
+    // （歩道の上に建物と敷地の地面が載り、歩道が建物の所で切れていた。走らない道をまたぐ大きな屋根もあった。町の見た目の草案 4 章）
+    const cl = clearOfRoads(idx, { cx, cz, w, d, angle });
+    if (!cl) {
+      st.cleared++;
+      continue;
+    }
+    if (cl.cut > 0.01) st.shrunk++;
+    cx = cl.cx;
+    cz = cl.cz;
+    w = cl.w;
+    d = cl.d;
     // 向き: 一番近い道路（走らない道を含む）に沿う辺を幅にする。道路のある側が正面
     const near = idx.nearest(cx, cz, 40);
     let front: 1 | -1 = 1;
@@ -287,9 +398,26 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
       const zx = -Math.sin(angle);
       const zz = Math.cos(angle);
       front = (near.px - cx) * zx + (near.pz - cz) * zz > 0 ? 1 : -1;
-      gap = Math.max(0.3, Math.hypot(near.px - cx, near.pz - cz) - s.hw - d / 2);
+      // 正面の空き。走る道は歩道の外の縁から測る（敷地の地面・玄関・塀が歩道に載らないように。町の見た目の草案 4 章）
+      gap = Math.max(0.3, Math.hypot(near.px - cx, near.pz - cz) - s.hw - d / 2 - (s.ride ? RIDE_CLEAR - 0.3 : 0));
       roadY = gridAt(dem, near.px, near.pz);
       mainRoad = s.ride && near.e < 12;
+      // 正面の駐車場（city-build.ts の pad。幅は建物の幅 + 左右 2m）が、ほかの道・歩道に届かない長さまでにする。
+      // 斜めに置かれた建物では、一番近い道とは別の道の歩道・路面へ駐車場が出ていた（町の見た目の草案 4 章）
+      const ux = Math.cos(angle);
+      const uz = Math.sin(angle);
+      const step = Math.max(1, (w + 4) / 8);
+      let free = APRON_MAX;
+      scan: for (let t = 0; t <= APRON_MAX; t += 1)
+        for (let u = -w / 2 - 2; u <= w / 2 + 2 + 1e-6; u += step) {
+          const v = (d / 2 + t) * front;
+          if (idx.intrusion(cx + ux * u + zx * v, cz + uz * u + zz * v)) {
+            free = t;
+            break scan;
+          }
+        }
+      // pad の正面の長さは gap − 0.6
+      gap = Math.max(0.3, Math.min(gap, free + 0.6));
     }
     // 高さ: 角と中心の地面の低い方・高い方
     let lo = Infinity;

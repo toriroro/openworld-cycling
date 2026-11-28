@@ -319,6 +319,16 @@ export function buildSidewalks(
     const idxs: number[] = [];
     for (let i = i0; i < i1; i += 2) idxs.push(i);
     idxs.push(i1);
+    // 歩道の幅は道（口から口まで）ごとに決める: 点の半分以上が込み具合 0.06 以上なら歩道を付け、半分以上が 0.25 以上なら 3m。
+    // 前は点ごとに決めていて、同じ道の途中で歩道が切れたり幅が変わったりした（町の見た目の草案 4 章）
+    let wide = 0;
+    let some = 0;
+    for (const i of idxs) {
+      const c = coverageAt(cov, P[i * 3] + road.origin[0], P[i * 3 + 2] + road.origin[1]);
+      if (c >= 0.25) wide++;
+      else if (c >= 0.06) some++;
+    }
+    const roadW = wide + some < idxs.length / 2 ? 0 : wide >= idxs.length / 2 ? 3 : 2.4;
     for (const side of [1, -1] as const) {
       let run: number[] = [];
       let tags: ([string, number] | null)[] = [];
@@ -349,7 +359,7 @@ export function buildSidewalks(
         const nx = -tz * side;
         const nz = tx * side;
         const c = coverageAt(cov, x, z);
-        let w = c >= 0.25 ? 3 : c >= 0.06 ? 2.4 : 0;
+        let w = roadW;
         if (w > 0 && inSpan(i * ds)) w = 0;
         // ほかの道の上（交差点の中）
         // 中ほども調べる（同じ 2 つの接続点の間を 2 本の道が重なって通る所で、歩道が隣の道の路面に載っていた。北海道の草案 30 章）

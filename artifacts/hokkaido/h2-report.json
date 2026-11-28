@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-24T06:00:22.299Z",
+  "builtAt": "2026-11-28T14:01:34.844Z",
   "area": {
     "x0": -30000,
     "x1": 30000,
@@ -258,23 +258,25 @@
   },
   "buildings": {
     "input": 747916,
-    "kept": 703610,
+    "kept": 700467,
     "tooSmall": 38190,
     "onRoad": 2609,
     "skipped": 58,
     "byStyle": {
-      "apartment": 65353,
-      "strip": 70538,
-      "mansion": 15186,
-      "tenant": 4477,
-      "house": 431580,
-      "shop": 5591,
-      "oldhouse": 109077,
-      "oldshop": 1808
+      "apartment": 64835,
+      "strip": 68801,
+      "mansion": 14971,
+      "tenant": 4304,
+      "house": 431244,
+      "shop": 5520,
+      "oldhouse": 108985,
+      "oldshop": 1807
     },
-    "withLevels": 28069,
-    "plateau": 20460,
-    "plateauSheds": 3449
+    "withLevels": 27757,
+    "plateau": 20258,
+    "plateauSheds": 3449,
+    "shrunk": 32653,
+    "cleared": 3143
   },
   "plateau": {
     "files": 30,
@@ -304,58 +306,59 @@
       14257.5,
       7217.3
     ],
-    "pieces": 235672,
-    "clippedPoints": 1127357
+    "pieces": 235797,
+    "clippedPoints": 1126135
   },
   "sidewalks": {
-    "km": 3174.4,
-    "trees": 90673,
-    "runs": 73733,
-    "cornerKm": 215.4,
-    "corners": 15614,
-    "crosswalks": 10311,
-    "junctionsWithCrosswalks": 3316,
-    "ramps": 10311
+    "km": 3113.6,
+    "trees": 86608,
+    "runs": 65213,
+    "cornerKm": 226.9,
+    "corners": 16102,
+    "crosswalks": 10660,
+    "junctionsWithCrosswalks": 3577,
+    "ramps": 10660
   },
   "poles": {
-    "poles": 315275,
-    "lamps": 145724,
-    "transformers": 78914,
-    "streetlights": 48895,
-    "wireKm": 7719,
+    "poles": 317264,
+    "lamps": 146129,
+    "transformers": 79395,
+    "streetlights": 48184,
+    "wireKm": 7775.8,
     "MB": 8.7
   },
   "signs": {
-    "stop": 3749,
-    "streetStop": 24374,
-    "crosswalk": 20605,
+    "stop": 3629,
+    "streetStop": 24401,
+    "crosswalk": 21307,
     "oneway": 389,
-    "noEntry": 379,
-    "speed": 10822,
-    "speedFromOsm": 831,
+    "noEntry": 380,
+    "speed": 10824,
+    "speedFromOsm": 832,
     "guide": 312,
     "guideSkippedNear": 13,
-    "yabane": 97485,
-    "fencePanels": 21040,
-    "fenceKm": 84,
-    "stopLine": 23830,
-    "rideStopLine": 2299,
-    "roadText": 25078,
+    "yabane": 94993,
+    "fencePanels": 20883,
+    "fenceKm": 83.3,
+    "stopLine": 23862,
+    "rideStopLine": 2160,
+    "roadText": 24969,
     "MB": 7
   },
+  "island": null,
   "coverage": {
-    "over06": 0.114,
-    "over25": 0.037,
-    "commercialOver15": 0.028
+    "over06": 0.112,
+    "over25": 0.035,
+    "commercialOver15": 0.026
   },
   "files": {
     "terrainPagesMB": 218.2,
     "overviewMB": 8.6,
     "terrainPages": 900,
-    "buildingsMB": 45.3,
+    "buildingsMB": 45.1,
     "buildingPages": 565,
     "streetsMB": 9.3,
-    "sidewalksMB": 41.8,
+    "sidewalksMB": 41.2,
     "roadsMB": 37.7,
     "worldJsonMB": 8
   }

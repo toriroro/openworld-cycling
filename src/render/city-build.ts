@@ -113,10 +113,14 @@ function pad(m: Mesher, data: HokkaidoBuildings, heights: TerrainLike, k: number
   const back = home ? 1 : 2;
   const front = Math.max(0, Math.min(D[o + 9] - 0.6, home ? 7 : style === "strip" ? 14 : 9));
   const lift = PAD_LIFT + (seed % 5) * 0.012;
+  // 道の高さ（記録は道の最寄りの点の地面 + 0.1）より少し上までに抑える。歩道（路面 + 縁石 0.15）より上に出ると、
+  // 角の敷地の横の庭などが歩道を覆って、歩道が途切れて見えた（町の見た目の草案 4 章）。坂（0.6m 以上高い所）はそのまま
+  const cap = D[o + 8] - 0.02;
   const at = (u: number, v: number) => {
     const x = cx + X.x * u + F.x * v;
     const z = cz + X.z * u + F.z * v;
-    return v3(x - ox, heights.height(x, z) + lift, z - oz);
+    const y = heights.height(x, z) + lift;
+    return v3(x - ox, y > cap && y < cap + 0.6 ? cap : y, z - oz);
   };
   const yard = YARD[(seed >>> 4) % YARD.length];
   // 上から見て反時計回りにする（X × F は道路の側によって上向き・下向きが変わる）
