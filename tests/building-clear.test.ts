@@ -41,6 +41,18 @@ describe("建物を道から空ける", () => {
     }
   });
 
+  it("交差点の角の隅切りの縁からも歩道の分を空け、建物の向きを決める道には使わない", () => {
+    // 角の縁（斜めの短い線）。建物の角がそこから 1m
+    const corner: Seg = { ax: 0, az: 10, bx: 10, bz: 0, hw: 0, ride: true, corner: true };
+    const idx = new SegIndex([corner]);
+    const r = clearOfRoads(idx, { cx: 10, cz: 10, w: 8, d: 8, angle: 0 })!;
+    expect(r).not.toBeNull();
+    // 縁に一番近い角（左下）が、縁から RIDE_CLEAR 以上
+    const x = r.cx - r.w / 2, z = r.cz - r.d / 2;
+    expect((x + z - 10) / Math.SQRT2).toBeGreaterThanOrEqual(RIDE_CLEAR - 0.3);
+    expect(idx.nearest(5, 5, 40)).toBeNull();
+  });
+
   it("道をまたぐ・縮めきれない建物は置かない", () => {
     expect(clearOfRoads(new SegIndex([ride]), { cx: 0, cz: 0, w: 10, d: 30, angle: 0 })).toBeNull();
     // 奥行き 5m（z 6〜11）: 空けると 2.7m で、下限 3m を下回る

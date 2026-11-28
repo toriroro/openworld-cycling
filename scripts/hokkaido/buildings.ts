@@ -22,6 +22,11 @@ export interface Seg {
   hw: number;
   /** 走る道（重なる建物を捨てる） */
   ride: boolean;
+  /**
+   * 交差点の角の、隅切りの縁（hw 0）。角の丸い歩道から建物を空けるだけに使い、建物の向き・正面・捨てる検査（nearest）には使わない
+   * （町の見た目の草案 4 章）
+   */
+  corner?: boolean;
 }
 
 export class SegIndex {
@@ -48,7 +53,7 @@ export class SegIndex {
       for (let b = -r; b <= r; b++)
         for (const i of this.cells.get(`${cx + a},${cz + b}`) ?? []) {
           const s = this.segs[i];
-          if (onlyRide && !s.ride) continue;
+          if ((onlyRide && !s.ride) || s.corner) continue;
           const dx = s.bx - s.ax;
           const dz = s.bz - s.az;
           const l2 = dx * dx + dz * dz || 1;

@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T14:01:34.844Z",
+  "builtAt": "2026-11-28T14:30:20.680Z",
   "area": {
     "x0": -30000,
     "x1": 30000,
@@ -258,25 +258,25 @@
   },
   "buildings": {
     "input": 747916,
-    "kept": 700467,
+    "kept": 700137,
     "tooSmall": 38190,
     "onRoad": 2609,
     "skipped": 58,
     "byStyle": {
-      "apartment": 64835,
-      "strip": 68801,
-      "mansion": 14971,
-      "tenant": 4304,
-      "house": 431244,
-      "shop": 5520,
-      "oldhouse": 108985,
-      "oldshop": 1807
+      "apartment": 64717,
+      "strip": 68794,
+      "mansion": 14911,
+      "tenant": 4270,
+      "house": 431188,
+      "shop": 5502,
+      "oldhouse": 108963,
+      "oldshop": 1792
     },
-    "withLevels": 27757,
-    "plateau": 20258,
+    "withLevels": 27469,
+    "plateau": 19971,
     "plateauSheds": 3449,
-    "shrunk": 32653,
-    "cleared": 3143
+    "shrunk": 32812,
+    "cleared": 3473
   },
   "plateau": {
     "files": 30,
@@ -306,29 +306,29 @@
       14257.5,
       7217.3
     ],
-    "pieces": 235797,
-    "clippedPoints": 1126135
+    "pieces": 235812,
+    "clippedPoints": 1126090
   },
   "sidewalks": {
-    "km": 3113.6,
-    "trees": 86608,
-    "runs": 65213,
-    "cornerKm": 226.9,
-    "corners": 16102,
+    "km": 3114.1,
+    "trees": 86573,
+    "runs": 65170,
+    "cornerKm": 227.2,
+    "corners": 16057,
     "crosswalks": 10660,
     "junctionsWithCrosswalks": 3577,
     "ramps": 10660
   },
   "poles": {
-    "poles": 317264,
-    "lamps": 146129,
-    "transformers": 79395,
-    "streetlights": 48184,
-    "wireKm": 7775.8,
+    "poles": 317356,
+    "lamps": 146506,
+    "transformers": 79405,
+    "streetlights": 48171,
+    "wireKm": 7776.7,
     "MB": 8.7
   },
   "signs": {
-    "stop": 3629,
+    "stop": 3628,
     "streetStop": 24401,
     "crosswalk": 21307,
     "oneway": 389,
@@ -337,11 +337,11 @@
     "speedFromOsm": 832,
     "guide": 312,
     "guideSkippedNear": 13,
-    "yabane": 94993,
-    "fencePanels": 20883,
+    "yabane": 94995,
+    "fencePanels": 20886,
     "fenceKm": 83.3,
     "stopLine": 23862,
-    "rideStopLine": 2160,
+    "rideStopLine": 2159,
     "roadText": 24969,
     "MB": 7
   },
