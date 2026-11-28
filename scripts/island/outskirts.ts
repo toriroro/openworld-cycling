@@ -333,6 +333,31 @@ export function buildOutskirts(seed: number): Outskirts {
     }
   }
 
+  // ---- 家の無い道沿いの番地: 走る道のどこからでも 200m 以内に番地の点があるようにする（住所の引き当ては 250m まで。
+  // 神社・展望台・灯台など家の無い所で、今いる所の住所が無くなり、地区が開いていないことになって注文が来なかった） ----
+  {
+    const count = new Map<string, number>();
+    for (const a2 of addresses) {
+      const m = /^(.+?)(\d+)番地$/.exec(a2.name);
+      if (m) count.set(m[1], Math.max(count.get(m[1]) ?? 0, Number(m[2])));
+    }
+    const near = (p: P, r: number) => addresses.some((q) => (q.x - p[0]) ** 2 + (q.z - p[1]) ** 2 < r * r) || (Math.abs(p[0]) < L + 60 && Math.abs(p[1]) < L + 60);
+    for (const r of roads) {
+      for (let i = 0; i + 1 < r.pts.length; i++) {
+        const [a2, b2] = [r.pts[i], r.pts[i + 1]];
+        const n = Math.max(1, Math.ceil(len(a2, b2) / 50));
+        for (let k = 0; k <= n; k++) {
+          const p: P = [a2[0] + ((b2[0] - a2[0]) * k) / n, a2[1] + ((b2[1] - a2[1]) * k) / n];
+          if (near(p, 200)) continue;
+          const t = townOf(p[0], p[1]);
+          const no = (count.get(t) ?? 0) + 1;
+          count.set(t, no);
+          addresses.push({ name: `${t}${no}番地`, x: Math.round(p[0] * 10) / 10, z: Math.round(p[1] * 10) / 10 });
+        }
+      }
+    }
+  }
+
   // ---- 建物の札 ----
   const buildings: RawBuilding[] = [];
   lots.forEach((l, i) => {

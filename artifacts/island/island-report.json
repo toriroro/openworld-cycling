@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T13:31:34.471Z",
+  "builtAt": "2026-11-28T13:37:11.909Z",
   "area": {
     "x0": -3600,
     "x1": 3800,
@@ -326,15 +326,15 @@
   },
   "island": {
     "generate": {
-      "seconds": 0.88,
+      "seconds": 0.77,
       "roadsWays": 68,
       "blocks": 400,
       "lots": 16767,
       "buildings": 15299,
       "buildingsGrid": 12168,
       "buildingsOutside": 3131,
-      "addresses": 900,
-      "addressesOutside": 500,
+      "addresses": 931,
+      "addressesOutside": 531,
       "landmarks": 6,
       "seaCells10m": 171453,
       "centerHeight": 10.28
