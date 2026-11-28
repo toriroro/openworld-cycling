@@ -57,7 +57,7 @@ export function pageLoader(base: string): HokkaidoPageLoader {
   };
 }
 
-type TerrainMeta = Pick<HokkaidoMeta, "grid" | "pages" | "overview">;
+type TerrainMeta = Pick<HokkaidoMeta, "grid" | "pages" | "overview" | "forest">;
 
 /** 道路・地名・地点まで（道路の Worker・メインスレッド）。withCity なら建物・走らない道・歩道の頁の入れ物も作る（メインスレッド） */
 export async function loadHokkaidoWorld(base: string, seed: number, withCity = false): Promise<HokkaidoWorld> {

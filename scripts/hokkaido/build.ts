@@ -401,6 +401,11 @@ for (const r of built.roads) {
 }
 {
   const segs: Seg[] = [...rideSegs];
+  // 交差点の角の隅切りの縁。建物を角の丸い歩道（縁から歩道の幅）からも空ける。建物の向きには使わない（町の見た目の草案 4 章）
+  for (const sh of junctionShapesOf(built.roads, built.junctions)) {
+    if (sh.arms.length < 2) continue;
+    for (const e of sh.edges) for (let k = 0; k + 1 < e.length; k++) segs.push({ ax: e[k].x, az: e[k].z, bx: e[k + 1].x, bz: e[k + 1].z, hw: 0, ride: true, corner: true });
+  }
   // 走らない道（住宅街の道など。建物の向きを決めるのに使う）
   const STREET_W: Record<string, number> = { residential: 5, living_street: 4, service: 3.5, unclassified: 5.5, track: 3, pedestrian: 4 };
   for (const w of rd.ways.values()) {
@@ -555,6 +560,7 @@ const meta: HokkaidoMeta = {
   junctions: built.junctions.map((j) => (sidewalkOut.cross[j.id] ? { ...j, cross: sidewalkOut.cross[j.id] } : j)),
   nodes,
   pois,
+  ...(ISLAND ? { forest: "dense" as const } : {}),
 };
 writeFileSync(`${OUT}/world.json`, JSON.stringify(meta));
 // 住所の元になる丁目の点（配達の草案 13 章）
@@ -562,7 +568,7 @@ const addressOut = buildAddresses(pd, inside);
 writeFileSync(`${OUT}/addresses.json`, JSON.stringify(addressOut.points));
 lap(`丁目の点 ${addressOut.stats.points}（碁盤 ${addressOut.stats.grid}）`);
 // 地形・建物の Worker が読む小さい方（格子と頁だけ）
-writeFileSync(`${OUT}/terrain.json`, JSON.stringify({ version: 2, area: meta.area, grid: meta.grid, pages: meta.pages, overview: meta.overview }));
+writeFileSync(`${OUT}/terrain.json`, JSON.stringify({ version: 2, area: meta.area, grid: meta.grid, pages: meta.pages, overview: meta.overview, ...(meta.forest ? { forest: meta.forest } : {}) }));
 // 島の名所（scripts/island/landmarks.ts）と碁盤の番地（実行時の今いる所の表示）
 if (ISLAND) {
   writeFileSync(`${OUT}/../landmarks-${ISLAND_AREA}.json`, JSON.stringify({ version: 1, area: ISLAND_AREA, builtAt: new Date().toISOString(), attribution: "", landmarks: ISLAND.landmarks }));

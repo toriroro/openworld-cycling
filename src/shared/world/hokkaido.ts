@@ -77,6 +77,11 @@ export interface HokkaidoMeta {
   junctions: Junction[];
   nodes: WorldNode[];
   pois: Poi[];
+  /**
+   * 森の描き方。"dense" なら土地利用の森を、高さによらず木の込んだ林にする（はまなす島。島の草案 15.6）。
+   * 省くと今までどおり（札幌: 高さ 250m 未満の森は草地と同じ扱い）
+   */
+  forest?: "dense";
 }
 
 /** 頁を読む関数（呼ぶ側が fetch する。無ければ null） */
@@ -122,14 +127,16 @@ export class HokkaidoTerrain {
   private tick = 0;
   /** 頁を読み込むたびに増える（描く側が作り直しの判断に使う） */
   version = 0;
+  private readonly denseForest: boolean;
 
   /** seed は植生・地面の模様の乱数に使う（地形には使わない） */
   constructor(
-    meta: Pick<HokkaidoMeta, "grid" | "pages" | "overview">,
+    meta: Pick<HokkaidoMeta, "grid" | "pages" | "overview" | "forest">,
     overview: ArrayBuffer,
     readonly seed: number,
     private readonly load: HokkaidoPageLoader,
   ) {
+    this.denseForest = meta.forest === "dense";
     this.g = meta.grid;
     this.p = meta.pages;
     this.og = meta.overview;
@@ -330,6 +337,8 @@ export class HokkaidoTerrain {
     if (lu === HOKKAIDO_LANDUSE.farm) return { coast: 0, plain: 1 - mountain, mountain, other: 0 };
     if (lu === HOKKAIDO_LANDUSE.open) return { coast: 0, plain: 0, mountain, other: 1 - mountain };
     if (lu === HOKKAIDO_LANDUSE.forest) {
+      // 島: 低い所の森も木の込んだ林にする（山の重みで木が増え、農地の模様が出ない）
+      if (this.denseForest) return { coast: 0, plain: 0, mountain: 0.75, other: 0.25 };
       const m = smoothstep(250, 450, h);
       return { coast: 0, plain: 0, mountain: m, other: 1 - m };
     }
