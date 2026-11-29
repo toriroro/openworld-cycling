@@ -112,7 +112,7 @@ export const ISLAND_AREAS: readonly AreaDef[] = [
 export function islandAreaOf(p: AddressPoint): AreaId {
   const g = gridIndex(p);
   if (!g) {
-    if (p.name.startsWith("港町") || p.name.startsWith("南町")) return "port";
+    if (p.name.startsWith("港町") || p.name.startsWith("南町") || p.name.startsWith("なぎさ町")) return "port";
     if (p.name.startsWith("緑ヶ丘") || p.name.startsWith("西町")) return "hill";
     if (p.name.startsWith("北山町")) return "forest";
     if (p.name.startsWith("岬町") || p.name.startsWith("東町")) return "cape";

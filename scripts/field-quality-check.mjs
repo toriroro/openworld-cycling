@@ -29,7 +29,7 @@ const PLACES = [
   ["se", 1800, 1900],
   ["nw", -1800, -1800],
 ];
-// WORLD=island で、はまなす島の場所（島の草案 9 章の I-c）。中心・商店街・碁盤の住宅・港・丘の住宅・岬・森の神社
+// WORLD=island で、はまなす島の場所（島の草案 9 章の I-c）。中心・商店街・碁盤の住宅・港・丘の住宅・岬・森の神社・なぎさ町
 const WORLD = process.env.WORLD || "hokkaido";
 const ISLAND_PLACES = [
   ["center", 60, 60],
@@ -40,6 +40,7 @@ const ISLAND_PLACES = [
   ["hill", -2000, -750],
   ["cape", 2700, -150],
   ["shrine", 180, -1600],
+  ["nagisa", -2400, 1950],
 ];
 const places = WORLD === "island" ? ISLAND_PLACES : PLACES;
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;

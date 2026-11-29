@@ -5,7 +5,7 @@
 import { hash } from "../../src/shared/world/hash.ts";
 import type { RawBuilding } from "../hokkaido/buildings.ts";
 import type { Tags } from "../hokkaido/osm.ts";
-import { contour, FOREST, heightAt, HILL, landValue, PORT } from "./shape.ts";
+import { BEACH, contour, FOREST, heightAt, HILL, landValue, PORT } from "./shape.ts";
 import { HALF, PITCH, WALK } from "./town.ts";
 
 type P = [number, number];
@@ -16,7 +16,7 @@ export interface Road {
   /** 路面の半幅 */
   hw: number;
   /** 沿道の使い方 */
-  kind: "spoke" | "ring" | "hill" | "lookout" | "forest" | "port" | "cape";
+  kind: "spoke" | "ring" | "hill" | "lookout" | "forest" | "port" | "cape" | "coast" | "coastlink";
 }
 
 export interface OutLot {
@@ -70,6 +70,9 @@ function meetRing(ring: P[], from: P, to: P): P | null {
 
 /** 町名（位置から） */
 export function townOf(x: number, z: number): string {
+  // 南西の砂浜の内側（島を回る道より海側）
+  const th = (Math.atan2(z, x) * 180) / Math.PI;
+  if (th > BEACH.th0 && th < BEACH.th1 && Math.hypot(x, z) > 2800) return "なぎさ町";
   if (z > 1750 && x > PORT.x0 - 200 && x < PORT.x1 + 200) return "港町";
   if (Math.hypot(x - HILL.x, z - HILL.z) < 750) return "緑ヶ丘";
   if (x > 2250) return "岬町";
@@ -136,6 +139,22 @@ export function buildOutskirts(seed: number): Outskirts {
   while (landValue(tip + 10, -150, seed) < 1) tip += 10;
   const lighthouse: P = [Math.round(tip - 150), -150];
   roads.push({ pts: [capeStart, [(capeStart[0] + lighthouse[0]) / 2, -150], lighthouse], tags: STREET, hw: 3, kind: "cape" });
+  // 海沿いの道（南西の砂浜の内側。ユーザーの指定 2026-11-29）: 岸から約 105m 内の線。両端と真ん中から島を回る道へつなぐ
+  {
+    const line = contour(BEACH.roadV, seed, 360).filter(([x, z]) => {
+      const th = (Math.atan2(z, x) * 180) / Math.PI;
+      return th > BEACH.th0 + 1 && th < BEACH.th1 - 1;
+    });
+    // 西から東へ（向きは関係ないが、並びをそろえる）
+    line.sort((a, b) => Math.atan2(b[1], b[0]) - Math.atan2(a[1], a[0]));
+    const coastPts: P[] = line.map(([x, z]): P => [x, z]);
+    roads.push({ pts: coastPts, tags: STREET, hw: 3, kind: "coast" });
+    for (const i of [0, Math.floor(coastPts.length / 2), coastPts.length - 1]) {
+      const p0 = coastPts[i];
+      const end = meetRing(ring, p0, [p0[0] * 0.7, p0[1] * 0.7]);
+      if (end) roads.push({ pts: [p0, end], tags: STREET, hw: 3, kind: "coastlink" });
+    }
+  }
   // 島を回る道・丘を回る道（交わる点を入れた後で）
   roads.push({ pts: [...ring, ring[0]], tags: RING, hw: 3.25, kind: "ring" });
   roads.push({ pts: [...loop, loop[0]], tags: STREET, hw: 3, kind: "hill" });
@@ -229,6 +248,9 @@ export function buildOutskirts(seed: number): Outskirts {
     const nearGrid = Math.max(Math.abs(x), Math.abs(z)) - L;
     if (town === "港町") return { p: 0.95, f: [32, 52] as P, d: [34, 42] as P, use: (v: number) => (v < 0.75 ? "warehouse" : "factory") as OutLot["use"] };
     if (r.kind === "forest" || r.kind === "lookout") return null;
+    // 海沿いの道: 家が並ぶ（海側は砂浜なので置かない。下の side の判定）。つなぎの道も家
+    if (r.kind === "coast") return { p: 0.9, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.9 ? "house" : "shop") as OutLot["use"] };
+    if (r.kind === "coastlink") return { p: 0.75, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.92 ? "house" : "shop") as OutLot["use"] };
     if (r.kind === "cape" || town === "岬町") return { p: 0.75, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.92 ? "house" : "shop") as OutLot["use"] };
     if (town === "緑ヶ丘") return { p: 0.8, f: [12, 16] as P, d: [20, 24] as P, use: (v: number) => (v < 0.95 ? "house" : "shop") as OutLot["use"] };
     // 島を回る道は碁盤に近い所だけ家が並ぶ（離れた所は家を置かない。まばらな家で歩道が切れ切れにならないように）
@@ -266,6 +288,8 @@ export function buildOutskirts(seed: number): Outskirts {
         // 外向きの法線（進む向きの右が side = 1）
         const nx = -tz * side, nz = tx * side;
         const d = pr.d[0] + (pr.d[1] - pr.d[0]) * u(salt, side, k * 3 + 2);
+        // 海沿いの道の海側（中心から離れる向き）は砂浜にする
+        if (r.kind === "coast" && nx * a[0] + nz * a[1] > 0) continue;
         const o0 = r.hw + WALK;
         const poly: P[] = [
           [a[0] + nx * o0, a[1] + nz * o0],
@@ -382,9 +406,9 @@ export function buildOutskirts(seed: number): Outskirts {
     buildings.push({ id: `o${i}`, ring: l.bld.flat(), tags });
   });
 
-  // ---- 喫茶店: 港町・緑ヶ丘・岬町・北山町の店か家の敷地に 1 軒ずつ ----
+  // ---- 喫茶店: 碁盤の外の町（港町・緑ヶ丘・岬町・北山町・東町・西町・なぎさ町）の店か家の敷地に 1 軒ずつ ----
   const cafes: Outskirts["cafes"] = [];
-  for (const t of ["港町", "緑ヶ丘", "岬町", "北山町", "東町", "西町"]) {
+  for (const t of ["港町", "緑ヶ丘", "岬町", "北山町", "東町", "西町", "なぎさ町"]) {
     const l = lots.find((x) => x.town === t && (x.use === "shop" || x.use === "house"));
     if (l) cafes.push({ x: (l.poly[0][0] + l.poly[1][0]) / 2, z: (l.poly[0][1] + l.poly[1][1]) / 2 });
   }

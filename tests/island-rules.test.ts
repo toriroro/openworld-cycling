@@ -21,6 +21,7 @@ describe("島の地区", () => {
   });
   it("碁盤の外は町名で", () => {
     expect(islandAreaOf(pt("港町3番地"))).toBe("port");
+    expect(islandAreaOf(pt("なぎさ町6番地"))).toBe("port");
     expect(islandAreaOf(pt("緑ヶ丘12番地"))).toBe("hill");
     expect(islandAreaOf(pt("北山町1番地"))).toBe("forest");
     expect(islandAreaOf(pt("岬町5番地"))).toBe("cape");

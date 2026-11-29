@@ -23,6 +23,12 @@ const B = 2500;
 export const HILL = { x: -2000, z: -1100, h: 60, r: 450 };
 export const FOREST = { x: 200, z: -2050, h: 85, r: 650 };
 export const CAPE = { x: 3150, z: -150 };
+/**
+ * 砂浜（南西の岸。ユーザーの指定 2026-11-29）【初期値】。中心から見た向き（x = 東、z = 南の atan2 の度）の範囲。
+ * 波打ち際から SAND m は 0.3〜0.5m（地形の色が砂になる高さ。src/workers/terrain-tile.ts の sand）、ROAD m で海沿いの道の高さ、
+ * そこから BACK m で元の高さへ戻す。海沿いの道は陸の値 ROAD_V の線（岸から約 105m 内）
+ */
+export const BEACH = { th0: 126, th1: 156, ends: 5, sand: 60, road: 120, roadH: 2.5, back: 140, roadV: 0.87 };
 /** 港の岸壁（南。中央通の先）。この範囲は平らにする */
 export const PORT = { x0: -1500, x1: 400, z0: 1950, z1: 2300, quay: 2260, h: 2.5 };
 
@@ -51,6 +57,20 @@ export function landValue(x: number, z: number, seed: number): number {
   return u ** 4 + v ** 4;
 }
 
+/** 砂浜の重み 0〜1（向きの範囲の端 BEACH.ends 度でなめらかに 0 へ） */
+export function beachWeight(x: number, z: number): number {
+  const th = (Math.atan2(z, x) * 180) / Math.PI;
+  return sstep(BEACH.th0, BEACH.th0 + BEACH.ends, th) * (1 - sstep(BEACH.th1 - BEACH.ends, BEACH.th1, th));
+}
+
+/** 岸までのおよその距離 (m)。中心からの同じ向きの岸（陸の値 1）までの差 */
+export function coastDistance(x: number, z: number, seed: number): number {
+  const s = landValue(x, z, seed);
+  const r = Math.hypot(x, z);
+  // 陸の値は中心からの距離の 4 乗に比例する（同じ向きで）
+  return s > 0 ? r * (1 / Math.sqrt(Math.sqrt(s)) - 1) : Infinity;
+}
+
 /** 高さ (m)。海は NaN（変換が海にする。build.ts の欠けの扱いと同じ） */
 export function heightAt(x: number, z: number, seed: number): number {
   const s = landValue(x, z, seed);
@@ -60,6 +80,19 @@ export function heightAt(x: number, z: number, seed: number): number {
   const coast = sstep(0, 0.3, 1 - s);
   let h = 1 + 9 * inland;
   h += coast * (HILL.h * bump(x, z, HILL, HILL.r) + FOREST.h * bump(x, z, FOREST, FOREST.r) + 22 * bump(x, z, CAPE, 220));
+  // 砂浜: 岸からの距離で低くする
+  const bw = beachWeight(x, z);
+  if (bw > 0) {
+    const d = coastDistance(x, z, seed);
+    let hb: number;
+    if (d < BEACH.sand) hb = 0.3 + (0.2 * d) / BEACH.sand;
+    else if (d < BEACH.road) hb = 0.5 + ((BEACH.roadH - 0.5) * (d - BEACH.sand)) / (BEACH.road - BEACH.sand);
+    else {
+      const t = sstep(BEACH.road, BEACH.road + BEACH.back, d);
+      hb = BEACH.roadH * (1 - t) + h * t;
+    }
+    h = h * (1 - bw) + hb * bw;
+  }
   // 港の岸壁の辺りは平らに
   const px = Math.max(PORT.x0 - x, 0, x - PORT.x1);
   const pz = Math.max(PORT.z0 - z, 0);
