@@ -429,7 +429,7 @@ export class Ride {
       // 読み込んだ道路が増えるので、ときどき引き直す
       this.replanT -= dt;
       if (this.replanT <= 0) this.replan();
-      if (this.plan && this.pos.road === this.plan.goal.road && Math.abs(this.pos.s - this.plan.goal.s) < 15) {
+      if (this.plan && ((this.pos.road === this.plan.goal.road && Math.abs(this.pos.s - this.plan.goal.s) < 15) || this.nearGoalPoint(this.plan.goal))) {
         this.goal = null;
         this.plan = null;
         this.goalReached = true;
@@ -792,6 +792,21 @@ export class Ride {
   }
 
   /** 今の位置（世界座標、左右位置を含む）と進行方向 */
+  /**
+   * 行き先の点（道の上）の 15m 以内に来たか（高さの差 5m 以内。上を通る橋では着かない）。
+   * 行き先が交差点の真ん中（道の端 s = 0）だと、道は交差点の口から始まるので道の上の距離では 15m 以内に入れず、
+   * 通り過ぎては U ターンを繰り返していた（島の港の岸壁、中央通の突き当たり。島の草案 15.8）
+   */
+  private nearGoalPoint(goal: { road: string; s: number }): boolean {
+    const road = this.net.roads.get(goal.road);
+    if (!road) return false;
+    const g = sampleRoad(road, goal.s);
+    const p = this.pose();
+    const dx = p.x - g.x;
+    const dz = p.z - g.z;
+    return dx * dx + dz * dz < 15 * 15 && Math.abs(p.y - g.y) < 5;
+  }
+
   pose() {
     const road = this.road!;
     if (this.turn) {

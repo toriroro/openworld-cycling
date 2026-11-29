@@ -18,6 +18,10 @@ const shots = [
   { name: "全体（南から）", start: { x: 40, z: -8 }, at: { x: 0, z: -300 }, cam: { e: { x: 200, y: 2600, z: 4600 }, t: { x: 0, y: 0, z: -200 }, fov: 50 } },
   { name: "中心（北東から）", start: { x: 40, z: -8 }, at: { x: 0, z: 0 }, cam: { e: { x: 700, y: 420, z: -900 }, t: { x: 0, y: 0, z: 0 }, fov: 50 } },
   { name: "港（北から）", start: { x: 0, z: 2195 }, at: { x: -500, z: 2100 }, cam: { e: { x: -350, y: 220, z: 1700 }, t: { x: -450, y: 0, z: 2150 }, fov: 55 } },
+  // 森の山（島の草案 15.6・15.7）。rel: 目と注視点の高さを、その点の地面からの高さで書く
+  { name: "森の山（町の北の端から）", start: { x: 0, z: -1100 }, at: { x: 0, z: -1100 }, cam: { rel: true, e: { x: 0, y: 14, z: -1000 }, t: { x: 200, y: 25, z: -2050 }, fov: 55 } },
+  { name: "森の林道（目の高さ）", start: { x: 40, z: -1520 }, at: { x: 40, z: -1520 }, cam: { rel: true, e: { x: 30, y: 1.7, z: -1470 }, t: { x: 180, y: 4, z: -1660 }, fov: 60 } },
+  { name: "森の山（東の肩から）", start: { x: 900, z: -2070 }, at: { x: 900, z: -2070 }, cam: { rel: true, e: { x: 1150, y: 30, z: -1850 }, t: { x: 200, y: 20, z: -2050 }, fov: 55 } },
   { name: "丘の住宅（東から）", start: { x: -1600, z: -1000 }, at: { x: -2000, z: -1100 }, cam: { e: { x: -1450, y: 200, z: -900 }, t: { x: -2000, y: 50, z: -1100 }, fov: 55 } },
 ].filter((s) => !process.env.ONLY || s.name.includes(process.env.ONLY));
 
@@ -36,7 +40,11 @@ for (const s of shots) {
   });
   await page.waitForTimeout(3000);
   const gy = await page.evaluate(({ x, z }) => window.__dev.groundAt([[x, z]])[0] ?? 0, s.at);
-  const cam = s.cam ?? { e: { x: s.at.x + s.dist * 0.7, y: gy + s.dist * 0.5, z: s.at.z + s.dist * 0.7 }, t: { x: s.at.x, y: gy + 4, z: s.at.z }, fov: 55 };
+  let cam = s.cam ?? { e: { x: s.at.x + s.dist * 0.7, y: gy + s.dist * 0.5, z: s.at.z + s.dist * 0.7 }, t: { x: s.at.x, y: gy + 4, z: s.at.z }, fov: 55 };
+  if (cam.rel) {
+    const [ge, gt] = await page.evaluate((c) => window.__dev.groundAt([[c.e.x, c.e.z], [c.t.x, c.t.z]]), cam);
+    cam = { e: { ...cam.e, y: (ge ?? 0) + cam.e.y }, t: { ...cam.t, y: (gt ?? 0) + cam.t.y }, fov: cam.fov };
+  }
   await page.evaluate((c) => (window.__dev.view._cam = c), cam);
   await page.waitForTimeout(6000);
   await page.screenshot({ path: `${out}/${s.name}.png` });
