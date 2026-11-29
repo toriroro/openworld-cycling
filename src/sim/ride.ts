@@ -429,7 +429,7 @@ export class Ride {
       // 読み込んだ道路が増えるので、ときどき引き直す
       this.replanT -= dt;
       if (this.replanT <= 0) this.replan();
-      if (this.plan && ((this.pos.road === this.plan.goal.road && Math.abs(this.pos.s - this.plan.goal.s) < 15) || this.nearGoalPoint(this.plan.goal))) {
+      if (this.plan && this.atGoal(this.plan.goal)) {
         this.goal = null;
         this.plan = null;
         this.goalReached = true;
@@ -791,22 +791,15 @@ export class Ride {
     return out;
   }
 
-  /** 今の位置（世界座標、左右位置を含む）と進行方向 */
-  /**
-   * 行き先の点（道の上）の 15m 以内に来たか（高さの差 5m 以内。上を通る橋では着かない）。
-   * 行き先が交差点の真ん中（道の端 s = 0）だと、道は交差点の口から始まるので道の上の距離では 15m 以内に入れず、
-   * 通り過ぎては U ターンを繰り返していた（島の港の岸壁、中央通の突き当たり。島の草案 15.8）
-   */
-  private nearGoalPoint(goal: { road: string; s: number }): boolean {
+  /** 行き先に着いたか（goalReached。判定は下の reachedGoal） */
+  private atGoal(goal: { road: string; s: number }): boolean {
+    if (this.pos.road !== goal.road) return false;
     const road = this.net.roads.get(goal.road);
     if (!road) return false;
-    const g = sampleRoad(road, goal.s);
-    const p = this.pose();
-    const dx = p.x - g.x;
-    const dz = p.z - g.z;
-    return dx * dx + dz * dz < 15 * 15 && Math.abs(p.y - g.y) < 5;
+    return reachedGoal(this.pos, this.pose(), goal, sampleRoad(road, goal.s));
   }
 
+  /** 今の位置（世界座標、左右位置を含む）と進行方向 */
   pose() {
     const road = this.road!;
     if (this.turn) {
@@ -820,3 +813,26 @@ export class Ride {
     return { x: p.x - dz * this.offset, y: p.y, z: p.z + dx * this.offset, dx, dz, grade: p.grade * this.pos.dir, spacing: roadSpacing(road) };
   }
 }
+
+/**
+ * 行き先に着いたか。行き先の道（pos.road === goal.road）を走っている時だけ数える。
+ * - 道の上の距離 |s − goal.s| が GOAL_REACH m 未満、または
+ * - 行き先の点 goalPt の GOAL_REACH m 以内（高さの差 5m 以内。上を通る橋では着かない）。行き先が交差点の真ん中（道の端 s = 0）だと、
+ *   道は交差点の口から始まるので道の上の距離では近づけず、通り過ぎては U ターンを繰り返していた（島の港、島の草案 15.8）。
+ *   行き先の道を走っていない時は数えない（交わる道を素通りしただけで、角のそばの行き先に着いたことになるため。島の草案 15.13）
+ */
+export function reachedGoal(
+  pos: { road: string; s: number },
+  pose: { x: number; y: number; z: number },
+  goal: { road: string; s: number },
+  goalPt: { x: number; y: number; z: number },
+): boolean {
+  if (pos.road !== goal.road) return false;
+  if (Math.abs(pos.s - goal.s) < GOAL_REACH) return true;
+  const dx = pose.x - goalPt.x;
+  const dz = pose.z - goalPt.z;
+  return dx * dx + dz * dz < GOAL_REACH * GOAL_REACH && Math.abs(pose.y - goalPt.y) < 5;
+}
+
+/** 行き先に着いたとする距離 (m) */
+export const GOAL_REACH = 15;
