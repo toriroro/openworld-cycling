@@ -21,7 +21,7 @@ const B = 2500;
 
 /** 丘（北西。展望台）・森の山（北。神社）・岬（東。灯台）の中心と大きさ【初期値】 */
 export const HILL = { x: -2000, z: -1100, h: 60, r: 450 };
-export const FOREST = { x: 200, z: -2050, h: 100, r: 600 };
+export const FOREST = { x: 200, z: -2050, h: 85, r: 650 };
 export const CAPE = { x: 3150, z: -150 };
 /** 港の岸壁（南。中央通の先）。この範囲は平らにする */
 export const PORT = { x0: -1500, x1: 400, z0: 1950, z1: 2300, quay: 2260, h: 2.5 };

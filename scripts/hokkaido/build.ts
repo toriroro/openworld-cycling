@@ -607,6 +607,8 @@ function metrics(roads: BuiltRoad[], junctions: BuiltJunction[]) {
   let overKm = 0;
   let steepRoads = 0;
   const overByCls = ROAD_CLASSES.map(() => 0);
+  // 上限を超えた所（どこを直すか見るため。20m の区間の終わりの点）
+  const overAt: { x: number; z: number; cls: number; grade: number }[] = [];
   for (const r of roads) {
     const n = r.points.length / 3;
     const ds = r.length / (n - 1);
@@ -619,6 +621,7 @@ function metrics(roads: BuiltRoad[], junctions: BuiltJunction[]) {
       if (g > lim) {
         overKm += ds / 1000;
         overByCls[r.cls] += ds / 1000;
+        overAt.push({ x: Math.round(r.points[i * 3] + r.origin[0]), z: Math.round(r.points[i * 3 + 2] + r.origin[1]), cls: r.cls, grade: +g.toFixed(3) });
       }
     }
     if (mx > 0.15) steepRoads++;
@@ -647,7 +650,7 @@ function metrics(roads: BuiltRoad[], junctions: BuiltJunction[]) {
     junctions: { total: junctions.length, deg3plus: junctions.filter((j) => j.arms.length >= 3).length, deadEnds: junctions.filter((j) => j.arms.length === 1).length, deg2: junctions.filter((j) => j.arms.length === 2).length },
     junctionToJunction: { all: between(roads), main: between(roads.filter((r) => r.cls <= 1)) },
     components: { count: sizes.length, largestShare: +(sizes[0] / totalLen).toFixed(3) },
-    grade: { overLimitKm: +overKm.toFixed(2), overLimitKmByClass: overByCls.map((v) => +v.toFixed(2)), roadsSteeperThan15: steepRoads },
+    grade: { overLimitKm: +overKm.toFixed(2), overLimitKmByClass: overByCls.map((v) => +v.toFixed(2)), roadsSteeperThan15: steepRoads, overLimitAt: overAt.slice(0, 200) },
     roadMinusGround: { p50: dq(0.5), p90: dq(0.9), p99: dq(0.99), max: dq(1) },
     bridges: spanStat("bridge"),
     tunnels: spanStat("tunnel"),

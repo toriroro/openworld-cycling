@@ -6,6 +6,15 @@ import type { BuildingStyle } from "../../src/render/town-layout.ts";
 import { BUILDING_REC, BUILDING_STYLES, type HokkaidoBuildingIndex } from "../../src/shared/world/hokkaido.ts";
 import { type Grid, gridAt } from "./dem.ts";
 
+/** 描く地形が走る道の高さへならす幅（道の端から）と戻す幅、路面の下の深さ。src/workers/terrain-tile.ts の ROAD_FLAT・ROAD_BLEND・ROAD_CLEAR と同じ値 */
+const GROUND_FLAT = 4;
+const GROUND_BLEND = 40;
+const GROUND_CLEAR = 0.25;
+const smoothstep = (e0: number, e1: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+
 export interface RawBuilding {
   id: string;
   ring: number[];
@@ -436,9 +445,21 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
       [w / 2, -d / 2],
       [-w / 2, -d / 2],
     ]) {
-      const g = gridAt(dem, cx + u * c2 - v * s2, cz + u * s2 + v * c2);
+      const px = cx + u * c2 - v * s2;
+      const pz = cz + u * s2 + v * c2;
+      const g = gridAt(dem, px, pz);
       lo = Math.min(lo, g);
       hi = Math.max(hi, g);
+      // 描く地形は走る道の近くで路面の高さへならす（src/workers/terrain-tile.ts の ROAD_FLAT・ROAD_BLEND・ROAD_CLEAR）。
+      // 道より高い側の家は、正面の角の下の地面が土台より下がって浮いて見えた（島の草案 15.7）。
+      // 土台の下の端を、その角で描く地面の高さまで下げる（街の中のならし方より広く下げる見積もり。地中に延びた分は見えない）
+      if (u !== 0 || v !== 0) {
+        const n = idx.nearest(px, pz, GROUND_FLAT + GROUND_BLEND, true);
+        if (n) {
+          const t = smoothstep(GROUND_FLAT, GROUND_FLAT + GROUND_BLEND, n.e);
+          lo = Math.min(lo, (gridAt(dem, n.px, n.pz) - GROUND_CLEAR) * (1 - t) + g * t);
+        }
+      }
     }
     const seed = seedOf(b.id);
     const r = (i: number) => unit(seed, i);

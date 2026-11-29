@@ -29,15 +29,28 @@ const PLACES = [
   ["se", 1800, 1900],
   ["nw", -1800, -1800],
 ];
+// WORLD=island で、はまなす島の場所（島の草案 9 章の I-c）。中心・商店街・碁盤の住宅・港・丘の住宅・岬・森の神社
+const WORLD = process.env.WORLD || "hokkaido";
+const ISLAND_PLACES = [
+  ["center", 60, 60],
+  ["arcade", 700, 60],
+  ["grid-sw", -700, 700],
+  ["grid-ne", 900, -900],
+  ["port", -500, 2050],
+  ["hill", -2000, -750],
+  ["cape", 2700, -150],
+  ["shrine", 180, -1600],
+];
+const places = WORLD === "island" ? ISLAND_PLACES : PLACES;
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const result = { R, places: {} };
-for (const [name, x, z] of PLACES.filter(([n]) => !only || only.has(n))) {
+for (const [name, x, z] of places.filter(([n]) => !only || only.has(n))) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&x=${x}&z=${z}`);
+  await page.goto(`${base}/?world=${WORLD}&fresh=1&notitle=1&time=11&weather=clear&x=${x}&z=${z}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   await page.evaluate(() => {
     const v = window.__dev.view;

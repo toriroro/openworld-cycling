@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-28T14:46:23.914Z",
+  "builtAt": "2026-11-29T06:02:10.642Z",
   "area": {
     "x0": -3600,
     "x1": 3800,
@@ -80,20 +80,21 @@
       "largestShare": 1
     },
     "grade": {
-      "overLimitKm": 0.13,
+      "overLimitKm": 0,
       "overLimitKmByClass": [
-        0.05,
-        0.08,
+        0,
+        0,
         0,
         0,
         0
       ],
-      "roadsSteeperThan15": 0
+      "roadsSteeperThan15": 0,
+      "overLimitAt": []
     },
     "roadMinusGround": {
       "p50": 0,
       "p90": 0.01,
-      "p99": 0.07,
+      "p99": 0.06,
       "max": 0.36
     },
     "bridges": {
@@ -191,21 +192,22 @@
       "largestShare": 1
     },
     "grade": {
-      "overLimitKm": 0.15,
+      "overLimitKm": 0,
       "overLimitKmByClass": [
-        0.07,
-        0.08,
+        0,
+        0,
         0,
         0,
         0
       ],
-      "roadsSteeperThan15": 0
+      "roadsSteeperThan15": 0,
+      "overLimitAt": []
     },
     "roadMinusGround": {
       "p50": 0,
       "p90": 0.01,
       "p99": 0.08,
-      "max": 0.25
+      "max": 0.23
     },
     "bridges": {
       "count": 0,
@@ -326,7 +328,7 @@
   },
   "island": {
     "generate": {
-      "seconds": 0.71,
+      "seconds": 0.61,
       "roadsWays": 68,
       "blocks": 400,
       "lots": 16767,
@@ -337,7 +339,7 @@
       "addressesOutside": 531,
       "landmarks": 6,
       "seaCells10m": 171453,
-      "centerHeight": 10.28
+      "centerHeight": 10.56
     },
     "walk": {
       "roadsWith": 883,
