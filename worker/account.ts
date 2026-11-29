@@ -230,6 +230,7 @@ export async function deleteAccount(req: Request, env: ApiEnv, now: number): Pro
   await reauth(env, user, body.loginKey, now);
   await env.DB.batch([
     env.DB.prepare("DELETE FROM saves WHERE user_id = ?1").bind(user.id),
+    env.DB.prepare("DELETE FROM rider_tracks WHERE user_id = ?1").bind(user.id),
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?1").bind(user.id),
     env.DB.prepare("DELETE FROM rate_limits WHERE key = ?1").bind(`reauth:${user.id}`),
     env.DB.prepare("DELETE FROM users WHERE id = ?1").bind(user.id),

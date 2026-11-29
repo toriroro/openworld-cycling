@@ -54,6 +54,8 @@ export interface SaveSettings {
   trainerEffect: number;
   /** トレーナーで走る時の分岐: 自分で選ぶ / 道なり / 未走行の道を優先（草案 11 章の 4） */
   trainerRoute: "manual" | "follow" | "unridden";
+  /** ほかの人（影）を表示する（島でほかの人と走る草案 3.4） */
+  others: boolean;
 }
 
 /** 仕事（配達）の記録（配達の草案 14 章、D1）。受けている注文は保存しない */
@@ -202,6 +204,7 @@ export const DEFAULT_SETTINGS: SaveSettings = {
   bikeMass: 8,
   trainerEffect: 0.5,
   trainerRoute: "manual",
+  others: true,
 };
 
 /** 体重・機材の重さの範囲（草案 3.2【初期値】） */
@@ -232,6 +235,7 @@ export function sanitizeSettings(value: unknown): SaveSettings {
     bikeMass: num(s.bikeMass, d.bikeMass, BIKE_MASS.min, BIKE_MASS.max),
     trainerEffect: Math.round(num(s.trainerEffect, d.trainerEffect, 0, 1) * 10) / 10,
     trainerRoute: s.trainerRoute === "follow" || s.trainerRoute === "unridden" ? s.trainerRoute : "manual",
+    others: typeof s.others === "boolean" ? s.others : d.others,
   };
 }
 
@@ -242,7 +246,8 @@ function sanitizeStamp(v: unknown): Stamp | null {
     poi: str(s.poi, "", 200),
     name: str(s.name, "", 100),
     date: str(s.date, "", 10),
-    visits: Math.round(num(s.visits, 1, 1, 1e6)),
+    // 0 はサイクリングのチェックポイントを通っただけ（寄っていない。App Store の草案 6.3）
+    visits: Math.round(num(s.visits, 1, 0, 1e6)),
     x: num(s.x, 0),
     z: num(s.z, 0),
     elevation: num(s.elevation, 0),

@@ -4,6 +4,7 @@
 
 import { platform } from "../platform/index.ts";
 import { type Account, type AuthResponse, type CloudDoc, deriveLoginKey, type SaveResponse } from "../shared/online.ts";
+import type { TrackWire } from "../shared/rider-track.ts";
 
 export class ApiError extends Error {
   constructor(
@@ -66,4 +67,7 @@ export const api = {
   deleteAccount: async (token: string, loginId: string, password: string) => call<void>("POST", "/api/account/delete", { token, body: { loginKey: await deriveLoginKey(loginId, password) } }),
   getSave: (token: string, have: number, timeoutMs?: number) => call<SaveResponse>("GET", `/api/save?have=${have}`, { token, timeoutMs }),
   putSave: (token: string, baseRev: number, data: CloudDoc, keepalive = false) => call<SaveResponse>("PUT", "/api/save", { token, body: { baseRev, data }, keepalive, timeoutMs: 20000 }),
+  // 島でほかの人と走る（影。島でほかの人と走る草案 3 章）
+  putTrack: (token: string, track: TrackWire) => call<{ rid: string }>("PUT", "/api/island/track", { token, body: { track }, timeoutMs: 10000 }),
+  getRiders: (gen: number) => call<{ now: number; riders: { rid: string; at: number; track: unknown }[] }>("GET", `/api/island/riders?gen=${gen}`, { timeoutMs: 10000 }),
 };

@@ -4,6 +4,7 @@
 import { changePassword, deleteAccount, login, logout, me, register } from "./account.ts";
 import type { D1Like } from "./db.ts";
 import { errorResponse, HttpError, json } from "./http.ts";
+import { getRiders, putTrack } from "./riders.ts";
 import { getSave, putSave } from "./save.ts";
 
 export interface ApiEnv {
@@ -23,6 +24,9 @@ const ROUTES: Record<string, Handler> = {
   "POST /api/account/delete": deleteAccount,
   "GET /api/save": getSave,
   "PUT /api/save": putSave,
+  // 島でほかの人と走る（影。島でほかの人と走る草案 3 章）
+  "PUT /api/island/track": putTrack,
+  "GET /api/island/riders": getRiders,
 };
 
 export async function handleApi(req: Request, env: { DB?: D1Like; PASSWORD_PEPPER?: string }, now: number): Promise<Response> {

@@ -41,7 +41,7 @@ class Prepared implements D1Prepared {
   }
 }
 
-export function memoryD1(migrations = ["migrations/0001_accounts.sql"]): D1Like {
+export function memoryD1(migrations = ["migrations/0001_accounts.sql", "migrations/0002_rider_tracks.sql"]): D1Like {
   const db = new DatabaseSync(":memory:");
   for (const m of migrations) db.exec(readFileSync(m, "utf8"));
   return {

@@ -95,6 +95,8 @@ export function onSyncState(f: (s: SyncState) => void): () => void {
 }
 export const currentAccount = (): Account | null => (auth.token ? auth.account : null);
 export const isLoggedIn = () => !!auth.token && !!auth.account;
+/** ログインのトークン（無ければ null）。影の記録を送る時に使う（島でほかの人と走る草案 3.1） */
+export const authToken = (): string | null => auth.token;
 export const lastLoginId = () => auth.lastLoginId ?? auth.account?.loginId ?? "";
 /** 期限の切れたアカウント（再ログインを勧める） */
 export const expiredAccount = (): Account | null => (state === "expired" ? auth.account : null);

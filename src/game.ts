@@ -59,6 +59,8 @@ import { Market } from "./sim/market.ts";
 import { type FreightDest, truckState } from "./shared/freight.ts";
 import { RankingPanel } from "./ui/ranking-panel.ts";
 import { SettingsPanel } from "./ui/settings-panel.ts";
+import { RiderLink, type TrackHead } from "./online/riders.ts";
+import { RemoteRiderView } from "./render/remote-riders.ts";
 import { CompanyPanel, type CompanyTab } from "./ui/company-panel.ts";
 import { type StreetAsk, StreetWork } from "./sim/street-work.ts";
 import { type Walker, walkersNear } from "./sim/pedestrians.ts";
@@ -212,6 +214,10 @@ export class Game {
   private stopPanel = new StopPanel();
   /** 交通（都市と交通の草案 6 章）。端末ごとに出し、同期しない */
   readonly traffic: Traffic;
+  /** 島でほかの人と走る（影。島でほかの人と走る草案 3 章）。島だけ */
+  readonly riderLink: RiderLink | null = null;
+  readonly remoteRiders: RemoteRiderView | null = null;
+  private othersSel: HTMLSelectElement | null = null;
   private trafficSel: HTMLSelectElement;
   /** 音（モック仕様 7.5） */
   readonly sound = new SoundSystem();
@@ -500,6 +506,26 @@ export class Game {
       },
     );
     this.traffic.level = this.settings.traffic;
+    // ほかの人（影）: 島だけ。表示しない時は読みにも行かない
+    if (view.world.id === "island") {
+      const link = new RiderLink(view.world.generator, this.settings.others);
+      this.riderLink = link;
+      this.remoteRiders = new RemoteRiderView();
+      view.scene.add(this.remoteRiders.group);
+      this.othersSel = this.hud.addSelect(
+        "ほかの人",
+        [
+          ["on", "表示する"],
+          ["off", "表示しない"],
+        ],
+        this.settings.others ? "on" : "off",
+        (v) => {
+          this.settings.others = v === "on";
+          link.show = this.settings.others;
+          void this.save();
+        },
+      );
+    }
     // 設定の画面: メニューの設定の行をここへ移す。走っている間に開いたら一時停止する
     this.settingsPanel = new SettingsPanel(this.hud.settingsRows);
     this.settingsPanel.onOpen = () => {
@@ -806,6 +832,10 @@ export class Game {
     this.muteSel.value = d.settings.muted ? "on" : "off";
     this.fpsSel.value = d.settings.fps30 ? "30" : "free";
     this.trafficSel.value = d.settings.traffic;
+    if (this.othersSel && this.riderLink) {
+      this.othersSel.value = d.settings.others ? "on" : "off";
+      this.riderLink.show = d.settings.others;
+    }
     this.traffic.level = d.settings.traffic;
     this.trainerPanel.sync(this.trainerSettings());
     this.keptAdventure = this.mode === "delivery" ? d.adventure : null;
@@ -1063,6 +1093,12 @@ export class Game {
     if (this.mapOverlay.isOpen) this.mapOverlay.close();
     this.hud.root.classList.add("hidden");
     void this.save().then(() => this.showHome(this.snapshot()));
+  }
+
+  /** 送る影の記録の頭: 遊び方・乗り物・装い・自分の業者（造語の名前と色） */
+  private trackHead(): TrackHead {
+    const own = this.market?.own();
+    return { mode: this.mode, vehicle: this.driving ? "car" : "bike", outfit: this.outfit, company: own ? { name: own.name, color: own.color } : null };
   }
 
   /** ホームを出す（チェックポイントの数を入れてから） */
@@ -4124,6 +4160,14 @@ export class Game {
       // 近くの配達員は人の形で描き、その分の箱の形を隠す（配達の草案 30 章）
       this.view.npcRiders.update(this.traffic, this.view.originX, this.view.originZ, this.anchor.x, this.anchor.z, this.paused ? 0 : dt, !!pose);
       this.view.yoseFx.update(this.paused ? 0 : dt, this.traffic, this.view.originX, this.view.originZ);
+      // ほかの人の影（島でほかの人と走る草案 3 章）: 走っている間は位置を溜めて送り、近くの影を描く
+      if (this.riderLink && this.remoteRiders) {
+        const now = Date.now();
+        const r = this.ride;
+        const riding = !!r?.road && !this.paused && !this.watching && !this.title.visible;
+        this.riderLink.tick(now, riding ? r!.pose() : null, r?.speed ?? 0, riding, this.trackHead());
+        this.remoteRiders.update(this.riderLink.ghosts(now), this.view.originX, this.view.originZ, this.anchor.x, this.anchor.z, this.paused ? 0 : dt);
+      }
       this.view.trafficView.update(this.traffic, this.view.originX, this.view.originZ, lights, eye.x, eye.z, this.view.npcRiders.drawn);
       this.drawPeople(pose);
       this.view.handoff.update(this.handoffMarks(pose), this.view.originX, this.view.originZ, this.paused ? 0 : dt);

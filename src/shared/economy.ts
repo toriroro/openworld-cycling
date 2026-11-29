@@ -43,12 +43,12 @@ export const KIND_LABELS: Record<CompanyKind, string> = { large: "大手", mid: 
 export const POLICY_LABELS: Record<Policy, string> = { cheap: "安さ", fast: "速さ", wide: "広さ" };
 
 /** 業者の名前（架空。北海道の草花・生き物の名前と「便」「配送」などを組み合わせた造語）と色 */
-const NAMES = [
+export const COMPANY_NAMES: readonly string[] = [
   "すずらん配送", "はまなす便", "ななかまど急便", "えぞりす運輸", "しらかば便", "こぶし配送", "ハスカップ便", "雪あかり便",
   "ルピナス配送", "きたきつね急送", "オオワシ便", "ふきのとう配送", "ライラック便", "えぞまつ運輸", "シマエナガ便", "流氷急便",
 ];
 /** 地図で見分けやすい 12 色（開いている業者どうしで重ならないように選ぶ） */
-const COLORS = ["#e6194b", "#3c78d8", "#f2c200", "#3cb44b", "#911eb4", "#f58231", "#42d4f4", "#f032e6", "#8b5a2b", "#bfef45", "#000075", "#469990"];
+export const COMPANY_COLORS: readonly string[] = ["#e6194b", "#3c78d8", "#f2c200", "#3cb44b", "#911eb4", "#f58231", "#42d4f4", "#f032e6", "#8b5a2b", "#bfef45", "#000075", "#469990"];
 
 export interface Company {
   id: string;
@@ -440,16 +440,16 @@ function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKin
   const used = new Set(active(s).map((c) => c.name));
   const usedColors = new Set(active(s).map((c) => c.color));
   const serial = s.serial++;
-  const start = hash(s.seed ^ 0x4a3e, serial) % NAMES.length;
+  const start = hash(s.seed ^ 0x4a3e, serial) % COMPANY_NAMES.length;
   let name: string | null = null;
-  for (let i = 0; i < NAMES.length; i++) {
-    const k = (start + i) % NAMES.length;
-    if (!used.has(NAMES[k])) {
-      name = NAMES[k];
+  for (let i = 0; i < COMPANY_NAMES.length; i++) {
+    const k = (start + i) % COMPANY_NAMES.length;
+    if (!used.has(COMPANY_NAMES[k])) {
+      name = COMPANY_NAMES[k];
       break;
     }
   }
-  const color = COLORS.find((c) => !usedColors.has(c)) ?? null;
+  const color = COMPANY_COLORS.find((c) => !usedColors.has(c)) ?? null;
   if (!name || !color) return null;
   const u = (a: number) => hashUnit(s.seed ^ 0x4a3f, serial, a);
   const policy: Policy = u(1) < 0.34 ? "cheap" : u(1) < 0.67 ? "fast" : "wide";
@@ -843,7 +843,7 @@ export function depotCheck(arena: Arena, s: EconomyState, chome: string | null, 
 /** 名前の候補（使われていない造語から 3 つ） */
 export function nameChoices(s: EconomyState, day: number): string[] {
   const used = new Set(active(s).map((c) => c.name));
-  const free = NAMES.filter((n) => !used.has(n));
+  const free = COMPANY_NAMES.filter((n) => !used.has(n));
   const start = free.length ? hash(s.seed ^ 0x6e3, day) % free.length : 0;
   const out: string[] = [];
   for (let i = 0; i < free.length && out.length < 3; i++) out.push(free[(start + i) % free.length]);
@@ -854,7 +854,7 @@ export function nameChoices(s: EconomyState, day: number): string[] {
 export function openCompany(arena: Arena, s: EconomyState, day: number, chome: string, name: string, money: number): Company | null {
   if (depotCheck(arena, s, chome, null) || !nameChoices(s, day).includes(name)) return null;
   const usedColors = new Set(active(s).map((c) => c.color));
-  const color = COLORS.find((x) => !usedColors.has(x));
+  const color = COMPANY_COLORS.find((x) => !usedColors.has(x));
   if (!color) return null;
   const c: Company = {
     id: `c${s.serial++}`,

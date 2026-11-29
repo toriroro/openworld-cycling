@@ -318,6 +318,18 @@ if (q.get("mode") === "m2" && devTools) {
     setTimeScale(k: number) {
       game.timeScale = k;
     },
+    /** 島でほかの人と走る（影）: 送る・読むの状態と、描いている影 */
+    ridersInfo() {
+      return { link: game.riderLink?.info() ?? null, drawn: game.remoteRiders?.drawn ?? [] };
+    },
+    async flushTrack() {
+      await game.riderLink?.flush();
+      return game.riderLink?.info() ?? null;
+    },
+    async fetchRiders() {
+      await game.riderLink?.fetch();
+      return game.riderLink?.info() ?? null;
+    },
     frames(reset = false) {
       const out = game.frameDt.slice();
       if (reset) game.frameDt.length = 0;
