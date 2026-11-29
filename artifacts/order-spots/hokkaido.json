@@ -1,0 +1,12 @@
+{
+  "pages": 16,
+  "samples": 14150,
+  "shopOnlyAtEdge": 0,
+  "beforeDead": 0,
+  "afterDead": 0,
+  "groups": [],
+  "world": "hokkaido",
+  "step": 40,
+  "tries": 12,
+  "errors": []
+}

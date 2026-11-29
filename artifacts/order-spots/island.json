@@ -1,0 +1,169 @@
+{
+  "pages": 12,
+  "samples": 5429,
+  "shopOnlyAtEdge": 24,
+  "beforeDead": 24,
+  "afterDead": 0,
+  "groups": [
+    {
+      "at": [
+        -2188,
+        2281
+      ],
+      "near": "なぎさ町9番地（26m）",
+      "points": 6,
+      "beforeDead": 6,
+      "afterDead": 0,
+      "shopsAt": [
+        66,
+        80
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1129_0"
+      ]
+    },
+    {
+      "at": [
+        2698,
+        -1367
+      ],
+      "near": "岬町65番地（29m）",
+      "points": 5,
+      "beforeDead": 5,
+      "afterDead": 0,
+      "shopsAt": [
+        124
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1207_19"
+      ]
+    },
+    {
+      "at": [
+        2706,
+        -1168
+      ],
+      "near": "岬町66番地（48m）",
+      "points": 4,
+      "beforeDead": 4,
+      "afterDead": 0,
+      "shopsAt": [
+        76
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1207_19"
+      ]
+    },
+    {
+      "at": [
+        -2276,
+        2201
+      ],
+      "near": "なぎさ町8番地（18m）",
+      "points": 3,
+      "beforeDead": 3,
+      "afterDead": 0,
+      "shopsAt": [
+        185,
+        199
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1129_0"
+      ]
+    },
+    {
+      "at": [
+        3085,
+        -150
+      ],
+      "near": "岬町108番地（65m）",
+      "points": 2,
+      "beforeDead": 2,
+      "afterDead": 0,
+      "shopsAt": [
+        142
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1123_0"
+      ]
+    },
+    {
+      "at": [
+        1398,
+        -2061
+      ],
+      "near": "北山町76番地（90m）",
+      "points": 1,
+      "beforeDead": 1,
+      "afterDead": 0,
+      "shopsAt": [
+        805
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1207_19"
+      ]
+    },
+    {
+      "at": [
+        2693,
+        -1407
+      ],
+      "near": "岬町98番地（15m）",
+      "points": 1,
+      "beforeDead": 1,
+      "afterDead": 0,
+      "shopsAt": [
+        164
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1207_19"
+      ]
+    },
+    {
+      "at": [
+        1741,
+        1978
+      ],
+      "near": "東町82番地（114m）",
+      "points": 1,
+      "beforeDead": 1,
+      "afterDead": 0,
+      "shopsAt": [
+        802
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1207_2"
+      ]
+    },
+    {
+      "at": [
+        -1978,
+        2396
+      ],
+      "near": "なぎさ町10番地（93m）",
+      "points": 1,
+      "beforeDead": 1,
+      "afterDead": 0,
+      "shopsAt": [
+        174,
+        160
+      ],
+      "shopsInRange": 0,
+      "roads": [
+        "h1129_0"
+      ]
+    }
+  ],
+  "world": "island",
+  "step": 40,
+  "tries": 12,
+  "errors": []
+}

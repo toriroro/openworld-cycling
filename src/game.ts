@@ -1925,7 +1925,7 @@ export class Game {
     const open = shops.filter((s) => this.inOpenArea(s.x, s.z));
     // はじめの 3 件は近い注文だけ（36.7 の 80）
     const first = this.delivered < FIRST_ORDERS ? { pickupRange: FIRST_PICKUP, dropRange: FIRST_DROP } : {};
-    // 店は建物の位置で探し、受け取りは店の前の道の点で範囲を見るので、縁の店しか無いと作れない。その時は丁目・番地から（島の草案 15.14）
+    // 近くの店（800m 以内）が受け取りの範囲（200〜800m）に入らない時（近すぎる・縁）は作れないので、丁目・番地から（島の草案 15.14）
     return (open.length ? makeOrder(this.openPoints(), x, z, no, seed, { pickups: open, ...first }) : null) ?? makeOrder(this.openPoints(), x, z, no, seed, first);
   }
 
