@@ -391,3 +391,9 @@ I1〜I6 は推奨どおり（I1 a、I2 a、I3 a、I4 a、I5 a、I6 b）で進め
 
 - 15.8 の【要判断】は a（島の森だけ切れ目を無くす）。島の変換データの森の印（`forest: "dense"`）を、地形（`HokkaidoTerrain.denseForest`、`TerrainLike.denseForest`）から木の置き方（`src/workers/vegetation-place.ts` の `denseForest`）まで渡し、景観の山岳の重み（島では森だけ 0.75）がある所では「林のまとまりと切れ目」で木を減らさない。札幌のデータには印が無いので、札幌の木の置き方は変わらない（同じ計算を通る）。
 - 前後の写真: `artifacts/island/tour/forest-gap-before-after.png`。林道の脇まで木が込む。
+
+### 15.10 歩く人を中心に集める（2026-11-29、ユーザーの指定）
+
+- 「郊外は人の出歩きを少なく、中心部に集める」。島だけの倍率 `islandCrowd`（`src/shared/world/island.ts`）を、町の込み具合の倍率（`crowdFactor`）に掛ける（`WorldChoice.crowd`、`world-view.ts` の `crowdAt`。上限 1.45 は今までどおり）。中心からの離れ方（東西・南北の大きい方）で、400m まで 1.5、碁盤の縁（1,250m）で 0.6、碁盤の外で 0.35【初期値】。札幌は倍率なし（変わらない）。
+- 町の見た目の点検の、半径 260m の中の歩く人（前 → 後。`artifacts/island/field/results-crowd.json`）: 中心 70 → 94、商店街 53 → 55（もともと上限に近い）、碁盤の南西 34 → 37、北東 30 → 28、港 35 → 14、丘の住宅 3 → 0、岬 8 → 1、森の神社 5 → 1。画面のエラー 0。
+- 単体の検査: `tests/island-rules.test.ts`（中心で多く、離れるほど増えない）。

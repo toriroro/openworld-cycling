@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import { achievements, type AchievementInput, isFast, isPerfectDay, mainlandOpen } from "../src/shared/achievements.ts";
+import { islandCrowd } from "../src/shared/world/island.ts";
 import { areasFromJSON, ISLAND_AREA_RULES, islandAreaOf, nextAreaAt, openableAreas } from "../src/shared/areas.ts";
 import { banchiAt, parseAddressName } from "../src/shared/world/address.ts";
 
@@ -80,5 +81,22 @@ describe("実績", () => {
     expect(isPerfectDay({ delivered: 5, onTime: 5 })).toBe(true);
     expect(isPerfectDay({ delivered: 6, onTime: 5 })).toBe(false);
     expect(isPerfectDay({ delivered: 4, onTime: 4 })).toBe(false);
+  });
+});
+
+describe("島の歩く人の多さ（中心に集める）", () => {
+  it("中心で多く、碁盤の縁へ減り、碁盤の外は少ない", () => {
+    expect(islandCrowd(0, 0)).toBe(1.5);
+    expect(islandCrowd(300, -350)).toBe(1.5);
+    expect(islandCrowd(1250, 0)).toBeCloseTo(0.6);
+    expect(islandCrowd(0, 2100)).toBe(0.35);
+    expect(islandCrowd(-2000, -1100)).toBe(0.35);
+    // 離れるほど増えない
+    let last = Infinity;
+    for (let d = 0; d <= 3000; d += 50) {
+      const f = islandCrowd(d, d / 2);
+      expect(f).toBeLessThanOrEqual(last + 1e-9);
+      last = f;
+    }
   });
 });

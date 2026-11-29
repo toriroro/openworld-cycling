@@ -431,7 +431,9 @@ export class WorldView {
   crowdAt(x: number, z: number): number {
     const h = this.heights as TerrainLike & { commercialCoverage?(x: number, z: number): number; coverage?(x: number, z: number): number };
     if (!h.commercialCoverage || !h.coverage) return 1;
-    return crowdFactor(h.commercialCoverage(x, z), h.coverage(x, z));
+    const f = crowdFactor(h.commercialCoverage(x, z), h.coverage(x, z));
+    // 世界だけの倍率（島は中心に集める）。walkersNear の先の除き方に合わせて 1.45 まで
+    return this.world.crowd ? Math.min(1.45, f * this.world.crowd(x, z)) : f;
   }
 
   /** 世界座標の点が描画座標でどこになるか */

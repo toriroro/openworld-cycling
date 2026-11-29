@@ -3,7 +3,7 @@
 import { SAVE_KEY } from "./shared/save.ts";
 import { GENERATOR_VERSION, ORIGIN } from "./shared/world/constants.ts";
 import { HOKKAIDO_BASE, HOKKAIDO_GENERATOR, type HokkaidoWorld } from "./shared/world/hokkaido.ts";
-import { ISLAND_BASE, ISLAND_DELIVERY_BOX, ISLAND_DELIVERY_TEXT, ISLAND_FREIGHT, ISLAND_GENERATOR, ISLAND_HOME, ISLAND_ORIGIN } from "./shared/world/island.ts";
+import { ISLAND_BASE, ISLAND_DELIVERY_BOX, ISLAND_DELIVERY_TEXT, ISLAND_FREIGHT, ISLAND_GENERATOR, ISLAND_HOME, ISLAND_ORIGIN, islandCrowd } from "./shared/world/island.ts";
 import { D0_STREET_BOX } from "./shared/world/address.ts";
 import { type AreaRules, ISLAND_AREA_RULES, SAPPORO_AREA_RULES } from "./shared/areas.ts";
 import { project } from "./shared/geo/projection.ts";
@@ -62,6 +62,8 @@ export interface WorldChoice {
   attribution: { text: string; url: string }[];
   /** 配達のできる世界なら、その範囲 */
   delivery: DeliveryPlace | null;
+  /** 歩く人の多さの、世界だけの倍率（島: 中心に集める。無ければ 1） */
+  crowd?: (x: number, z: number) => number;
 }
 
 export const WORLD_LABELS: Record<WorldId, string> = { generated: "生成の世界", hokkaido: "北海道（札幌）", island: "はまなす島" };
@@ -119,6 +121,7 @@ export async function islandWorld(seed: number, base = ISLAND_BASE): Promise<Wor
     local,
     attribution: [],
     delivery: { box: { ...ISLAND_DELIVERY_BOX }, home: ISLAND_HOME, text: ISLAND_DELIVERY_TEXT, areas: ISLAND_AREA_RULES, gridOnly: false, freight: ISLAND_FREIGHT },
+    crowd: islandCrowd,
   };
 }
 

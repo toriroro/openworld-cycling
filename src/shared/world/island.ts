@@ -25,3 +25,20 @@ export const ISLAND_FREIGHT = [
   { name: "本土・北の港（フェリー）", x: 0, z: 2200, extraKm: 25, extraMin: 50 },
   { name: "本土・南の港（フェリー）", x: 0, z: 2200, extraKm: 45, extraMin: 90 },
 ];
+
+/**
+ * 歩く人の多さの島だけの倍率（ユーザーの指定 2026-11-29: 郊外は少なく、中心部に集める）【初期値】。
+ * 町の込み具合の倍率（src/sim/pedestrians.ts の crowdFactor）に掛ける。中心からの離れ方は東西・南北の大きい方（碁盤の形に合わせる）。
+ * 役場と商店街の辺り（中心から 400m）で 1.5、碁盤の縁（1,250m）で 0.6、碁盤の外（1,450m から）で 0.35。
+ * 分岐に関わらない見た目の値だが、三角関数などは使わない
+ */
+export function islandCrowd(x: number, z: number): number {
+  const d = Math.max(Math.abs(x - ISLAND_CENTER.x), Math.abs(z - ISLAND_CENTER.z));
+  if (d <= 400) return 1.5;
+  if (d <= 1250) return 1.5 - (0.9 * (d - 400)) / 850;
+  if (d <= 1450) return 0.6 - (0.25 * (d - 1250)) / 200;
+  return 0.35;
+}
+
+/** 碁盤の中心（中央通と本町通の交わる所） */
+const ISLAND_CENTER = { x: 0, z: 0 } as const;
