@@ -69,6 +69,8 @@ export interface TerrainLike {
   landscape(x: number, z: number): LandscapeWeights;
   height(x: number, z: number): number;
   routeHeight(x: number, z: number): number;
+  /** 森を切れ目なく込ませる（島の変換データの forest: "dense"。島の草案 15.6・15.9） */
+  readonly denseForest?: boolean;
 }
 
 export class Terrain {

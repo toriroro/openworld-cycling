@@ -127,7 +127,7 @@ export class HokkaidoTerrain {
   private tick = 0;
   /** 頁を読み込むたびに増える（描く側が作り直しの判断に使う） */
   version = 0;
-  private readonly denseForest: boolean;
+  readonly denseForest: boolean;
 
   /** seed は植生・地面の模様の乱数に使う（地形には使わない） */
   constructor(

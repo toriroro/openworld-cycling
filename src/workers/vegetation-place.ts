@@ -46,6 +46,11 @@ export interface VegContext {
   farm?(lx: number, lz: number, out: { w: number; kind: number }): void;
   /** 農地の区画の種（render/farm/fields.ts の fieldSeed） */
   fieldSeed?: number;
+  /**
+   * 森（景観の山岳の重み）では林の切れ目を作らない（島の変換データの forest: "dense"）。
+   * 島の森は低い所でも山岳の重みにしてある（hokkaido.ts の landscape）ので、島では森の中だけに効く
+   */
+  denseForest?: boolean;
 }
 
 function u(seed: number, a: number, b: number, c: number) {
@@ -80,7 +85,10 @@ export function placeVegetation(c: VegContext): Float32Array {
       // 林のまとまりと切れ目
       const clump = gradNoise(seed + 5, wx / 260, wz / 260);
       let dens = w[2] * 0.95 + w[3] * 0.8 + w[1] * 0.06 + w[0] * 0.05;
-      dens *= Math.max(0, Math.min(1, 0.55 + clump * 1.2));
+      let gap = Math.max(0, Math.min(1, 0.55 + clump * 1.2));
+      // 島の森: 林道の脇が切れ目に当たって芝地に見えた（島の草案 15.8）。森の重み 0.75 で切れ目なし
+      if (c.denseForest) gap += (1 - gap) * Math.min(1, w[2] / 0.75);
+      dens *= gap;
       // 農地の間の林（平地林）
       if (c.farm) {
         c.farm(lx, lz, fw);

@@ -454,6 +454,7 @@ export function buildTile(terrain: TerrainLike, inp: TileInput): TileOutput {
     size,
     detail: inp.vegDetail ?? 0,
     density: inp.vegDensity ?? 1,
+    denseForest: terrain.denseForest,
     ground: (lx, lz) => {
       const fi = lx / step + 1, fj = lz / step + 1;
       const i = Math.max(0, Math.min(G - 2, Math.floor(fi))), j = Math.max(0, Math.min(G - 2, Math.floor(fj)));
