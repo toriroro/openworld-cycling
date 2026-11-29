@@ -1925,7 +1925,8 @@ export class Game {
     const open = shops.filter((s) => this.inOpenArea(s.x, s.z));
     // はじめの 3 件は近い注文だけ（36.7 の 80）
     const first = this.delivered < FIRST_ORDERS ? { pickupRange: FIRST_PICKUP, dropRange: FIRST_DROP } : {};
-    return makeOrder(this.openPoints(), x, z, no, seed, { ...(open.length ? { pickups: open } : {}), ...first });
+    // 店は建物の位置で探し、受け取りは店の前の道の点で範囲を見るので、縁の店しか無いと作れない。その時は丁目・番地から（島の草案 15.14）
+    return (open.length ? makeOrder(this.openPoints(), x, z, no, seed, { pickups: open, ...first }) : null) ?? makeOrder(this.openPoints(), x, z, no, seed, first);
   }
 
   /** 止まった所の近くに頼み事の人・旗の家があれば、知らせを出す。離れたら消す（配達の草案 16 章） */
