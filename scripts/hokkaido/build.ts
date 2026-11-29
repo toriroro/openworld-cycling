@@ -573,6 +573,8 @@ writeFileSync(`${OUT}/terrain.json`, JSON.stringify({ version: 2, area: meta.are
 if (ISLAND) {
   writeFileSync(`${OUT}/../landmarks-${ISLAND_AREA}.json`, JSON.stringify({ version: 1, area: ISLAND_AREA, builtAt: new Date().toISOString(), attribution: "", landmarks: ISLAND.landmarks }));
   writeFileSync(`${OUT}/banchi.json`, JSON.stringify(ISLAND.banchi));
+  // 浜の小物（海の家・ボート。島の草案 15.12）
+  writeFileSync(`${OUT}/../props-${ISLAND_AREA}.json`, JSON.stringify({ version: 1, props: ISLAND.props }));
 }
 lap("書き出し");
 

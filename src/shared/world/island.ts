@@ -42,3 +42,25 @@ export function islandCrowd(x: number, z: number): number {
 
 /** 碁盤の中心（中央通と本町通の交わる所） */
 const ISLAND_CENTER = { x: 0, z: 0 } as const;
+
+/** 浜の小物（島の草案 15.12）: 海の家とボート。名所ではない（立ち寄り・実績・地区に数えない）。DOM・Three.js に依存しない */
+export interface IslandProp {
+  kind: "beachhut" | "boat";
+  x: number;
+  /** 置く地面の高さ（生成の標高） */
+  y: number;
+  z: number;
+  /** 正面（海の家）・舳先（ボート）の向き。水平の単位ベクトル */
+  fx: number;
+  fz: number;
+  /** 見た目の種 */
+  seed: number;
+}
+
+export interface IslandPropFile {
+  version: 1;
+  props: IslandProp[];
+}
+
+/** 浜の小物の置き場（変換データの範囲の隣。public/data/island/props-<範囲>.json） */
+export const islandPropsUrl = (base: string) => `${base}../props-${ISLAND_AREA}.json`;

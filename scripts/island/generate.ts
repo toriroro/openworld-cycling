@@ -5,6 +5,8 @@
 import type { PbfArea } from "../hokkaido/pbf-area.ts";
 import type { OsmData, OsmNode, Tags } from "../hokkaido/osm.ts";
 import type { LandmarkData } from "../../src/shared/world/landmarks.ts";
+import type { IslandProp } from "../../src/shared/world/island.ts";
+import { beachProps } from "./beach.ts";
 import { islandLandmarks } from "./landmarks.ts";
 import { buildOutskirts, type Outskirts } from "./outskirts.ts";
 import { contour, FOREST, heightAt, HILL, ISLAND_RECT, islandGrid, PORT, type Rect } from "./shape.ts";
@@ -25,6 +27,8 @@ export interface IslandSource {
   landmarks: LandmarkData[];
   /** 碁盤の番地（丁目ごとに [x, z, 番地, ...]）。実行時の今いる所の表示に使う */
   banchi: Record<string, number[]>;
+  /** 浜の小物（海の家・ボート） */
+  props: IslandProp[];
   /** 建物の識別子 → 敷地の角（検査用） */
   lotOf: Map<string, [number, number][]>;
   seed: number;
@@ -161,5 +165,7 @@ export function generateIsland(seed = ISLAND_SEED): IslandSource {
     seaCells10m: dem10.missing,
     centerHeight: +heightAt(0, 0, seed).toFixed(2),
   };
-  return { rect, dem10, fine, town, out, landmarks, banchi, lotOf, seed, osm: { roads, water: empty(), landuse, places, buildings, stats } };
+  // 浜の小物（海の家・ボート。島の草案 15.12）
+  const props = beachProps(seed);
+  return { rect, dem10, fine, town, out, landmarks, banchi, props, lotOf, seed, osm: { roads, water: empty(), landuse, places, buildings, stats } };
 }

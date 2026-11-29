@@ -27,6 +27,8 @@ import { RealPoles } from "./real-poles.ts";
 import { RealSigns } from "./real-signs.ts";
 import { CityClient } from "./city-client.ts";
 import { LandmarkView } from "./landmarks/landmark-view.ts";
+import { BeachProps } from "./beach-props.ts";
+import { type IslandPropFile, islandPropsUrl } from "../shared/world/island.ts";
 import { loadLandmarks } from "../workers/hokkaido-load.ts";
 import { crowdFactor } from "../sim/pedestrians.ts";
 import { heightOnRun, type SidewalkRun, sidewalkHeightAt, sidewalkRunAt } from "../sim/walk-surface.ts";
@@ -63,6 +65,8 @@ export class WorldView {
   readonly realSigns: RealSigns | null = null;
   /** 北海道の世界の名所の模型（読めるまで null。名所の草案） */
   landmarks: LandmarkView | null = null;
+  /** 浜の小物（島の海の家・ボート。島の草案 15.12） */
+  beachProps: BeachProps | null = null;
   /** 車とバス停（sim/traffic を読んで描く） */
   readonly trafficView = new TrafficView();
   /** 歩く人・頼み事の印・家の旗（配達の草案 16 章） */
@@ -205,6 +209,18 @@ export class WorldView {
           this.realBuildings.refresh();
         }
       });
+    // 浜の小物は島だけ（札幌には置き場のファイルが無い）
+    if (this.world.id === "island")
+      void fetch(islandPropsUrl(this.world.base))
+        .then((r) => (r.ok ? (r.json() as Promise<IslandPropFile>) : null))
+        .then((file) => {
+          if (!file || file.version !== 1) return;
+          const bp = new BeachProps(file);
+          bp.setOrigin(this.originX, this.originZ);
+          this.materials.push(bp.material);
+          this.beachProps = bp;
+          this.scene.add(bp.group);
+        });
     this.scene.add(this.terrain.group, this.roadMeshes.group, this.vegetation.group, this.buildings.group, this.districts.group, this.trafficView.group, this.pedestrians.group, this.handoff.group, this.addressSigns.group, this.restStops.group, this.npcRiders.group, this.yoseFx.group, this.cutWalls.group);
     // 自販機・置き看板は街路樹の幹を避ける（ビジュアルの点検 2026-11-26）
     this.restStops.avoid = (x, z) => this.streetTreeNear(x, z, 0.8);
@@ -267,6 +283,7 @@ export class WorldView {
       this.realPoles?.setOrigin(this.originX, this.originZ);
       this.realSigns?.setOrigin(this.originX, this.originZ);
       this.landmarks?.setOrigin(this.originX, this.originZ);
+      this.beachProps?.setOrigin(this.originX, this.originZ);
       this.rebases++;
     }
     this.pedestrians.eye.x = eye.x;
