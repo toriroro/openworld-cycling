@@ -1,165 +1,471 @@
 {
   "pages": 12,
   "samples": 5429,
-  "shopOnlyAtEdge": 24,
-  "beforeDead": 24,
-  "afterDead": 0,
-  "groups": [
+  "cases": [
     {
-      "at": [
-        -2188,
-        2281
+      "open": [
+        "center"
       ],
-      "near": "なぎさ町9番地（26m）",
-      "points": 6,
-      "beforeDead": 6,
+      "first": false,
+      "points": 672,
+      "beforeDead": 0,
       "afterDead": 0,
-      "shopsAt": [
-        66,
-        80
-      ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1129_0"
-      ]
+      "groups": []
     },
     {
-      "at": [
-        2698,
-        -1367
+      "open": [
+        "center"
       ],
-      "near": "岬町65番地（29m）",
-      "points": 5,
-      "beforeDead": 5,
+      "first": true,
+      "points": 672,
+      "beforeDead": 0,
       "afterDead": 0,
-      "shopsAt": [
-        124
-      ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1207_19"
-      ]
+      "groups": []
     },
     {
-      "at": [
-        2706,
-        -1168
+      "open": [
+        "center",
+        "arcade"
       ],
-      "near": "岬町66番地（48m）",
-      "points": 4,
-      "beforeDead": 4,
+      "first": false,
+      "points": 1536,
+      "beforeDead": 0,
       "afterDead": 0,
-      "shopsAt": [
-        76
-      ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1207_19"
-      ]
+      "groups": []
     },
     {
-      "at": [
-        -2276,
-        2201
+      "open": [
+        "center",
+        "arcade"
       ],
-      "near": "なぎさ町8番地（18m）",
-      "points": 3,
-      "beforeDead": 3,
+      "first": true,
+      "points": 1536,
+      "beforeDead": 0,
       "afterDead": 0,
-      "shopsAt": [
-        185,
-        199
-      ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1129_0"
-      ]
+      "groups": []
     },
     {
-      "at": [
-        3085,
-        -150
+      "open": [
+        "center",
+        "port"
       ],
-      "near": "岬町108番地（65m）",
-      "points": 2,
-      "beforeDead": 2,
+      "first": false,
+      "points": 1745,
+      "beforeDead": 10,
       "afterDead": 0,
-      "shopsAt": [
-        142
-      ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1123_0"
-      ]
+      "groups": []
     },
     {
-      "at": [
-        1398,
-        -2061
+      "open": [
+        "center",
+        "port"
       ],
-      "near": "北山町76番地（90m）",
-      "points": 1,
+      "first": true,
+      "points": 1745,
+      "beforeDead": 166,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "port"
+      ],
+      "first": false,
+      "points": 2609,
+      "beforeDead": 10,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "hill"
+      ],
+      "first": false,
+      "points": 2006,
+      "beforeDead": 0,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "hill"
+      ],
+      "first": true,
+      "points": 2006,
+      "beforeDead": 99,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "hill"
+      ],
+      "first": false,
+      "points": 2870,
+      "beforeDead": 0,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "port",
+        "hill"
+      ],
+      "first": false,
+      "points": 3079,
+      "beforeDead": 10,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "port",
+        "hill"
+      ],
+      "first": false,
+      "points": 3943,
+      "beforeDead": 10,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "forest"
+      ],
+      "first": false,
+      "points": 1782,
       "beforeDead": 1,
       "afterDead": 0,
-      "shopsAt": [
-        805
-      ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1207_19"
-      ]
+      "groups": []
     },
     {
-      "at": [
-        2693,
-        -1407
+      "open": [
+        "center",
+        "forest"
       ],
-      "near": "岬町98番地（15m）",
-      "points": 1,
-      "beforeDead": 1,
+      "first": true,
+      "points": 1782,
+      "beforeDead": 79,
       "afterDead": 0,
-      "shopsAt": [
-        164
-      ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1207_19"
-      ]
+      "groups": []
     },
     {
-      "at": [
-        1741,
-        1978
+      "open": [
+        "center",
+        "arcade",
+        "forest"
       ],
-      "near": "東町82番地（114m）",
-      "points": 1,
+      "first": false,
+      "points": 2646,
       "beforeDead": 1,
       "afterDead": 0,
-      "shopsAt": [
-        802
-      ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1207_2"
-      ]
+      "groups": []
     },
     {
-      "at": [
-        -1978,
-        2396
+      "open": [
+        "center",
+        "port",
+        "forest"
       ],
-      "near": "なぎさ町10番地（93m）",
-      "points": 1,
+      "first": false,
+      "points": 2855,
+      "beforeDead": 11,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "port",
+        "forest"
+      ],
+      "first": false,
+      "points": 3719,
+      "beforeDead": 11,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "hill",
+        "forest"
+      ],
+      "first": false,
+      "points": 3116,
       "beforeDead": 1,
       "afterDead": 0,
-      "shopsAt": [
-        174,
-        160
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "hill",
+        "forest"
       ],
-      "shopsInRange": 0,
-      "roads": [
-        "h1129_0"
-      ]
+      "first": false,
+      "points": 3980,
+      "beforeDead": 1,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "port",
+        "hill",
+        "forest"
+      ],
+      "first": false,
+      "points": 4189,
+      "beforeDead": 11,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "port",
+        "hill",
+        "forest"
+      ],
+      "first": false,
+      "points": 5053,
+      "beforeDead": 11,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "cape"
+      ],
+      "first": false,
+      "points": 1048,
+      "beforeDead": 12,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "cape"
+      ],
+      "first": true,
+      "points": 1048,
+      "beforeDead": 137,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "cape"
+      ],
+      "first": false,
+      "points": 1912,
+      "beforeDead": 12,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "port",
+        "cape"
+      ],
+      "first": false,
+      "points": 2121,
+      "beforeDead": 23,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "port",
+        "cape"
+      ],
+      "first": false,
+      "points": 2985,
+      "beforeDead": 23,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "hill",
+        "cape"
+      ],
+      "first": false,
+      "points": 2382,
+      "beforeDead": 12,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "hill",
+        "cape"
+      ],
+      "first": false,
+      "points": 3246,
+      "beforeDead": 12,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "port",
+        "hill",
+        "cape"
+      ],
+      "first": false,
+      "points": 3455,
+      "beforeDead": 23,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "port",
+        "hill",
+        "cape"
+      ],
+      "first": false,
+      "points": 4319,
+      "beforeDead": 23,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "forest",
+        "cape"
+      ],
+      "first": false,
+      "points": 2158,
+      "beforeDead": 13,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "forest",
+        "cape"
+      ],
+      "first": false,
+      "points": 3022,
+      "beforeDead": 13,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "port",
+        "forest",
+        "cape"
+      ],
+      "first": false,
+      "points": 3231,
+      "beforeDead": 24,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "port",
+        "forest",
+        "cape"
+      ],
+      "first": false,
+      "points": 4095,
+      "beforeDead": 24,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "hill",
+        "forest",
+        "cape"
+      ],
+      "first": false,
+      "points": 3492,
+      "beforeDead": 13,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "hill",
+        "forest",
+        "cape"
+      ],
+      "first": false,
+      "points": 4356,
+      "beforeDead": 13,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "port",
+        "hill",
+        "forest",
+        "cape"
+      ],
+      "first": false,
+      "points": 4565,
+      "beforeDead": 24,
+      "afterDead": 0,
+      "groups": []
+    },
+    {
+      "open": [
+        "center",
+        "arcade",
+        "port",
+        "hill",
+        "forest",
+        "cape"
+      ],
+      "first": false,
+      "points": 5429,
+      "beforeDead": 24,
+      "afterDead": 0,
+      "groups": []
     }
   ],
   "world": "island",
