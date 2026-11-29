@@ -39,7 +39,7 @@
     496
    ],
    ".phone": [
-    230,
+    228,
     458,
     392,
     496
@@ -295,7 +295,7 @@
    ".delivery-strip": [
     71,
     102,
-    220,
+    212,
     163
    ],
    ".phone": [
@@ -379,7 +379,7 @@
    ".delivery-strip": [
     71,
     102,
-    220,
+    212,
     163
    ],
    ".phone": [
@@ -466,7 +466,7 @@
    ".delivery-strip": [
     71,
     102,
-    220,
+    212,
     163
    ],
    ".phone": [
@@ -514,13 +514,13 @@
    ".ride-info": [
     71,
     102,
-    455,
+    460,
     224
    ]
   },
   "over": [
-   ".branch × .ride-info (107×11)",
-   ".delivery-strip × .ride-info (149×61)"
+   ".branch × .ride-info (112×11)",
+   ".delivery-strip × .ride-info (141×61)"
   ],
   "outside": []
  }
