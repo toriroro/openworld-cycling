@@ -22,7 +22,7 @@ export interface Platform {
   bluetooth: BluetoothPort;
   /** ファイルを端末に保存する（ウェブはダウンロード。iOS は共有の画面を後で。トレーナー連携の草案 6.2） */
   saveFile(name: string, bytes: Uint8Array, type: string): Promise<void>;
-  /** API（/api/*）の接続先。ウェブ版は同じオリジン（""）。iOS アプリでは公開サイトを指す（概要仕様 9.5 の 6） */
+  /** API（/api/*）の接続先。ウェブ版は同じオリジン（""）。iOS アプリでは公開サイトを指す（概要仕様 9.5 の 6、ビルドの時の VITE_API_BASE） */
   apiBase: string;
 }
 
@@ -115,7 +115,8 @@ function webPlatform(): Platform {
       globalThis.open?.(url, "_blank", "noopener");
     },
     bluetooth: webBluetooth(),
-    apiBase: "",
+    // アプリ（Capacitor）は VITE_API_BASE に公開サイトの URL を入れてビルドする（島でほかの人と走る草案 R5）
+    apiBase: (import.meta.env?.VITE_API_BASE as string | undefined) ?? "",
     async saveFile(name, bytes, type) {
       const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type }));
       const a = document.createElement("a");

@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { cleanCloudDoc, deriveLoginKey, loginIdProblem, MAX_DOC_CHARS, passwordProblem } from "../src/shared/online.ts";
 import { LIMITS, MAX_SESSIONS } from "../worker/account.ts";
-import { handleApi } from "../worker/api.ts";
+import { handleApi, serveApi } from "../worker/api.ts";
 import { handle, type Env } from "../worker/auth.ts";
 import { memoryD1 } from "./d1-shim.ts";
 
@@ -159,10 +159,67 @@ describe("/api", () => {
     expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first()).toEqual({ n: 0 });
   });
 
-  it("サイトのパスワードの門を通らない /api は 401（中身に届かない）", async () => {
-    const env: Env = { ASSETS: { fetch: async () => new Response("asset") }, SITE_PASSWORD: "test-password-for-unit-tests", SESSION_SECRET: "0123456789abcdef0123456789abcdef0123456789abcdef", ...makeEnv() };
-    const res = await handle(new Request(ORIGIN + "/api/me"), env, NOW);
-    expect(res.status).toBe(401);
-    expect(await res.text()).not.toContain("account");
+  it("/api はサイトのパスワードの門の外（島でほかの人と走る草案 R5）。静的ファイルは門の内側のまま", async () => {
+    const served: string[] = [];
+    const env: Env = {
+      ASSETS: { fetch: async (r: Request) => (served.push(new URL(r.url).pathname), new Response("asset")) },
+      SITE_PASSWORD: "test-password-for-unit-tests",
+      SESSION_SECRET: "0123456789abcdef0123456789abcdef0123456789abcdef",
+      ...makeEnv(),
+    };
+    // Cookie なしで API に届く（トークンが無いので 401 だが、中身は API の応答）
+    const me = await handle(new Request(ORIGIN + "/api/me"), env, NOW);
+    expect(me.status).toBe(401);
+    expect(((await me.json()) as { error: string }).error).toBe("unauthorized");
+    expect((await handle(new Request(ORIGIN + "/api/island/riders?gen=3"), env, NOW)).status).toBe(200);
+    // サイトの秘密が無くても API は動く
+    expect((await handle(new Request(ORIGIN + "/api/island/riders?gen=3"), { ...env, SITE_PASSWORD: undefined }, NOW)).status).toBe(200);
+    // 静的ファイルは Cookie が無ければ渡さない
+    expect((await handle(new Request(ORIGIN + "/index.html"), env, NOW)).status).toBe(401);
+    expect((await handle(new Request(ORIGIN + "/apifoo.js"), env, NOW)).status).toBe(401);
+    expect(served).toEqual([]);
+  });
+
+  it("CORS はアプリのオリジンにだけ付ける", async () => {
+    const env = makeEnv();
+    const pre = (origin: string) =>
+      serveApi(new Request(ORIGIN + "/api/save", { method: "OPTIONS", headers: { Origin: origin, "Access-Control-Request-Method": "PUT", "Access-Control-Request-Headers": "authorization, content-type" } }), env, NOW);
+    const ok = await pre("capacitor://localhost");
+    expect(ok.status).toBe(204);
+    expect(ok.headers.get("Access-Control-Allow-Origin")).toBe("capacitor://localhost");
+    expect(ok.headers.get("Access-Control-Allow-Headers")).toContain("Authorization");
+    expect(ok.headers.get("Access-Control-Allow-Credentials")).toBeNull();
+    const bad = await pre("https://evil.example");
+    expect(bad.status).toBe(403);
+    expect(bad.headers.get("Access-Control-Allow-Origin")).toBeNull();
+    const got = await serveApi(new Request(ORIGIN + "/api/island/riders?gen=3", { headers: { Origin: "capacitor://localhost" } }), env, NOW);
+    expect(got.status).toBe(200);
+    expect(got.headers.get("Access-Control-Allow-Origin")).toBe("capacitor://localhost");
+    const other = await serveApi(new Request(ORIGIN + "/api/island/riders?gen=3", { headers: { Origin: "https://evil.example" } }), env, NOW);
+    expect(other.headers.get("Access-Control-Allow-Origin")).toBeNull();
+  });
+
+  it("接続元ごとの上限と止めるスイッチ", async () => {
+    const keys: string[] = [];
+    const blocked = { limit: async (o: { key: string }) => (keys.push(o.key), { success: false }) };
+    const env = makeEnv();
+    const req = () => new Request(ORIGIN + "/api/island/riders?gen=3", { headers: { "CF-Connecting-IP": "203.0.113.9" } });
+    const limited = await serveApi(req(), { ...env, API_LIMIT_IP: blocked }, NOW);
+    expect(limited.status).toBe(429);
+    expect(keys).toEqual(["api:203.0.113.9"]);
+    expect((await serveApi(req(), { ...env, ONLINE_STOP: "riders" }, NOW)).status).toBe(503);
+    expect((await serveApi(new Request(ORIGIN + "/api/me"), { ...env, ONLINE_STOP: "riders" }, NOW)).status).toBe(401);
+    expect((await serveApi(new Request(ORIGIN + "/api/me"), { ...env, ONLINE_STOP: "all" }, NOW)).status).toBe(503);
+    expect((await serveApi(req(), { ...env, ONLINE_STOP: "" }, NOW)).status).toBe(200);
+  });
+
+  it("全体の登録の上限", async () => {
+    const env = makeEnv();
+    await env.DB.prepare("INSERT INTO rate_limits (key, count, reset_at) VALUES ('register:all', ?1, ?2)").bind(LIMITS.registerAll.max, NOW + 60_000).run();
+    const r = await call(env, "POST", "/api/auth/register", { body: { loginId: "rider_09", loginKey: await key("rider_09", "correct horse 9") } });
+    expect(r.status).toBe(429);
+    const later = await call(env, "POST", "/api/auth/register", { body: { loginId: "rider_11", loginKey: await key("rider_11", "correct horse 9") }, now: NOW + 61_000 });
+    expect(later.status).toBe(201);
+    expect(await env.DB.prepare("SELECT count FROM rate_limits WHERE key = 'register:all'").first()).toEqual({ count: 1 });
   });
 });

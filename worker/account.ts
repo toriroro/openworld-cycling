@@ -1,6 +1,6 @@
 // アカウント: 登録・ログイン・ログアウト・パスワードの変更・削除・セッションの確認（配達の草案 23.3、D6a）。
 // keirin-3D の worker/auth.ts を写して直した（期・記念品・ほかの表は持たない）。
-// サイトのパスワードの門（worker/auth.ts）を通った要求だけがここへ来る。
+// サイトのパスワードの門の外（worker/api.ts の serveApi）から来る。
 
 import { type Account, type AuthResponse, LOGIN_KEY_RE, loginIdProblem, normalizeLoginId } from "../src/shared/online.ts";
 import type { ApiEnv } from "./api.ts";
@@ -22,6 +22,8 @@ export const LIMITS = {
   loginByIp: { max: 30, windowMs: 15 * 60 * 1000 },
   /** 同じ接続元からの登録（使われている ID の確認を含む） */
   registerByIp: { max: 20, windowMs: 60 * 60 * 1000 },
+  /** 全体の登録（接続元を変えながら大量に作られるのを抑える。門の外に出したため） */
+  registerAll: { max: 300, windowMs: 60 * 60 * 1000 },
   /** ログイン中の本人の確認（パスワードの変更・削除）の間違い */
   reauthFail: { max: 5, windowMs: 15 * 60 * 1000 },
 };
@@ -137,6 +139,7 @@ async function reauth(env: ApiEnv, user: AuthedUser, loginKey: unknown, now: num
 export async function register(req: Request, env: ApiEnv, now: number): Promise<Response> {
   const pepper = pepperOf(env);
   if ((await rateHit(env, `register:${await ipKey(req)}`, LIMITS.registerByIp.windowMs, now)) > LIMITS.registerByIp.max) throw tooMany();
+  if ((await rateCount(env, "register:all", now)) >= LIMITS.registerAll.max) throw tooMany();
   const body = await readJson(req, AUTH_BODY_MAX);
   const loginId = typeof body.loginId === "string" ? body.loginId.trim() : "";
   const idErr = loginIdProblem(loginId);
@@ -165,6 +168,7 @@ export async function register(req: Request, env: ApiEnv, now: number): Promise<
     throw e;
   }
   if (!user) throw new HttpError(500, "internal", "登録できなかった");
+  await rateHit(env, "register:all", LIMITS.registerAll.windowMs, now);
   const token = await createSession(env, req, user.id, now);
   return json({ token, account: accountOf(user) } satisfies AuthResponse, 201);
 }

@@ -1,4 +1,6 @@
-// /api/* の振り分け（配達の草案 23.3・23.11、D6a）。サイトのパスワードの門（worker/auth.ts）を通った要求だけがここへ来る。
+// /api/* の振り分け（配達の草案 23.3・23.11、D6a）。
+// サイトのパスワードの門（worker/auth.ts）の外に置く（島でほかの人と走る草案 R5。アプリから使うため）。
+// 守りはアカウント（Bearer のトークン）・試行の回数（account.ts）・接続元ごとの回数の上限（ここ）。
 // Durable Object は使わない（Worker と D1 だけ。23 章、2026-11-25 のユーザーの考え）。
 
 import { changePassword, deleteAccount, login, logout, me, register } from "./account.ts";
@@ -7,11 +9,32 @@ import { errorResponse, HttpError, json } from "./http.ts";
 import { getRiders, putTrack } from "./riders.ts";
 import { getSave, putSave } from "./save.ts";
 
+import type { RateLimiter } from "./auth.ts";
+
 export interface ApiEnv {
   DB: D1Like;
   /** ログイン鍵のハッシュに混ぜる秘密（32 文字以上）。一度決めたら変えない（変えると誰もログインできなくなる） */
   PASSWORD_PEPPER?: string;
 }
+
+/** 門の外の入口が読む物 */
+export interface ApiGateEnv {
+  DB?: D1Like;
+  PASSWORD_PEPPER?: string;
+  /** 同じ接続元からの /api の要求の上限（Cloudflare の拠点ごとの概数） */
+  API_LIMIT_IP?: RateLimiter;
+  /**
+   * 止めるスイッチ（秘密として置く。`wrangler secret put ONLINE_STOP`、戻すのは `wrangler secret delete ONLINE_STOP`）。
+   * "riders": 影の窓口だけ止める。"all": /api をすべて止める。ほかの値・無しは止めない
+   */
+  ONLINE_STOP?: string;
+}
+
+/**
+ * CORS を許すオリジン。iOS アプリ（Capacitor の既定の WebView）だけ。
+ * ウェブ版は同じオリジンから呼ぶので要らない。ほかのサイトのページからは応答を読めない
+ */
+export const APP_ORIGINS: readonly string[] = ["capacitor://localhost"];
 
 type Handler = (req: Request, env: ApiEnv, now: number) => Promise<Response>;
 
@@ -28,6 +51,41 @@ const ROUTES: Record<string, Handler> = {
   "PUT /api/island/track": putTrack,
   "GET /api/island/riders": getRiders,
 };
+
+const RIDER_PATHS = new Set(["/api/island/track", "/api/island/riders"]);
+
+function corsHeaders(origin: string): Record<string, string> {
+  return { "Access-Control-Allow-Origin": origin, "Access-Control-Expose-Headers": "Retry-After", Vary: "Origin" };
+}
+
+/** 門の外の入口（worker/auth.ts から、サイトのパスワードより先に呼ぶ） */
+export async function serveApi(req: Request, env: ApiGateEnv, now: number): Promise<Response> {
+  const origin = req.headers.get("Origin");
+  const cors = origin !== null && APP_ORIGINS.includes(origin) ? corsHeaders(origin) : null;
+  if (req.method === "OPTIONS") {
+    if (!cors) return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
+    return new Response(null, {
+      status: 204,
+      headers: { ...cors, "Access-Control-Allow-Methods": "GET, POST, PUT", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400" },
+    });
+  }
+  const res = await guarded(req, env, now);
+  if (!cors) return res;
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(cors)) out.headers.set(k, v);
+  return out;
+}
+
+async function guarded(req: Request, env: ApiGateEnv, now: number): Promise<Response> {
+  const path = new URL(req.url).pathname;
+  const stop = env.ONLINE_STOP?.trim();
+  if (stop === "all" || (stop === "riders" && RIDER_PATHS.has(path))) return json({ error: "stopped", message: "いまは止めている" }, 503, { "Retry-After": "600" });
+  if (env.API_LIMIT_IP) {
+    const ip = req.headers.get("CF-Connecting-IP") ?? "unknown";
+    if (!(await env.API_LIMIT_IP.limit({ key: `api:${ip}` })).success) return json({ error: "rate_limited", message: "要求が多すぎる。1 分ほど待ってから" }, 429, { "Retry-After": "60" });
+  }
+  return handleApi(req, env, now);
+}
 
 export async function handleApi(req: Request, env: { DB?: D1Like; PASSWORD_PEPPER?: string }, now: number): Promise<Response> {
   const path = new URL(req.url).pathname;

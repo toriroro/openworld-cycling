@@ -1,6 +1,6 @@
 // サーバー（worker/api.ts）の API を呼ぶ窓口（配達の草案 23.3、D6a）。API はここからだけ呼ぶ（概要仕様 9.5 の 6）。
 // keirin-3D の src/online/api.ts を写して直した。
-// ウェブ版はサイトのパスワードの門の内側にあるので、門の Cookie は送る（credentials: same-origin）。アカウントの認証は Bearer のトークン。
+// API はサイトのパスワードの門の外にある（島でほかの人と走る草案 R5）。Cookie は送らない。アカウントの認証は Bearer のトークン。
 
 import { platform } from "../platform/index.ts";
 import { type Account, type AuthResponse, type CloudDoc, deriveLoginKey, type SaveResponse } from "../shared/online.ts";
@@ -34,7 +34,7 @@ async function call<T>(method: string, path: string, opts: { token?: string | nu
   const timer = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 12000);
   let res: Response;
   try {
-    res = await fetch(platform.apiBase + path, { method, headers, body, signal: ctl.signal, cache: "no-store", credentials: "same-origin", ...(keepalive ? { keepalive } : {}) });
+    res = await fetch(platform.apiBase + path, { method, headers, body, signal: ctl.signal, cache: "no-store", credentials: "omit", ...(keepalive ? { keepalive } : {}) });
   } catch {
     throw new ApiError(0, "offline", "サーバーにつながらない");
   } finally {

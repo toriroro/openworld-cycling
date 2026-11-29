@@ -5,16 +5,18 @@
 
 ```
 端末（src/online/）──HTTPS + Bearer トークン──▶ Worker（worker/）──▶ D1（migrations/）
-                     └ サイトのパスワードの門（worker/auth.ts）の Cookie も送る
+                     （サイトのパスワードの門の外。Cookie は送らない）
 ```
 
 - Durable Object は使わない（Worker と D1 だけ）。ほかのプロジェクトで Durable Object の込みの分を超えているため（2026-11-25 のユーザーの話）。
-- API はサイトのパスワードの門の内側に置く（草案 23.10）。門を通っていない要求は、/api も 401 で中身に届かない。
+- API はサイトのパスワードの門の外に置く（2026-11-29。[島でほかの人と走る草案](history/specs/2026-11-29-online-riding-draft.md) の R5 と 8 章。アプリから使うため）。静的ファイル（ゲームの中身）は門の内側のまま。
+  - 守りはアカウントのトークン、試行の回数（下の「安全」）、同じ接続元からの要求の上限（60 秒に 120 回）。
+  - CORS は iOS アプリのオリジン `capacitor://localhost` にだけ付ける（`worker/api.ts` の `APP_ORIGINS`）。アプリはビルドの時の `VITE_API_BASE` に公開サイトの URL を入れる。
 
 | 場所 | 中身 |
 |---|---|
-| `worker/auth.ts` | サイトのパスワードの門。通った要求のうち `/api/*` を `api.ts` へ回す |
-| `worker/api.ts` | `/api/*` の振り分け |
+| `worker/auth.ts` | サイトのパスワードの門。`/api/*` は門より先に `api.ts` へ回す |
+| `worker/api.ts` | `/api/*` の入口（CORS・接続元の上限・止めるスイッチ）と振り分け |
 | `worker/account.ts` | 登録・ログイン・ログアウト・パスワードの変更・削除・セッション・試行の回数 |
 | `worker/save.ts` | セーブの保存と読み込み（rev で食い違いを見つける） |
 | `worker/crypto.ts` | ログイン鍵のハッシュ（HMAC＋ペッパー）とトークン |
@@ -52,7 +54,7 @@
   - ペッパーは Worker の秘密 `PASSWORD_PEPPER`（32 文字以上）。無い・短い時はログインの窓口を 503 で止める。**一度決めたら変えない**（変えると誰もログインできなくなる）。
 - **決まり**: ID は 4〜16 文字の半角英数字と `_`。パスワードは 8〜64 文字の半角英数字・記号で、ID を含む物・よくある物は使えない（端末で確かめる）。メールを持たないので、忘れたら戻せない。
 - **セッション**: 32 バイトの乱数のトークン。D1 には SHA-256 だけを持つ。`Authorization: Bearer` で送る。最後に使ってから 60 日で切れる。1 人 10 端末まで。パスワードの変更でほかの端末はログアウト。
-- **試行の回数**（`rate_limits`）: 同じ ID への間違い 10 回／15 分、同じ接続元のログイン 30 回／15 分、登録 20 回／時、本人の確認（変更・削除）の間違い 5 回／15 分。IP はハッシュにしてから使う。
+- **試行の回数**（`rate_limits`）: 同じ ID への間違い 10 回／15 分、同じ接続元のログイン 30 回／15 分、登録 20 回／時（全体で 300 回／時）、本人の確認（変更・削除）の間違い 5 回／15 分。IP はハッシュにしてから使う。
 - **ID の有無を悟らせない**: ログインの失敗は、無い ID でも同じ文言・同じ計算をする。
 - **本文**: `application/json` だけ。大きさの上限は認証 2KB、セーブ 768KB（JSON の文字数）。セーブは形（版・世界の名前・中身が物であること）だけを確かめ、中身は読まない。端末は読み込む時に `parseSave` で確かめ直す。
 - **割り切り**: 一人用の保存は端末で計算するので、書き換えは防げない。オンラインの世界（D6b）では所持金・経済をサーバーが持ち、この保存を持ち込まない（草案 23.5 の 54・55）。
@@ -83,11 +85,10 @@ node scripts/account-check.mjs  # 2 つの端末での画面の確認
 
 Vite の開発サーバー（5180）には API が無い。ゲストのままなら今までどおり動く（ログインの画面は「サーバーにつながらない」になる）。
 
-## 本番への初回の準備（まだしていない）
+## 本番
 
-本番の D1 を作るまで、`wrangler.jsonc` の `database_id` は仮の値（すべて 0）で、`npm run deploy` は通らない見込み【未確認】。
+本番の D1 `openworld-cycling`（APAC）は 2026-11-29 に作った。`PASSWORD_PEPPER` も置いた（写しは無い。Worker を消すとアカウントにログインできなくなる）。
 
-1. `npx wrangler d1 create openworld-cycling` で出た `database_id` を `wrangler.jsonc` に書く。
-2. `npm run db:migrate`（本番の D1 に表を作る）。
-3. `npx wrangler secret put PASSWORD_PEPPER`（32 文字以上の乱数。一度決めたら変えない）。
-4. `npm run deploy`。
+- 公開: `npm run deploy`（`https://openworld-cycling.kaerukun-dev.workers.dev`）
+- 表を足した時: `npm run db:migrate`（本番の D1 に当てる）
+- 止める: `npx wrangler secret put ONLINE_STOP` に `riders`（影だけ）か `all`（`/api` すべて）。戻す: `npx wrangler secret delete ONLINE_STOP`

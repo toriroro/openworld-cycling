@@ -8,7 +8,7 @@
 // 型は DOM と共通の標準 API だけを使う（tests/ から Node でも動かすため）。
 // 入口のモジュール（index.ts）はハンドラ以外を export できないので、中身はこのファイルに置く。
 
-import { handleApi } from "./api.ts";
+import { serveApi } from "./api.ts";
 import type { D1Like } from "./db.ts";
 import { loginPage, messagePage } from "./login-page.ts";
 
@@ -30,6 +30,10 @@ export interface Env {
   DB?: D1Like;
   /** ログイン鍵のハッシュに混ぜる秘密。`wrangler secret put PASSWORD_PEPPER` で登録する。一度決めたら変えない */
   PASSWORD_PEPPER?: string;
+  /** 同じ接続元からの /api の要求の上限 */
+  API_LIMIT_IP?: RateLimiter;
+  /** /api を止めるスイッチ（worker/api.ts の ApiGateEnv） */
+  ONLINE_STOP?: string;
 }
 
 export const COOKIE_NAME = "__Host-owc";
@@ -198,17 +202,17 @@ async function login(request: Request, env: Env, s: Secrets, url: URL, nowMs: nu
 }
 
 export async function handle(request: Request, env: Env, nowMs: number): Promise<Response> {
+  const url = new URL(request.url);
+  // API は門の外（アプリから使う。島でほかの人と走る草案 R5）。アカウントと回数の上限で守る。
+  // 静的ファイル（ゲームの中身）は今までどおり門の内側
+  if (url.pathname.startsWith("/api/")) return serveApi(request, env, nowMs);
+
   const s = readSecrets(env);
   if (!s) return page(messagePage("パスワードが設定されていないため、開けません"), 503);
 
-  const url = new URL(request.url);
   if (url.pathname === LOGIN_PATH) return login(request, env, s, url, nowMs);
 
-  if (await hasSession(request, s, nowMs)) {
-    // API（D6a）も門の内側に置く（配達の草案 23.10）
-    if (url.pathname.startsWith("/api/")) return handleApi(request, env, nowMs);
-    return env.ASSETS.fetch(request);
-  }
+  if (await hasSession(request, s, nowMs)) return env.ASSETS.fetch(request);
 
   if (wantsHtml(request)) return page(loginPage({ next: safeNext(url.pathname + url.search) }), 401);
   return new Response("認証が必要です", {
