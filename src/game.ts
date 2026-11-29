@@ -7,7 +7,7 @@ import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
 import { FIXED_WEATHER, type Weather, type WeatherKind, WEATHER_LABELS, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
 import { type CareerId, careerSteps, type DayRecord, newlyDone, pushDay } from "./shared/career.ts";
-import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, CAFE_REACH, FIRST_DROP, FIRST_ORDERS, FIRST_PICKUP, feedGapFactor, nextAreaAt, openableAreas, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
+import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, CAFE_REACH, deliveryAddress, FIRST_DROP, FIRST_ORDERS, FIRST_PICKUP, feedGapFactor, nextAreaAt, openableAreas, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
 import { RiddenLog } from "./sim/ridden.ts";
 import { watchChoice } from "./sim/watch.ts";
 import { CRR, DT } from "./sim/bicycle.ts";
@@ -284,6 +284,8 @@ export class Game {
   private landmarkCheckAt = 0;
   /** 配達の注文を出す丁目と、配達を受けられる範囲（世界座標） */
   private deliveryArea: { x0: number; z0: number; x1: number; z1: number; points: AddressPoint[] } | null = null;
+  /** 配達の丁目に数える住所か（札幌は碁盤だけ。島の草案 15.17）。住所を読むまでは何も数えない */
+  private isDeliveryAddress: (p: AddressPoint) => boolean = () => false;
   /** 開いた地区（配達の草案 36.7）。注文はこの地区の中だけ */
   /** 地区の決め事（世界ごと。札幌・はまなす島） */
   areaRules: AreaRules = SAPPORO_AREA_RULES;
@@ -1531,7 +1533,9 @@ export class Game {
         if (!list) return;
         this.addresses = new AddressBook(list);
         const m = DELIVERY_MARGIN;
-        let points = list.filter((p) => (p.jo !== undefined || !place.gridOnly) && p.x > a.x + m && p.x < b.x - m && p.z > a.z + m && p.z < b.z - m);
+        const box = { x0: a.x, z0: a.z, x1: b.x, z1: b.z };
+        this.isDeliveryAddress = (p) => deliveryAddress(p, box, place.gridOnly, m);
+        let points = list.filter(this.isDeliveryAddress);
         // 面した走れる道の無い丁目（北大の構内など）は、注文の届け先にしない。道路は全部を持っている北海道の世界から引く
         const local = this.view.world.local;
         const book = this.addresses;
@@ -1830,7 +1834,7 @@ export class Game {
     const p = ride.pose();
     let note = "";
     if (!this.appOn && !hasRegular) note = "アプリを切っている（メニューの「配達アプリ」）";
-    else if (!this.inDeliveryArea(p.x, p.z)) note = "配達の範囲の外";
+    else if (!this.inDeliveryArea(p.x, p.z) || !this.areaAt(p.x, p.z)) note = "配達の範囲の外";
     else if (!this.inOpenArea(p.x, p.z)) note = "この地区はまだ開いていない";
     this.updateAreaTip();
     if (note) {
@@ -2323,7 +2327,7 @@ export class Game {
     }
     // 持っている注文が無ければ、配達アプリを開く（範囲の外ならそう出す）
     const p = this.ride?.road ? this.ride.pose() : this.anchor;
-    if (!this.inDeliveryArea(p.x, p.z)) this.deliveryPanel.showOutside(this.view.world.delivery?.text ?? "");
+    if (!this.inDeliveryArea(p.x, p.z) || !this.areaAt(p.x, p.z)) this.deliveryPanel.showOutside(this.view.world.delivery?.text ?? "");
     else this.phone.setOpen(true, false);
   }
 
@@ -2780,10 +2784,10 @@ export class Game {
     return c ? { name: c.name, color: c.color, own: false, staff: c.staff, cash: 0 } : null;
   }
 
-  /** (x, z) の地区（住所の無い所は null） */
+  /** (x, z) の地区（住所の無い所・配達の丁目でない住所の所は null。島の草案 15.17） */
   private areaAt(x: number, z: number): AreaId | null {
     const p = this.addresses?.at(x, z);
-    return p ? this.areaRules.areaOf(p) : null;
+    return p && this.isDeliveryAddress(p) ? this.areaRules.areaOf(p) : null;
   }
 
   /** (x, z) が開いた地区か（配達の草案 36.7） */

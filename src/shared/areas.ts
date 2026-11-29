@@ -89,6 +89,15 @@ export function areasFromJSON(v: unknown, delivered: number, rules: AreaRules = 
   return rules.areas.slice(0, 1 + areasAllowed(delivered)).map((a) => a.id);
 }
 
+/**
+ * 配達の丁目に数える住所か（届け先・地区の決め方に使う）。範囲の長方形の縁から margin m より内で、
+ * gridOnly（札幌）なら碁盤の丁目（条のある住所）だけ。碁盤でない川向こうの住所（豊平など）は範囲の外（島の草案 15.17）
+ */
+export function deliveryAddress(p: AddressPoint, box: { x0: number; z0: number; x1: number; z1: number }, gridOnly: boolean, margin: number): boolean {
+  if (gridOnly && p.jo === undefined) return false;
+  return p.x > box.x0 + margin && p.x < box.x1 - margin && p.z > box.z0 + margin && p.z < box.z1 - margin;
+}
+
 /** 配達アプリの注文の間隔に掛ける倍率: はじめ（1 地区）1.5 倍、全部開くと 1 倍【初期値】 */
 export const feedGapFactor = (openCount: number, total: number = AREAS.length) => 1 + (0.5 * (total - Math.min(total, openCount))) / (total - 1);
 

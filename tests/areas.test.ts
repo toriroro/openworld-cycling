@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type AreaId, areaOf, AREAS, areasAllowed, areasFromJSON, feedGapFactor, nextAreaAt, openableAreas, START_AREA } from "../src/shared/areas.ts";
+import { type AreaId, areaOf, AREAS, areasAllowed, areasFromJSON, deliveryAddress, feedGapFactor, nextAreaAt, openableAreas, START_AREA } from "../src/shared/areas.ts";
 import { parseAddressName } from "../src/shared/world/address.ts";
 import { careerSteps } from "../src/shared/career.ts";
 
@@ -54,5 +54,22 @@ describe("配達の地区（配達の草案 36.7）", () => {
     expect(s[1].id).toBe("areas");
     expect(s[1].done).toBe(false);
     expect(s[1].rows[0]).toMatchObject({ now: 2, goal: 6, unit: "area" });
+  });
+});
+
+describe("配達の丁目に数える住所（島の草案 15.17）", () => {
+  const box = { x0: -2000, z0: -2000, x1: 2000, z1: 2000 };
+  const pt = (name: string, x = 0, z = 0) => ({ name, x, z, ...(parseAddressName(name) ?? {}) });
+  it("札幌は碁盤の丁目だけ。碁盤でない川向こうの住所・書き方の違う住所は範囲の外", () => {
+    expect(deliveryAddress(pt("大通西4丁目"), box, true, 150)).toBe(true);
+    expect(deliveryAddress(pt("南9条西4丁目"), box, true, 150)).toBe(true);
+    expect(deliveryAddress(pt("豊平2条5丁目"), box, true, 150)).toBe(false);
+    expect(deliveryAddress(pt("北2東12丁目"), box, true, 150)).toBe(false);
+  });
+  it("長方形の縁から margin より内だけ。碁盤に限らない世界（島）は名前を問わない", () => {
+    expect(deliveryAddress(pt("大通西4丁目", 1849, 0), box, true, 150)).toBe(true);
+    expect(deliveryAddress(pt("大通西4丁目", 1851, 0), box, true, 150)).toBe(false);
+    expect(deliveryAddress(pt("岬町5番地", 100, 100), box, false, 150)).toBe(true);
+    expect(deliveryAddress(pt("岬町5番地", 100, -1900), box, false, 150)).toBe(false);
   });
 });

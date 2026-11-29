@@ -11,8 +11,8 @@ export const ISLAND_GENERATOR = 2;
 /** はじめからの起点（基準線の交わる所の少し東。北1条東1丁目の南の辺） */
 export const ISLAND_ORIGIN = { x: 40, z: -8 } as const;
 
-/** 配達の範囲（世界座標）。島の全体（島の草案 3 章。陸は東西 約 6.5km・南北 約 5km） */
-export const ISLAND_DELIVERY_BOX = { x0: -3400, z0: -2700, x1: 3800, z1: 2500 } as const;
+/** 配達の範囲（世界座標）。島の全体（島の草案 3 章。陸は東西 約 6.5km・南北 約 5km）。南は、なぎさ町の海沿いの丁目が縁から 150m より内に入るよう 2700（15.17） */
+export const ISLAND_DELIVERY_BOX = { x0: -3400, z0: -2700, x1: 3800, z1: 2700 } as const;
 /** 配達の範囲へ移る時の行き先の丁目（札幌の大通西4丁目にあたる） */
 export const ISLAND_HOME = "南1条東1丁目";
 /** 範囲の外にいる時の案内に出す、範囲の説明 */
