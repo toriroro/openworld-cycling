@@ -29,6 +29,7 @@
 | `worker/riders.ts`・`migrations/0002_rider_tracks.sql` | 島でほかの人と走る（影）: 記録を置く `PUT /api/island/track`・読む `GET /api/island/riders`（[草案](history/specs/2026-11-29-online-riding-draft.md)） |
 | `src/shared/rider-track.ts`・`src/online/riders.ts`・`src/render/remote-riders.ts` | 影の記録の形と検査、送る・読む・再生、描く |
 | `scripts/riders-check.mjs` | 2 つの端末で影が走るかの確認（`artifacts/online/riders`） |
+| `scripts/riders-prod-check.ts` | 本番の API で 2 人が影の記録を送り合えるか（試しのアカウントを作って最後に消す） |
 | `tests/online.test.ts`・`tests/d1-shim.ts` | 単体の検査（D1 は node:sqlite の写し） |
 | `scripts/apitest.ts` | wrangler dev の D1 に流す API の検査 |
 | `scripts/account-check.mjs` | 2 つの端末での画面の確認（`artifacts/online/d6a`） |
