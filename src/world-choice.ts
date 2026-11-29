@@ -32,12 +32,12 @@ export interface DeliveryPlace {
 }
 
 /**
- * 遊び方（配達の草案 28 章）: 配達（北海道の世界だけ）とサイクリング（どちらの世界でも）。
- * 既定は配達。サイクリングは走る記録・スタンプ・冒険・トレーナー・眺めるをまとめた別の遊び方
+ * 遊び方（配達の草案 28 章、App Store の草案 6 章）: メインの戦国デリバリー（配達して成り上がる。配達の範囲のある世界だけ）と、
+ * サブのサイクリング（島を巡る。チェックポイント・ワープ・スタンプ・冒険・トレーナー・眺める）。既定は戦国デリバリー
  */
 export type PlayMode = "delivery" | "cycling";
 export const PLAY_KEY = "play";
-export const PLAY_LABELS: Record<PlayMode, string> = { delivery: "配達", cycling: "サイクリング" };
+export const PLAY_LABELS: Record<PlayMode, string> = { delivery: "戦国デリバリー", cycling: "サイクリング" };
 
 /** 最後に選んだ世界を覚える保存の鍵 */
 export const WORLD_KEY = "world";

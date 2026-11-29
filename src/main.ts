@@ -1,5 +1,6 @@
 // 入口。起動画面から走るゲームを始める。
-// 世界: ?world=hokkaido|generated|island（省くと最後に選んだ世界。北海道の草案 2.1。island は初期の島、島の草案）。
+// 世界: 舞台は、はまなす島だけ（App Store の草案 6.1）。開発のビルドでは ?world=hokkaido|generated|island で選べる（北海道の草案 2.1、島の草案）。
+// ホームで読み込んでいない遊び方を選んだ時は、覚えて読み込み直し、?start=（continue など）でホームを通さずに始める。
 // 開発・検証用: ?mode=m2（M2 の道路に沿って進むカメラ）、?notitle=1（起動画面を出さない）、?fresh=1（保存を使わない）、?x=&z=（場所を指定）、?time=&weather=（時刻・天候を決める）。
 // 計測の表示: ?perf=1（フレーム時間・三角形・描画命令。スマホの実機で読むため）。
 // 計測・検証用の窓口 window.__dev は、開発サーバー・?dev=1・自動操作のブラウザ（navigator.webdriver）の時だけ置く。
@@ -15,9 +16,18 @@ import { groundProbe, rayCheck } from "./render/raycheck.ts";
 import { type Quality, WorldView } from "./render/world-view.ts";
 import { WORLD_SEED } from "./shared/world/constants.ts";
 import { RoadClient } from "./workers/road-client.ts";
-import { generatedWorld, hokkaidoWorld, islandWorld, PLAY_KEY, type PlayMode, WORLD_KEY, type WorldChoice, type WorldId } from "./world-choice.ts";
+import { generatedWorld, hokkaidoWorld, islandWorld, PLAY_KEY, type PlayMode, type WorldChoice } from "./world-choice.ts";
+import { TITLE_CHOICES, type TitleChoice } from "./ui/title.ts";
 
 const q = new URLSearchParams(location.search);
+const devTools = import.meta.env.DEV || q.get("dev") === "1" || navigator.webdriver;
+// ホームから遊び方を選び直した後に始める物（一度だけ使い、URL からは外す）
+const startChoice = TITLE_CHOICES.find((c) => c === q.get("start")) ?? null;
+if (startChoice) {
+  const u = new URL(location.href);
+  u.searchParams.delete("start");
+  history.replaceState(null, "", u.toString());
+}
 const num = (k: string, d: number) => (q.has(k) ? Number(q.get(k)) : d);
 const seed = num("seed", WORLD_SEED);
 
@@ -27,10 +37,9 @@ const storedPlay = await platform.storage.load(PLAY_KEY);
 let playMode: PlayMode = qp === "delivery" || qp === "cycling" ? qp : storedPlay === "cycling" ? "cycling" : "delivery";
 
 async function chooseWorld(): Promise<WorldChoice> {
-  const qw = q.get("world");
-  // 配達は北海道の世界だけ。?world=generated を指定した時はサイクリングにする
-  // 配達の舞台は、はまなす島（1.0。島の草案）。札幌は ?world=hokkaido で開発の確かめに使う
-  const id = qw === "hokkaido" || qw === "generated" || qw === "island" ? qw : playMode === "delivery" ? "island" : await platform.storage.load(WORLD_KEY);
+  // 舞台は、はまなす島（1.0。島の草案、App Store の草案 6.1）。札幌・生成の世界は開発のビルドの ?world= だけ（覚えない）
+  const qw = devTools ? q.get("world") : null;
+  const id = qw === "hokkaido" || qw === "generated" ? qw : "island";
   if (id === "island") {
     try {
       return await islandWorld(seed);
@@ -49,23 +58,12 @@ async function chooseWorld(): Promise<WorldChoice> {
   return generatedWorld(seed);
 }
 
-/** 世界を選び直す: 覚えて読み込み直す（URL の ?world= は外す）。世界を選ぶのはサイクリングの時 */
-async function switchWorld(id: WorldId) {
-  await platform.storage.save(WORLD_KEY, id);
-  await platform.storage.save(PLAY_KEY, "cycling");
-  reloadClean();
-}
-
-/** 遊び方を選び直す: 覚えて読み込み直す */
-async function switchPlay(m: PlayMode) {
+/** 遊び方を選び直す: 覚えて読み込み直し、読み込んだらホームを通さずに c で始める（?world= は残す。開発用） */
+async function switchPlay(m: PlayMode, c: TitleChoice) {
   await platform.storage.save(PLAY_KEY, m);
-  reloadClean();
-}
-
-function reloadClean() {
   const u = new URL(location.href);
-  u.searchParams.delete("world");
   u.searchParams.delete("play");
+  u.searchParams.set("start", c);
   location.href = u.toString();
 }
 
@@ -88,8 +86,6 @@ function resize() {
 new ResizeObserver(resize).observe(canvas);
 resize();
 
-const devTools = import.meta.env.DEV || q.get("dev") === "1" || navigator.webdriver;
-
 if (q.get("mode") === "m2" && devTools) {
   startM2(view, roads, q, startX, startZ);
 } else {
@@ -104,7 +100,7 @@ if (q.get("mode") === "m2" && devTools) {
   await Promise.race([account.initAccount().catch((e) => console.error("account", e)), new Promise((r) => setTimeout(r, 8000))]);
   account.markStarted();
   world.saveKey += account.scopeSuffix();
-  const game = new Game(view, roads, { x: startX, z: startZ }, { resume, title, dev: !!devTools, mode: playMode });
+  const game = new Game(view, roads, { x: startX, z: startZ }, { resume, title, dev: !!devTools, mode: playMode, start: startChoice ?? undefined });
   const accountPanel = new AccountPanel();
   accountPanel.onSaveNow = () => game.save();
   accountPanel.onReload = (save) => {
@@ -127,17 +123,9 @@ if (q.get("mode") === "m2" && devTools) {
     if ((s === "remote" || s === "conflict") && !accountPanel.isOpen) accountPanel.open();
   });
   game.title.onAccount = () => accountPanel.open();
-  game.hud.addButton(
-    "アカウント",
-    () => {
-      game.hud.toggleMenu(false);
-      accountPanel.open();
-    },
-    "other",
-  );
+  game.settingsPanel.addButton("アカウント", () => accountPanel.open());
   if (account.syncState() === "remote" || account.syncState() === "conflict") accountPanel.open();
-  game.title.onWorld = (id) => void switchWorld(id);
-  game.title.onMode = (m) => void switchPlay(m);
+  game.title.onMode = (m, c) => void switchPlay(m, c);
   if (q.get("perf") === "1") startPerfOverlay(view, game);
   // 検証用: ?time= と ?weather=clear|cloudy|fog で時刻・天候を決める（保存しない）
   if (q.has("time") || skyWeather) {

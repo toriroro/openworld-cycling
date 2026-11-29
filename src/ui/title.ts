@@ -1,9 +1,11 @@
-// 起動画面と操作の説明。文言は操作・状態・事実情報だけ（CLAUDE.md）。
-// 起動画面: 遊び方（配達・サイクリング。配達の草案 28 章）を選び、続きから（保存があれば）・はじめから（記録を消す時は 2 回押す）。
-// 配達は所持金・届けた件数、サイクリングは総距離・スタンプなど保存の事実を出す。世界を選ぶのはサイクリングの時だけ（配達は北海道）。
+// ホーム画面と操作の説明（App Store の草案 6 章）。文言は操作・状態・事実情報だけ（CLAUDE.md）。
+// ホーム: メインの戦国デリバリーとサブのサイクリングの札を並べ、それぞれ保存の事実（所持金・届けた件数／総距離・チェックポイント）と
+// 始めるボタンを出す。下に設定・操作・アカウント。舞台は、はまなす島だけ（世界の選択は出さない。札幌などは開発のビルドの ?world= だけ）。
+// 今読み込んでいない遊び方のボタンは onMode で読み込み直してから始める（main.ts の ?start=）。
 
 import type { SaveData } from "../shared/save.ts";
-import { PLAY_LABELS, type PlayMode, WORLD_LABELS, type WorldChoice, type WorldId } from "../world-choice.ts";
+import { isLandmarkStamp } from "../shared/world/landmarks.ts";
+import { PLAY_LABELS, type PlayMode, type WorldChoice } from "../world-choice.ts";
 import { creditLine } from "./credit.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
@@ -21,51 +23,56 @@ const btn = (label: string, parent: HTMLElement, cls = "") => {
 };
 
 export type TitleChoice = "continue" | "new" | "new-adventure" | "new-delivery" | "watch";
+export const TITLE_CHOICES: TitleChoice[] = ["continue", "new", "new-adventure", "new-delivery", "watch"];
+
+/** 札の中身（遊び方ごと） */
+const CARD_TEXT: Record<PlayMode, { kind: string; desc: string }> = {
+  delivery: { kind: "メイン", desc: "注文を受けて届ける。稼いで業者を興し、地区の丁目を取る" },
+  cycling: { kind: "サブ", desc: "島を巡る。名所のチェックポイント・ワープ・喫茶店のスタンプ" },
+};
 
 export class TitleScreen {
   readonly root: HTMLElement;
-  private info: HTMLElement;
-  private buttons: HTMLElement;
+  private cards: Record<PlayMode, { info: HTMLElement; buttons: HTMLElement }>;
   onChoose: (c: TitleChoice) => void = () => {};
   onHelp: () => void = () => {};
-  /** 世界を選び直した（読み込み直しが要る） */
-  onWorld: (id: WorldId) => void = () => {};
-  /** 遊び方を選び直した（読み込み直しが要る） */
-  onMode: (m: PlayMode) => void = () => {};
+  /** 設定の画面を開く */
+  onSettings: () => void = () => {};
+  /** 今読み込んでいない遊び方を選んだ（読み込み直して、そのまま c で始める） */
+  onMode: (m: PlayMode, c: TitleChoice) => void = () => {};
   /** アカウントの画面を開く（配達の草案 23.3） */
   onAccount: () => void = () => {};
+  /** 島のチェックポイント（名所）の数。Game が名所を読んだ後に入れる */
+  checkpointTotal = 0;
   private account: HTMLButtonElement;
 
   constructor(
     world?: WorldChoice,
-    private mode: PlayMode = "cycling",
+    private mode: PlayMode = "delivery",
   ) {
-    this.root = h("div", "title-screen hidden");
+    this.root = h("div", "title-screen home hidden");
     document.body.appendChild(this.root);
-    const panel = h("div", "title-panel", "", this.root);
-    h("h1", "title-name", "openworld-cycling", panel);
-    // 遊び方の選択。配達を先に置く
-    const ms = h("div", "title-modes", "", panel);
-    for (const m of ["delivery", "cycling"] as PlayMode[]) {
-      const b = btn(PLAY_LABELS[m], ms, m === mode ? "current" : "");
-      b.setAttribute("aria-pressed", String(m === mode));
-      if (m !== mode) b.addEventListener("click", () => this.onMode(m));
-    }
-    // 世界の選択（北海道の草案 2.1）。保存は世界ごとに分かれる。配達は北海道だけなので出さない
-    const current = world?.id ?? "generated";
-    if (mode === "cycling") {
-      const ws = h("div", "title-world", "", panel);
-      for (const id of ["island", "hokkaido", "generated"] as WorldId[]) {
-        const b = btn(WORLD_LABELS[id], ws, id === current ? "current" : "");
-        b.setAttribute("aria-pressed", String(id === current));
-        if (id !== current) b.addEventListener("click", () => this.onWorld(id));
-      }
-    } else h("div", "title-place", world?.delivery ? `${world.label}・${world.delivery.text}` : WORLD_LABELS.island, panel);
-    // アカウント（ログインしているか・同期の状態）
-    this.account = btn("アカウント", h("div", "title-account", "", panel));
+    const panel = h("div", "title-panel home-panel", "", this.root);
+    const head = h("div", "home-head", "", panel);
+    h("h1", "title-name", world?.label ?? "はまなす島", head);
+    if (world?.delivery && world.id !== "island") h("div", "title-place", world.delivery.text, head);
+    const cards = h("div", "home-cards", "", panel);
+    const card = (m: PlayMode) => {
+      const c = h("section", `home-card home-card-${m}${m === mode ? " current" : ""}`, "", cards);
+      const top = h("div", "home-card-top", "", c);
+      h("span", "home-card-kind", CARD_TEXT[m].kind, top);
+      h("h2", "home-card-name", PLAY_LABELS[m], top);
+      h("p", "home-card-desc", CARD_TEXT[m].desc, c);
+      return { info: h("div", "title-info", "", c), buttons: h("div", "title-buttons", "", c) };
+    };
+    this.cards = { delivery: card("delivery"), cycling: card("cycling") };
+    // 配達のできない世界（開発用の生成の世界）では戦国デリバリーの札を隠す
+    if (!world?.delivery) cards.querySelector(".home-card-delivery")?.classList.add("hidden");
+    const foot = h("div", "home-foot", "", panel);
+    btn("設定", foot).addEventListener("click", () => this.onSettings());
+    btn("操作", foot).addEventListener("click", () => this.onHelp());
+    this.account = btn("アカウント", foot, "home-account");
     this.account.addEventListener("click", () => this.onAccount());
-    this.info = h("div", "title-info", "", panel);
-    this.buttons = h("div", "title-buttons", "", panel);
     if (world?.attribution.length) panel.appendChild(creditLine(world, "title-credit"));
   }
 
@@ -79,67 +86,78 @@ export class TitleScreen {
   }
 
   show(save: SaveData | null) {
-    this.buttons.replaceChildren();
-    this.info.replaceChildren();
-    if (this.mode === "delivery") this.showDelivery(save);
-    else this.showCycling(save);
-    btn("操作", this.buttons).addEventListener("click", () => this.onHelp());
+    for (const m of ["delivery", "cycling"] as PlayMode[]) {
+      this.cards[m].buttons.replaceChildren();
+      this.cards[m].info.replaceChildren();
+    }
+    this.showDelivery(save);
+    this.showCycling(save);
     this.root.classList.remove("hidden");
   }
 
-  private row(k: string, v: string) {
-    const r = h("div", "title-row", "", this.info);
+  private row(m: PlayMode, k: string, v: string) {
+    const r = h("div", "title-row", "", this.cards[m].info);
     h("span", "title-key", k, r);
     h("span", "title-val", v, r);
   }
 
-  /** 配達: 所持金・届けた件数・最後に遊んだ日。はじめからは仕事の記録（所持金・届けた件数・業者）を消す */
+  /** 戦国デリバリー: 所持金・届けた件数・業者・最後に遊んだ日。はじめからは仕事の記録（所持金・届けた件数・業者）を消す */
   private showDelivery(save: SaveData | null) {
+    const box = this.cards.delivery.buttons;
     const w = save?.work ?? null;
     const hasProgress = !!w && (w.delivered > 0 || !!w.economy);
     if (save && w && hasProgress) {
-      this.row("所持金", `${w.money.toLocaleString("ja-JP")} 円`);
-      this.row("届けた件数", `${w.delivered} 件（期限内 ${w.onTime} 件）`);
-      if (save.savedAt) this.row("最後に遊んだ日", new Date(save.savedAt).toLocaleDateString("sv-SE"));
+      this.row("delivery", "所持金", `${w.money.toLocaleString("ja-JP")} 円`);
+      this.row("delivery", "届けた件数", `${w.delivered} 件（期限内 ${w.onTime} 件）`);
+      const e = w.economy;
+      const own = e?.player.company ? e.companies.find((c) => c.id === e.player.company) : null;
+      if (own) this.row("delivery", "業者", own.name);
+      if (save.savedAt) this.row("delivery", "最後に遊んだ日", new Date(save.savedAt).toLocaleDateString("sv-SE"));
     }
-    btn(hasProgress ? "続きから" : "はじめる", this.buttons, "primary").addEventListener("click", () => this.choose("continue"));
+    btn(hasProgress ? "続きから" : "はじめる", box, "primary").addEventListener("click", () => this.choose("delivery", "continue"));
     if (!hasProgress) return;
-    const fresh = btn("はじめから", this.buttons);
+    const fresh = btn("はじめから", box);
     fresh.addEventListener("click", () => {
-      const wipe = btn("記録を消してはじめる（所持金・届けた件数・業者）", this.buttons, "danger");
-      wipe.addEventListener("click", () => this.choose("new-delivery"));
+      const wipe = btn("記録を消してはじめる（所持金・届けた件数・業者）", box, "danger");
+      wipe.addEventListener("click", () => this.choose("delivery", "new-delivery"));
       fresh.replaceWith(wipe);
     });
   }
 
-  /** サイクリング: 総距離・獲得標高・スタンプなど。はじめからは自由と冒険を選ぶ */
+  /** サイクリング: 総距離・チェックポイント・スタンプなど。はじめからは自由と冒険を選ぶ */
   private showCycling(save: SaveData | null) {
+    const box = this.cards.cycling.buttons;
     const hasProgress = !!save && (save.odometer > 0 || save.stamps.length > 0);
     if (save && hasProgress) {
-      const row = (k: string, v: string) => this.row(k, v);
+      const row = (k: string, v: string) => this.row("cycling", k, v);
       row("総距離", `${(save.odometer / 1000).toFixed(1)} km`);
-      row("獲得標高", `${Math.round(save.climb)} m`);
-      row("スタンプ", `${save.stamps.length} 個`);
+      const cp = save.stamps.filter((s) => isLandmarkStamp(s.poi)).length;
+      row("チェックポイント", this.checkpointTotal ? `${cp} / ${this.checkpointTotal}` : `${cp}`);
+      row("スタンプ", `${save.stamps.filter((s) => !isLandmarkStamp(s.poi)).length} 個`);
       if (save.adventure?.mode === "adventure") row("冒険の残り", `${(save.adventure.balance / 1000).toFixed(1)} km`);
-      if (save.savedAt) row("最後に走った日", new Date(save.savedAt).toLocaleDateString("sv-SE"));
-      btn("続きから", this.buttons, "primary").addEventListener("click", () => this.choose("continue"));
     }
-    // はじめから: 押すと「自由」と「冒険」を選ぶ（冒険の草案 2 章）。記録がある時は、選ぶ方のボタンが記録を消す
-    const fresh = btn("はじめから", this.buttons, hasProgress ? "" : "primary");
-    fresh.addEventListener("click", () => {
-      const pre = hasProgress ? "記録を消して" : "";
-      const cls = hasProgress ? "danger" : "";
-      const free = btn(`${pre}自由ではじめる（全部の道を走れる）`, this.buttons, cls);
-      const adv = btn(`${pre}冒険ではじめる（運動の記録で広がる）`, this.buttons, cls);
-      free.addEventListener("click", () => this.choose("new"));
-      adv.addEventListener("click", () => this.choose("new-adventure"));
-      fresh.replaceWith(free);
-      free.after(adv);
-    });
-    btn("眺める", this.buttons).addEventListener("click", () => this.choose("watch"));
+    // 戦国デリバリーで走った距離も総距離に入るので、続きからは記録があればいつも出す
+    btn(hasProgress ? "続きから" : "はじめる", box, "primary").addEventListener("click", () => this.choose("cycling", "continue"));
+    // はじめから: 押すと「自由」と「冒険」を選ぶ（冒険の草案 2 章）。選ぶ方のボタンが記録を消す
+    if (hasProgress) {
+      const fresh = btn("はじめから", box);
+      fresh.addEventListener("click", () => {
+        const free = btn("記録を消して自由ではじめる（全部の道を走れる）", box, "danger");
+        const adv = btn("記録を消して冒険ではじめる（運動の記録で広がる）", box, "danger");
+        free.addEventListener("click", () => this.choose("cycling", "new"));
+        adv.addEventListener("click", () => this.choose("cycling", "new-adventure"));
+        fresh.replaceWith(free);
+        free.after(adv);
+      });
+    } else btn("冒険ではじめる（運動の記録で広がる）", box).addEventListener("click", () => this.choose("cycling", "new-adventure"));
+    btn("眺める", box).addEventListener("click", () => this.choose("cycling", "watch"));
   }
 
-  private choose(c: TitleChoice) {
+  private choose(m: PlayMode, c: TitleChoice) {
+    if (m !== this.mode) {
+      this.onMode(m, c);
+      return;
+    }
     this.root.classList.add("hidden");
     this.onChoose(c);
   }
@@ -178,7 +196,11 @@ export class ControlsHelp {
             ["自転車を直す", "自転車店（地図の「自」）の前で止まる。空気は燃料店（「車」）でも入れられる"],
             ["自分の車", "開業して軽自動車・軽バンを買い、経営の「乗り物」で乗る。ペースの段が速さ（30〜60km/h）になり、受け取り・渡す円の中で止まって歩いて渡す"],
           ] as [string, string][])
-        : ([["喫茶店に寄る", "店の前で止まる"]] as [string, string][])),
+        : ([
+            ["チェックポイント", "名所のそばを通る。メニューの「チェックポイント」で一覧と行き先"],
+            ["ワープ", "地図の「ワープ」を押してから地図を押す ／ チェックポイントの一覧の「ワープ」（取った所だけ）"],
+            ["喫茶店に寄る", "店の前で止まる"],
+          ] as [string, string][])),
     ];
     for (const [k, v] of rows) {
       h("dt", "", k, table);

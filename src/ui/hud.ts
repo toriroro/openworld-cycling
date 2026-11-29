@@ -7,7 +7,7 @@ import type { Quality } from "../render/world-view.ts";
 import type { Upcoming } from "../sim/ride.ts";
 import type { Action, Input } from "./input.ts";
 import { PACE_LABELS } from "../shared/stamina.ts";
-import type { PlayMode } from "../world-choice.ts";
+import { PLAY_LABELS, type PlayMode } from "../world-choice.ts";
 
 /** メニューのボタンを置く欄 */
 export type MenuPlace = "main" | "mode" | "other";
@@ -133,7 +133,8 @@ export class Hud {
   };
   menuOpen = false;
   private modeRows!: HTMLElement;
-  private settingsRows!: HTMLElement;
+  /** 設定の行（設定の画面に移して出す） */
+  readonly settingsRows: HTMLElement;
   private buttonBoxes!: Record<MenuPlace, HTMLElement>;
   onSettings: (s: Partial<Settings>) => void = () => {};
 
@@ -223,12 +224,11 @@ export class Hud {
     this.menu = h("div", "menu hidden", "", this.root);
     const topBtns = h("div", "menu-buttons menu-main", "", this.menu);
     const modeBox = h("div", "menu-section", "", this.menu);
-    h("div", "menu-head", mode === "delivery" ? "配達" : "サイクリング", modeBox);
+    h("div", "menu-head", PLAY_LABELS[mode], modeBox);
     const modeBtns = h("div", "menu-buttons", "", modeBox);
     this.modeRows = h("div", "menu-rows", "", modeBox);
-    const settingsBox = h("details", "menu-section menu-settings", "", this.menu);
-    h("summary", "menu-head", "設定", settingsBox);
-    this.settingsRows = h("div", "menu-rows", "", settingsBox);
+    // 設定の行は設定の画面（settings-panel.ts。App Store の草案 6.2）へ移して並べる。メニューには置かない
+    this.settingsRows = h("div", "menu-rows settings-rows");
     const otherBox = h("div", "menu-section", "", this.menu);
     h("div", "menu-head", "そのほか", otherBox);
     const otherBtns = h("div", "menu-buttons", "", otherBox);

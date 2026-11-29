@@ -2681,3 +2681,173 @@ html, body {
     right: auto;
   }
 }
+
+/* ホーム（App Store の草案 6.1）: メインの戦国デリバリーとサブのサイクリングの札、下に設定・操作・アカウント */
+.home-panel {
+  width: min(720px, 100%);
+}
+.home-head {
+  margin-bottom: 12px;
+}
+.home-head .title-name {
+  margin: 0;
+}
+.home-head .title-place {
+  margin: 4px 0 0;
+}
+.home-cards {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.home-card.hidden {
+  display: none;
+}
+.home-card-delivery {
+  background: linear-gradient(160deg, rgba(181, 101, 29, 0.32), rgba(255, 255, 255, 0.05));
+  border-color: rgba(229, 142, 60, 0.55);
+}
+.home-card-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.home-card-kind {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.home-card-delivery .home-card-kind {
+  background: #b5651d;
+}
+.home-card-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.home-card-delivery .home-card-name {
+  font-size: 24px;
+}
+.home-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+.home-card .title-info {
+  margin-bottom: 0;
+}
+.home-card .title-info:empty {
+  display: none;
+}
+.home-foot {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.home-foot .btn {
+  min-height: 42px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.home-foot .home-account {
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 縦の狭い画面: 札を縦に並べる */
+@media (max-width: 620px) {
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+  .home-foot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-foot .home-account {
+    grid-column: 1 / -1;
+  }
+}
+/* 低い横画面: 札の中を詰める（起動画面の 2 列の並びは使わない） */
+@media (max-height: 520px) and (orientation: landscape) {
+  .home-panel {
+    width: min(760px, 100%);
+    display: block;
+    padding: 12px 14px;
+  }
+  .home-head {
+    margin-bottom: 8px;
+  }
+  .home-card {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .home-card-desc {
+    font-size: 12px;
+  }
+  .home-card .title-info {
+    font-size: 13px;
+  }
+  .home-card .title-row {
+    padding: 1px 0;
+  }
+  .home-card .title-buttons {
+    gap: 6px;
+  }
+  .home-card .title-buttons .btn {
+    min-height: 38px;
+    font-size: 14px;
+  }
+  .home-foot {
+    margin-top: 8px;
+  }
+  .home-foot .btn {
+    min-height: 36px;
+  }
+}
+
+/* 設定の画面（App Store の草案 6.2）。ホーム（z 30）の上に出す */
+.stamp-book.settings-panel {
+  z-index: 34;
+}
+.settings-body {
+  overflow-y: auto;
+  padding: 0 14px 14px;
+}
+.settings-rows .menu-row {
+  grid-template-columns: 7em 1fr auto;
+}
+.settings-buttons {
+  margin-top: 10px;
+}
+.settings-footer:empty {
+  display: none;
+}
+.settings-footer {
+  margin-top: 10px;
+}
+
+/* 縦画面のタッチ: 下から伸びる札（頼み事・体力を戻す所・自転車店）が上のメニューと走りの要点に重ならないよう、高さを抑えて中を送る
+   （2026-11-29。島のはじめの所が自転車店の前で、札がメニューのボタンを覆っていた） */
+@media (orientation: portrait) {
+  .hud-root .offer-card {
+    max-height: calc(100vh - var(--safe-t) - var(--safe-b) - 248px - 110px);
+    overflow-y: auto;
+  }
+  .hud-root.has-touch .offer-card {
+    max-height: calc(100vh - var(--safe-t) - var(--safe-b) - 184px - 110px);
+  }
+}

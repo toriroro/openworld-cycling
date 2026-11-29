@@ -28,7 +28,7 @@ import { Input } from "./ui/input.ts";
 import { MapOverlay } from "./ui/map-overlay.ts";
 import { StampBook, StopPanel } from "./ui/cafe-panel.ts";
 import { creditLine } from "./ui/credit.ts";
-import { ControlsHelp, TitleScreen } from "./ui/title.ts";
+import { ControlsHelp, type TitleChoice, TitleScreen } from "./ui/title.ts";
 import type { Cafe } from "./render/town-layout.ts";
 import { Minimap } from "./ui/minimap.ts";
 import { Coach, type CoachStep } from "./ui/coach.ts";
@@ -58,6 +58,7 @@ import { Arena, type EconomyState, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownC
 import { Market } from "./sim/market.ts";
 import { type FreightDest, truckState } from "./shared/freight.ts";
 import { RankingPanel } from "./ui/ranking-panel.ts";
+import { SettingsPanel } from "./ui/settings-panel.ts";
 import { CompanyPanel, type CompanyTab } from "./ui/company-panel.ts";
 import { type StreetAsk, StreetWork } from "./sim/street-work.ts";
 import { type Walker, walkersNear } from "./sim/pedestrians.ts";
@@ -228,6 +229,11 @@ export class Game {
   readonly ready: Promise<SaveData | null>;
   readonly title: TitleScreen;
   readonly help: ControlsHelp;
+  /** 設定の画面（App Store の草案 6.2）。ホームと走っている間のメニューから開く */
+  readonly settingsPanel: SettingsPanel;
+  private pausedBeforeSettings = false;
+  /** サイクリングのチェックポイント（名所のそばを通る。App Store の草案 6.3）を調べた時刻 */
+  private checkpointAt = 0;
   private muteSel: HTMLSelectElement;
   private stampBook = new StampBook();
   private fpsSel: HTMLSelectElement;
@@ -423,7 +429,7 @@ export class Game {
     private view: WorldView,
     private roads: RoadClient,
     start: { x: number; z: number } = view.world.origin,
-    opts: { resume?: boolean; title?: boolean; dev?: boolean; mode?: PlayMode } = {},
+    opts: { resume?: boolean; title?: boolean; dev?: boolean; mode?: PlayMode; start?: TitleChoice } = {},
   ) {
     this.anchor = { ...start };
     // 配達は配達の範囲のある世界だけ（札幌・初期の島。配達の草案 28 章、島の草案）
@@ -494,6 +500,19 @@ export class Game {
       },
     );
     this.traffic.level = this.settings.traffic;
+    // 設定の画面: メニューの設定の行をここへ移す。走っている間に開いたら一時停止する
+    this.settingsPanel = new SettingsPanel(this.hud.settingsRows);
+    this.settingsPanel.onOpen = () => {
+      if (this.title.visible) return;
+      this.hud.toggleMenu(false);
+      this.pausedBeforeSettings = this.paused;
+      this.paused = true;
+    };
+    this.settingsPanel.onClose = () => {
+      if (!this.title.visible) this.paused = this.pausedBeforeSettings;
+    };
+    if (view.world.attribution.length) this.settingsPanel.addFooter(creditLine(view.world, "menu-credit"));
+    this.hud.addButton("設定", () => this.settingsPanel.open(), "main");
     this.stopPanel.onDepart = () => this.depart();
     this.stampBook.onPick = (st) => this.startFrom(st);
     this.hud.addButton(
@@ -509,11 +528,11 @@ export class Game {
         this.hud.toggleMenu(false);
         this.stampBook.open(this.stamps);
       });
-    // 名所帳（北海道の世界。名所の草案）
+    // チェックポイント（名所帳。北海道の世界・島。名所の草案、App Store の草案 6.3）: 取った所へワープできる
     if (view.world.local && this.mode === "cycling") {
       this.landmarkBook.onGoal = (lm) => this.goToLandmark(lm);
       this.landmarkBook.onStart = (st) => this.startFrom(st);
-      this.hud.addButton("名所帳", () => {
+      this.hud.addButton("チェックポイント", () => {
         this.hud.toggleMenu(false);
         this.openLandmarkBook();
       });
@@ -545,6 +564,11 @@ export class Game {
     this.offerCard.onAccept = () => this.acceptCardOffer();
     this.offerCard.onSkip = () => this.skipCardOffer();
     if (this.mode === "delivery") this.setupDelivery();
+    else if (view.world.delivery) {
+      // サイクリングでも、戦国デリバリーの配達員が配達の範囲の町を走る（App Store の草案 6.3。1.0 は一人用なので NPC）
+      const b = view.world.delivery.box;
+      this.traffic.couriers = (x, z) => (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 ? 1 : 0);
+    }
     // トレーナー（トレーナー連携の草案 5章）
     this.trainerPanel = new TrainerPanel(this.trainerSettings(), !!opts.dev);
     this.trainerPanel.onConnect = (role) => void this.connectDevice(role);
@@ -692,6 +716,8 @@ export class Game {
     // 起動画面（止めた状態で後ろに世界を出しておく）
     this.title.onChoose = (c) => this.leaveTitle(c);
     this.title.onHelp = () => this.help.open();
+    this.title.onSettings = () => this.settingsPanel.open();
+    this.settingsPanel.addButton("操作", () => this.help.open());
     this.hud.addButton(
       "操作",
       () => {
@@ -700,11 +726,17 @@ export class Game {
       },
       "other",
     );
-    this.hud.addButton("タイトルへ", () => this.showTitle(), "other");
-    if (opts.title) {
+    this.hud.addButton("ホームへ", () => this.showTitle(), "other");
+    if (opts.start) {
+      // ホームで、読み込んでいなかった遊び方を選んだ後（main.ts の ?start=）: ホームを通さずに始める
+      const c = opts.start;
       this.paused = true;
       this.hud.root.classList.add("hidden");
-      void this.ready.then((d) => this.title.show(d));
+      void this.ready.then(() => this.leaveTitle(c));
+    } else if (opts.title) {
+      this.paused = true;
+      this.hud.root.classList.add("hidden");
+      void this.ready.then((d) => this.showHome(d));
     }
     requestAnimationFrame((t) => this.tick(t));
   }
@@ -1023,17 +1055,23 @@ export class Game {
     });
   }
 
-  /** 起動画面を出す（止めて保存する） */
+  /** ホームを出す（止めて保存する） */
   showTitle() {
     this.hud.toggleMenu(false);
     this.depart();
     this.paused = true;
     if (this.mapOverlay.isOpen) this.mapOverlay.close();
     this.hud.root.classList.add("hidden");
-    void this.save().then(() => this.title.show(this.snapshot()));
+    void this.save().then(() => this.showHome(this.snapshot()));
   }
 
-  private leaveTitle(c: "continue" | "new" | "new-adventure" | "new-delivery" | "watch") {
+  /** ホームを出す（チェックポイントの数を入れてから） */
+  private showHome(save: SaveData | null) {
+    this.title.checkpointTotal = this.view.landmarks?.list.length ?? 0;
+    this.title.show(save);
+  }
+
+  private leaveTitle(c: TitleChoice) {
     if (c === "new") this.startNew("free");
     if (c === "new-adventure") this.startNew("adventure");
     if (c === "new-delivery") this.startNewWork();
@@ -3710,14 +3748,7 @@ export class Game {
     for (const lm of list) {
       if (this.lastLandmark?.id === landmarkStampId(lm.id)) continue;
       if (Math.abs(lm.x - p.x) > 3000 || Math.abs(lm.z - p.z) > 3000) continue;
-      let near = this.landmarkNear.get(lm.id);
-      if (near === undefined) {
-        const q = nearestOnNetwork(this.roads.net, lm.x, lm.z, true);
-        const road = q && this.roads.net.roads.get(q.road);
-        near = q && road ? { d: q.d, y: sampleRoad(road, q.s).y } : null;
-        this.landmarkNear.set(lm.id, near);
-      }
-      if (!arrivedAt(lm, p.x, p.y, p.z, near)) continue;
+      if (!arrivedAt(lm, p.x, p.y, p.z, this.landmarkNearOf(lm))) continue;
       const d = lm === this.goalLandmark ? -1 : Math.hypot(lm.x - p.x, lm.z - p.z);
       if (d < bestD) {
         best = lm;
@@ -3728,6 +3759,47 @@ export class Game {
       this.arriveLandmark(best, t);
       this.visitArea({ landmark: best.id });
     }
+  }
+
+  /**
+   * サイクリングのチェックポイント（App Store の草案 6.3）: 名所のそばを通ったら（止まらなくてよい）取る。
+   * 初めて取った時だけカットインを出して保存する。止まった時の立ち寄り（checkLandmark）は今まで通り
+   */
+  private checkCheckpoint() {
+    const ride = this.ride;
+    const list = this.view.landmarks?.list;
+    const now = performance.now();
+    if (!ride?.road || !list?.length || now - this.checkpointAt < 400) return;
+    this.checkpointAt = now;
+    const p = ride.pose();
+    for (const lm of list) {
+      const id = landmarkStampId(lm.id);
+      if (this.stampSet.has(id)) continue;
+      if (Math.abs(lm.x - p.x) > 600 || Math.abs(lm.z - p.z) > 600) continue;
+      if (!arrivedAt(lm, p.x, p.y, p.z, this.landmarkNearOf(lm))) continue;
+      this.stamps.push({ poi: id, name: lm.name, date: new Date().toLocaleDateString("sv-SE"), visits: 0, x: p.x, z: p.z, elevation: p.y, road: ride.pos.road, s: ride.pos.s });
+      this.stampSet.add(id);
+      const done = this.stamps.filter((x) => isLandmarkStamp(x.poi)).length;
+      this.hud.cutIn("チェックポイント", `${lm.name}  ${done} / ${list.length}${done === list.length ? "  すべて" : ""}`);
+      if (this.goalLandmark === lm) {
+        this.goalLandmark = null;
+        ride.setGoal(null);
+      }
+      void this.save();
+      return;
+    }
+  }
+
+  /** 名所の行き先から一番近い走る道の点（覚えておく） */
+  private landmarkNearOf(lm: LandmarkData): { d: number; y: number } | null {
+    let near = this.landmarkNear.get(lm.id);
+    if (near === undefined) {
+      const q = nearestOnNetwork(this.roads.net, lm.x, lm.z, true);
+      const road = q && this.roads.net.roads.get(q.road);
+      near = q && road ? { d: q.d, y: sampleRoad(road, q.s).y } : null;
+      this.landmarkNear.set(lm.id, near);
+    }
+    return near;
   }
 
   private arriveLandmark(lm: LandmarkData, t: number) {
@@ -3912,8 +3984,10 @@ export class Game {
     else if (!this.cardOffer?.ask) {
       this.checkCafe(t);
       // 名所の立ち寄り（回って眺める視点）はサイクリングだけ（配達の草案 28 章）
-      if (this.mode === "cycling") this.checkLandmark(t);
-      else this.noteLandmark();
+      if (this.mode === "cycling") {
+        this.checkCheckpoint();
+        this.checkLandmark(t);
+      } else this.noteLandmark();
     }
     // 眺めている間の立ち寄り（冒険の距離が尽きて止まった所など）は、20 秒見せてから出発する（冒険の草案 4.1）
     if (this.watching && this.stop && !this.paused && t - this.stop.t0 > WATCH_STOP_MS) this.depart();
@@ -4048,7 +4122,7 @@ export class Game {
       const env = this.view.env;
       const lights = 2.2 * Math.max(1 - env.daylight, env.mist * 0.7);
       // 近くの配達員は人の形で描き、その分の箱の形を隠す（配達の草案 30 章）
-      this.view.npcRiders.update(this.traffic, this.view.originX, this.view.originZ, this.anchor.x, this.anchor.z, this.paused ? 0 : dt, this.mode === "delivery" && !!pose);
+      this.view.npcRiders.update(this.traffic, this.view.originX, this.view.originZ, this.anchor.x, this.anchor.z, this.paused ? 0 : dt, !!pose);
       this.view.yoseFx.update(this.paused ? 0 : dt, this.traffic, this.view.originX, this.view.originZ);
       this.view.trafficView.update(this.traffic, this.view.originX, this.view.originZ, lights, eye.x, eye.z, this.view.npcRiders.drawn);
       this.drawPeople(pose);
