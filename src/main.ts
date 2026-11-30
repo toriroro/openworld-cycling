@@ -22,7 +22,7 @@ import { TITLE_CHOICES, type TitleChoice } from "./ui/title.ts";
 import { LicensePanel } from "./ui/license-panel.ts";
 import { Opening } from "./ui/opening.ts";
 import { initLang } from "./ui/lang.ts";
-import { L, missingEn, tr } from "./shared/i18n.ts";
+import { L, lang, missingEn, tr } from "./shared/i18n.ts";
 
 /** アプリの版（package.json の version と合わせる） */
 const APP_VERSION = "0.1.0";
@@ -145,9 +145,11 @@ if (q.get("mode") === "m2" && devTools) {
   const licenses = new LicensePanel();
   game.settingsPanel.addButton("ライセンス", () => licenses.open());
   const site = platform.apiBase || location.origin;
-  game.settingsPanel.addButton("サポート", () => platform.openExternal(`${site}/legal/support`));
-  game.settingsPanel.addButton("問い合わせ", () => platform.openExternal(`${site}/legal/contact?v=${APP_VERSION}`));
-  game.settingsPanel.addButton("プライバシー", () => platform.openExternal(`${site}/legal/privacy`));
+  // 英語の時は英語の頁（/legal/en/。英語の名前の草案 7.6）
+  const legal = `${site}/legal/${lang() === "en" ? "en/" : ""}`;
+  game.settingsPanel.addButton("サポート", () => platform.openExternal(`${legal}support`));
+  game.settingsPanel.addButton("問い合わせ", () => platform.openExternal(`${legal}contact?v=${APP_VERSION}`));
+  game.settingsPanel.addButton("プライバシー", () => platform.openExternal(`${legal}privacy`));
   if (opening) {
     opening.onStart = () => void game.sound.start().then(() => game.sound.play("theme"));
     void game.ready.then(

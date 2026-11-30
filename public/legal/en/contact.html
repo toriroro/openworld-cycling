@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Contact - Sengoku Delivery</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/icon/app-icon.svg" />
+    <link rel="apple-touch-icon" href="../../assets/icon/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="ja" href="../contact" />
+    <link rel="stylesheet" href="../legal.css" />
+    <script src="../contact.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img class="icon" src="../../assets/icon/app-icon.svg" width="56" height="56" alt="" />
+      <div>
+        <div class="name">Sengoku Delivery</div>
+        <div class="modes">Delivery &amp; business sim</div>
+      </div>
+    </header>
+    <nav><a href="support">Support</a><a href="contact">Contact</a><a href="privacy">Privacy policy</a><a href="../contact" lang="ja" hreflang="ja">日本語</a></nav>
+
+    <h1>Contact</h1>
+    <p class="note">Send a bug report, a question, or anything else. Add an email address only if you want a reply. Section 5 of the <a href="privacy">privacy policy</a> explains how we handle what you send.</p>
+
+    <form id="contact" class="form" novalidate>
+      <label for="kind">Type</label>
+      <select id="kind" name="kind" required>
+        <option value="bug">Bug</option>
+        <option value="question">Question</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="body">Message</label>
+      <textarea id="body" name="body" rows="8" maxlength="2000" required placeholder="For a bug: what you did and what happened"></textarea>
+      <div class="count"><span id="count">0</span> / 2000</div>
+
+      <label for="appInfo">App version and device (optional)</label>
+      <input id="appInfo" name="appInfo" type="text" maxlength="200" autocomplete="off" placeholder="e.g. Ver. 0.1.0, iPhone 15, iOS 26" />
+      <p class="note">The version is shown at the bottom right of the start screen.</p>
+
+      <label for="replyTo">Email for a reply (optional)</label>
+      <input id="replyTo" name="replyTo" type="email" maxlength="200" autocomplete="email" inputmode="email" />
+
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button id="send" type="submit">Send</button>
+      <p id="result" class="result" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer>Sengoku Delivery</footer>
+  </body>
+</html>

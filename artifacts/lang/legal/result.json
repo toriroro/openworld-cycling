@@ -1,0 +1,36 @@
+{
+  "errors": [],
+  "pages": {
+    "support": {
+      "status": 200,
+      "lang": "en",
+      "overflow": false,
+      "icon": true,
+      "css": true,
+      "japanese": [],
+      "jaLink": "../support"
+    },
+    "contact": {
+      "status": 200,
+      "lang": "en",
+      "overflow": false,
+      "icon": true,
+      "css": true,
+      "japanese": [],
+      "jaLink": "../contact",
+      "appInfo": "Ver. 0.1.0",
+      "tooShort": "Write at least 5 characters"
+    },
+    "privacy": {
+      "status": 200,
+      "lang": "en",
+      "overflow": false,
+      "icon": true,
+      "css": true,
+      "japanese": [],
+      "jaLink": "../privacy"
+    }
+  },
+  "jaToEn": "en/support",
+  "jaFaqLang": true
+}
