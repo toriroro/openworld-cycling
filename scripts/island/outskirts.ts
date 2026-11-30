@@ -361,6 +361,8 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
     const nearGrid = inPoly(outer, [x, z]) ? 0 : polyDist(outer, [x, z]);
     if (town === "港町") return { p: 0.95, f: [32, 52] as P, d: [34, 42] as P, use: (v: number) => (v < 0.75 ? "warehouse" : "factory") as OutLot["use"] };
     if (r.kind === "forest" || r.kind === "lookout") return null;
+    // 丘へ上る短い道（碁盤の西の端から丘を回る道まで）の、丘の坂の所には家を置かない（道の脇の地面を路面に合わせるので、坂の家の土台が浮いた。15.24）
+    if (r.kind === "spoke" && Math.hypot(x - HILL.x, z - HILL.z) < HILL.r * 1.2) return null;
     // 東の工業地帯（東町。15.23）: 道に沿って工場・倉庫が並ぶ
     if (town === "東町") return { p: 0.85, f: [30, 46] as P, d: [32, 40] as P, use: (v: number) => (v < 0.55 ? "warehouse" : "factory") as OutLot["use"], dense: true };
     // 海沿いの道: 家が並ぶ（海側は砂浜なので置かない。下の side の判定）。つなぎの道も家
