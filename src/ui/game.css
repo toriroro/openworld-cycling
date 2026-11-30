@@ -3022,3 +3022,56 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .money-plus { animation: none; }
 }
+
+/* 払った時の見せ方（src/ui/money-toast.ts） */
+.money-toast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--safe-t) + 26%);
+  transform: translateX(-50%);
+  z-index: 40;
+  min-width: 150px;
+  padding: 8px 18px 9px;
+  border-radius: 12px;
+  /* 下の札（同じ暗い色）から浮いて見えるように、赤みの色と縁 */
+  background: rgba(58, 22, 30, 0.96);
+  border: 1px solid rgba(255, 143, 143, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.money-toast.hidden {
+  display: none;
+}
+.money-toast.pop {
+  animation: money-toast-in 2.2s ease-out both;
+}
+.money-toast-amount {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ff8f8f;
+}
+.money-toast-line {
+  font-size: 13px;
+  opacity: 0.9;
+}
+.money-toast-label {
+  margin-right: 8px;
+  opacity: 0.75;
+}
+.money-toast-value.counting {
+  color: #ff8f8f;
+}
+@keyframes money-toast-in {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.92); }
+  10% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+  18% { transform: translate(-50%, 0) scale(1); }
+  82% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .money-toast.pop { animation: none; }
+}

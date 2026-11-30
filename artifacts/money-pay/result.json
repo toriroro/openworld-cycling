@@ -1,0 +1,175 @@
+{
+  "errors": [],
+  "portrait": {
+    "start": 1000,
+    "end": 580,
+    "log": [
+      {
+        "t": 0,
+        "shown": false,
+        "amount": "",
+        "value": ""
+      },
+      {
+        "t": 320,
+        "shown": true,
+        "amount": "−300 円",
+        "value": "859 円"
+      },
+      {
+        "t": 627,
+        "shown": true,
+        "amount": "−300 円",
+        "value": "721 円"
+      },
+      {
+        "t": 938,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "623 円"
+      },
+      {
+        "t": 1255,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "583 円"
+      },
+      {
+        "t": 1581,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 1910,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 2211,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 2528,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 2830,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 3146,
+        "shown": false,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 3454,
+        "shown": false,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 3662,
+        "shown": false,
+        "amount": "−420 円",
+        "value": "580 円"
+      }
+    ],
+    "played": null,
+    "toastShown": 2
+  },
+  "landscape": {
+    "start": 1000,
+    "end": 580,
+    "log": [
+      {
+        "t": 0,
+        "shown": false,
+        "amount": "",
+        "value": ""
+      },
+      {
+        "t": 314,
+        "shown": true,
+        "amount": "−300 円",
+        "value": "858 円"
+      },
+      {
+        "t": 616,
+        "shown": true,
+        "amount": "−300 円",
+        "value": "724 円"
+      },
+      {
+        "t": 930,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "626 円"
+      },
+      {
+        "t": 1233,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "584 円"
+      },
+      {
+        "t": 1565,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 1882,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 2199,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 2521,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 2853,
+        "shown": true,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 3169,
+        "shown": false,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 3498,
+        "shown": false,
+        "amount": "−420 円",
+        "value": "580 円"
+      },
+      {
+        "t": 3604,
+        "shown": false,
+        "amount": "−420 円",
+        "value": "580 円"
+      }
+    ],
+    "played": null,
+    "toastShown": 2
+  }
+}

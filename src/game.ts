@@ -3,6 +3,7 @@
 // 保存（モック仕様 7.3）: 現在地・総距離・獲得標高・走行時間・走った区間・スタンプ・設定・装いを platform の保存に残し、起動時は続きから始める。
 
 import { SoundSystem } from "./audio/sound.ts";
+import { MoneyToast } from "./ui/money-toast.ts";
 import type { MusicState } from "./audio/music.ts";
 import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
@@ -324,15 +325,21 @@ export class Game {
   private orderNo = 0;
   /** 所持金（経営していない時）・届けた数・期限に間に合った数（配達の草案 14 章。保存する） */
   private wallet = START_MONEY;
+  /** 払った時の見せ方（src/ui/money-toast.ts） */
+  readonly moneyToast = new MoneyToast();
   /** 所持金。経営している間は業者の資金（配達の草案 21.1 の 32） */
   get money(): number {
     const c = this.market ? ownCompany(this.market.state) : null;
     return c ? c.cash : this.wallet;
   }
   set money(v: number) {
-    // 払った時の音（店・自販機・買い物。受け取るお金は届けた音に入れてある）
-    if (this.loaded && v < this.money - 0.5) this.sound.play("coin");
     const c = this.market ? ownCompany(this.market.state) : null;
+    // 払った時の音と見せ方（店・自販機・整備・買い物。受け取るお金は届けた音と「届けた」の画面に入れてある）
+    const before = this.money;
+    if (this.loaded && v < before - 0.5) {
+      this.sound.play("coin");
+      this.moneyToast.spent(before - v, v, c ? "業者の資金" : "所持金");
+    }
     if (c) c.cash = Math.round(v);
     else this.wallet = v;
   }
