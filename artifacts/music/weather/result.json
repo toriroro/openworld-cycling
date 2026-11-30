@@ -1,0 +1,81 @@
+{
+  "errors": [],
+  "steps": [],
+  "weather": {
+    "clear": {
+      "envRain": 0,
+      "envSnow": 0,
+      "track": "machi",
+      "timbre": {
+        "cut": 7000,
+        "pad": 1,
+        "hat": 1,
+        "kick": 1,
+        "softLead": false,
+        "rain": 0,
+        "snow": 0,
+        "filter": 7000
+      },
+      "notes": {
+        "pad": 6,
+        "bass": 5,
+        "hat": 5,
+        "kick": 0,
+        "snare": 0,
+        "stab": 0,
+        "lead": 0,
+        "arp": 0
+      }
+    },
+    "rain": {
+      "envRain": 0.8,
+      "envSnow": 0,
+      "track": "machi",
+      "timbre": {
+        "cut": 2600,
+        "pad": 1.375,
+        "hat": 0.6,
+        "kick": 1,
+        "softLead": false,
+        "rain": 0.8,
+        "snow": 0,
+        "filter": 2672
+      },
+      "notes": {
+        "pad": 6,
+        "bass": 8,
+        "hat": 8,
+        "kick": 0,
+        "snare": 0,
+        "stab": 0,
+        "lead": 0,
+        "arp": 0
+      }
+    },
+    "snow": {
+      "envRain": 0,
+      "envSnow": 0.7,
+      "track": "machi",
+      "timbre": {
+        "cut": 1600,
+        "pad": 1.5625,
+        "hat": 0.4,
+        "kick": 0.65,
+        "softLead": true,
+        "rain": 0,
+        "snow": 0.7,
+        "filter": 1641
+      },
+      "notes": {
+        "pad": 9,
+        "bass": 9,
+        "hat": 9,
+        "kick": 0,
+        "snare": 0,
+        "stab": 0,
+        "lead": 0,
+        "arp": 0
+      }
+    }
+  }
+}

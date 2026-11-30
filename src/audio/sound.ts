@@ -421,7 +421,7 @@ export class SoundSystem {
       buses: { ...this.busVol },
       otherAudio: this.otherAudio,
       bgmGain: Math.round((this.buses.get("bgm")?.gain.value ?? 0) * 1000) / 1000,
-      music: this.music ? { scene: this.music.scene, track: this.music.track, tracks: this.music.tracks, switches: this.music.switches.slice(0, 8), notes: { ...this.music.notes } } : null,
+      music: this.music ? { scene: this.music.scene, track: this.music.track, timbre: this.music.timbre, tracks: this.music.tracks, switches: this.music.switches.slice(0, 8), notes: { ...this.music.notes } } : null,
       played: this.played.slice(),
     };
   }

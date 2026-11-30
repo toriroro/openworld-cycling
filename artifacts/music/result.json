@@ -1,0 +1,413 @@
+{
+  "errors": [],
+  "steps": [
+    {
+      "name": "注文を待つ",
+      "scene": "wait",
+      "track": "machi",
+      "gains": {
+        "machi": 1,
+        "isogi": 0,
+        "oodoori": 0
+      },
+      "layers": {
+        "pad": 3,
+        "bass": 4,
+        "hat": 4
+      },
+      "switched": null,
+      "bgmGain": 0.33
+    },
+    {
+      "name": "受注 → 受け取りへ",
+      "scene": "pickup",
+      "track": "isogi",
+      "gains": {
+        "machi": 0,
+        "isogi": 1,
+        "oodoori": 0
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 15,
+        "hat": 15,
+        "kick": 7
+      },
+      "switched": {
+        "from": "machi",
+        "to": "isogi",
+        "asked": 4.72,
+        "at": 5.297,
+        "offBeat": 0
+      },
+      "bgmGain": 0.33
+    },
+    {
+      "name": "受け取った事にする → 届け先へ",
+      "scene": "carry",
+      "track": "isogi",
+      "gains": {
+        "machi": 0,
+        "isogi": 1,
+        "oodoori": 0
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 15,
+        "hat": 15,
+        "kick": 8,
+        "snare": 4,
+        "stab": 21,
+        "lead": 8
+      },
+      "switched": null,
+      "bgmGain": 0.33
+    },
+    {
+      "name": "届けた事にする（注文を外す）→ 注文を待つ",
+      "scene": "wait",
+      "track": "machi",
+      "gains": {
+        "machi": 1,
+        "isogi": 0,
+        "oodoori": 0
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 7,
+        "hat": 7,
+        "stab": 3
+      },
+      "switched": {
+        "from": "isogi",
+        "to": "machi",
+        "asked": 12.781,
+        "at": 13.333,
+        "offBeat": 0
+      },
+      "bgmGain": 0.33
+    },
+    {
+      "name": "自分の車（中古の軽）に乗る",
+      "scene": "wait",
+      "track": "oodoori",
+      "gains": {
+        "machi": 0,
+        "isogi": 0,
+        "oodoori": 1
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 10,
+        "hat": 6,
+        "stab": 9
+      },
+      "switched": {
+        "from": "machi",
+        "to": "oodoori",
+        "asked": 16.821,
+        "at": 17.246,
+        "offBeat": 0
+      },
+      "bgmGain": 0.33
+    },
+    {
+      "name": "車で受注 → 受け取りへ",
+      "scene": "pickup",
+      "track": "oodoori",
+      "gains": {
+        "machi": 0,
+        "isogi": 0,
+        "oodoori": 1
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 10,
+        "hat": 7,
+        "kick": 5,
+        "stab": 9,
+        "lead": 6
+      },
+      "switched": null,
+      "bgmGain": 0.33
+    },
+    {
+      "name": "車で届け先へ",
+      "scene": "carry",
+      "track": "oodoori",
+      "gains": {
+        "machi": 0,
+        "isogi": 0,
+        "oodoori": 1
+      },
+      "layers": {
+        "pad": 3,
+        "bass": 10,
+        "hat": 7,
+        "kick": 5,
+        "snare": 3,
+        "stab": 12,
+        "lead": 5
+      },
+      "switched": null,
+      "bgmGain": 0.33
+    },
+    {
+      "name": "届けた事にする・車を降りる → 注文を待つ",
+      "scene": "wait",
+      "track": "machi",
+      "gains": {
+        "machi": 1,
+        "isogi": 0,
+        "oodoori": 0
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 7,
+        "hat": 6
+      },
+      "switched": {
+        "from": "oodoori",
+        "to": "machi",
+        "asked": 28.901,
+        "at": 29.246,
+        "offBeat": 0
+      },
+      "bgmGain": 0.33
+    },
+    {
+      "name": "開業した（個人。配達員 1 人）",
+      "scene": "wait",
+      "track": "machi",
+      "gains": {
+        "machi": 1,
+        "isogi": 0,
+        "oodoori": 0
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 6,
+        "hat": 6
+      },
+      "switched": null,
+      "bgmGain": 0.33
+    },
+    {
+      "name": "配達員 7 人（中堅）",
+      "scene": "wait",
+      "track": "oodoori",
+      "gains": {
+        "machi": 0,
+        "isogi": 0,
+        "oodoori": 1
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 10,
+        "hat": 7,
+        "kick": 1,
+        "snare": 1,
+        "stab": 9
+      },
+      "switched": {
+        "from": "machi",
+        "to": "oodoori",
+        "asked": 36.96,
+        "at": 37.724,
+        "offBeat": 0
+      },
+      "bgmGain": 0.33
+    },
+    {
+      "name": "中堅で受注 → 受け取りへ",
+      "scene": "pickup",
+      "track": "oodoori",
+      "gains": {
+        "machi": 0,
+        "isogi": 0,
+        "oodoori": 1
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 10,
+        "hat": 7,
+        "kick": 5,
+        "stab": 9,
+        "lead": 5
+      },
+      "switched": null,
+      "bgmGain": 0.33
+    },
+    {
+      "name": "中堅で届け先へ・期限が少ない",
+      "scene": "carry",
+      "track": "oodoori",
+      "gains": {
+        "machi": 0,
+        "isogi": 0,
+        "oodoori": 1
+      },
+      "layers": {
+        "pad": 3,
+        "bass": 10,
+        "hat": 7,
+        "kick": 5,
+        "snare": 4,
+        "stab": 12,
+        "lead": 6,
+        "arp": 27
+      },
+      "switched": null,
+      "bgmGain": 0.33
+    },
+    {
+      "name": "配達員 1 人（個人）に戻す・注文を外す",
+      "scene": "wait",
+      "track": "machi",
+      "gains": {
+        "machi": 1,
+        "isogi": 0,
+        "oodoori": 0
+      },
+      "layers": {
+        "pad": 6,
+        "bass": 6,
+        "hat": 6,
+        "arp": 1
+      },
+      "switched": {
+        "from": "oodoori",
+        "to": "machi",
+        "asked": 49.232,
+        "at": 49.724,
+        "offBeat": 0
+      },
+      "bgmGain": 0.33
+    }
+  ],
+  "bgmOff": 0,
+  "bgmBack": 0.33,
+  "otherAudio": 0.001,
+  "otherAudioOff": 0.328,
+  "allSwitches": [
+    {
+      "from": "oodoori",
+      "to": "machi",
+      "asked": 49.232,
+      "at": 49.724,
+      "offBeat": 0
+    },
+    {
+      "from": "machi",
+      "to": "oodoori",
+      "asked": 36.96,
+      "at": 37.724,
+      "offBeat": 0
+    },
+    {
+      "from": "oodoori",
+      "to": "machi",
+      "asked": 28.901,
+      "at": 29.246,
+      "offBeat": 0
+    },
+    {
+      "from": "machi",
+      "to": "oodoori",
+      "asked": 16.821,
+      "at": 17.246,
+      "offBeat": 0
+    },
+    {
+      "from": "isogi",
+      "to": "machi",
+      "asked": 12.781,
+      "at": 13.333,
+      "offBeat": 0
+    },
+    {
+      "from": "machi",
+      "to": "isogi",
+      "asked": 4.72,
+      "at": 5.297,
+      "offBeat": 0
+    }
+  ],
+  "weather": {
+    "clear": {
+      "envRain": 0,
+      "envSnow": 0,
+      "track": "machi",
+      "timbre": {
+        "cut": 7000,
+        "pad": 1,
+        "hat": 1,
+        "kick": 1,
+        "softLead": false,
+        "rain": 0,
+        "snow": 0,
+        "filter": 7000
+      },
+      "notes": {
+        "pad": 9,
+        "bass": 10,
+        "hat": 10,
+        "kick": 0,
+        "snare": 0,
+        "stab": 0,
+        "lead": 0,
+        "arp": 0
+      }
+    },
+    "rain": {
+      "envRain": 0.8,
+      "envSnow": 0,
+      "track": "machi",
+      "timbre": {
+        "cut": 3200,
+        "pad": 1.35,
+        "hat": 0.6799999999999999,
+        "kick": 1,
+        "softLead": false,
+        "rain": 0.8,
+        "snow": 0,
+        "filter": 3225
+      },
+      "notes": {
+        "pad": 9,
+        "bass": 10,
+        "hat": 10,
+        "kick": 0,
+        "snare": 0,
+        "stab": 0,
+        "lead": 0,
+        "arp": 0
+      }
+    },
+    "snow": {
+      "envRain": 0,
+      "envSnow": 0.7,
+      "track": "machi",
+      "timbre": {
+        "cut": 3200,
+        "pad": 1.46875,
+        "hat": 0.5800000000000001,
+        "kick": 0.755,
+        "softLead": true,
+        "rain": 0,
+        "snow": 0.7,
+        "filter": 3224
+      },
+      "notes": {
+        "pad": 9,
+        "bass": 10,
+        "hat": 10,
+        "kick": 0,
+        "snare": 0,
+        "stab": 0,
+        "lead": 0,
+        "arp": 0
+      }
+    }
+  }
+}

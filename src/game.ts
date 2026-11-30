@@ -810,10 +810,12 @@ export class Game {
     if (this.paused || this.stop || this.settingsPanel.isOpen || document.hidden) return { scene: "quiet", urgent: false, night, dim };
     if (this.mode === "cycling" || !this.appOn) return { scene: "cycling", urgent: false, night, dim };
     const d = this.delivery;
-    if (!d) return { scene: "wait", urgent: false, night, dim };
-    if (d.phase === "pickup") return { scene: "pickup", urgent: false, night, dim };
+    const own = this.market?.own();
+    const big = !!this.driving || (!!own && kindOf(own.staff) !== "solo"); // 車・中堅以上は「大通り」（App Store の草案 7.10）
+    if (!d) return { scene: "wait", urgent: false, night, dim, big };
+    if (d.phase === "pickup") return { scene: "pickup", urgent: false, night, dim, big };
     const left = this.ride ? d.remaining(this.ride.time) : d.order.limit;
-    return { scene: "carry", urgent: left < Math.min(120, d.order.limit * 0.25), night, dim };
+    return { scene: "carry", urgent: left < Math.min(120, d.order.limit * 0.25), night, dim, big };
   }
 
   /** 設定に BGM・効果音・環境音の音量とボタンの音を足す（App Store の草案 3.4） */
@@ -4268,7 +4270,7 @@ export class Game {
     }
     // 眺めている間の立ち寄り（冒険の距離が尽きて止まった所など）は、20 秒見せてから出発する（冒険の草案 4.1）
     if (this.watching && this.stop && !this.paused && t - this.stop.t0 > WATCH_STOP_MS) this.depart();
-    this.sound.setMusic(this.musicState());
+    this.sound.setMusic({ ...this.musicState(), rain: Math.round(this.view.env.rain * 10) / 10, snow: Math.round(this.view.env.snow * 10) / 10 }); // 雨・雪の音色（App Store の草案 7.11）
     this.sound.update({
       speed: this.ride?.speed ?? 0,
       surface: this.ride?.road?.surface ?? "paved",
