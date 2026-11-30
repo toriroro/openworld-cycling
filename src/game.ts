@@ -4234,6 +4234,7 @@ export class Game {
       surface: this.ride?.road?.surface ?? "paved",
       riding: !!this.ride && !this.paused && !this.stop && !document.hidden,
       traffic: this.paused || document.hidden ? 0 : this.trafficLoudness(),
+      rain: document.hidden ? 0 : this.view.env.rain,
     });
     const ride = this.ride;
     this.manual.pedal = this.input.pedal;
@@ -4251,7 +4252,6 @@ export class Game {
       this.acc += dt * this.timeScale;
       let n = 0;
       const maxSteps = 24 * this.timeScale;
-      rain: document.hidden ? 0 : this.view.env.rain,
       while (this.acc >= DT && n < maxSteps) {
         // 脚と体力（配達の草案 14.2）: 手動では出せる出力を抑え、トレーナーでは減るだけ。眺める乗り方では使わない
         // 体力とペースの補助は配達の自転車だけ。サイクリングは補助なしの出力で走る（配達の草案 28 章）。車は体力を使わない（33 章）
