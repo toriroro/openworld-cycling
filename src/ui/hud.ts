@@ -70,7 +70,7 @@ export interface Settings {
   quality: Quality;
   clock: "world" | "fixed";
   hour: number;
-  weather: "world" | "clear" | "cloudy" | "fog";
+  weather: "world" | "clear" | "cloudy" | "fog" | "rain" | "snow";
   camera: CameraMode;
 }
 
@@ -342,6 +342,8 @@ export class Hud {
         ["clear", "晴れに固定"],
         ["cloudy", "曇りに固定"],
         ["fog", "霧に固定"],
+        ["rain", "雨に固定"],
+        ["snow", "雪に固定"],
       ],
       settings.weather,
     );

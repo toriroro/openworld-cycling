@@ -4,6 +4,8 @@ import * as THREE from "three";
 import { Sky } from "three/addons/objects/Sky.js";
 import { fieldSeed, fieldShader } from "./farm/fields.ts";
 import { SkyDome } from "./sky-dome.ts";
+import { weatherSurface } from "./weather-surface.ts";
+import { Precipitation } from "./precipitation.ts";
 
 export interface SunState {
   dir: THREE.Vector3;
@@ -24,6 +26,9 @@ const C_FOG_LOW = new THREE.Color("#d9b998");
 const C_FOG_NIGHT = new THREE.Color("#25324a");
 const C_FOG_OVERCAST = new THREE.Color("#a9b0b6");
 const C_FOG_MIST = new THREE.Color("#c4c9cc");
+/** 雨・雪の時の霞（雨は暗い灰、雪は明るい灰） */
+const C_FOG_RAIN = new THREE.Color("#8d969e");
+const C_FOG_SNOW = new THREE.Color("#c9cfd6");
 const C_HEMI_DAY = new THREE.Color("#bcd4ee");
 const C_HEMI_OVERCAST = new THREE.Color("#c3c7cb");
 const C_HEMI_NIGHT = new THREE.Color("#6a7aa6");
@@ -67,6 +72,8 @@ const DOME_WIND_PERIOD = 4 * 3600 * 1000;
 export class Environment {
   readonly sky: Sky;
   readonly dome = new SkyDome();
+  /** 降る雨・雪の粒 */
+  readonly precip = new Precipitation();
   readonly sun = new THREE.DirectionalLight("#ffffff", 3);
   readonly hemi = new THREE.HemisphereLight("#bcd4ee", "#5b5a44", 1.1);
   readonly water: THREE.Mesh;
@@ -81,8 +88,16 @@ export class Environment {
   /** いま描いている雲の量と霧の濃さ（目標へゆっくり近づける） */
   cloud = 0.3;
   mist = 0;
+  /** いま降っている雨・雪の量 0〜1（目標へゆっくり近づける） */
+  rain = 0;
+  snow = 0;
+  /** 路面の濡れと積雪 0〜1。降り始めてから少しずつ増え、止んでからゆっくり引く */
+  wet = 0;
+  snowCover = 0;
   private targetCloud = 0.3;
   private targetMist = 0;
+  private targetRain = 0;
+  private targetSnow = 0;
   private shadows = true;
   private target = new THREE.Object3D();
   private fogBaseFar = 24000;
@@ -99,7 +114,7 @@ export class Environment {
     u.rayleigh.value = 1.4;
     u.mieCoefficient.value = 0.004;
     u.mieDirectionalG.value = 0.8;
-    scene.add(this.sky, this.dome.mesh);
+    scene.add(this.sky, this.dome.mesh, this.precip.group);
     this.fog = new THREE.Fog(C_FOG_DAY.clone(), 1500, 24000);
     scene.fog = this.fog;
     this.sun.target = this.target;
@@ -133,6 +148,13 @@ export class Environment {
 
   setQuality(light: boolean) {
     this.dome.setQuality(light);
+    this.precip.setQuality(light);
+  }
+
+  /** 描く前に: 雨・雪の粒をカメラのまわりに置く。heightPx は描画の高さ（画素） */
+  updatePrecip(camera: THREE.PerspectiveCamera, heightPx: number) {
+    const px = heightPx / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
+    this.precip.update(camera.position, performance.now() / 1000, this.rain, this.snow, this.light, px);
   }
 
   setFar(far: number) {
@@ -151,13 +173,20 @@ export class Environment {
     this.apply();
   }
 
-  /** 天候の目標。snap なら すぐに切り替える（場所を移した時、設定を変えた時） */
-  setWeather(cloud: number, mist: number, snap = false) {
+  /** 天候の目標。snap なら すぐに切り替える（場所を移した時、設定を変えた時）。rain・snow は降る量 0〜1 */
+  setWeather(cloud: number, mist: number, snap = false, rain = 0, snow = 0) {
     this.targetCloud = cloud;
     this.targetMist = mist;
+    this.targetRain = rain;
+    this.targetSnow = snow;
     if (snap) {
       this.cloud = cloud;
       this.mist = mist;
+      this.rain = rain;
+      this.snow = snow;
+      // 降っている所へ移った時は、もう濡れて・積もっている
+      this.wet = Math.min(1, rain * 1.5);
+      this.snowCover = Math.min(1, snow * 1.5);
       this.apply();
     }
   }
@@ -168,14 +197,25 @@ export class Environment {
     this.dome.material.uniforms.uWind.value.set(-DOME_WIND_X * r, -DOME_WIND_Z * r);
   }
 
-  /** 毎フレーム: 天候を目標へ近づける（およそ 20 秒で切り替わる） */
+  /** 毎フレーム: 天候を目標へ近づける（およそ 20 秒で切り替わる）。濡れ・積雪は 1〜3 分かけて変わる */
   step(dt: number) {
     const dc = this.targetCloud - this.cloud;
     const dm = this.targetMist - this.mist;
-    if (Math.abs(dc) < 1e-4 && Math.abs(dm) < 1e-4) return;
+    const dr = this.targetRain - this.rain;
+    const ds = this.targetSnow - this.snow;
+    const wetTo = Math.min(1, this.rain * 1.5);
+    const coverTo = Math.min(1, this.snow * 1.5);
+    const dw = wetTo - this.wet;
+    const dv = coverTo - this.snowCover;
+    if (Math.abs(dc) < 1e-4 && Math.abs(dm) < 1e-4 && Math.abs(dr) < 1e-4 && Math.abs(ds) < 1e-4 && Math.abs(dw) < 1e-4 && Math.abs(dv) < 1e-4) return;
     const k = 1 - Math.exp(-dt / 7);
     this.cloud += dc * k;
     this.mist += dm * k;
+    this.rain += dr * k;
+    this.snow += ds * k;
+    // 濡れは 1 分ほどで増え 3 分ほどで乾く。雪は 2 分ほどで積もり 5 分ほどで消える
+    this.wet += dw * (1 - Math.exp(-dt / (dw > 0 ? 20 : 60)));
+    this.snowCover += dv * (1 - Math.exp(-dt / (dv > 0 ? 40 : 100)));
     this.apply();
   }
 
@@ -188,7 +228,8 @@ export class Environment {
     const oc = smooth(this.cloud, 0.55, 0.95);
     const mist = this.mist;
     // 日差しを遮る量
-    const dim = Math.max(oc, mist * 0.9);
+    const fall = Math.max(this.rain, this.snow);
+    const dim = Math.max(oc, mist * 0.9, fall * 0.85);
     this.daylight = day;
     this.light = UNLIT_NIGHT + (1 - UNLIT_NIGHT) * day * (1 - 0.3 * dim);
     this.exposure = 1 + NIGHT_EXPOSURE * (1 - day);
@@ -219,15 +260,21 @@ export class Environment {
     const fc = this.fog.color.copy(C_FOG_NIGHT).lerp(C_FOG_DAY, day).lerp(C_FOG_LOW, low * day * 0.7 * (1 - dim));
     fc.lerp(this.tmp.copy(C_FOG_OVERCAST).multiplyScalar(OVERCAST_NIGHT + (1 - OVERCAST_NIGHT) * day), oc * 0.85);
     fc.lerp(this.tmp.copy(C_FOG_MIST).multiplyScalar(MIST_NIGHT + (1 - MIST_NIGHT) * day), mist);
+    fc.lerp(this.tmp.copy(C_FOG_RAIN).multiplyScalar(OVERCAST_NIGHT + (1 - OVERCAST_NIGHT) * day), this.rain * 0.7);
+    fc.lerp(this.tmp.copy(C_FOG_SNOW).multiplyScalar(MIST_NIGHT + (1 - MIST_NIGHT) * day), this.snow * 0.7);
     this.scene.background = fc;
     const baseFar = this.fogBaseFar * (1 - 0.4 * oc);
-    this.fog.far = Math.exp(lerp(Math.log(baseFar), Math.log(650), mist));
-    this.fog.near = lerp(Math.min(1500, this.fogBaseFar * 0.08) * (1 - 0.5 * oc), 15, mist);
+    // 雨・雪は見通しを縮める（霧の濃さに直して、雨は 0.55、雪は 0.7 まで）
+    const haze = Math.max(mist, this.rain * 0.55, this.snow * 0.7);
+    this.fog.far = Math.exp(lerp(Math.log(baseFar), Math.log(650), haze));
+    this.fog.near = lerp(Math.min(1500, this.fogBaseFar * 0.08) * (1 - 0.5 * oc), 15, haze);
+    weatherSurface.uWet.value = this.wet;
+    weatherSurface.uSnow.value = this.snowCover;
 
     // 雲と星
     const du = this.dome.material.uniforms;
     du.uCover.value = this.cloud;
-    du.uVeil.value = smooth(mist, 0.25, 0.9);
+    du.uVeil.value = smooth(Math.max(mist, fall * 0.6), 0.25, 0.9);
     du.uNight.value = night;
     du.uSunDir.value.copy(dir);
     // 日が高い時の雲は白に寄せる（日の色のままだと茶色く見える）
@@ -239,7 +286,7 @@ export class Environment {
       .lerp(this.tmp.copy(C_FOG_OVERCAST).lerp(C_HEMI_DAY, 0.6 * (1 - oc)).multiplyScalar(0.55 * (0.08 + 0.92 * day)), 0.5);
     (du.uFog.value as THREE.Color).copy(fc);
     // 霧の時は地平線のあたりを霞の色で埋める（霧に沈んだ遠くの山と空の境目を消す）
-    du.uHorizon.value = Math.max(0.55 + 0.45 * oc, smooth(mist, 0.1, 0.6));
+    du.uHorizon.value = Math.max(0.55 + 0.45 * oc, smooth(haze, 0.1, 0.6));
   }
 
   /** カメラ（描画座標）に合わせて空・光・海を動かす。worldX, worldZ はカメラの世界座標 */

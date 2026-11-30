@@ -7,6 +7,7 @@
 // - 2026-11-14: 近くを通る車の音（低めの雑音の大きさと高さを、近さと速さで変える）
 // - 2026-11-30: BGM（music.ts）と効果音（受注・受け取り・届けた・お金・段・チェックポイント・衝突・ボタン。App Store の草案 3.3・3.4）。
 //   系統（BGM・効果音・環境音）ごとに音量を持つ（設定で別々に変える）
+// - 2026-11-30: 雨の音（さあっという雑音と、粒の当たるまばらな音）。降る量で大きさを変える。雪は音を足さない
 
 import { Music, type MusicState } from "./music.ts";
 import { platform } from "../platform/index.ts";
@@ -32,6 +33,8 @@ export interface SoundState {
   riding: boolean;
   /** 近くを通る車の音の大きさ 0〜1 */
   traffic?: number;
+  /** 雨の量 0〜1 */
+  rain?: number;
 }
 
 /** 雑音の素材（ブラウン雑音に近い、ゆっくり変わる雑音） */
@@ -68,6 +71,8 @@ export class SoundSystem {
   /** 系統ごとの出口（env・sfx・bgm） */
   private buses = new Map<string, GainNode>();
   private wind: { gain: GainNode; filter: BiquadFilterNode } | null = null;
+  private rainHiss: { gain: GainNode; filter: BiquadFilterNode } | null = null;
+  private rainPatter: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private paved: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private gravel: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private cars: { gain: GainNode; filter: BiquadFilterNode } | null = null;
@@ -171,6 +176,9 @@ export class SoundSystem {
     this.gravel = loop(gravelBuffer(ctx, 2), "lowpass", 1400, 0.5);
     // 車: タイヤと風を切る音（低めの雑音）。近く・速いほど大きく高く
     this.cars = loop(noiseBuffer(ctx, 3, 0.8, 2), "lowpass", 500, 0.6);
+    // 雨: さあっという音（中高域の雑音）と、粒の当たる音（まばらなはじける音の高域）
+    this.rainHiss = loop(noiseBuffer(ctx, 3, 0.35, 1.2), "bandpass", 1800, 0.4);
+    this.rainPatter = loop(gravelBuffer(ctx, 3), "highpass", 2500, 0.5);
   }
 
   setVolume(volume: number, muted: boolean) {
@@ -226,6 +234,11 @@ export class SoundSystem {
       const k = Math.max(0, Math.min(1, s.traffic ?? 0));
       this.cars.gain.gain.setTargetAtTime(0.05 * k, now, 0.15);
       this.cars.filter.frequency.setTargetAtTime(300 + 700 * k, now, 0.2);
+    }
+    if (this.rainHiss && this.rainPatter) {
+      const r = Math.max(0, Math.min(1, s.rain ?? 0));
+      this.rainHiss.gain.gain.setTargetAtTime(0.045 * r, now, 0.5);
+      this.rainPatter.gain.gain.setTargetAtTime(0.03 * r, now, 0.5);
     }
   }
 
@@ -408,7 +421,7 @@ export class SoundSystem {
       buses: { ...this.busVol },
       otherAudio: this.otherAudio,
       bgmGain: Math.round((this.buses.get("bgm")?.gain.value ?? 0) * 1000) / 1000,
-      music: this.music ? { scene: this.music.scene, notes: { ...this.music.notes } } : null,
+      music: this.music ? { scene: this.music.scene, track: this.music.track, tracks: this.music.tracks, switches: this.music.switches.slice(0, 8), notes: { ...this.music.notes } } : null,
       played: this.played.slice(),
     };
   }

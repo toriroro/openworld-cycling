@@ -1,7 +1,7 @@
 // 夜の明るさの確認。島の同じ所・同じ時刻を、スマホの見える大きさ（縦 402×680、横 874×342＋左右 61px）で撮る。
 // 開発サーバーが動いている前提（MAP_BASE、既定 5183）。
 //   OUT=artifacts/night/before node scripts/night-shots.mjs
-// 組: 時刻（21・2・18・5・17・19 時、晴れ）、18 時の曇り、21 時の曇り・霧、21 時の画質「軽量」。
+// 組: 時刻（21・2・18・5・17・19 時、晴れ）、18 時の曇り、雨・雪（12・18・21 時）、21 時の曇り・霧、21 時の画質「軽量」。
 // 視点は 2 つ（eye: 自転車の後ろの少し上、high: 斜め上 40m）。画面の部品は隠す。
 // 出力: <OUT>/<組>-<視点>-<縦|横>.png と、画面の真ん中の帯の平均の明るさ（0〜255）を result.json に。
 
@@ -26,6 +26,13 @@ const CASES = [
   { name: "21h-cloudy", time: 21, weather: "cloudy" },
   { name: "21h-fog", time: 21, weather: "fog" },
   { name: "21h-light", time: 21, weather: "clear", quality: "light" },
+  // 雨・雪（2026-11-30）
+  { name: "12h-rain", time: 12, weather: "rain" },
+  { name: "12h-snow", time: 12, weather: "snow" },
+  { name: "18h-rain", time: 18, weather: "rain" },
+  { name: "21h-rain", time: 21, weather: "rain" },
+  { name: "21h-snow", time: 21, weather: "snow" },
+  { name: "21h-snow-light", time: 21, weather: "snow", quality: "light" },
 ].filter((c) => !process.env.ONLY || process.env.ONLY.split(",").includes(c.name));
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });

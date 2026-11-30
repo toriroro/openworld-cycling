@@ -79,7 +79,7 @@ import { junctionCorners, junctionShape } from "./sim/junction-shape.ts";
 import { hash } from "./shared/world/hash.ts";
 import type { PlayMode } from "./world-choice.ts";
 import { autoItem, bikeShopFront, type FoodKind, isFood, type RestItem, restBlock, REST_MENU, type RestStop, restStopAt, restStopsNear, REST_STOP_RANGE } from "./shared/rest-stops.ts";
-import { type ExitPath, exitPath, exitPoint, MOUNT_S, SHOP_OUT_AHEAD } from "./sim/shop-exit.ts";
+import { DOOR_OUT, type ExitPath, exitPath, exitPoint, MOUNT_S, SHOP_OUT_AHEAD } from "./sim/shop-exit.ts";
 import { type CardEntry, fmtSeconds, RestCard } from "./ui/rest-card.ts";
 import { MyPage, type MyPageInfo } from "./ui/my-page.ts";
 import type { PhoneInfo } from "./ui/order-phone.ts";
@@ -3503,7 +3503,8 @@ export class Game {
     }
     const f = bikeShopFront(so.st);
     const out = { dx: -so.st.fx, dz: -so.st.fz };
-    let at = { x: f.door.x, z: f.door.z, dx: out.dx, dz: out.dz };
+    const door = { x: f.door.x + out.dx * DOOR_OUT, z: f.door.z + out.dz * DOOR_OUT };
+    let at = { x: door.x, z: door.z, dx: out.dx, dz: out.dz };
     let riding = false;
     if (so.phase !== "wait") {
       // 歩き始めに、走り出す所を店の前の道（出入り口の少し先）の、店の側の車線へ移す（止まった所は店から 14m 離れていたり、
@@ -3517,7 +3518,7 @@ export class Game {
         ride.speed = 0;
         pose = ride.pose();
       }
-      so.path = exitPath({ ...f.door, fx: out.dx, fz: out.dz }, pose);
+      so.path = exitPath({ ...door, fx: out.dx, fz: out.dz }, pose);
       so.t += dt;
       const u = Math.min(1, so.t / Math.max(0.01, so.path.seconds));
       // 歩き始めと終わりだけ緩める（速さの山は平均の 1.15 倍）
@@ -3537,7 +3538,7 @@ export class Game {
       this.smoothEye = { ...eye };
       return null;
     }
-    return { eye, target, at: { ...at, y: riding ? pose.y : this.view.surfaceHeight(at.x, at.z) }, walked: so.walked, riding };
+    return { eye, target, at: { ...at, y: riding ? pose.y : this.view.groundHeight(at.x, at.z) }, walked: so.walked, riding };
   }
 
   /** 自転車店で整備を頼む: 払って直し、かかった時間を持っている注文の経った時間に足す */
@@ -4375,7 +4376,7 @@ export class Game {
       this.view.realPoles?.setLights(lights);
       this.player.group.visible = !!pose && !this.driving;
       if (pose && this.driving) this.playerCar.update(pose.x - this.view.originX, pose.y, pose.z - this.view.originZ, pose.dx, pose.dz, pose.grade);
-      if (shop && !shop.riding) this.player.walk(this.paused ? 0 : dt, shop.at.x - this.view.originX, shop.at.y, shop.at.z - this.view.originZ, shop.at.dx, shop.at.dz, shop.walked);
+      if (shop && !shop.riding) this.player.walk(this.paused ? 0 : dt, shop.at.x - this.view.originX, shop.at.y, shop.at.z - this.view.originZ, shop.at.dx, shop.at.dz, shop.walked, (x, z) => this.view.groundHeight(x + this.view.originX, z + this.view.originZ));
       else if (pose && ride && !this.driving) {
         this.player.cadenceOverride = ride.power === this.trainer.power ? this.trainer.cadenceRpm : null;
         this.player.update(

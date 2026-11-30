@@ -8,6 +8,7 @@ import { Rider } from "./rider.ts";
 import { ankling, FIT, type Lod, RoadBike } from "./road-bike.ts";
 import { Cargo, type CargoLook } from "./cargo.ts";
 import { v3 } from "./shapes.ts";
+import { wheelBottom } from "../../sim/shop-exit.ts";
 
 export interface CyclistPose {
   /** クランクの角度（左が前で 0） */
@@ -79,6 +80,8 @@ export class CyclistModel {
   private lookTime = Infinity;
   /** 次に自分から後方を見るまでの秒数 */
   private nextLook = 30 + Math.random() * 40;
+  /** 押して歩く時の腰の高さの、地面による上げ下げ（walk。歩いていない時は NaN） */
+  private walkHip = NaN;
 
   constructor(outfit: Outfit, lod: Lod) {
     this.group.name = "cyclist";
@@ -194,6 +197,10 @@ export class CyclistModel {
     this.group.position.set(x, y, z);
     this.group.rotation.set(0, 0, 0);
     this.group.rotateY(yaw);
+    // 押して歩いた時の車体の上げ下げを戻す（walk）
+    this.bike.group.position.set(0, 0, 0);
+    this.bike.group.rotation.set(0, 0, 0);
+    this.walkHip = NaN;
     this.group.rotateX(-Math.atan(grade));
     // 一時の傾き（「横」）: すぐ傾いて、残りの時間で戻る。ハンドルは減りながら 3 回振れる
     let nLean = 0;
@@ -223,9 +230,11 @@ export class CyclistModel {
 
   /**
    * 降りて自転車を押して歩く（自転車店から道へ出る。配達の草案 40 章）。位置・向きは update と同じ形。walked は歩いた道のり (m)。
-   * 人は自転車の左に立ち、左手を左のブラケット、右手をハンドルの中ほどに置いて、上体を少し前へ倒す。車体は傾けない
+   * 人は自転車の左に立ち、左手を左のブラケット、右手をハンドルの中ほどに置いて、上体を少し前へ倒す。車体は左右に傾けない。
+   * ground（描画座標の x, z → 地面の高さ）があれば、前後の車輪をそれぞれの下の地面（縁石の角を含む）に載せて車体を前後に傾け、
+   * 足もそれぞれの下の地面に置く。無ければ y の平らな地面
    */
-  walk(dt: number, x: number, y: number, z: number, dx: number, dz: number, walked: number) {
+  walk(dt: number, x: number, y: number, z: number, dx: number, dz: number, walked: number, ground?: (x: number, z: number) => number) {
     this.clock += dt;
     this.trail = [];
     this.yaw = Math.atan2(dx, dz);
@@ -237,21 +246,46 @@ export class CyclistModel {
     this.group.position.set(x, y, z);
     this.group.rotation.set(0, this.yaw, 0);
     this.bike.update(walked, 0, 1.2, this.phase);
-    // 一歩 0.6m。左右の足は半周ずらす。前へ出す足を少し上げる
+    // 体の中の点 (lx 左, lz 前) の下の地面の高さ（y からの差）
+    const below = (lx: number, lz: number) => (ground ? ground(x + lx * dz + lz * dx, z - lx * dx + lz * dz) - y : 0);
+    // 前後の車輪: 接地点の前後の地面から車輪の下の高さを出し、後輪の軸を中心に前を上げ下げする
+    const R = FIT.wheelR;
+    const rz = FIT.rearAxle.z;
+    const L = FIT.frontAxle.z - rz;
+    const rear = wheelBottom((s) => below(0, rz + s), R) + R;
+    const front = wheelBottom((s) => below(0, FIT.frontAxle.z + s), R) + R;
+    const sp = Math.max(-0.5, Math.min(0.5, (front - rear) / L));
+    const cp = Math.sqrt(1 - sp * sp);
+    const bg = this.bike.group;
+    bg.rotation.set(-Math.asin(sp), 0, 0);
+    // 後輪の軸（車体の中で (0, R, rz)）が高さ rear に来るように
+    bg.position.set(0, rear - (R * cp + rz * sp), 0);
+    bg.updateMatrix();
+    // 一歩 0.6m。左右の足は半周ずらす。前へ出す足を少し上げる（上げている足は少し先の地面も見て、縁石に当てない）
     const STEP = 0.6;
     const g = (walked / STEP) * Math.PI;
     const h = this.rider.standHeights;
     const HX = 0.4;
     const HZ = 0.22;
-    const foot = (side: 1 | -1) => {
+    const feet = ([1, -1] as const).map((side) => {
       const a = g + (side < 0 ? Math.PI : 0);
-      return v3(HX + side * 0.1, h.ankle + 0.012 + 0.06 * Math.max(0, Math.cos(a)), HZ + 0.24 * Math.sin(a));
-    };
-    const hip = v3(HX, h.pelvis - 0.04 + 0.012 * Math.abs(Math.cos(g)), HZ);
+      const fz = HZ + 0.24 * Math.sin(a);
+      const lift = Math.max(0, Math.cos(a));
+      const under = lift > 0 ? Math.max(below(HX + side * 0.1, fz), below(HX + side * 0.1, fz + 0.15)) : below(HX + side * 0.1, fz);
+      return { x: HX + side * 0.1, fz, lift, under };
+    });
+    // 腰は低い方の足の地面から、段差の 1/4 だけ上（高い方の脚を曲げ、低い方の脚が届くように）。急に変わらないよう寄せる
+    const lo = Math.min(feet[0].under, feet[1].under);
+    const hipTo = lo + 0.25 * Math.abs(feet[0].under - feet[1].under);
+    this.walkHip = Number.isNaN(this.walkHip) || dt <= 0 ? hipTo : this.walkHip + (hipTo - this.walkHip) * Math.min(1, dt * 12);
+    const ankles = feet.map((f) => v3(f.x, f.under + h.ankle + 0.012 + 0.06 * f.lift, f.fz)) as [THREE.Vector3, THREE.Vector3];
+    const hip = v3(HX, this.walkHip + h.pelvis - 0.04 + 0.012 * Math.abs(Math.cos(g)), HZ);
     const left = this.bike.hoodPoint(1);
     const mid = left.clone().lerp(this.bike.hoodPoint(-1), 0.4);
+    left.applyMatrix4(bg.matrix);
+    mid.applyMatrix4(bg.matrix);
     this.rider.update({
-      pedals: [this.bike.pedalPoint(1, this.phase), this.bike.pedalPoint(-1, this.phase)],
+      pedals: [this.bike.pedalPoint(1, this.phase).applyMatrix4(bg.matrix), this.bike.pedalPoint(-1, this.phase).applyMatrix4(bg.matrix)],
       hands: [left, mid],
       saddle: FIT.saddle,
       effort: 0,
@@ -261,7 +295,7 @@ export class CyclistModel {
       ankles: [0, 0],
       headYaw: 0,
       look: 0,
-      stand: { hip, lean: 0.32, ankles: [foot(1), foot(-1)] },
+      stand: { hip, lean: 0.32, ankles },
     });
     this.can.visible = false;
     this.cargo.placeBag(this.rider.chest, this.rider.chestQ, false);

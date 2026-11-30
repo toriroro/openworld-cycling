@@ -37,7 +37,7 @@ export interface SaveSettings {
   clock: "world" | "fixed";
   hour: number;
   /** 天候: 世界の天候 / 画面だけ固定 */
-  weather: "world" | "clear" | "cloudy" | "fog";
+  weather: "world" | "clear" | "cloudy" | "fog" | "rain" | "snow";
   /** 交通量: なし / 少ない / 標準 */
   traffic: "off" | "few" | "normal";
   camera: string;
@@ -234,7 +234,7 @@ export function sanitizeSettings(value: unknown): SaveSettings {
     quality: s.quality === "standard" || s.quality === "light" ? s.quality : null,
     clock: s.clock === "fixed" ? "fixed" : "world",
     hour: num(s.hour, d.hour, 0, 24),
-    weather: s.weather === "clear" || s.weather === "cloudy" || s.weather === "fog" ? s.weather : "world",
+    weather: s.weather === "clear" || s.weather === "cloudy" || s.weather === "fog" || s.weather === "rain" || s.weather === "snow" ? s.weather : "world",
     traffic: s.traffic === "off" || s.traffic === "few" ? s.traffic : "normal",
     camera: str(s.camera, d.camera, 20),
     volume: num(s.volume, d.volume, 0, 1),

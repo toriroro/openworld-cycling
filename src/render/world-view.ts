@@ -6,6 +6,7 @@ import { Terrain, type TerrainLike } from "../shared/world/terrain.ts";
 import { generatedWorld, type WorldChoice } from "../world-choice.ts";
 import type { RoadClient } from "../workers/road-client.ts";
 import { Environment, loadTexture, terrainMaterial } from "./environment.ts";
+import { applyWeatherSurface } from "./weather-surface.ts";
 import { createGravelTexture } from "./gravel-texture.ts";
 import { RoadMeshes } from "./road-meshes.ts";
 import { RANGES_LIGHT, RANGES_STANDARD, TerrainStreamer } from "./terrain-streamer.ts";
@@ -85,6 +86,8 @@ export class WorldView {
   readonly cutWalls = new CutWallView();
   private pruneT = 0;
   quality: Quality = "standard";
+  private weatherT = 0;
+  private tmpSize = new THREE.Vector2();
   /** 描画の原点（世界座標、REBASE_UNIT の倍数） */
   originX = 0;
   originZ = 0;
@@ -148,6 +151,8 @@ export class WorldView {
     patch.polygonOffsetUnits = -4;
     this.materials.push(terrainMat, paved, gravel, structure, patch, lamp);
 
+    // 道は車が通るので雪が薄く積もる（weather-surface.ts）
+    for (const m of [paved, gravel, structure, patch]) m.userData.weatherSnow = 0.45;
     this.terrain = new TerrainStreamer(seed, terrainMat, roads, world);
     this.roadMeshes = new RoadMeshes(roads, this.heights, { paved, gravel, structure, patch, lamp });
     this.vegetation = new Vegetation(this.terrain);
@@ -317,6 +322,12 @@ export class WorldView {
     this.districts.setDaylight(this.env.light);
     this.env.follow(this.camera.position, eye.x, eye.z);
     this.renderer.toneMappingExposure = this.env.exposure;
+    this.env.updatePrecip(this.camera, this.renderer.getDrawingBufferSize(this.tmpSize).y);
+    if (now - this.weatherT > 1000) {
+      this.weatherT = now;
+      // 地面・道・建物に、濡れと積雪の式を足す（人・車・木には足さない）
+      for (const g of [this.terrain.group, this.roadMeshes.group, this.buildings.group, this.districts.group, this.restStops.group, this.cutWalls.group, this.realBuildings?.group, this.realStreets?.group, this.landmarks?.group, this.beachProps?.group]) if (g) applyWeatherSurface(g);
+    }
     beforeRender?.();
     this.renderer.render(this.scene, this.camera);
   }
@@ -406,6 +417,16 @@ export class WorldView {
     if (this.walkLanes.size > 20000) this.walkLanes.clear();
     this.walkLanes.set(key, res);
     return res;
+  }
+
+  /**
+   * (x, z) の地面の高さ: 幹線の歩道の上なら歩道の上面、そうでなければ描いている面（地形・路面）。覚えずにその場で求める
+   * （縁石の際でも正しい。自転車を押して歩く車輪・足に使う。配達の草案 40 章）
+   */
+  groundHeight(x: number, z: number): number {
+    const sw = this.world.local?.sidewalks;
+    const h = sw?.hasPage(x, z) ? sidewalkHeightAt(sw, x, z) : null;
+    return h ?? this.surfaceHeight(x, z);
   }
 
   /** 足元の歩道の高さ（0.5m の格子ごとに覚える。歩道が無ければ NaN） */

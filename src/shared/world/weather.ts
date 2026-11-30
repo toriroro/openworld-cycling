@@ -38,9 +38,25 @@ export function dayStartMs(day: number): number {
   return Math.ceil((day * REAL_DAY_MS) / GAME_SPEED) - JST_MS;
 }
 
-export type WeatherKind ="clear" | "cloudy" | "fog";
+/** 世界の 1 年 = 12 か月（現実の 48 日）。雨か雪かを決める季節に使う（2026-11-30 ユーザーの決定） */
+export const YEAR_MONTHS = 12;
+/** 雪の降る月（1 始まり）: 12〜3 月。ほかの月は雨 */
+export const SNOW_MONTHS: readonly number[] = [12, 1, 2, 3];
 
-export const WEATHER_LABELS: Record<WeatherKind, string> = { clear: "晴れ", cloudy: "曇り", fog: "霧" };
+/** 世界の月（1〜12）。世界の日を 28 日ずつ区切る */
+export function worldMonth(ms: number): number {
+  const m = Math.floor(worldDay(ms).day / MONTH_DAYS);
+  return m - Math.floor(m / YEAR_MONTHS) * YEAR_MONTHS + 1;
+}
+
+/** 雪の季節か */
+export function snowSeason(ms: number): boolean {
+  return SNOW_MONTHS.includes(worldMonth(ms));
+}
+
+export type WeatherKind = "clear" | "cloudy" | "fog" | "rain" | "snow";
+
+export const WEATHER_LABELS: Record<WeatherKind, string> = { clear: "晴れ", cloudy: "曇り", fog: "霧", rain: "雨", snow: "雪" };
 
 export interface Weather {
   kind: WeatherKind;
@@ -48,18 +64,23 @@ export interface Weather {
   cloud: number;
   /** 霧の濃さ 0〜1（描画に使う連続値） */
   fog: number;
+  /** 降る量 0〜1（雨か雪かは kind。描画に使う連続値） */
+  precip: number;
 }
 
 /** 決めた天候にする時の値（眺める乗り方などで画面だけ固定する時） */
 export const FIXED_WEATHER: Record<WeatherKind, Weather> = {
-  clear: { kind: "clear", cloud: 0.3, fog: 0 },
-  cloudy: { kind: "cloudy", cloud: 0.92, fog: 0 },
-  fog: { kind: "fog", cloud: 0.7, fog: 0.85 },
+  clear: { kind: "clear", cloud: 0.3, fog: 0, precip: 0 },
+  cloudy: { kind: "cloudy", cloud: 0.92, fog: 0, precip: 0 },
+  fog: { kind: "fog", cloud: 0.7, fog: 0.85, precip: 0 },
+  rain: { kind: "rain", cloud: 0.95, fog: 0.15, precip: 0.8 },
+  snow: { kind: "snow", cloud: 0.9, fog: 0.2, precip: 0.7 },
 };
 
-/** 曇り・霧に分ける境目 */
+/** 曇り・霧・雨（雪）に分ける境目 */
 export const CLOUDY_AT = 0.6;
 export const FOG_AT = 0.5;
+export const PRECIP_AT = 0.25;
 
 // 雲: 24km の模様が東へ 5m/s で流れ、90 分で形を変える
 const CLOUD_SCALE = 24000;
@@ -70,8 +91,15 @@ const WIND_Z = 1.5 / 1000;
 const FOG_SCALE = 12000;
 const FOG_PERIOD = 60 * 60 * 1000;
 
+// 雨・雪: 16km の模様、75 分で形を変える。時間の 1 割ほど降る（2026-11-30 ユーザーの決定）
+const PRECIP_SCALE = 16000;
+const PRECIP_PERIOD = 75 * 60 * 1000;
+/** 降り始める模様の値。PRECIP_AT を越える割合が 1 割ほどになるように合わせた（tests/weather.test.ts） */
+const PRECIP_FROM = 0.33;
+
 const SEED_CLOUD = 0x5eed01;
 const SEED_FOG = 0x5eed02;
+const SEED_PRECIP = 0x5eed03;
 
 function fade(t: number): number {
   return t * t * t * (t * (t * 6 - 15) + 10);
@@ -114,12 +142,18 @@ export function fogHourFactor(hour: number): number {
 export function weatherAt(x: number, z: number, ms: number): Weather {
   const cx = (x - WIND_X * ms) / CLOUD_SCALE;
   const cz = (z - WIND_Z * ms) / CLOUD_SCALE;
-  const cloud = clamp01(0.5 + 1.15 * field(SEED_CLOUD, cx, cz, ms / CLOUD_PERIOD));
+  const px = (x - WIND_X * 0.8 * ms) / PRECIP_SCALE;
+  const pz = (z - WIND_Z * 0.8 * ms) / PRECIP_SCALE;
+  const pot = field(SEED_PRECIP, px, pz, ms / PRECIP_PERIOD) - PRECIP_FROM;
+  const precip = clamp01(pot * 4);
+  // 降る所は雲が厚い（降り始める少し前から雲を厚くしていく。急に変わらないように）
+  const thick = 0.7 * clamp01((pot + 0.8) / 0.8) + 0.3 * precip;
+  const cloud = Math.max(clamp01(0.5 + 1.15 * field(SEED_CLOUD, cx, cz, ms / CLOUD_PERIOD)), thick);
   const fx = (x - WIND_X * 0.4 * ms) / FOG_SCALE;
   const fz = (z - WIND_Z * 0.4 * ms) / FOG_SCALE;
-  const pot = field(SEED_FOG, fx, fz, ms / FOG_PERIOD);
+  const fogPot = field(SEED_FOG, fx, fz, ms / FOG_PERIOD);
   // 雲が多いほど、朝ほど霧が出やすい
-  const fog = clamp01((pot + 0.35 * fogHourFactor(worldHour(ms)) + 0.15 * cloud - 0.45) * 3);
-  const kind: WeatherKind = fog >= FOG_AT ? "fog" : cloud >= CLOUDY_AT ? "cloudy" : "clear";
-  return { kind, cloud, fog };
+  const fog = clamp01((fogPot + 0.35 * fogHourFactor(worldHour(ms)) + 0.15 * cloud - 0.45) * 3);
+  const kind: WeatherKind = precip >= PRECIP_AT ? (snowSeason(ms) ? "snow" : "rain") : fog >= FOG_AT ? "fog" : cloud >= CLOUDY_AT ? "cloudy" : "clear";
+  return { kind, cloud, fog, precip };
 }

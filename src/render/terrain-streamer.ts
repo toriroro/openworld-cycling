@@ -57,7 +57,8 @@ const keyOf = (l: number, tx: number, tz: number) => `${l}:${tx}:${tz}`;
 export class TerrainStreamer {
   readonly group = new THREE.Group();
   /** 川・湖の水面（北海道の世界）。海面の平面（environment.ts）と同じ見た目 */
-  private readonly waterMaterial = new THREE.MeshStandardMaterial({ color: "#3f7f9f", roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  // 水面は濡れも積雪も付けない（weather-surface.ts）
+  private readonly waterMaterial = Object.assign(new THREE.MeshStandardMaterial({ color: "#3f7f9f", roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), { userData: { noWeather: true } });
   private tiles = new Map<string, Tile>();
   private workers: Worker[] = [];
   private busy: number[] = [];

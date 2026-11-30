@@ -16,22 +16,59 @@
         "rings": 25
       },
       "player": [
-        43.79,
-        9.13
+        43.77,
+        8.63
       ]
     },
+    "shots": [
+      {
+        "name": "sidewalk",
+        "walked": 1.02,
+        "front": 0,
+        "rear": 0,
+        "pitchDeg": 0
+      },
+      {
+        "name": "curb",
+        "walked": 1.78,
+        "front": 0.022,
+        "rear": 0,
+        "pitchDeg": -5.3
+      },
+      {
+        "name": "road",
+        "walked": 2.53,
+        "front": 0,
+        "rear": 0.001,
+        "pitchDeg": -8.4
+      }
+    ],
+    "ground": {
+      "frames": 307,
+      "wheelGapM": {
+        "min": 0,
+        "max": 0.032
+      },
+      "footGapM": {
+        "min": 0.012
+      },
+      "wait": {
+        "front": 0,
+        "rear": 0
+      }
+    },
     "walk": {
-      "frames": 297,
-      "pathM": 8.48,
+      "frames": 379,
+      "pathM": 8.02,
       "sameRoad": true,
-      "walkFrames": 224,
-      "walkSeconds": 3.91,
-      "maxStepM": 0.244,
+      "walkFrames": 307,
+      "walkSeconds": 5.65,
+      "maxStepM": 0.146,
       "maxAt": {
         "from": "walk",
         "to": "walk",
-        "dtMs": 100.9,
-        "speedMs": 2.41
+        "dtMs": 13.6,
+        "speedMs": 10.76
       },
       "endPhase": "done"
     },
@@ -40,7 +77,7 @@
       "maxSideStepM": 0.042,
       "laneShift": 1.6,
       "offset": -1.65,
-      "speedKmh": 25.6
+      "speedKmh": 25.8
     }
   },
   "landscape": {
@@ -60,31 +97,68 @@
         "rings": 25
       },
       "player": [
-        43.79,
-        9.13
+        43.77,
+        8.63
       ]
     },
+    "shots": [
+      {
+        "name": "sidewalk",
+        "walked": 1.02,
+        "front": 0,
+        "rear": 0,
+        "pitchDeg": 0
+      },
+      {
+        "name": "curb",
+        "walked": 1.78,
+        "front": 0.022,
+        "rear": 0,
+        "pitchDeg": -5.3
+      },
+      {
+        "name": "road",
+        "walked": 2.53,
+        "front": 0,
+        "rear": 0.001,
+        "pitchDeg": -8.4
+      }
+    ],
+    "ground": {
+      "frames": 305,
+      "wheelGapM": {
+        "min": 0,
+        "max": 0.032
+      },
+      "footGapM": {
+        "min": 0.012
+      },
+      "wait": {
+        "front": 0,
+        "rear": 0
+      }
+    },
     "walk": {
-      "frames": 294,
-      "pathM": 8.48,
+      "frames": 375,
+      "pathM": 8.02,
       "sameRoad": true,
-      "walkFrames": 224,
-      "walkSeconds": 4.11,
-      "maxStepM": 0.244,
+      "walkFrames": 305,
+      "walkSeconds": 5.81,
+      "maxStepM": 0.223,
       "maxAt": {
         "from": "walk",
         "to": "walk",
-        "dtMs": 152.9,
-        "speedMs": 1.59
+        "dtMs": 270.6,
+        "speedMs": 0.82
       },
       "endPhase": "done"
     },
     "junction": {
       "pressed": true,
-      "maxSideStepM": 0.042,
+      "maxSideStepM": 0.187,
       "laneShift": 1.6,
       "offset": -1.65,
-      "speedKmh": 26.1
+      "speedKmh": 25.7
     }
   }
 }
