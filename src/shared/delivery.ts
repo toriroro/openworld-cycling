@@ -45,9 +45,9 @@ export interface Place {
 /** 注文の出どころ（草案 14.3） */
 export type OrderSource = "app" | "street" | "house" | "regular";
 /** 注文の種類 */
-export type OrderKind = "meal" | "forgot" | "shopping" | "papers" | "parcel" | "cargo" | "moving";
+export type OrderKind = "meal" | "forgot" | "shopping" | "papers" | "parcel" | "cargo" | "moving" | "supply";
 
-export const ORDER_KIND_LABELS: Record<OrderKind, string> = { meal: "出前", forgot: "忘れ物を届ける", shopping: "買い物", papers: "急ぎの書類", parcel: "小包", cargo: "運輸・大きい荷", moving: "運輸・家具・家電" };
+export const ORDER_KIND_LABELS: Record<OrderKind, string> = { meal: "出前", forgot: "忘れ物を届ける", shopping: "買い物", papers: "急ぎの書類", parcel: "小包", cargo: "運輸・大きい荷", moving: "運輸・家具・家電", supply: "運輸・店の仕入れ" };
 export const ORDER_SOURCE_LABELS: Record<OrderSource, string> = { app: "配達アプリ", street: "頼み事", house: "家からの発送", regular: "店から（常連）" };
 
 /**
@@ -63,6 +63,8 @@ const KIND_TERMS: Record<OrderKind, { limit: number; base: number; perKm: number
   cargo: { limit: 1.3, base: 900, perKm: 300, withApproach: false },
   // 2 トンで運ぶ家具・家電（配達の草案 36.8 の 75）。積み下ろしに時間がかかる分、期限は長い
   moving: { limit: 1.6, base: 1800, perKm: 350, withApproach: false },
+  // 工場・倉庫から店への仕入れ（業態の草案 16 章）。島内の運輸の荷なので、大きい荷と同じ決め方
+  supply: { limit: 1.3, base: 900, perKm: 300, withApproach: false },
 };
 
 /** 道端の頼み事・家からの発送で、届け先までの直線距離の範囲 (m)【初期値】 */
@@ -242,6 +244,21 @@ export function makeOrder(candidates: Place[], x: number, z: number, no: number,
     return o;
   }
   return null;
+}
+
+/**
+ * 店の仕入れ（業態の草案 16 章）【初期値】: 今いる所から受け取り（工場・倉庫）までの直線距離、受け取りから届け先（市街地の店）までの直線距離 (m)、
+ * 配達アプリの車の注文（大きい荷）のうち、近くに工場・倉庫がある時に店の仕入れにする割合
+ */
+export const SUPPLY_PICKUP_RANGE: [number, number] = [150, 2200];
+export const SUPPLY_DROP_RANGE: [number, number] = [400, 3200];
+export const SUPPLY_SHARE = 1 / 3;
+
+/** 店の仕入れの注文（業態の草案 16 章）: 工場・倉庫で荷を受け、店へ届ける。車の注文（島内の運輸の荷。届けた運賃は運輸の売上と、受け取りに近い荷主との取引に入る） */
+export function supplyOrder(depot: Place, shop: Place, x: number, z: number, no: number): DeliveryOrder {
+  const o = finish(no, "app", "supply", depot, shop, { x, z }, false);
+  o.car = true;
+  return o;
 }
 
 /**

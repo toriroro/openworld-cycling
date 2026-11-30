@@ -3,7 +3,7 @@
 import { SAVE_KEY } from "./shared/save.ts";
 import { GENERATOR_VERSION, ORIGIN } from "./shared/world/constants.ts";
 import { HOKKAIDO_BASE, HOKKAIDO_GENERATOR, type HokkaidoWorld } from "./shared/world/hokkaido.ts";
-import { ISLAND_BASE, ISLAND_DELIVERY_BOX, ISLAND_DELIVERY_TEXT, ISLAND_FREIGHT, ISLAND_GENERATOR, ISLAND_HOME, ISLAND_ORIGIN, islandCrowd } from "./shared/world/island.ts";
+import { ISLAND_BASE, ISLAND_DELIVERY_BOX, ISLAND_DELIVERY_TEXT, ISLAND_FREIGHT, ISLAND_GENERATOR, ISLAND_HOME, ISLAND_INDUSTRY, ISLAND_ORIGIN, islandCrowd } from "./shared/world/island.ts";
 import { D0_STREET_BOX } from "./shared/world/address.ts";
 import { type AreaRules, ISLAND_AREA_RULES, SAPPORO_AREA_RULES } from "./shared/areas.ts";
 import { project } from "./shared/geo/projection.ts";
@@ -29,6 +29,8 @@ export interface DeliveryPlace {
    * 島は本土へのフェリー便（島の草案 7 章）: 乗り場までの道のりに、船の分の距離と時間を足す
    */
   freight?: { name: string; x: number; z: number; extraKm: number; extraMin: number }[];
+  /** 工場・倉庫の並ぶ所（店の仕入れの注文の受け取り。業態の草案 16 章）。無ければ店の仕入れは出ない */
+  industry?: { x0: number; z0: number; x1: number; z1: number };
 }
 
 /**
@@ -120,7 +122,7 @@ export async function islandWorld(seed: number, base = ISLAND_BASE): Promise<Wor
     label: WORLD_LABELS.island,
     local,
     attribution: [],
-    delivery: { box: { ...ISLAND_DELIVERY_BOX }, home: ISLAND_HOME, text: ISLAND_DELIVERY_TEXT, areas: ISLAND_AREA_RULES, gridOnly: false, freight: ISLAND_FREIGHT },
+    delivery: { box: { ...ISLAND_DELIVERY_BOX }, home: ISLAND_HOME, text: ISLAND_DELIVERY_TEXT, areas: ISLAND_AREA_RULES, gridOnly: false, freight: ISLAND_FREIGHT, industry: { ...ISLAND_INDUSTRY } },
     crowd: islandCrowd,
   };
 }

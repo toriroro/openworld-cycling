@@ -1,13 +1,13 @@
 // 町を走っていて見つかる仕事（配達の草案 16 章、D2）: 道端の頼み事の人、旗の立つ家、店（受け取りの場所・常連）。
 // 世界のデータと時刻から、いま近くにある物を拾い、止まった所にあれば注文を作る。描画・DOM には依存しない。
 
-import { errandOrder, type DeliveryOrder, type Place, parcelOrder, REGULAR_AFTER } from "../shared/delivery.ts";
+import { errandOrder, type DeliveryOrder, type Place, parcelOrder, REGULAR_AFTER, SUPPLY_DROP_RANGE, SUPPLY_PICKUP_RANGE, supplyOrder } from "../shared/delivery.ts";
 import { type AddressBook, shortAddress } from "../shared/world/address.ts";
 import { hash } from "../shared/world/hash.ts";
 import type { HokkaidoBuildings } from "../shared/world/hokkaido.ts";
 import type { Road } from "../shared/world/types.ts";
 import { CHAIN_NAMES, chainOf } from "../shared/rest-stops.ts";
-import { type Errand, errandsNear, GOODS_SIGNS, houseFlag, housesNear, MEAL_SIGNS, roadSpot, type RoadSpot, SHOP_SIGNS, shopsNear, type WorkBuilding } from "../shared/work-places.ts";
+import { DEPOT_KINDS, depotsNear, type Errand, errandsNear, GOODS_SIGNS, houseFlag, housesNear, MEAL_SIGNS, type Rect, roadSpot, type RoadSpot, SHOP_SIGNS, shopsNear, supplyPairs, type WorkBuilding } from "../shared/work-places.ts";
 
 /** 頼み事の人・旗の家を拾う範囲 (m)、拾い直す間隔 (s)【初期値】 */
 const ERRAND_RANGE = 450;
@@ -143,6 +143,27 @@ export class StreetWork {
       out.push({ name: `${chain ? CHAIN_NAMES[chain] : SHOP_SIGNS[s.sign]}（${this.short(s.x, s.z)}）`, x: spot.x, z: spot.z, kind: "shop", id: s.id, bx: s.x, bz: s.z });
     }
     return out;
+  }
+
+  /**
+   * 店の仕入れの注文（業態の草案 16 章）: (x, z) の近くの zone（工業地帯）の工場・倉庫から、shopOk の店（市街地・開いた地区）へ。
+   * depotOk は工場・倉庫を受け取りにしてよいか（開いた地区）。作れなければ null
+   */
+  supplyOrder(x: number, z: number, no: number, seed: number, zone: Rect, depotOk: (x: number, z: number) => boolean, shopOk: (x: number, z: number) => boolean): DeliveryOrder | null {
+    const b = this.buildings;
+    if (!b) return null;
+    const depots = depotsNear(b, x, z, SUPPLY_PICKUP_RANGE[1], zone, (dx, dz) => this.inside(dx, dz) && depotOk(dx, dz));
+    const shopsOf = (d: WorkBuilding) => shopsNear(b, d.x, d.z, SUPPLY_DROP_RANGE[1], DEPOT_KINDS[d.sign].signs, (sx, sz) => this.inside(sx, sz) && shopOk(sx, sz));
+    for (const [depot, shop] of supplyPairs(depots, shopsOf, x, z, no, seed, SUPPLY_PICKUP_RANGE, SUPPLY_DROP_RANGE)) {
+      const ds = this.spotOf(depot);
+      const ss = this.spotOf(shop);
+      if (!ds || !ss) continue;
+      const chain = chainOf(shop.seed, shop.sign);
+      const from: Place = { name: `${DEPOT_KINDS[depot.sign].name}（${this.short(depot.x, depot.z)}）`, x: ds.x, z: ds.z, kind: "shop", id: depot.id, bx: depot.x, bz: depot.z };
+      const to: Place = { name: `${chain ? CHAIN_NAMES[chain] : SHOP_SIGNS[shop.sign]}（${this.short(shop.x, shop.z)}）`, x: ss.x, z: ss.z, kind: "shop", id: shop.id, bx: shop.x, bz: shop.z };
+      return supplyOrder(from, to, x, z, no);
+    }
+    return null;
   }
 
   /** 出前の店のうち、届けた件数が常連の数に達した物 */

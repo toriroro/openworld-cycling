@@ -99,6 +99,51 @@ export function shopsNear(b: HokkaidoBuildings, x: number, z: number, r: number,
   return scan(b, x, z, r, (style, seed) => ((style === STYLE_SHOP || style === STYLE_OLDSHOP) && want.has(signOf(seed)) ? signOf(seed) : null), inside);
 }
 
+const STYLE_STRIP = BUILDING_STYLES.indexOf("strip");
+
+/**
+ * 工場・倉庫の種類と、そこから仕入れる店の看板の業種（業態の草案 16 章）【初期値】。
+ * 建物の記録には工場か倉庫かが残らないので、種から種類を決める（同じ建物はいつも同じ種類）。名前は一般の呼び名（架空の業者名は付けない）
+ */
+export const DEPOT_KINDS: readonly { name: string; signs: readonly number[] }[] = [
+  { name: "食品工場", signs: [5, 6, 13, 14, 15, 19] },
+  { name: "冷凍倉庫", signs: [16, 17, 22, 23] },
+  { name: "印刷工場", signs: [2, 12, 26, 28] },
+  { name: "資材倉庫", signs: [7, 8, 27, 29, 30, 31] },
+  { name: "酒類の倉庫", signs: [0, 15, 20] },
+  { name: "衣料の倉庫", signs: [3, 4, 24, 25] },
+  { name: "薬品の倉庫", signs: [1, 10, 11] },
+  { name: "日用品の倉庫", signs: [9, 18, 21] },
+];
+export const depotKindOf = (seed: number): number => hash(0xde90, seed) % DEPOT_KINDS.length;
+
+/** (x, z) から r 以内で、zone の中にある工場・倉庫（「strip」型の建物。島の東の工業地帯。業態の草案 16 章）。sign は DEPOT_KINDS の番号 */
+export function depotsNear(b: HokkaidoBuildings, x: number, z: number, r: number, zone: Rect, inside?: (x: number, z: number) => boolean): WorkBuilding[] {
+  const inZone = (px: number, pz: number) => px >= zone.x0 && px <= zone.x1 && pz >= zone.z0 && pz <= zone.z1 && (!inside || inside(px, pz));
+  return scan(b, x, z, r, (style, seed) => (style === STYLE_STRIP ? depotKindOf(seed) : null), inZone);
+}
+
+/**
+ * 店の仕入れの受け取りと届け先の組の候補を、注文の番号と種から決まる順に出す（業態の草案 16 章）。
+ * 受け取りは (x, z) から pickupRange の工場・倉庫、届け先は shopsOf(工場・倉庫) のうち、その種類の仕入れ先の業種で dropRange の店。
+ * 止まる所の見つからない建物があるので、呼ぶ側は使える組が出るまで読む。最大 tries 組
+ */
+export function* supplyPairs(depots: readonly WorkBuilding[], shopsOf: (depot: WorkBuilding) => readonly WorkBuilding[], x: number, z: number, no: number, seed: number, pickupRange: [number, number], dropRange: [number, number], tries = 6): Generator<[WorkBuilding, WorkBuilding]> {
+  const within = (a: { x: number; z: number }, b: { x: number; z: number }, r: [number, number]) => {
+    const d = (a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z);
+    return d >= r[0] * r[0] && d <= r[1] * r[1];
+  };
+  const near = depots.filter((d) => within(d, { x, z }, pickupRange));
+  if (!near.length) return;
+  for (let k = 0; k < tries; k++) {
+    const depot = near[hash(seed, no, 0x5a0 + k * 2) % near.length];
+    const want = new Set(DEPOT_KINDS[depot.sign].signs);
+    const shops = shopsOf(depot).filter((s) => want.has(s.sign) && within(s, depot, dropRange));
+    if (!shops.length) continue;
+    yield [depot, shops[hash(seed, no, 0x5a1 + k * 2) % shops.length]];
+  }
+}
+
 /** (x, z) から r 以内の家（一戸建て） */
 export function housesNear(b: HokkaidoBuildings, x: number, z: number, r: number, inside?: (x: number, z: number) => boolean): WorkBuilding[] {
   return scan(b, x, z, r, (style) => (style === STYLE_HOUSE || style === STYLE_OLDHOUSE ? -1 : null), inside);

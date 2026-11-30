@@ -54,7 +54,7 @@ import { JOURNEY_MAX_S, JourneySim } from "./sim/journey.ts";
 import { JourneyPanel } from "./ui/journey-panel.ts";
 import { AddressBook, type AddressPoint, banchiAt, parseAddressName, shortAddress } from "./shared/world/address.ts";
 import type { Junction } from "./shared/world/types.ts";
-import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay } from "./shared/delivery.ts";
+import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
 import { closeMask, mineId, newsLines, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
@@ -2011,6 +2011,14 @@ export class Game {
     this.acceptOrder();
   }
 
+  /** 店の仕入れ（業態の草案 16 章）: 車の注文の SUPPLY_SHARE を、工業地帯の工場・倉庫から開いた地区の市街地（碁盤）の店へ */
+  private supplyOrderAt(x: number, z: number, no: number, seed: number): DeliveryOrder | null {
+    const zone = this.view.world.delivery?.industry;
+    if (!zone || !this.streetWork || (hash(seed, no, 0x5ab) % 1000) / 1000 >= SUPPLY_SHARE) return null;
+    const open = (px: number, pz: number) => this.inOpenArea(px, pz);
+    return this.streetWork.supplyOrder(x, z, no, seed, zone, open, (px, pz) => open(px, pz) && this.addresses?.at(px, pz)?.jo !== undefined);
+  }
+
   /** 配達アプリの出前の注文: 受け取りは近くの食べ物の店（店のデータが無ければ丁目） */
   private appOrder(x: number, z: number, no: number, seed: number): DeliveryOrder | null {
     const area = this.deliveryArea;
@@ -2020,6 +2028,8 @@ export class Game {
     if (this.driving === "truck") {
       const goods = (this.streetWork?.shopPlaces(x, z, TRUCK_PICKUP_RANGE[1], GOODS_SIGNS) ?? []).filter((s) => this.inOpenArea(s.x, s.z));
       const moving = (hash(seed, no, 0x2a7) % 1000) / 1000 < TRUCK_ORDER_SHARE;
+      const supply = !moving ? this.supplyOrderAt(x, z, no, seed) : null;
+      if (supply) return supply;
       const opts = { ...(goods.length ? { pickups: goods } : {}), pickupRange: moving ? TRUCK_PICKUP_RANGE : CAR_PICKUP_RANGE, kind: moving ? ("moving" as const) : ("cargo" as const) };
       // 開いた地区が狭くて遠い届け先が無い時は、近い届け先も使う
       return makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: moving ? TRUCK_DROP_RANGE : CAR_DROP_RANGE }) ?? makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: CAR_NEAR_DROP });
@@ -2027,6 +2037,8 @@ export class Game {
     // 車だけの大きい荷（配達の草案 36.8 の 82）: 雑貨・家電などの店から、遠い届け先へ。はじめの 3 件の後から混ぜる
     const share = this.driving ? CAR_ORDER_SHARE.driving : CAR_ORDER_SHARE.bike;
     if (this.delivered >= FIRST_ORDERS && (hash(seed, no, 0xca7) % 1000) / 1000 < share) {
+      const supply = this.supplyOrderAt(x, z, no, seed);
+      if (supply) return supply;
       const goods = (this.streetWork?.shopPlaces(x, z, CAR_PICKUP_RANGE[1], GOODS_SIGNS) ?? []).filter((s) => this.inOpenArea(s.x, s.z));
       const opts = { ...(goods.length ? { pickups: goods } : {}), pickupRange: CAR_PICKUP_RANGE, kind: "cargo" as const };
       const o = makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: CAR_DROP_RANGE }) ?? (this.driving ? makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: CAR_NEAR_DROP }) : null);
@@ -3836,7 +3848,8 @@ export class Game {
     // 店から受け取った配達は、店ごとに数える（常連。配達の草案 16 章）
     const extra: [string, string][] = [];
     const shop = r.order.pickup;
-    if (shop.kind === "shop" && shop.id) {
+    // 工場・倉庫（店の仕入れ。業態の草案 16 章）は常連に数えない
+    if (shop.kind === "shop" && shop.id && r.order.kind !== "supply") {
       const n = (this.regulars[shop.id] ?? 0) + 1;
       this.regulars[shop.id] = n;
       extra.push(["受け取った店", `${shop.name} ${n} 件目${n >= REGULAR_AFTER ? "（常連）" : `（${REGULAR_AFTER} 件で常連）`}`]);

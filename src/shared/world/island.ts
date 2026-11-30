@@ -13,6 +13,12 @@ export const ISLAND_ORIGIN = { x: 40, z: -8 } as const;
 
 /** 配達の範囲（世界座標）。島の全体（島の草案 3 章。陸は東西 約 4.1km・南北 約 3.5km。15.20・15.21・15.23 で縮めた）。なぎさ町の海沿いの丁目が縁から 150m より内に入るように（15.17） */
 export const ISLAND_DELIVERY_BOX = { x0: -2350, z0: -2050, x1: 2450, z1: 2050 } as const;
+/**
+ * 東の工業地帯（島の草案 15.23・15.24）: 碁盤の東の端のまとめた区画（東9・10丁目。scripts/island/town.ts の INDUSTRY_I0）と、
+ * 碁盤の外の東町（scripts/island/outskirts.ts の townOf。x 1,250〜1,620m）。この中の「strip」型の建物は工場・倉庫。
+ * 店の仕入れの注文（業態の草案 16 章）の受け取りに使う
+ */
+export const ISLAND_INDUSTRY = { x0: 1000, z0: -2050, x1: 1620, z1: 2050 } as const;
 /** 配達の範囲へ移る時の行き先の丁目（札幌の大通西4丁目にあたる） */
 export const ISLAND_HOME = "南1条東1丁目";
 /** 範囲の外にいる時の案内に出す、範囲の説明 */
