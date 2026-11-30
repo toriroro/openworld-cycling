@@ -1,9 +1,7 @@
-// NPC の配達員（自転車）・離れていく車の近くで、自分の自転車が減速していたことの確認。
-// 配達員と同じ道・同じ向きに自分を置き、速さを 0.1 秒ごとに記録する。
-//   overtaken: 自分が遅く走り、後ろから来た配達員に抜かれる
-//   behind:    自分が速く走り、前の遅い配達員に追いつく（左右位置は既定のまま）
-//   beside:    配達員の右横に並んで走る（並走）
+// NPC の配達員（自転車）・離れていく車の近くで、自分の自転車（DRIVE=1 で自分の車）が減速していたことの確認。
+// 配達員・車と同じ道・同じ向きに自分を置き、速さを 0.1 秒ごとに記録する（場面は下の scenes・driveScenes）。
 // 跳ねた回数（ride.bump）・前の車へのブレーキ（carAheadBrake）が効いたフレーム数・速さの最小と平均を出す。
+// DRIVE=1 は開業して軽自動車に乗ってから測る。OLD=1 はページの中だけ前の車へのブレーキを直す前の形にする（比べるため）。
 // 開発サーバーが動いている前提（MAP_BASE、既定 5183）。node scripts/courier-slowdown-check.mjs。結果は artifacts/courier-slowdown（OUT で変える）。
 
 import { chromium } from "@playwright/test";
@@ -26,6 +24,55 @@ await page.mouse.click(437, 40);
 await g(() => window.__dev.game.coach?.setOff(true));
 await page.waitForFunction(() => window.__dev.game.traffic.vehicles.some((v) => v.type === "courier" && !v.turn && v.speed > 3), null, { timeout: 90000, polling: 250 }).catch(() => null);
 
+// DRIVE=1: 開業して軽自動車を買い、自分の車で測る（scripts/ux34-check.mjs と同じ手順）
+const drive = process.env.DRIVE === "1";
+if (drive) {
+  await g(() => {
+    const gm = window.__dev.game;
+    gm.wallet = 2_000_000;
+    gm.delivered = 40;
+    gm.openCompany();
+  });
+  await page.waitForTimeout(300);
+  await page.locator(".company-open .btn").first().click();
+  await page.waitForTimeout(400);
+  await page.locator(".ranking-tab", { hasText: "乗り物" }).click();
+  await page.waitForTimeout(300);
+  await page.locator(".company-card", { hasText: "軽自動車" }).locator(".btn", { hasText: "買う" }).click();
+  await page.waitForTimeout(300);
+  await page.locator(".btn", { hasText: "軽自動車に乗る" }).click();
+  await page.waitForTimeout(400);
+  await page.locator(".company .btn", { hasText: "閉じる" }).first().click();
+  await page.waitForTimeout(800);
+  result.driving = await g(() => ({ kind: window.__dev.game.driving, paused: window.__dev.game.paused }));
+  console.log("driving", JSON.stringify(result.driving));
+}
+
+// OLD=1: 前の車へのブレーキを、直す前（配達の草案 41 章の前）の形に差し替えて測る（比べるため。ソースは変えない）
+if (process.env.OLD === "1")
+  await g(() => {
+    const gm = window.__dev.game;
+    gm.carAheadBrake = function () {
+      const ride = this.ride;
+      if (!ride?.road || ride.speed < 0.5 || this.watching) return false;
+      const p = ride.pose();
+      const me = this.driving ? { kei: { length: 3.4, width: 1.48 }, van: { length: 3.4, width: 1.48 }, truck: { length: 6.2, width: 1.95 } }[this.driving] ?? { length: 3.4, width: 1.48 } : { length: 1.8, width: 0.6 };
+      for (const v of this.traffic.vehicles) {
+        const rx = v.x - p.x;
+        const rz = v.z - p.z;
+        const lon = rx * p.dx + rz * p.dz;
+        if (lon <= 0 || lon > 40 || Math.abs(v.y - p.y) > 3) continue;
+        const lat = -rx * p.dz + rz * p.dx;
+        if (Math.abs(lat) > (v.width + me.width) / 2 + 0.3) continue;
+        const along = Math.max(0, v.speed * (v.dx * p.dx + v.dz * p.dz));
+        const gap = lon - (v.length + me.length) / 2;
+        const closing = Math.max(0, ride.speed - along);
+        if (gap < 2.5 + ride.speed * 1.0 + (closing * closing) / 5) return true;
+      }
+      return false;
+    };
+  });
+
 // 記録の仕掛け: 跳ねた回数・前の車へのブレーキ
 await g(() => {
   const gm = window.__dev.game;
@@ -44,8 +91,8 @@ await g(() => {
   };
 });
 
-// [名前, ペース, 相手から見た自分の前後 (m), 相手から見た自分の左右 (m。null は自分の既定の左右位置), 道幅の下限, 上限, 秒, 相手（courier・car）, 始めの速さ（相手の速さに掛ける）]
-for (const [name, pace, lead, side, minW, maxW, secs, kind = "courier", start = 1] of [
+// 場面: [名前, ペース, 相手から見た自分の前後 (m), 相手から見た自分の左右 (m。null は自分の既定の左右位置), 道幅の下限, 上限, 秒, 相手（courier・car）, 始めの速さ（相手の速さに掛ける）]
+const scenes = [
   // 幅 5.6〜6.8m の道: 既定の左右位置では配達員と 0.6〜0.9m 離れていて当たらないが、前の車へのブレーキの幅（0.9m）には入る
   ["follow-narrow", 2, -15, null, 5.6, 6.8, 8],
   // 比べる物: 幅の広い道（配達員と 1m 以上離れる）
@@ -56,7 +103,14 @@ for (const [name, pace, lead, side, minW, maxW, secs, kind = "courier", start = 
   ["follow-inline", 2, -15, 0, 0, 99, 6],
   // 交通の車の真後ろ 7m に、車より遅く置く。車は離れていくので、当たらない（配達の草案 41.5）
   ["car-away", 1, -7, 0, 0, 99, 5, "car", 0.6],
-]) {
+];
+// 自分の車: 離れていく車（ペース 1 = 30km/h）、遅い配達員の真後ろ（意図した減速）、自分より遅い車の真後ろ（意図した減速）
+const driveScenes = [
+  ["car-away", 1, -8, 0, 0, 99, 5, "car", 0.6],
+  ["follow-inline", 3, -20, 0, 0, 99, 6],
+  ["car-slow", 4, -25, 0, 0, 99, 6, "car", 1.4],
+];
+for (const [name, pace, lead, side, minW, maxW, secs, kind = "courier", start = 1] of (drive ? driveScenes : scenes)) {
   const r = await g(
     async ({ pace, lead, side, minW, maxW, secs, kind, start }) => {
       const gm = window.__dev.game;
