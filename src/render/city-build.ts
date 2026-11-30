@@ -2,6 +2,7 @@
 // 出来るのは型付きの配列（MeshArrays）だけ。メインスレッドがそれを描画の形にする（real-buildings.ts・real-streets.ts）。
 
 import { insidePolygon } from "../shared/world/landmarks.ts";
+import { signOf } from "../shared/work-places.ts";
 import { BUILDING_REC, BUILDING_ROOFS, BUILDING_STYLES, type HokkaidoBuildings, type HokkaidoSidewalks, type HokkaidoStreets, type StreetPiece } from "../shared/world/hokkaido.ts";
 import type { TerrainLike } from "../shared/world/terrain.ts";
 import { atlasLayout } from "./building/atlas-layout.ts";
@@ -87,7 +88,7 @@ export function recordBuilding(data: HokkaidoBuildings, k: number): Building {
     fence: false,
     seed,
     tone: seed % 7,
-    sign: (seed >>> 6) % 32,
+    sign: signOf(seed),
   };
 }
 

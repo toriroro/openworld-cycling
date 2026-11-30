@@ -8,7 +8,7 @@ import type { Road } from "./world/types.ts";
 
 /**
  * 店の看板の業種（src/render/building/atlas-layout.ts の SIGN_TEXT と同じ並び。tests/work-places.test.ts で揃っているか確かめる）。
- * 建物の看板の番号は (種 >>> 6) % 32（src/render/city-build.ts の recordBuilding）
+ * 建物の看板の番号は signOf(種)（src/render/city-build.ts の recordBuilding も同じ関数）
  */
 export const SHOP_SIGNS = [
   "酒店", "薬局", "書店", "理容室", "美容室", "食堂", "そば処", "電器店", "金物店", "生花店", "歯科医院", "内科医院", "学習塾", "寿司", "焼肉", "居酒屋",
@@ -42,7 +42,12 @@ export interface WorkBuilding {
   sign: number;
 }
 
-export const signOf = (seed: number) => (seed >>> 6) % 32;
+/**
+ * 建物の種から看板の業種の番号（0〜31）。
+ * 2026-11-30: 前は (種 >>> 6) % 32 で、続き番号の建物（島の建物）の種はこの桁がほとんど変わらず、
+ * 隣り合う 4〜10 棟が同じ業種になって、自転車店・燃料店の置き看板が並んでいた。種を混ぜてから取る（ユーザーの指定）
+ */
+export const signOf = (seed: number) => hash(0x5164, seed) % 32;
 
 function scan(b: HokkaidoBuildings, cx: number, cz: number, r: number, keep: (style: number, seed: number) => number | null, inside?: (x: number, z: number) => boolean): WorkBuilding[] {
   const cell = b.index.cell;

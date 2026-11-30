@@ -45,8 +45,10 @@ function fakeBuildings(recs: { x: number; z: number; style: (typeof BUILDING_STY
   return { index: { cell, rec: BUILDING_REC, cells }, data, cell: (cx: number, cz: number) => cells[`${cx},${cz}`] ?? null } as unknown as HokkaidoBuildings;
 }
 
-/** 看板が sign になる種（(種 >>> 6) % 32） */
-const seedFor = (sign: number, k: number) => (k * 32 + sign) << 6;
+/** 看板が sign になる k 番目の種（signOf で探す） */
+const seedFor = (sign: number, k: number) => {
+  for (let s = 1, n = 0; ; s++) if (signOf(s) === sign && n++ === k) return s;
+};
 
 describe("町の仕事の出どころ（配達の草案 16 章）", () => {
   const roads = streets();
