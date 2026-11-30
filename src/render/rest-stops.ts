@@ -1,8 +1,8 @@
-// 体力を戻す所の描画（配達の草案 28 章）: 歩道の自販機と、チェーンの店の前の置き看板と、のぼり。
-// 外部の素材は使わず、箱を組み、店の名前はキャンバスに書く。置く所は src/shared/rest-stops.ts が決め、ここは描くだけ。
+// 体力を戻す所の描画（配達の草案 28 章）: 歩道の自販機と、チェーンの店の前の置き看板と、のぼり。自転車店の店先の自転車ラックと自転車（40 章）。
+// 外部の素材は使わず、箱と棒を組み、店の名前はキャンバスに書く。置く所は src/shared/rest-stops.ts が決め、ここは描くだけ。
 
 import * as THREE from "three";
-import { CHAIN_NAMES, type ChainKind, isFood, RING_R, type RestStop, restRing, type ServiceKind } from "../shared/rest-stops.ts";
+import { bikeShopFront, CHAIN_NAMES, type ChainKind, isFood, RING_R, type RestStop, restRing, type ServiceKind } from "../shared/rest-stops.ts";
 
 const RINGS = 40;
 
@@ -102,6 +102,103 @@ function banner(): THREE.BufferGeometry {
   return merge([colored(pole, "#d8d8d4"), box(0.42, 1.8, 0.02, 0.23, 1.85, 0, "#ffffff")]);
 }
 
+/** 2 点の間の丸い棒 */
+function rod(a: [number, number, number], b: [number, number, number], r: number, color: string): THREE.BufferGeometry {
+  const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const len = d.length();
+  const g = new THREE.CylinderGeometry(r, r, len, 6, 1).toNonIndexed();
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
+  g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+  return colored(g, color);
+}
+
+/** 自転車店の店先に止める自転車（配達の草案 40 章）: 前かごと荷台の付いた町乗りの自転車。+z が前、原点は前後の車輪の間の地面 */
+const PARKED_FRONT = 0.53;
+/** 車体の管と泥よけ（インスタンスの色で塗る。白で作る） */
+function parkedFrame(): THREE.BufferGeometry {
+  const W = "#ffffff";
+  const F = PARKED_FRONT;
+  const bb: [number, number, number] = [0, 0.3, 0.02];
+  const head: [number, number, number] = [0, 0.86, 0.4];
+  const seat: [number, number, number] = [0, 0.82, -0.2];
+  return merge([
+    rod(head, bb, 0.022, W), // 低く下がる管（またぎやすい形）
+    rod(seat, bb, 0.02, W),
+    rod(bb, [0.05, 0.33, -F], 0.012, W),
+    rod(bb, [-0.05, 0.33, -F], 0.012, W),
+    rod(seat, [0.05, 0.33, -F], 0.011, W),
+    rod(seat, [-0.05, 0.33, -F], 0.011, W),
+    rod(head, [0.04, 0.33, F], 0.012, W),
+    rod(head, [-0.04, 0.33, F], 0.012, W),
+    box(0.07, 0.015, 0.45, 0, 0.7, F - 0.08, W),
+    box(0.07, 0.015, 0.45, 0, 0.7, -F + 0.08, W),
+  ]);
+}
+/** 車輪・サドル・ハンドル・前かご・荷台・スタンド（色は決まった物） */
+function parkedParts(): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  for (const z of [PARKED_FRONT, -PARKED_FRONT]) {
+    const tire = new THREE.TorusGeometry(0.32, 0.028, 5, 20).toNonIndexed();
+    tire.rotateY(Math.PI / 2);
+    tire.translate(0, 0.33, z);
+    parts.push(colored(tire, "#1c1d1f"));
+    const rim = new THREE.TorusGeometry(0.29, 0.01, 4, 20).toNonIndexed();
+    rim.rotateY(Math.PI / 2);
+    rim.translate(0, 0.33, z);
+    parts.push(colored(rim, "#b9bcc0"));
+    parts.push(rod([0, 0.04, z], [0, 0.62, z], 0.006, "#a9acb0"));
+    parts.push(rod([0, 0.33, z - 0.29], [0, 0.33, z + 0.29], 0.006, "#a9acb0"));
+  }
+  parts.push(rod([0, 0.82, -0.2], [0, 0.92, -0.23], 0.014, "#a9acb0"));
+  parts.push(box(0.17, 0.06, 0.26, 0, 0.95, -0.24, "#2b2420"));
+  // ハンドル（両端が後ろへ曲がる形を、斜めの棒で）
+  parts.push(rod([0, 0.86, 0.4], [0, 1.0, 0.36], 0.013, "#a9acb0"));
+  parts.push(rod([0.3, 1.0, 0.24], [0, 1.0, 0.36], 0.012, "#a9acb0"));
+  parts.push(rod([-0.3, 1.0, 0.24], [0, 1.0, 0.36], 0.012, "#a9acb0"));
+  parts.push(rod([0.3, 1.0, 0.24], [0.33, 1.0, 0.13], 0.016, "#2b2420"));
+  parts.push(rod([-0.3, 1.0, 0.24], [-0.33, 1.0, 0.13], 0.016, "#2b2420"));
+  // 前かご（針金のかごを、明るい灰色の底と 4 面で）
+  const B = "#9a9ea3";
+  parts.push(box(0.36, 0.02, 0.28, 0, 0.74, 0.62, B));
+  parts.push(box(0.36, 0.24, 0.015, 0, 0.86, 0.48, B));
+  parts.push(box(0.36, 0.24, 0.015, 0, 0.86, 0.76, B));
+  parts.push(box(0.015, 0.24, 0.28, 0.18, 0.86, 0.62, B));
+  parts.push(box(0.015, 0.24, 0.28, -0.18, 0.86, 0.62, B));
+  // 荷台
+  parts.push(box(0.16, 0.02, 0.4, 0, 0.78, -0.4, "#7f8388"));
+  parts.push(rod([0.07, 0.78, -0.56], [0.06, 0.33, -PARKED_FRONT], 0.008, "#7f8388"));
+  parts.push(rod([-0.07, 0.78, -0.56], [-0.06, 0.33, -PARKED_FRONT], 0.008, "#7f8388"));
+  // スタンド
+  parts.push(rod([0.08, 0.3, -0.5], [0.12, 0.0, -0.62], 0.01, "#7f8388"));
+  parts.push(rod([-0.08, 0.3, -0.5], [-0.12, 0.0, -0.62], 0.01, "#7f8388"));
+  return merge(parts);
+}
+
+/** 自転車ラック（前輪を差す所が RACK_SLOTS 並ぶ）。+x が道に沿う向き、+z が建物の側、原点は差す所の並びの中ほどの地面 */
+const RACK_SLOTS = 5;
+const RACK_GAP = 0.62;
+function rackShape(): THREE.BufferGeometry {
+  const C = "#8c9196";
+  const L = (RACK_SLOTS - 1) * RACK_GAP + 0.5;
+  const parts = [
+    // 地面の台の 2 本と、後ろの横の棒
+    box(L, 0.05, 0.06, 0, 0.025, -0.05, C),
+    box(L, 0.05, 0.06, 0, 0.025, 0.3, C),
+    rod([-L / 2, 0.42, 0.3], [L / 2, 0.42, 0.3], 0.018, C),
+  ];
+  for (let i = 0; i < RACK_SLOTS; i++) {
+    const x = (i - (RACK_SLOTS - 1) / 2) * RACK_GAP;
+    // 前輪を挟む 2 本の弓（横から見て、前の地面から後ろの棒へ上がる）
+    for (const sx of [-0.045, 0.045]) {
+      parts.push(rod([x + sx, 0.05, -0.05], [x + sx, 0.36, 0.08], 0.01, C));
+      parts.push(rod([x + sx, 0.36, 0.08], [x + sx, 0.42, 0.3], 0.01, C));
+    }
+  }
+  return merge(parts);
+}
+/** 止めた自転車の色（種で選ぶ。町乗りの自転車に多い色） */
+const PARKED_COLORS = ["#e9ebec", "#2b2f36", "#8a1f24", "#3c5f86", "#c9c2ae", "#4f6b48", "#b8b9bb"];
+
 function chainTexture(kind: SignKind): THREE.CanvasTexture {
   const st = CHAIN_STYLE[kind];
   const c = document.createElement("canvas");
@@ -134,6 +231,10 @@ export class RestStopView {
   private bodies: THREE.InstancedMesh;
   private faces: THREE.InstancedMesh;
   private frames: THREE.InstancedMesh;
+  /** 自転車店の店先の自転車ラックと、止めた自転車（車体の管と、そのほかの部品） */
+  private racks: THREE.InstancedMesh;
+  private parkedFrames: THREE.InstancedMesh;
+  private parkedParts: THREE.InstancedMesh;
   private boards = new Map<SignKind, THREE.InstancedMesh>();
   private banners = new Map<SignKind, THREE.InstancedMesh>();
   private m = new THREE.Matrix4();
@@ -170,6 +271,10 @@ export class RestStopView {
     this.faces = make(vendingFace(), lit, VENDING, "vending-face");
     this.faces.castShadow = false;
     this.frames = make(signFrame(), mat, SIGNS * 2, "rest-sign-frame");
+    this.racks = make(rackShape(), mat, SIGNS, "bike-racks");
+    this.parkedFrames = make(parkedFrame(), mat, SIGNS * RACK_SLOTS, "parked-bike-frames");
+    this.parkedFrames.setColorAt(0, this.c.set("#ffffff"));
+    this.parkedParts = make(parkedParts(), mat, SIGNS * RACK_SLOTS, "parked-bike-parts");
     // 円は道の上に重ねて描く（深さを書かず、少し手前へずらして道の面とちらつかないようにする）
     const ringGeo = new THREE.RingGeometry(RING_R * 0.78, RING_R, 40);
     ringGeo.rotateX(-Math.PI / 2);
@@ -211,7 +316,7 @@ export class RestStopView {
   }
 
   setQuality(light: boolean) {
-    for (const im of [this.bodies, this.frames, ...this.banners.values()]) im.castShadow = !light;
+    for (const im of [this.bodies, this.frames, this.racks, this.parkedFrames, ...this.banners.values()]) im.castShadow = !light;
   }
 
   /** 置き場所に物（街路樹の幹など）があるか。WorldView が渡す。あれば道に沿って少しずらして置く */
@@ -233,6 +338,8 @@ export class RestStopView {
     this.key = key;
     let nv = 0;
     let nf = 0;
+    let nk = 0;
+    let np = 0;
     const nb = new Map<SignKind, number>();
     const nn = new Map<SignKind, number>();
     for (const st0 of stops) {
@@ -263,6 +370,33 @@ export class RestStopView {
       this.m.compose(this.p, this.q, this.one);
       this.boards.get(k)!.setMatrixAt(i, this.m);
       this.frames.setMatrixAt(nf++, this.m);
+      // 自転車店: 看板の横に自転車ラックと、止めた自転車 2〜4 台（配達の草案 40 章。台数・差す所・色は種で決める）
+      if (k === "bike" && nk < SIGNS) {
+        const f = bikeShopFront(st);
+        const yawIn = Math.atan2(st.fx, st.fz);
+        this.e.set(0, yawIn, 0);
+        this.q.setFromEuler(this.e);
+        this.p.set(f.rack.x - originX, st.y, f.rack.z - originZ);
+        this.m.compose(this.p, this.q, this.one);
+        this.racks.setMatrixAt(nk++, this.m);
+        const seed = Number(st.id.split(":")[1]) >>> 0;
+        const count = 2 + (seed % 3);
+        let slot = (seed >>> 4) % RACK_SLOTS;
+        for (let i = 0; i < count; i++) {
+          const along = (slot - (RACK_SLOTS - 1) / 2) * RACK_GAP;
+          // 前輪を差す所の手前に、建物へ向けて止める（向きは種で少しずらす）
+          const back = PARKED_FRONT + 0.06;
+          this.e.set(0, yawIn + (((seed >>> (9 + i * 3)) & 7) - 3.5) * 0.012, 0);
+          this.q.setFromEuler(this.e);
+          this.p.set(f.rack.x - f.ax * along - st.fx * back - originX, st.y, f.rack.z - f.az * along - st.fz * back - originZ);
+          this.m.compose(this.p, this.q, this.one);
+          this.parkedFrames.setMatrixAt(np, this.m);
+          this.parkedFrames.setColorAt(np, this.c.set(PARKED_COLORS[(seed >>> (12 + i * 2)) % PARKED_COLORS.length]));
+          this.parkedParts.setMatrixAt(np, this.m);
+          np++;
+          slot = (slot + 1 + ((seed >>> (6 + i)) & 1)) % RACK_SLOTS;
+        }
+      }
       // のぼり 2 本（看板の左右、建物寄り。チェーンの店だけ）
       if (k === "bike" || k === "car") continue;
       const rx = -st.fz;
@@ -286,6 +420,9 @@ export class RestStopView {
     done(this.bodies, nv);
     done(this.faces, nv);
     done(this.frames, nf);
+    done(this.racks, nk);
+    done(this.parkedFrames, np);
+    done(this.parkedParts, np);
     let shops = 0;
     for (const [k, b] of this.boards) {
       done(b, nb.get(k) ?? 0);

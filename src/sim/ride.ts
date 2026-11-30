@@ -68,6 +68,8 @@ interface Turn {
   d: number;
   /** 曲がり終えた所（出る腕の口） */
   to: RoadPosition;
+  /** 線の終わりの左右位置。曲がる途中は、今の左右位置（offset）との差だけ線の右へずらして描く（配達の草案 40 章） */
+  off: number;
 }
 
 /** 曲がる線の計画（状態を変えない） */
@@ -330,7 +332,7 @@ export class Ride {
     for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.sqrt((pts[i].x - pts[i - 1].x) ** 2 + (pts[i].z - pts[i - 1].z) ** 2));
     this.pos = { road: road.id, s: s2, dir: (-dir) as 1 | -1 };
     this.offset = offOut;
-    this.turn = { junction: "", pts, acc, d0: [dx, dz], d1: [ex, ez], length: acc[acc.length - 1], d: 0, to: { ...this.pos } };
+    this.turn = { junction: "", pts, acc, d0: [dx, dz], d1: [ex, ez], length: acc[acc.length - 1], d: 0, to: { ...this.pos }, off: offOut };
     this.upcoming = null;
     this.uTurns++;
     this.uTurnPending = false;
@@ -566,7 +568,7 @@ export class Ride {
     this.pos = { ...plan.to };
     this.offset = plan.offOut;
     const length = line.acc[line.acc.length - 1];
-    this.turn = length > 0.05 ? { junction: j.id, pts: line.pts, acc: line.acc, d0: line.d0, d1: line.d1, length, d: 0, to: plan.to } : null;
+    this.turn = length > 0.05 ? { junction: j.id, pts: line.pts, acc: line.acc, d0: line.d0, d1: line.d1, length, d: 0, to: plan.to, off: plan.offOut } : null;
   }
 
   /** 曲がる線の上で距離 d の点と向き */
@@ -804,7 +806,10 @@ export class Ride {
     const road = this.road!;
     if (this.turn) {
       const p = this.turnPoint(this.turn.d);
-      return { x: p.x, y: p.y, z: p.z, dx: p.dx, dz: p.dz, grade: this.turnGrade(), spacing: roadSpacing(road) };
+      // 曲がる途中に押した左右の操作・「横」も、線の右へずらして出す。前は線だけをたどり、左右位置は見えない所で動いて、
+      // 出た所で押した方へ跳んでいた（配達の草案 40 章）。曲がり始めは offset = off なので、線の始まりとつながる
+      const k = this.offset - this.turn.off;
+      return { x: p.x - p.dz * k, y: p.y, z: p.z + p.dx * k, dx: p.dx, dz: p.dz, grade: this.turnGrade(), spacing: roadSpacing(road) };
     }
     const p = sampleRoad(road, this.pos.s);
     const dx = p.dx * this.pos.dir;

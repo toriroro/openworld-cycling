@@ -1969,6 +1969,14 @@ html, body {
 .rest-note:empty {
   display: none;
 }
+/* 札の下の釦（自転車店は「配達に戻る」）は、中を送っても札の下に見えたままにする（配達の草案 40 章） */
+.rest-card .delivery-buttons {
+  position: sticky;
+  bottom: -10px;
+  margin: 0 -12px -10px;
+  padding: 8px 12px 10px;
+  background: rgba(14, 18, 24, 0.96);
+}
 
 /* 受注のカットイン（配達の草案 28 章）: 斜めの帯が左から入り、字が少し遅れて飛び込み、右へ抜ける */
 .cutin {

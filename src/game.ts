@@ -75,7 +75,8 @@ import type { AddressSign } from "./render/address-signs.ts";
 import { junctionCorners, junctionShape } from "./sim/junction-shape.ts";
 import { hash } from "./shared/world/hash.ts";
 import type { PlayMode } from "./world-choice.ts";
-import { autoItem, type FoodKind, isFood, type RestItem, restBlock, REST_MENU, type RestStop, restStopAt, restStopsNear, REST_STOP_RANGE } from "./shared/rest-stops.ts";
+import { autoItem, bikeShopFront, type FoodKind, isFood, type RestItem, restBlock, REST_MENU, type RestStop, restStopAt, restStopsNear, REST_STOP_RANGE } from "./shared/rest-stops.ts";
+import { type ExitPath, exitPath, exitPoint, MOUNT_S, SHOP_OUT_AHEAD } from "./sim/shop-exit.ts";
 import { type CardEntry, fmtSeconds, RestCard } from "./ui/rest-card.ts";
 import { MyPage, type MyPageInfo } from "./ui/my-page.ts";
 import type { PhoneInfo } from "./ui/order-phone.ts";
@@ -397,6 +398,11 @@ export class Game {
   private restCard!: RestCard;
   /** 札を閉じた所（離れるまで出さない） */
   private restDismissed: string | null = null;
+  /**
+   * 自転車店から道へ出る（配達の草案 40 章）。札を出している間（wait）は店先に自転車を持って立ち、札を閉じると（walk）道へ押して歩き、
+   * 走り出す所で乗る（mount）。その間は走りを止めておく
+   */
+  private shopOut: { st: RestStop; phase: "wait" | "walk" | "mount"; t: number; path: ExitPath | null; walked: number; eye: { x: number; y: number; z: number } | null } | null = null;
   /** 体力が少ない知らせを出した段（0.3・0.15） */
   private lowWarned = 1;
   private wasExhausted = false;
@@ -594,6 +600,7 @@ export class Game {
     this.restCard.onClose = () => {
       this.restDismissed = this.restCard.stop?.id ?? null;
       this.restCard.hide();
+      this.leaveShop();
     };
     this.offerCard.onAccept = () => this.acceptCardOffer();
     this.offerCard.onSkip = () => this.skipCardOffer();
@@ -3438,7 +3445,70 @@ export class Game {
         },
       });
     else rows.push(["車", this.market?.own() ? "乗っていない（経営の乗り物のタブで乗る）" : "持っていない"]);
-    this.restCard.show(st, money, rows, entries, note);
+    // 自転車店の中では店先に自転車を持って立ち、閉じる釦で道へ出る（配達の草案 40 章）
+    const inShop = st.kind === "bike" && !this.driving;
+    if (inShop && this.shopOut?.st.id !== st.id) this.shopOut = { st, phase: "wait", t: 0, path: null, walked: 0, eye: null };
+    this.restCard.show(st, money, rows, entries, note, inShop ? (this.mode === "delivery" ? "配達に戻る" : "道路に出る") : "閉じる");
+  }
+
+  /** 自転車店の札を閉じた: 店先から道へ押して出る（配達の草案 40 章） */
+  private leaveShop() {
+    if (this.shopOut?.phase === "wait") this.shopOut.phase = "walk";
+  }
+
+  /**
+   * 自転車店から道へ出る間の、人と自転車の位置・歩いた道のりと、店先を斜めから見る視点（配達の草案 40 章）。出ていなければ null。
+   * 走り出す所は今の走りの位置（pose）。歩き終えて MOUNT_S 経ったら終え、いつもの視点へは今の目の位置から寄せる
+   */
+  private shopOutView(dt: number, pose: { x: number; y: number; z: number; dx: number; dz: number }) {
+    const so = this.shopOut;
+    if (!so) return null;
+    if (this.driving) {
+      this.shopOut = null;
+      return null;
+    }
+    // 札がほかの事（注文を受けた時など）で閉じた時も、同じように出る
+    if (so.phase === "wait" && !this.restCard.isOpen) {
+      so.phase = "walk";
+      this.restDismissed = so.st.id;
+    }
+    const f = bikeShopFront(so.st);
+    const out = { dx: -so.st.fx, dz: -so.st.fz };
+    let at = { x: f.door.x, z: f.door.z, dx: out.dx, dz: out.dz };
+    let riding = false;
+    if (so.phase !== "wait") {
+      // 歩き始めに、走り出す所を店の前の道（出入り口の少し先）の、店の側の車線へ移す（止まった所は店から 14m 離れていたり、
+      // 店が右にあって道を渡ったりして、長く歩いていた）。左側通行なので、店が右にある時は向きを変える。視点は店先を見ているので、移るのは見えない
+      const ride = this.ride!;
+      if (!so.path && !ride.turn && ride.pos.road === so.st.road && ride.road) {
+        const rp = ride.pose();
+        if (-rp.dz * so.st.fx + rp.dx * so.st.fz > 0) ride.uTurn();
+        const s = so.st.s + ride.pos.dir * SHOP_OUT_AHEAD;
+        ride.pos.s = Math.max(1, Math.min(ride.road.length - 1, s));
+        ride.speed = 0;
+        pose = ride.pose();
+      }
+      so.path = exitPath({ ...f.door, fx: out.dx, fz: out.dz }, pose);
+      so.t += dt;
+      const u = Math.min(1, so.t / Math.max(0.01, so.path.seconds));
+      // 歩き始めと終わりだけ緩める（速さの山は平均の 1.15 倍）
+      so.walked = (0.7 * u + 0.3 * u * u * (3 - 2 * u)) * so.path.length;
+      at = exitPoint(so.path, so.walked, out);
+      if (u >= 1) so.phase = "mount";
+      riding = so.phase === "mount";
+    }
+    // 出入り口と自転車ラックの間を、道の側から少し出入り口寄りに見る
+    const c = { x: (f.door.x + f.rack.x) / 2 - so.st.fx * 1.2, z: (f.door.z + f.rack.z) / 2 - so.st.fz * 1.2 };
+    const ex = c.x - so.st.fx * 8.5 - f.ax * 1.5;
+    const ez = c.z - so.st.fz * 8.5 - f.az * 1.5;
+    const eye = { x: ex, y: Math.max(pose.y + 2.6, this.view.surfaceHeight(ex, ez) + 1.5), z: ez };
+    const target = { x: c.x, y: pose.y + 0.9, z: c.z };
+    if (so.phase === "mount" && so.t >= (so.path?.seconds ?? 0) + MOUNT_S) {
+      this.shopOut = null;
+      this.smoothEye = { ...eye };
+      return null;
+    }
+    return { eye, target, at: { ...at, y: riding ? pose.y : this.view.surfaceHeight(at.x, at.z) }, walked: so.walked, riding };
   }
 
   /** 自転車店で整備を頼む: 払って直し、かかった時間を持っている注文の経った時間に足す */
@@ -4125,7 +4195,9 @@ export class Game {
     // 左右のボタン・キーを押し続けている間は、左右位置を動かし続ける（配達の草案 26 章）
     const lane = this.input.lane;
     if (lane && ride && !this.paused && performance.now() - this.input.laneSince > LANE_HOLD_MS) ride.shiftLane(lane * LANE_SPEED * dt);
-    this.manual.brake = this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.carAheadBrake() ? 1 : 0;
+    // 自転車店から出る間は止めておく（配達の草案 40 章）
+    if (this.shopOut) this.manual.pedal = false;
+    this.manual.brake = this.shopOut || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.carAheadBrake() ? 1 : 0;
     this.trainer.power.brake = this.manual.brake;
     this.updateTrainer();
     // 冒険の距離はトレーナー以外で走る時だけ使う（冒険の草案 0 章の 7）
@@ -4235,6 +4307,14 @@ export class Game {
       this.view.nearPlane = NEAR_DEFAULT;
       this.smoothEye = null;
     }
+    // 自転車店から出る間は店先を斜めから見る（配達の草案 40 章）
+    const shop = pose && ride && !this.driving ? this.shopOutView(this.paused ? 0 : dt, pose) : null;
+    if (shop) {
+      eye = shop.eye;
+      target = shop.target;
+      fov = 50;
+      this.view.nearPlane = NEAR_DEFAULT;
+    }
     this.updateSky(dt);
     this.updateTraffic(dt, pose);
     // 「横」が当たった時の小さい揺れ（配達の草案 39 章。動きを減らす設定では無し）
@@ -4266,7 +4346,8 @@ export class Game {
       this.view.realPoles?.setLights(lights);
       this.player.group.visible = !!pose && !this.driving;
       if (pose && this.driving) this.playerCar.update(pose.x - this.view.originX, pose.y, pose.z - this.view.originZ, pose.dx, pose.dz, pose.grade);
-      if (pose && ride && !this.driving) {
+      if (shop && !shop.riding) this.player.walk(this.paused ? 0 : dt, shop.at.x - this.view.originX, shop.at.y, shop.at.z - this.view.originZ, shop.at.dx, shop.at.dz, shop.walked);
+      else if (pose && ride && !this.driving) {
         this.player.cadenceOverride = ride.power === this.trainer.power ? this.trainer.cadenceRpm : null;
         this.player.update(
           this.paused ? 0 : dt,

@@ -37,6 +37,11 @@ export interface RiderTargets {
   headYaw: number;
   /** 後方を見る量（-1..1。左の肩越しが正） */
   look: number;
+  /**
+   * 降りて押して歩く（自転車店から道へ出る。配達の草案 40 章）。あれば腰をサドルでなく hip に置き、上体を lean (rad) だけ前へ倒し、
+   * 足首を ankles（[左, 右]、地面の上）に置く。pedals・saddle・ankles（角度）は使わない
+   */
+  stand?: { hip: V3; lean: number; ankles: [V3, V3] };
 }
 
 /** 古い GLB（材質ごとに分かれた物）の材質名 → 色の表の番号 */
@@ -153,6 +158,13 @@ export class Rider {
     if (this.last) this.update(this.last);
   }
 
+  /** 立った時の腰（骨盤の付け根）と足首の高さ (m)。形が読めるまでは決まった値 */
+  get standHeights(): { pelvis: number; ankle: number } {
+    const p = this.bindings.get("pelvis");
+    const f = this.bindings.get("foot_l");
+    return { pelvis: p ? p.head.y : 0.937, ankle: f ? f.head.y : 0.073 };
+  }
+
   setLod(lod: Lod) {
     this.lod = lod;
   }
@@ -221,15 +233,16 @@ export class Rider {
         b.bone.position.copy(b.localPosition);
         b.bone.quaternion.copy(b.local);
       }
-    const effort = t.effort;
+    const stand = t.stand;
+    const effort = stand ? 0 : t.effort;
     const up = v3(0, 1, 0);
     const X = v3(1, 0, 0);
     // 腰: 立ち漕ぎに近いほど前へ。漕ぐ度に骨盤がわずかに左右へ揺れる
     const sway = Math.sin(t.phase) * (0.006 + effort * 0.031);
     const bob = Math.abs(Math.cos(t.phase)) * 0.004 * (1 - effort);
-    const hip = t.saddle.clone().add(v3(sway, -0.006 - bob + effort * 0.05, -0.014 + effort * 0.1));
-    const lean = t.tuck ? 1.13 : 1.0 - effort * 0.06;
-    const roll = Math.sin(t.phase) * (0.012 + effort * 0.05);
+    const hip = stand ? stand.hip.clone() : t.saddle.clone().add(v3(sway, -0.006 - bob + effort * 0.05, -0.014 + effort * 0.1));
+    const lean = stand ? stand.lean : t.tuck ? 1.13 : 1.0 - effort * 0.06;
+    const roll = stand ? 0 : Math.sin(t.phase) * (0.012 + effort * 0.05);
     const tilt = new THREE.Quaternion().setFromAxisAngle(X, lean).premultiply(new THREE.Quaternion().setFromAxisAngle(v3(0, 0, 1), roll));
     const root = this.bindings.get("pelvis")!.head;
     const body = (p: V3) => p.clone().sub(root).applyQuaternion(tilt).add(hip);
@@ -267,9 +280,9 @@ export class Rider {
       const i = side > 0 ? 0 : 1;
       const pedal = t.pedals[i];
       // 拇指球がペダルの軸に乗る。足首の位置はつま先の下がりで変わる
-      const pitch = t.ankles[i];
+      const pitch = stand ? 0 : t.ankles[i];
       const footQ = new THREE.Quaternion().setFromAxisAngle(X, pitch);
-      const ankle = pedal.clone().add(v3(side * 0.008, 0.066, -0.07).applyQuaternion(footQ));
+      const ankle = stand ? stand.ankles[i].clone() : pedal.clone().add(v3(side * 0.008, 0.066, -0.07).applyQuaternion(footQ));
       const thigh = this.bindings.get("thigh_" + suffix)!;
       const calf = this.bindings.get("calf_" + suffix)!;
       const hipJoint = body(thigh.head);

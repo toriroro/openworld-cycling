@@ -33,6 +33,7 @@ export class RestCard {
   private rows: HTMLElement;
   private list: HTMLElement;
   private note: HTMLElement;
+  private close: HTMLButtonElement;
   /** いま出している所 */
   stop: RestStop | null = null;
   onClose: () => void = () => {};
@@ -46,7 +47,7 @@ export class RestCard {
     this.list = h("div", "rest-items", "", this.root);
     this.note = h("div", "rest-note", "", this.root);
     const btns = h("div", "delivery-buttons", "", this.root);
-    const close = h("button", "btn", "閉じる", btns);
+    const close = (this.close = h("button", "btn", "閉じる", btns));
     close.type = "button";
     close.addEventListener("click", () => this.onClose());
   }
@@ -55,8 +56,10 @@ export class RestCard {
     return !this.root.classList.contains("hidden");
   }
 
-  /** 出す・出し直す。state は見出しの右、rows は具合などの行、entries は押せる釦の並び */
-  show(stop: RestStop, state: string, rows: [string, string][], entries: CardEntry[], note = "") {
+  /** 出す・出し直す。state は見出しの右、rows は具合などの行、entries は押せる釦の並び、close は閉じる釦の字（自転車店は「配達に戻る」） */
+  show(stop: RestStop, state: string, rows: [string, string][], entries: CardEntry[], note = "", close = "閉じる") {
+    this.close.textContent = close;
+    this.close.classList.toggle("primary", close !== "閉じる");
     this.stop = stop;
     this.title.textContent = stop.name;
     this.state.textContent = state;

@@ -7,6 +7,7 @@ import { PaletteMaterial } from "./palette.ts";
 import { Rider } from "./rider.ts";
 import { ankling, FIT, type Lod, RoadBike } from "./road-bike.ts";
 import { Cargo, type CargoLook } from "./cargo.ts";
+import { v3 } from "./shapes.ts";
 
 export interface CyclistPose {
   /** クランクの角度（左が前で 0） */
@@ -218,6 +219,52 @@ export class CyclistModel {
     }
     this.lookTime += dt;
     this.pose(dt, { phase: this.phase, speed, watts, distance, steer: this.steer + wobble + nSteer, lean: this.lean + nLean, firstPerson, headYaw: this.headYaw, look: this.lookAmount() });
+  }
+
+  /**
+   * 降りて自転車を押して歩く（自転車店から道へ出る。配達の草案 40 章）。位置・向きは update と同じ形。walked は歩いた道のり (m)。
+   * 人は自転車の左に立ち、左手を左のブラケット、右手をハンドルの中ほどに置いて、上体を少し前へ倒す。車体は傾けない
+   */
+  walk(dt: number, x: number, y: number, z: number, dx: number, dz: number, walked: number) {
+    this.clock += dt;
+    this.trail = [];
+    this.yaw = Math.atan2(dx, dz);
+    this.yawRate = 0;
+    this.lean = 0;
+    this.steer = 0;
+    this.headYaw = 0;
+    this.nudgeT = 0;
+    this.group.position.set(x, y, z);
+    this.group.rotation.set(0, this.yaw, 0);
+    this.bike.update(walked, 0, 1.2, this.phase);
+    // 一歩 0.6m。左右の足は半周ずらす。前へ出す足を少し上げる
+    const STEP = 0.6;
+    const g = (walked / STEP) * Math.PI;
+    const h = this.rider.standHeights;
+    const HX = 0.4;
+    const HZ = 0.22;
+    const foot = (side: 1 | -1) => {
+      const a = g + (side < 0 ? Math.PI : 0);
+      return v3(HX + side * 0.1, h.ankle + 0.012 + 0.06 * Math.max(0, Math.cos(a)), HZ + 0.24 * Math.sin(a));
+    };
+    const hip = v3(HX, h.pelvis - 0.04 + 0.012 * Math.abs(Math.cos(g)), HZ);
+    const left = this.bike.hoodPoint(1);
+    const mid = left.clone().lerp(this.bike.hoodPoint(-1), 0.4);
+    this.rider.update({
+      pedals: [this.bike.pedalPoint(1, this.phase), this.bike.pedalPoint(-1, this.phase)],
+      hands: [left, mid],
+      saddle: FIT.saddle,
+      effort: 0,
+      phase: 0,
+      tuck: false,
+      firstPerson: false,
+      ankles: [0, 0],
+      headYaw: 0,
+      look: 0,
+      stand: { hip, lean: 0.32, ankles: [foot(1), foot(-1)] },
+    });
+    this.can.visible = false;
+    this.cargo.placeBag(this.rider.chest, this.rider.chestQ, false);
   }
 
   /**

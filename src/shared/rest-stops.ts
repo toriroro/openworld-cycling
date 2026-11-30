@@ -228,3 +228,17 @@ export function restBlock(item: RestItem, money: number, energyShare: number, le
   if (energyShare >= 0.999 && (!item.legs || legsShare >= 0.999)) return "体力は 100%";
   return null;
 }
+
+/**
+ * 自転車店の店先の並び（配達の草案 40 章）: 置き看板（st）の横に、出入り口（自転車を押して出てくる所）と自転車ラック（前輪を差す所の並び）。
+ * along は道に沿う向き（看板から見て道の右）の距離 (m)、inward は看板から建物の側への距離 (m)。
+ * 建物に食い込まないよう、建物の中心までの距離の 35% より奥にはしない
+ */
+export function bikeShopFront(st: RestStop): { door: { x: number; z: number }; rack: { x: number; z: number }; ax: number; az: number } {
+  const ax = -st.fz;
+  const az = st.fx;
+  const toCenter = Math.sqrt((st.bx - st.x) * (st.bx - st.x) + (st.bz - st.z) * (st.bz - st.z));
+  const inward = Math.max(0.4, Math.min(1.8, toCenter * 0.35));
+  const at = (along: number, k: number) => ({ x: st.x + ax * along + st.fx * inward * k, z: st.z + az * along + st.fz * inward * k });
+  return { door: at(-1.8, 1), rack: at(2.4, 1), ax, az };
+}
