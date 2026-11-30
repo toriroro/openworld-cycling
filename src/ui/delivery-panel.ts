@@ -2,6 +2,7 @@
 // 文言は操作・状態・事実情報だけ。
 
 import { type DeliveryOrder, type DeliveryResult, ORDER_KIND_LABELS, ORDER_SOURCE_LABELS } from "../shared/delivery.ts";
+import { countUp, yen } from "./count-up.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -137,13 +138,33 @@ export class DeliveryPanel {
       ["かかった時間", fmtDuration(r.elapsed)],
       ["期限", `${fmtDuration(r.order.limit)}${r.late ? "（遅れ）" : ""}`],
       ["走った距離", km(r.ridden)],
-      ["報酬", `${r.reward} 円`],
-      ["所持金", `${money} 円`],
+      ["報酬", yen(0)],
+      ["所持金", yen(money - r.reward)],
       ["届けた数", `${count} 件（期限内 ${onTime} 件）`],
       ...extra,
     ]);
     this.button("配達アプリを開く", () => this.onOther(), true);
     this.button("閉じる", () => this.onClose());
+    this.countMoney(r.reward, money);
+  }
+
+  /**
+   * お金の数が増えていく見せ方（App Store の草案 3.3.2）: 報酬を 0 から数え、続けて所持金を前の額から数え上げ、
+   * 横に「+報酬」を出す。数えている間も、ボタンはすぐ押せる
+   */
+  private countMoney(reward: number, money: number) {
+    const dd = (k: string) => [...this.rows.querySelectorAll("dt")].find((d) => d.textContent === k)?.nextElementSibling as HTMLElement | undefined;
+    const rew = dd("報酬");
+    const wal = dd("所持金");
+    if (!rew || !wal) return;
+    rew.classList.add("money-gain");
+    const value = h("span", "money-value", yen(money - reward));
+    wal.replaceChildren(value);
+    void countUp(rew, 0, reward, yen, 200).then(() => {
+      if (!wal.isConnected || reward <= 0) return countUp(value, money - reward, money, yen);
+      h("span", "money-plus", `+${reward.toLocaleString("ja-JP")}`, wal);
+      return countUp(value, money - reward, money, yen);
+    });
   }
 
   hide() {

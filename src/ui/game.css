@@ -2993,3 +2993,32 @@ html, body {
   line-height: 1.5;
   color: #c9d1d6;
 }
+
+/* お金の数が増えていく見せ方（src/ui/count-up.ts。App Store の草案 3.3.2） */
+.stop-rows dd.money-gain {
+  color: var(--accent);
+  font-weight: 700;
+}
+.money-value.counting,
+.stop-rows dd.counting {
+  color: var(--accent);
+}
+.money-plus {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(255, 211, 77, 0.18);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  animation: money-pop 0.45s ease-out both;
+}
+@keyframes money-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+  60% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .money-plus { animation: none; }
+}
