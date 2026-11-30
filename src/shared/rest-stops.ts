@@ -67,6 +67,8 @@ const SIDEWALK = 0.9;
 
 /** 1 階に店の看板がある建物の型（店・古い店・雑居ビル・貸店舗。src/render/building/styles.ts で看板の帯を描く物） */
 const SIGNED_STYLES = new Set(["shop", "oldshop", "tenant", "strip"].map((n) => BUILDING_STYLES.indexOf(n as (typeof BUILDING_STYLES)[number])));
+/** オフィスビルは 1 階が店の物（印の 4）だけ看板がある（島の草案 15.26） */
+const STYLE_OFFICE = BUILDING_STYLES.indexOf("office");
 /** チェーンの店にする看板（食堂。建物の 1 階の看板の字と合う）。src/shared/work-places.ts の SHOP_SIGNS の 5 */
 export const CHAIN_SIGN = 5;
 /** 自転車店・車の整備にする看板（自転車店・燃料店）。SHOP_SIGNS の 27・29 */
@@ -107,8 +109,8 @@ export interface RestStop {
 }
 
 /** 建物 1 棟分の、体力を戻す所の候補（店はチェーン、ほかの建物は自販機）。無ければ null */
-function candidate(style: number, seed: number): RestKind | null {
-  if (SIGNED_STYLES.has(style)) {
+function candidate(style: number, seed: number, flags: number): RestKind | null {
+  if (SIGNED_STYLES.has(style) || (style === STYLE_OFFICE && (flags & 4) !== 0)) {
     const c = chainOf(seed);
     if (c) return c;
     const sign = signOf(seed);
@@ -177,7 +179,7 @@ export function restStopsNear(
         const bz = D[o + 1];
         if ((bx - x) * (bx - x) + (bz - z) * (bz - z) > r2) continue;
         const seed = D[o + 15] >>> 0;
-        const kind = candidate(D[o + 12], seed);
+        const kind = candidate(D[o + 12], seed, D[o + 14]);
         if (!kind) continue;
         if (inside && !inside(bx, bz)) continue;
         let st = cache?.get(seed);

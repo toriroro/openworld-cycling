@@ -573,7 +573,8 @@ export const BUILDING_REC = 16;
  * 記録の並び: 0 x, 1 z, 2 幅, 3 奥行き, 4 壁の高さ, 5 幅の向き, 6 地面の低い所, 7 地面の高い所, 8 前の道路の高さ, 9 前の道路までの間, 10 道路の側 (±1),
  * 11 階数, 12 型（BUILDING_STYLES の番号）, 13 屋根（BUILDING_ROOFS の番号）, 14 印（1 瓦, 2 塗り壁, 4 1 階が店）, 15 種
  */
-export const BUILDING_STYLES = ["house", "oldhouse", "apartment", "mansion", "shop", "oldshop", "tenant", "strip"] as const;
+/** 型の番号は記録に入るので、足す時は後ろに足す（office は島のオフィス街。島の草案 15.26） */
+export const BUILDING_STYLES = ["house", "oldhouse", "apartment", "mansion", "shop", "oldshop", "tenant", "strip", "office"] as const;
 export const BUILDING_ROOFS = ["gable", "hip", "shed", "flat"] as const;
 
 export interface HokkaidoBuildingIndex {

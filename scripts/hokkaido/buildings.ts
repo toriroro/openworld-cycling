@@ -479,7 +479,8 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
     // 島の生成（scripts/island/town.ts）は型と階数を決めて渡す。階数は下の building:levels で入る
     const given = b.tags["island:style"] as BuildingStyle | undefined;
     if (given && BUILDING_STYLES.includes(given)) {
-      style = given;
+      // 島のオフィス街（building=office）は、看板の無いオフィスビルの型にする（島の草案 15.26）
+      style = given === "tenant" && tag === "office" ? "office" : given;
       floors = 1;
       shopUse = b.tags["island:shop"] === "yes";
     } else if (pick) {
@@ -558,13 +559,15 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
     if (style === "house" || style === "oldhouse") h = floors === 2 ? 6.2 : 3.9;
     else if (style === "shop" || style === "oldshop") h = floors === 2 ? 6.6 : 4.0;
     else if (style === "strip") h = floors === 1 ? 4.2 : 3.6 + (floors - 1) * 3.4;
+    // オフィスビルは 1 階のロビーが高く、階も少し高い
+    else if (style === "office") h = 4.4 + (floors - 1) * 3.6;
     else if (style === "apartment") h = floors * 2.95;
     else if (style === "mansion") h = floors * 2.95;
     else h = 3.6 + (floors - 1) * 3.2;
     if (height > 0) h = height;
     // PLATEAU の計測高さは屋根の最高点まで。平らな屋根の型（集合住宅・マンション・テナント・平屋の店舗）はそのまま壁の高さにする。
     // 一軒家・店は屋根を上に載せるので、階数からの高さのまま
-    const flat = style === "apartment" || style === "mansion" || style === "tenant" || style === "strip";
+    const flat = style === "apartment" || style === "mansion" || style === "tenant" || style === "strip" || style === "office";
     if (usage && flat && pHeight > 0) {
       h = Math.max(3, pHeight);
       // 計測高さが階数に比べて高すぎる（1 階あたり 6m 超。塔屋・広告塔などまで）物は、階数から
@@ -581,7 +584,7 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
     const roof = style === "house" ? (v < 0.55 ? 3 : v < 0.8 ? 0 : v < 0.92 ? 2 : 1) : style === "oldhouse" || style === "oldshop" ? (v < 0.85 ? 0 : 1) : style === "shop" && v < 0.4 ? 0 : 3;
     const tile = (style === "oldhouse" || style === "oldshop") && r(9) < 0.2;
     const plaster = r(10) > 0.7;
-    const shop = style === "shop" || style === "oldshop" || (style === "tenant" && (usage || given ? shopUse : mainRoad));
+    const shop = style === "shop" || style === "oldshop" || ((style === "tenant" || style === "office") && (usage || given ? shopUse : mainRoad));
     st.byStyle[style] = (st.byStyle[style] ?? 0) + 1;
     const flags = (tile ? 1 : 0) | (plaster ? 2 : 0) | (shop ? 4 : 0);
     const v16 = [cx, cz, w, d, h, angle, lo - 0.3, hi + 0.15, roadY + 0.1, gap, front, floors, BUILDING_STYLES.indexOf(style), roof, flags, seed];

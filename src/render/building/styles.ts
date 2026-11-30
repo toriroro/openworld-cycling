@@ -5,11 +5,13 @@
 // - マンション: 3〜5 階、タイルか塗りの壁、道路側に連続したベランダ、裏に開放廊下、塔屋と高架水槽
 // - 商店: 看板建築（正面だけ高く立ち上げた平らな壁）、木造の古い商店（平入り、庇、木のガラス戸）
 // - テナント: 3〜5 階のテナントビル（1 階の店、階ごとの看板、積み重ねた袖看板）、平屋の貸店舗（店が横に並ぶ）
+// - オフィスビル: 8〜20 階。看板は無い。横長の窓の帯・ガラスの壁・柱の間の窓。1 階はガラスのロビーと風除室（一部は 1 階が店）
 // 形は寸法と種（seed）だけから決まる。
 
 import type { Building, BuildingStyle } from "../town-layout.ts";
 import {
   acUnit,
+  at,
   balcony,
   band,
   blockFence,
@@ -122,6 +124,8 @@ export function buildBuilding(k: Kit, b: Building, c: V3) {
       return tenant(x);
     case "strip":
       return strip(x);
+    case "office":
+      return office(x);
   }
 }
 
@@ -506,3 +510,93 @@ function strip(x: Ctx) {
   fbox(k.out.trim, front, 0, L, y0 + 2.7, y0 + 2.82, 0, 1.2, C_DARK, true);
 }
 
+
+/** オフィスビルの壁: ガラスの壁の色（青みの灰・緑みの灰）と、窓の帯の間の壁（タイル・塗り） */
+const GLASS_WALL = ["#4c5f6b", "#5a6b70", "#465868", "#55665f", "#3f4f5a"].map(hex);
+const OFFICE_TILE = ["#c9c1b2", "#b5aea2", "#d8d3c8", "#8f8a82", "#a7998a", "#e2ded4"].map(hex);
+/** ガラスの壁の窓に掛ける色（空を映す青み） */
+const GLASS_TINT: Rgb = [0.78, 0.88, 0.98];
+
+/**
+ * 面の a0〜a1 を、すき間 gap の窓で埋める（横長の窓の帯・ガラスの壁）。1 枚の幅は pitch に近い長さ。
+ * 窓の数が多くなり過ぎないよう、1 枚は 2.4m 以上にする（三角形を増やさない）
+ */
+function fill(k: Kit, fc: Face, a0: number, a1: number, y: number, h: number, pitch: number, gap: number, cell: Rect, tint: Rgb = WHITE) {
+  if (a1 - a0 < 1.2 || h < 0.4) return;
+  const n = Math.max(1, Math.round((a1 - a0) / Math.max(2.4, pitch)));
+  const step = (a1 - a0) / n;
+  for (let i = 0; i < n; i++) pic(k, fc, a0 + step * i + gap / 2, y, step - gap, h, cell, false, 0.035, tint);
+}
+
+/**
+ * オフィスビル（島のオフィス街。8〜20 階。島の草案 15.26）: 看板・袖看板は付けない。
+ * 壁は 3 通り: 横長の窓の帯（タイルか塗りの帯と窓が交互）、ガラスの壁（階の境の細い線だけ）、柱の間の窓（縦の柱が通る）。
+ * 1 階はガラスのロビーと風除室（北国のビルの入口）。印の「1 階が店」の物は、1 階だけ店の正面と看板の帯にする
+ */
+function office(x: Ctx) {
+  const { k, b, f, fc, r, y0, yW } = x;
+  const t = r(1);
+  const kind = t < 0.42 ? "band" : t < 0.72 ? "glass" : "grid";
+  const wk: WallKind = r(2) < 0.55 ? "tilewall" : "mortar";
+  const solid = wk === "tilewall" ? pick(OFFICE_TILE, b.tone + (b.seed % 3)) : pick(RC, b.tone);
+  const wm = k.out[wk], wt = k.tex[wk];
+  const glassCol = pick(GLASS_WALL, b.tone + (b.seed % 5));
+  const h1 = Math.min(4.4, b.h * 0.5);
+  const up = Math.max(1, b.floors - 1);
+  const fh = (b.h - h1) / up;
+  // 壁: ガラスの壁は 2 階から上をガラスの色、1 階と屋上の立ち上がりは塗りかタイル
+  if (kind === "glass") {
+    walls(wm, f, b.base, y0 + h1, solid, wt);
+    walls(k.out.trim, f, y0 + h1, yW, glassCol, 1);
+  } else walls(wm, f, b.base, yW, solid, wt);
+  // 屋上は明るい灰（防水の塗り。大きな屋根が黒く重く見えないように）
+  flatRoof(k, f, yW, 0.9, wm, wt, solid, hex("#8d8c88"));
+  const side = r(3) < 0.5 ? -1 : 1;
+  rooftop(k, f, yW + 0.9, wm, wt, solid, true, false, side);
+  // 屋上の設備（冷却塔の箱）
+  k.out.trim.box(at(f, -side * (f.hw * 0.35), -f.hd * 0.25, yW + 0.9 + 0.9), f.U, f.F, Math.min(4, f.hw), 1.8, Math.min(3, f.hd), hex("#b9bdbe"));
+  const [front, right, back, left] = fc;
+  const L = front.len, A = k.atlas.cell;
+  // 1 階と 2 階の境の帯（石張りの軒）
+  for (const s of fc) fbox(k.out.trim, s, -0.05, s.len + 0.05, y0 + h1 - 0.45, y0 + h1, 0, 0.18, C_SLAB, true);
+  // 2 階から上
+  const cell = kind === "grid" ? (r(4) < 0.5 ? A.bldg : A.tallA) : r(4) < 0.6 ? A.ribbon : A.bldg;
+  for (const s of fc) {
+    for (let fl = 1; fl <= up && b.floors > 1; fl++) {
+      const y = y0 + h1 + (fl - 1) * fh;
+      if (kind === "band") fill(k, s, 0.5, s.len - 0.5, y + fh * 0.3, fh * 0.55, 3.2, 0.1, cell);
+      else if (kind === "glass") fill(k, s, 0.15, s.len - 0.15, y + 0.12, fh - 0.24, 3.0, 0.06, cell, GLASS_TINT);
+      else fill(k, s, 0.9, s.len - 0.9, y + fh * 0.22, fh * 0.62, 2.6, 0.7, cell);
+    }
+  }
+  // 柱の間の窓: 角と間の縦の柱を壁から少し出す
+  if (kind === "grid") {
+    for (const s of fc) {
+      const n = Math.max(1, Math.round((s.len - 1.8) / 7.5));
+      for (let i = 0; i <= n; i++) {
+        const a = 0.45 + ((s.len - 0.9) * i) / n;
+        fbox(wm, s, a - 0.45, a + 0.45, y0 + h1, yW, 0, 0.25, solid);
+      }
+    }
+  }
+  // 1 階
+  if (b.shop) {
+    // 1 階が店: 端にビルの入口、ほかは店の正面と看板の帯
+    const e0 = side < 0 ? 0.4 : L - 2.4;
+    pic(k, front, e0, y0 + 0.08, 2.0, 2.4, A.doorGlass);
+    fbox(k.out.trim, front, e0 - 0.2, e0 + 2.2, y0 + 2.6, y0 + 2.72, 0, 1.2, C_ALUMI, true);
+    const s0 = side < 0 ? 3.0 : 0.4, s1 = side < 0 ? L - 0.4 : L - 3.0;
+    shopGlass(k, front, s0, s1, y0 + 0.08, b.seed, r(5) < 0.1);
+    signBand(k, front, s0 - 0.1, s1 + 0.1, y0 + 2.85, 0.7, 0.16, signOf(b));
+  } else {
+    // ロビー: ガラスを並べ、真ん中に風除室と庇
+    fill(k, front, 0.4, L - 0.4, y0 + 0.08, Math.min(3.4, h1 - 0.7), 1.8, 0.12, A.glassPanel);
+    vestibule(k, front, L / 2, y0, 0.12, 3.2, 1.8);
+    fbox(k.out.trim, front, L / 2 - 3.2, L / 2 + 3.2, y0 + h1 - 0.95, y0 + h1 - 0.75, 0, 3.0, C_ALUMI, true);
+  }
+  // 横の 1 階は窓の帯、裏は通用口と室外機
+  for (const s of [right, left]) fill(k, s, 1.0, s.len - 1.0, y0 + 1.0, 1.6, 3.2, 0.3, A.ribbon);
+  pic(k, back, 1.0, y0 + 0.1, 0.95, 2.1, A.doorApt);
+  fill(k, back, 3.0, L - 1.0, y0 + 1.0, 1.6, 3.2, 0.3, A.ribbon);
+  for (let i = 0; i < 3; i++) if (r(60 + i) < 0.7) acUnit(k, back, 2.2 + (L - 4) * r(70 + i), y0 + 0.05);
+}

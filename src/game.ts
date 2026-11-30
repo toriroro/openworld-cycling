@@ -1170,6 +1170,7 @@ export class Game {
       addresses: this.addresses ?? undefined,
       marks: () => [...this.deliveryMarks(), ...this.workMarks(true)],
       rests: () => this.restsForMap(),
+      plants: () => this.plantMarks(),
       route: () => this.routeLine(),
       onMark: (no) => this.goToMark(no),
       territory: () => this.territoryLayer(),
@@ -2782,6 +2783,12 @@ export class Game {
     else this.restStops = restStopsNear(b, this.roads.net.roads, pose.x, pose.z, 450, (x, z) => this.inDeliveryArea(x, z), this.restCache);
     const near = pose ? this.restStops.filter((s) => Math.hypot(s.x - pose.x, s.z - pose.z) < 260) : [];
     this.view.restStops.update(near, this.view.originX, this.view.originZ);
+  }
+
+  /** 地図の工場・倉庫の印（開いた地区の工業地帯。業態の草案 16 章） */
+  private plantMarks() {
+    const zone = this.view.world.delivery?.industry;
+    return this.mode === "delivery" && zone && this.streetWork ? this.streetWork.depotMarks(zone, (x, z) => this.inOpenArea(x, z), [...this.areas].join()) : [];
   }
 
   /** 世界地図に出す体力を戻す所（今いる所から 1km。2 秒ごとに選び直す） */
@@ -4540,7 +4547,7 @@ export class Game {
     // 小地図（10 回／秒）と世界地図の表示
     if (pose && t - this.minimapT > 100) {
       this.minimapT = t;
-      this.minimap.draw({ roads: this.roads.roadEntries(), pois: this.roads.pois.values(), ridden: this.ridden, stamped: this.stampSet, x: pose.x, z: pose.z, dx: pose.dx, dz: pose.dz, goal, landmarks: this.landmarkMarks(), work: this.workMarks(), targets: this.deliveryMarks(), route: this.routeLine(), rests: this.restStops });
+      this.minimap.draw({ roads: this.roads.roadEntries(), pois: this.roads.pois.values(), ridden: this.ridden, stamped: this.stampSet, x: pose.x, z: pose.z, dx: pose.dx, dz: pose.dz, goal, landmarks: this.landmarkMarks(), work: this.workMarks(), targets: this.deliveryMarks(), route: this.routeLine(), rests: this.restStops, plants: this.plantMarks() });
       this.warnLowEnergy(pose);
       this.warnCare(pose);
       this.updateCargo();

@@ -30,6 +30,14 @@ export interface FlaggedHouse {
   z: number;
 }
 
+/** 地図の工場・倉庫の印（店の仕入れの受け取り。業態の草案 16 章）。name は DEPOT_KINDS の名前 */
+export interface DepotMark {
+  x: number;
+  z: number;
+  name: string;
+  kind: "factory" | "warehouse";
+}
+
 export type StreetAsk = { kind: "errand"; errand: Errand } | { kind: "house"; flag: FlaggedHouse };
 
 export class StreetWork {
@@ -164,6 +172,27 @@ export class StreetWork {
       return supplyOrder(from, to, x, z, no);
     }
     return null;
+  }
+
+  private depotCache: { key: string; list: DepotMark[] } | null = null;
+
+  /**
+   * 地図に出す工場・倉庫の印（業態の草案 16 章）: zone（工業地帯）の中で ok（開いた地区）の物すべて。
+   * key が同じ間（開いた地区の数など）は前の結果を返す（世界地図・小地図は毎回呼ぶので）
+   */
+  depotMarks(zone: Rect, ok: (x: number, z: number) => boolean, key: string | number): DepotMark[] {
+    const b = this.buildings;
+    if (!b) return [];
+    const k = `${key}:${b.data.length}`;
+    if (this.depotCache?.key === k) return this.depotCache.list;
+    const cx = (zone.x0 + zone.x1) / 2, cz = (zone.z0 + zone.z1) / 2;
+    const r = Math.sqrt((zone.x1 - cx) * (zone.x1 - cx) + (zone.z1 - cz) * (zone.z1 - cz));
+    const list = depotsNear(b, cx, cz, r, zone, (x, z) => this.inside(x, z) && ok(x, z)).map((d): DepotMark => {
+      const name = DEPOT_KINDS[d.sign].name;
+      return { x: d.x, z: d.z, name, kind: name.endsWith("工場") ? "factory" : "warehouse" };
+    });
+    this.depotCache = { key: k, list };
+    return list;
   }
 
   /** 出前の店のうち、届けた件数が常連の数に達した物 */

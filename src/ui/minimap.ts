@@ -4,7 +4,7 @@
 import type { Poi, Road } from "../shared/world/types.ts";
 import type { RiddenLog } from "../sim/ridden.ts";
 import { platform } from "../platform/index.ts";
-import { drawLandmark, REST_COLORS, ROUTE_COLOR, TARGET_COLORS } from "./world-map.ts";
+import { drawLandmark, drawPlant, REST_COLORS, ROUTE_COLOR, spaced, TARGET_COLORS } from "./world-map.ts";
 import { L, tr } from "../shared/i18n.ts";
 
 const RIDDEN = "#ff8a1f";
@@ -27,6 +27,8 @@ export interface MinimapInput {
   work?: { x: number; z: number }[];
   /** 体力を戻す所（配達の草案 28 章）: 自販機は水色の小さな点、店は橙の丸に白い縁 */
   rests?: { x: number; z: number; kind: "vending" | "gyudon" | "teishoku" | "bike" | "car" }[];
+  /** 工場・倉庫（店の仕入れの受け取り。業態の草案 16 章）: 紫の角の丸い四角 */
+  plants?: { x: number; z: number }[];
   /** 配達の行き先（受け取り・届け先）。円の外なら縁に出す（配達の草案 26 章） */
   targets?: { x: number; z: number; kind: "pickup" | "dropoff"; active: boolean }[];
   /** 行き先までの経路の線（世界座標 x, z の交互の並び） */
@@ -238,6 +240,15 @@ export class Minimap {
         ctx.strokeStyle = "#ffffff";
         ctx.stroke();
       }
+    }
+    // 工場・倉庫（拡大した段では、のこぎり屋根の形も描く）。重なる印は間引く
+    const drawn: number[] = [];
+    const ps = (this.radiusM <= 350 ? 4.5 : 3.2) * dpr;
+    for (const p of m.plants ?? []) {
+      const [sx, sy] = toScreen(p.x, p.z);
+      if ((sx - R) ** 2 + (sy - R) ** 2 > (R - 6 * dpr) ** 2) continue;
+      if (!spaced(drawn, sx, sy, ps * 2.6)) continue;
+      drawPlant(ctx, sx, sy, ps, 1.2 * dpr);
     }
     // 仕事の印（橙の菱形）
     for (const w of m.work ?? []) {

@@ -67,6 +67,8 @@ export interface GameMapLayer {
   marks?: () => { x: number; z: number; name: string; kind?: "pickup" | "dropoff"; active?: boolean; id?: number }[];
   /** 体力を戻す所（配達の草案 28 章）。拡大した時に名前 */
   rests?: () => { x: number; z: number; kind: "vending" | "gyudon" | "teishoku" | "bike" | "car"; name: string }[];
+  /** 工場・倉庫（店の仕入れの受け取り。業態の草案 16 章）。拡大した時に名前 */
+  plants?: () => { x: number; z: number; name: string; kind: "factory" | "warehouse" }[];
   /** 受け取り・届け先の印を押した時（id は marks の id）。押した所が印でなければ onTap（配達の草案 27 章） */
   onMark?: (id: number) => void;
   /** 行き先までの経路の線（世界座標 x, z の交互の並び。配達の草案 26 章） */
@@ -91,6 +93,42 @@ export const REST_COLORS = { vending: "#4cc3ff", shop: "#e2771e", bike: "#2a9d5a
 const REST_MARK: Record<string, string> = { gyudon: "食", teishoku: "食", bike: "自", car: "車" };
 /** 英語の時の丸の中の字（F = 食べる所、B = 自転車店、C = 燃料店） */
 const REST_MARK_EN: Record<string, string> = { gyudon: "F", teishoku: "F", bike: "B", car: "C" };
+
+/** 工場・倉庫の印の色（小地図と世界地図。業態の草案 16 章） */
+export const PLANT_COLOR = "#6a5c9c";
+
+/** 工場・倉庫の印: 角の丸い四角に、のこぎり屋根の形（字を使わないので、英語の表示でも同じ）。s は四角の半分の大きさ (px) */
+export function drawPlant(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, edge: number) {
+  ctx.beginPath();
+  ctx.roundRect(x - s, y - s, s * 2, s * 2, s * 0.3);
+  ctx.fillStyle = PLANT_COLOR;
+  ctx.fill();
+  ctx.lineWidth = edge;
+  ctx.strokeStyle = "#ffffff";
+  ctx.stroke();
+  if (s < 4) return;
+  // のこぎり屋根の建物
+  const w = s * 1.3, b = y + s * 0.55, h = s * 0.5;
+  ctx.beginPath();
+  ctx.moveTo(x - w / 2, b);
+  ctx.lineTo(x - w / 2, b - h);
+  for (let i = 0; i < 3; i++) {
+    const a = x - w / 2 + (w * i) / 3;
+    ctx.lineTo(a + w / 3, b - h - s * 0.45);
+    ctx.lineTo(a + w / 3, b - h);
+  }
+  ctx.lineTo(x + w / 2, b);
+  ctx.closePath();
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+}
+
+/** 画面の (x, y) が、描いた印（drawn は x, y の交互の並び）のどれからも gap (px) 以上離れていれば、drawn に足して true */
+export function spaced(drawn: number[], x: number, y: number, gap: number): boolean {
+  for (let i = 0; i < drawn.length; i += 2) if ((drawn[i] - x) * (drawn[i] - x) + (drawn[i + 1] - y) * (drawn[i + 1] - y) < gap * gap) return false;
+  drawn.push(x, y);
+  return true;
+}
 
 /** 経路の線と、受け取り・届け先の色（3D の光の柱・円と同じ。配達の草案 26 章） */
 export const ROUTE_COLOR = "#2fd0ff";
@@ -829,6 +867,18 @@ export class WorldMap {
         ctx.textAlign = "start";
       }
       if (this.mpp <= 3) label(ctx, r.name, sx + 10, sy + 4, 11, "#1b1b1b");
+    }
+
+    // 工場・倉庫（店の仕入れの受け取り）。立ち寄る所と同じく、引いた縮尺では出さない。重なる印は間引く（工業地帯に 150 ほどある）
+    if (this.mpp <= 7) {
+      const drawn: number[] = [];
+      for (const p of this.opts.game?.plants?.() ?? []) {
+        if (p.x < v.x0 || p.x > v.x1 || p.z < v.z0 || p.z > v.z1) continue;
+        const [sx, sy] = toScreen(p.x, p.z);
+        if (!spaced(drawn, sx, sy, this.mpp <= 3 ? 22 : 18)) continue;
+        drawPlant(ctx, sx, sy, 7, 1.5);
+        if (this.mpp <= 3) label(ctx, tr(p.name), sx + 10, sy + 4, 11, "#1b1b1b");
+      }
     }
 
     // 名所（どの縮尺でも出す。行った名所は塗る）

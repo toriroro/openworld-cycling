@@ -45,7 +45,7 @@ export interface Building {
 }
 
 /** 建物の型（形は src/render/building/styles.ts） */
-export type BuildingStyle = "house" | "oldhouse" | "apartment" | "mansion" | "shop" | "oldshop" | "tenant" | "strip";
+export type BuildingStyle = "house" | "oldhouse" | "apartment" | "mansion" | "shop" | "oldshop" | "tenant" | "strip" | "office";
 
 export interface Cafe {
   poi: Poi;

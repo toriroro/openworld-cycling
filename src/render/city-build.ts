@@ -26,6 +26,7 @@ const WALL: Record<BuildingStyle, Rgb[]> = {
   oldshop: ["#b4a68e", "#a39782"].map(hex),
   tenant: ["#b8b5af", "#a8a49d", "#c6c2ba", "#93908b", "#d0ccc4"].map(hex),
   strip: ["#d0ccc3", "#bebab1", "#c8c8c4"].map(hex),
+  office: ["#5f7480", "#c9c4ba", "#8a9298", "#d6d2ca", "#4f6470"].map(hex),
 };
 /** 家の金属の屋根（青・赤茶・緑・灰）と、陸屋根の灰 */
 const ROOF_HOME = ["#3d4e60", "#5e3a32", "#33503f", "#4b4b4b", "#6b6a66"].map(hex);
