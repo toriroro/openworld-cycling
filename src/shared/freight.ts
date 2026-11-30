@@ -5,7 +5,7 @@
 
 import { BALANCE, type Company, type Contract, type EconomyState, type FreightDay, kindOf, MONTH, ownCompany, runsOf, runsOfKind, TRUCK_KINDS, type TruckKind, VEHICLES, WEEK } from "./economy.ts";
 import { hash, hashString, hashUnit } from "./world/hash.ts";
-import { DAY_MS, weatherAt, worldDay } from "./world/weather.ts";
+import { DAY_MS, weatherAt, type WeatherKind, worldDay } from "./world/weather.ts";
 
 /** 積み・降ろし (ms)、期限の余裕（片道の 1.5 倍 + 60 分）、遅れた時の運賃の割合【初期値】 */
 const LOAD_MS = 20 * 60_000;
@@ -21,6 +21,12 @@ const TONS = [0.5, 1, 1.5, 2, 2, 3, 3, 5, 8];
 export const tonsFactor = (tons: number) => 0.5 + 0.25 * tons;
 /** 霧の時の遅さ、事故の割合と遅れ (分) */
 const FOG_SLOW = 1.25;
+/** 雪の時の遅さ【初期値】（2026-11-30 ユーザーの指定。配達の草案 22 章「遅れ・天候（雪）」） */
+const SNOW_SLOW = 1.5;
+/** 行き先の天候による遅さの倍率（雪 1.5、霧 1.25、ほかは 1） */
+export function freightSlow(kind: WeatherKind): number {
+  return kind === "snow" ? SNOW_SLOW : kind === "fog" ? FOG_SLOW : 1;
+}
 const ACCIDENT = 0.03;
 /** 信頼: 期限内 +、遅れ −、落とした荷 − */
 const TRUST_ON_TIME = 0.001;
@@ -246,8 +252,7 @@ export function runFreight(s: EconomyState, now: number): FreightSummary | null 
       if (start > now) break;
       // 積んで出る。行き先が霧なら遅い。まれに事故で遅れる
       const depart = start + LOAD_MS;
-      const fog = weatherAt(k.x, k.z, depart).kind === "fog";
-      const slow = fog ? FOG_SLOW : 1;
+      const slow = freightSlow(weatherAt(k.x, k.z, depart).kind);
       const accident = hashUnit(seed, k.next, 1) < ACCIDENT;
       const delay = accident ? (45 + 75 * hashUnit(seed, k.next, 2)) * 60_000 : 0;
       const arrive = depart + one * slow + delay;

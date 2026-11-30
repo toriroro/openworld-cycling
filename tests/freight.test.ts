@@ -285,3 +285,12 @@ describe("長距離の便（配達の草案 22 章、D5）", () => {
     expect(back.companies[0].fleet!.kei).toBe(3);
   });
 });
+
+describe("便の行き先の天候（2026-11-30）", () => {
+  it("雪は 1.5 倍、霧は 1.25 倍遅い。ほかの天候は遅くならない", async () => {
+    const { freightSlow } = await import("../src/shared/freight.ts");
+    expect(freightSlow("snow")).toBe(1.5);
+    expect(freightSlow("fog")).toBe(1.25);
+    for (const k of ["clear", "cloudy", "rain"] as const) expect(freightSlow(k)).toBe(1);
+  });
+});
