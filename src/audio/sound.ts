@@ -9,6 +9,7 @@
 //   系統（BGM・効果音・環境音）ごとに音量を持つ（設定で別々に変える）
 
 import { Music, type MusicState } from "./music.ts";
+import { platform } from "../platform/index.ts";
 
 export type Surface = "paved" | "gravel";
 
@@ -81,6 +82,8 @@ export class SoundSystem {
   /** ボタンの音（設定で消せる） */
   clicks = true;
   private music: Music | null = null;
+  /** ほかのアプリの音楽が流れている（BGM を消す。App Store の草案 3.4） */
+  private otherAudio = platform.otherAudio.playing;
   private musicState: MusicState = { scene: "home", urgent: false, night: false, dim: false };
   /** 使えない環境（AudioContext がない・作れない） */
   failed = false;
@@ -90,6 +93,11 @@ export class SoundSystem {
     const kick = () => this.start();
     addEventListener("pointerdown", kick, { passive: true });
     addEventListener("keydown", kick);
+    platform.otherAudio.onChange((p) => {
+      this.otherAudio = p;
+      // 消す時は 1 秒ほど、戻す時は 2 秒ほどかけて
+      this.applyBuses(p ? 0.3 : 0.6);
+    });
     // ボタンを押した時の小さい音（画面のどのボタンでも。設定で消せる）
     addEventListener(
       "pointerdown",
@@ -105,7 +113,10 @@ export class SoundSystem {
   start(): Promise<void> {
     if (this.failed) return Promise.resolve();
     try {
-      if (!this.ctx) this.build();
+      if (!this.ctx) {
+        platform.prepareAudio();
+        this.build();
+      }
       return this.ctx!.resume().catch(() => undefined);
     } catch {
       this.failed = true;
@@ -174,10 +185,11 @@ export class SoundSystem {
     this.applyBuses();
   }
 
-  private applyBuses() {
+  private applyBuses(bgmTc = 0.05) {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
-    this.buses.get("bgm")?.gain.setTargetAtTime(this.busVol.bgm * 0.55, t, 0.05);
+    // ほかのアプリの音楽が流れている間は BGM だけ 1 秒ほどで消す（環境音と効果音は重ねる）
+    this.buses.get("bgm")?.gain.setTargetAtTime(this.otherAudio ? 0 : this.busVol.bgm * 0.55, t, bgmTc);
     this.buses.get("sfx")?.gain.setTargetAtTime(this.busVol.sfx, t, 0.05);
     this.buses.get("env")?.gain.setTargetAtTime(this.busVol.env, t, 0.05);
   }
@@ -394,6 +406,8 @@ export class SoundSystem {
       volume: this.volume,
       muted: this.muted,
       buses: { ...this.busVol },
+      otherAudio: this.otherAudio,
+      bgmGain: Math.round((this.buses.get("bgm")?.gain.value ?? 0) * 1000) / 1000,
       music: this.music ? { scene: this.music.scene, notes: { ...this.music.notes } } : null,
       played: this.played.slice(),
     };

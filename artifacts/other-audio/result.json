@@ -1,0 +1,33 @@
+{
+  "errors": [],
+  "audioSession": "なし",
+  "before": {
+    "state": "running",
+    "otherAudio": false,
+    "bgmGain": 0.33,
+    "scene": "cycling",
+    "notes": 15
+  },
+  "otherPlaying": {
+    "state": "running",
+    "otherAudio": true,
+    "bgmGain": 0.001,
+    "scene": "cycling",
+    "notes": 20
+  },
+  "sfxWhileOther": 0.02,
+  "afterHalf": {
+    "state": "running",
+    "otherAudio": false,
+    "bgmGain": 0.211,
+    "scene": "cycling",
+    "notes": 26
+  },
+  "after": {
+    "state": "running",
+    "otherAudio": false,
+    "bgmGain": 0.328,
+    "scene": "cycling",
+    "notes": 37
+  }
+}

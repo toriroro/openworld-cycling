@@ -10,6 +10,38 @@ export interface KeyValueStore {
   remove(key: string): Promise<void>;
 }
 
+/**
+ * ほかのアプリの音楽（App Store の草案 3.4）。流れている間は BGM を消し、環境音と効果音だけ重ねる。
+ * ウェブではほかのアプリの音を知る手段が無いので、いつも false。iOS アプリでは包装の側が知らせる:
+ * AVAudioSession の secondaryAudioShouldBeSilencedHint と silenceSecondaryAudioHintNotification を見て、変わった時と前面に戻った時に
+ * window へ CustomEvent("owc:other-audio", { detail: { playing } }) を送る（草案 7.9）
+ */
+export interface OtherAudioPort {
+  readonly playing: boolean;
+  onChange(fn: (playing: boolean) => void): void;
+}
+
+export const OTHER_AUDIO_EVENT = "owc:other-audio";
+
+function otherAudio(): OtherAudioPort {
+  let playing = false;
+  const fns: ((p: boolean) => void)[] = [];
+  globalThis.addEventListener?.(OTHER_AUDIO_EVENT, (e) => {
+    const p = !!(e as CustomEvent<{ playing?: unknown }>).detail?.playing;
+    if (p === playing) return;
+    playing = p;
+    for (const fn of fns) fn(p);
+  });
+  return {
+    get playing() {
+      return playing;
+    },
+    onChange(fn) {
+      fns.push(fn);
+    },
+  };
+}
+
 export interface Platform {
   storage: KeyValueStore;
   /** 画面を消灯させない（on）／戻す（off）。使えない環境では何もしない */
@@ -22,6 +54,13 @@ export interface Platform {
   bluetooth: BluetoothPort;
   /** ファイルを端末に保存する（ウェブはダウンロード。iOS は共有の画面を後で。トレーナー連携の草案 6.2） */
   saveFile(name: string, bytes: Uint8Array, type: string): Promise<void>;
+  /** ほかのアプリの音楽が流れているか（App Store の草案 3.4） */
+  otherAudio: OtherAudioPort;
+  /**
+   * 音を鳴らし始める前に呼ぶ。ほかのアプリの音楽を止めずに重ねる設定にする（概要仕様 9.5 の 7）。
+   * ウェブは Audio Session API（navigator.audioSession、Safari 17 から）があれば "ambient" にする。iOS アプリは包装の側で AVAudioSession を .ambient にする
+   */
+  prepareAudio(): void;
   /** API（/api/*）の接続先。ウェブ版は同じオリジン（""）。iOS アプリでは公開サイトを指す（概要仕様 9.5 の 6、ビルドの時の VITE_API_BASE） */
   apiBase: string;
 }
@@ -115,6 +154,15 @@ function webPlatform(): Platform {
       globalThis.open?.(url, "_blank", "noopener");
     },
     bluetooth: webBluetooth(),
+    otherAudio: otherAudio(),
+    prepareAudio() {
+      const s = (nav as (Navigator & { audioSession?: { type: string } }) | undefined)?.audioSession;
+      try {
+        if (s && s.type !== "ambient") s.type = "ambient";
+      } catch {
+        /* 使えない時は何もしない */
+      }
+    },
     // アプリ（Capacitor）は VITE_API_BASE に公開サイトの URL を入れてビルドする（島でほかの人と走る草案 R5）
     apiBase: (import.meta.env?.VITE_API_BASE as string | undefined) ?? "",
     async saveFile(name, bytes, type) {
