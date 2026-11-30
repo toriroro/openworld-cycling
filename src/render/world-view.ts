@@ -316,6 +316,7 @@ export class WorldView {
     this.vegetation.setDaylight(this.env.light);
     this.districts.setDaylight(this.env.light);
     this.env.follow(this.camera.position, eye.x, eye.z);
+    this.renderer.toneMappingExposure = this.env.exposure;
     beforeRender?.();
     this.renderer.render(this.scene, this.camera);
   }

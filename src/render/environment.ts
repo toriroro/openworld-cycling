@@ -21,20 +21,38 @@ export function sunDirection(hour: number): SunState {
 
 const C_FOG_DAY = new THREE.Color("#b9cddd");
 const C_FOG_LOW = new THREE.Color("#d9b998");
-const C_FOG_NIGHT = new THREE.Color("#1b2430");
+const C_FOG_NIGHT = new THREE.Color("#25324a");
 const C_FOG_OVERCAST = new THREE.Color("#a9b0b6");
 const C_FOG_MIST = new THREE.Color("#c4c9cc");
 const C_HEMI_DAY = new THREE.Color("#bcd4ee");
 const C_HEMI_OVERCAST = new THREE.Color("#c3c7cb");
-const C_HEMI_NIGHT = new THREE.Color("#46557a");
+const C_HEMI_NIGHT = new THREE.Color("#6a7aa6");
 const C_GROUND_DAY = new THREE.Color("#5b5a44");
-const C_GROUND_NIGHT = new THREE.Color("#23241f");
+const C_GROUND_NIGHT = new THREE.Color("#3b3d36");
 const C_MOON = new THREE.Color("#a9bcff");
 const C_CLOUD_NIGHT = new THREE.Color(0.035, 0.042, 0.06);
 const C_WHITE = new THREE.Color(1, 1, 1);
 
 const smooth = THREE.MathUtils.smoothstep;
 const lerp = THREE.MathUtils.lerp;
+
+/**
+ * 夜の見やすさ（2026-11-30。夜のフィールドが暗くて道・建物・人・車が見えにくかったため）。
+ * 空の色・星・街灯・窓の明かりは そのままに、物を照らす光と露出だけを夜の分だけ上げる。
+ * 昼（day = 1）では どれも効かない。
+ */
+/** 夜に足す半球光の強さ（昼 0.45 + 0.85 の所へ、夜は 0.45 → 1.2） */
+const NIGHT_HEMI_ADD = 0.75;
+/** 月の光の強さ（0.8 → 1.3）と、曇り・霧で弱める割合（0.7 → 0.5） */
+const MOON = 1.3;
+const MOON_DIM = 0.5;
+/** 光を受けない材質の夜の明るさ（0.22 → 0.42） */
+const UNLIT_NIGHT = 0.42;
+/** 夜の露出（1.0 → 1.2） */
+const NIGHT_EXPOSURE = 0.2;
+/** 曇り・霧の夜の霞の明るさ（昼の色に掛ける割合。曇り 0.12 → 0.2、霧 0.1 → 0.18） */
+const OVERCAST_NIGHT = 0.2;
+const MIST_NIGHT = 0.18;
 
 /** 雲の模様が風で流れる量 (m/ms)。天候の模様（shared/world/weather.ts）と同じ向き */
 const DOME_WIND_X = 5 / 1000;
@@ -53,6 +71,8 @@ export class Environment {
   daylight = 1;
   /** 光を受けない材質（板の木など）に掛ける明るさ。昼夜と曇りで変わる */
   light = 1;
+  /** トーンマッピングの露出（夜に上げる。world-view.ts が描く前に渡す） */
+  exposure = 1;
   /** いま描いている雲の量と霧の濃さ（目標へゆっくり近づける） */
   cloud = 0.3;
   mist = 0;
@@ -164,7 +184,8 @@ export class Environment {
     // 日差しを遮る量
     const dim = Math.max(oc, mist * 0.9);
     this.daylight = day;
-    this.light = 0.22 + 0.78 * day * (1 - 0.3 * dim);
+    this.light = UNLIT_NIGHT + (1 - UNLIT_NIGHT) * day * (1 - 0.3 * dim);
+    this.exposure = 1 + NIGHT_EXPOSURE * (1 - day);
 
     const su = this.sky.material.uniforms;
     su.sunPosition.value.copy(dir);
@@ -179,19 +200,19 @@ export class Environment {
       this.sun.color.copy(sunColor);
     } else {
       this.sunDir.set(-dir.x, 0.75, -dir.z).normalize();
-      this.sun.intensity = 0.8 * night * (1 - 0.7 * dim);
+      this.sun.intensity = MOON * night * (1 - MOON_DIM * dim);
       this.sun.color.copy(C_MOON);
     }
     this.sun.castShadow = this.shadows && el > 0.02 && dim < 0.6;
 
     this.hemi.color.copy(C_HEMI_NIGHT).lerp(C_HEMI_DAY, day).lerp(C_HEMI_OVERCAST, dim * day);
     this.hemi.groundColor.copy(C_GROUND_NIGHT).lerp(C_GROUND_DAY, day);
-    this.hemi.intensity = 0.45 + 0.85 * day + 1.3 * dim * day;
+    this.hemi.intensity = 0.45 + 0.85 * day + 1.3 * dim * day + NIGHT_HEMI_ADD * (1 - day);
 
     // 霞の色と距離
     const fc = this.fog.color.copy(C_FOG_NIGHT).lerp(C_FOG_DAY, day).lerp(C_FOG_LOW, low * day * 0.7 * (1 - dim));
-    fc.lerp(this.tmp.copy(C_FOG_OVERCAST).multiplyScalar(0.12 + 0.88 * day), oc * 0.85);
-    fc.lerp(this.tmp.copy(C_FOG_MIST).multiplyScalar(0.1 + 0.9 * day), mist);
+    fc.lerp(this.tmp.copy(C_FOG_OVERCAST).multiplyScalar(OVERCAST_NIGHT + (1 - OVERCAST_NIGHT) * day), oc * 0.85);
+    fc.lerp(this.tmp.copy(C_FOG_MIST).multiplyScalar(MIST_NIGHT + (1 - MIST_NIGHT) * day), mist);
     this.scene.background = fc;
     const baseFar = this.fogBaseFar * (1 - 0.4 * oc);
     this.fog.far = Math.exp(lerp(Math.log(baseFar), Math.log(650), mist));
