@@ -1,0 +1,1504 @@
+{
+  "errors": [],
+  "weeks": 28,
+  "rideH": 1,
+  "rideYen": 5500,
+  "fight": true,
+  "respond": false,
+  "runs": [
+    {
+      "place": "南5条東8丁目",
+      "reached": {
+        "mid": 27,
+        "freight": 53,
+        "large": 83,
+        "s20": 83,
+        "kei": 111,
+        "t10": 141
+      },
+      "moves": {
+        "price": 0,
+        "depotPrice": 0,
+        "close": 0,
+        "flyer": 0,
+        "buy": 0,
+        "rides": 280
+      },
+      "price": 520,
+      "events": [
+        {
+          "d": 53,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 66,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 76,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 83,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 88,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 93,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 97,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 101,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 104,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 107,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 111,
+          "what": "軽自動車を買って乗る（資金 130317）"
+        },
+        {
+          "d": 114,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 117,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        }
+      ],
+      "weekly": [
+        {
+          "w": 1,
+          "cash": 29931,
+          "staff": 2,
+          "depots": 1,
+          "contracts": 0
+        },
+        {
+          "w": 2,
+          "cash": 52665,
+          "staff": 2,
+          "depots": 1,
+          "contracts": 0
+        },
+        {
+          "w": 3,
+          "cash": 75220,
+          "staff": 2,
+          "depots": 1,
+          "contracts": 0
+        },
+        {
+          "w": 4,
+          "cash": 78225,
+          "staff": 8,
+          "depots": 4,
+          "contracts": 0
+        },
+        {
+          "w": 5,
+          "cash": 194898,
+          "staff": 13,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 6,
+          "cash": 320000,
+          "staff": 15,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 7,
+          "cash": 453121,
+          "staff": 16,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 8,
+          "cash": 124085,
+          "staff": 17,
+          "depots": 6,
+          "contracts": 1
+        },
+        {
+          "w": 9,
+          "cash": 388198,
+          "staff": 17,
+          "depots": 6,
+          "contracts": 1
+        },
+        {
+          "w": 10,
+          "cash": 211207,
+          "staff": 18,
+          "depots": 6,
+          "contracts": 2
+        },
+        {
+          "w": 11,
+          "cash": 111046,
+          "staff": 19,
+          "depots": 6,
+          "contracts": 3
+        },
+        {
+          "w": 12,
+          "cash": 146724,
+          "staff": 20,
+          "depots": 6,
+          "contracts": 4
+        },
+        {
+          "w": 13,
+          "cash": 355707,
+          "staff": 26,
+          "depots": 8,
+          "contracts": 5
+        },
+        {
+          "w": 14,
+          "cash": 196578,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 7
+        },
+        {
+          "w": 15,
+          "cash": 184971,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 9
+        },
+        {
+          "w": 16,
+          "cash": 294503,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 10
+        },
+        {
+          "w": 17,
+          "cash": 547389,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 18,
+          "cash": 1923751,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 19,
+          "cash": 3250218,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 20,
+          "cash": 4563594,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 21,
+          "cash": 5920955,
+          "staff": 35,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 22,
+          "cash": 7281467,
+          "staff": 35,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 23,
+          "cash": 8649979,
+          "staff": 35,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 24,
+          "cash": 9990124,
+          "staff": 35,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 25,
+          "cash": 11313800,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 26,
+          "cash": 12722972,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 27,
+          "cash": 14105006,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 28,
+          "cash": 15462197,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        }
+      ],
+      "ledger": [
+        {
+          "d": 182,
+          "sales": 273799,
+          "served": 527,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 6802,
+          "fsales": 97500,
+          "fuel": 1800,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 12968295
+        },
+        {
+          "d": 183,
+          "sales": 271733,
+          "served": 523,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 6693,
+          "fsales": 106050,
+          "fuel": 1800,
+          "fee": 0,
+          "trips": 13,
+          "late": 3,
+          "dropped": 0,
+          "cash": 13180432
+        },
+        {
+          "d": 184,
+          "sales": 216204,
+          "served": 416,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5342,
+          "fsales": 120000,
+          "fuel": 2160,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 13375071
+        },
+        {
+          "d": 185,
+          "sales": 214751,
+          "served": 413,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5335,
+          "fsales": 105260,
+          "fuel": 2760,
+          "fee": 0,
+          "trips": 14,
+          "late": 5,
+          "dropped": 0,
+          "cash": 13532603
+        },
+        {
+          "d": 186,
+          "sales": 215475,
+          "served": 414,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5328,
+          "fsales": 123260,
+          "fuel": 2760,
+          "fee": 0,
+          "trips": 15,
+          "late": 2,
+          "dropped": 0,
+          "cash": 13721606
+        },
+        {
+          "d": 187,
+          "sales": 217530,
+          "served": 418,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5363,
+          "fsales": 112600,
+          "fuel": 2520,
+          "fee": 0,
+          "trips": 13,
+          "late": 0,
+          "dropped": 0,
+          "cash": 13918849
+        },
+        {
+          "d": 188,
+          "sales": 212562,
+          "served": 409,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5251,
+          "fsales": 103700,
+          "fuel": 2280,
+          "fee": 0,
+          "trips": 12,
+          "late": 0,
+          "dropped": 0,
+          "cash": 14105006
+        },
+        {
+          "d": 189,
+          "sales": 265473,
+          "served": 511,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 6604,
+          "fsales": 93900,
+          "fuel": 1800,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 14333281
+        },
+        {
+          "d": 190,
+          "sales": 263024,
+          "served": 506,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 6529,
+          "fsales": 107620,
+          "fuel": 2040,
+          "fee": 0,
+          "trips": 13,
+          "late": 2,
+          "dropped": 0,
+          "cash": 14559682
+        },
+        {
+          "d": 191,
+          "sales": 210907,
+          "served": 406,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5217,
+          "fsales": 93000,
+          "fuel": 1800,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 14740258
+        },
+        {
+          "d": 192,
+          "sales": 211179,
+          "served": 406,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5229,
+          "fsales": 105500,
+          "fuel": 2880,
+          "fee": 0,
+          "trips": 12,
+          "late": 0,
+          "dropped": 0,
+          "cash": 14919355
+        },
+        {
+          "d": 193,
+          "sales": 209947,
+          "served": 404,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5216,
+          "fsales": 109930,
+          "fuel": 2640,
+          "fee": 0,
+          "trips": 13,
+          "late": 1,
+          "dropped": 0,
+          "cash": 15103942
+        },
+        {
+          "d": 194,
+          "sales": 212366,
+          "served": 408,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5219,
+          "fsales": 103700,
+          "fuel": 2400,
+          "fee": 0,
+          "trips": 12,
+          "late": 0,
+          "dropped": 0,
+          "cash": 15286605
+        },
+        {
+          "d": 195,
+          "sales": 211481,
+          "served": 407,
+          "wages": 237200,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5225,
+          "fsales": 115470,
+          "fuel": 2280,
+          "fee": 0,
+          "trips": 14,
+          "late": 3,
+          "dropped": 0,
+          "cash": 15462197
+        }
+      ]
+    },
+    {
+      "place": "北山町3番地",
+      "reached": {
+        "mid": 25,
+        "freight": 65,
+        "large": 114,
+        "s20": 114,
+        "kei": 128,
+        "t10": 165
+      },
+      "moves": {
+        "price": 0,
+        "depotPrice": 0,
+        "close": 0,
+        "flyer": 0,
+        "buy": 0,
+        "rides": 280
+      },
+      "price": 520,
+      "events": [
+        {
+          "d": 65,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 86,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 98,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 107,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 114,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 120,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 123,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 128,
+          "what": "軽自動車を買って乗る（資金 244203）"
+        },
+        {
+          "d": 131,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 135,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 137,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 140,
+          "what": "便（はまなす島・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 143,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        }
+      ],
+      "weekly": [
+        {
+          "w": 1,
+          "cash": 30766,
+          "staff": 2,
+          "depots": 1,
+          "contracts": 0
+        },
+        {
+          "w": 2,
+          "cash": 55587,
+          "staff": 2,
+          "depots": 1,
+          "contracts": 0
+        },
+        {
+          "w": 3,
+          "cash": 69251,
+          "staff": 4,
+          "depots": 2,
+          "contracts": 0
+        },
+        {
+          "w": 4,
+          "cash": 83853,
+          "staff": 10,
+          "depots": 5,
+          "contracts": 0
+        },
+        {
+          "w": 5,
+          "cash": 158659,
+          "staff": 12,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 6,
+          "cash": 236483,
+          "staff": 13,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 7,
+          "cash": 311819,
+          "staff": 14,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 8,
+          "cash": 390720,
+          "staff": 14,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 9,
+          "cash": 478693,
+          "staff": 14,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 10,
+          "cash": 112546,
+          "staff": 15,
+          "depots": 6,
+          "contracts": 1
+        },
+        {
+          "w": 11,
+          "cash": 295686,
+          "staff": 15,
+          "depots": 6,
+          "contracts": 1
+        },
+        {
+          "w": 12,
+          "cash": 503842,
+          "staff": 15,
+          "depots": 6,
+          "contracts": 1
+        },
+        {
+          "w": 13,
+          "cash": 253814,
+          "staff": 16,
+          "depots": 6,
+          "contracts": 2
+        },
+        {
+          "w": 14,
+          "cash": 587101,
+          "staff": 16,
+          "depots": 6,
+          "contracts": 2
+        },
+        {
+          "w": 15,
+          "cash": 488586,
+          "staff": 18,
+          "depots": 6,
+          "contracts": 3
+        },
+        {
+          "w": 16,
+          "cash": 447034,
+          "staff": 19,
+          "depots": 6,
+          "contracts": 4
+        },
+        {
+          "w": 17,
+          "cash": 526878,
+          "staff": 24,
+          "depots": 8,
+          "contracts": 5
+        },
+        {
+          "w": 18,
+          "cash": 468116,
+          "staff": 26,
+          "depots": 8,
+          "contracts": 7
+        },
+        {
+          "w": 19,
+          "cash": 411396,
+          "staff": 29,
+          "depots": 8,
+          "contracts": 8
+        },
+        {
+          "w": 20,
+          "cash": 615382,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 10
+        },
+        {
+          "w": 21,
+          "cash": 986032,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 22,
+          "cash": 2514521,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 23,
+          "cash": 4033385,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 24,
+          "cash": 5510943,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 25,
+          "cash": 6956952,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 26,
+          "cash": 8404590,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 27,
+          "cash": 9855508,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 28,
+          "cash": 11298509,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        }
+      ],
+      "ledger": [
+        {
+          "d": 182,
+          "sales": 264962,
+          "served": 510,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 7227,
+          "fsales": 120460,
+          "fuel": 4320,
+          "fee": 0,
+          "trips": 13,
+          "late": 2,
+          "dropped": 0,
+          "cash": 8647925
+        },
+        {
+          "d": 183,
+          "sales": 263664,
+          "served": 507,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 7217,
+          "fsales": 111000,
+          "fuel": 3456,
+          "fee": 0,
+          "trips": 12,
+          "late": 2,
+          "dropped": 0,
+          "cash": 8874056
+        },
+        {
+          "d": 184,
+          "sales": 209587,
+          "served": 403,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5733,
+          "fsales": 117150,
+          "fuel": 3456,
+          "fee": 0,
+          "trips": 12,
+          "late": 1,
+          "dropped": 0,
+          "cash": 9075146
+        },
+        {
+          "d": 185,
+          "sales": 211049,
+          "served": 406,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5765,
+          "fsales": 105670,
+          "fuel": 4752,
+          "fee": 0,
+          "trips": 11,
+          "late": 1,
+          "dropped": 0,
+          "cash": 9261194
+        },
+        {
+          "d": 186,
+          "sales": 209843,
+          "served": 404,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5753,
+          "fsales": 125200,
+          "fuel": 4968,
+          "fee": 0,
+          "trips": 13,
+          "late": 1,
+          "dropped": 0,
+          "cash": 9462460
+        },
+        {
+          "d": 187,
+          "sales": 211859,
+          "served": 407,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5782,
+          "fsales": 108400,
+          "fuel": 4320,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 9663074
+        },
+        {
+          "d": 188,
+          "sales": 207190,
+          "served": 398,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5688,
+          "fsales": 108400,
+          "fuel": 4104,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 9855508
+        },
+        {
+          "d": 189,
+          "sales": 260890,
+          "served": 502,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 7117,
+          "fsales": 108400,
+          "fuel": 4104,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 10103388
+        },
+        {
+          "d": 190,
+          "sales": 258703,
+          "served": 498,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 7066,
+          "fsales": 108400,
+          "fuel": 3672,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 10349563
+        },
+        {
+          "d": 191,
+          "sales": 205984,
+          "served": 396,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5640,
+          "fsales": 108400,
+          "fuel": 3456,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 10544229
+        },
+        {
+          "d": 192,
+          "sales": 206861,
+          "served": 398,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5665,
+          "fsales": 114630,
+          "fuel": 4752,
+          "fee": 0,
+          "trips": 12,
+          "late": 1,
+          "dropped": 0,
+          "cash": 10735565
+        },
+        {
+          "d": 193,
+          "sales": 205831,
+          "served": 396,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5612,
+          "fsales": 108400,
+          "fuel": 4752,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 10929890
+        },
+        {
+          "d": 194,
+          "sales": 210342,
+          "served": 405,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5680,
+          "fsales": 115680,
+          "fuel": 4536,
+          "fee": 0,
+          "trips": 12,
+          "late": 1,
+          "dropped": 0,
+          "cash": 11122850
+        },
+        {
+          "d": 195,
+          "sales": 207051,
+          "served": 398,
+          "wages": 234500,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5662,
+          "fsales": 118470,
+          "fuel": 3888,
+          "fee": 0,
+          "trips": 13,
+          "late": 3,
+          "dropped": 0,
+          "cash": 11298509
+        }
+      ]
+    },
+    {
+      "place": "緑ヶ丘73番地",
+      "reached": {
+        "mid": 24,
+        "freight": 63,
+        "large": 98,
+        "s20": 98,
+        "kei": 123,
+        "t10": 157
+      },
+      "moves": {
+        "price": 0,
+        "depotPrice": 0,
+        "close": 0,
+        "flyer": 0,
+        "buy": 0,
+        "rides": 280
+      },
+      "price": 520,
+      "events": [
+        {
+          "d": 63,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 79,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 89,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 97,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 103,
+          "what": "便（はまなす島・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 108,
+          "what": "便（はまなす島・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 113,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 118,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 123,
+          "what": "軽自動車を買って乗る（資金 176327）"
+        },
+        {
+          "d": 128,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 131,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        },
+        {
+          "d": 133,
+          "what": "便（はまなす島・1 日 3 便・トラック 1 台）"
+        },
+        {
+          "d": 136,
+          "what": "便（はまなす島・1 日 2 便・トラック 1 台）"
+        }
+      ],
+      "weekly": [
+        {
+          "w": 1,
+          "cash": 31683,
+          "staff": 2,
+          "depots": 1,
+          "contracts": 0
+        },
+        {
+          "w": 2,
+          "cash": 57874,
+          "staff": 2,
+          "depots": 1,
+          "contracts": 0
+        },
+        {
+          "w": 3,
+          "cash": 75036,
+          "staff": 4,
+          "depots": 2,
+          "contracts": 0
+        },
+        {
+          "w": 4,
+          "cash": 69368,
+          "staff": 12,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 5,
+          "cash": 141371,
+          "staff": 12,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 6,
+          "cash": 209249,
+          "staff": 13,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 7,
+          "cash": 306446,
+          "staff": 13,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 8,
+          "cash": 423485,
+          "staff": 13,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 9,
+          "cash": 556693,
+          "staff": 13,
+          "depots": 6,
+          "contracts": 0
+        },
+        {
+          "w": 10,
+          "cash": 254868,
+          "staff": 14,
+          "depots": 6,
+          "contracts": 1
+        },
+        {
+          "w": 11,
+          "cash": 477135,
+          "staff": 14,
+          "depots": 6,
+          "contracts": 1
+        },
+        {
+          "w": 12,
+          "cash": 274055,
+          "staff": 16,
+          "depots": 6,
+          "contracts": 2
+        },
+        {
+          "w": 13,
+          "cash": 170463,
+          "staff": 17,
+          "depots": 6,
+          "contracts": 3
+        },
+        {
+          "w": 14,
+          "cash": 156138,
+          "staff": 19,
+          "depots": 6,
+          "contracts": 4
+        },
+        {
+          "w": 15,
+          "cash": 240976,
+          "staff": 25,
+          "depots": 8,
+          "contracts": 5
+        },
+        {
+          "w": 16,
+          "cash": 421864,
+          "staff": 26,
+          "depots": 8,
+          "contracts": 6
+        },
+        {
+          "w": 17,
+          "cash": 206153,
+          "staff": 28,
+          "depots": 8,
+          "contracts": 8
+        },
+        {
+          "w": 18,
+          "cash": 526485,
+          "staff": 28,
+          "depots": 8,
+          "contracts": 8
+        },
+        {
+          "w": 19,
+          "cash": 562572,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 10
+        },
+        {
+          "w": 20,
+          "cash": 1018040,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 21,
+          "cash": 2594136,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 22,
+          "cash": 4109423,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 23,
+          "cash": 5685092,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 24,
+          "cash": 7198246,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 25,
+          "cash": 8724293,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 26,
+          "cash": 10301483,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 27,
+          "cash": 11842873,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        },
+        {
+          "w": 28,
+          "cash": 13385372,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12
+        }
+      ],
+      "ledger": [
+        {
+          "d": 182,
+          "sales": 288944,
+          "served": 556,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 6896,
+          "fsales": 104100,
+          "fuel": 3920,
+          "fee": 0,
+          "trips": 10,
+          "late": 1,
+          "dropped": 0,
+          "cash": 10559017
+        },
+        {
+          "d": 183,
+          "sales": 287065,
+          "served": 552,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 6837,
+          "fsales": 98360,
+          "fuel": 3640,
+          "fee": 0,
+          "trips": 10,
+          "late": 2,
+          "dropped": 0,
+          "cash": 10812311
+        },
+        {
+          "d": 184,
+          "sales": 229601,
+          "served": 442,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5454,
+          "fsales": 115800,
+          "fuel": 3360,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 11027524
+        },
+        {
+          "d": 185,
+          "sales": 233995,
+          "served": 450,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5551,
+          "fsales": 106800,
+          "fuel": 6160,
+          "fee": 0,
+          "trips": 10,
+          "late": 0,
+          "dropped": 0,
+          "cash": 11236304
+        },
+        {
+          "d": 186,
+          "sales": 233425,
+          "served": 449,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5539,
+          "fsales": 97000,
+          "fuel": 5600,
+          "fee": 0,
+          "trips": 9,
+          "late": 0,
+          "dropped": 0,
+          "cash": 11441296
+        },
+        {
+          "d": 187,
+          "sales": 232162,
+          "served": 446,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5505,
+          "fsales": 111840,
+          "fuel": 5320,
+          "fee": 0,
+          "trips": 11,
+          "late": 2,
+          "dropped": 0,
+          "cash": 11638619
+        },
+        {
+          "d": 188,
+          "sales": 227970,
+          "served": 438,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5402,
+          "fsales": 115620,
+          "fuel": 4760,
+          "fee": 0,
+          "trips": 11,
+          "late": 1,
+          "dropped": 0,
+          "cash": 11842873
+        },
+        {
+          "d": 189,
+          "sales": 289604,
+          "served": 557,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 6858,
+          "fsales": 106800,
+          "fuel": 4200,
+          "fee": 0,
+          "trips": 10,
+          "late": 0,
+          "dropped": 0,
+          "cash": 12112245
+        },
+        {
+          "d": 190,
+          "sales": 286535,
+          "served": 551,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 6808,
+          "fsales": 106800,
+          "fuel": 3640,
+          "fee": 0,
+          "trips": 10,
+          "late": 0,
+          "dropped": 0,
+          "cash": 12378878
+        },
+        {
+          "d": 191,
+          "sales": 226100,
+          "served": 435,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5367,
+          "fsales": 94800,
+          "fuel": 3360,
+          "fee": 0,
+          "trips": 9,
+          "late": 0,
+          "dropped": 0,
+          "cash": 12574236
+        },
+        {
+          "d": 192,
+          "sales": 228803,
+          "served": 440,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5418,
+          "fsales": 118800,
+          "fuel": 6160,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 12786247
+        },
+        {
+          "d": 193,
+          "sales": 227020,
+          "served": 437,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5397,
+          "fsales": 110720,
+          "fuel": 5320,
+          "fee": 0,
+          "trips": 11,
+          "late": 2,
+          "dropped": 0,
+          "cash": 12988895
+        },
+        {
+          "d": 194,
+          "sales": 228684,
+          "served": 440,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5396,
+          "fsales": 115800,
+          "fuel": 5880,
+          "fee": 0,
+          "trips": 11,
+          "late": 0,
+          "dropped": 0,
+          "cash": 13195549
+        },
+        {
+          "d": 195,
+          "sales": 226961,
+          "served": 436,
+          "wages": 242700,
+          "depots": 32000,
+          "vehicles": 31500,
+          "dist": 5404,
+          "fsales": 111600,
+          "fuel": 4760,
+          "fee": 0,
+          "trips": 11,
+          "late": 2,
+          "dropped": 0,
+          "cash": 13385372
+        }
+      ]
+    }
+  ]
+}

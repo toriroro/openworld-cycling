@@ -5,7 +5,6 @@
 //      1 フレームごとの人の位置の動きの最大と、車輪・足の下と地面の高さの差。差は ground に、止めた所の値は shots に）
 //   3. 走り出して交差点の曲がる線に入った所で右へ 2 回押し、曲がり終えるまでと出た後の 1 フレームの横の動きの最大（瞬間移動が無いか）
 // 開発サーバーが動いている前提（MAP_BASE、既定 5183）。node scripts/bike-shop-shots.mjs。結果は artifacts/bike-shop。
-// 体の型を変えて確かめる時は BODY=woman（OUT も別にする）。
 
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -31,17 +30,8 @@ for (const [name, vp, safe] of [
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   // 札（自転車店）が出るまで
   await page.waitForFunction(() => !document.querySelector(".rest-card")?.classList.contains("hidden"), null, { timeout: 30000, polling: 200 }).catch(() => {});
-  // 体の型（BODY=woman など。体ごとに背丈が違い、自転車と人をまとめて縮める）
-  if (process.env.BODY) {
-    await g((body) => {
-      const gm = window.__dev.game;
-      gm.outfit = { ...gm.outfit, rider: { ...gm.outfit.rider, body } };
-      gm.player.setOutfit(gm.outfit);
-    }, process.env.BODY);
-    await page.waitForFunction(() => window.__dev.game.player.rider.stats().ready, null, { timeout: 30000, polling: 200 });
-  }
   await page.waitForTimeout(1500);
-  const r = { errors, body: await g(() => ({ type: window.__dev.game.outfit.rider.body, scale: window.__dev.game.player.rider.bodyScale })) };
+  const r = { errors };
   r.card = await g(() => {
     const c = document.querySelector(".rest-card");
     return { open: !!c && !c.classList.contains("hidden"), title: c?.querySelector(".offer-title")?.textContent, close: [...(c?.querySelectorAll(".delivery-buttons .btn") ?? [])].map((b) => b.textContent) };
@@ -66,9 +56,7 @@ for (const [name, vp, safe] of [
     const gm = window.__dev.game;
     const view = window.__dev.view;
     const V = gm.player.group.position.constructor;
-    // 体の背丈に合わせて自転車と人をまとめて縮めて描くので、車輪の半径・足首の高さもその倍率で
-    const K = gm.player.rider.bodyScale;
-    const R = 0.336 * K;
+    const R = 0.336;
     const log = (window.__walk = []);
     const ground = (x, z) => view.groundHeight(x + view.originX, z + view.originZ);
     const wheelGap = (wheel, fwd) => {
@@ -98,7 +86,7 @@ for (const [name, vp, safe] of [
         e.front = fr.gap;
         e.rear = rr.gap;
         const rider = gm.player.rider;
-        const ank = rider.standHeights.ankle * K;
+        const ank = rider.standHeights.ankle;
         e.feet = ["l", "r"].map((k) => {
           const bone = rider.group.getObjectByName?.("foot_" + k);
           if (!bone) return null;
@@ -110,13 +98,13 @@ for (const [name, vp, safe] of [
         e.rUnder = rr.under - base;
         const want = shots.length;
         const take = (name) => {
-          shots.push({ name, walked: so.walked, front: e.front, rear: e.rear, pitchDeg: (Math.atan2(b.frontWheel.getWorldPosition(new V()).y - b.rearWheel.getWorldPosition(new V()).y, 0.989 * K) * 180) / Math.PI });
+          shots.push({ name, walked: so.walked, front: e.front, rear: e.rear, pitchDeg: (Math.atan2(b.frontWheel.getWorldPosition(new V()).y - b.rearWheel.getWorldPosition(new V()).y, 0.989) * 180) / Math.PI });
           gm.paused = true;
           window.__shotReady = name;
         };
         if (!window.__shotReady && so.phase === "walk") {
           if (want === 0 && so.walked >= 1.0) take("sidewalk");
-          else if (want === 1 && b.frontWheel.getWorldPosition(new V()).y - b.rearWheel.getWorldPosition(new V()).y < -0.07 * K) take("curb");
+          else if (want === 1 && b.frontWheel.getWorldPosition(new V()).y - b.rearWheel.getWorldPosition(new V()).y < -0.07) take("curb");
           else if (want === 2 && e.rUnder < -0.1) take("road");
         }
       }

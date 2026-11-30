@@ -2337,15 +2337,30 @@ export class Game {
       const ctx = canvas.getContext("2d")!;
       const data = ctx.createImageData(r.nx, r.nz);
       const rgb = m.now.entities.map((e) => [parseInt(e.color.slice(1, 3), 16), parseInt(e.color.slice(3, 5), 16), parseInt(e.color.slice(5, 7), 16)]);
+      // 自分（所属・経営の業者、無ければ個人）の商圏は濃く塗って白で縁取り、ほかの業者は灰に寄せて薄くする（自分の商圏が埋もれないように）
+      const me = m.now.entities.findIndex((e) => e.id === mineId(m.state));
       // 接戦の丁目は、持ち主と 2 番手の色の斜めの縞（経営と縄張り争いの草案 4.2）
       const close = closeMask(m.now);
+      const ownerAt = (i: number) => (r.idx[i] >= 0 ? m.now.owner[r.idx[i]] : -1);
       for (let i = 0; i < r.idx.length; i++) {
         const c = r.idx[i];
-        let o = c >= 0 ? m.now.owner[c] : -1;
-        if (o < 0) continue;
+        const own = c >= 0 ? m.now.owner[c] : -1;
+        if (own < 0) continue;
+        let o = own;
         if (close[c] && (((i % r.nx) + Math.floor(i / r.nx)) & 3) < 2) o = m.now.runner[c];
         const [cr, cg, cb] = rgb[o];
-        data.data.set([cr, cg, cb, 255], i * 4);
+        if (own === me && me >= 0) {
+          // 自分の商圏の縁（上下左右 2 マスの内に自分の物でない所がある）。白で太めに
+          const x = i % r.nx;
+          const z = Math.floor(i / r.nx);
+          let edge = false;
+          for (let k = 1; k <= 2 && !edge; k++)
+            edge = x - k < 0 || x + k >= r.nx || z - k < 0 || z + k >= r.nz || ownerAt(i - k) !== me || ownerAt(i + k) !== me || ownerAt(i - k * r.nx) !== me || ownerAt(i + k * r.nx) !== me;
+          data.data.set(edge ? [255, 255, 255, 255] : [cr, cg, cb, 215], i * 4);
+        } else {
+          const g = (cr + cg + cb) / 3;
+          data.data.set([Math.round((cr + g) / 2), Math.round((cg + g) / 2), Math.round((cb + g) / 2), 70], i * 4);
+        }
       }
       ctx.putImageData(data, 0, 0);
       img = this.territoryImg = { canvas, version: m.version };

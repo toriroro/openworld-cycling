@@ -604,7 +604,8 @@ export class WorldMap {
     if (terr) {
       const [ax, ay] = [(terr.x0 - v.x0) / this.mpp, (terr.z0 - v.z0) / this.mpp];
       ctx.save();
-      ctx.globalAlpha = 0.42;
+      // 濃さは絵の中で決める（自分の商圏は濃く、ほかの業者は薄く。game.ts の territoryLayer）
+      ctx.globalAlpha = 1;
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(terr.image, ax, ay, (terr.x1 - terr.x0) / this.mpp, (terr.z1 - terr.z0) / this.mpp);
       ctx.restore();

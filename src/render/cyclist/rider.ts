@@ -9,38 +9,13 @@
 
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
-import type { BodyType, HelmetShape } from "../../shared/outfit.ts";
+import type { HelmetShape } from "../../shared/outfit.ts";
 import { type PaletteMaterial, SLOT } from "./palette.ts";
 import type { Lod } from "./road-bike.ts";
 import { v3, type V3 } from "./shapes.ts";
 
 type Bind = { bone: THREE.Bone; head: V3; direction: V3; rotation: THREE.Quaternion; local: THREE.Quaternion; localPosition: V3; length: number };
-type RigData = { bones: Record<string, { head: number[]; tail: number[]; length: number }>; helmetCenter?: number[]; scale?: number };
-
-/**
- * 体ごとの形（GLB と骨の表）。読み込みは体ごとに 1 回で、乗る人ごとに複製する（NPC の枠が体を替えても読み直さない）。
- * man は今までの cyclist-v2.glb、ほかは cyclist-v2-<体>.glb（scripts/build-cyclist.py の CYCLIST_BODY）
- */
-const ASSETS = new Map<BodyType, Promise<{ scene: THREE.Object3D; data: RigData }>>();
-function riderAsset(body: BodyType) {
-  let p = ASSETS.get(body);
-  if (!p) {
-    const base = import.meta.env?.BASE_URL ?? "/";
-    const suffix = body === "man" ? "" : `-${body}`;
-    p = Promise.all([
-      new GLTFLoader().loadAsync(`${base}assets/rider/cyclist-v2${suffix}.glb`),
-      fetch(`${base}assets/rider/rig-v2${suffix}.json`).then((r) => {
-        if (!r.ok) throw new Error(`rider rig HTTP ${r.status}`);
-        return r.json() as Promise<RigData>;
-      }),
-    ]).then(([gltf, data]) => ({ scene: gltf.scene, data }));
-    // 失敗した時は次に読み直せるように
-    p.catch(() => ASSETS.delete(body));
-    ASSETS.set(body, p);
-  }
-  return p;
-}
+type RigData = { bones: Record<string, { head: number[]; tail: number[]; length: number }>; helmetCenter?: number[] };
 
 export interface RiderTargets {
   /** 左右のペダルの中心（車体の座標）。[左, 右] */
@@ -105,37 +80,19 @@ export class Rider {
   /** 胸の骨の付け根と、胸から上の向き（背中の鞄を置く。配達の草案 29 章）。まだ形が無ければ null */
   chest: THREE.Vector3 | null = null;
   chestQ: THREE.Quaternion | null = null;
-  ready: Promise<void> = Promise.resolve();
-  /** 体の背丈の、自転車に合わせた 1.78m との比（自転車ごとこの倍率で描く。cyclist.ts） */
-  bodyScale = 1;
-  private body: BodyType | null = null;
-  private loading = 0;
+  readonly ready: Promise<void>;
 
-  constructor(
-    private readonly material: PaletteMaterial,
-    body: BodyType = "man",
-  ) {
+  constructor(private readonly material: PaletteMaterial) {
     this.group.name = "rider";
-    this.setBody(body);
-  }
-
-  /** 体を替える。新しい形が読めるまで今の形のまま */
-  setBody(body: BodyType) {
-    if (body === this.body) return;
-    this.body = body;
-    const token = ++this.loading;
-    this.ready = riderAsset(body)
-      .then(({ scene, data }) => {
-        if (token !== this.loading) return;
-        if (this.model) {
-          this.group.remove(this.model);
-          this.model = undefined;
-        }
-        this.bindings.clear();
-        this.parts = [];
-        this.setup(cloneSkinned(scene), data);
-        this.bodyScale = data.scale ?? 1;
-      })
+    const base = import.meta.env?.BASE_URL ?? "/";
+    this.ready = Promise.all([
+      new GLTFLoader().loadAsync(`${base}assets/rider/cyclist-v2.glb`),
+      fetch(`${base}assets/rider/rig-v2.json`).then((r) => {
+        if (!r.ok) throw new Error(`rider rig HTTP ${r.status}`);
+        return r.json() as Promise<RigData>;
+      }),
+    ])
+      .then(([gltf, data]) => this.setup(gltf.scene, data))
       .catch((e) => {
         this.error = String(e);
         console.error("Cyclist asset failed", e);

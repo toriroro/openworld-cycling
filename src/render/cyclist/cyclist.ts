@@ -48,9 +48,7 @@ export class CyclistModel {
   readonly group = new THREE.Group();
   readonly material = new PaletteMaterial();
   readonly bike = new RoadBike(this.material);
-  readonly rider: Rider;
-  /** 自転車と乗る人をまとめて体の背丈に合わせる（体ごとの scale。女性・若者・年配は小さめ） */
-  private readonly sized = new THREE.Group();
+  readonly rider = new Rider(this.material);
   /** 配達鞄とリアキャリア（配達の草案 29 章） */
   readonly cargo = new Cargo();
   /** 飲む動き（0〜1。右手を口へ。配達の草案 30 章） */
@@ -87,10 +85,7 @@ export class CyclistModel {
 
   constructor(outfit: Outfit, lod: Lod) {
     this.group.name = "cyclist";
-    this.rider = new Rider(this.material, outfit.rider.body);
-    this.sized.name = "cyclist-sized";
-    this.group.add(this.sized);
-    this.sized.add(this.bike.group, this.rider.group);
+    this.group.add(this.bike.group, this.rider.group);
     this.rider.group.add(this.cargo.bag);
     // 飲み物の缶（飲む動きの間だけ右手に出す）
     this.can = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.033, 0.12, 12), new THREE.MeshStandardMaterial({ color: "#2a7fd4", roughness: 0.35, metalness: 0.6 }));
@@ -108,7 +103,6 @@ export class CyclistModel {
     this.material.apply(o);
     this.bike.build(o.bike, this.lod);
     this.rider.setHelmet(o.rider.helmet);
-    this.rider.setBody(o.rider.body);
   }
 
   setLod(lod: Lod) {
@@ -120,7 +114,6 @@ export class CyclistModel {
 
   /** 姿勢だけを付ける（位置・向きは group を呼ぶ側で置く） */
   pose(_dt: number, p: CyclistPose) {
-    this.sized.scale.setScalar(this.rider.bodyScale);
     this.bike.update(p.distance, p.steer, p.speed, p.phase);
     const effort = this.effort(p.watts);
     // 飲む動き: 右手（hands[1]）を口の前へ。胸の付け根から立った姿勢で上へ 0.6m・前へ 0.2m を、胸の向きで回す
@@ -253,11 +246,8 @@ export class CyclistModel {
     this.group.position.set(x, y, z);
     this.group.rotation.set(0, this.yaw, 0);
     this.bike.update(walked, 0, 1.2, this.phase);
-    // 体の中の点 (lx 左, lz 前) の下の地面の高さ（y からの差）。自転車と人は体の背丈に合わせて k 倍に縮めて描くので、
-    // 体の中の長さは k 倍して地面を見て、高さの差は 1/k にして体の中の長さに戻す
-    const k = this.rider.bodyScale;
-    this.sized.scale.setScalar(k);
-    const below = (lx: number, lz: number) => (ground ? (ground(x + k * (lx * dz + lz * dx), z + k * (lz * dz - lx * dx)) - y) / k : 0);
+    // 体の中の点 (lx 左, lz 前) の下の地面の高さ（y からの差）
+    const below = (lx: number, lz: number) => (ground ? ground(x + lx * dz + lz * dx, z - lx * dx + lz * dz) - y : 0);
     // 前後の車輪: 接地点の前後の地面から車輪の下の高さを出し、後輪の軸を中心に前を上げ下げする
     const R = FIT.wheelR;
     const rz = FIT.rearAxle.z;
