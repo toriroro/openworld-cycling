@@ -4,7 +4,19 @@
 
 import {
   applicants,
+  buyCheck,
+  buyDepot,
+  buyOffers,
   buyVehicle,
+  depotPriceCheck,
+  fameOf,
+  flyerCheck,
+  flyerOn,
+  HANDS,
+  priceOf,
+  putFlyer,
+  setDepotPrice,
+  vacantList,
   CARRIER_FACTOR,
   CARRIER_PRICE,
   chomeInfo,
@@ -15,6 +27,7 @@ import {
   type DriveKind,
   DEPOT_OPEN,
   depotCheck,
+  depotPrice,
   dismiss,
   estimate,
   hireDelta,
@@ -58,6 +71,7 @@ import {
   trucksNeeded,
   truckState,
 } from "../shared/freight.ts";
+import { newsLines, rivalLine } from "../shared/news.ts";
 import { DAY_MS, WEEKDAYS, worldDay } from "../shared/world/weather.ts";
 import type { Market } from "../sim/market.ts";
 import { bars, chip, kpi, kpis, meter, progress, section, type Tone } from "./widgets.ts";
@@ -269,7 +283,8 @@ export class CompanyPanel {
     const m = ctx.market;
     const ent = m.now.entities.find((e) => e.id === c.id);
     this.title.textContent = c.name;
-    this.note.textContent = "";
+    // 次に抜く相手・接戦と、自分に関わる速報の新しい 2 行（経営と縄張り争いの草案 4.2・6 章）
+    this.note.textContent = [rivalLine(m.arena, m.now, c.id), ...newsLines(m.state, ctx.today, 2, true).map((n) => `${n.ago}  ${n.text}`)].filter(Boolean).join("\n");
     // 上の数字の札: 資金・今日の見込みの利益・配達員と段・商圏
     const e = estimate(m.arena, m.state, c, ctx.today);
     const k = kpis(this.list);
@@ -303,7 +318,7 @@ export class CompanyPanel {
       const profit = (l: (typeof ledger7)[number]) => l.sales + l.own + l.fsales - (l.wages + l.depots + l.vehicles + l.dist + l.fuel + l.fee);
       bars(chart, ledger7.map(profit), ledger7.map((l) => weekday(l.day)), (v) => `${v >= 0 ? "" : "−"}${Math.abs(Math.round(v / 1000))}千`);
     }
-    const pr = this.item("値段 1 件", [`${yen(PRICE_MIN)}〜${yen(PRICE_MAX)}。高いほど取れる注文が減る`], undefined, { right: yen(c.price), tone: "accent" });
+    const pr = this.item("値段 1 件", [`${yen(PRICE_MIN)}〜${yen(PRICE_MAX)}。高いほど取れる注文が減る`, c.prices && Object.keys(c.prices).length ? "営業所ごとの値段を決めた営業所は、その値段（営業所のタブ）" : ""], undefined, { right: yen(c.price), tone: "accent" });
     this.button(pr, "−", () => {
       setPrice(c, c.price - PRICE_STEP);
       this.changed();
@@ -366,7 +381,7 @@ export class CompanyPanel {
     for (const a of list) {
       const d = hireDelta(ctx.market.arena, s, c, ctx.today, a);
       const gain = d.revenue - d.cost;
-      const act = this.item("応募", [`自前の自転車で 1 日 ${Math.round(VEHICLES.own.cap * a.speed)} 件`, `雇うと今日の見込み: 運ぶ件数 ${signedN(d.served)} 件  売上 ${signed(d.revenue)}  費用 ${signed(d.cost)}`], undefined, {
+      const act = this.item(a.from ? `応募（元 ${a.from}）` : "応募", [`自前の自転車で 1 日 ${Math.round(VEHICLES.own.cap * a.speed)} 件`, `雇うと今日の見込み: 運ぶ件数 ${signedN(d.served)} 件  売上 ${signed(d.revenue)}  費用 ${signed(d.cost)}`], undefined, {
         right: `日給 ${yen(a.wage)}`,
         chips: [[`雇うと利益 ${signed(gain)}/日`, gain >= 0 ? "good" : "bad"]],
       });
@@ -521,21 +536,76 @@ export class CompanyPanel {
 
   private renderDepots(ctx: CompanyContext, c: Company) {
     const m = ctx.market;
+    const day = ctx.today;
+    const pwhy = depotPriceCheck(c);
+    // 地元の評判（自分で期限内に届けた丁目。草案 5.3）
+    const fame = Object.values(fameOf(m.state, c.id, day));
+    if (fame.length) h("div", "stamp-meta", `地元の評判 ${fame.length} 丁目（取りやすさ +${Math.round(Math.max(...fame) * 100)}% まで。自分で期限内に届けると 1 件 +${Math.round(HANDS.famePer * 100)}%、${HANDS.fameDays} 日）`, this.list);
     for (const d of c.depots) {
       const info = chomeInfo(m.arena, m.state, d, c);
-      const act = this.item(`営業所 ${d}`, [], c.color, { right: `1 日 ${yen(BALANCE.depotCost)}`, chips: info ? [[`注文 約 ${info.base.toFixed(1)} 件/日（平日）`]] : [] });
+      const fl = flyerOn(c, d, day);
+      const p = priceOf(c, d);
+      const chips: [string, Tone?][] = [];
+      if (info) chips.push([`注文 約 ${info.base.toFixed(1)} 件/日（平日）`]);
+      chips.push([`値段 ${yen(p)}`, p !== c.price ? "accent" : "plain"]);
+      if (fl) chips.push([`チラシ あと ${fl.until - day + 1} 日`, "good"]);
+      const act = this.item(`営業所 ${d}`, [], c.color, { right: `1 日 ${yen(BALANCE.depotCost)}`, chips });
+      this.button(act, `−${PRICE_STEP} 円`, () => {
+        setDepotPrice(c, d, p - PRICE_STEP);
+        this.changed();
+      }, !!pwhy || p <= PRICE_MIN);
+      this.button(act, `+${PRICE_STEP} 円`, () => {
+        setDepotPrice(c, d, p + PRICE_STEP);
+        this.changed();
+      }, !!pwhy || p >= PRICE_MAX);
+      const fwhy = flyerCheck(c, d, day);
+      this.button(act, `チラシ ${yen(HANDS.flyerPrice)}`, () => {
+        putFlyer(c, d, day);
+        this.changed();
+      }, !!fwhy);
       this.button(act, "閉じる", () => {
         closeDepot(c, d);
         this.changed();
       }, c.depots.length <= 1);
     }
+    h("div", "stamp-meta", `チラシ: ${HANDS.flyerDays} 日、営業所の ${HANDS.flyerM} m の内で取りやすさ ${HANDS.flyerFactor} 倍`, this.list);
+    if (pwhy) h("div", "stamp-meta", pwhy, this.list);
     const why = depotCheck(m.arena, m.state, ctx.here, c);
     const info = ctx.here ? chomeInfo(m.arena, m.state, ctx.here, c) : null;
     const act = this.item(`今いる丁目 ${ctx.here ?? "配達の範囲の外"}`, [info ? `注文 1 日 約 ${info.base.toFixed(1)} 件（平日）` : "", info?.nearest ? `近いほかの営業所 ${info.nearest.name} ${Math.round(info.nearest.m)} m` : "", why ?? ""].filter(Boolean));
-    this.button(act, `営業所を開く ${yen(DEPOT_OPEN)}`, () => {
+    const price = ctx.here ? depotPrice(m.state, ctx.here) : DEPOT_OPEN;
+    this.button(act, `営業所を開く ${yen(price)}${price < DEPOT_OPEN ? "（空き営業所）" : ""}`, () => {
       if (ctx.here) openDepot(m.arena, m.state, c, ctx.here);
       this.changed();
     }, !!why);
+    // 空き営業所（倒れた業者の跡。走って行かずに開ける。草案 5.4）
+    const vac = vacantList(m.state).filter((v) => v.chome !== ctx.here);
+    if (vac.length) {
+      this.sub("空き営業所（行かずに開ける）");
+      for (const v of vac) {
+        const vi = chomeInfo(m.arena, m.state, v.chome, c);
+        const vwhy = depotCheck(m.arena, m.state, v.chome, c);
+        const va = this.item(v.chome, [`元 ${v.from}  あと ${v.until - day + 1} 日`, vi?.nearest ? `近いほかの営業所 ${vi.nearest.name} ${Math.round(vi.nearest.m)} m` : "", vwhy ?? ""].filter(Boolean), undefined, vi ? { right: `注文 約 ${vi.base.toFixed(1)} 件/日` } : {});
+        this.button(va, `開く ${yen(v.price)}`, () => {
+          openDepot(m.arena, m.state, c, v.chome);
+          this.changed();
+        }, !!vwhy);
+      }
+    }
+    // 買える営業所（弱っている NPC の営業所。中堅から）
+    const offers = buyOffers(m.state).slice(0, 5);
+    if (offers.length) {
+      this.sub("買える営業所");
+      for (const o of offers) {
+        const bwhy = buyCheck(m.state, c, o);
+        const bi = chomeInfo(m.arena, m.state, o.depot, c);
+        const ba = this.item(`${o.name}  ${o.depot}`, [`${o.why}`, `配達員 ${o.crew} 人も移る（日給 ${yen(7000)}）`, bwhy ?? ""].filter(Boolean), o.color, bi ? { right: `注文 約 ${bi.base.toFixed(1)} 件/日` } : {});
+        this.button(ba, `買う ${yen(o.price)}`, () => {
+          buyDepot(m.state, c, day, o);
+          this.changed();
+        }, !!bwhy);
+      }
+    }
     this.sub("畳む");
     const w = this.item(this.confirmWindUp ? "もう一度押すと畳む" : "業者を畳む", ["乗り物を半値で売り、資金がプラスならそれが所持金。マイナスなら 0 円", "配達員は辞める。個人に戻る"]);
     this.button(w, this.confirmWindUp ? "畳む" : "畳む…", () => {

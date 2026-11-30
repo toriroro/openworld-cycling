@@ -8,6 +8,12 @@
 //   4. 業者が少なければ新しい個人業者が開業する（6.7 のスリザリオの形。上限あり）
 // 縄張り: 丁目ごとに、直近 1 か月の配達の件数がいちばん多い業者が持つ（14.5・17.2）。プレイヤーの配達は所属の業者（無ければ「個人」）の件数に入る。
 
+import { type News, NEWS_DAYS, pushNews } from "./news.ts";
+import { HANDS, isVacant, leaveVacant, newTemper, priceOf, RIVAL, rivalStep, type Temper } from "./rivals.ts";
+
+export { HANDS, priceOf };
+// 試算の道具が同じ表を書き換えられるように（開発サーバーが読み込み先に印を付けると、別に読んだ rivals.ts は別物になる）
+export { RIVAL, TEMPER_RULES, temperOf } from "./rivals.ts";
 import { hash, hashString, hashUnit } from "./world/hash.ts";
 
 /** 1 か月（日） */
@@ -35,7 +41,7 @@ const LOW_SHARE = 0.005;
  * shrinkUtil: NPC が配達員を減らし始める、運べる件数に対する使った割合。closeDays: 資金のマイナス・シェアの低さが続くと廃業する日数
  * playerDepotMax: プレイヤーの業者の営業所の上限（個人・中堅・大手。25.3 の 62 で 2・4・8 → 4・6・8）
  */
-export const BALANCE = { depotCost: DEPOT_COST, staffRoot: 4, npcStaffMax: Infinity, npcDepotGap: 300, playerDepotGap: 300, shrinkUtil: 0.6, closeDays: MONTH, playerDepotMax: [4, 6, 8], contractMax: [0, 8, 12], kindStaff: [7, 20] };
+export const BALANCE = { depotCost: DEPOT_COST, staffRoot: 4, npcStaffMax: Infinity, npcDepotGap: 300, playerDepotGap: 300, shrinkUtil: 0.6, closeDays: MONTH, playerDepotMax: [4, 6, 8], contractMax: [0, 8, 12], kindStaff: [7, 20], priceExp: 2 as 1.5 | 2, rideTrust: 0.001 };
 
 export type CompanyKind = "large" | "mid" | "solo";
 export type Policy = "cheap" | "fast" | "wide";
@@ -92,6 +98,24 @@ export interface Company {
   freight?: FreightDay[];
   /** 便を最後に進めた時刻（Unix ミリ秒） */
   freightAt?: number;
+  /** NPC の気質・値下げの前の値段・押されなかった日数・営業所ごとの取り分の低い日数（経営と縄張り争いの草案 3 章。rivals.ts） */
+  temper?: Temper;
+  basePrice?: number;
+  /** 最後に値段を動かした日 */
+  priced?: number;
+  calm?: number;
+  weak?: Record<string, number>;
+  /** 営業所ごとの値段（営業所の丁目 → 円。無ければ price。草案 5.1） */
+  prices?: Record<string, number>;
+  /** チラシ（営業所の丁目と、効く最初と最後の日。草案 5.2） */
+  flyers?: Flyer[];
+}
+
+/** チラシ: その営業所の HANDS.flyerM の内で、取りやすさ HANDS.flyerFactor 倍（from〜until の日） */
+export interface Flyer {
+  depot: string;
+  from: number;
+  until: number;
 }
 
 /** 長距離の便の契約（22 章） */
@@ -167,6 +191,8 @@ export interface Crew {
   since: number;
   /** リアキャリアを渡した（自転車の配達員だけ件数が増える。22.6 の 49） */
   carrier?: boolean;
+  /** 応募だけ: 前に勤めていた業者（廃業した業者の配達員。草案 3.4） */
+  from?: string;
 }
 
 /** 町: 電動自転車・バイク・軽自動車・軽バン。長距離の便: truck（2 トン）・3 トン・10 トン（22.6 の 50） */
@@ -230,6 +256,12 @@ export interface Snap {
   cap?: number;
   reach?: number;
   daily?: number;
+  /** 営業所ごとの値段（depots と同じ並び。全部 price なら無い） */
+  prices?: number[];
+  /** チラシの効いている営業所 */
+  boost?: string[];
+  /** 地元の評判（丁目 → 取りやすさの上乗せ。0.05 なら 1.05 倍。草案 5.3） */
+  fame?: Record<string, number>;
 }
 
 /** プレイヤーの 1 日の配達: 件数（"所属の業者の id|丁目の名前" → 件数。個人は "self"）と売上（業者の id → 円） */
@@ -237,6 +269,8 @@ export interface PlayerDay {
   day: number;
   counts: Record<string, number>;
   sales: Record<string, number>;
+  /** 期限内に届けた件数（counts と同じ鍵。地元の評判。草案 5.3） */
+  ontime?: Record<string, number>;
 }
 
 export interface EconomyState {
@@ -251,6 +285,10 @@ export interface EconomyState {
   /** 直近 1 か月の日ごとの業者の形（縄張り・順位を計算し直すため） */
   history: { day: number; snaps: Snap[] }[];
   player: { company: string | null; days: PlayerDay[] };
+  /** 速報（直近 28 日。経営と縄張り争いの草案 4.2。news.ts） */
+  news?: News[];
+  /** 空き営業所（廃業した業者の跡。7 日。3.4） */
+  vacant?: { chome: string; until: number; from: string }[];
 }
 
 /** 中堅・大手になる配達員の数（BALANCE.kindStaff） */
@@ -341,7 +379,15 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number)
   const total = new Array<number>(K).fill(0);
   const lost = new Array<number>(K).fill(0);
   const distKm = new Float64Array(C * K);
-  const depotPts = snaps.map((s) => s.depots.map((n) => arena.chomes[arena.index.get(n) ?? -1]).filter(Boolean));
+  const priceCell = new Float64Array(C * K);
+  const depotPts: { x: number; z: number; price: number }[][] = snaps.map((s) =>
+    s.depots.flatMap((n, j) => {
+      const ch = arena.chomes[arena.index.get(n) ?? -1];
+      return ch ? [{ x: ch.x, z: ch.z, price: s.prices?.[j] ?? s.price }] : [];
+    }),
+  );
+  const boostPts = snaps.map((s) => (s.boost ?? []).map((n) => arena.chomes[arena.index.get(n) ?? -1]).filter(Boolean));
+  const fm2 = HANDS.flyerM * HANDS.flyerM;
   const wk = weekdayFactor(day);
   let demand = 0;
   for (let c = 0; c < C; c++) {
@@ -352,19 +398,29 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number)
     for (let k = 0; k < K; k++) {
       const s = snaps[k];
       let best = Infinity;
+      let price = s.price;
       for (const d of depotPts[k]) {
         const dd = (d.x - ch.x) * (d.x - ch.x) + (d.z - ch.z) * (d.z - ch.z);
-        if (dd < best) best = dd;
+        if (dd < best) {
+          best = dd;
+          price = d.price;
+        }
       }
       if (best === Infinity) continue;
+      priceCell[c * K + k] = price;
+      // チラシ（その営業所の近く）と地元の評判（丁目ごと）
+      let push = 1;
+      for (const b of boostPts[k]) if ((b.x - ch.x) * (b.x - ch.x) + (b.z - ch.z) * (b.z - ch.z) <= fm2) push = HANDS.flyerFactor;
+      const fame = s.fame?.[ch.name];
+      if (fame) push *= 1 + fame;
       const dist = Math.sqrt(best);
       distKm[c * K + k] = dist / 1000;
       const r = dist / (reachOf(s.policy) * (s.reach ?? 1));
-      const pr = BASE_PRICE / s.price;
+      const pr = BASE_PRICE / price;
       // 配達員の数は 4 乗根で効かせる（大きいほど小回りが利かない。6.7）
       // 近さは距離の 4 乗で落とす（営業所の周りが地元になる）
       const r2 = r * r;
-      const a = s.trust * (1 / (1 + r2 * r2)) * (BALANCE.staffRoot === 2 ? Math.sqrt(s.staff) : Math.sqrt(Math.sqrt(s.staff))) * pr * pr;
+      const a = s.trust * (1 / (1 + r2 * r2)) * (BALANCE.staffRoot === 2 ? Math.sqrt(s.staff) : Math.sqrt(Math.sqrt(s.staff))) * (BALANCE.priceExp === 2 ? pr * pr : pr * Math.sqrt(pr)) * push;
       served[c * K + k] = a;
       sum += a;
     }
@@ -393,8 +449,12 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number)
       total[k] = cap;
     }
     let far = 0;
-    for (let c = 0; c < C; c++) far += served[c * K + k] * distKm[c * K + k];
-    revenue[k] = total[k] * snaps[k].price;
+    let rev = 0;
+    for (let c = 0; c < C; c++) {
+      far += served[c * K + k] * distKm[c * K + k];
+      rev += served[c * K + k] * priceCell[c * K + k];
+    }
+    revenue[k] = rev;
     cost[k] = (snaps[k].daily ?? snaps[k].staff * WAGE) + snaps[k].depots.length * BALANCE.depotCost + far * DIST_COST;
   }
   return { day, ids: snaps.map((s) => s.id), served, revenue, cost, total, lost, demand };
@@ -402,8 +462,15 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number)
 
 // ---- 1 日進める ----
 
-function snapOf(c: Company, day: number): Snap {
+function snapOf(st: EconomyState, c: Company, day: number): Snap {
   const s: Snap = { id: c.id, depots: [...c.depots], staff: c.staff, trust: c.trust, price: c.price, policy: c.policy };
+  if (c.prices && c.depots.some((d) => priceOf(c, d) !== c.price)) s.prices = c.depots.map((d) => priceOf(c, d));
+  const boost = (c.flyers ?? []).filter((f) => f.from <= day && f.until >= day && c.depots.includes(f.depot)).map((f) => f.depot);
+  if (boost.length) s.boost = boost;
+  if (st.player.company === c.id) {
+    const fame = fameOf(st, c.id, day);
+    if (Object.keys(fame).length) s.fame = fame;
+  }
   if (!c.player) return s;
   const p = crewPlan(c, day);
   return { ...s, staff: c.crew?.length ?? 0, cap: Math.round(p.cap * 100) / 100, reach: Math.round(p.reach * 1000) / 1000, daily: p.wages + p.vehicles };
@@ -427,13 +494,35 @@ function pickDepot(arena: Arena, s: EconomyState, own: string[], salt: number): 
     // 自分の営業所から 800m 以上離す。最初の 1 つはどこでもよい
     if (pts.length && near < 800 * 800) return;
     for (const { p: o, g } of others) if ((o.x - ch.x) * (o.x - ch.x) + (o.z - ch.z) * (o.z - ch.z) < g * g) return;
-    const score = ch.base * (0.6 + 0.8 * hashUnit(s.seed ^ 0xd3f, i, salt));
+    const score = ch.base * (0.6 + 0.8 * hashUnit(s.seed ^ 0xd3f, i, salt)) * (isVacant(s, ch.name, s.day + 1) ? 1.6 : 1);
     if (score > bs) {
       bs = score;
       best = ch.name;
     }
   });
   return best;
+}
+
+/** NPC が営業所を置ける丁目か: 空いていて、ほかの業者の営業所から BALANCE.npcDepotGap（プレイヤーの業者からは playerDepotGap）以上離れている */
+function depotFree(arena: Arena, s: EconomyState, own: string[], name: string): boolean {
+  const ch = arena.chomes[arena.index.get(name) ?? -1];
+  if (!ch) return false;
+  for (const c of active(s))
+    for (const d of c.depots) {
+      if (d === name) return false;
+      if (own.includes(d)) continue;
+      const o = arena.chomes[arena.index.get(d) ?? -1];
+      const g = c.player ? BALANCE.playerDepotGap : BALANCE.npcDepotGap;
+      if (o && (o.x - ch.x) * (o.x - ch.x) + (o.z - ch.z) * (o.z - ch.z) < g * g) return false;
+    }
+  return true;
+}
+
+/** 廃業にする: 速報に出し、営業所を空き営業所として残す（3.4） */
+function closeCompany(s: EconomyState, c: Company, day: number) {
+  c.closed = day;
+  pushNews(s, { day, kind: "closed", co: c.id, mine: c.player || s.player.company === c.id, chomes: [...c.depots], text: `${c.name}が廃業（${c.reason}）${c.depots.length ? `。${c.depots.join("・")}の営業所が空いた（${RIVAL.vacantDays} 日）` : ""}` });
+  leaveVacant(s, c, day);
 }
 
 function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKind): Company | null {
@@ -453,6 +542,7 @@ function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKin
   if (!name || !color) return null;
   const u = (a: number) => hashUnit(s.seed ^ 0x4a3f, serial, a);
   const policy: Policy = u(1) < 0.34 ? "cheap" : u(1) < 0.67 ? "fast" : "wide";
+  const temper = newTemper(serial);
   const [depotN, staff, cash] = kind === "large" ? [4, 24 + Math.floor(u(2) * 7), 3_000_000] : kind === "mid" ? [2, 8 + Math.floor(u(2) * 4), 800_000] : [1, 2 + Math.floor(u(2) * 2), 300_000];
   const c: Company = {
     id: `c${serial}`,
@@ -469,6 +559,7 @@ function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKin
     profit: 0,
     negDays: 0,
     lowDays: 0,
+    temper,
   };
   for (let i = 0; i < depotN; i++) {
     const d = pickDepot(arena, s, c.depots, serial * 16 + i);
@@ -492,7 +583,7 @@ export function createEconomy(arena: Arena, seed: number, today: number): Econom
 export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc {
   const day = s.day + 1;
   const list = active(s);
-  const snaps = list.map((c) => snapOf(c, day));
+  const snaps = list.map((c) => snapOf(s, c, day));
   const a = allocate(arena, snaps, day, s.seed);
   const pd = s.player.days.find((x) => x.day === day);
   list.forEach((c, k) => {
@@ -548,9 +639,11 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
     else if (c.lowDays >= BALANCE.closeDays) c.reason = `シェア 0.5% 未満のまま ${BALANCE.closeDays === MONTH ? "1 か月" : `${BALANCE.closeDays} 日`}`;
     if (c.reason) {
       c.closed = day;
+      closeCompany(s, c, day);
       return;
     }
     if (frozen || c.player) return;
+    const kind0 = kindOf(c.staff);
     const u = (salt: number) => hashUnit(s.seed ^ 0x9c0, hashString(c.id), day, salt);
     // 配達員: 運びきれない・余裕がない時は増やし、暇なら減らす
     // 配達員: 忙しくて儲かっていれば増やし、暇か赤字なら減らす
@@ -563,17 +656,39 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
     if (c.cash > depotCash && util > 0.8 && c.profit > 0 && c.depots.length < depotMax && u(3) < 0.15) {
       const d = pickDepot(arena, s, c.depots, day);
       if (d) {
+        c.cash -= isVacant(s, d, day) ? RIVAL.depotPrice * RIVAL.vacantFactor : RIVAL.depotPrice;
         c.depots.push(d);
-        c.cash -= 200_000;
+        if (s.vacant) s.vacant = s.vacant.filter((v) => v.chome !== d);
+        pushNews(s, { day, kind: "depot", co: c.id, chomes: [d], text: `${c.name}が${d}に営業所` });
       }
-    } else if (c.cash < 0 && c.depots.length > 1 && u(4) < 0.2) c.depots.pop();
+    } else if (c.cash < 0 && c.depots.length > 1 && u(4) < 0.2) {
+      const d = c.depots.pop()!;
+      pushNews(s, { day, kind: "depotClose", co: c.id, chomes: [d], text: `${c.name}が${d}の営業所を閉じた` });
+    }
+    const kind1 = kindOf(c.staff);
+    // 区分の境目で行き来する時に毎日出さない（同じ業者は 7 日に 1 行）
+    if (kind1 !== kind0 && !(s.news ?? []).some((n) => n.kind === "kind" && n.co === c.id && n.day > day - WEEK)) pushNews(s, { day, kind: "kind", co: c.id, text: `${c.name}が${KIND_LABELS[kind1]}に（配達員 ${c.staff} 人）` });
   });
-  // 新しい業者（数が目安より少なく、前の開業から 2 週あいていれば）
-  if (!frozen && active(s).length < Math.min(MAX_COMPANIES, TARGET_COMPANIES) && day - s.lastOpen >= 2 * WEEK && hashUnit(s.seed ^ 0x0be, day) < 0.3) {
+  // NPC の争い（経営と縄張り争いの草案 3 章。rivals.ts）。退く・身売りで営業所が無くなった業者は廃業
+  if (!frozen) {
+    const h7 = s.history.find((x) => x.day === day - WEEK);
+    const hl = RIVAL.pressLong > 0 ? s.history.find((x) => x.day === day - RIVAL.longDays) : undefined;
+    rivalStep(arena, s, a, h7 ? allocate(arena, h7.snaps, h7.day, s.seed) : null, day, {
+      pastLong: hl ? allocate(arena, hl.snaps, hl.day, s.seed) : null,
+      depotOk: (c, n) => depotFree(arena, s, c.depots, n),
+      depotMax: (c) => (kindOf(c.staff) === "large" ? 8 : kindOf(c.staff) === "mid" ? 4 : 2),
+      closeDays: BALANCE.closeDays,
+    });
+    for (const c of active(s)) if (c.reason && !c.player) closeCompany(s, c, day);
+  }
+  // 新しい業者（数が目安より少なく、前の開業から 2 週あいていれば。場の運べる量が注文の 1.3 倍を超えていれば出さない）
+  const capAll = active(s).reduce((p, c) => p + (c.player ? (snaps.find((x) => x.id === c.id)?.cap ?? 0) : c.staff * PER_STAFF), 0);
+  if (!frozen && capAll < 1.3 * a.demand && active(s).length < Math.min(MAX_COMPANIES, TARGET_COMPANIES) && day - s.lastOpen >= 2 * WEEK && hashUnit(s.seed ^ 0x0be, day) < 0.3) {
     const c = newCompany(arena, s, day, "solo");
     if (c) {
       s.companies.push(c);
       s.lastOpen = day;
+      pushNews(s, { day, kind: "opened", co: c.id, chomes: [...c.depots], text: `${c.name}が開業（${c.depots.join("・")}、配達員 ${c.staff} 人）` });
     }
   }
   s.history.push({ day, snaps });
@@ -612,8 +727,27 @@ export function recordPlayer(s: EconomyState, day: number, chome: string, reward
   const key = `${co}|${chome}`;
   d.counts[key] = (d.counts[key] ?? 0) + 1;
   d.sales[co] = (d.sales[co] ?? 0) + reward;
+  if (!late) (d.ontime ??= {})[key] = (d.ontime[key] ?? 0) + 1;
   const c = s.companies.find((x) => x.id === s.player.company && x.closed === null);
-  if (c) c.trust = Math.min(1.5, Math.max(0.5, c.trust + (late ? -0.01 : 0.002)));
+  if (c) c.trust = Math.min(1.5, Math.max(0.5, c.trust + (late ? -0.01 : BALANCE.rideTrust)));
+}
+
+/**
+ * 地元の評判（草案 5.3）: 業者 co で期限内に届けた件数を、届け先の丁目ごとに直近 HANDS.fameDays 日で数え、
+ * 1 件 HANDS.famePer、丁目ごとに HANDS.fameMax まで（丁目 → 上乗せ）
+ */
+export function fameOf(s: EconomyState, co: string, day: number): Record<string, number> {
+  const out: Record<string, number> = {};
+  const pre = `${co}|`;
+  for (const d of s.player.days) {
+    if (d.day > day || d.day <= day - HANDS.fameDays || !d.ontime) continue;
+    for (const [k, n] of Object.entries(d.ontime)) {
+      if (!k.startsWith(pre)) continue;
+      const ch = k.slice(pre.length);
+      out[ch] = Math.min(HANDS.fameMax, Math.round(((out[ch] ?? 0) + n * HANDS.famePer) * 1000) / 1000);
+    }
+  }
+  return out;
 }
 
 // ---- 縄張りと順位 ----
@@ -639,6 +773,10 @@ export interface Territory {
   day: number;
   /** 丁目ごとの持ち主（entities の番号。−1 は無し） */
   owner: Int16Array;
+  /** 丁目ごとの 2 番手（entities の番号。−1 は無し）と、1 番・2 番の件数（直近 1 か月。接戦を見る。news.ts） */
+  runner: Int16Array;
+  lead: Float32Array;
+  second: Float32Array;
   entities: Entity[];
 }
 
@@ -691,17 +829,30 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
     }
   }
   const owner = new Int16Array(C).fill(-1);
+  const runner = new Int16Array(C).fill(-1);
+  const lead = new Float32Array(C);
+  const second = new Float32Array(C);
   for (let c = 0; c < C; c++) {
     let best = -1;
     let bv = 0;
+    let next = -1;
+    let nv = 0;
     for (let e = 0; e < E; e++) {
       const v = count[c * E + e];
       if (v > bv) {
+        next = best;
+        nv = bv;
         bv = v;
         best = e;
+      } else if (v > nv) {
+        nv = v;
+        next = e;
       }
     }
     owner[c] = best;
+    runner[c] = next;
+    lead[c] = bv;
+    second[c] = nv;
     if (best >= 0) {
       ents[best].chomes++;
       ents[best].area += arena.chomes[c].area;
@@ -711,7 +862,7 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
     e.salesWeek = Math.round(e.salesWeek);
     e.salesMonth = Math.round(e.salesMonth);
   }
-  return { day: end, owner, entities: ents };
+  return { day: end, owner, runner, lead, second, entities: ents };
 }
 
 // ---- プレイヤーの業者（D4。配達の草案 21 章） ----
@@ -721,7 +872,8 @@ export const OPEN_MONEY = 15_000;
 export const OPEN_DELIVERED = 30;
 export const DEPOT_OPEN = 20_000;
 const LEDGER_DAYS = 14;
-export const PRICE_MIN = 420;
+/** 値段の下限（R-4 で 420 → 460 円。経営と縄張り争いの草案 16 章） */
+export const PRICE_MIN = 460;
 export const PRICE_MAX = 680;
 export const PRICE_STEP = 20;
 const APPLICANTS = 3;
@@ -802,7 +954,7 @@ export function crewPlan(c: Company, day: number): { slots: CrewSlot[]; drivers:
 function applicantDay(id: string): number {
   const bar = id.indexOf("-", 2);
   const d = Number(id.slice(1, bar));
-  return id[0] === "a" && bar > 1 && Number.isFinite(d) ? d : -Infinity;
+  return (id[0] === "a" || id[0] === "v") && bar > 1 && Number.isFinite(d) ? d : -Infinity;
 }
 
 /** その日の応募（世界の 1 日に 3 人。速さと日給が違う。雇った・辞めてもらった人は出さない） */
@@ -816,6 +968,16 @@ export function applicants(s: EconomyState, c: Company, day: number): Crew[] {
     const speed = Math.round((0.8 + 0.45 * u(1)) * 100) / 100;
     const wage = Math.round((6000 + (3000 * (speed - 0.8)) / 0.45 + 500 * u(2)) / 100) * 100;
     out.push({ id, no: 0, speed, wage, since: day });
+  }
+  // 廃業した業者の配達員（3.4）: 廃業の次の日から 7 日、1 社 1 日 1 人、配達員の HANDS.veteranShare の人数まで。土地勘があり、勤めて 2 週の扱い
+  for (const o of s.companies) {
+    if (o.player || o.closed === null || day - o.closed < 1 || day - o.closed > RIVAL.vacantDays) continue;
+    if (day - o.closed > Math.round(o.staff * HANDS.veteranShare)) continue;
+    const id = `v${day}-${o.id}`;
+    if (taken.has(id)) continue;
+    const u = (k: number) => hashUnit(s.seed ^ 0x5a2, day, hashString(o.id), k);
+    const speed = Math.round((0.95 + 0.25 * u(1)) * 100) / 100;
+    out.push({ id, no: 0, speed, wage: Math.round((7000 + (3000 * (speed - 0.8)) / 0.45) / 100) * 100, since: day - 2 * WEEK, from: o.name });
   }
   return out;
 }
@@ -835,7 +997,7 @@ export function depotCheck(arena: Arena, s: EconomyState, chome: string | null, 
   for (const o of active(s)) if (o.depots.includes(chome)) return o === c ? "この丁目には営業所がある" : `${o.name}の営業所がある丁目`;
   if (c) {
     if (c.depots.length >= depotMax(c.staff)) return `営業所の数が上限（配達員 ${c.staff} 人で ${depotMax(c.staff)} か所）`;
-    if (c.cash < DEPOT_OPEN) return "資金が足りない";
+    if (c.cash < depotPrice(s, chome)) return "資金が足りない";
   }
   return null;
 }
@@ -889,7 +1051,8 @@ export function hire(s: EconomyState, c: Company, day: number, id: string): bool
   if (!a || c.cash < 0 || (c.crew?.length ?? 0) >= MAX_CREW) return false;
   const no = c.nextNo ?? 1;
   c.nextNo = no + 1;
-  c.crew = [...(c.crew ?? []), { ...a, no }];
+  const { from: _from, ...m } = a;
+  c.crew = [...(c.crew ?? []), { ...m, no }];
   c.staff = c.crew.length;
   return true;
 }
@@ -942,16 +1105,129 @@ export function sellVehicle(c: Company, v: Vehicle): boolean {
 
 export function openDepot(arena: Arena, s: EconomyState, c: Company, chome: string): boolean {
   if (depotCheck(arena, s, chome, c)) return false;
-  c.cash -= DEPOT_OPEN;
+  c.cash -= depotPrice(s, chome);
   c.depots = [...c.depots, chome];
+  if (s.vacant) s.vacant = s.vacant.filter((v) => v.chome !== chome);
   return true;
 }
+
+/** 営業所を開く費用（空き営業所なら半分。3.4） */
+export const depotPrice = (s: EconomyState, chome: string) => (isVacant(s, chome, s.day + 1) ? Math.round(DEPOT_OPEN * RIVAL.vacantFactor) : DEPOT_OPEN);
 
 /** 営業所を閉じる（最後の 1 つは閉じない） */
 export function closeDepot(c: Company, chome: string): boolean {
   if (c.depots.length <= 1 || !c.depots.includes(chome)) return false;
   c.depots = c.depots.filter((d) => d !== chome);
+  if (c.prices) delete c.prices[chome];
+  if (c.flyers) c.flyers = c.flyers.filter((f) => f.depot !== chome);
   return true;
+}
+
+/** 営業所ごとの値段を決められるか（中堅から。草案 6 章。できなければ理由） */
+export function depotPriceCheck(c: Company): string | null {
+  return kindOf(c.staff) === "solo" ? `営業所ごとの値段は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人` : null;
+}
+
+/** 営業所の値段を決める（業者の値段と同じになれば、営業所ごとの値段を消す） */
+export function setDepotPrice(c: Company, depot: string, price: number): boolean {
+  if (!c.depots.includes(depot) || depotPriceCheck(c)) return false;
+  const p = Math.min(PRICE_MAX, Math.max(PRICE_MIN, Math.round(price / PRICE_STEP) * PRICE_STEP));
+  const prices = (c.prices ??= {});
+  if (p === c.price) delete prices[depot];
+  else prices[depot] = p;
+  return true;
+}
+
+/** チラシを撒けるか（できなければ理由）。今日から HANDS.flyerDays 日 */
+export function flyerCheck(c: Company, depot: string, day: number): string | null {
+  const f = (c.flyers ?? []).find((x) => x.depot === depot && x.until >= day);
+  if (f) return `チラシが効いている（あと ${f.until - day + 1} 日）`;
+  if (c.cash < HANDS.flyerPrice) return "資金が足りない";
+  return null;
+}
+
+export function putFlyer(c: Company, depot: string, day: number): boolean {
+  if (!c.depots.includes(depot) || flyerCheck(c, depot, day)) return false;
+  c.cash -= HANDS.flyerPrice;
+  c.flyers = [...(c.flyers ?? []).filter((x) => x.until >= day), { depot, from: day, until: day + HANDS.flyerDays - 1 }];
+  return true;
+}
+
+/** 効いているチラシ（今日の分） */
+export const flyerOn = (c: Company, depot: string, day: number) => (c.flyers ?? []).find((x) => x.depot === depot && x.from <= day && x.until >= day) ?? null;
+
+/** 買える営業所（弱っている NPC の営業所。草案 5.4） */
+export interface BuyOffer {
+  co: string;
+  name: string;
+  color: string;
+  depot: string;
+  /** 移る配達員の数と、買う値段 */
+  crew: number;
+  price: number;
+  /** 弱っている理由 */
+  why: string;
+}
+
+/** 弱っている NPC の営業所（業者の資金がマイナスの日が続く、またはその営業所の周りの取り分が低い日が続く） */
+export function buyOffers(s: EconomyState): BuyOffer[] {
+  const out: BuyOffer[] = [];
+  for (const o of active(s)) {
+    if (o.player || !o.depots.length) continue;
+    for (const d of o.depots) {
+      const w = o.weak?.[d] ?? 0;
+      const why = o.negDays >= HANDS.buyWeakDays ? `資金がマイナス ${o.negDays} 日` : w >= HANDS.buyWeakDays ? `周りの取り分 ${Math.round(RIVAL.weakShare * 100)}% 未満が ${w} 日` : "";
+      if (!why) continue;
+      const crew = Math.max(1, Math.round(o.staff / o.depots.length / 2));
+      out.push({ co: o.id, name: o.name, color: o.color, depot: d, crew, price: DEPOT_OPEN + crew * WAGE * HANDS.buyWageDays, why });
+    }
+  }
+  return out.sort((a, b) => a.price - b.price || (a.depot < b.depot ? -1 : 1));
+}
+
+/** 営業所を買えるか（できなければ理由）。中堅から */
+export function buyCheck(s: EconomyState, c: Company, offer: BuyOffer): string | null {
+  if (kindOf(c.staff) === "solo") return `買うのは中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人`;
+  if (c.depots.length >= depotMax(c.staff)) return `営業所の数が上限（配達員 ${c.staff} 人で ${depotMax(c.staff)} か所）`;
+  if ((c.crew?.length ?? 0) + offer.crew > MAX_CREW) return `配達員が ${MAX_CREW} 人を超える`;
+  if (c.cash < offer.price) return "資金が足りない";
+  if (!buyOffers(s).some((x) => x.co === offer.co && x.depot === offer.depot)) return "もう買えない";
+  return null;
+}
+
+/** 営業所を買う: 営業所と配達員が移る。相手の営業所が無くなれば相手は廃業 */
+export function buyDepot(s: EconomyState, c: Company, day: number, offer: BuyOffer): boolean {
+  const o = active(s).find((x) => x.id === offer.co);
+  if (!o || buyCheck(s, c, offer)) return false;
+  c.cash -= offer.price;
+  o.cash += offer.price;
+  o.depots = o.depots.filter((d) => d !== offer.depot);
+  if (o.prices) delete o.prices[offer.depot];
+  if (o.weak) delete o.weak[offer.depot];
+  o.staff = Math.max(0, o.staff - offer.crew);
+  c.depots = [...c.depots, offer.depot];
+  const crew = [...(c.crew ?? [])];
+  for (let i = 0; i < offer.crew; i++) {
+    const no = c.nextNo ?? 1;
+    c.nextNo = no + 1;
+    // 土地勘のある人: 勤めて 2 週の扱い
+    crew.push({ id: `b${day}-${offer.co}-${i}`, no, speed: 1, wage: WAGE, since: day - 2 * WEEK });
+  }
+  c.crew = crew;
+  c.staff = crew.length;
+  pushNews(s, { day, kind: "buy", co: c.id, mine: true, chomes: [offer.depot], text: `${c.name}が${o.name}の${offer.depot}の営業所を買った（配達員 ${offer.crew} 人も移る）` });
+  if (!o.depots.length) {
+    o.reason = "営業所をすべて売った";
+    closeCompany(s, o, day);
+  }
+  return true;
+}
+
+/** 空き営業所（今日まだ開ける物） */
+export function vacantList(s: EconomyState): { chome: string; until: number; from: string; price: number }[] {
+  const day = s.day + 1;
+  const taken = new Set(active(s).flatMap((c) => c.depots));
+  return (s.vacant ?? []).filter((v) => v.until >= day && !taken.has(v.chome)).map((v) => ({ ...v, price: depotPrice(s, v.chome) }));
 }
 
 export function setPrice(c: Company, price: number) {
@@ -979,7 +1255,7 @@ export function estimate(arena: Arena, s: EconomyState, c: Company, day: number,
   const k = list.indexOf(c);
   const a = allocate(
     arena,
-    list.map((x) => snapOf(x === c && alt ? alt : x, day)),
+    list.map((x) => snapOf(s, x === c && alt ? alt : x, day)),
     day,
     s.seed,
   );
@@ -1032,6 +1308,13 @@ function sanitizeSnap(v: unknown): Snap | null {
   if (typeof o.cap === "number") s.cap = Math.max(0, num(o.cap, 0));
   if (typeof o.reach === "number") s.reach = Math.min(2, Math.max(0.5, num(o.reach, 1)));
   if (typeof o.daily === "number") s.daily = Math.max(0, num(o.daily, 0));
+  if (Array.isArray(o.prices) && o.prices.length === s.depots.length) s.prices = o.prices.map((x) => Math.min(PRICE_MAX, Math.max(PRICE_MIN, num(x, s.price))));
+  if (Array.isArray(o.boost)) s.boost = strs(o.boost);
+  if (o.fame && typeof o.fame === "object") {
+    const f = counts(o.fame);
+    for (const k of Object.keys(f)) f[k] = Math.min(HANDS.fameMax, Math.max(0, f[k]));
+    s.fame = f;
+  }
   return s;
 }
 
@@ -1135,8 +1418,25 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
     });
     const co = companies[companies.length - 1];
     if (typeof c.reason === "string") co.reason = str(c.reason, "");
+    if (c.temper === "attack" || c.temper === "defend" || c.temper === "cheap" || c.temper === "steady") co.temper = c.temper;
+    if (typeof c.basePrice === "number") co.basePrice = num(c.basePrice, BASE_PRICE);
+    if (typeof c.priced === "number") co.priced = num(c.priced, 0);
+    if (typeof c.calm === "number") co.calm = Math.max(0, Math.round(num(c.calm, 0)));
+    if (c.weak && typeof c.weak === "object") co.weak = counts(c.weak);
+    if (c.prices && typeof c.prices === "object") {
+      const pr = counts(c.prices);
+      for (const k of Object.keys(pr)) pr[k] = Math.min(PRICE_MAX, Math.max(PRICE_MIN, pr[k]));
+      co.prices = pr;
+    }
+    if (Array.isArray(c.flyers))
+      co.flyers = c.flyers
+        .map(obj)
+        .filter((f) => typeof f.depot === "string" && typeof f.from === "number" && typeof f.until === "number")
+        .slice(0, 16)
+        .map((f) => ({ depot: str(f.depot, ""), from: num(f.from, 0), until: num(f.until, 0) }));
     if (c.player === true) {
       co.player = true;
+      co.price = Math.min(PRICE_MAX, Math.max(PRICE_MIN, co.price));
       co.crew = sanitizeCrew(c.crew);
       co.staff = co.crew.length;
       const f = obj(c.fleet);
@@ -1163,7 +1463,7 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
   const days = (Array.isArray(p.days) ? p.days : [])
     .map((d) => {
       const x = obj(d);
-      return typeof x.day === "number" ? { day: x.day, counts: counts(x.counts), sales: counts(x.sales) } : null;
+      return typeof x.day === "number" ? { day: x.day, counts: counts(x.counts), sales: counts(x.sales), ...(x.ontime && typeof x.ontime === "object" ? { ontime: counts(x.ontime) } : {}) } : null;
     })
     .filter((d): d is PlayerDay => !!d)
     .slice(-MONTH);
@@ -1176,5 +1476,31 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
     companies,
     history,
     player: { company: typeof p.company === "string" ? p.company : null, days },
+    news: sanitizeNews(o.news, o.day),
+    ...(Array.isArray(o.vacant)
+      ? {
+          vacant: o.vacant
+            .map((v) => obj(v))
+            .filter((v) => typeof v.chome === "string" && typeof v.until === "number")
+            .slice(0, 32)
+            .map((v) => ({ chome: str(v.chome, ""), until: num(v.until, 0), from: str(v.from, "") })),
+        }
+      : {}),
   };
+}
+
+const NEWS_KINDS = new Set(["took", "lost", "rank", "top", "depot", "depotClose", "closed", "opened", "kind", "price", "hire", "raid", "invade", "retreat", "sold", "flyer", "buy"]);
+function sanitizeNews(v: unknown, today: number): News[] {
+  if (!Array.isArray(v)) return [];
+  const out: News[] = [];
+  for (const x of v.slice(-400)) {
+    const n = obj(x);
+    if (typeof n.day !== "number" || n.day <= today - NEWS_DAYS || typeof n.kind !== "string" || !NEWS_KINDS.has(n.kind) || typeof n.text !== "string" || n.text.length > 200) continue;
+    const item: News = { day: n.day, kind: n.kind as News["kind"], text: n.text };
+    if (typeof n.co === "string") item.co = str(n.co, "");
+    if (Array.isArray(n.chomes)) item.chomes = strs(n.chomes);
+    if (n.mine === true) item.mine = true;
+    out.push(item);
+  }
+  return out;
 }

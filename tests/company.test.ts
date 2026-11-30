@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   advance,
+  BALANCE,
   applicants,
   Arena,
   buyVehicle,
@@ -137,7 +138,7 @@ describe("開業と経営（配達の草案 21 章、D4）", () => {
     // 自分で届けた（期限内なら所属・経営の業者の信頼が少し上がる）
     const trust = c.trust;
     recordPlayer(s, TODAY, "c3_3", 700);
-    expect(c.trust).toBeCloseTo(trust + 0.002, 9);
+    expect(c.trust).toBeCloseTo(trust + BALANCE.rideTrust, 9);
     const est = estimate(arena, s, c, TODAY);
     expect(est.served).toBeGreaterThan(0);
     const cash = c.cash;

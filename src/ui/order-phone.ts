@@ -49,6 +49,8 @@ export interface PhoneItem {
   here?: boolean;
   /** 持っている注文と同じ方面（配達の草案 36.8 の 81） */
   sameWay?: boolean;
+  /** 届け先が接戦の丁目（自分が持ち主か 2 番手。経営と縄張り争いの草案 5.3） */
+  contested?: boolean;
   /** 頼む人の言葉（目の前の頼み事・家からの発送。配達の草案 38.2） */
   talk?: { talk: Talk; look: TalkLook } | null;
 }
@@ -58,6 +60,7 @@ interface Row {
   bar: HTMLElement;
   remain: HTMLElement;
   way: HTMLElement;
+  fight: HTMLElement;
   from: HTMLElement;
   ok: HTMLButtonElement;
   why: HTMLElement;
@@ -254,6 +257,7 @@ export class OrderPhone {
       r.root.classList.toggle("soon", !it.here && it.remain < 15);
       r.root.classList.toggle("here", !!it.here);
       r.way.classList.toggle("hidden", !it.sameWay);
+      r.fight.classList.toggle("hidden", !it.contested);
       const from = it.order.pickedAtStart ? "受け取り その場で" : `受け取り ${it.order.pickup.name}  ${km(it.fromHere)}`;
       if (r.from.textContent !== from) r.from.textContent = from;
       r.ok.disabled = !!it.block;
@@ -273,6 +277,7 @@ export class OrderPhone {
     if (o.big) h("span", "phone-kind", "大きめ", top);
     if (o.car) h("span", "phone-kind car-only", "車", top);
     const way = h("span", "phone-kind same-way hidden", "同じ方面", top);
+    const fight = h("span", "phone-kind contested hidden", "接戦", top);
     const remain = h("span", "phone-remain", "", top);
     const from = h("div", "phone-line", "", root);
     h("div", "phone-line", `届け先 ${o.dropoff.name}  ${km(o.distance)}`, root);
@@ -291,6 +296,6 @@ export class OrderPhone {
       this.selected = this.selected === o.no ? null : o.no;
       for (const [no, r] of this.rows) r.root.classList.toggle("open", this.selected === no);
     });
-    return { root, bar, remain, way, from, ok, why, gone: false };
+    return { root, bar, remain, way, fight, from, ok, why, gone: false };
   }
 }

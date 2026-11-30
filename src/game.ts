@@ -55,6 +55,8 @@ import { AddressBook, type AddressPoint, banchiAt, parseAddressName, shortAddres
 import type { Junction } from "./shared/world/types.ts";
 import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, REGULAR_AFTER, sameWay } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
+import { closeMask, mineId, newsLines, rivalLine } from "./shared/news.ts";
+import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
 import { Arena, type EconomyState, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownCompany, windUp } from "./shared/economy.ts";
 import { Market } from "./sim/market.ts";
 import { type FreightDest, truckState } from "./shared/freight.ts";
@@ -1151,6 +1153,7 @@ export class Game {
       territory: () => this.territoryLayer(),
       areaShade: () => this.areaLayer(),
       depots: () => this.market?.depots() ?? [],
+      turfMarks: () => this.market?.marks() ?? [],
       freight: () => this.freightLayer(),
       // 経営している業者は先頭に（凡例は 8 行まで）
       legend: () => {
@@ -1940,12 +1943,19 @@ export class Game {
       block: this.full ? `持てるのは ${limit} 件まで` : this.blockOf(it.order),
       here: false,
       sameWay: this.deliveries.length > 0 && sameWay(it.order, this.deliveries),
+      contested: this.contestedDrop(it.order),
       talk: null as { talk: Talk; look: TalkLook } | null,
     }));
     // 目の前の頼み事・家からの発送も配達アプリの一覧の先頭に出す（受ける所をアプリにそろえる。30 章）
     const c = this.cardOffer;
-    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? `持てるのは ${limit} 件まで` : this.blockOf(c.order), here: true, sameWay: false, talk: this.requestTalk(c.order) });
+    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? `持てるのは ${limit} 件まで` : this.blockOf(c.order), here: true, sameWay: false, contested: this.contestedDrop(c.order), talk: this.requestTalk(c.order) });
     this.phone.update(items, "");
+  }
+
+  /** 届け先が接戦の丁目か（経営と縄張り争いの草案 5.3） */
+  private contestedDrop(o: DeliveryOrder): boolean {
+    const at = this.market && this.addresses ? this.addresses.at(o.dropoff.x, o.dropoff.z) : null;
+    return !!at && !!this.market?.contested(at.name);
   }
 
   /** 場所の種（同じ所の人は同じ見た目・言い方） */
@@ -2320,10 +2330,13 @@ export class Game {
       const ctx = canvas.getContext("2d")!;
       const data = ctx.createImageData(r.nx, r.nz);
       const rgb = m.now.entities.map((e) => [parseInt(e.color.slice(1, 3), 16), parseInt(e.color.slice(3, 5), 16), parseInt(e.color.slice(5, 7), 16)]);
+      // 接戦の丁目は、持ち主と 2 番手の色の斜めの縞（経営と縄張り争いの草案 4.2）
+      const close = closeMask(m.now);
       for (let i = 0; i < r.idx.length; i++) {
         const c = r.idx[i];
-        const o = c >= 0 ? m.now.owner[c] : -1;
+        let o = c >= 0 ? m.now.owner[c] : -1;
         if (o < 0) continue;
+        if (close[c] && (((i % r.nx) + Math.floor(i / r.nx)) & 3) < 2) o = m.now.runner[c];
         const [cr, cg, cb] = rgb[o];
         data.data.set([cr, cg, cb, 255], i * 4);
       }
@@ -2380,7 +2393,7 @@ export class Game {
       return;
     }
     m.update(this.worldToday());
-    const info = new Map(m.state.companies.filter((c) => c.closed === null).map((c) => [c.id, { policy: c.policy, depots: c.depots.length }]));
+    const info = new Map(m.state.companies.filter((c) => c.closed === null).map((c) => [c.id, { policy: c.policy, depots: c.depots.length, temper: c.player ? undefined : TEMPER_LABELS[temperOf(c)], price: priceLabel(c) }]));
     this.rankingPanel.open({
       entities: m.now.entities,
       yesterday: m.yesterday.entities,
@@ -2389,6 +2402,8 @@ export class Game {
       owns: !!m.own(),
       weekday: `${worldDay(Date.now() + this.clockOffset).weekday}曜`,
       changed: m.changedSinceYesterday(),
+      rival: rivalLine(m.arena, m.now, mineId(m.state)),
+      news: newsLines(m.state, this.worldToday(), 40),
     });
   }
 
@@ -4413,6 +4428,10 @@ export class Game {
     if (this.market && t - this.marketT > 1000) {
       this.marketT = t;
       if (this.market.update(this.worldToday(), this.nowMs()) > 0) this.companyPanel.refresh();
+      // 締めた日に順位を抜いた・丁目を取った時だけカットイン（経営と縄張り争いの草案 4.2）
+      const fresh = this.market.fresh.splice(0);
+      const hit = fresh.find((n) => n.kind === "rank" && n.text.includes("抜いた")) ?? fresh.find((n) => n.kind === "took");
+      if (hit) this.hud.cutIn(hit.kind === "rank" ? "順位" : "縄張り", hit.text);
       this.checkClosed();
       this.checkAway();
       // 便の画面のトラックの様子（5 秒ごと）

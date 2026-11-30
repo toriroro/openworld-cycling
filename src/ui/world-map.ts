@@ -76,6 +76,8 @@ export interface GameMapLayer {
   areaShade?: () => { image: CanvasImageSource; x0: number; z0: number; x1: number; z1: number } | null;
   /** 業者の営業所 */
   depots?: () => { x: number; z: number; color: string; company: string }[];
+  /** 直近 2 日に自分が取った（took）・取られた丁目（経営と縄張り争いの草案 4.2） */
+  turfMarks?: () => { x: number; z: number; took: boolean }[];
   /** 縄張りの凡例（商圏の広い順） */
   legend?: () => { name: string; color: string }[];
   /** 長距離の便: 経路（世界座標 x, z の並び）・業者の色・行き先・トラックの位置（配達の草案 22 章） */
@@ -862,6 +864,22 @@ export class WorldMap {
       }
       ctx.textAlign = "start";
     }
+    // 自分が取った（白の丸に＋）・取られた（黒の丸に−）丁目
+    if (terr)
+      for (const k of this.opts.game?.turfMarks?.() ?? []) {
+        if (k.x < v.x0 || k.x > v.x1 || k.z < v.z0 || k.z > v.z1) continue;
+        const [sx, sy] = toScreen(k.x, k.z);
+        ctx.beginPath();
+        ctx.arc(sx, sy, 8, 0, Math.PI * 2);
+        ctx.fillStyle = k.took ? "#ffffff" : "#202020";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = k.took ? "#202020" : "#ffffff";
+        ctx.stroke();
+        ctx.fillStyle = k.took ? "#202020" : "#ffffff";
+        ctx.fillRect(sx - 4, sy - 1, 8, 2);
+        if (k.took) ctx.fillRect(sx - 1, sy - 4, 2, 8);
+      }
     // 業者の営業所（色の四角。拡大時は業者の名前）
     if (terr)
       for (const d of this.opts.game?.depots?.() ?? []) {

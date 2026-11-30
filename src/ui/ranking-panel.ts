@@ -11,12 +11,13 @@ const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ""
   return e;
 };
 
-export type RankKey = "salesWeek" | "salesMonth" | "staff" | "area";
+export type RankKey = "salesWeek" | "salesMonth" | "staff" | "area" | "news";
 const KEYS: [RankKey, string][] = [
   ["salesWeek", "売上 1 週"],
   ["salesMonth", "売上 1 か月"],
   ["staff", "従業員"],
   ["area", "商圏面積"],
+  ["news", "速報"],
 ];
 
 export interface RankingView {
@@ -24,7 +25,7 @@ export interface RankingView {
   /** 昨日までの縄張り（商圏面積の差を出す） */
   yesterday: Entity[];
   /** 会社ごとの方針と営業所の数 */
-  info: Map<string, { policy: Policy; depots: number }>;
+  info: Map<string, { policy: Policy; depots: number; temper?: string; price?: string }>;
   /** 所属・経営している業者の id（個人なら null） */
   company: string | null;
   /** 経営している（ほかの業者に入れない） */
@@ -32,6 +33,10 @@ export interface RankingView {
   /** 世界の日付の表示（「木曜」など）と、昨日から持ち主が変わった丁目の数 */
   weekday: string;
   changed: number;
+  /** 次に抜く相手と接戦の丁目（news.ts の rivalLine。無ければ空） */
+  rival: string;
+  /** 速報（新しい順。経営と縄張り争いの草案 4.2） */
+  news: { ago: string; text: string; mine: boolean }[];
 }
 
 const yen = (n: number) => `${Math.round(n / 1000).toLocaleString("ja-JP")} 千円`;
@@ -84,7 +89,7 @@ export class RankingPanel {
   }
 
   private value(e: Entity): number {
-    return this.key === "area" ? e.area : this.key === "staff" ? e.staff : e[this.key];
+    return this.key === "area" ? e.area : this.key === "staff" ? e.staff : this.key === "news" ? 0 : e[this.key];
   }
 
   private render() {
@@ -92,8 +97,18 @@ export class RankingPanel {
     if (!v) return;
     const mine = v.company ? v.entities.find((e) => e.id === v.company) : null;
     this.title.textContent = `順位  ${v.weekday}`;
-    this.note.textContent = `${v.owns ? "経営" : "所属"} ${mine ? mine.name : "個人"}  昨日から持ち主が変わった丁目 ${v.changed}`;
+    this.note.textContent = [`${v.owns ? "経営" : "所属"} ${mine ? mine.name : "個人"}  昨日から持ち主が変わった丁目 ${v.changed}`, v.rival].filter(Boolean).join("\n");
     for (const b of this.tabs.children) (b as HTMLElement).classList.toggle("selected", (b as HTMLElement).dataset.key === this.key);
+    if (this.key === "news") {
+      this.list.replaceChildren();
+      if (!v.news.length) h("div", "stamp-meta ranking-news", "まだ無い（世界の 1 日の終わりに締めると出る）", this.list);
+      let last = "";
+      for (const n of v.news) {
+        if (n.ago !== last) h("div", "company-sub ranking-news-day", (last = n.ago), this.list);
+        h("div", `stamp-meta ranking-news${n.mine ? " mine" : ""}`, n.text, this.list);
+      }
+      return;
+    }
     const before = new Map(v.yesterday.map((e) => [e.id, e]));
     const rows = [...v.entities].sort((a, b) => this.value(b) - this.value(a));
     this.list.replaceChildren();
@@ -109,7 +124,7 @@ export class RankingPanel {
       const prev = before.get(e.id);
       const dArea = prev ? e.area - prev.area : e.area;
       const meta = [
-        e.kind === "player" ? "個人" : `${KIND_LABELS[e.kind]}  方針 ${inf ? POLICY_LABELS[inf.policy] : "—"}  営業所 ${inf?.depots ?? 0}`,
+        e.kind === "player" ? "個人" : `${KIND_LABELS[e.kind]}  方針 ${inf ? POLICY_LABELS[inf.policy] : "—"}${inf?.temper ? `  気質 ${inf.temper}` : ""}  営業所 ${inf?.depots ?? 0}${inf?.price ? `  ${inf.price}` : ""}`,
         `売上 1 週 ${yen(e.salesWeek)}  1 か月 ${yen(e.salesMonth)}`,
         `従業員 ${e.staff} 人  商圏 ${ha(e.area)}（${e.chomes} 丁目、昨日から ${dArea >= 0 ? "+" : "−"}${ha(Math.abs(dArea))}）`,
       ];

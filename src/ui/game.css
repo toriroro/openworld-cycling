@@ -1143,6 +1143,21 @@ html, body {
 .ranking-item.mine {
   background: rgba(255, 207, 74, 0.12);
 }
+.ranking .ranking-note {
+  white-space: pre-line;
+}
+/* 速報（経営と縄張り争いの草案 4.2） */
+.ranking-news {
+  padding: 4px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.ranking-news.mine {
+  color: var(--accent);
+}
+.ranking-news-day {
+  padding: 8px 12px 2px;
+}
 
 /* 経営（配達の草案 21 章） */
 .company-note {
@@ -2551,6 +2566,16 @@ html, body {
   font-weight: 700;
 }
 .phone-kind.same-way.hidden {
+  display: none;
+}
+
+/* 届け先が接戦の丁目（経営と縄張り争いの草案 5.3） */
+.phone-kind.contested {
+  background: #ffe3d6;
+  color: #a33a00;
+  font-weight: 700;
+}
+.phone-kind.contested.hidden {
   display: none;
 }
 

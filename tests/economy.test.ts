@@ -93,7 +93,7 @@ describe("経済の場（配達の草案 18 章）", () => {
     expect(t.entities.find((e) => e.id === co.id)!.staff).toBe(co.staff + 1);
   });
 
-  it("資金がマイナスのまま 1 か月で廃業し、業者が減ると新しい業者が開業する", () => {
+  it("資金がマイナスのまま 1 か月で廃業し（その前に営業所を売り切れば身売りで）、業者が減ると新しい業者が開業する", () => {
     const s = createEconomy(arena, 7, TODAY);
     const victim = s.companies.find((c) => c.closed === null)!;
     victim.cash = -1e12;
@@ -102,7 +102,10 @@ describe("経済の場（配達の草案 18 章）", () => {
       stepDay(arena, s);
       day = s.day;
     }
-    expect(victim.closed).toBe(day);
+    expect(victim.closed).not.toBeNull();
+    expect(victim.closed!).toBeLessThanOrEqual(day);
+    expect(victim.closed!).toBeGreaterThanOrEqual(day - 7);
+    expect(s.news?.some((n) => n.kind === "closed" && n.co === victim.id)).toBe(true);
     advance(arena, s, s.day + 60);
     const open = s.companies.filter((c) => c.closed === null).length;
     expect(open).toBeGreaterThanOrEqual(7);

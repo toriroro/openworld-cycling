@@ -3,6 +3,7 @@
 
 import { AWAY_MS, type FreightSummary, runFreight } from "../shared/freight.ts";
 import { dayStartMs } from "../shared/world/weather.ts";
+import { CLOSE_GAP, mineId, type News, pushNews, territoryNews } from "../shared/news.ts";
 import { advance, Arena, type Company, createEconomy, type DayAlloc, type EconomyState, type Entity, MONTH, ownCompany, recordPlayer, territory, type Territory } from "../shared/economy.ts";
 
 export class Market {
@@ -16,6 +17,8 @@ export class Market {
   closed: Company | null = null;
   /** 留守の間の便（閉じていた・進めていなかった間にまとめて進めた分。読んだら null にする。22.1 の 46） */
   away: FreightSummary | null = null;
+  /** 進めた時に新しく出た速報（読んだら空にする。経営と縄張り争いの草案 4.2） */
+  fresh: News[] = [];
   private cache = new Map<number, DayAlloc>();
 
   constructor(
@@ -46,7 +49,20 @@ export class Market {
       const r = runFreight(this.state, t);
       if (r) sums.push(r);
     };
+    const from = this.state.day;
     const n = advance(this.arena, this.state, today - 1, (d) => run(Math.min(now, dayStartMs(d + 1))));
+    // 締めた日ごとに、前の日と縄張りを比べて速報にする（長く閉じていた時は直近 7 日だけ）
+    if (n > 0) {
+      const mine = mineId(this.state);
+      const first = Math.max(from + 1, this.state.day - 6);
+      let prev = first - 1 === this.yesterday.day ? this.yesterday : this.compute(first - 1);
+      for (let d = first; d <= this.state.day; d++) {
+        const cur = this.compute(d);
+        for (const x of territoryNews(this.arena, prev, cur, mine, d)) pushNews(this.state, x);
+        prev = cur;
+      }
+      this.fresh.push(...(this.state.news ?? []).filter((x) => x.day > from));
+    }
     run(now);
     if (was !== undefined && now - was > AWAY_MS && sums.length) {
       const a: FreightSummary = { from: was, to: now, trips: 0, late: 0, accidents: 0, dropped: 0, sales: 0, fuel: 0, fee: 0, ended: [] };
@@ -106,6 +122,29 @@ export class Market {
     if (i === undefined) return null;
     const e = this.now.owner[i];
     return e >= 0 ? this.now.entities[e] : null;
+  }
+
+  /** 接戦の丁目で、自分（所属・経営の業者、無ければ個人）が持ち主か 2 番手（配達アプリの印。草案 5.3） */
+  contested(chome: string): boolean {
+    const i = this.arena.index.get(chome);
+    if (i === undefined) return false;
+    const t = this.now;
+    if (t.owner[i] < 0 || t.runner[i] < 0 || t.lead[i] - t.second[i] > CLOSE_GAP * t.lead[i]) return false;
+    const mine = mineId(this.state);
+    return t.entities[t.owner[i]].id === mine || t.entities[t.runner[i]].id === mine;
+  }
+
+  /** 地図の印: 直近 2 日に締めた日に自分が取った・取られた丁目（経営と縄張り争いの草案 4.2） */
+  marks(): { x: number; z: number; took: boolean }[] {
+    const out: { x: number; z: number; took: boolean }[] = [];
+    for (const n of this.state.news ?? []) {
+      if (n.day < this.state.day - 1 || (n.kind !== "took" && n.kind !== "lost")) continue;
+      for (const name of n.chomes ?? []) {
+        const i = this.arena.index.get(name);
+        if (i !== undefined) out.push({ x: this.arena.chomes[i].x, z: this.arena.chomes[i].z, took: n.kind === "took" });
+      }
+    }
+    return out;
   }
 
   /** 営業所（世界座標と業者） */
