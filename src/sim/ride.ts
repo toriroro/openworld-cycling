@@ -190,13 +190,13 @@ export class Ride {
   }
 
   /**
-   * 車に当たった: 1 回跳ねて、side（自転車の右が 1）へ shift m ずれ、速さを落とす（配達の草案 28 章）。
-   * ずれる量は道の幅の中に収める
+   * 車に当たった: 1 回跳ねて、side（自転車の右が 1）へ shift m ずれ、速さを keep 倍にする（配達の草案 28 章）。
+   * ずれる量は道の幅の中に収める。同じ向きの相手と横が触れただけの時は keep = 1（押し出すだけ。配達の草案 36.12・41 章）
    */
-  bump(side: 1 | -1, shift: number) {
+  bump(side: 1 | -1, shift: number, keep = BUMP_KEEP) {
     this.shiftLane(side * shift);
     this.bumpT = BUMP_S;
-    this.speed *= BUMP_KEEP;
+    this.speed *= keep;
   }
 
   /** 「横」: side（右が 1）の相手の方へ YOSE_M 寄って、YOSE_S で戻る。左右位置の目標（laneShift）は変えない */

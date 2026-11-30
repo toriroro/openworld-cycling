@@ -1,0 +1,121 @@
+// NPC の配達員（自転車）の近くで、自分の自転車が減速していたことの確認。
+// 配達員と同じ道・同じ向きに自分を置き、速さを 0.1 秒ごとに記録する。
+//   overtaken: 自分が遅く走り、後ろから来た配達員に抜かれる
+//   behind:    自分が速く走り、前の遅い配達員に追いつく（左右位置は既定のまま）
+//   beside:    配達員の右横に並んで走る（並走）
+// 跳ねた回数（ride.bump）・前の車へのブレーキ（carAheadBrake）が効いたフレーム数・速さの最小と平均を出す。
+// 開発サーバーが動いている前提（MAP_BASE、既定 5183）。node scripts/courier-slowdown-check.mjs。結果は artifacts/courier-slowdown（OUT で変える）。
+
+import { chromium } from "@playwright/test";
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const base = process.env.MAP_BASE || "http://localhost:5183";
+const out = process.env.OUT || "artifacts/courier-slowdown";
+mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
+const result = { errors: [] };
+const save = () => writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 2));
+
+const page = await (await browser.newContext({ viewport: { width: 874, height: 342 }, deviceScaleFactor: 1, hasTouch: true })).newPage();
+page.on("pageerror", (e) => result.errors.push(String(e)));
+page.on("console", (m) => m.type() === "error" && result.errors.push(m.text()));
+const g = (fn, arg) => page.evaluate(fn, arg);
+await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
+await page.mouse.click(437, 40);
+await g(() => window.__dev.game.coach?.setOff(true));
+await page.waitForFunction(() => window.__dev.game.traffic.vehicles.some((v) => v.type === "courier" && !v.turn && v.speed > 3), null, { timeout: 90000, polling: 250 }).catch(() => null);
+
+// 記録の仕掛け: 跳ねた回数・前の車へのブレーキ
+await g(() => {
+  const gm = window.__dev.game;
+  window.__slow = { bumps: [], aheadFrames: 0, aheadCourier: 0 };
+  const ride = gm.ride;
+  const bump = ride.bump.bind(ride);
+  ride.bump = (...args) => {
+    window.__slow.bumps.push({ speed: ride.speed, keep: args[2] ?? null });
+    bump(...args);
+  };
+  const ahead = gm.carAheadBrake.bind(gm);
+  gm.carAheadBrake = () => {
+    const r = ahead();
+    if (r) window.__slow.aheadFrames++;
+    return r;
+  };
+});
+
+// [名前, ペース, 配達員から見た自分の前後 (m), 配達員から見た自分の左右 (m。null は自分の既定の左右位置), 道幅の下限, 上限, 秒]
+for (const [name, pace, lead, side, minW, maxW, secs] of [
+  // 幅 5.6〜6.8m の道: 既定の左右位置では配達員と 0.6〜0.9m 離れていて当たらないが、前の車へのブレーキの幅（0.9m）には入る
+  ["follow-narrow", 2, -15, null, 5.6, 6.8, 8],
+  // 比べる物: 幅の広い道（配達員と 1m 以上離れる）
+  ["follow-wide", 2, -15, null, 8, 99, 8],
+  // 配達員の右横に並んで、箱が少し重なる（追い越しで横が触れる）
+  ["side-touch", 2, 0, 0.5, 0, 99, 4],
+  // 意図した減速が残っているか: 配達員の真後ろ（同じ左右位置）では、遅い配達員に追いついたら止まる（配達の草案 36.12）
+  ["follow-inline", 2, -15, 0, 0, 99, 6],
+]) {
+  const r = await g(
+    async ({ pace, lead, side, minW, maxW, secs }) => {
+      const gm = window.__dev.game;
+      const ride = gm.ride;
+      // 直線の長い道の上を走っている配達員を選ぶ
+      const p0 = ride.pose();
+      const list = gm.traffic.vehicles
+        .filter((v) => v.type === "courier" && !v.turn && v.speed > 3)
+        .map((v) => ({ v, road: gm.roads.net.roads.get(v.pos.road) }))
+        .map((x) => ({ ...x, room: x.road ? (x.v.pos.dir === 1 ? x.road.length - x.v.pos.s : x.v.pos.s) : 0, back: x.road ? (x.v.pos.dir === 1 ? x.v.pos.s : x.road.length - x.v.pos.s) : 0 }))
+        .filter((x) => x.road && x.back > 20 && x.road.width >= minW && x.road.width <= maxW)
+        .sort((a, b) => b.room - a.room);
+      window.__slow.candidates = list.length;
+      const c = list[0]?.v;
+      if (!c) return { none: gm.traffic.vehicles.filter((v) => v.type === "courier").length };
+      gm.setPace(pace);
+      ride.pos = { road: c.pos.road, s: c.pos.s + c.pos.dir * lead, dir: c.pos.dir };
+      ride.turn = null;
+      ride.upcoming = null;
+      ride.laneShift = side !== null ? c.offset + side + ride.road.width / 4 : 0;
+      ride.offset = side !== null ? c.offset + side : ride.defaultOffset();
+      ride.speed = c.speed;
+      window.__slow.bumps = [];
+      window.__slow.aheadFrames = 0;
+      const trace = [];
+      const t0 = performance.now();
+      while (performance.now() - t0 < secs * 1000) {
+        await new Promise((res) => setTimeout(res, 100));
+        const p = ride.pose();
+        const rel = (c.x - p.x) * p.dx + (c.z - p.z) * p.dz;
+        const lat = -(c.x - p.x) * p.dz + (c.z - p.z) * p.dx;
+        // 前 40m・左右 1.4m 以内の相手（ブレーキの元を見分ける）
+        const ahead = gm.traffic.vehicles
+          .map((o) => ({ o, lon: (o.x - p.x) * p.dx + (o.z - p.z) * p.dz, la: -(o.x - p.x) * p.dz + (o.z - p.z) * p.dx }))
+          .filter((a) => a.lon > 0 && a.lon < 40 && Math.abs(a.la) < 1.4)
+          .map((a) => `${a.o.type}${a.o === c ? "*" : ""}@${a.lon.toFixed(1)}/${a.la.toFixed(2)}`);
+        trace.push({ ahead, t: Math.round(performance.now() - t0), v: +(ride.speed * 3.6).toFixed(1), courier: +(c.speed * 3.6).toFixed(1), rel: +rel.toFixed(1), lat: +lat.toFixed(2), road: ride.pos.road === c.pos.road });
+      }
+      const vs = trace.map((x) => x.v);
+      return {
+        courierId: c.id,
+        roadWidth: ride.road.width,
+        room: Math.round(list[0].room),
+        playerOffset: +ride.offset.toFixed(2),
+        courierOffset: +c.offset.toFixed(2),
+        bumps: window.__slow.bumps.length,
+        bumpSpeeds: window.__slow.bumps.map((b) => +(b.speed * 3.6).toFixed(1)),
+        bumpKeep: window.__slow.bumps.map((b) => b.keep),
+        aheadBrakeFrames: window.__slow.aheadFrames,
+        minKmh: Math.min(...vs),
+        meanKmh: +(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(1),
+        trace,
+      };
+    },
+    { pace, lead, side, minW, maxW, secs },
+  );
+  result[name] = r;
+  save();
+  if (r) console.log(name, JSON.stringify({ ...r, trace: undefined }));
+  else console.log(name, "配達員が見つからない");
+}
+await page.screenshot({ path: `${out}/last.png` });
+save();
+await browser.close();

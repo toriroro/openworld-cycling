@@ -54,6 +54,19 @@ describe("車に当たった時（配達の草案 28 章）", () => {
     expect(ride.offset - off0).toBeGreaterThan(1.5 * 0.9);
   });
 
+  it("同じ向きの相手と横が触れただけ（keep = 1）なら、ずれるが速さは落とさない（配達の草案 41 章）", () => {
+    const net = grid(4);
+    const ride = new Ride(net, { road: "h0_1", s: 20, dir: 1 }, new AutoPower(250));
+    for (let i = 0; i < 120 * 10; i++) ride.step();
+    const v0 = ride.speed;
+    const off0 = ride.offset;
+    ride.bump(1, 1.0, 1);
+    expect(ride.speed).toBe(v0);
+    for (let i = 0; i < Math.round(BUMP_S * 120) + 2; i++) ride.step();
+    expect(ride.offset - off0).toBeGreaterThan(0.9);
+    expect(ride.speed).toBeGreaterThan(v0 * 0.95);
+  });
+
   it("当たった車は自転車と逆へ寄りながらゆっくり減速して止まり、しばらくして走り出す", () => {
     const net = grid(8);
     const t = new Traffic(net, 3);
