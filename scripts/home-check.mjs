@@ -41,6 +41,12 @@ for (const [name, vp] of [
     (r.covered ??= []).push(`${sel} ${text ?? ""}: ${hit}`);
   };
   const home = async () => {
+    // オープニング（App Store の草案 7.1）が出ていれば、読み終えるのを待って触れて閉じる
+    if (await page.locator(".opening").count()) {
+      await page.waitForSelector(".opening-status.ready", { timeout: 240000 });
+      await page.locator(".opening").click();
+      await page.waitForSelector(".opening", { state: "detached", timeout: 30000 });
+    }
     await page.waitForSelector(".title-screen:not(.hidden)", { timeout: 240000 });
     await style();
     await page.waitForTimeout(300);
