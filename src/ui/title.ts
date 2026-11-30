@@ -28,7 +28,7 @@ export const TITLE_CHOICES: TitleChoice[] = ["continue", "new", "new-adventure",
 
 /** 札の中身（遊び方ごと） */
 const CARD_TEXT: Record<PlayMode, { kind: string; desc: string }> = {
-  delivery: { kind: "メイン", desc: "注文を受けて届ける。稼いで業者を興し、地区の丁目を取る" },
+  delivery: { kind: "メイン", desc: "注文を受けて届ける。稼いで業者を興し、地区の丁目を取る。全地区でシェア 1 位が目標" },
   cycling: { kind: "サブ", desc: "島を巡る。名所のチェックポイント・ワープ・喫茶店のスタンプ" },
 };
 

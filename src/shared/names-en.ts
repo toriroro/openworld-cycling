@@ -104,7 +104,12 @@ export function addressEn(ja: string): string {
   return TOWN_NAMES_EN[ja] ?? PLACE_NAMES_EN[ja] ?? ja;
 }
 
+/** 喫茶店の名前（「喫茶店（住所）」。北海道の草案の決まりで一般名と住所） */
+const CAFE = /^喫茶店（(.+)）$/;
+
 /** 業者・店・地名・住所のどれでも英語にする。表に無い物は日本語のまま返す */
 export function nameEn(ja: string): string {
+  const cafe = CAFE.exec(ja);
+  if (cafe) return `Café (${addressEn(cafe[1])})`;
   return COMPANY_NAMES_EN[ja] ?? (SHOP_SIGNS_EN as Record<string, string>)[ja] ?? addressEn(ja);
 }

@@ -6,7 +6,7 @@ import { L, tr, yen } from "./i18n.ts";
 import { CARRIER_COST, type Gear } from "./delivery.ts";
 import { BALANCE, type Fleet, OPEN_DELIVERED, OPEN_MONEY, VEHICLES } from "./economy.ts";
 
-export type CareerId = "start" | "areas" | "carrier" | "open" | "mid" | "car" | "freight" | "large" | "t10";
+export type CareerId = "start" | "areas" | "carrier" | "open" | "mid" | "car" | "freight" | "large" | "t10" | "mainland";
 
 export interface CareerRow {
   label: string;
@@ -37,6 +37,8 @@ export interface CareerInput {
   ownCar?: boolean;
   /** 開いた地区の数と全部の数（配達の草案 36.7。無ければ段に出さない） */
   areas?: { open: number; total: number };
+  /** 自分の業者がシェア 1 位の地区の数と全部の数（島の I4 a。無ければ最後の目標を段に出さない） */
+  areasTop?: { top: number; total: number };
 }
 
 /** 段の並び（ふつうに進めた時に届く順。36.12: 自転車 → 中古の軽自動車 → 開業 → 中堅 → 便 → 大手 → 10 トン） */
@@ -115,6 +117,15 @@ export function careerSteps(i: CareerInput): CareerStep[] {
       unlocks: tr("配達の範囲の全部で注文が来る"),
       done: i.areas.open >= i.areas.total,
       rows: [{ label: tr("開いた地区"), now: i.areas.open, goal: i.areas.total, unit: "area" }],
+    });
+  // 最後の目標（App Store の草案 3.1 の 1・S8、島の I4 a）: 全地区でシェア 1 位で本土へ渡れる（本土は準備中）
+  if (i.areasTop && i.areasTop.total > 0)
+    steps.push({
+      id: "mainland",
+      title: tr("本土へ渡れる"),
+      unlocks: tr("島の全地区でシェア 1 位。本土は準備中"),
+      done: i.areasTop.top >= i.areasTop.total,
+      rows: [{ label: tr("シェア 1 位の地区"), now: i.areasTop.top, goal: i.areasTop.total, unit: "area" }],
     });
   return steps;
 }

@@ -163,6 +163,8 @@ const reasonEn = (r: string) => {
   if (m) return `local share under ${m[1]}% for ${m[2]} days`;
   return tr(r);
 };
+/** 廃業の理由の英語（画面に出す時だけ。日本語の時は使わない） */
+export const closeReasonEn = reasonEn;
 const yenEn = (n: string) => `¥${Number(n).toLocaleString("en-US")}`;
 const NEWS_EN: [RegExp, (m: RegExpExecArray) => string][] = [
   [/^(.+?)が廃業（(.+?)）(?:。(.+)の営業所が空いた（(\d+) 日）)?$/, (m) => `${nmx(m[1])} closed (${reasonEn(m[2])})${m[3] ? `. Depots free at ${listEn(m[3])} (${m[4]} days)` : ""}`],

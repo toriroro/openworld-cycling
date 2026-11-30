@@ -85,6 +85,9 @@ export const EN_BUSINESS: Readonly<Record<string, string>> = {
     "Large loads between districts. Each vehicle takes 1 courier as its driver (off town delivery). Shippers split loads by transport vehicles, trust, distance from depots, and ties. Delays weaken ties",
   "空いた車が無い（乗り物のタブで買う）": "No free vehicle (buy in Vehicles)",
   運転手に回せる配達員がいない: "No courier free to drive",
+  申し込みが無い: "No such request",
+  契約できない: "Cannot sign the contract",
+  縄張り: "Territory",
   "荷主がいない（地区が 1 つだけの場）": "No shippers (only 1 district)",
   締めた日の運輸: "Past days (transport)",
 
@@ -164,6 +167,9 @@ export const EN_BUSINESS: Readonly<Record<string, string>> = {
   地区を開く: "Open districts",
   配達の範囲の全部で注文が来る: "Orders come from the whole delivery area",
   開いた地区: "Districts open",
+  本土へ渡れる: "Mainland open",
+  "島の全地区でシェア 1 位。本土は準備中": "Top share in every island district. Mainland coming soon",
+  "シェア 1 位の地区": "Districts at No. 1",
 
   // 長距離の便の荷主と荷（hauls.ts の SHIPPERS）と島の地区の名前は、ほかの表（delivery.ts・cycling.ts）にある
 

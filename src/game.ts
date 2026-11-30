@@ -9,6 +9,7 @@ import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
 import { FIXED_WEATHER, type Weather, type WeatherKind, WEATHER_LABELS, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
 import { type CareerId, careerSteps, type DayRecord, newlyDone, pushDay } from "./shared/career.ts";
+import { DAILY_BONUS, type DailyKind, dailyGoals, dailyTier, unpaidGoals } from "./shared/daily-goals.ts";
 import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, CAFE_REACH, deliveryAddress, FIRST_DROP, FIRST_ORDERS, FIRST_PICKUP, feedGapFactor, nextAreaAt, openableAreas, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
 import { RiddenLog } from "./sim/ridden.ts";
 import { watchChoice } from "./sim/watch.ts";
@@ -56,7 +57,7 @@ import { AddressBook, type AddressPoint, banchiAt, parseAddressName, shortAddres
 import type { Junction } from "./shared/world/types.ts";
 import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
-import { closeMask, mineId, newsLines, rivalLine } from "./shared/news.ts";
+import { closeMask, closeReasonEn, mineId, newsLines, newsText, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
 import { Arena, type EconomyState, FOCUS_LABELS, focusOf, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownCompany, windUp } from "./shared/economy.ts";
 import { Market } from "./sim/market.ts";
@@ -68,7 +69,8 @@ import { RemoteRiderView } from "./render/remote-riders.ts";
 import { CompanyPanel, type CompanyTab } from "./ui/company-panel.ts";
 import { type StreetAsk, StreetWork } from "./sim/street-work.ts";
 import { type Walker, walkersNear } from "./sim/pedestrians.ts";
-import { DeliveryPanel, DeliveryStrip, OfferCard } from "./ui/delivery-panel.ts";
+import { DeliveryPanel, DeliveryStrip, OfferCard, placeName } from "./ui/delivery-panel.ts";
+import { L, nm, tr, yen } from "./shared/i18n.ts";
 import { OrderPhone } from "./ui/order-phone.ts";
 import { OrderFeed } from "./sim/order-feed.ts";
 import { CAR_HIT, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, rainBikeEffects, REST_S, snowBikeEffects, Stamina } from "./shared/stamina.ts";
@@ -148,7 +150,9 @@ const LANDMARK_VIEW: Record<string, { r: number; eye: number; look: number }> = 
 };
 
 /** 雪の日に冬タイヤが無い車の知らせ（2026-11-30） */
-const SNOW_SLOW_NOTE = `雪の路面　冬タイヤが無いので速さ ${Math.round(SNOW_CAR.speed * 10)} 割`;
+const snowSlowNote = () => L(`雪の路面　冬タイヤが無いので速さ ${Math.round(SNOW_CAR.speed * 10)} 割`, `Snowy road: no winter tires, speed ${Math.round(SNOW_CAR.speed * 100)}%`);
+/** 曜日（月〜日）を今の言語にする（英語は Mon〜Sun） */
+const weekdayText = (w: string) => L(w, tr(`${w}曜`));
 
 export class Game {
   readonly input = new Input();
@@ -446,7 +450,7 @@ export class Game {
   ownDrive = false;
   private playerCar = new PlayerCar();
   /** 世界の今日の数（マイページ・配達アプリの記録。配達の草案 32 章） */
-  dayStats = { day: -1, delivered: 0, earned: 0, onTime: 0 };
+  dayStats: { day: number; delivered: number; earned: number; onTime: number; newPlaces?: number; paid?: DailyKind[] } = { day: -1, delivered: 0, earned: 0, onTime: 0 };
   /** 前の日までの日ごとの稼ぎ（マイページの棒。配達の草案 36 章 D8b） */
   dayLog: DayRecord[] = [];
   /** 済んだ段（段が済んだ時の知らせ用。読み込んだ時の段は知らせない） */
@@ -1152,13 +1156,13 @@ export class Game {
         // 食べ物・飲み物の所は、着いたら自動で頼む（30 章）
         if (rest && isFood(rest.kind)) {
           this.goToRest(rest);
-          this.mapNote = { text: `${rest.name}へ経路を引いた`, until: performance.now() + 4000 };
+          this.mapNote = { text: L(`${rest.name}へ経路を引いた`, `Route set to ${tr(rest.name)}`), until: performance.now() + 4000 };
           return;
         }
         const snap = rest ? { x: rest.roadX, z: rest.roadZ } : this.full ? null : (this.streetWork?.snap(x, z) ?? null);
         this.stopAtGoal = !!snap;
         this.ride?.setGoal(snap?.x ?? x, snap?.z ?? z);
-        if (rest) this.mapNote = { text: `${rest.name}へ経路を引いた`, until: performance.now() + 4000 };
+        if (rest) this.mapNote = { text: L(`${rest.name}へ経路を引いた`, `Route set to ${tr(rest.name)}`), until: performance.now() + 4000 };
         // 半オート: 止まっていれば「ふつう」で漕ぎ出す（配達の草案 14.1）
         if (this.manual.pace === 0) this.setPace(2);
       },
@@ -1179,7 +1183,7 @@ export class Game {
         return [...(this.market?.now.entities ?? [])]
           .filter((e) => e.area > 0 || e.id === mine)
           .sort((p, q) => Number(q.id === mine) - Number(p.id === mine) || q.area - p.area)
-          .map((e) => ({ name: e.id === mine ? `${e.name}（経営）` : e.name, color: e.color }));
+          .map((e) => ({ name: e.id === mine ? L(`${e.name}（経営）`, `${nm(e.name)} (yours)`) : e.name, color: e.color }));
       },
       reveal: () => (this.adventure?.active ? ADVENTURE_REVEAL : null),
     });
@@ -1297,7 +1301,7 @@ export class Game {
       while (st === "running" && performance.now() - t0 < JOURNEY_FRAME_MS) st = sim.run(200);
       const p = ride.pose();
       this.anchor = { x: p.x, z: p.z };
-      this.journeyPanel.setProgress(`閉じていた間の旅を計算している（${(sim.log.distance / 1000).toFixed(1)} km・${Math.round((sim.elapsed / sim.seconds) * 100)}%）${st === "waiting" ? " 道路を読み込み中" : ""}`);
+      this.journeyPanel.setProgress(L(`閉じていた間の旅を計算している（${(sim.log.distance / 1000).toFixed(1)} km・${Math.round((sim.elapsed / sim.seconds) * 100)}%）${st === "waiting" ? " 道路を読み込み中" : ""}`, `Calculating the trip while closed (${(sim.log.distance / 1000).toFixed(1)} km, ${Math.round((sim.elapsed / sim.seconds) * 100)}%)${st === "waiting" ? " Loading roads" : ""}`));
       if (st === "done") this.finishCatchup(sim, now);
       return true;
     }
@@ -1776,7 +1780,7 @@ export class Game {
       const c = m?.own();
       if (!m || !c) return;
       this.wallet = windUp(m.state, c, this.worldToday());
-      this.companyPanel.closedNote = `${c.name}を畳んだ。所持金 ${this.wallet.toLocaleString("ja-JP")} 円`;
+      this.companyPanel.closedNote = L(`${c.name}を畳んだ。所持金 ${this.wallet.toLocaleString("ja-JP")} 円`, `Closed ${nm(c.name)}. Money ${yen(this.wallet)}`);
       m.touch(this.worldToday());
       void this.save();
       this.openCompany();
@@ -1867,26 +1871,26 @@ export class Game {
   /** 喫茶店でできること: 食べる・休む（配達の草案 14.2） */
   private showCafeExtras(note: string) {
     const buttons = FOODS.map((f) => ({
-      label: `${f.name} ${f.price} 円`,
+      label: L(`${f.name} ${f.price} 円`, `${tr(f.name)} ${yen(f.price)}`),
       disabled: this.money < f.price || this.stamina.energyShare >= 0.999,
       onClick: () => {
         this.money -= f.price;
         this.stamina.eat(f.energy);
-        this.showCafeExtras(`体力 ${Math.round(this.stamina.energyShare * 100)}%  所持金 ${this.money} 円`);
+        this.showCafeExtras(L(`体力 ${Math.round(this.stamina.energyShare * 100)}%  所持金 ${this.money} 円`, `Energy ${Math.round(this.stamina.energyShare * 100)}%  Money ${yen(Math.round(this.money))}`));
         void this.save();
       },
     }));
     buttons.push({
-      label: `休む ${REST_S / 60} 分`,
+      label: L(`休む ${REST_S / 60} 分`, `Rest ${REST_S / 60} min`),
       disabled: false,
       onClick: () => {
         this.stamina.rest();
         for (const d of this.deliveries) d.addTime(REST_S);
-        this.showCafeExtras(`${REST_S / 60} 分休んだ  脚 100%  体力 ${Math.round(this.stamina.energyShare * 100)}%`);
+        this.showCafeExtras(L(`${REST_S / 60} 分休んだ  脚 100%  体力 ${Math.round(this.stamina.energyShare * 100)}%`, `Rested ${REST_S / 60} min  Legs 100%  Energy ${Math.round(this.stamina.energyShare * 100)}%`));
         void this.save();
       },
     });
-    this.stopPanel.setExtras(buttons, note || `所持金 ${this.money} 円  体力 ${Math.round(this.stamina.energyShare * 100)}%`);
+    this.stopPanel.setExtras(buttons, note || L(`所持金 ${this.money} 円  体力 ${Math.round(this.stamina.energyShare * 100)}%`, `Money ${yen(Math.round(this.money))}  Energy ${Math.round(this.stamina.energyShare * 100)}%`));
   }
 
   /** 配達中に経路の終わりに着いたら止まり、止まったら受け取り・受け渡しを試す（配達の草案 14.1） */
@@ -1961,7 +1965,7 @@ export class Game {
       remain: it.until - time,
       life: it.until - it.at,
       fromHere: Math.hypot(it.order.pickup.x - p.x, it.order.pickup.z - p.z),
-      block: this.full ? `持てるのは ${limit} 件まで` : this.blockOf(it.order),
+      block: this.full ? L(`持てるのは ${limit} 件まで`, `Up to ${limit} orders`) : this.blockOf(it.order),
       here: false,
       sameWay: this.deliveries.length > 0 && sameWay(it.order, this.deliveries),
       contested: this.contestedDrop(it.order),
@@ -1969,7 +1973,7 @@ export class Game {
     }));
     // 目の前の頼み事・家からの発送も配達アプリの一覧の先頭に出す（受ける所をアプリにそろえる。30 章）
     const c = this.cardOffer;
-    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? `持てるのは ${limit} 件まで` : this.blockOf(c.order), here: true, sameWay: false, contested: this.contestedDrop(c.order), talk: this.requestTalk(c.order) });
+    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? L(`持てるのは ${limit} 件まで`, `Up to ${limit} orders`) : this.blockOf(c.order), here: true, sameWay: false, contested: this.contestedDrop(c.order), talk: this.requestTalk(c.order) });
     this.phone.update(items, "");
   }
 
@@ -2083,7 +2087,7 @@ export class Game {
     this.cardOffer = { order, until: null, ask };
     // 別の札は出さず、配達アプリの一覧の先頭に出して、畳んでいれば開く（30 章）
     this.phone.setOpen(true, false);
-    this.hud.flash(`${ask.kind === "errand" ? "頼み事" : "家からの発送"}　配達アプリに出た`, "ok");
+    this.hud.flash(L(`${ask.kind === "errand" ? "頼み事" : "家からの発送"}　配達アプリに出た`, `${ask.kind === "errand" ? "Request" : "Home pickup"}: in the delivery app`), "ok");
   }
 
   private closeCardOffer() {
@@ -2402,7 +2406,7 @@ export class Game {
     if (!m || !c) return;
     m.closed = null;
     this.wallet = windUp(m.state, c, c.closed ?? m.state.day, c.reason);
-    this.companyPanel.closedNote = `${c.name}は廃業した（${c.reason ?? "—"}）。所持金 ${this.wallet.toLocaleString("ja-JP")} 円`;
+    this.companyPanel.closedNote = L(`${c.name}は廃業した（${c.reason ?? "—"}）。所持金 ${this.wallet.toLocaleString("ja-JP")} 円`, `${nm(c.name)} closed (${c.reason ? closeReasonEn(c.reason) : "—"}). Money ${yen(this.wallet)}`);
     m.touch(this.worldToday());
     void this.save();
     this.openCompany();
@@ -2474,7 +2478,7 @@ export class Game {
 
   /** 装備の画面（配達の草案 22.6 の 49） */
   openGear() {
-    const care: [string, string][] = CARE_PARTS.map((p) => [CARE_LABELS[p], `${Math.round(this.care[p] * 100)}%（自転車店で直す）`]);
+    const care: [string, string][] = CARE_PARTS.map((p) => [CARE_LABELS[p], L(`${Math.round(this.care[p] * 100)}%（自転車店で直す）`, `${Math.round(this.care[p] * 100)}% (fix at a bike shop)`)]);
     const car = this.market?.own() ? null : { has: this.ownCar, driving: this.ownDrive, price: USED_KEI.price, carry: USED_KEI.carry, note: this.gearNote };
     this.deliveryPanel.showGear(GEAR_LABELS[this.gear], this.carry(), Math.round(this.money), CARRIER_COST, this.gear === "carrier", care, car);
   }
@@ -2496,12 +2500,12 @@ export class Game {
     // 受注のカットイン（配達の草案 28 章）
     const o = this.offer;
     this.sound.play("order");
-    this.hud.cutIn("受注！", `${o.pickedAtStart ? "その場で受け取り" : o.pickup.name} → ${o.dropoff.name}　${o.reward.toLocaleString("ja-JP")} 円${extra > 0 ? `　期限 +${Math.round(extra / 60)} 分` : ""}`);
+    this.hud.cutIn("受注！", L(`${o.pickedAtStart ? "その場で受け取り" : o.pickup.name} → ${o.dropoff.name}　${o.reward.toLocaleString("ja-JP")} 円${extra > 0 ? `　期限 +${Math.round(extra / 60)} 分` : ""}`, `${o.pickedAtStart ? "Pick up here" : placeName(o.pickup.name)} → ${placeName(o.dropoff.name)}  ${yen(o.reward)}${extra > 0 ? `  Time +${Math.round(extra / 60)} min` : ""}`));
     this.offer = null;
     this.deliveryPanel.hide();
     // 2 件目は、今の行き先のまま（配達の画面で行き先を切り替えられる）
     if (this.deliveries.length > 1) {
-      this.deliveryNote = { text: `${this.deliveries.length} 件目を受けた`, until: performance.now() + 4000 };
+      this.deliveryNote = { text: L(`${this.deliveries.length} 件目を受けた`, `Order ${this.deliveries.length} accepted`), until: performance.now() + 4000 };
       return;
     }
     // 地図で選んだ行き先・名所の行き先は消す（自分で道を選ぶ。案内は草案 3.3）。「経路を自動で引く」なら受け取りへの経路を引いて漕ぎ出す
@@ -2759,8 +2763,8 @@ export class Game {
       this.sound.play("hit");
       if (this.mode === "delivery") {
         this.stamina.hit(CAR_HIT);
-        this.hud.flash(`${who}に当たった　体力 −${Math.round(CAR_HIT * 100)}%`, "hit");
-      } else this.hud.flash(`${who}に当たった`, "hit");
+        this.hud.flash(L(`${who}に当たった　体力 −${Math.round(CAR_HIT * 100)}%`, `Hit a ${v.type === "courier" ? "courier" : "car"}  Energy −${Math.round(CAR_HIT * 100)}%`), "hit");
+      } else this.hud.flash(L(`${who}に当たった`, `Hit a ${v.type === "courier" ? "courier" : "car"}`), "hit");
     }
     if (this.carHits.size > 32) for (const [id, at] of this.carHits) if (now - at > 4000) this.carHits.delete(id);
   }
@@ -2832,7 +2836,7 @@ export class Game {
     if (!this.ownCar || this.market?.own()) return "持っていない";
     if ((this.ride?.speed ?? 0) > 0.5) return "止まってから";
     if (!on && this.deliveries.some((d) => d.order.car || d.order.truck)) return "車の注文を持っている";
-    if (!on && this.deliveries.length > carryLimit(this.gear)) return `自転車では ${carryLimit(this.gear)} 件まで（今 ${this.deliveries.length} 件）`;
+    if (!on && this.deliveries.length > carryLimit(this.gear)) return L(`自転車では ${carryLimit(this.gear)} 件まで（今 ${this.deliveries.length} 件）`, `Bike carries up to ${carryLimit(this.gear)} (now ${this.deliveries.length})`);
     if (on && this.deliveries.length > USED_KEI.carry + (this.modsNow("kei").shelf ? SHELF.carry : 0)) return "持っている注文が多い";
     this.ownDrive = on;
     void this.save();
@@ -2860,9 +2864,11 @@ export class Game {
     this.carMods[k] = applyMod(id, this.modsNow(k));
     for (const d of this.deliveries) d.addTime(cost.seconds);
     this.playerCar.set(k, this.carColor(k));
-    const name = id === "shelf" ? "荷室の棚" : id === "winter" ? "冬タイヤ" : `塗装（${PAINT_CHOICES.find((p) => (p.color ?? "") === id.slice(6))?.name ?? ""}）`;
-    this.hud.flash(`${name}　−${cost.price.toLocaleString("ja-JP")} 円`, "ok");
-    this.showRest(st, `${name}　${fmtSeconds(cost.seconds)}経った`, "mods");
+    const paint = id === "shelf" || id === "winter" ? "" : (PAINT_CHOICES.find((p) => (p.color ?? "") === id.slice(6))?.name ?? "");
+    const name = id === "shelf" ? "荷室の棚" : id === "winter" ? "冬タイヤ" : `塗装（${paint}）`;
+    const nameEn = id === "shelf" || id === "winter" ? tr(name) : `Paint (${tr(paint)})`;
+    this.hud.flash(L(`${name}　−${cost.price.toLocaleString("ja-JP")} 円`, `${nameEn}  −${yen(cost.price)}`), "ok");
+    this.showRest(st, L(`${name}　${fmtSeconds(cost.seconds)}経った`, `${nameEn}: ${fmtSeconds(cost.seconds)} passed`), "mods");
     void this.save();
   }
 
@@ -2885,7 +2891,7 @@ export class Game {
     if ((!k || (k !== "truck" && this.driving === "truck")) && this.deliveries.some((d) => d.order.car || d.order.truck)) return "車の注文を持っている";
     if (k === "truck" && this.deliveries.some((d) => !d.order.car && !d.order.truck)) return "2 トンでは小さい注文を持てない";
     if (k && this.deliveries.length > DRIVE_CARRY[k] + (this.modsNow(k).shelf ? SHELF.carry : 0)) return "持っている注文が多い";
-    if (!k && this.deliveries.length > carryLimit(this.gear)) return `自転車では ${carryLimit(this.gear)} 件まで（今 ${this.deliveries.length} 件）`;
+    if (!k && this.deliveries.length > carryLimit(this.gear)) return L(`自転車では ${carryLimit(this.gear)} 件まで（今 ${this.deliveries.length} 件）`, `Bike carries up to ${carryLimit(this.gear)} (now ${this.deliveries.length})`);
     setDrive(c, k);
     this.market!.touch(this.worldToday());
     void this.save();
@@ -2906,7 +2912,7 @@ export class Game {
       ride.car = spec && e ? { accel: spec.accel * e.accel * sn.accel, brake: spec.brake * e.brake * sn.brake, speed: sn.speed } : null;
       // 走っている間に雪になった時に知らせる（乗った時は、乗った知らせに足す）
       const slow = !!k && sn.speed < 1;
-      if (slow && !this.snowSlow && k === this.driving) this.hud.flash(SNOW_SLOW_NOTE, "ok");
+      if (slow && !this.snowSlow && k === this.driving) this.hud.flash(snowSlowNote(), "ok");
       this.snowSlow = slow;
     }
     if (k === this.driving) return;
@@ -2916,7 +2922,7 @@ export class Game {
     this.carOdo = ride?.odometer ?? NaN;
     this.playerCar.set(k, k ? this.carColor(k) : "#d8642a");
     this.player.group.visible = !k;
-    this.hud.flash(k ? `${VEHICLES[k].label}に乗った　同時に ${this.carry()} 件まで${this.snowSlow ? `　${SNOW_SLOW_NOTE}` : ""}` : "自転車に乗った", "ok");
+    this.hud.flash(k ? L(`${VEHICLES[k].label}に乗った　同時に ${this.carry()} 件まで${this.snowSlow ? `　${snowSlowNote()}` : ""}`, `Driving the ${tr(VEHICLES[k].label)}  Up to ${this.carry()} orders${this.snowSlow ? `  ${snowSlowNote()}` : ""}`) : "自転車に乗った", "ok");
     // 自転車道を通る経路を引き直す
     if (ride?.goal) ride.setGoal(ride.goal.x, ride.goal.z);
   }
@@ -2926,7 +2932,7 @@ export class Game {
     const today = this.worldToday();
     if (this.dayStats.day !== today) {
       this.dayLog = pushDay(this.dayLog, this.dayStats);
-      this.dayStats = { day: today, delivered: 0, earned: 0, onTime: 0 };
+      this.dayStats = { day: today, delivered: 0, earned: 0, onTime: 0, newPlaces: 0, paid: [] };
     }
     return this.dayStats;
   }
@@ -3017,7 +3023,7 @@ export class Game {
     this.openPts = null;
     this.money += AREA_BONUS;
     this.sound.play("stage");
-    this.hud.cutIn(a.name, `この地区の注文が来る。手当 ${AREA_BONUS.toLocaleString("ja-JP")} 円`);
+    this.hud.cutIn(a.name, L(`この地区の注文が来る。手当 ${AREA_BONUS.toLocaleString("ja-JP")} 円`, `Orders from this area now. Bonus ${yen(AREA_BONUS)}`));
     void this.save();
   }
 
@@ -3042,7 +3048,7 @@ export class Game {
     this.stopAtGoal = true;
     this.ride.setGoal(st.x, st.z);
     if (this.manual.pace === 0) this.setPace(2);
-    this.mapNote = { text: `${a.stopName}へ経路を引いた`, until: performance.now() + 4000 };
+    this.mapNote = { text: L(`${a.stopName}へ経路を引いた`, `Route set to ${placeName(a.stopName)}`), until: performance.now() + 4000 };
   }
 
   /** 配達アプリの上の帯: 開けられる地区（押すと近い寄る所へ）か、次の地区まであと何件か */
@@ -3055,12 +3061,38 @@ export class Game {
         .filter((x) => x.st)
         .sort((x, y) => (p ? Math.hypot(x.st!.x - p.x, x.st!.z - p.z) - Math.hypot(y.st!.x - p.x, y.st!.z - p.z) : 0))[0];
       if (near) {
-        this.phone.setTip(`地区を開ける ${near.a.name}（${near.a.stopName}に寄る）`, () => this.goToArea(near.a.id));
+        this.phone.setTip(L(`地区を開ける ${near.a.name}（${near.a.stopName}に寄る）`, `Open area ${tr(near.a.name)} (stop at ${placeName(near.a.stopName)})`), () => this.goToArea(near.a.id));
         return;
       }
     }
     const at = nextAreaAt(this.areas, this.delivered, this.areaRules);
-    this.phone.setTip(at === null ? "" : `次の地区まで あと ${at - this.delivered} 件（地区 ${this.areas.size} / ${this.areaRules.areas.length}）`, null);
+    if (at === null) {
+      this.phone.setTip(this.nextStepTip(), null);
+      return;
+    }
+    this.phone.setTip(L(`次の地区まで あと ${at - this.delivered} 件（地区 ${this.areas.size} / ${this.areaRules.areas.length}）`, `${at - this.delivered} more to the next area (areas ${this.areas.size} / ${this.areaRules.areas.length})`), null);
+  }
+
+  /** 地区が全部開いた後の帯: 段の道筋の次の段と、その条件の進み具合（App Store の草案 3.1 の 3）。全部済んでいれば今日の目当て */
+  private nextStepTipCache = { at: -1e9, text: "" };
+  private nextStepTip(): string {
+    // 毎フレーム呼ばれるので 1 秒ごとに作り直す（段の計算で地区ごとの丁目を数える）
+    const t = performance.now();
+    if (t - this.nextStepTipCache.at < 1000) return this.nextStepTipCache.text;
+    this.nextStepTipCache = { at: t, text: this.nextStepTipText() };
+    return this.nextStepTipCache.text;
+  }
+
+  private nextStepTipText(): string {
+    const now = this.career().find((s) => !s.done);
+    if (now) {
+      const row = now.rows.find((r) => r.now < r.goal);
+      if (!row) return L(`次の段 ${now.title}　条件を満たした`, `Next: ${now.title} · Ready`);
+      const f = (n: number) => (row.unit === "yen" ? yen(Math.round(n)) : `${Math.round(n)}`);
+      return L(`次の段 ${now.title}　${row.label} ${f(row.now)} / ${f(row.goal)}`, `Next: ${now.title} · ${row.label} ${f(row.now)} / ${f(row.goal)}`);
+    }
+    const d = this.dailyGoals();
+    return L(`今日の目当て ${d.filter((g) => g.done).length} / ${d.length}`, `Today's goals ${d.filter((g) => g.done).length} / ${d.length}`);
   }
 
   /** メニューのボタン（メニューを開いていればその中の label のボタン、閉じていればメニューのボタン） */
@@ -3174,7 +3206,24 @@ export class Game {
   /** 段の道筋（配達の草案 36 章 D8b） */
   career() {
     const own = this.market?.own() ?? null;
-    return careerSteps({ delivered: this.delivered, money: this.wallet, gear: this.gear, ownCar: this.ownCar, areas: { open: this.areas.size, total: this.areaRules.areas.length }, company: own ? { cash: own.cash, staff: own.staff, fleet: own.fleet ?? {}, contracts: (own.contracts ?? []).length } : null });
+    return careerSteps({ delivered: this.delivered, money: this.wallet, gear: this.gear, ownCar: this.ownCar, areas: { open: this.areas.size, total: this.areaRules.areas.length }, areasTop: { top: this.areasTop(), total: this.areaRules.areas.length }, company: own ? { cash: own.cash, staff: own.staff, fleet: own.fleet ?? {}, contracts: (own.contracts ?? []).length } : null });
+  }
+
+  /** 今日の目当て（App Store の草案 3.1 の 2） */
+  dailyGoals() {
+    const ds = this.todayStats();
+    return dailyGoals(ds.day, dailyTier(this.delivered, !!this.market?.own()), ds);
+  }
+
+  /** 済んだ今日の目当ての手当を払う（1 つにつき 1 日 1 回） */
+  private payDailyGoals() {
+    const ds = this.todayStats();
+    const fresh = unpaidGoals(this.dailyGoals(), ds.paid ?? []);
+    if (!fresh.length) return;
+    ds.paid = [...(ds.paid ?? []), ...fresh.map((g) => g.kind)];
+    this.money += DAILY_BONUS * fresh.length;
+    const got = this.dailyGoals().filter((g) => g.done).length;
+    this.hud.flash(L(`今日の目当て ${got} / 3　${fresh.map((g) => g.title).join("・")}　手当 +${DAILY_BONUS * fresh.length} 円`, `Today's goals ${got} / 3: ${fresh.map((g) => g.title).join(", ")}. Bonus +${yen(DAILY_BONUS * fresh.length)}`), "ok");
   }
 
   /** 段が済んだら知らせる（1 秒に 1 回見る。読み込んだ時に済んでいた段は知らせない） */
@@ -3202,7 +3251,7 @@ export class Game {
     const ds = this.todayStats();
     const co = this.companyNow();
     const kind = co?.own ? kindOf(co.staff) : null;
-    const stage = co?.own ? `経営 ${co.name}（${KIND_LABELS[kind!]}・配達員 ${co.staff} 人）` : co ? `アルバイト（所属 ${co.name}）` : "個人で配達";
+    const stage = co?.own ? L(`経営 ${co.name}（${KIND_LABELS[kind!]}・配達員 ${co.staff} 人）`, `Owner: ${nm(co.name)} (${tr(KIND_LABELS[kind!])}, ${co.staff} couriers)`) : co ? L(`アルバイト（所属 ${co.name}）`, `Part-time (${nm(co.name)})`) : "個人で配達";
     return {
       stage,
       stageColor: co?.color ?? null,
@@ -3220,9 +3269,9 @@ export class Game {
         : CARE_PARTS.map((p) => ({ label: CARE_LABELS[p], share: this.care[p] })),
       vehicleTitle: this.driving ? "車" : "自転車",
       vehicleNote: this.driving ? "給油・整備は燃料店" : "直すのは自転車店",
-      gear: this.driving ? `${VEHICLES[this.driving].label}（${this.personalCar() ? "自分の中古車" : "業者の車"}）` : GEAR_LABELS[this.gear],
+      gear: this.driving ? L(`${VEHICLES[this.driving].label}（${this.personalCar() ? "自分の中古車" : "業者の車"}）`, `${tr(VEHICLES[this.driving].label)} (${this.personalCar() ? "own used car" : "company car"})`) : GEAR_LABELS[this.gear],
       carry: this.carry(),
-      deliveries: this.deliveries.map((d) => ({ phase: d.phase, target: d.target.name, reward: d.order.reward, remaining: ride ? d.remaining(ride.time) : 0 })),
+      deliveries: this.deliveries.map((d) => ({ phase: d.phase, target: placeName(d.target.name), reward: d.order.reward, remaining: ride ? d.remaining(ride.time) : 0 })),
       career: this.career(),
       achievements: this.achievementList(),
       days: [...this.dayLog.slice(-13), { day: ds.day, delivered: ds.delivered, earned: ds.earned }],
@@ -3231,6 +3280,7 @@ export class Game {
   }
 
   /** 配達アプリの配達中・記録のタブの中身（配達の草案 32 章） */
+      daily: this.dailyGoals(),
   private phoneInfo(time: number): PhoneInfo {
     const ds = this.todayStats();
     const co = this.companyNow();
@@ -3240,7 +3290,7 @@ export class Game {
       today: { weekday: worldDay(Date.now() + this.clockOffset).weekday, delivered: ds.delivered, earned: ds.earned, onTime: ds.onTime },
       total: { delivered: this.delivered, onTime: this.onTime, regulars: Object.values(this.regulars).filter((n) => n >= REGULAR_AFTER).length },
       money: this.wallet,
-      company: co ? (co.own ? `経営 ${co.name}` : `所属 ${co.name}`) : null,
+      company: co ? (co.own ? L(`経営 ${co.name}`, `Owner: ${nm(co.name)}`) : L(`所属 ${co.name}`, `Part-time (${nm(co.name)})`)) : null,
     };
   }
 
@@ -3281,7 +3331,7 @@ export class Game {
     const left = this.traffic.shove(best, side);
     // 寄った時に重なっても、当たったことにしない
     this.carHits.set(best.id, now);
-    this.hud.flash(`横　配達員の体力 ${left}`, "ok");
+    this.hud.flash(L(`横　配達員の体力 ${left}`, `Shove  Courier energy ${left}`), "ok");
     // 演出（配達の草案 39 章）: 自分は相手の方へ肩を入れ、相手はよろける。当たった所の印、減った数と体力の棒、音、振動、相手の一言
     this.player.nudge(-dir * 0.16, 0, 0.5);
     this.view.npcRiders.stagger(best.id, side);
@@ -3323,7 +3373,7 @@ export class Game {
     this.stopAtGoal = false;
     ride.setGoal(st.roadX, st.roadZ);
     if (this.manual.pace === 0) this.setPace(2);
-    this.hud.flash(`${st.name}へ向かう`, "ok");
+    this.hud.flash(L(`${st.name}へ向かう`, `Heading to ${tr(st.name)}`), "ok");
   }
 
   /**
@@ -3444,16 +3494,16 @@ export class Game {
 
   /** 札を出す・出し直す: 食べ物の所は品書き、自転車店は傷みと整備とリアキャリア、車の整備は空気入れ（配達の草案 28・29 章） */
   private showRest(st: RestStop, note: string, page: "service" | "mods" = "service") {
-    const money = `所持金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`;
+    const money = L(`所持金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Money ${yen(Math.round(this.money))}`);
     if (isFood(st.kind)) {
       const entries: CardEntry[] = REST_MENU[st.kind].map((it) => ({
         name: it.name,
         price: `${it.price} 円`,
-        gain: `体力 +${Math.round(it.energy * 100)}%${it.legs ? "・脚" : ""}  ${fmtSeconds(it.seconds)}`,
+        gain: L(`体力 +${Math.round(it.energy * 100)}%${it.legs ? "・脚" : ""}  ${fmtSeconds(it.seconds)}`, `Energy +${Math.round(it.energy * 100)}%${it.legs ? ", legs" : ""}  ${fmtSeconds(it.seconds)}`),
         why: restBlock(it, this.money, this.stamina.energyShare, this.stamina.legsShare),
         onClick: () => this.buyRest(it),
       }));
-      this.restCard.show(st, `体力 ${Math.round(this.stamina.energyShare * 100)}%  ${money}`, [], entries, note);
+      this.restCard.show(st, L(`体力 ${Math.round(this.stamina.energyShare * 100)}%  ${money}`, `Energy ${Math.round(this.stamina.energyShare * 100)}%  ${money}`), [], entries, note);
       return;
     }
     // 自分の車で燃料店に来た: 給油・空気・オイル・ブレーキ・まとめて点検（D7b。配達の草案 34 章）
@@ -3468,15 +3518,15 @@ export class Game {
         ["色", cur],
       ];
       const entries: CardEntry[] = [
-        { name: "荷室の棚", price: `${SHELF.price.toLocaleString("ja-JP")} 円`, gain: `同時に持てる注文 +${SHELF.carry} 件  ${fmtSeconds(SHELF.seconds)}`, why: modBlock("shelf", m, this.money), onClick: () => this.buyMod("shelf") },
-        { name: "冬タイヤ", price: `${WINTER.price.toLocaleString("ja-JP")} 円`, gain: `雪の日に遅くならない  ${fmtSeconds(WINTER.seconds)}`, why: modBlock("winter", m, this.money), onClick: () => this.buyMod("winter") },
+        { name: "荷室の棚", price: `${SHELF.price.toLocaleString("ja-JP")} 円`, gain: L(`同時に持てる注文 +${SHELF.carry} 件  ${fmtSeconds(SHELF.seconds)}`, `Carry +${SHELF.carry} orders  ${fmtSeconds(SHELF.seconds)}`), why: modBlock("shelf", m, this.money), onClick: () => this.buyMod("shelf") },
+        { name: "冬タイヤ", price: `${WINTER.price.toLocaleString("ja-JP")} 円`, gain: L(`雪の日に遅くならない  ${fmtSeconds(WINTER.seconds)}`, `No slowdown on snow  ${fmtSeconds(WINTER.seconds)}`), why: modBlock("winter", m, this.money), onClick: () => this.buyMod("winter") },
         ...PAINT_CHOICES.map((p) => {
           const id = `paint:${p.color ?? ""}` as ModId;
-          return { name: `塗装（${p.name}）`, price: `${PAINT.price.toLocaleString("ja-JP")} 円`, gain: fmtSeconds(PAINT.seconds), why: modBlock(id, m, this.money), onClick: () => this.buyMod(id) };
+          return { name: L(`塗装（${p.name}）`, `Paint (${tr(p.name)})`), price: `${PAINT.price.toLocaleString("ja-JP")} 円`, gain: fmtSeconds(PAINT.seconds), why: modBlock(id, m, this.money), onClick: () => this.buyMod(id) };
         }),
         { name: "給油・整備に戻る", price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "service") },
       ];
-      this.restCard.show(st, `資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, rows, entries, note);
+      this.restCard.show(st, L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`), rows, entries, note);
       return;
     }
     if (st.kind === "car" && k) {
@@ -3487,13 +3537,13 @@ export class Game {
         return {
           name: s.name,
           price: price ? `${price.toLocaleString("ja-JP")} 円` : "無料",
-          gain: `${s.id === "fuel" ? `燃料 ${TANK[k]} L まで` : s.parts.map((p) => CAR_PART_LABELS[p]).join("・") + "を 100%"}  ${fmtSeconds(s.seconds)}`,
+          gain: L(`${s.id === "fuel" ? `燃料 ${TANK[k]} L まで` : s.parts.map((p) => CAR_PART_LABELS[p]).join("・") + "を 100%"}  ${fmtSeconds(s.seconds)}`, `${s.id === "fuel" ? `Fuel up to ${TANK[k]} L` : s.parts.map((p) => tr(CAR_PART_LABELS[p])).join(", ") + " to 100%"}  ${fmtSeconds(s.seconds)}`),
           why: carServiceBlock(s, c, k, this.money),
           onClick: () => this.buyCarService(s),
         };
       });
       entries.push({ name: "付け替え（荷室の棚・冬タイヤ・塗装）", price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "mods") });
-      this.restCard.show(st, `資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, rows, entries, note);
+      this.restCard.show(st, L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`), rows, entries, note);
       return;
     }
     const rows: [string, string][] = CARE_PARTS.map((p) => [CARE_LABELS[p], `${Math.round(this.care[p] * 100)}%`]);
@@ -3502,7 +3552,7 @@ export class Game {
     const entries: CardEntry[] = services.map((s) => ({
       name: s.name,
       price: s.price ? `${s.price.toLocaleString("ja-JP")} 円` : "無料",
-      gain: `${s.parts.map((p) => CARE_LABELS[p]).join("・")}を 100%  ${fmtSeconds(s.seconds)}`,
+      gain: L(`${s.parts.map((p) => CARE_LABELS[p]).join("・")}を 100%  ${fmtSeconds(s.seconds)}`, `${s.parts.map((p) => tr(CARE_LABELS[p])).join(", ")} to 100%  ${fmtSeconds(s.seconds)}`),
       why: careBlock(s, this.care, this.money),
       onClick: () => this.buyCare(s),
     }));
@@ -3510,7 +3560,7 @@ export class Game {
       entries.push({
         name: "リアキャリア",
         price: `${CARRIER_COST.toLocaleString("ja-JP")} 円`,
-        gain: `同時に持てる注文 ${carryLimit("carrier")} 件・大きめの小包`,
+        gain: L(`同時に持てる注文 ${carryLimit("carrier")} 件・大きめの小包`, `Carry ${carryLimit("carrier")} orders, larger parcels`),
         why: this.gear === "carrier" ? "付いている" : this.money < CARRIER_COST ? "所持金が足りない" : null,
         onClick: () => {
           if (this.gear === "carrier" || this.money < CARRIER_COST) return;
@@ -3597,8 +3647,8 @@ export class Game {
     this.care = serviceCare(s, this.care);
     for (const d of this.deliveries) d.addTime(s.seconds);
     this.careWarned = 1;
-    this.hud.flash(`${s.name}　${fmtSeconds(s.seconds)}`, "ok");
-    this.showRest(st, `${s.name}　${fmtSeconds(s.seconds)}経った`);
+    this.hud.flash(L(`${s.name}　${fmtSeconds(s.seconds)}`, `${tr(s.name)}  ${fmtSeconds(s.seconds)}`), "ok");
+    this.showRest(st, L(`${s.name}　${fmtSeconds(s.seconds)}経った`, `${tr(s.name)}: ${fmtSeconds(s.seconds)} passed`));
     void this.save();
   }
 
@@ -3628,7 +3678,7 @@ export class Game {
       this.fuelWarned = th;
       let best: RestStop | null = null;
       for (const s of this.restStops) if (s.kind === "car" && (!best || Math.hypot(s.roadX - pose.x, s.roadZ - pose.z) < Math.hypot(best.roadX - pose.x, best.roadZ - pose.z))) best = s;
-      this.hud.flash(`燃料 ${Math.round(th * 100)}%${best ? `　近くの燃料店 ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m` : ""}`, "hit");
+      this.hud.flash(L(`燃料 ${Math.round(th * 100)}%${best ? `　近くの燃料店 ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m` : ""}`, `Fuel ${Math.round(th * 100)}%${best ? `  Fuel dealer ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m` : ""}`), "hit");
       break;
     }
     // 燃料が尽きた: 止まって、呼んで届けてもらう札
@@ -3642,11 +3692,11 @@ export class Game {
     if (!k || !ride?.road) return;
     const p = ride.pose();
     const st = { id: "rescue", kind: "car", name: "燃料が無い", x: p.x, y: p.y, z: p.z, fx: 0, fz: 1, road: ride.pos.road, s: ride.pos.s, roadX: p.x, roadZ: p.z, bx: p.x, bz: p.z } as RestStop;
-    this.restCard.show(st, `資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, [["燃料", "0 L"]], [
+    this.restCard.show(st, L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`), [["燃料", "0 L"]], [
       {
         name: "呼んで届けてもらう",
         price: `${RESCUE.price.toLocaleString("ja-JP")} 円`,
-        gain: `燃料 ${RESCUE.liters} L  ${fmtSeconds(RESCUE.seconds)}`,
+        gain: L(`燃料 ${RESCUE.liters} L  ${fmtSeconds(RESCUE.seconds)}`, `Fuel ${RESCUE.liters} L  ${fmtSeconds(RESCUE.seconds)}`),
         why: this.money < RESCUE.price ? "資金が足りない" : null,
         onClick: () => {
           if (this.money < RESCUE.price) return;
@@ -3655,7 +3705,7 @@ export class Game {
           for (const d of this.deliveries) d.addTime(RESCUE.seconds);
           this.fuelWarned = 1;
           this.restCard.hide();
-          this.hud.flash(`燃料を ${RESCUE.liters} L 届けてもらった　−${RESCUE.price.toLocaleString("ja-JP")} 円`, "ok");
+          this.hud.flash(L(`燃料を ${RESCUE.liters} L 届けてもらった　−${RESCUE.price.toLocaleString("ja-JP")} 円`, `${RESCUE.liters} L of fuel delivered  −${yen(RESCUE.price)}`), "ok");
           void this.save();
         },
       },
@@ -3672,8 +3722,8 @@ export class Game {
     this.carCare[k] = serviceCar(s, this.carNow(k), k);
     for (const d of this.deliveries) d.addTime(s.seconds);
     this.fuelWarned = 1;
-    this.hud.flash(`${s.name}　−${price.toLocaleString("ja-JP")} 円`, "ok");
-    this.showRest(st, `${s.name}　${fmtSeconds(s.seconds)}経った`);
+    this.hud.flash(L(`${s.name}　−${price.toLocaleString("ja-JP")} 円`, `${tr(s.name)}  −${yen(price)}`), "ok");
+    this.showRest(st, L(`${s.name}　${fmtSeconds(s.seconds)}経った`, `${tr(s.name)}: ${fmtSeconds(s.seconds)} passed`));
     void this.save();
   }
 
@@ -3691,7 +3741,7 @@ export class Game {
     ride.careCrr = e.crr * snowBikeEffects(snowing).crr;
     // 雨の路面はブレーキが効きにくい（2026-12-01）。雨になったら知らせる（注文・報酬は配達アプリの側で上がる）
     const raining = !this.driving && this.weatherNow.kind === "rain";
-    if (raining && !this.rainBike && on) this.hud.flash(`雨　注文が増え報酬 ${RAIN_ORDERS.reward} 倍　ブレーキが効きにくい`, "ok");
+    if (raining && !this.rainBike && on) this.hud.flash(L(`雨　注文が増え報酬 ${RAIN_ORDERS.reward} 倍　ブレーキが効きにくい`, `Rain: more orders, pay x${RAIN_ORDERS.reward}, brakes weaker`), "ok");
     this.rainBike = raining;
     ride.careDrive = e.drive;
     ride.careBrake = e.brake * rainBikeEffects(raining).brake;
@@ -3727,8 +3777,8 @@ export class Game {
       const shops = this.restStops.filter((s) => s.kind === "bike" || (w.part === "tire" && s.kind === "car"));
       let best: RestStop | null = null;
       for (const s of shops) if (!best || Math.hypot(s.roadX - pose.x, s.roadZ - pose.z) < Math.hypot(best.roadX - pose.x, best.roadZ - pose.z)) best = s;
-      const where = best ? `　近くの${best.name} ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m` : "";
-      this.hud.flash(`${CARE_LABELS[w.part]} ${Math.round(th * 100)}%${where}`, "hit");
+      const where = best ? L(`　近くの${best.name} ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m`, `  ${tr(best.name)} ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m`) : "";
+      this.hud.flash(L(`${CARE_LABELS[w.part]} ${Math.round(th * 100)}%${where}`, `${tr(CARE_LABELS[w.part])} ${Math.round(th * 100)}%${where}`), "hit");
       break;
     }
   }
@@ -3741,8 +3791,8 @@ export class Game {
     this.stamina.refill(it.energy, it.legs);
     for (const d of this.deliveries) d.addTime(it.seconds);
     const pct = Math.round(this.stamina.energyShare * 100);
-    this.hud.flash(`${it.name}　−${it.price} 円　体力 ${pct}%`, "ok");
-    this.showRest(st, `${it.name}　${fmtSeconds(it.seconds)}経った`);
+    this.hud.flash(L(`${it.name}　−${it.price} 円　体力 ${pct}%`, `${tr(it.name)}  −${yen(it.price)}  Energy ${pct}%`), "ok");
+    this.showRest(st, L(`${it.name}　${fmtSeconds(it.seconds)}経った`, `${tr(it.name)}: ${fmtSeconds(it.seconds)} passed`));
     this.lowWarned = 1;
     void this.save();
   }
@@ -3760,7 +3810,7 @@ export class Game {
     if (this.mode !== "delivery" || this.watching || !pose) return;
     // 脚が尽きた時: 戻るまで抑えることを知らせる
     const ex = this.stamina.exhausted;
-    if (ex && !this.wasExhausted) this.hud.flash(`脚が尽きた　脚 ${Math.round(LEGS_BACK * 100)}% まで出力を抑える`, "hit");
+    if (ex && !this.wasExhausted) this.hud.flash(L(`脚が尽きた　脚 ${Math.round(LEGS_BACK * 100)}% まで出力を抑える`, `Legs spent: power held down until legs ${Math.round(LEGS_BACK * 100)}%`), "hit");
     this.wasExhausted = ex;
     const e = this.stamina.energyShare;
     if (e > this.lowWarned + 0.05) this.lowWarned = 1;
@@ -3778,8 +3828,8 @@ export class Game {
           best = st;
         }
       }
-      const where = best ? `　近くの${best.name} ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m` : "";
-      this.hud.flash(`体力 ${Math.round(th * 100)}%${where}`, "hit");
+      const where = best ? L(`　近くの${best.name} ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m`, `  ${tr(best.name)} ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m`) : "";
+      this.hud.flash(L(`体力 ${Math.round(th * 100)}%${where}`, `Energy ${Math.round(th * 100)}%${where}`), "hit");
       break;
     }
   }
@@ -3854,7 +3904,7 @@ export class Game {
     if (shop.kind === "shop" && shop.id && r.order.kind !== "supply") {
       const n = (this.regulars[shop.id] ?? 0) + 1;
       this.regulars[shop.id] = n;
-      extra.push(["受け取った店", `${shop.name} ${n} 件目${n >= REGULAR_AFTER ? "（常連）" : `（${REGULAR_AFTER} 件で常連）`}`]);
+      extra.push(["受け取った店", L(`${shop.name} ${n} 件目${n >= REGULAR_AFTER ? "（常連）" : `（${REGULAR_AFTER} 件で常連）`}`, `${placeName(shop.name)} #${n}${n >= REGULAR_AFTER ? " (regular)" : ` (regular at ${REGULAR_AFTER})`}`)]);
     }
     // 届け先の丁目の件数に入れる（所属の業者、無ければ個人。縄張り）
     const dropAt = this.addresses.at(r.order.dropoff.x, r.order.dropoff.z);
@@ -3866,8 +3916,10 @@ export class Game {
     const next = this.delivery;
     if (next) {
       // 残りの注文へ向かう
+    if (dropAt && !this.record.places.has(dropAt.name)) ds.newPlaces = (ds.newPlaces ?? 0) + 1;
       this.guideTo(next.target);
-      extra.push(["残りの注文", `${next.phase === "pickup" ? "受け取り" : "届け先"} ${next.target.name}`]);
+    this.payDailyGoals();
+      extra.push(["残りの注文", L(`${next.phase === "pickup" ? "受け取り" : "届け先"} ${next.target.name}`, `${next.phase === "pickup" ? "Pickup" : "Drop-off"} ${placeName(next.target.name)}`)]);
     } else {
       ride.setGoal(null);
       this.setPace(0);
@@ -3893,7 +3945,7 @@ export class Game {
     const cur = this.delivery;
     return this.deliveries.map((d) => {
       const z = (this.driving ? this.carZones : this.zones).get(d.target);
-      return { x: z?.zone.x ?? d.target.x, z: z?.zone.z ?? d.target.z, name: d.target.name, kind: d.phase === "pickup" ? "pickup" : "dropoff", active: d === cur, id: d.order.no };
+      return { x: z?.zone.x ?? d.target.x, z: z?.zone.z ?? d.target.z, name: placeName(d.target.name), kind: d.phase === "pickup" ? "pickup" : "dropoff", active: d === cur, id: d.order.no };
     });
   }
 
@@ -3906,7 +3958,7 @@ export class Game {
     this.goalLandmark = null;
     this.stopAtGoal = false;
     this.guideTo(d.target);
-    this.mapNote = { text: `${d.phase === "pickup" ? "受け取り" : "届け先"}の${d.target.name}へ経路を引いた`, until: performance.now() + 4000 };
+    this.mapNote = { text: L(`${d.phase === "pickup" ? "受け取り" : "届け先"}の${d.target.name}へ経路を引いた`, `Route set to ${d.phase === "pickup" ? "Pickup" : "Drop-off"}: ${placeName(d.target.name)}`), until: performance.now() + 4000 };
   }
   /** 地図の印を押して経路を引いた注文（案内が「経路を自動で引く」でなくても、受け取った後も届け先へ引く） */
   private routedByTap = new Set<number>();
@@ -3979,11 +4031,11 @@ export class Game {
   }
 
   /** 実績（島の草案 6 章）の入力を集める */
-  private achievementList() {
+  /** 自分の業者が丁目の数でいちばん多い地区の数（島の I4 a。経営していなければ 0） */
+  private areasTop() {
     const m = this.market;
     const own = m?.own() ?? null;
     const points = this.deliveryArea?.points ?? [];
-    // 地区ごとの丁目の持ち主の数。自分の業者がいちばん多い地区を数える
     let top = 0;
     if (own && m)
       for (const a of this.areaRules.areas) {
@@ -4003,6 +4055,14 @@ export class Game {
       places: { done: points.filter((p) => this.record.places.has(p.name)).length, total: points.length },
       landmarks: { done: (this.view.landmarks?.list ?? []).filter((l) => this.record.landmarks.has(l.id)).length, total: this.view.landmarks?.list.length ?? 0 },
       regulars: Object.values(this.regulars).filter((n) => n >= REGULAR_AFTER).length,
+    return top;
+  }
+
+  private achievementList() {
+    const m = this.market;
+    const own = m?.own() ?? null;
+    const points = this.deliveryArea?.points ?? [];
+    const top = this.areasTop();
       carrier: this.gear === "carrier" || !!own,
       ownCar: this.ownCar || !!own,
       opened: !!own,
@@ -4059,7 +4119,7 @@ export class Game {
       const done = this.stamps.filter((x) => isLandmarkStamp(x.poi)).length;
 
       this.sound.play("checkpoint");
-      this.hud.cutIn("チェックポイント", `${lm.name}  ${done} / ${list.length}${done === list.length ? "  すべて" : ""}`);
+      this.hud.cutIn("チェックポイント", L(`${lm.name}  ${done} / ${list.length}${done === list.length ? "  すべて" : ""}`, `${nm(lm.name)}  ${done} / ${list.length}${done === list.length ? "  All" : ""}`));
       if (this.goalLandmark === lm) {
         this.goalLandmark = null;
         ride.setGoal(null);
@@ -4468,7 +4528,7 @@ export class Game {
     const ride = this.ride;
     this.status.hidden = !!ride;
     if (!ride) {
-      this.status.textContent = `道路を生成中（残り ${this.roads.pending} 区画）`;
+      this.status.textContent = L(`道路を生成中（残り ${this.roads.pending} 区画）`, `Generating roads (${this.roads.pending} blocks left)`);
       return;
     }
     const road = ride.road;
@@ -4487,7 +4547,7 @@ export class Game {
     }
     if (this.mapOverlay.isOpen)
       this.mapOverlay.setInfo(
-        goalDistance !== null ? `${goalName ?? "行き先"}まで 直線 ${(goalDistance / 1000).toFixed(1)} km${ride.plan ? "" : "（経路を探索中）"}` : ride.goalReached ? "行き先に着いた" : "地図を押すと行き先を指定",
+        goalDistance !== null ? L(`${goalName ?? "行き先"}まで 直線 ${(goalDistance / 1000).toFixed(1)} km${ride.plan ? "" : "（経路を探索中）"}`, `${goalName ? placeName(goalName) : "Destination"}: ${(goalDistance / 1000).toFixed(1)} km straight${ride.plan ? "" : " (finding a route)"}`) : ride.goalReached ? "行き先に着いた" : "地図を押すと行き先を指定",
         !!goal,
         this.mapNote && performance.now() < this.mapNote.until ? this.mapNote.text : "",
       );
@@ -4504,7 +4564,7 @@ export class Game {
       // 締めた日に順位を抜いた・丁目を取った時だけカットイン（経営と縄張り争いの草案 4.2）
       const fresh = this.market.fresh.splice(0);
       const hit = fresh.find((n) => n.kind === "rank" && n.text.includes("抜いた")) ?? fresh.find((n) => n.kind === "took");
-      if (hit) this.hud.cutIn(hit.kind === "rank" ? "順位" : "縄張り", hit.text);
+      if (hit) this.hud.cutIn(hit.kind === "rank" ? "順位" : "縄張り", newsText(hit.text));
       this.checkClosed();
       this.checkAway();
       // 便の画面のトラックの様子（5 秒ごと）
@@ -4538,7 +4598,7 @@ export class Game {
       watching: this.watching,
       paused: this.paused,
       goalDistance,
-      goalName,
+      goalName: goalName && placeName(goalName),
       pace: !this.watching && ride.power === this.manual ? this.manual.pace : null,
       // 脚が尽きて抑えている間に実際に走れるペース（選んだペースより遅い時だけ）
       paceCapped: !this.watching && ride.power === this.manual && this.mode === "delivery" ? this.cappedPace() : null,
@@ -4547,7 +4607,7 @@ export class Game {
       energy: this.watching || this.mode === "cycling" ? null : this.driving ? worstCarPart(this.carNow(this.driving)).share : this.stamina.energyShare,
       care: this.mode === "delivery" ? worstPart(this.care).share : null,
       hour: this.view.env.hour,
-      weekday: this.forceSky?.hour !== undefined || this.settings.clock === "fixed" ? null : worldDay(Date.now() + this.clockOffset).weekday,
+      weekday: this.forceSky?.hour !== undefined || this.settings.clock === "fixed" ? null : weekdayText(worldDay(Date.now() + this.clockOffset).weekday),
       weather: WEATHER_LABELS[this.weatherNow.kind],
     });
   }

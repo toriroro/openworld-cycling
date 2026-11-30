@@ -4,6 +4,7 @@
 
 import type { Achievement } from "../shared/achievements.ts";
 import type { CareerStep, DayRecord } from "../shared/career.ts";
+import { DAILY_BONUS, type DailyGoal } from "../shared/daily-goals.ts";
 import { L } from "../shared/i18n.ts";
 import { bars, chip, el, kpi, kpis, meter, progress, section, yen } from "./widgets.ts";
 
@@ -31,6 +32,8 @@ export interface MyPageInfo {
   deliveries: { phase: "pickup" | "dropoff"; target: string; reward: number; remaining: number }[];
   /** 段の道筋（配達の草案 36 章 D8b）。並びの順に、済んだか・条件・使えるようになる物 */
   career: CareerStep[];
+  /** 今日の目当て（App Store の草案 3.1 の 2）。無ければ欄を出さない */
+  daily?: DailyGoal[];
   /** 実績（島の草案 6 章） */
   achievements: Achievement[];
   /** 直近の日ごとの稼ぎ（古い順、今日を含む） */
@@ -103,6 +106,18 @@ export class MyPage {
     kpi(k, L(`今日（${i.today.weekday}）の稼ぎ`, `Today (${wd(i.today.weekday)})`), yen(i.today.earned), jobs(i.today.delivered), i.today.earned > 0 ? "good" : "plain");
     kpi(k, "届けた件数", L(`${i.delivered} 件`, `${i.delivered}`), L(`常連の店 ${i.regulars} 店`, `${i.regulars} regular ${i.regulars === 1 ? "shop" : "shops"}`));
     kpi(k, "期限内", i.delivered ? `${Math.round((i.onTime / i.delivered) * 100)}%` : "−", L(`${i.onTime} 件`, `${i.onTime} on time`), i.delivered && i.onTime / i.delivered < 0.8 ? "bad" : "plain");
+
+    if (i.daily?.length) {
+      const got = i.daily.filter((g) => g.done).length;
+      const dg = section(this.body, "今日の目当て", L(`${got} / ${i.daily.length}・1 つ ${yen(DAILY_BONUS)}`, `${got} / ${i.daily.length} · ${yen(DAILY_BONUS)} each`));
+      for (const g of i.daily) {
+        const card = el("div", `w-card daily-goal ${g.done ? "career-done" : "career-now"}`, "", dg);
+        const head = el("div", "w-card-head", "", card);
+        chip(head, g.done ? "済み" : "まだ", g.done ? "good" : "accent");
+        el("span", "w-card-title", g.title, head);
+        if (!g.done) progress(card, "進み具合", g.now, g.goal, g.unit === "yen" ? yen : (n) => `${Math.round(n)}`);
+      }
+    }
 
     const body = section(this.body, "体の具合", i.exhausted ? "脚が尽きた（20% まで抑える）" : "");
     meter(body, "体力", i.energy, `${Math.round(i.energy * 100)}%`);

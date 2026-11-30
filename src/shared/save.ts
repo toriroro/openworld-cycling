@@ -8,6 +8,7 @@ import { type EconomyState, sanitizeEconomy } from "./economy.ts";
 import { type BikeCare, careFromJSON } from "./bike-care.ts";
 import { type CarCare, carFromJSON, type CarMods, modsFromJSON } from "./car-care.ts";
 import type { DriveKind } from "./economy.ts";
+import { DAILY_KINDS, type DailyKind } from "./daily-goals.ts";
 
 export const SAVE_VERSION = 1;
 export const SAVE_KEY = "save";
@@ -86,7 +87,8 @@ export interface WorkSave {
   /** 自転車の傷み（配達の草案 29 章）。前の保存には無い（整備したてとして読む） */
   bike?: BikeCare;
   /** 世界の今日の数（マイページ・配達アプリの記録。配達の草案 32 章）。日が変わると 0 から */
-  day?: { day: number; delivered: number; earned: number; onTime: number };
+  /** 今日の数。newPlaces・paid は今日の目当て（daily-goals.ts）の初めての届け先の数と、手当を払った目当て */
+  day?: { day: number; delivered: number; earned: number; onTime: number; newPlaces?: number; paid?: DailyKind[] };
   /** 前の日までの日ごとの稼ぎ（古い順、14 日まで。配達の草案 36 章 D8b） */
   days?: { day: number; delivered: number; earned: number }[];
   /** 開いた地区（配達の草案 36.7）。無ければ届けた件数から決める（areasFromJSON） */
@@ -115,7 +117,10 @@ function sanitizeCounts(value: unknown): Record<string, number> {
 function sanitizeDay(v: unknown): WorkSave["day"] {
   const d = rec(v);
   if (typeof d.day !== "number") return undefined;
-  return { day: Math.round(num(d.day, 0, -1e9, 1e9)), delivered: Math.round(num(d.delivered, 0, 0, 1e6)), earned: Math.round(num(d.earned, 0, -1e9, 1e9)), onTime: Math.round(num(d.onTime, 0, 0, 1e6)) };
+  return { day: Math.round(num(d.day, 0, -1e9, 1e9)), delivered: Math.round(num(d.delivered, 0, 0, 1e6)), earned: Math.round(num(d.earned, 0, -1e9, 1e9)), onTime: Math.round(num(d.onTime, 0, 0, 1e6)),
+    newPlaces: Math.round(num(d.newPlaces, 0, 0, 1e6)),
+    paid: Array.isArray(d.paid) ? DAILY_KINDS.filter((k) => (d.paid as unknown[]).includes(k)) : [],
+  };
 }
 
 export function sanitizeWork(value: unknown): WorkSave {

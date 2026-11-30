@@ -6,6 +6,7 @@
 import { BALANCE, type Company, type Contract, type EconomyState, type FreightDay, haulCtx, kindOf, MONTH, ownCompany, runsOf, runsOfKind, TRUCK_KINDS, type TruckKind, VEHICLES, WEEK } from "./economy.ts";
 import { isleCarsOf } from "./isle.ts";
 import { awardOf, type Bid, bigCheck, bidScore, HAUL, npcBids, offerBase, ontimeOf, pushAward, rateOf } from "./hauls.ts";
+import { L, tr } from "./i18n.ts";
 import { pushNews } from "./news.ts";
 import { temperOf } from "./rivals.ts";
 import { hash, hashString, hashUnit } from "./world/hash.ts";
@@ -73,8 +74,8 @@ export const contractEnd = (k: Contract) => k.t0 + k.total * periodOf(k);
 
 /** 便を始められるか（できなければ理由） */
 export function freightCheck(c: Company): string | null {
-  if (contractMax(c.staff) === 0) return `長距離の便は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人`;
-  if ((c.contracts ?? []).length >= contractMax(c.staff)) return `契約の数が上限（${contractMax(c.staff)} 本）`;
+  if (contractMax(c.staff) === 0) return L(`長距離の便は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人`, `Long-haul freight needs Mid-size (${BALANCE.kindStaff[0]} couriers). Now ${c.staff}`);
+  if ((c.contracts ?? []).length >= contractMax(c.staff)) return L(`契約の数が上限（${contractMax(c.staff)} 本）`, `Contract limit reached (${contractMax(c.staff)})`);
   return null;
 }
 
@@ -146,7 +147,7 @@ export interface BidResult {
  */
 export function bidContract(s: EconomyState, c: Company, day: number, now: number, dests: FreightDest[], id: string, ratio: number): BidResult {
   const o = freightOffers(s, c, day, dests).find((x) => x.id === id);
-  if (!o) return { won: null, error: "申し込みが無い" };
+  if (!o) return { won: null, error: tr("申し込みが無い") };
   const why = bidCheck(c, day, o);
   if (why) return { won: null, error: why };
   const best = rivalBids(s, day, id)[0];
@@ -158,7 +159,7 @@ export function bidContract(s: EconomyState, c: Company, day: number, now: numbe
     return { won: null, to: best.name };
   }
   const k = takeContract(s, c, day, now, dests, id, ratio);
-  if (!k) return { won: null, error: "契約できない" };
+  if (!k) return { won: null, error: tr("契約できない") };
   pushAward(s, { id, day, co: c.id });
   pushNews(s, { day, kind: "bid", co: c.id, mine: true, text: `${o.shipper}の${o.cargo}の便を取った（${o.town}へ、入札 ${pct}%${best ? `、相手 ${rivalBids(s, day, id).length} 社` : ""}）` });
   return { won: k };
@@ -185,8 +186,8 @@ export function freeTruckFor(c: Company, tons: number): TruckKind | null {
 
 /** トラックを付けられるか（できなければ理由） */
 export function truckCheck(c: Company, k: { tons: number }): string | null {
-  if (!freeTruckFor(c, k.tons)) return `${k.tons} トンを積める空いたトラックが無い（${VEHICLES[truckFor(k.tons) ?? "t10"].label}から）`;
-  if ((c.crew?.length ?? 0) <= runsOf(c) + isleCarsOf(c)) return "運転手に回せる配達員がいない";
+  if (!freeTruckFor(c, k.tons)) return L(`${k.tons} トンを積める空いたトラックが無い（${VEHICLES[truckFor(k.tons) ?? "t10"].label}から）`, `No free truck for ${k.tons} t (${tr(VEHICLES[truckFor(k.tons) ?? "t10"].label)} or larger)`);
+  if ((c.crew?.length ?? 0) <= runsOf(c) + isleCarsOf(c)) return tr("運転手に回せる配達員がいない");
   return null;
 }
 

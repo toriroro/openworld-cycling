@@ -179,4 +179,23 @@ export const EN_DELIVERY: Readonly<Record<string, string>> = {
   名所: "Landmarks",
   立ち寄った店はまだない: "No shops visited yet",
   ここから走る: "Ride from here",
+
+  // 配達の知らせ・結果の行
+  自転車に乗った: "On the bike",
+  受け取った店: "Pickup shop",
+  残りの注文: "Next order",
+  受け取った: "Picked up",
+  渡した: "Delivered",
+  配達員に当たった: "Hit a courier",
+  車に当たった: "Hit a car",
+  "行き先への経路が見つからない（地図で行き先を選ぶ）": "No route to the destination (pick one on the map)",
+  "雪の路面　進みが遅く、脚が減りやすい": "Snowy road: slower, legs tire faster",
+  "経営している（業者の車を使う）": "You run a company (use its cars)",
+  "乗っていない（経営の乗り物のタブで乗る）": "Not driving (choose in Business > Vehicles)",
+  燃料が無い: "Out of fuel",
+  呼んで届けてもらう: "Call for fuel delivery",
+
+  // 喫茶店の品
+  コーヒーとパン: "Coffee & bread",
+  食事: "Meal",
 };

@@ -19,7 +19,7 @@ const CORE: Readonly<Record<string, string>> = {
   メイン: "Main",
   サブ: "Side",
   配達と経営: "Delivery & business",
-  "注文を受けて届ける。稼いで業者を興し、地区の丁目を取る": "Take orders and deliver them. Earn money, start a company, and take over blocks.",
+  "注文を受けて届ける。稼いで業者を興し、地区の丁目を取る。全地区でシェア 1 位が目標": "Take orders and deliver them. Earn money, start a company, and take over blocks. Goal: No. 1 share in every district.",
   "島を巡る。名所のチェックポイント・ワープ・喫茶店のスタンプ": "Ride around the island. Landmark checkpoints, warps, and café stamps.",
   所持金: "Money",
   届けた件数: "Deliveries",
@@ -88,6 +88,7 @@ const CORE: Readonly<Record<string, string>> = {
   ワープ: "Warp",
   "地図の「ワープ」を押してから地図を押す ／ チェックポイントの一覧の「ワープ」（取った所だけ）": "Tap “Warp” on the map, then tap the map / “Warp” in the checkpoint list (taken ones only)",
   喫茶店に寄る: "Stop at a café",
+  喫茶店: "Café",
   店の前で止まる: "Stop in front of the shop",
 
   版: "Ver.",

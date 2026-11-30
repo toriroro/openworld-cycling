@@ -26,6 +26,7 @@ export const EN_PEOPLE: Readonly<Record<string, string>> = {
   届け先: "Drop-off",
   今日: "Today",
   段の道筋: "Career path",
+  今日の目当て: "Today's goals",
   済み: "Done",
   実績: "Achievements",
   まだ: "Not yet",
