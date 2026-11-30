@@ -118,6 +118,8 @@ const SE_LINK = { from: [1250, 500] as P, dir: [370, 610] as P };
 const HAMLET = { wave: 320, gather: 0.5, sparse: 0.12 } as const;
 /** 東の工業地帯の南北の道の x（碁盤の東の端 1,250m と島を回る道の間）【初期値】 */
 const INDUSTRY_X = 1450;
+/** 東の工業地帯に足す東西の道（碁盤の東西の線の番号。北6条・北2条・南3条の線。外へ延びる 4・8 本目と合わせて 250m ごと。中央通の先（0）は × で消したので引かない）【初期値】 */
+const INDUSTRY_LINES = [-6, -2, 2];
 
 export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends" | "curves">): Outskirts {
   const u = (a: number, b = 0, c = 0) => hash(seed ^ 0x5bd1e995, a, b, c) / 4294967296;
@@ -131,7 +133,7 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
   // ---- 島を回る道（海沿いの道）: 岸から 300m ほど内。港では岸壁の道（z = 港の岸壁 − 60m）にする ----
   const ring: P[] = contour(0.62, seed, 180).map(([x, z]): P => (x > PORT.x0 - 150 && x < PORT.x1 + 150 && z > PORT.quay - 60 ? [x, PORT.quay - 60] : [x, z]));
   // ---- 碁盤から外へ延びる道（4・8 本目と基準線）。森・丘へ向かう物は別に作る ----
-  const spokes: { from: P; dir: P; tags: Tags; hw: number; to?: "ring" | "hill" }[] = [];
+  const spokes: { from: P; dir: P; tags: Tags; hw: number; to?: "ring" | "hill"; straight?: boolean }[] = [];
   // 碁盤の外枠の点（ゆがめた後）。碁盤の線の k 本目の端
   const outer = town.outline;
   /** 碁盤の線 k 本目の、side の向きの端（縁を不揃いにした後） */
@@ -146,8 +148,15 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
     // 北（中央通の北は森の林道にする）
     if (k !== 0) add("n", [0, -1]);
     add("s", [0, 1]);
-    add("e", [1, 0]);
+    // 東は工業地帯の区画の道なので真っ直ぐ
+    if (!NO_SPOKE.has(`e${k}`)) spokes.push({ from: edgeAt("e", k), dir: [1, 0], tags, hw, straight: true });
     add("w", [-1, 0]);
+  }
+  // 東の工業地帯の区画（ユーザーの指定 2026-12-01「1 本道ではなく、ある程度区画となるように」。島の草案 15.24）:
+  // 碁盤の東の端から島を回る道まで、250m ごとに真っ直ぐな東西の道（INDUSTRY_LINES の線。碁盤の東の端に点のある線だけ）。南北の道（INDUSTRY_X）と合わせて区画にする
+  for (const m of INDUSTRY_LINES) {
+    const p = town.ends.e.get(m);
+    if (p && p[0] === HALF * PITCH) spokes.push({ from: p, dir: [1, 0], tags: SUB, hw: 3.25, straight: true });
   }
   // 丘へ: 碁盤の西の端（北2条の線）から丘を回る道まで（15.23 で丘を西へ移した）
   spokes.push({ from: edgeAt("w", -2), dir: [-1, 0], tags: SUB, hw: 3.25, to: "hill" });
@@ -168,8 +177,8 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
     const total = len(s.from, end);
     const n = Math.max(2, Math.ceil(total / 40));
     const tx = (end[0] - s.from[0]) / total, tz = (end[1] - s.from[1]) / total;
-    const bow = (u(si, 1) * 2 - 1) * Math.min(70, total * 0.08);
-    const wig = (u(si, 2) * 2 - 1) * Math.min(35, total * 0.04);
+    const bow = s.straight ? 0 : (u(si, 1) * 2 - 1) * Math.min(70, total * 0.08);
+    const wig = s.straight ? 0 : (u(si, 2) * 2 - 1) * Math.min(35, total * 0.04);
     const pts: P[] = [s.from];
     for (let i = 1; i < n; i++) {
       const t = i / n;
