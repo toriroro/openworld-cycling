@@ -2606,6 +2606,8 @@ export class Game {
       const bikes = !this.driving && v.type === "courier";
       if (Math.abs(lat) > (v.width + me.width) / 2 + (bikes ? 0 : 0.3)) continue;
       const along = Math.max(0, v.speed * (v.dx * p.dx + v.dz * p.dz));
+      // 自分より速く離れていく相手には掛けない（前を横切って抜いていく配達員・走り出した車の後ろで、止まりかけるまで掛けていた。配達の草案 41 章）
+      if (along >= ride.speed) continue;
       const gap = lon - (v.length + me.length) / 2;
       const closing = Math.max(0, ride.speed - along);
       if (gap < 2.5 + ride.speed * 1.0 + (closing * closing) / 5) return true;
@@ -2621,8 +2623,6 @@ export class Game {
     const p = ride.pose();
     return this.deliveries.some((d) => this.zoneBrakeFor(d.target, p));
   }
-      // 自分より速く離れていく配達員には掛けない（前を横切って抜いていく配達員の後ろで、止まりかけるまで掛けていた。配達の草案 41 章）
-      if (bikes && along >= ride.speed) continue;
 
   /**
    * 自分の車で受け渡しができる、円の中心からの距離 (m): 円の半径＋車の分＋道幅の半分。

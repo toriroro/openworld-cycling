@@ -1,4 +1,4 @@
-// NPC の配達員（自転車）の近くで、自分の自転車が減速していたことの確認。
+// NPC の配達員（自転車）・離れていく車の近くで、自分の自転車が減速していたことの確認。
 // 配達員と同じ道・同じ向きに自分を置き、速さを 0.1 秒ごとに記録する。
 //   overtaken: 自分が遅く走り、後ろから来た配達員に抜かれる
 //   behind:    自分が速く走り、前の遅い配達員に追いつく（左右位置は既定のまま）
@@ -44,8 +44,8 @@ await g(() => {
   };
 });
 
-// [名前, ペース, 配達員から見た自分の前後 (m), 配達員から見た自分の左右 (m。null は自分の既定の左右位置), 道幅の下限, 上限, 秒]
-for (const [name, pace, lead, side, minW, maxW, secs] of [
+// [名前, ペース, 相手から見た自分の前後 (m), 相手から見た自分の左右 (m。null は自分の既定の左右位置), 道幅の下限, 上限, 秒, 相手（courier・car）, 始めの速さ（相手の速さに掛ける）]
+for (const [name, pace, lead, side, minW, maxW, secs, kind = "courier", start = 1] of [
   // 幅 5.6〜6.8m の道: 既定の左右位置では配達員と 0.6〜0.9m 離れていて当たらないが、前の車へのブレーキの幅（0.9m）には入る
   ["follow-narrow", 2, -15, null, 5.6, 6.8, 8],
   // 比べる物: 幅の広い道（配達員と 1m 以上離れる）
@@ -54,15 +54,17 @@ for (const [name, pace, lead, side, minW, maxW, secs] of [
   ["side-touch", 2, 0, 0.5, 0, 99, 4],
   // 意図した減速が残っているか: 配達員の真後ろ（同じ左右位置）では、遅い配達員に追いついたら止まる（配達の草案 36.12）
   ["follow-inline", 2, -15, 0, 0, 99, 6],
+  // 交通の車の真後ろ 7m に、車より遅く置く。車は離れていくので、当たらない（配達の草案 41.5）
+  ["car-away", 1, -7, 0, 0, 99, 5, "car", 0.6],
 ]) {
   const r = await g(
-    async ({ pace, lead, side, minW, maxW, secs }) => {
+    async ({ pace, lead, side, minW, maxW, secs, kind, start }) => {
       const gm = window.__dev.game;
       const ride = gm.ride;
       // 直線の長い道の上を走っている配達員を選ぶ
       const p0 = ride.pose();
       const list = gm.traffic.vehicles
-        .filter((v) => v.type === "courier" && !v.turn && v.speed > 3)
+        .filter((v) => (kind === "car" ? v.type !== "courier" && v.type !== "bus" && v.speed > 8 : v.type === "courier" && v.speed > 3) && !v.turn)
         .map((v) => ({ v, road: gm.roads.net.roads.get(v.pos.road) }))
         .map((x) => ({ ...x, room: x.road ? (x.v.pos.dir === 1 ? x.road.length - x.v.pos.s : x.v.pos.s) : 0, back: x.road ? (x.v.pos.dir === 1 ? x.v.pos.s : x.road.length - x.v.pos.s) : 0 }))
         .filter((x) => x.road && x.back > 20 && x.road.width >= minW && x.road.width <= maxW)
@@ -76,7 +78,7 @@ for (const [name, pace, lead, side, minW, maxW, secs] of [
       ride.upcoming = null;
       ride.laneShift = side !== null ? c.offset + side + ride.road.width / 4 : 0;
       ride.offset = side !== null ? c.offset + side : ride.defaultOffset();
-      ride.speed = c.speed;
+      ride.speed = c.speed * start;
       window.__slow.bumps = [];
       window.__slow.aheadFrames = 0;
       const trace = [];
@@ -109,7 +111,7 @@ for (const [name, pace, lead, side, minW, maxW, secs] of [
         trace,
       };
     },
-    { pace, lead, side, minW, maxW, secs },
+    { pace, lead, side, minW, maxW, secs, kind, start },
   );
   result[name] = r;
   save();
