@@ -1041,7 +1041,7 @@ export class Game {
       const fixed = f?.weather ?? (st.weather === "world" ? null : st.weather);
       const w = fixed ? FIXED_WEATHER[fixed] : weatherAt(this.anchor.x, this.anchor.z, ms);
       this.weatherNow = w;
-      env.setWeather(w.cloud, w.fog, this.skySnap);
+      env.setWeather(w.cloud, w.fog, this.skySnap, w.kind === "snow" ? 0 : w.precip, w.kind === "snow" ? w.precip : 0);
       this.skySnap = false;
     }
     env.step(dt);
@@ -4236,6 +4236,7 @@ export class Game {
       this.acc += dt * this.timeScale;
       let n = 0;
       const maxSteps = 24 * this.timeScale;
+      rain: document.hidden ? 0 : this.view.env.rain,
       while (this.acc >= DT && n < maxSteps) {
         // 脚と体力（配達の草案 14.2）: 手動では出せる出力を抑え、トレーナーでは減るだけ。眺める乗り方では使わない
         // 体力とペースの補助は配達の自転車だけ。サイクリングは補助なしの出力で走る（配達の草案 28 章）。車は体力を使わない（33 章）

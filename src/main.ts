@@ -15,6 +15,7 @@ import { platform } from "./platform/index.ts";
 import { groundProbe, rayCheck } from "./render/raycheck.ts";
 import { type Quality, WorldView } from "./render/world-view.ts";
 import { WORLD_SEED } from "./shared/world/constants.ts";
+import type { WeatherKind } from "./shared/world/weather.ts";
 import { RoadClient } from "./workers/road-client.ts";
 import { generatedWorld, hokkaidoWorld, islandWorld, PLAY_KEY, type PlayMode, type WorldChoice } from "./world-choice.ts";
 import { TITLE_CHOICES, type TitleChoice } from "./ui/title.ts";
@@ -153,7 +154,7 @@ if (q.get("mode") === "m2" && devTools) {
   if (q.get("perf") === "1") startPerfOverlay(view, game);
   // 検証用: ?time= と ?weather=clear|cloudy|fog で時刻・天候を決める（保存しない）
   if (q.has("time") || skyWeather) {
-    const w = skyWeather === "clear" || skyWeather === "cloudy" || skyWeather === "fog" ? skyWeather : undefined;
+    const w = skyWeather === "clear" || skyWeather === "cloudy" || skyWeather === "fog" || skyWeather === "rain" || skyWeather === "snow" ? skyWeather : undefined;
     game.setForcedSky({ hour: q.has("time") ? num("time", 14.5) : undefined, weather: w });
   }
   // 計測・検証用の窓口（scripts/m3-*.mjs から使う）
@@ -236,7 +237,7 @@ if (q.get("mode") === "m2" && devTools) {
       return game.lastSaved;
     },
     /** 時刻・天候を決める（null で世界のものに戻す） */
-    setSky(f: { hour?: number; weather?: "clear" | "cloudy" | "fog" } | null) {
+    setSky(f: { hour?: number; weather?: WeatherKind } | null) {
       game.setForcedSky(f);
     },
     /** 世界の時計をずらす (ms) */
