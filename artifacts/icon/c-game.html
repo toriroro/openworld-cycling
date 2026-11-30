@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>アイコン C にゲームらしさを足す案</title>
+<style>
+  body { margin: 0; padding: 28px; background: #eef0f3; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #1c2228; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; text-align: center; }
+  .big { width: 180px; height: 180px; border-radius: 22.4%; overflow: hidden; margin: 0 auto; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .big svg, .sm svg { width: 100%; height: 100%; display: block; }
+  .smalls { display: flex; gap: 14px; justify-content: center; align-items: end; margin-top: 16px; }
+  .sm { border-radius: 22.4%; overflow: hidden; }
+  .s60 { width: 60px; height: 60px; } .s40 { width: 40px; height: 40px; } .s29 { width: 29px; height: 29px; }
+  h2 { font-size: 17px; margin: 14px 0 4px; }
+  p { font-size: 13px; margin: 0; color: #55606a; line-height: 1.5; }
+  .dark { background: #1c1f24; border-radius: 12px; padding: 10px; margin-top: 12px; display: flex; gap: 14px; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="row" id="row"></div>
+<script>
+const OL = "#0f3e4d"; // 縁取り
+const box = (cx, cy, s) => `
+  <g transform="translate(${cx} ${cy}) scale(${s})">
+    <path d="M0 -12 L12 -6 L0 0 L-12 -6 Z" fill="#ffae5c"/>
+    <path d="M-12 -6 L0 0 L0 13 L-12 7 Z" fill="#c8651f"/>
+    <path d="M12 -6 L0 0 L0 13 L12 7 Z" fill="#e07a2e"/>
+    <path d="M-6 -9 L6 -3" stroke="#fff3e0" stroke-width="2"/>
+  </g>`;
+// 元の C の地面
+const ground = (id) => `
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8f8a"/><stop offset="1" stop-color="#0f4f63"/></linearGradient></defs>
+  <rect width="120" height="120" fill="url(#${id})"/>
+  <g stroke="${OL}" stroke-width="2" stroke-linejoin="round">
+    <path d="M0 74 L30 62 L52 80 L44 120 H0 Z" fill="#ff8a3d"/>
+    <path d="M30 62 L58 52 L80 70 L52 80 Z" fill="#ffd24a"/>
+    <path d="M52 80 L80 70 L120 82 V120 H44 Z" fill="#e8434a"/>
+    <path d="M58 52 L94 40 L120 50 V82 L80 70 Z" fill="#5fb7ff"/>
+  </g>`;
+// ピン（元の C と同じ形）。dy でずらす
+const pin = (dy = 0, s = 1) => `
+  <g transform="translate(60 ${50 + dy}) scale(${s}) translate(-60 -50)">
+    <path d="M60 14 C42 14 32 27 32 41 C32 60 60 86 60 86 C60 86 88 60 88 41 C88 27 78 14 60 14 Z" fill="#fff" stroke="${OL}" stroke-width="2.5"/>
+    ${box(60, 41, 1)}
+  </g>`;
+// 配達の自転車（右向き）。荷台に橙の箱
+const bike = (x, y, s, flip = false) => `
+  <g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
+    <g fill="none" stroke="${OL}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="-9" cy="0" r="6"/><circle cx="9" cy="0" r="6"/>
+      <path d="M-9 0 L-1 0 L6 -9 M-1 0 L-4 -9 L6 -9 M9 0 L6 -12 L9 -14"/>
+      <path d="M-4 -9 L1 -20 L4 -12 M1 -20 L8 -14"/>
+      <circle cx="3" cy="-24" r="2.6"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="-9" cy="0" r="6"/><circle cx="9" cy="0" r="6"/>
+      <path d="M-9 0 L-1 0 L6 -9 M-1 0 L-4 -9 L6 -9 M9 0 L6 -12 L9 -14"/>
+      <path d="M-4 -9 L1 -20 L4 -12 M1 -20 L8 -14" stroke-width="3.4"/>
+    </g>
+    <circle cx="3" cy="-24" r="3.2" fill="#fff" stroke="${OL}" stroke-width="1.6"/>
+    <rect x="-17" y="-22" width="12" height="11" rx="1.6" fill="#ff8a3d" stroke="${OL}" stroke-width="1.8"/>
+    <path d="M-17 -18 H-5" stroke="#fff3e0" stroke-width="1.4"/>
+  </g>`;
+const speed = (x, y, c = "#fff") => `<g stroke="${c}" stroke-width="2.6" stroke-linecap="round" opacity=".85">
+  <path d="M${x} ${y} h-10 M${x + 3} ${y + 6} h-12 M${x} ${y + 12} h-8"/></g>`;
+const coin = (x, y, r) => `<g transform="translate(${x} ${y})">
+  <circle r="${r}" fill="#ffd24a" stroke="${OL}" stroke-width="2"/>
+  <circle r="${r * 0.62}" fill="none" stroke="#e6a400" stroke-width="1.6"/>
+  <path d="M${-r * 0.35} ${-r * 0.35} L${r * 0.1} ${-r * 0.5}" stroke="#fff8d6" stroke-width="1.6" stroke-linecap="round"/></g>`;
+const spark = (x, y, s, c = "#fff") => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5 Z" fill="${c}"/>`;
+// 道すじ（点線）
+const route = (d) => `<path d="${d}" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>
+  <path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 6.5"/>`;
+
+const V = {
+  // G1 走る配達員: 道すじの先にピン、手前を自転車が走る
+  G1: (id) => `${ground(id)}
+    ${route("M14 106 Q40 92 54 98 T88 84")}
+    ${pin(-4, 0.82)}
+    ${bike(84, 102, 1.05)}${speed(64, 86)}`,
+  // G2 届いた！: 跳ねるピンと、はじけるコイン
+  G2: (id) => `${ground(id)}
+    <ellipse cx="60" cy="92" rx="12" ry="3.4" fill="${OL}" opacity=".45"/>
+    <g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"><path d="M44 94 l-6 3 M76 94 l6 3 M60 96 v5"/></g>
+    ${pin(-6)}
+    ${coin(22, 30, 9)}${coin(98, 24, 7.5)}${coin(100, 56, 6)}
+    ${spark(28, 52, 1)}${spark(90, 12, 0.8)}${spark(14, 14, 0.7)}`,
+  // G3 道すじ＋自転車＋コイン: いちばん「配達のゲーム」寄り
+  G3: (id) => `${ground(id)}
+    ${route("M40 98 Q56 104 64 92 Q70 84 62 78")}
+    ${pin(-8, 0.9)}
+    ${bike(34, 102, 1)}${speed(18, 86)}
+    ${coin(98, 22, 8)}${coin(104, 46, 6)}${spark(90, 34, 0.8)}${spark(20, 20, 0.8)}`,
+  C0: (id) => `${ground(id)}${pin()}`,
+};
+const info = {
+  G1: ["G1 走る配達員", "元の C の地図に、ピンへ向かう点線の道すじと、箱を積んだ自転車を足す。"],
+  G2: ["G2 届いた瞬間", "ピンが跳ねて地面に着き、コインがはじける。届けて稼ぐ手応えを見せる。"],
+  G3: ["G3 走って稼ぐ", "道すじ・自転車・コインを全部入れる。いちばんゲームらしいが、要素は多め。"],
+  C0: ["元の C", "比べるための元の案。"],
+};
+const row = document.getElementById("row");
+let n = 0;
+for (const k of ["G1", "G2", "G3", "C0"]) {
+  const svg = () => `<svg viewBox="0 0 120 120">${V[k](`bg${n++}`)}</svg>`;
+  const c = document.createElement("div");
+  c.className = "card";
+  c.innerHTML = `<div class="big">${svg()}</div>
+    <div class="smalls"><div class="sm s60">${svg()}</div><div class="sm s40">${svg()}</div><div class="sm s29">${svg()}</div></div>
+    <div class="dark"><div class="sm s60">${svg()}</div><div class="sm s40">${svg()}</div></div>
+    <h2>${info[k][0]}</h2><p>${info[k][1]}</p>`;
+  row.appendChild(c);
+}
+</script>
+</body>
+</html>

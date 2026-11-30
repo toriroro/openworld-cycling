@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>アイコン C の仕上げ案</title>
+<style>
+  body { margin: 0; padding: 28px; background: #eef0f3; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #1c2228; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; text-align: center; }
+  .big { width: 180px; height: 180px; border-radius: 22.4%; overflow: hidden; margin: 0 auto; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .big svg, .sm svg { width: 100%; height: 100%; display: block; }
+  .smalls { display: flex; gap: 14px; justify-content: center; align-items: end; margin-top: 16px; }
+  .sm { border-radius: 22.4%; overflow: hidden; }
+  .s60 { width: 60px; height: 60px; } .s40 { width: 40px; height: 40px; } .s29 { width: 29px; height: 29px; }
+  h2 { font-size: 17px; margin: 14px 0 4px; }
+  p { font-size: 13px; margin: 0; color: #55606a; line-height: 1.5; }
+  .dark { background: #1c1f24; border-radius: 12px; padding: 10px; margin-top: 12px; display: flex; gap: 14px; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="row" id="row"></div>
+<script>
+// 箱（等角）。cx,cy が中心、s が大きさ
+const box = (cx, cy, s, top, left, right, tape) => `
+  <g transform="translate(${cx} ${cy}) scale(${s})">
+    <path d="M0 -10 L11 -4.5 L0 1 L-11 -4.5 Z" fill="${top}"/>
+    <path d="M-11 -4.5 L0 1 L0 13 L-11 7.5 Z" fill="${left}"/>
+    <path d="M11 -4.5 L0 1 L0 13 L11 7.5 Z" fill="${right}"/>
+    <path d="M-5.5 -7.25 L5.5 -1.75 L5.5 4" stroke="${tape}" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  </g>`;
+// 小旗（燕尾）
+const flag = (x, y, c, pole = "#ffffff") => `
+  <path d="M${x} ${y} V${y - 20}" stroke="${pole}" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M${x + 1} ${y - 20} H${x + 13} L${x + 9} ${y - 15} L${x + 13} ${y - 10} H${x + 1} Z" fill="${c}"/>`;
+
+const V = {};
+
+// C 元の案
+V.C0 = `
+  <defs><linearGradient id="k-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8f8a"/><stop offset="1" stop-color="#0f4f63"/></linearGradient></defs>
+  <rect width="120" height="120" fill="url(#k-bg)"/>
+  <g stroke="#0f3e4d" stroke-width="2" stroke-linejoin="round">
+    <path d="M0 74 L30 62 L52 80 L44 120 H0 Z" fill="#ff8a3d"/>
+    <path d="M30 62 L58 52 L80 70 L52 80 Z" fill="#ffd24a"/>
+    <path d="M52 80 L80 70 L120 82 V120 H44 Z" fill="#e8434a"/>
+    <path d="M58 52 L94 40 L120 50 V82 L80 70 Z" fill="#5fb7ff"/>
+  </g>
+  <path d="M60 14 C42 14 32 27 32 41 C32 60 60 86 60 86 C60 86 88 60 88 41 C88 27 78 14 60 14 Z" fill="#fff" stroke="#0f3e4d" stroke-width="2.5"/>
+  ${box(60, 41, 1.05, "#ffae5c", "#c8651f", "#e07a2e", "#fff3e0")}`;
+
+// C1 平らな地図: 縄張りを白い道で区切り、橙のピン
+V.C1 = `
+  <defs>
+    <linearGradient id="k-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ec7b4"/><stop offset="1" stop-color="#127a93"/></linearGradient>
+    <linearGradient id="k-pin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#f0501f"/></linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#k-bg)"/>
+  <g stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M-4 66 L28 56 L50 78 L40 124 H-4 Z" fill="#ffc93c"/>
+    <path d="M28 56 L64 44 L84 66 L50 78 Z" fill="#7bd389"/>
+    <path d="M50 78 L84 66 L124 80 V124 H40 Z" fill="#ef476f"/>
+    <path d="M64 44 L100 30 L124 40 V80 L84 66 Z" fill="#4cc9f0"/>
+  </g>
+  ${flag(16, 84, "#e09b00")}${flag(104, 62, "#1b8fc0")}${flag(86, 104, "#c22a50")}
+  <ellipse cx="60" cy="76" rx="11" ry="3.6" fill="#0b3a48" opacity=".35"/>
+  <path d="M60 8 C41 8 29 22 29 38 C29 57 60 76 60 76 C60 76 91 57 91 38 C91 22 79 8 60 8 Z" fill="url(#k-pin)"/>
+  <circle cx="60" cy="38" r="20" fill="#ffffff"/>
+  ${box(60, 37, 1.25, "#ffb36b", "#d9661f", "#f08a3a", "#fff3e0")}`;
+
+// C2 旗を立てる: ピンの代わりに、箱の印の大きな旗を地図に立てる
+V.C2 = `
+  <defs>
+    <linearGradient id="k-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7cfa"/><stop offset="1" stop-color="#2b3fae"/></linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#k-bg)"/>
+  <g stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M-4 84 L34 74 L58 92 L50 124 H-4 Z" fill="#ffc93c"/>
+    <path d="M34 74 L76 66 L96 86 L58 92 Z" fill="#ff8a3d"/>
+    <path d="M58 92 L96 86 L124 96 V124 H50 Z" fill="#ef476f"/>
+    <path d="M76 66 L124 58 V96 L96 86 Z" fill="#7bd389"/>
+  </g>
+  <ellipse cx="44" cy="84" rx="12" ry="3.6" fill="#16236b" opacity=".35"/>
+  <path d="M44 84 V14" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="44" cy="12" r="4" fill="#ffd24a"/>
+  <path d="M46 18 H96 L86 34 L96 50 H46 Z" fill="#ff8a3d"/>
+  ${box(66, 32, 1.05, "#ffffff", "#ffe2c8", "#fff1e4", "#ff8a3d")}
+  ${flag(104, 78, "#3c9e4c")}${flag(16, 100, "#e09b00")}`;
+
+// C3 等角の町: 色分けした区画の上にピン
+(() => {
+  const own = [["#ffc93c","#d99a00"],["#4cc9f0","#1b8fc0"],["#ef476f","#b52549"],["#7bd389","#3c9e4c"]];
+  const map = [[0,0,1],[0,2,1],[3,3,1]]; // [i][j] の持ち主
+  let tiles = "";
+  const hw = 20, hh = 10, t = 6;
+  const order = [];
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) order.push([i, j]);
+  order.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
+  for (const [i, j] of order) {
+    const cx = 60 + (i - j) * hw, cy = 70 + (i + j - 2) * hh;
+    const [c, d] = own[map[i][j]];
+    tiles += `<path d="M${cx - hw} ${cy} L${cx} ${cy + hh} L${cx} ${cy + hh + t} L${cx - hw} ${cy + t} Z" fill="${d}"/>
+      <path d="M${cx + hw} ${cy} L${cx} ${cy + hh} L${cx} ${cy + hh + t} L${cx + hw} ${cy + t} Z" fill="${d}" opacity=".8"/>
+      <path d="M${cx} ${cy - hh} L${cx + hw} ${cy} L${cx} ${cy + hh} L${cx - hw} ${cy} Z" fill="${c}" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>`;
+  }
+  V.C3 = `
+  <defs>
+    <linearGradient id="k-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3561"/><stop offset="1" stop-color="#151a36"/></linearGradient>
+    <linearGradient id="k-pin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#f0501f"/></linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#k-bg)"/>
+  ${tiles}
+  <ellipse cx="60" cy="72" rx="9" ry="3" fill="#000" opacity=".3"/>
+  <path d="M60 8 C43 8 33 20 33 34 C33 51 60 70 60 70 C60 70 87 51 87 34 C87 20 77 8 60 8 Z" fill="url(#k-pin)"/>
+  <circle cx="60" cy="34" r="17.5" fill="#ffffff"/>
+  ${box(60, 33, 1.1, "#ffb36b", "#d9661f", "#f08a3a", "#fff3e0")}`;
+})();
+
+const info = {
+  C0: ["前の C", "比べるための元の案。"],
+  C1: ["C1 平らな地図", "縄張りを白い道で区切り、色を明るく。ピンを橙にして箱を白丸に入れ、どの国でも「地図と配達」と読める形。"],
+  C2: ["C2 旗を立てる", "ピンの代わりに箱の印の旗を地図に立てる。「陣取り」がいちばん強く出る。"],
+  C3: ["C3 区画の町", "等角の区画を持ち主の色で塗り、上にピン。経営・陣取りのゲームらしさが出る。"],
+};
+const row = document.getElementById("row");
+let n = 0;
+for (const k of ["C1", "C2", "C3", "C0"]) {
+  const svg = () => `<svg viewBox="0 0 120 120">${V[k].replaceAll("k-", `k${n++}-`)}</svg>`;
+  const c = document.createElement("div");
+  c.className = "card";
+  c.innerHTML = `<div class="big">${svg()}</div>
+    <div class="smalls"><div class="sm s60">${svg()}</div><div class="sm s40">${svg()}</div><div class="sm s29">${svg()}</div></div>
+    <div class="dark"><div class="sm s60">${svg()}</div><div class="sm s40">${svg()}</div></div>
+    <h2>${info[k][0]}</h2><p>${info[k][1]}</p>`;
+  row.appendChild(c);
+}
+</script>
+</body>
+</html>

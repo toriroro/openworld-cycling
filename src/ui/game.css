@@ -2913,6 +2913,7 @@ html, body {
 .opening-emblem {
   width: min(34vmin, 180px);
   height: auto;
+  border-radius: 22.4%;
   filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
   animation: opening-rise 0.9s ease-out both;
 }

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>アイコンの案</title>
+<style>
+  body { margin: 0; padding: 28px; background: #eef0f3; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #1c2228; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; text-align: center; }
+  .big { width: 180px; height: 180px; border-radius: 22.4%; overflow: hidden; margin: 0 auto; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .big svg, .sm svg { width: 100%; height: 100%; display: block; }
+  .smalls { display: flex; gap: 14px; justify-content: center; align-items: end; margin-top: 16px; }
+  .sm { border-radius: 22.4%; overflow: hidden; }
+  .s60 { width: 60px; height: 60px; } .s40 { width: 40px; height: 40px; } .s29 { width: 29px; height: 29px; }
+  h2 { font-size: 17px; margin: 14px 0 4px; }
+  p { font-size: 13px; margin: 0; color: #55606a; line-height: 1.5; }
+  .dark { background: #1c1f24; border-radius: 12px; padding: 10px; margin-top: 12px; display: flex; gap: 14px; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="row" id="row"></div>
+
+<template id="A">
+<svg viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="a-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#c8161d"/></linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#a-bg)"/>
+  <circle cx="84" cy="40" r="30" fill="#ffd24a" opacity=".95"/>
+  <g stroke="#fff" stroke-linecap="round" stroke-width="3" opacity=".55">
+    <path d="M6 60 H22 M10 70 H26 M4 80 H18"/>
+  </g>
+  <!-- 旗指物 -->
+  <path d="M40 46 L40 12" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M41 13 H62 Q58 22 62 31 H41 Z" fill="#1a1a1a"/>
+  <circle cx="50" cy="22" r="5.2" fill="none" stroke="#fff" stroke-width="2.4"/>
+  <!-- 箱 -->
+  <rect x="30" y="42" width="22" height="20" rx="3" fill="#fff"/>
+  <path d="M30 49 H52" stroke="#c8161d" stroke-width="2.4"/>
+  <!-- 自転車 -->
+  <g fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="36" cy="88" r="14"/>
+    <circle cx="88" cy="88" r="14"/>
+    <path d="M36 88 L56 88 L80 66 M56 88 L48 66 L80 66 M88 88 L80 62 L86 56"/>
+  </g>
+  <!-- 人 -->
+  <circle cx="72" cy="36" r="7" fill="#1a1a1a"/>
+  <path d="M68 44 L52 60 L60 74 L56 88" fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 46 L84 56" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</template>
+
+<template id="B">
+<svg viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243163"/><stop offset="1" stop-color="#0d1430"/></linearGradient>
+    <linearGradient id="b-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e3a52b"/></linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#b-bg)"/>
+  <g transform="translate(60 60)" fill="url(#b-gold)">
+    <path d="M0 -42 A42 42 0 1 1 -0.01 -42 Z M0 -34 A34 34 0 1 0 0.01 -34 Z" fill-rule="evenodd"/>
+    <g id="b-spoke"><path d="M-4.5 -14 L-7 -34 H7 L4.5 -14 Z"/></g>
+    <use href="#b-spoke" transform="rotate(45)"/><use href="#b-spoke" transform="rotate(90)"/><use href="#b-spoke" transform="rotate(135)"/>
+    <use href="#b-spoke" transform="rotate(180)"/><use href="#b-spoke" transform="rotate(225)"/><use href="#b-spoke" transform="rotate(270)"/><use href="#b-spoke" transform="rotate(315)"/>
+    <circle r="16"/>
+  </g>
+  <!-- 中の箱 -->
+  <g transform="translate(60 60)">
+    <path d="M0 -10 L10 -5 L0 0 L-10 -5 Z" fill="#ff7a2f"/>
+    <path d="M-10 -5 L0 0 L0 11 L-10 6 Z" fill="#c84f18"/>
+    <path d="M10 -5 L0 0 L0 11 L10 6 Z" fill="#e4611f"/>
+    <path d="M-5 -7.5 L5 -2.5" stroke="#ffd9b0" stroke-width="1.6"/>
+  </g>
+</svg>
+</template>
+
+<template id="C">
+<svg viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="c-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8f8a"/><stop offset="1" stop-color="#0f4f63"/></linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#c-bg)"/>
+  <!-- 縄張り -->
+  <g stroke="#0f3e4d" stroke-width="2" stroke-linejoin="round">
+    <path d="M0 74 L30 62 L52 80 L44 120 H0 Z" fill="#ff8a3d"/>
+    <path d="M30 62 L58 52 L80 70 L52 80 Z" fill="#ffd24a"/>
+    <path d="M52 80 L80 70 L120 82 V120 H44 Z" fill="#e8434a"/>
+    <path d="M58 52 L94 40 L120 50 V82 L80 70 Z" fill="#5fb7ff"/>
+  </g>
+  <!-- ピン -->
+  <path d="M60 14 C42 14 32 27 32 41 C32 60 60 86 60 86 C60 86 88 60 88 41 C88 27 78 14 60 14 Z" fill="#fff" stroke="#0f3e4d" stroke-width="2.5"/>
+  <g transform="translate(60 41)">
+    <path d="M0 -12 L12 -6 L0 0 L-12 -6 Z" fill="#ffae5c"/>
+    <path d="M-12 -6 L0 0 L0 13 L-12 7 Z" fill="#c8651f"/>
+    <path d="M12 -6 L0 0 L0 13 L12 7 Z" fill="#e07a2e"/>
+    <path d="M-6 -9 L6 -3" stroke="#fff3e0" stroke-width="2"/>
+  </g>
+  <!-- 小旗 -->
+  <g stroke="#0f3e4d" stroke-width="1.6"><path d="M98 54 V36" /><path d="M18 86 V68"/></g>
+  <path d="M98 36 H108 L105 40 L108 44 H98 Z" fill="#fff"/>
+  <path d="M18 68 H28 L25 72 L28 76 H18 Z" fill="#fff"/>
+</svg>
+</template>
+
+<template id="D">
+<svg viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="d-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf3f"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient>
+    <linearGradient id="d-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset="1" stop-color="#d9a21e"/></linearGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#d-bg)"/>
+  <g stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".7">
+    <path d="M8 70 H24 M12 82 H26 M6 94 H20"/>
+  </g>
+  <!-- 箱 -->
+  <g stroke="#5a3a08" stroke-width="2" stroke-linejoin="round">
+    <path d="M60 54 L90 68 L60 82 L30 68 Z" fill="#e3a868"/>
+    <path d="M30 68 L60 82 L60 110 L30 96 Z" fill="#b8743a"/>
+    <path d="M90 68 L60 82 L60 110 L90 96 Z" fill="#cf8a4a"/>
+  </g>
+  <path d="M45 75 L45 103 M75 75 L75 103" stroke="#f6dcae" stroke-width="4" opacity=".8"/>
+  <!-- 兜の鉢と錣 -->
+  <path d="M28 66 Q60 84 92 66 L95 74 Q60 94 25 74 Z" fill="#2b3550" stroke="#141a2c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M38 66 Q38 40 60 38 Q82 40 82 66 Q60 76 38 66 Z" fill="#3a4870" stroke="#141a2c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 39 V70 M49 41 Q47 56 48 70 M71 41 Q73 56 72 70" stroke="#5b6c9c" stroke-width="1.6" fill="none"/>
+  <!-- 鍬形 -->
+  <path d="M56 62 C42 58 30 44 26 12 C36 30 48 42 60 52 Z" fill="url(#d-gold)" stroke="#5a3a08" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M64 62 C78 58 90 44 94 12 C84 30 72 42 60 52 Z" fill="url(#d-gold)" stroke="#5a3a08" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="7" fill="#d8262b" stroke="#ffe08a" stroke-width="2.4"/>
+  <!-- 顔 -->
+  <g fill="#3a2205">
+    <ellipse cx="41" cy="89" rx="2.6" ry="3.6"/><ellipse cx="52" cy="94" rx="2.6" ry="3.6"/>
+  </g>
+</svg>
+</template>
+
+<script>
+  const info = {
+    A: ["A 旗を背負った配達員", "朱の地に、荷台の箱から旗指物を立てて走る人。戦国と配達を両方そのまま見せる。"],
+    B: ["B 車紋（家紋）", "源氏車の家紋を自転車の車輪に見立て、真ん中に荷の箱。和で落ち着いた見た目。"],
+    C: ["C 縄張りの地図", "色分けした縄張りの上に、箱の入ったピン。陣取りと配達を見せる。"],
+    D: ["D 兜の箱", "鍬形の付いた兜をかぶった段ボール箱のキャラクター。明るく、小さくても形が残る。"],
+  };
+  const row = document.getElementById("row");
+  for (const k of ["A", "B", "C", "D"]) {
+    const svg = document.getElementById(k).innerHTML;
+    const uniq = (s, n) => s.replaceAll(`${k.toLowerCase()}-`, `${k.toLowerCase()}${n}-`);
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<div class="big">${uniq(svg, 0)}</div>
+      <div class="smalls"><div class="sm s60">${uniq(svg, 1)}</div><div class="sm s40">${uniq(svg, 2)}</div><div class="sm s29">${uniq(svg, 3)}</div></div>
+      <div class="dark"><div class="sm s60">${uniq(svg, 4)}</div><div class="sm s40">${uniq(svg, 5)}</div></div>
+      <h2>${info[k][0]}</h2><p>${info[k][1]}</p>`;
+    row.appendChild(c);
+  }
+</script>
+</body>
+</html>

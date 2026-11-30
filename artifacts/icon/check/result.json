@@ -1,0 +1,545 @@
+{
+  "errors": [],
+  "portrait": {
+    "loadingText": "読み込み中",
+    "readyText": "画面に触れてはじめる",
+    "openingBox": {
+      "emblem": [
+        228,
+        364
+      ],
+      "name": [
+        380,
+        428
+      ],
+      "status": [
+        592,
+        612
+      ],
+      "overlap": false,
+      "h": 680
+    },
+    "soundBefore": {
+      "state": "uninitialized",
+      "rms": 0,
+      "volume": 0.3,
+      "muted": false
+    },
+    "openingGone": true,
+    "homeVisible": 1,
+    "soundHome": {
+      "state": "running",
+      "rms": 0.0026525058451418097,
+      "volume": 0.3,
+      "muted": false,
+      "buses": {
+        "bgm": 0.6,
+        "sfx": 1,
+        "env": 1
+      },
+      "otherAudio": false,
+      "bgmGain": 0.33,
+      "music": {
+        "scene": "home",
+        "track": "machi",
+        "tracks": {
+          "machi": {
+            "notes": 13,
+            "running": true,
+            "gain": 1
+          },
+          "isogi": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          },
+          "oodoori": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          }
+        },
+        "switches": [],
+        "notes": {
+          "pad": 6,
+          "bass": 0,
+          "hat": 0,
+          "kick": 0,
+          "snare": 0,
+          "stab": 0,
+          "lead": 7,
+          "arp": 0
+        }
+      },
+      "played": [
+        "theme"
+      ]
+    },
+    "settingsRows": [
+      "視点",
+      "画質",
+      "時刻",
+      "固定する時刻",
+      "天候",
+      "音量",
+      "消音",
+      "BGM",
+      "効果音",
+      "環境音",
+      "ボタンの音",
+      "交通量",
+      "ほかの人"
+    ],
+    "settingsButtons": [
+      "操作",
+      "アカウント",
+      "ライセンス",
+      "サポート",
+      "問い合わせ",
+      "プライバシー"
+    ],
+    "bgmOff": {
+      "bgm": 0,
+      "sfx": 1,
+      "env": 1
+    },
+    "license": {
+      "three": true,
+      "assets": true,
+      "len": 6062
+    },
+    "legalUrls": [
+      "http://localhost:5183/legal/support",
+      "http://localhost:5183/legal/privacy"
+    ],
+    "soundRide": {
+      "state": "running",
+      "rms": 0.0041998337866362735,
+      "volume": 0.3,
+      "muted": false,
+      "buses": {
+        "bgm": 0.6,
+        "sfx": 1,
+        "env": 1
+      },
+      "otherAudio": false,
+      "bgmGain": 0.33,
+      "music": {
+        "scene": "wait",
+        "track": "machi",
+        "tracks": {
+          "machi": {
+            "notes": 36,
+            "running": true,
+            "gain": 1
+          },
+          "isogi": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          },
+          "oodoori": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          }
+        },
+        "switches": [],
+        "notes": {
+          "pad": 12,
+          "bass": 4,
+          "hat": 4,
+          "kick": 0,
+          "snare": 0,
+          "stab": 0,
+          "lead": 16,
+          "arp": 0
+        }
+      },
+      "played": [
+        "theme",
+        "tap",
+        "tap",
+        "tap",
+        "tap",
+        "tap"
+      ]
+    },
+    "took": 1,
+    "soundOrder": {
+      "state": "running",
+      "rms": 0.0023582635579630813,
+      "volume": 0.3,
+      "muted": false,
+      "buses": {
+        "bgm": 0.6,
+        "sfx": 1,
+        "env": 1
+      },
+      "otherAudio": false,
+      "bgmGain": 0.33,
+      "music": {
+        "scene": "pickup",
+        "track": "isogi",
+        "tracks": {
+          "machi": {
+            "notes": 41,
+            "running": false,
+            "gain": 0
+          },
+          "isogi": {
+            "notes": 31,
+            "running": true,
+            "gain": 1
+          },
+          "oodoori": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          }
+        },
+        "switches": [
+          {
+            "from": "machi",
+            "to": "isogi",
+            "asked": 8.44,
+            "at": 9.21,
+            "offBeat": 0
+          }
+        ],
+        "notes": {
+          "pad": 18,
+          "bass": 16,
+          "hat": 16,
+          "kick": 6,
+          "snare": 0,
+          "stab": 0,
+          "lead": 16,
+          "arp": 0
+        }
+      },
+      "played": [
+        "theme",
+        "tap",
+        "tap",
+        "tap",
+        "tap",
+        "tap",
+        "order"
+      ]
+    },
+    "carry": {
+      "scene": "carry",
+      "notes": {
+        "pad": 21,
+        "bass": 29,
+        "hat": 29,
+        "kick": 13,
+        "snare": 3,
+        "stab": 18,
+        "lead": 23,
+        "arp": 0
+      }
+    },
+    "sfx": {
+      "played": [
+        "pickup",
+        "deliver",
+        "deliver-fast",
+        "deliver-late",
+        "coin",
+        "stage",
+        "checkpoint",
+        "hit"
+      ],
+      "rms": {
+        "pickup": 0.002,
+        "deliver": 0.029,
+        "deliver-fast": 0.026,
+        "deliver-late": 0.02,
+        "coin": 0.005,
+        "stage": 0.013,
+        "checkpoint": 0.023,
+        "hit": 0.007
+      }
+    }
+  },
+  "landscape": {
+    "loadingText": "画面に触れてはじめる",
+    "readyText": "画面に触れてはじめる",
+    "openingBox": {
+      "emblem": [
+        79,
+        181
+      ],
+      "name": [
+        191,
+        232
+      ],
+      "status": [
+        296,
+        316
+      ],
+      "overlap": false,
+      "h": 342
+    },
+    "soundBefore": {
+      "state": "uninitialized",
+      "rms": 0,
+      "volume": 0.3,
+      "muted": false
+    },
+    "openingGone": true,
+    "homeVisible": 1,
+    "soundHome": {
+      "state": "running",
+      "rms": 0.0031928549119829234,
+      "volume": 0.3,
+      "muted": false,
+      "buses": {
+        "bgm": 0.6,
+        "sfx": 1,
+        "env": 1
+      },
+      "otherAudio": false,
+      "bgmGain": 0.33,
+      "music": {
+        "scene": "home",
+        "track": "machi",
+        "tracks": {
+          "machi": {
+            "notes": 14,
+            "running": true,
+            "gain": 1
+          },
+          "isogi": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          },
+          "oodoori": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          }
+        },
+        "switches": [],
+        "notes": {
+          "pad": 6,
+          "bass": 0,
+          "hat": 0,
+          "kick": 0,
+          "snare": 0,
+          "stab": 0,
+          "lead": 8,
+          "arp": 0
+        }
+      },
+      "played": [
+        "theme"
+      ]
+    },
+    "settingsRows": [
+      "視点",
+      "画質",
+      "時刻",
+      "固定する時刻",
+      "天候",
+      "音量",
+      "消音",
+      "BGM",
+      "効果音",
+      "環境音",
+      "ボタンの音",
+      "交通量",
+      "ほかの人"
+    ],
+    "settingsButtons": [
+      "操作",
+      "アカウント",
+      "ライセンス",
+      "サポート",
+      "問い合わせ",
+      "プライバシー"
+    ],
+    "bgmOff": {
+      "bgm": 0,
+      "sfx": 1,
+      "env": 1
+    },
+    "license": {
+      "three": true,
+      "assets": true,
+      "len": 6062
+    },
+    "legalUrls": [
+      "http://localhost:5183/legal/support",
+      "http://localhost:5183/legal/privacy"
+    ],
+    "soundRide": {
+      "state": "running",
+      "rms": 0.009835479377822429,
+      "volume": 0.3,
+      "muted": false,
+      "buses": {
+        "bgm": 0.6,
+        "sfx": 1,
+        "env": 1
+      },
+      "otherAudio": false,
+      "bgmGain": 0.33,
+      "music": {
+        "scene": "wait",
+        "track": "machi",
+        "tracks": {
+          "machi": {
+            "notes": 36,
+            "running": true,
+            "gain": 1
+          },
+          "isogi": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          },
+          "oodoori": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          }
+        },
+        "switches": [],
+        "notes": {
+          "pad": 12,
+          "bass": 4,
+          "hat": 4,
+          "kick": 0,
+          "snare": 0,
+          "stab": 0,
+          "lead": 16,
+          "arp": 0
+        }
+      },
+      "played": [
+        "theme",
+        "tap",
+        "tap",
+        "tap",
+        "tap",
+        "tap"
+      ]
+    },
+    "took": 1,
+    "soundOrder": {
+      "state": "running",
+      "rms": 0.0021232331673788586,
+      "volume": 0.3,
+      "muted": false,
+      "buses": {
+        "bgm": 0.6,
+        "sfx": 1,
+        "env": 1
+      },
+      "otherAudio": false,
+      "bgmGain": 0.33,
+      "music": {
+        "scene": "pickup",
+        "track": "isogi",
+        "tracks": {
+          "machi": {
+            "notes": 38,
+            "running": false,
+            "gain": 0
+          },
+          "isogi": {
+            "notes": 31,
+            "running": true,
+            "gain": 1
+          },
+          "oodoori": {
+            "notes": 0,
+            "running": false,
+            "gain": 0
+          }
+        },
+        "switches": [
+          {
+            "from": "machi",
+            "to": "isogi",
+            "asked": 8.552,
+            "at": 9.21,
+            "offBeat": 0
+          }
+        ],
+        "notes": {
+          "pad": 18,
+          "bass": 15,
+          "hat": 15,
+          "kick": 5,
+          "snare": 0,
+          "stab": 0,
+          "lead": 16,
+          "arp": 0
+        }
+      },
+      "played": [
+        "theme",
+        "tap",
+        "tap",
+        "tap",
+        "tap",
+        "tap",
+        "order"
+      ]
+    },
+    "carry": {
+      "scene": "carry",
+      "notes": {
+        "pad": 21,
+        "bass": 28,
+        "hat": 28,
+        "kick": 12,
+        "snare": 3,
+        "stab": 15,
+        "lead": 22,
+        "arp": 0
+      }
+    },
+    "sfx": {
+      "played": [
+        "pickup",
+        "deliver",
+        "deliver-fast",
+        "deliver-late",
+        "coin",
+        "stage",
+        "checkpoint",
+        "hit"
+      ],
+      "rms": {
+        "pickup": 0.006,
+        "deliver": 0.03,
+        "deliver-fast": 0.025,
+        "deliver-late": 0.023,
+        "coin": 0.009,
+        "stage": 0.015,
+        "checkpoint": 0.023,
+        "hit": 0.007
+      }
+    }
+  },
+  "page-support": {
+    "title": "サポート - 戦国デリバリー",
+    "h1": "サポート",
+    "css": "720px",
+    "todo": [],
+    "overflow": false
+  },
+  "page-privacy": {
+    "title": "プライバシーポリシー - 戦国デリバリー",
+    "h1": "プライバシーポリシー",
+    "css": "720px",
+    "todo": [],
+    "overflow": false
+  }
+}
