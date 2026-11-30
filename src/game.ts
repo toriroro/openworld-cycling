@@ -3273,6 +3273,7 @@ export class Game {
       carry: this.carry(),
       deliveries: this.deliveries.map((d) => ({ phase: d.phase, target: placeName(d.target.name), reward: d.order.reward, remaining: ride ? d.remaining(ride.time) : 0 })),
       career: this.career(),
+      daily: this.dailyGoals(),
       achievements: this.achievementList(),
       days: [...this.dayLog.slice(-13), { day: ds.day, delivered: ds.delivered, earned: ds.earned }],
       weekdayOf: (d) => WEEKDAYS[d - Math.floor(d / 7) * 7],
@@ -3280,7 +3281,6 @@ export class Game {
   }
 
   /** 配達アプリの配達中・記録のタブの中身（配達の草案 32 章） */
-      daily: this.dailyGoals(),
   private phoneInfo(time: number): PhoneInfo {
     const ds = this.todayStats();
     const co = this.companyNow();
@@ -3909,16 +3909,16 @@ export class Game {
     // 届け先の丁目の件数に入れる（所属の業者、無ければ個人。縄張り）
     const dropAt = this.addresses.at(r.order.dropoff.x, r.order.dropoff.z);
     if (dropAt && this.market) this.market.record(this.worldToday(), dropAt.name, r.reward, r.late, r.order.car || r.order.truck ? r.order.pickup : undefined);
+    if (dropAt && !this.record.places.has(dropAt.name)) ds.newPlaces = (ds.newPlaces ?? 0) + 1;
     if (dropAt) this.record.places.add(dropAt.name);
+    this.payDailyGoals();
     this.deliveries = this.deliveries.filter((x) => x !== d);
     if (d.order.no === this.waitingNo) this.waitingPerson = null;
     this.deliveryNote = null;
     const next = this.delivery;
     if (next) {
       // 残りの注文へ向かう
-    if (dropAt && !this.record.places.has(dropAt.name)) ds.newPlaces = (ds.newPlaces ?? 0) + 1;
       this.guideTo(next.target);
-    this.payDailyGoals();
       extra.push(["残りの注文", L(`${next.phase === "pickup" ? "受け取り" : "届け先"} ${next.target.name}`, `${next.phase === "pickup" ? "Pickup" : "Drop-off"} ${placeName(next.target.name)}`)]);
     } else {
       ride.setGoal(null);
@@ -4048,13 +4048,6 @@ export class Game {
         const mine = count.get(own.name) ?? 0;
         if (mine > 0 && [...count].every(([k, v]) => k === own.name || v < mine)) top++;
       }
-    return achievements({
-      delivered: this.delivered,
-      fast: this.record.fast,
-      perfectDays: this.record.perfectDays,
-      places: { done: points.filter((p) => this.record.places.has(p.name)).length, total: points.length },
-      landmarks: { done: (this.view.landmarks?.list ?? []).filter((l) => this.record.landmarks.has(l.id)).length, total: this.view.landmarks?.list.length ?? 0 },
-      regulars: Object.values(this.regulars).filter((n) => n >= REGULAR_AFTER).length,
     return top;
   }
 
@@ -4063,6 +4056,13 @@ export class Game {
     const own = m?.own() ?? null;
     const points = this.deliveryArea?.points ?? [];
     const top = this.areasTop();
+    return achievements({
+      delivered: this.delivered,
+      fast: this.record.fast,
+      perfectDays: this.record.perfectDays,
+      places: { done: points.filter((p) => this.record.places.has(p.name)).length, total: points.length },
+      landmarks: { done: (this.view.landmarks?.list ?? []).filter((l) => this.record.landmarks.has(l.id)).length, total: this.view.landmarks?.list.length ?? 0 },
+      regulars: Object.values(this.regulars).filter((n) => n >= REGULAR_AFTER).length,
       carrier: this.gear === "carrier" || !!own,
       ownCar: this.ownCar || !!own,
       opened: !!own,
