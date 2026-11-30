@@ -29,7 +29,7 @@ const C_HEMI_OVERCAST = new THREE.Color("#c3c7cb");
 const C_HEMI_NIGHT = new THREE.Color("#6a7aa6");
 const C_GROUND_DAY = new THREE.Color("#5b5a44");
 const C_GROUND_NIGHT = new THREE.Color("#3b3d36");
-const C_MOON = new THREE.Color("#a9bcff");
+const C_MOON = new THREE.Color("#c2cfff");
 const C_CLOUD_NIGHT = new THREE.Color(0.035, 0.042, 0.06);
 const C_WHITE = new THREE.Color(1, 1, 1);
 
@@ -43,8 +43,10 @@ const lerp = THREE.MathUtils.lerp;
  */
 /** 夜に足す半球光の強さ（昼 0.45 + 0.85 の所へ、夜は 0.45 → 1.2） */
 const NIGHT_HEMI_ADD = 0.75;
-/** 月の光の強さ（0.8 → 1.3）と、曇り・霧で弱める割合（0.7 → 0.5） */
-const MOON = 1.3;
+/** 月の光の強さ（0.8 → 2）と、曇り・霧で弱める割合（0.7 → 0.5） */
+const MOON = 2;
+/** 月の高さ（向きの上の成分。水平の成分は 1 前後）。0.75（約 37°）→ 3（約 72°）で、屋根と道の面に光を回す */
+const MOON_UP = 3;
 const MOON_DIM = 0.5;
 /** 光を受けない材質の夜の明るさ（0.22 → 0.42） */
 const UNLIT_NIGHT = 0.42;
@@ -199,7 +201,7 @@ export class Environment {
       this.sun.intensity = 3.2 * smooth(el, -0.02, 0.3) * (1 - 0.88 * dim);
       this.sun.color.copy(sunColor);
     } else {
-      this.sunDir.set(-dir.x, 0.75, -dir.z).normalize();
+      this.sunDir.set(-dir.x, MOON_UP, -dir.z).normalize();
       this.sun.intensity = MOON * night * (1 - MOON_DIM * dim);
       this.sun.color.copy(C_MOON);
     }
