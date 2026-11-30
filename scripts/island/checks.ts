@@ -64,6 +64,7 @@ export function islandChecks(src: IslandSource, roads: BuiltRoad[], data: Float3
   };
   let outside = 0;
   let noLot = 0;
+  const noLotList: { x: number; z: number }[] = [];
   let worstOut = 0;
   const outsideList: { x: number; z: number; by: number }[] = [];
   for (let k = 0; k < n; k++) {
@@ -72,14 +73,15 @@ export function islandChecks(src: IslandSource, roads: BuiltRoad[], data: Float3
     const lot = id ? src.lotOf.get(id) : undefined;
     if (!lot) {
       noLot++;
+      if (noLotList.length < 40) noLotList.push({ x: +data[o].toFixed(1), z: +data[o + 1].toFixed(1) });
       continue;
     }
     let by = 0;
     for (const c of corners(o)) by = Math.max(by, outOf(lot, c));
     // 碁盤の建物は区画（敷地の境）の中も見る
     if (id!.startsWith("g")) {
-      const r = town.blocks[town.lots[Number(id!.slice(1))].block].rect;
-      for (const [x, z] of corners(o)) by = Math.max(by, r.x0 - x, x - r.x1, r.z0 - z, z - r.z1);
+      const q = town.blocks[town.lots[Number(id!.slice(1))].block].quad;
+      for (const c of corners(o)) by = Math.max(by, outOf(q, c));
     }
     if (by > 0.05) {
       outside++;
@@ -205,6 +207,7 @@ export function islandChecks(src: IslandSource, roads: BuiltRoad[], data: Float3
     outsideLotMaxM: +worstOut.toFixed(3),
     outsideList,
     noLot,
+    noLotList,
     buildingPairsOverlapping: pairs,
     overlapRoadOrWalk: overlap,
     overlapMaxDepthM: +worstDepth.toFixed(2),

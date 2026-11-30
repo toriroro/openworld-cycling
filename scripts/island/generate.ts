@@ -10,7 +10,7 @@ import { beachProps } from "./beach.ts";
 import { islandLandmarks } from "./landmarks.ts";
 import { buildOutskirts, type Outskirts } from "./outskirts.ts";
 import { contour, FOREST, heightAt, HILL, ISLAND_RECT, islandGrid, PORT, type Rect } from "./shape.ts";
-import { buildTown, HALF, PITCH, type Town } from "./town.ts";
+import { bilinear, buildTown, type Town } from "./town.ts";
 
 /** 島の種【初期値】 */
 export const ISLAND_SEED = 1128;
@@ -42,7 +42,7 @@ export function generateIsland(seed = ISLAND_SEED): IslandSource {
   const dem10 = islandGrid(rect, 10, seed);
   const fine = islandGrid(rect, 5, seed);
   const town = buildTown(seed);
-  const out = buildOutskirts(seed);
+  const out = buildOutskirts(seed, town);
 
   let nextId = 1;
   const id = () => nextId++;
@@ -92,26 +92,25 @@ export function generateIsland(seed = ISLAND_SEED): IslandSource {
     d.ways.set(wid, { id: wid, nodes: [...ids, ids[0]], tags });
     return wid;
   };
-  const L = HALF * PITCH;
   const circle = (cx: number, cz: number, r: number, n = 40): [number, number][] => [...Array(n).keys()].map((i) => [cx + r * Math.cos((i / n) * Math.PI * 2), cz + r * Math.sin((i / n) * Math.PI * 2)]);
   ring(landuse, contour(0.97, seed, 160), { natural: "grassland" });
-  ring(landuse, circle(FOREST.x, FOREST.z, 820), { natural: "wood" });
-  ring(landuse, circle(HILL.x - 250, HILL.z - 150, 380), { natural: "wood" });
+  ring(landuse, circle(FOREST.x, FOREST.z, 660), { natural: "wood" });
+  // 丘の北西の斜面だけ（頂の展望台に木を生やさない）
+  ring(landuse, circle(HILL.x - 260, HILL.z - 200, 250), { natural: "wood" });
+  // 碁盤の市街地: ゆがめた外枠を 60m 外へ（中心から東西・南北の大きい方で測って広げる）
   ring(
     landuse,
-    [
-      [-L - 60, -L - 60],
-      [L + 60, -L - 60],
-      [L + 60, L + 60],
-      [-L - 60, L + 60],
-    ],
+    town.outline.map(([x, z]): [number, number] => {
+      const k = (Math.max(Math.abs(x), Math.abs(z)) + 60) / Math.max(Math.abs(x), Math.abs(z));
+      return [x * k, z * k];
+    }),
     { landuse: "residential" },
   );
   ring(
     landuse,
     [
-      [PORT.x0 - 100, 1550],
-      [PORT.x1 + 100, 1550],
+      [PORT.x0 - 100, PORT.quay - 560],
+      [PORT.x1 + 100, PORT.quay - 560],
       [PORT.x1 + 100, PORT.quay],
       [PORT.x0 - 100, PORT.quay],
     ],
@@ -133,19 +132,13 @@ export function generateIsland(seed = ISLAND_SEED): IslandSource {
   const banchi: Record<string, number[]> = {};
   const lotOf = new Map<string, [number, number][]>();
   for (const b of town.buildings) {
-    const lot = town.lots[Number(b.id.slice(1))];
-    const r = lot.rect;
-    lotOf.set(b.id, [
-      [r.x0, r.z0],
-      [r.x1, r.z0],
-      [r.x1, r.z1],
-      [r.x0, r.z1],
-    ]);
+    lotOf.set(b.id, town.lots[Number(b.id.slice(1))].poly);
   }
   town.lots.forEach((lot) => {
-    if (!lot.no) return;
+    if (!lot.no || town.blocks[lot.block].gone) return;
     const name = town.blocks[lot.block].name;
-    (banchi[name] ??= []).push(Math.round(((lot.rect.x0 + lot.rect.x1) / 2) * 10) / 10, Math.round(((lot.rect.z0 + lot.rect.z1) / 2) * 10) / 10, lot.no);
+    const [x, z] = bilinear(lot.poly, 0.5, 0.5);
+    (banchi[name] ??= []).push(Math.round(x * 10) / 10, Math.round(z * 10) / 10, lot.no);
   });
   for (const b of out.buildings) lotOf.set(b.id, out.lots[Number(b.id.slice(1))].poly);
 

@@ -7,12 +7,12 @@ export const ISLAND_AREA = "main";
 /** 変換データの置き場 */
 export const ISLAND_BASE = `/data/island/${ISLAND_AREA}/`;
 /** 保存データの generator に入れる値。道路の識別子が変わる変換をしたら上げる */
-export const ISLAND_GENERATOR = 2;
+export const ISLAND_GENERATOR = 3;
 /** はじめからの起点（基準線の交わる所の少し東。北1条東1丁目の南の辺） */
 export const ISLAND_ORIGIN = { x: 40, z: -8 } as const;
 
-/** 配達の範囲（世界座標）。島の全体（島の草案 3 章。陸は東西 約 6.5km・南北 約 5km）。南は、なぎさ町の海沿いの丁目が縁から 150m より内に入るよう 2700（15.17） */
-export const ISLAND_DELIVERY_BOX = { x0: -3400, z0: -2700, x1: 3800, z1: 2700 } as const;
+/** 配達の範囲（世界座標）。島の全体（島の草案 3 章。陸は東西 約 5km・南北 約 4.2km。15.20 で縮めた）。なぎさ町の海沿いの丁目が縁から 150m より内に入るように（15.17） */
+export const ISLAND_DELIVERY_BOX = { x0: -2750, z0: -2400, x1: 2950, z1: 2400 } as const;
 /** 配達の範囲へ移る時の行き先の丁目（札幌の大通西4丁目にあたる） */
 export const ISLAND_HOME = "南1条東1丁目";
 /** 範囲の外にいる時の案内に出す、範囲の説明 */
@@ -22,8 +22,8 @@ export const ISLAND_DELIVERY_TEXT = "はまなす島の全体";
  * 船の分は、札幌の便の行き先（隣の町まで 30〜60 分）と同じくらいの手間になるように足す
  */
 export const ISLAND_FREIGHT = [
-  { name: "本土・北の港（フェリー）", x: 0, z: 2200, extraKm: 25, extraMin: 50 },
-  { name: "本土・南の港（フェリー）", x: 0, z: 2200, extraKm: 45, extraMin: 90 },
+  { name: "本土・北の港（フェリー）", x: 0, z: 1900, extraKm: 25, extraMin: 50 },
+  { name: "本土・南の港（フェリー）", x: 0, z: 1900, extraKm: 45, extraMin: 90 },
 ];
 
 /**

@@ -36,11 +36,14 @@ const ISLAND_PLACES = [
   ["arcade", 700, 60],
   ["grid-sw", -700, 700],
   ["grid-ne", 900, -900],
-  ["port", -500, 2050],
-  ["hill", -2000, -750],
-  ["cape", 2700, -150],
-  ["shrine", 180, -1600],
-  ["nagisa", -2400, 1950],
+  ["port", -500, 1750],
+  ["hill", -1650, -700],
+  ["cape", 2250, -150],
+  ["shrine", 180, -1450],
+  ["nagisa", -1970, 1650],
+  // 碁盤の縁（2026-11-30 に不揃いにした所）: 南東の角と北の縁
+  ["edge-se", 1050, 1000],
+  ["edge-n", -300, -1180],
 ];
 const places = WORLD === "island" ? ISLAND_PLACES : PLACES;
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;

@@ -13,16 +13,18 @@ export interface Rect {
 }
 
 /** 変換の範囲（地形の格子の外枠。海を含む） */
-export const ISLAND_RECT: Rect = { x0: -3600, z0: -3000, x1: 3800, z1: 3000 };
+export const ISLAND_RECT: Rect = { x0: -2950, z0: -2500, x1: 3050, z1: 2500 };
 
-/** 陸の外形の半径（東西・南北） */
-const A = 3000;
-const B = 2500;
+/** 陸の外形の半径（東西・南北）。2026-11-30 に 3000・2500 から縮めた（ユーザーの指定「碁盤と岸の間の空白が多すぎる」。島の草案 15.20） */
+const A = 2350;
+const B = 2100;
 
 /** 丘（北西。展望台）・森の山（北。神社）・岬（東。灯台）の中心と大きさ【初期値】 */
-export const HILL = { x: -2000, z: -1100, h: 60, r: 450 };
-export const FOREST = { x: 200, z: -2050, h: 85, r: 650 };
-export const CAPE = { x: 3150, z: -150 };
+export const HILL = { x: -1650, z: -1000, h: 45, r: 340 };
+export const FOREST = { x: 200, z: -1880, h: 75, r: 520 };
+export const CAPE = { x: 2480, z: -150 };
+/** 丘を回る道の半径 */
+export const HILL_LOOP = 250;
 /**
  * 砂浜（南西の岸。ユーザーの指定 2026-11-29）【初期値】。中心から見た向き（x = 東、z = 南の atan2 の度）の範囲。
  * 波打ち際から SAND m は 0.3〜0.5m（地形の色が砂になる高さ。src/workers/terrain-tile.ts の sand）、ROAD m で海沿いの道の高さ、
@@ -30,7 +32,7 @@ export const CAPE = { x: 3150, z: -150 };
  */
 export const BEACH = { th0: 126, th1: 156, ends: 5, sand: 60, road: 120, roadH: 2.5, back: 140, roadV: 0.87 };
 /** 港の岸壁（南。中央通の先）。この範囲は平らにする */
-export const PORT = { x0: -1500, x1: 400, z0: 1950, z1: 2300, quay: 2260, h: 2.5 };
+export const PORT = { x0: -1300, x1: 400, z0: 1650, z1: 2000, quay: 1960, h: 2.5 };
 
 const sstep = (e0: number, e1: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
@@ -51,7 +53,7 @@ export function landValue(x: number, z: number, seed: number): number {
   const p3 = (seed % 83) * 0.41;
   const wob = 1 + 0.05 * Math.sin(3 * th + p1) + 0.035 * Math.sin(5 * th + p2) + 0.02 * Math.sin(11 * th + p3);
   // 岬: 東へ細く突き出す
-  const cape = 1 + 0.1 * bump(x, z, { x: 3000, z: -150 }, 300);
+  const cape = 1 + 0.1 * bump(x, z, { x: A, z: -150 }, 260);
   const u = Math.abs(x) / (A * wob * (x > 0 ? cape : 1));
   const v = Math.abs(z) / (B * wob);
   return u ** 4 + v ** 4;

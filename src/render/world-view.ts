@@ -31,6 +31,7 @@ import { LandmarkView } from "./landmarks/landmark-view.ts";
 import { BeachProps } from "./beach-props.ts";
 import { type IslandPropFile, islandPropsUrl } from "../shared/world/island.ts";
 import { loadLandmarks } from "../workers/hokkaido-load.ts";
+import { POLE_FLAGS, POLE_REC } from "../shared/world/hokkaido.ts";
 import { crowdFactor } from "../sim/pedestrians.ts";
 import { heightOnRun, type SidewalkRun, sidewalkHeightAt, sidewalkRunAt } from "../sim/walk-surface.ts";
 
@@ -228,7 +229,7 @@ export class WorldView {
         });
     this.scene.add(this.terrain.group, this.roadMeshes.group, this.vegetation.group, this.buildings.group, this.districts.group, this.trafficView.group, this.pedestrians.group, this.handoff.group, this.addressSigns.group, this.restStops.group, this.npcRiders.group, this.yoseFx.group, this.cutWalls.group);
     // 自販機・置き看板は街路樹の幹を避ける（ビジュアルの点検 2026-11-26）
-    this.restStops.avoid = (x, z) => this.streetTreeNear(x, z, 0.8);
+    this.restStops.avoid = (x, z) => this.streetTreeNear(x, z, 0.8) || this.poleNear(x, z, 0.9);
     this.setQuality(matchMedia("(pointer: coarse)").matches ? "light" : "standard");
   }
 
@@ -463,6 +464,24 @@ export class WorldView {
     for (let i = Math.floor((x - r) / C); i <= Math.floor((x + r) / C); i++)
       for (let j = Math.floor((z - r) / C); j <= Math.floor((z + r) / C); j++)
         for (const t of sw.index.trees[`${i},${j}`] ?? []) if ((T[t * 5] - x) ** 2 + (T[t * 5 + 2] - z) ** 2 < r * r) return true;
+    return false;
+  }
+
+  /** (x, z) から r m 以内に電柱・街灯があるか（北海道の世界。自販機・置き看板が避ける） */
+  poleNear(x: number, z: number, r: number): boolean {
+    const sw = this.world.local?.sidewalks;
+    if (!sw) return false;
+    const C = sw.index.cell, D = sw.poles;
+    // 電柱の索引は升目ごと。升目の境の近くは隣も見る
+    const keys = new Set<string>();
+    for (const dx of [-r, r]) for (const dz of [-r, r]) keys.add(`${Math.floor((x + dx) / C)},${Math.floor((z + dz) / C)}`);
+    for (const k of keys)
+      for (const [off, count] of sw.index.poles[k] ?? [])
+        for (let q = 0; q < count; q++) {
+          const o = (off + q) * POLE_REC;
+          if (D[o + 5] & POLE_FLAGS.anchor) continue;
+          if ((D[o] - x) ** 2 + (D[o + 2] - z) ** 2 < r * r) return true;
+        }
     return false;
   }
 
