@@ -50,6 +50,16 @@ export const PACE_ASSIST = [1, 1.08, 1.63, 2.24, 2.24] as const;
 /** ペースごとの平らな道の速さ (km/h)。この速さより遅い間は、早く届くように前へ押す力を足す（src/sim/ride.ts の cruise）【初期値】 */
 export const PACE_SPEED = [0, 30, 40, 50, 56] as const;
 
+/**
+ * 雪の路面の自転車【初期値】（配達の草案 14.2「脚が減る: 雪の路面」、2026-11-30 ユーザーの指定）:
+ * 転がりの抵抗を crr 倍、ペースの速さ（PACE_SPEED。そこまで前へ押す）を speed 倍にし、脚と体力には漕いだ出力を legs 倍として数える。
+ * 「ふつう」（CP の 0.85）は 1.02 倍になって少しずつ脚が減り、「急ぐ」「全力」は早く尽きる
+ */
+export const SNOW_BIKE = { crr: 2.5, speed: 0.85, legs: 1.2 };
+export function snowBikeEffects(snowing: boolean): { crr: number; speed: number; legs: number } {
+  return snowing ? { ...SNOW_BIKE } : { crr: 1, speed: 1, legs: 1 };
+}
+
 /** 車に当たった時に減る体力（体力の量に対する割合）【初期値】 */
 export const CAR_HIT = 0.03;
 

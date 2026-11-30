@@ -107,3 +107,30 @@ describe("経路の引き方（配達の草案 14.1）", () => {
     expect(segmentCost(road(0), 0, 100, "main")).toBeLessThan(segmentCost(road(2), 0, 100, "main"));
   });
 });
+
+describe("雪の路面の自転車（2026-11-30）", () => {
+  it("雪の日は転がりの抵抗 2.5 倍、ペースの速さ 0.85 倍、脚に数える出力 1.2 倍。「ふつう」でも少しずつ脚が減り、「急ぐ」は晴れより早く尽きる", async () => {
+    const { snowBikeEffects, paceWatts, Stamina, DEFAULT_STAMINA } = await import("../src/shared/stamina.ts");
+    expect(snowBikeEffects(false)).toEqual({ crr: 1, speed: 1, legs: 1 });
+    const sn = snowBikeEffects(true);
+    expect(sn).toEqual({ crr: 2.5, speed: 0.85, legs: 1.2 });
+    const cp = DEFAULT_STAMINA.cp;
+    // ふつう: 晴れは脚が減らない、雪は少しずつ減る
+    const fair = new Stamina(), snow = new Stamina();
+    for (let i = 0; i < 600; i++) {
+      fair.update(paceWatts(2, cp), 1);
+      snow.update(paceWatts(2, cp) * sn.legs, 1);
+    }
+    expect(fair.legsShare).toBe(1);
+    expect(snow.legsShare).toBeLessThan(1);
+    expect(snow.legsShare).toBeGreaterThan(0.8);
+    // 急ぐ: 尽きるまでの秒数
+    const until = (k: number) => {
+      const s = new Stamina();
+      let t = 0;
+      while (s.legs > 0 && t < 3600) (s.update(paceWatts(3, cp) * k, 1), t++);
+      return t;
+    };
+    expect(until(sn.legs)).toBeLessThan(until(1) * 0.5);
+  });
+});

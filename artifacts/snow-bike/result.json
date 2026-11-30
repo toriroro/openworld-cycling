@@ -1,0 +1,31 @@
+{
+ "errors": [],
+ "snow-pace2": {
+  "weather": "snow",
+  "speedKmh": 36.7,
+  "crr": 0.010168178664975191,
+  "legs": 98.9,
+  "flash": "雪の路面　進みが遅く、脚が減りやすい"
+ },
+ "snow-pace3": {
+  "weather": "snow",
+  "speedKmh": 47.3,
+  "crr": 0.010212561829752678,
+  "legs": 79,
+  "flash": "雪の路面　進みが遅く、脚が減りやすい"
+ },
+ "clear-pace2": {
+  "weather": "clear",
+  "speedKmh": 40,
+  "crr": 0.004074558660624046,
+  "legs": 100,
+  "flash": ""
+ },
+ "clear-pace3": {
+  "weather": "clear",
+  "speedKmh": 50,
+  "crr": 0.004091788726272181,
+  "legs": 91.7,
+  "flash": "頼み事　配達アプリに出た"
+ }
+}

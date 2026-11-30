@@ -71,7 +71,7 @@ import { type Walker, walkersNear } from "./sim/pedestrians.ts";
 import { DeliveryPanel, DeliveryStrip, OfferCard } from "./ui/delivery-panel.ts";
 import { OrderPhone } from "./ui/order-phone.ts";
 import { OrderFeed } from "./sim/order-feed.ts";
-import { CAR_HIT, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, REST_S, Stamina } from "./shared/stamina.ts";
+import { CAR_HIT, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, REST_S, snowBikeEffects, Stamina } from "./shared/stamina.ts";
 import { planPath, ROUTE_STYLE_LABELS, type RouteStyle } from "./sim/route-plan.ts";
 import type { HandoffKind, HandoffMark } from "./render/handoff-marks.ts";
 import type { AddressSign } from "./render/address-signs.ts";
@@ -432,6 +432,8 @@ export class Game {
   carMods: Partial<Record<DriveKind, CarMods>> = {};
   /** 雪の日で、冬タイヤが無く遅くなっている（知らせを 1 回だけ出す） */
   private snowSlow = false;
+  /** 雪の日に自転車で走っている（知らせを 1 回だけ出す） */
+  private snowBike = false;
   private carOdo = NaN;
   private fuelWarned = 1;
   private cargoKey = "";
@@ -3662,7 +3664,11 @@ export class Game {
     if (on && d > 0 && d < 500) this.care = wear(this.care, d);
     this.careOdo = ride.odometer;
     const e = on ? careEffects(this.care) : { crr: 1, drive: 1, brake: 1 };
-    ride.careCrr = e.crr;
+    // 雪の路面は転がりにくい（2026-11-30）。走っている間に雪になったら知らせる
+    const snowing = !this.driving && this.weatherNow.kind === "snow";
+    if (snowing && !this.snowBike && on) this.hud.flash("雪の路面　進みが遅く、脚が減りやすい", "ok");
+    this.snowBike = snowing;
+    ride.careCrr = e.crr * snowBikeEffects(snowing).crr;
     ride.careDrive = e.drive;
     ride.careBrake = e.brake;
   }
@@ -4276,9 +4282,9 @@ export class Game {
         const pace = effectivePace(this.manual.pedal ? 2 : this.manual.pace, this.manual.cp, this.manual.cap);
         ride.assist = assisted ? PACE_ASSIST[pace] : 1;
         const nominal = this.manual.pedal ? this.manual.setting : paceWatts(pace, this.manual.cp);
-        ride.cruise = assisted && nominal > 0 ? (PACE_SPEED[pace] / 3.6) * Math.min(1, this.manual.cap / nominal) : 0;
+        ride.cruise = assisted && nominal > 0 ? (PACE_SPEED[pace] / 3.6) * Math.min(1, this.manual.cap / nominal) * snowBikeEffects(this.snowBike).speed : 0;
         ride.step(DT);
-        if (!this.watching && work) this.stamina.update(ride.watts, DT);
+        if (!this.watching && work) this.stamina.update(ride.watts * snowBikeEffects(this.snowBike).legs, DT);
         this.acc -= DT;
         n++;
       }
