@@ -1,7 +1,7 @@
-// 初期の島の中心の町（scripts/island/town.ts。島の草案 4 章・9 章 I-a、15 章の縁の不揃い）の決め事を確かめる。
+// 初期の島の中心の町（scripts/island/town.ts。島の草案 4 章・9 章 I-a、15.19 の縁の不揃い、15.21・15.22 の外ほど少ない道と建物、縁の角の曲がった道）の決め事を確かめる。
 
 import { describe, expect, it } from "vitest";
-import { blockName, buildTown, HALF, insideQuad, PITCH, WALK, WARP } from "../scripts/island/town.ts";
+import { blockName, buildTown, CORE, EDGE_CURVES, HALF, insideQuad, PITCH, SPARSE, WALK } from "../scripts/island/town.ts";
 import { parseAddressName } from "../src/shared/world/address.ts";
 
 describe("島の中心の町", () => {
@@ -20,18 +20,72 @@ describe("島の中心の町", () => {
     for (const n of names) expect(parseAddressName(n)).not.toBeNull();
   });
 
-  it("縁の不揃い: 中心（北5条〜南5条・西5〜東5丁目）は全部残し、除くのは縁の 3 列まで。区画は中心から 1 つにつながる", () => {
-    const core = WARP.core / PITCH;
-    for (const b of town.blocks) {
-      const r = Math.max(Math.abs(b.i + 0.5), Math.abs(b.j + 0.5));
-      if (r < core) expect(b.gone).toBe(false);
-      if (r < HALF - 3) expect(b.gone).toBe(false);
+  it("中心（北5条〜南5条・西5〜東5丁目）は 125m の区画のまま全部残し、除くのは縁の 3 列まで。道は直角", () => {
+    const core = CORE / PITCH;
+    for (const b of kept) {
+      // 区画の角は直角（長方形）
+      expect(b.quad[0][1]).toBe(b.quad[1][1]);
+      expect(b.quad[1][0]).toBe(b.quad[2][0]);
     }
-    expect(kept.length).toBeLessThan((2 * HALF) ** 2);
-    expect(kept.length).toBeGreaterThan((2 * HALF) ** 2 * 0.8);
+    for (let j = -HALF; j < HALF; j++)
+      for (let i = -HALF; i < HALF; i++) {
+        const r = Math.max(Math.abs(i + 0.5), Math.abs(j + 0.5));
+        const has = kept.some((b) => i >= b.i0 && i < b.i0 + b.span && j >= b.j0 && j < b.j0 + b.span);
+        if (r < core) expect(kept.some((b) => b.i === i && b.j === j && b.span === 1)).toBe(true);
+        if (r < HALF - 3) expect(has).toBe(true);
+      }
+    for (const n of town.roads.nodes) {
+      expect(Math.abs(n.x % PITCH)).toBe(0);
+      expect(Math.abs(n.z % PITCH)).toBe(0);
+    }
   });
 
-  it("建物は敷地の中、敷地は区画（路面の端から歩道の幅より外）の中。区画の角は 70° より開く", () => {
+  it("外側の 2×2 の組は 1 つの区画（中は畑）。基準線に面した組はまとめない", () => {
+    const big = kept.filter((b) => b.span === 2);
+    expect(big.length).toBeGreaterThan(8);
+    for (const b of big) {
+      const near = (a: number) => Math.min(Math.abs(a * PITCH), Math.abs((a + 2) * PITCH));
+      expect(Math.max(near(b.i0), near(b.j0))).toBeGreaterThanOrEqual(SPARSE.merge);
+      for (const v of [b.i0, b.i0 + 1, b.j0, b.j0 + 1]) expect(v === -1 || v === 0).toBe(false);
+    }
+    // まとめた組の中に道の点は無い
+    for (const b of big) expect(town.roads.nodes.some((n) => n.x === (b.i0 + 1) * PITCH && n.z === (b.j0 + 1) * PITCH)).toBe(false);
+    // 中は畑（縁の角の曲がった道で削った区画は畑が無いことがある）
+    expect(town.fields.length).toBeGreaterThan(0);
+    expect(town.fields.length).toBeLessThanOrEqual(big.length);
+  });
+
+  it("縁の角の曲がった道: 両端は碁盤の道の点、その間の碁盤の道は無い", () => {
+    expect(town.curves.length).toBe(EDGE_CURVES.length);
+    const node = (x: number, z: number) => town.roads.nodes.some((n) => n.x === x && n.z === z);
+    EDGE_CURVES.forEach(({ path }, ci) => {
+      const c = town.curves[ci];
+      expect(c[0]).toEqual([path[0][0] * PITCH, path[0][1] * PITCH]);
+      expect(c[c.length - 1]).toEqual([path[path.length - 1][0] * PITCH, path[path.length - 1][1] * PITCH]);
+      expect(node(c[0][0], c[0][1])).toBe(true);
+      expect(node(c[c.length - 1][0], c[c.length - 1][1])).toBe(true);
+      // 階段の角（中の点）には道の点が無い
+      for (const [k, m] of path.slice(1, -1)) expect(node(k * PITCH, m * PITCH)).toBe(false);
+    });
+  });
+
+  it("外ほど建物が少ない（中心の 1 区画あたりの建物の数 > 外の 125m 区画 1 つ分あたり）", () => {
+    const count = (pred: (r: number) => boolean) => {
+      let n = 0;
+      let cells = 0;
+      for (const b of kept) {
+        const r = Math.max(Math.abs((b.i0 + b.span / 2) * PITCH), Math.abs((b.j0 + b.span / 2) * PITCH));
+        if (!pred(r) || b.zone !== "residential") continue;
+        cells += b.span * b.span;
+        const bi = town.blocks.indexOf(b);
+        n += town.buildings.filter((x) => town.lots[Number(x.id.slice(1))].block === bi).length;
+      }
+      return n / cells;
+    };
+    expect(count((r) => r < CORE)).toBeGreaterThan(count((r) => r >= SPARSE.merge) * 1.5);
+  });
+
+  it("建物は敷地の中、敷地は区画（路面の端から歩道の幅より外）の中", () => {
     for (const b of town.buildings) {
       const lot = town.lots[Number(b.id.slice(1))];
       const block = town.blocks[lot.block];
@@ -39,20 +93,8 @@ describe("島の中心の町", () => {
       for (let k = 0; k < b.ring.length; k += 2) expect(insideQuad(lot.poly, [b.ring[k], b.ring[k + 1]], 1e-6)).toBe(true);
       for (const p of lot.poly) expect(insideQuad(block.quad, p, 1e-6)).toBe(true);
     }
-    for (const b of kept) {
-      const q = b.quad;
-      for (let i = 0; i < 4; i++) {
-        const a = q[(i + 3) % 4], c = q[i], d = q[(i + 1) % 4];
-        const cos = ((a[0] - c[0]) * (d[0] - c[0]) + (a[1] - c[1]) * (d[1] - c[1])) / Math.hypot(a[0] - c[0], a[1] - c[1]) / Math.hypot(d[0] - c[0], d[1] - c[1]);
-        expect(Math.abs(cos)).toBeLessThan(0.342);
-      }
-    }
-    // 中心の碁盤（ゆがみ無し）では、区画の境は道の中心線から 路面の半幅 + WALK 以上
-    for (const b of kept.filter((b) => Math.max(Math.abs(b.i + 0.5), Math.abs(b.j + 0.5)) < WARP.core / PITCH)) {
-      const lineX = Math.round(b.rect.x0 / PITCH) * PITCH;
-      expect(b.rect.x0 - lineX).toBeGreaterThanOrEqual(3 + WALK - 1e-6);
-      expect(b.quad[0][0]).toBeCloseTo(b.rect.x0, 6);
-    }
+    // 区画の境は道の中心線から 路面の半幅 + WALK 以上
+    for (const b of kept) expect(b.rect.x0 - b.i0 * PITCH).toBeGreaterThanOrEqual(3 + WALK - 1e-6);
   });
 
   it("同じ種なら同じ町", () => {

@@ -4,7 +4,7 @@
     "center": {
       "pos": {
         "x": 3,
-        "y": 10.1,
+        "y": 10,
         "z": 60
       },
       "roadGaps": {
@@ -23,9 +23,9 @@
           "sign": 81,
           "light": 53,
           "pole": 16,
-          "tree": 145,
-          "standSign": 32,
-          "vending": 16
+          "tree": 128,
+          "standSign": 19,
+          "vending": 15
         },
         "pairs": 0,
         "byPair": {},
@@ -38,7 +38,7 @@
         "worst": []
       },
       "walkers": {
-        "n": 103,
+        "n": 102,
         "off12": 0,
         "floating": 0,
         "sunk": 0,
@@ -49,12 +49,12 @@
     },
     "arcade": {
       "pos": {
-        "x": 747,
+        "x": 752,
         "y": 10,
-        "z": 65
+        "z": 60
       },
       "roadGaps": {
-        "samples": 5296,
+        "samples": 5173,
         "points": 0,
         "clusters": []
       },
@@ -66,11 +66,11 @@
       "overlaps": {
         "items": {
           "addr": 8,
-          "sign": 87,
-          "light": 54,
-          "tree": 165,
-          "pole": 45,
-          "standSign": 23,
+          "sign": 82,
+          "light": 60,
+          "pole": 49,
+          "tree": 62,
+          "standSign": 8,
           "vending": 8
         },
         "pairs": 0,
@@ -78,13 +78,13 @@
         "list": []
       },
       "buildings": {
-        "n": 427,
+        "n": 417,
         "floating03": 0,
         "floating1": 0,
         "worst": []
       },
       "walkers": {
-        "n": 57,
+        "n": 66,
         "off12": 0,
         "floating": 0,
         "sunk": 0,
@@ -95,12 +95,12 @@
     },
     "grid-sw": {
       "pos": {
-        "x": -749,
+        "x": -700,
         "y": 9.9,
-        "z": 698
+        "z": 748
       },
       "roadGaps": {
-        "samples": 5224,
+        "samples": 5167,
         "points": 0,
         "clusters": []
       },
@@ -112,65 +112,19 @@
       "overlaps": {
         "items": {
           "addr": 8,
-          "sign": 85,
-          "pole": 80,
-          "light": 54,
-          "tree": 128,
-          "standSign": 4,
-          "vending": 10
+          "sign": 82,
+          "pole": 78,
+          "light": 53,
+          "tree": 61,
+          "standSign": 1,
+          "vending": 14
         },
         "pairs": 0,
         "byPair": {},
         "list": []
       },
       "buildings": {
-        "n": 392,
-        "floating03": 0,
-        "floating1": 0,
-        "worst": []
-      },
-      "walkers": {
-        "n": 31,
-        "off12": 0,
-        "floating": 0,
-        "sunk": 0,
-        "worst": []
-      },
-      "shots": [],
-      "errors": []
-    },
-    "grid-ne": {
-      "pos": {
-        "x": 902,
-        "y": 14.5,
-        "z": -881
-      },
-      "roadGaps": {
-        "samples": 4939,
-        "points": 0,
-        "clusters": []
-      },
-      "streetGaps": {
-        "samples": 0,
-        "points": 0,
-        "clusters": []
-      },
-      "overlaps": {
-        "items": {
-          "addr": 8,
-          "sign": 88,
-          "pole": 73,
-          "light": 52,
-          "tree": 91,
-          "standSign": 3,
-          "vending": 15
-        },
-        "pairs": 0,
-        "byPair": {},
-        "list": []
-      },
-      "buildings": {
-        "n": 372,
+        "n": 387,
         "floating03": 0,
         "floating1": 0,
         "worst": []
@@ -185,14 +139,14 @@
       "shots": [],
       "errors": []
     },
-    "port": {
+    "grid-ne": {
       "pos": {
-        "x": -463,
-        "y": 2.5,
-        "z": 1756
+        "x": 873,
+        "y": 13.6,
+        "z": -901
       },
       "roadGaps": {
-        "samples": 1365,
+        "samples": 4077,
         "points": 0,
         "clusters": []
       },
@@ -203,23 +157,69 @@
       },
       "overlaps": {
         "items": {
-          "light": 2,
-          "tree": 5,
-          "sign": 14,
-          "pole": 19
+          "addr": 12,
+          "sign": 67,
+          "pole": 66,
+          "light": 53,
+          "tree": 74,
+          "vending": 10
         },
         "pairs": 0,
         "byPair": {},
         "list": []
       },
       "buildings": {
-        "n": 7,
+        "n": 275,
         "floating03": 0,
         "floating1": 0,
         "worst": []
       },
       "walkers": {
-        "n": 6,
+        "n": 21,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
+      },
+      "shots": [],
+      "errors": []
+    },
+    "port": {
+      "pos": {
+        "x": -541,
+        "y": 2.5,
+        "z": 1588
+      },
+      "roadGaps": {
+        "samples": 1557,
+        "points": 0,
+        "clusters": []
+      },
+      "streetGaps": {
+        "samples": 0,
+        "points": 0,
+        "clusters": []
+      },
+      "overlaps": {
+        "items": {
+          "sign": 18,
+          "pole": 20,
+          "light": 13,
+          "tree": 70,
+          "standSign": 1
+        },
+        "pairs": 0,
+        "byPair": {},
+        "list": []
+      },
+      "buildings": {
+        "n": 11,
+        "floating03": 0,
+        "floating1": 0,
+        "worst": []
+      },
+      "walkers": {
+        "n": 3,
         "off12": 0,
         "floating": 0,
         "sunk": 0,
@@ -230,12 +230,12 @@
     },
     "hill": {
       "pos": {
-        "x": -1652,
-        "y": 42.9,
-        "z": -752
+        "x": -1547,
+        "y": 43.4,
+        "z": -819
       },
       "roadGaps": {
-        "samples": 821,
+        "samples": 911,
         "points": 0,
         "clusters": []
       },
@@ -246,20 +246,21 @@
       },
       "overlaps": {
         "items": {
-          "pole": 16
+          "sign": 3,
+          "yabane": 20
         },
         "pairs": 0,
         "byPair": {},
         "list": []
       },
       "buildings": {
-        "n": 42,
+        "n": 8,
         "floating03": 0,
         "floating1": 0,
         "worst": []
       },
       "walkers": {
-        "n": 2,
+        "n": 1,
         "off12": 0,
         "floating": 0,
         "sunk": 0,
@@ -270,12 +271,12 @@
     },
     "cape": {
       "pos": {
-        "x": 2338,
-        "y": 24.2,
-        "z": -191
+        "x": 2141,
+        "y": 24.5,
+        "z": -177
       },
       "roadGaps": {
-        "samples": 1208,
+        "samples": 884,
         "points": 0,
         "clusters": []
       },
@@ -286,16 +287,18 @@
       },
       "overlaps": {
         "items": {
-          "addr": 2,
-          "pole": 19,
-          "sign": 16
+          "addr": 3,
+          "yabane": 19,
+          "pole": 11,
+          "sign": 3,
+          "vending": 1
         },
         "pairs": 0,
         "byPair": {},
         "list": []
       },
       "buildings": {
-        "n": 54,
+        "n": 7,
         "floating03": 0,
         "floating1": 0,
         "worst": []
@@ -312,119 +315,47 @@
     },
     "shrine": {
       "pos": {
-        "x": 152,
-        "y": 64.3,
-        "z": -1482
+        "x": 163,
+        "y": 55.3,
+        "z": -1436
       },
       "roadGaps": {
-        "samples": 759,
-        "points": 0,
-        "clusters": []
-      },
-      "streetGaps": {
-        "samples": 0,
-        "points": 0,
-        "clusters": []
-      },
-      "overlaps": {
-        "items": {},
-        "pairs": 0,
-        "byPair": {},
-        "list": []
-      },
-      "buildings": {
-        "n": 6,
-        "floating03": 0,
-        "floating1": 0,
-        "worst": []
-      },
-      "walkers": {
-        "n": 2,
-        "off12": 0,
-        "floating": 0,
-        "sunk": 0,
-        "worst": []
-      },
-      "shots": [],
-      "errors": []
-    },
-    "nagisa": {
-      "pos": {
-        "x": -1945,
-        "y": 1.5,
-        "z": 1636
-      },
-      "roadGaps": {
-        "samples": 1544,
-        "points": 0,
-        "clusters": []
-      },
-      "streetGaps": {
-        "samples": 0,
-        "points": 0,
-        "clusters": []
-      },
-      "overlaps": {
-        "items": {
-          "addr": 2,
-          "sign": 8,
-          "pole": 12,
-          "vending": 1
-        },
-        "pairs": 0,
-        "byPair": {},
-        "list": []
-      },
-      "buildings": {
-        "n": 43,
-        "floating03": 0,
-        "floating1": 0,
-        "worst": []
-      },
-      "walkers": {
-        "n": 4,
-        "off12": 0,
-        "floating": 0,
-        "sunk": 0,
-        "worst": []
-      },
-      "shots": [],
-      "errors": []
-    },
-    "edge-se": {
-      "pos": {
-        "x": 1012,
-        "y": 9.6,
-        "z": 998
-      },
-      "roadGaps": {
-        "samples": 3810,
+        "samples": 1263,
         "points": 6,
         "clusters": [
           {
-            "road": "h397_14",
-            "x": 1148.5,
-            "z": 903.7,
-            "y": 9.62,
+            "road": "h202_0",
+            "x": 127.4,
+            "z": -1249,
+            "y": 41.64,
             "off": 2.4,
-            "near": null,
-            "n": 3
-          },
-          {
-            "road": "h456_0",
-            "x": 1143.1,
-            "z": 911.2,
-            "y": 9.62,
-            "off": -2.6,
             "near": null,
             "n": 2
           },
           {
-            "road": "h456_0",
-            "x": 1141.1,
-            "z": 911,
-            "y": 9.62,
-            "off": -2.6,
+            "road": "h387_3",
+            "x": 120,
+            "z": -1252.7,
+            "y": 41.68,
+            "off": 2.6,
+            "near": null,
+            "n": 2
+          },
+          {
+            "road": "h202_0",
+            "x": 127.4,
+            "z": -1245,
+            "y": 41.45,
+            "off": 2.4,
+            "near": null,
+            "n": 1
+          },
+          {
+            "road": "h387_3",
+            "x": 124,
+            "z": -1252.7,
+            "y": 41.68,
+            "off": 2.6,
             "near": null,
             "n": 1
           }
@@ -437,46 +368,45 @@
       },
       "overlaps": {
         "items": {
-          "addr": 12,
-          "sign": 52,
-          "pole": 60,
-          "light": 24,
-          "tree": 132,
-          "standSign": 1,
-          "vending": 7
+          "sign": 4,
+          "yabane": 8,
+          "pole": 9,
+          "light": 4,
+          "tree": 11,
+          "standSign": 1
         },
         "pairs": 0,
         "byPair": {},
         "list": []
       },
       "buildings": {
-        "n": 229,
+        "n": 24,
         "floating03": 0,
         "floating1": 0,
         "worst": []
       },
       "walkers": {
-        "n": 21,
+        "n": 0,
         "off12": 0,
         "floating": 0,
         "sunk": 0,
         "worst": []
       },
       "shots": [
-        "artifacts/island/field/edge-se-gap0.png",
-        "artifacts/island/field/edge-se-gap1.png",
-        "artifacts/island/field/edge-se-gap2.png"
+        "artifacts/island/field/shrine-gap0.png",
+        "artifacts/island/field/shrine-gap1.png",
+        "artifacts/island/field/shrine-gap2.png"
       ],
       "errors": []
     },
-    "edge-n": {
+    "nagisa": {
       "pos": {
-        "x": -286,
-        "y": 28.7,
-        "z": -1171
+        "x": -1789,
+        "y": 1.3,
+        "z": 1510
       },
       "roadGaps": {
-        "samples": 3759,
+        "samples": 1572,
         "points": 0,
         "clusters": []
       },
@@ -487,26 +417,115 @@
       },
       "overlaps": {
         "items": {
-          "addr": 8,
-          "tree": 91,
-          "sign": 67,
-          "pole": 53,
-          "light": 33,
-          "standSign": 2,
-          "vending": 12
+          "addr": 2,
+          "yabane": 4,
+          "pole": 10,
+          "sign": 6,
+          "vending": 2
         },
         "pairs": 0,
         "byPair": {},
         "list": []
       },
       "buildings": {
-        "n": 275,
+        "n": 25,
         "floating03": 0,
         "floating1": 0,
         "worst": []
       },
       "walkers": {
-        "n": 18,
+        "n": 1,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
+      },
+      "shots": [],
+      "errors": []
+    },
+    "edge-se": {
+      "pos": {
+        "x": 1050,
+        "y": 9.4,
+        "z": 996
+      },
+      "roadGaps": {
+        "samples": 2249,
+        "points": 0,
+        "clusters": []
+      },
+      "streetGaps": {
+        "samples": 0,
+        "points": 0,
+        "clusters": []
+      },
+      "overlaps": {
+        "items": {
+          "addr": 4,
+          "sign": 32,
+          "pole": 31,
+          "light": 7,
+          "tree": 78,
+          "vending": 4
+        },
+        "pairs": 0,
+        "byPair": {},
+        "list": []
+      },
+      "buildings": {
+        "n": 110,
+        "floating03": 0,
+        "floating1": 0,
+        "worst": []
+      },
+      "walkers": {
+        "n": 6,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
+      },
+      "shots": [],
+      "errors": []
+    },
+    "edge-n": {
+      "pos": {
+        "x": -252,
+        "y": 27.3,
+        "z": -1181
+      },
+      "roadGaps": {
+        "samples": 3112,
+        "points": 0,
+        "clusters": []
+      },
+      "streetGaps": {
+        "samples": 0,
+        "points": 0,
+        "clusters": []
+      },
+      "overlaps": {
+        "items": {
+          "addr": 4,
+          "sign": 53,
+          "pole": 34,
+          "tree": 60,
+          "light": 35,
+          "standSign": 5,
+          "vending": 6
+        },
+        "pairs": 0,
+        "byPair": {},
+        "list": []
+      },
+      "buildings": {
+        "n": 191,
+        "floating03": 0,
+        "floating1": 0,
+        "worst": []
+      },
+      "walkers": {
+        "n": 9,
         "off12": 0,
         "floating": 0,
         "sunk": 0,

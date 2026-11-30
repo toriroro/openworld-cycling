@@ -16,7 +16,7 @@ export interface Road {
   /** 路面の半幅 */
   hw: number;
   /** 沿道の使い方 */
-  kind: "spoke" | "ring" | "hill" | "lookout" | "forest" | "port" | "cape" | "coast" | "coastlink";
+  kind: "spoke" | "ring" | "hill" | "lookout" | "forest" | "port" | "cape" | "coast" | "coastlink" | "edge";
 }
 
 export interface OutLot {
@@ -72,10 +72,10 @@ function meetRing(ring: P[], from: P, to: P): P | null {
 export function townOf(x: number, z: number): string {
   // 南西の砂浜の内側（島を回る道より海側）
   const th = (Math.atan2(z, x) * 180) / Math.PI;
-  if (th > BEACH.th0 && th < BEACH.th1 && Math.hypot(x, z) > 2290) return "なぎさ町";
+  if (th > BEACH.th0 && th < BEACH.th1 && Math.hypot(x, z) > 2100) return "なぎさ町";
   if (z > PORT.quay - 540 && x > PORT.x0 - 400 && x < PORT.x1 + 200) return "港町";
-  if (Math.hypot(x - HILL.x, z - HILL.z) < 600) return "緑ヶ丘";
-  if (x > 1800) return "岬町";
+  if (Math.hypot(x - HILL.x, z - HILL.z) < 520) return "緑ヶ丘";
+  if (x > 1650) return "岬町";
   if (z < -L) return "北山町";
   if (x > L) return "東町";
   if (x < -L) return "西町";
@@ -104,7 +104,20 @@ function polyDist(poly: P[], p: P): number {
   return best;
 }
 
-export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends">): Outskirts {
+/**
+ * 碁盤から外へ延びる道のうち引かない物（ユーザーの指定 2026-11-30、地図に × で。島の草案 15.22）: 向き（n・e・s・w）と線の番号。
+ * 北西の北へ延びる道、西の 2 本（北4条の線と中央通）、本町通の東・中央通の南
+ */
+const NO_SPOKE = new Set(["n-8", "w-4", "w0", "e0", "s0"]);
+/** 南東の曲がった道の端（東10丁目・南5条の角）から、島を回る道へ斜めに下りる道の向き（地図の赤線） */
+const SE_LINK = { from: [1250, 500] as P, dir: [370, 610] as P };
+/**
+ * 沿道の家のまとまり（ユーザーの指定 2026-11-30「郊外は沿道沿いに家が建ちすぎで不自然」）【初期値】: 道に沿って wave m ごとの揺らぎで、
+ * 家の集まる所（揺らぎが gather より上）と、まばらな所（家の出る割合に sparse を掛ける）を分ける
+ */
+const HAMLET = { wave: 320, gather: 0.5, sparse: 0.12 } as const;
+
+export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends" | "curves">): Outskirts {
   const u = (a: number, b = 0, c = 0) => hash(seed ^ 0x5bd1e995, a, b, c) / 4294967296;
   const roads: Road[] = [];
   const SUB: Tags = { highway: "tertiary", lanes: "2", maxspeed: "40" };
@@ -125,14 +138,19 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
     const main = k === 0;
     const tags = main ? { highway: "primary", lanes: "4", maxspeed: "50" } : SUB;
     const hw = main ? 6.5 : 3.25;
+    const add = (side: "n" | "e" | "s" | "w", dir: P, to: "ring" | "hill" = "ring") => {
+      if (!NO_SPOKE.has(`${side}${k}`)) spokes.push({ from: edgeAt(side, k), dir, tags, hw, to });
+    };
     // 北（中央通の北は森の林道にする）
-    if (k !== 0) spokes.push({ from: edgeAt("n", k), dir: [0, -1], tags, hw });
-    // 南（中央通の南は港）
-    spokes.push({ from: edgeAt("s", k), dir: [0, 1], tags, hw });
-    // 東（本町通の東は岬へ）
-    spokes.push({ from: edgeAt("e", k), dir: [1, 0], tags, hw });
+    if (k !== 0) add("n", [0, -1]);
+    add("s", [0, 1]);
+    add("e", [1, 0]);
     // 西（北8条の線は丘を回る道まで）
-    spokes.push({ from: edgeAt("w", k), dir: [-1, 0], tags, hw, to: k === -8 ? "hill" : "ring" });
+    add("w", [-1, 0], k === -8 ? "hill" : "ring");
+  }
+  {
+    const l = Math.hypot(SE_LINK.dir[0], SE_LINK.dir[1]);
+    spokes.push({ from: SE_LINK.from, dir: [SE_LINK.dir[0] / l, SE_LINK.dir[1] / l], tags: SUB, hw: 3.25 });
   }
   // 丘を回る道（展望台の丘の中腹、半径 300m で高さがそろう）
   const loop: P[] = [...Array(40).keys()].map((i): P => [Math.round((HILL.x + HILL_LOOP * Math.cos((i / 40) * Math.PI * 2)) * 10) / 10, Math.round((HILL.z + HILL_LOOP * Math.sin((i / 40) * Math.PI * 2)) * 10) / 10]);
@@ -158,7 +176,24 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
     pts.push(end);
     spokeLines.push({ pts, tags: s.tags, hw: s.hw, kind: "spoke" });
   }
+  // 外へ延びる道どうしが交わる所（南東の斜めの道と東へ延びる道）に、両方へ同じ点を入れる（交わる点が無いと変換が別々の道にする）
+  for (let a = 0; a < spokeLines.length; a++)
+    for (let b = a + 1; b < spokeLines.length; b++) {
+      const A = spokeLines[a].pts, B = spokeLines[b].pts;
+      for (let i = 1; i + 2 < A.length; i++)
+        for (let j = 1; j + 2 < B.length; j++) {
+          const c = cross(A[i], A[i + 1], B[j], B[j + 1]);
+          if (!c) continue;
+          const p: P = [Math.round(c.p[0] * 10) / 10, Math.round(c.p[1] * 10) / 10];
+          A.splice(i + 1, 0, p);
+          B.splice(j + 1, 0, p);
+          i++;
+          break;
+        }
+    }
   roads.push(...spokeLines);
+  // 縁の角の曲がった道（town.ts の EDGE_CURVES）。住宅街の道
+  for (const c of town.curves) roads.push({ pts: c, tags: STREET, hw: 3, kind: "edge" });
   // 丘を回る道から島を回る道へ（西）と、展望台への道（丘の頂へ。東の点から）
   {
     const w = meetRing(loop, [HILL.x - 10, HILL.z + 0.5], [HILL.x - 4000, HILL.z + 0.5]);
@@ -168,16 +203,16 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
   const lookoutFrom = meetRing(loop, [HILL.x + 0.5, HILL.z - 10], [HILL.x + 0.5, HILL.z - 4000])!;
   const lookout: P = [HILL.x + 0.5, HILL.z - 60];
   roads.push({ pts: [lookoutFrom, [HILL.x + 0.5, HILL.z - 160], lookout], tags: STREET, hw: 3, kind: "lookout" });
-  // 森の林道: 中央通の北の端から折り返して神社へ
-  const shrine: P = [180, -1500];
+  // 森の林道: 中央通の北の端から緩く曲がって神社へ（折り返すと、町の縁に近い所で歩道が切れた。15.21）
+  const shrine: P = [180, -1480];
   const forestFrom = edgeAt("n", 0);
-  roads.push({ pts: [forestFrom, [forestFrom[0] + 230, Math.min(-1340, forestFrom[1] - 90)], [40, -1420], [shrine[0], shrine[1]]], tags: TRACK, hw: 1.75, kind: "forest" });
+  roads.push({ pts: [forestFrom, [forestFrom[0] + 90, Math.min(-1330, forestFrom[1] - 80)], [150, -1410], [shrine[0], shrine[1]]], tags: TRACK, hw: 1.75, kind: "forest" });
   // 港: 浜町の工場の道（東西）
   // 東の端は南へ延びる道（x = −500 から出て曲がる）と交わる所で切る（下）。交わるように少し長く作る
-  const factoryZ = PORT.quay - 460;
+  const factoryZ = PORT.quay - 400;
   roads.push({ pts: [[-1350, factoryZ], [-1000, factoryZ], [-380, factoryZ]], tags: SUB, hw: 3.25, kind: "port" });
   // 岬の灯台への道: 岬の付け根で島を回る道から東へ。灯台は岸の 150m ほど手前
-  const capeStart = meetRing(ring, [1600, -150], [6000, -150])!;
+  const capeStart = meetRing(ring, [1500, -150], [6000, -150])!;
   let tip = capeStart[0];
   while (landValue(tip + 10, -150, seed) < 1) tip += 10;
   const lighthouse: P = [Math.round(tip - 150), -150];
@@ -301,17 +336,29 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
     if (town === "港町") return { p: 0.95, f: [32, 52] as P, d: [34, 42] as P, use: (v: number) => (v < 0.75 ? "warehouse" : "factory") as OutLot["use"] };
     if (r.kind === "forest" || r.kind === "lookout") return null;
     // 海沿いの道: 家が並ぶ（海側は砂浜なので置かない。下の side の判定）。つなぎの道も家
-    if (r.kind === "coast") return { p: 0.9, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.9 ? "house" : "shop") as OutLot["use"] };
-    if (r.kind === "coastlink") return { p: 0.75, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.92 ? "house" : "shop") as OutLot["use"] };
-    if (r.kind === "cape" || town === "岬町") return { p: 0.75, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.92 ? "house" : "shop") as OutLot["use"] };
-    if (town === "緑ヶ丘") return { p: 0.8, f: [12, 16] as P, d: [20, 24] as P, use: (v: number) => (v < 0.95 ? "house" : "shop") as OutLot["use"] };
+    // 家の出る割合は 2026-11-30 に下げた（郊外の沿道に家が建ちすぎ。島の草案 15.22）。さらに HAMLET で集まる所とまばらな所に分ける
+    if (r.kind === "coast") return { p: 0.7, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.9 ? "house" : "shop") as OutLot["use"] };
+    if (r.kind === "coastlink") return { p: 0.45, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.92 ? "house" : "shop") as OutLot["use"] };
+    if (r.kind === "cape" || town === "岬町") return { p: 0.45, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.92 ? "house" : "shop") as OutLot["use"] };
+    if (town === "緑ヶ丘") return { p: 0.5, f: [12, 16] as P, d: [20, 24] as P, use: (v: number) => (v < 0.95 ? "house" : "shop") as OutLot["use"] };
     // 島を回る道は碁盤に近い所だけ家が並ぶ（離れた所は家を置かない。まばらな家で歩道が切れ切れにならないように）
-    if (r.kind === "ring") return nearGrid < 700 ? { p: 0.55, f: [12, 16] as P, d: [20, 24] as P, use: (v: number) => (v < 0.85 ? "house" : "shop") as OutLot["use"] } : null;
-    // 碁盤から外へ延びる道: 碁盤に近いほど家が多い
-    const p = nearGrid < 450 ? 0.9 : nearGrid < 900 ? 0.6 : 0.3;
+    if (r.kind === "ring") return nearGrid < 700 ? { p: 0.35, f: [12, 16] as P, d: [20, 24] as P, use: (v: number) => (v < 0.85 ? "house" : "shop") as OutLot["use"] } : null;
+    // 碁盤から外へ延びる道・縁の曲がった道: 碁盤に近いほど家が多い
+    const p = nearGrid < 450 ? 0.55 : nearGrid < 900 ? 0.3 : 0.12;
     return { p, f: [11, 15] as P, d: [20, 24] as P, use: (v: number) => (v < 0.88 ? "house" : "shop") as OutLot["use"] };
   };
 
+  /** 道のり s の所の家の集まり具合の倍率（1 か HAMLET.sparse。道ごとに滑らかな揺らぎ。三角関数を使わない） */
+  const hamlet = (rs: number, s: number) => {
+    const x = s / HAMLET.wave;
+    const i = Math.floor(x);
+    const t = x - i;
+    const v = (n: number) => u(rs, n, 977);
+    const w = v(i) + (v(i + 1) - v(i)) * t * t * (3 - 2 * t);
+    return w > HAMLET.gather ? 1 : HAMLET.sparse;
+  };
+  /** 揺らぎを掛けない道（港の倉庫・工場は並べる） */
+  const town0 = (r: Road) => r.kind === "port";
   let salt = 0;
   for (const r of roads) {
     salt++;
@@ -335,7 +382,7 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
         const b = at(Math.min(total, s + f));
         k++;
         s += f;
-        if (!pr || u(salt, side, k * 3 + 1) > pr.p) continue;
+        if (!pr || u(salt, side, k * 3 + 1) > pr.p * (town0(r) ? 1 : hamlet(salt, s))) continue;
         const tx = (b[0] - a[0]) / (len(a, b) || 1), tz = (b[1] - a[1]) / (len(a, b) || 1);
         // 外向きの法線（進む向きの右が side = 1）
         const nx = -tz * side, nz = tx * side;

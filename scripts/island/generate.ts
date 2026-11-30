@@ -94,18 +94,18 @@ export function generateIsland(seed = ISLAND_SEED): IslandSource {
   };
   const circle = (cx: number, cz: number, r: number, n = 40): [number, number][] => [...Array(n).keys()].map((i) => [cx + r * Math.cos((i / n) * Math.PI * 2), cz + r * Math.sin((i / n) * Math.PI * 2)]);
   ring(landuse, contour(0.97, seed, 160), { natural: "grassland" });
-  ring(landuse, circle(FOREST.x, FOREST.z, 660), { natural: "wood" });
+  ring(landuse, circle(FOREST.x, FOREST.z, 600), { natural: "wood" });
   // 丘の北西の斜面だけ（頂の展望台に木を生やさない）
-  ring(landuse, circle(HILL.x - 260, HILL.z - 200, 250), { natural: "wood" });
-  // 碁盤の市街地: ゆがめた外枠を 60m 外へ（中心から東西・南北の大きい方で測って広げる）
-  ring(
-    landuse,
-    town.outline.map(([x, z]): [number, number] => {
-      const k = (Math.max(Math.abs(x), Math.abs(z)) + 60) / Math.max(Math.abs(x), Math.abs(z));
-      return [x * k, z * k];
-    }),
-    { landuse: "residential" },
-  );
+  ring(landuse, circle(HILL.x - 230, HILL.z - 180, 220), { natural: "wood" });
+  // 碁盤の市街地（区画ごと、道の中心線まで）と、まとめた区画の中の畑（島の草案 15.21）
+  const box = (r: Rect): [number, number][] => [
+    [r.x0, r.z0],
+    [r.x1, r.z0],
+    [r.x1, r.z1],
+    [r.x0, r.z1],
+  ];
+  for (const r of town.urban) ring(landuse, box(r), { landuse: "residential" });
+  for (const r of town.fields) ring(landuse, box(r), { landuse: "farmland" });
   ring(
     landuse,
     [

@@ -22,23 +22,23 @@ const shots = [
   }),
   { name: "全体（南から）", start: { x: 40, z: -8 }, at: { x: 0, z: -300 }, cam: { e: { x: 200, y: 2600, z: 4600 }, t: { x: 0, y: 0, z: -200 }, fov: 50 } },
   { name: "中心（北東から）", start: { x: 40, z: -8 }, at: { x: 0, z: 0 }, cam: { e: { x: 700, y: 420, z: -900 }, t: { x: 0, y: 0, z: 0 }, fov: 50 } },
-  { name: "港（北から）", start: { x: 0, z: 1895 }, at: { x: -500, z: 1800 }, cam: { e: { x: -350, y: 220, z: 1400 }, t: { x: -450, y: 0, z: 1850 }, fov: 55 } },
+  { name: "港（北から）", start: { x: 0, z: 1740 }, at: { x: -500, z: 1650 }, cam: { e: { x: -350, y: 220, z: 1250 }, t: { x: -450, y: 0, z: 1700 }, fov: 55 } },
   // 森の山（島の草案 15.6・15.7）。rel: 目と注視点の高さを、その点の地面からの高さで書く
-  { name: "森の山（町の北の端から）", start: { x: 0, z: -1100 }, at: { x: 0, z: -1100 }, cam: { rel: true, e: { x: 0, y: 14, z: -1000 }, t: { x: 200, y: 25, z: -1880 }, fov: 55 } },
-  { name: "森の林道（目の高さ）", start: { x: 40, z: -1420 }, at: { x: 40, z: -1420 }, cam: { rel: true, e: { x: 30, y: 1.7, z: -1370 }, t: { x: 180, y: 4, z: -1500 }, fov: 60 } },
-  { name: "森の山（東の肩から）", start: { x: 800, z: -1800 }, at: { x: 800, z: -1800 }, cam: { rel: true, e: { x: 1050, y: 30, z: -1600 }, t: { x: 200, y: 20, z: -1880 }, fov: 55 } },
+  { name: "森の山（町の北の端から）", start: { x: 0, z: -1100 }, at: { x: 0, z: -1100 }, cam: { rel: true, e: { x: 0, y: 14, z: -1000 }, t: { x: 200, y: 25, z: -1760 }, fov: 55 } },
+  { name: "森の林道（目の高さ）", start: { x: 150, z: -1410 }, at: { x: 150, z: -1410 }, cam: { rel: true, e: { x: 110, y: 1.7, z: -1350 }, t: { x: 180, y: 4, z: -1480 }, fov: 60 } },
+  { name: "森の山（東の肩から）", start: { x: 800, z: -1800 }, at: { x: 800, z: -1800 }, cam: { rel: true, e: { x: 1050, y: 30, z: -1600 }, t: { x: 200, y: 20, z: -1760 }, fov: 55 } },
   // 海の家とボート（島の草案 15.12）。目は海側の斜め上から
-  { name: "なぎさ町の海の家", start: { x: -1970, z: 1650 }, at: hut, cam: { rel: true, e: { x: hut.x + hut.fx * 22 + hut.fz * 10, y: 7, z: hut.z + hut.fz * 22 - hut.fx * 10 }, t: { x: hut.x, y: 1.5, z: hut.z }, fov: 55 } },
-  { name: "なぎさ町のボート", start: { x: -1970, z: 1650 }, at: poolAt, cam: { rel: true, e: { x: poolAt.x + 20, y: 6, z: poolAt.z + 22 }, t: { x: poolAt.x, y: 0.5, z: poolAt.z }, fov: 55 } },
-  { name: "なぎさ町の砂浜（目の高さ）", start: { x: -1970, z: 1650 }, at: hut, cam: { rel: true, e: { x: hut.x + hut.fx * 30 - hut.fz * 40, y: 1.7, z: hut.z + hut.fz * 30 + hut.fx * 40 }, t: { x: hut.x, y: 2, z: hut.z }, fov: 60 } },
+  { name: "なぎさ町の海の家", start: { x: -1808, z: 1517 }, at: hut, cam: { rel: true, e: { x: hut.x + hut.fx * 22 + hut.fz * 10, y: 7, z: hut.z + hut.fz * 22 - hut.fx * 10 }, t: { x: hut.x, y: 1.5, z: hut.z }, fov: 55 } },
+  { name: "なぎさ町のボート", start: { x: -1808, z: 1517 }, at: poolAt, cam: { rel: true, e: { x: poolAt.x + 20, y: 6, z: poolAt.z + 22 }, t: { x: poolAt.x, y: 0.5, z: poolAt.z }, fov: 55 } },
+  { name: "なぎさ町の砂浜（目の高さ）", start: { x: -1808, z: 1517 }, at: hut, cam: { rel: true, e: { x: hut.x + hut.fx * 30 - hut.fz * 40, y: 1.7, z: hut.z + hut.fz * 30 + hut.fx * 40 }, t: { x: hut.x, y: 2, z: hut.z }, fov: 60 } },
   // 南西の砂浜となぎさ町（島の草案 15.11）
-  { name: "なぎさ町の砂浜（海から）", start: { x: -1970, z: 1650 }, at: { x: -1970, z: 1650 }, cam: { rel: true, e: { x: -2230, y: 30, z: 1910 }, t: { x: -1940, y: 0, z: 1610 }, fov: 55 } },
-  { name: "なぎさ町の海沿いの道（目の高さ）", start: { x: -1970, z: 1650 }, at: { x: -1970, z: 1650 }, cam: { rel: true, e: { x: -1963, y: 1.7, z: 1655 }, t: { x: -2018, y: 1.5, z: 1590 }, fov: 60 } },
-  { name: "なぎさ町の砂浜（波打ち際から）", start: { x: -1970, z: 1650 }, at: { x: -1970, z: 1650 }, cam: { rel: true, e: { x: -2045, y: 1.7, z: 1715 }, t: { x: -1925, y: 3, z: 1640 }, fov: 60 } },
-  // 碁盤の縁（2026-11-30 に不揃いにした所）: 南東の角の真上と、北東の縁を斜めに
-  { name: "碁盤の縁（南東の角、上から）", start: { x: 1050, z: 1000 }, at: { x: 1145, z: 907 }, cam: { rel: true, e: { x: 1145, y: 70, z: 908 }, t: { x: 1145, y: 0, z: 907 }, fov: 50 } },
+  { name: "なぎさ町の砂浜（海から）", start: { x: -1808, z: 1517 }, at: { x: -1808, z: 1517 }, cam: { rel: true, e: { x: -2068, y: 30, z: 1777 }, t: { x: -1778, y: 0, z: 1477 }, fov: 55 } },
+  { name: "なぎさ町の海沿いの道（目の高さ）", start: { x: -1808, z: 1517 }, at: { x: -1808, z: 1517 }, cam: { rel: true, e: { x: -1801, y: 1.7, z: 1522 }, t: { x: -1856, y: 1.5, z: 1457 }, fov: 60 } },
+  { name: "なぎさ町の砂浜（波打ち際から）", start: { x: -1808, z: 1517 }, at: { x: -1808, z: 1517 }, cam: { rel: true, e: { x: -1883, y: 1.7, z: 1582 }, t: { x: -1763, y: 3, z: 1507 }, fov: 60 } },
+  // 碁盤の外側（2026-11-30 に外ほど道と建物を少なくした所）: 南東の真上と、北東を斜めに
+  { name: "碁盤の外側（南東、上から）", start: { x: 1000, z: 1000 }, at: { x: 875, z: 875 }, cam: { rel: true, e: { x: 880, y: 520, z: 880 }, t: { x: 875, y: 0, z: 875 }, fov: 50 } },
   { name: "碁盤の縁（北東、斜め上から）", start: { x: 900, z: -900 }, at: { x: 900, z: -900 }, cam: { rel: true, e: { x: 1500, y: 260, z: -1500 }, t: { x: 850, y: 0, z: -850 }, fov: 50 } },
-  { name: "丘の住宅（東から）", start: { x: -1400, z: -1000 }, at: { x: -1650, z: -1000 }, cam: { e: { x: -1150, y: 200, z: -850 }, t: { x: -1650, y: 40, z: -1000 }, fov: 55 } },
+  { name: "丘の住宅（東から）", start: { x: -1370, z: -1000 }, at: { x: -1550, z: -1000 }, cam: { e: { x: -1050, y: 200, z: -850 }, t: { x: -1550, y: 40, z: -1000 }, fov: 55 } },
 ].filter((s) => !process.env.ONLY || s.name.includes(process.env.ONLY));
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });

@@ -18,45 +18,78 @@ export const ARCADE = { i0: 4, i1: 7 } as const;
 /** 路面の端から敷地の境まで (m)。歩道は込み具合で 2.4m か 3m（sidewalks.ts）。その外に 0.3m 余す */
 export const WALK = 3.3;
 
+/** 中心（東西・南北の大きい方で CORE m まで）は 125m の碁盤のまま（2026-11-30。島の草案 15.21） */
+export const CORE = 5 * PITCH;
 /**
- * 碁盤の外側のゆがみ（ユーザーの指定 2026-11-30「中心は碁盤でよいが、周囲は整然としすぎ」）【初期値】。
- * 中心から東西・南北の大きい方で CORE m までは碁盤のまま。その外は交わる点を滑らかな揺らぎでずらし（外へ行くほど大きく）、
- * 縁の区画は 0〜3 列除いて不揃いにする（角に近いほど深い。EDGE）。区画・敷地・建物は碁盤の形で決めてから、区画ごとにずれた四角へ写す。
+ * 外側ほど道と建物を少なくする（ユーザーの指定 2026-11-30「碁盤の目は直角のまま、外側に行くに従って道路と建物の密度を下げる」）【初期値】。
+ * - 中心から東西・南北の大きい方で merge m より外の 2×2 区画（偶数番目の線で区切った 250m 四方）は 1 つの区画にまとめ、間の住宅街の道を無くす。
+ *   基準線（中央通・本町通）に面した区画（店の並ぶ所）はまとめない。まとめた区画の中は畑にする。
+ * - 家の敷地のうち空き地・畑にする割合を、from m から縁へ向かって 0 → vacant に上げる。
+ * 2026-11-30 の 2 回目: 「中心部の道路と家の密度が下がったように見える。中心部は高く戻して」で merge 750 → 1000、空きの始まり 625 → 875（島の草案 15.22）
  */
-export const WARP = { core: 5 * PITCH, big: 60, bigWave: 1100, small: 14, smallWave: 400 } as const;
+export const SPARSE = { merge: 1000, from: 875, vacant: 0.45 } as const;
+/**
+ * 縁の階段の角を曲がった道にする所（ユーザーの指定 2026-11-30、地図に赤線で。島の草案 15.22）。碁盤の線の番号（k, m）で外枠の道をたどる。
+ * この区間の碁盤の道を消し、両端を結ぶ弧の道を引く。削った角の敷地には建てない
+ */
+export const EDGE_CURVES: { path: [number, number][]; bow: number }[] = [
+  // 北西: 西6丁目〜西4丁目の北10条・北9条の区画の北西の角を斜めに
+  {
+    path: [
+      [-6, -8],
+      [-6, -10],
+      [-4, -10],
+    ],
+    bow: 0.7,
+  },
+  // 北: 東3丁目の北の欠けから東5丁目までを斜めに
+  {
+    path: [
+      [2, -9],
+      [2, -10],
+      [4, -10],
+    ],
+    bow: 0.7,
+  },
+  // 南東: 東9・10丁目の南5・6条の区画の南東の角を斜めに
+  {
+    path: [
+      [8, 6],
+      [10, 6],
+      [10, 4],
+    ],
+    bow: 0.7,
+  },
+  // 南: 西6丁目〜西3丁目の南9・10条の区画の南西の角から、西2丁目の欠けまで。間の南北の道（西4丁目の線。港へ延びる）の端で 2 つに分ける
+  {
+    path: [
+      [-6, 8],
+      [-6, 10],
+      [-4, 10],
+    ],
+    bow: 0.6,
+  },
+  {
+    path: [
+      [-4, 10],
+      [-2, 10],
+      [-2, 9],
+    ],
+    bow: 0.6,
+  },
+];
 /** 縁の区画を除く列の数: 辺の真ん中 12 区画は notch の割合で 1 列、そこから角へ向かって深く（最大 max 列）【初期値】 */
 export const EDGE = { flat: 5.5, notch: 0.12, max: 3 } as const;
 
 type P2 = [number, number];
-const sstep = (t: number) => {
-  const c = Math.min(1, Math.max(0, t));
-  return c * c * (3 - 2 * c);
-};
-/** 格子の値の揺らぎ（-1〜1、滑らか。三角関数を使わない） */
-function noise(seed: number, x: number, z: number, salt: number): number {
-  const ix = Math.floor(x);
-  const iz = Math.floor(z);
-  const fx = x - ix;
-  const fz = z - iz;
-  const v = (a: number, b: number) => (hash(seed, a, b, salt) / 4294967296) * 2 - 1;
-  const sx = fx * fx * (3 - 2 * fx);
-  const sz = fz * fz * (3 - 2 * fz);
-  const top = v(ix, iz) + (v(ix + 1, iz) - v(ix, iz)) * sx;
-  const bot = v(ix, iz + 1) + (v(ix + 1, iz + 1) - v(ix, iz + 1)) * sx;
-  return top + (bot - top) * sz;
-}
 
-/** 碁盤の上の点 (x, z) のずれた位置 */
-export function warpAt(seed: number, x: number, z: number): P2 {
-  const L = HALF * PITCH;
-  const ax = Math.abs(x);
-  const az = Math.abs(z);
-  const w = sstep((Math.max(ax, az) - WARP.core) / (L - WARP.core));
-  if (w === 0) return [x, z];
-  const dx = WARP.big * noise(seed, x / WARP.bigWave, z / WARP.bigWave, 71) + WARP.small * noise(seed, x / WARP.smallWave, z / WARP.smallWave, 73);
-  const dz = WARP.big * noise(seed, x / WARP.bigWave, z / WARP.bigWave, 72) + WARP.small * noise(seed, x / WARP.smallWave, z / WARP.smallWave, 74);
-  return [x + w * dx, z + w * dz];
-}
+/** 長方形の角（北西・北東・南東・南西） */
+const corners = (r: Rect): P2[] => [
+  [r.x0, r.z0],
+  [r.x1, r.z0],
+  [r.x1, r.z1],
+  [r.x0, r.z1],
+];
 
 /** 四角 q（北西・北東・南東・南西の角）の上の点。u, v は 0〜1 */
 export function bilinear(q: P2[], u: number, v: number): P2 {
@@ -65,28 +98,29 @@ export function bilinear(q: P2[], u: number, v: number): P2 {
   return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v];
 }
 
-/** 2 本の線（点 p と向き d）の交わる点 */
-function meet(p: P2, d: P2, q: P2, e: P2): P2 {
-  const den = d[0] * e[1] - d[1] * e[0];
-  const t = ((q[0] - p[0]) * e[1] - (q[1] - p[1]) * e[0]) / den;
-  return [p[0] + d[0] * t, p[1] + d[1] * t];
-}
-
-/** 中心線の四角 c（北西・北東・南東・南西）の各辺を内へ off[北, 東, 南, 西] m ずらした四角 */
-function insetQuad(c: P2[], off: number[]): P2[] {
-  const lines = [0, 1, 2, 3].map((s) => {
-    const a = c[s];
-    const b = c[(s + 1) % 4];
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const d: P2 = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
-    // 角の順（北西 → 北東 → 南東 → 南西。x 東・z 南）では、内向きは (−dz, dx)
-    const n: P2 = [-d[1], d[0]];
-    return { p: [a[0] + n[0] * off[s], a[1] + n[1] * off[s]] as P2, d };
-  });
-  return [0, 1, 2, 3].map((k) => meet(lines[(k + 3) % 4].p, lines[(k + 3) % 4].d, lines[k].p, lines[k].d));
-}
-
 /** 凸四角形 q の中か（辺から tol m の外までは中に数える） */
+/** 点 p が閉じた折れ線 poly の中か */
+function inPoly(poly: P2[], p: P2): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], b = poly[j];
+    if (a[1] > p[1] !== b[1] > p[1] && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) inside = !inside;
+  }
+  return inside;
+}
+
+/** 点 p から折れ線 line までの距離 */
+function lineDist(line: P2[], p: P2): number {
+  let best = Infinity;
+  for (let i = 0; i + 1 < line.length; i++) {
+    const a = line[i], b = line[i + 1];
+    const dx = b[0] - a[0], dz = b[1] - a[1];
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1)));
+    best = Math.min(best, Math.hypot(a[0] + dx * t - p[0], a[1] + dz * t - p[1]));
+  }
+  return best;
+}
+
 export function insideQuad(q: P2[], p: P2, tol = 0): boolean {
   for (let i = 0; i < 4; i++) {
     const a = q[i];
@@ -118,21 +152,27 @@ export type Zone = "civic" | "arcade" | "commercial" | "residential";
 type Side = "n" | "s" | "w" | "e";
 
 export interface Block {
-  /** 区画の番号（x は i·PITCH〜(i+1)·PITCH、z は j·PITCH〜(j+1)·PITCH） */
+  /** 区画の番号（x は i·PITCH〜(i+1)·PITCH、z は j·PITCH〜(j+1)·PITCH）。まとめた区画は名前にした升 */
   i: number;
   j: number;
+  /** 升の数（1 か、まとめた区画は 2）と、北西の升 */
+  span: number;
+  i0: number;
+  j0: number;
+  /** 4 辺の道の種類 */
+  sides: Record<Side, LineKind>;
   /** 住所（「北3条西2丁目」） */
   name: string;
-  /** 敷地の境（路面の端から WALK 外）。碁盤のままの形（敷地を決める時に使う） */
+  /** 敷地の境（路面の端から WALK 外） */
   rect: Rect;
-  /** 敷地の境の、ゆがめた後の四角（北西・北東・南東・南西） */
+  /** rect の角（北西・北東・南東・南西） */
   quad: P2[];
   zone: Zone;
-  /** 縁を不揃いにするために除いた区画（敷地の乱数の並びを変えないよう、配列には残す。住所・建物・番地は無い） */
+  /** 縁を不揃いにするために除いた升と、まとめた区画の名前にしなかった升（敷地の乱数の並びを変えないよう、配列には残す。住所・建物・番地は無い） */
   gone: boolean;
 }
 
-export type LotUse = "house" | "shop" | "tenant" | "apartment" | "civic" | "store" | "parking" | "green" | "vacant";
+export type LotUse = "house" | "shop" | "tenant" | "apartment" | "civic" | "store" | "parking" | "green" | "vacant" | "field";
 
 export interface Lot {
   block: number;
@@ -144,7 +184,7 @@ export interface Lot {
   use: LotUse;
   /** 番地（区画の中で、中心にいちばん近い角から時計回り。I3 a）。0 は未定 */
   no: number;
-  /** ゆがめた後の敷地の角（北西・北東・南東・南西）。rect は碁盤のままの形 */
+  /** rect の角（北西・北東・南東・南西） */
   poly: P2[];
 }
 
@@ -157,11 +197,16 @@ export interface Town {
   addresses: { name: string; x: number; z: number }[];
   /** 喫茶店の点 */
   cafes: { x: number; z: number }[];
-  /** 町の外枠（いちばん外の道の中心線。碁盤のまま） */
+  /** 碁盤の範囲（いちばん外の線の中心線。除く前） */
   bounds: Rect;
-  /** ゆがめた後の外枠（いちばん外の道の中心線。時計回り、閉じない） */
+  /** 外枠（残した区画の外周の道の中心線。時計回り、閉じない） */
   outline: P2[];
-  /** 碁盤の線の端（ゆがめた後）。n[k] は南北の線 k 本目の北の端、e[m] は東西の線 m 本目の東の端… */
+  /** 市街地（道を含む）の長方形と、畑の長方形（土地利用。まとめた区画の中は畑） */
+  urban: Rect[];
+  fields: Rect[];
+  /** 縁の角の曲がった道（EDGE_CURVES。外の道として引く） */
+  curves: P2[][];
+  /** 碁盤の線の端。n[k] は南北の線 k 本目の北の端、e[m] は東西の線 m 本目の東の端… */
   ends: Record<"n" | "e" | "s" | "w", Map<number, P2>>;
 }
 
@@ -229,13 +274,87 @@ export function buildTown(seed: number): Town {
     }
     for (const key of [...keep]) if (!seen.has(key)) keep.delete(key);
   }
+  // ---- 外側の 2×2 の升をまとめる（偶数番目の線で区切る。基準線に面した升を含む組はまとめない）。まとめる組は 4 升とも残すか、4 升とも除く ----
+  const even = (v: number) => Math.floor(v / 2) * 2;
+  const merged = new Set<string>();
+  for (let j0 = -HALF; j0 < HALF; j0 += 2)
+    for (let i0 = -HALF; i0 < HALF; i0 += 2) {
+      // 組のいちばん中心寄りの所の、東西・南北の大きい方
+      const near = (a: number) => Math.min(Math.abs(a * PITCH), Math.abs((a + 2) * PITCH));
+      if (Math.max(near(i0), near(j0)) < SPARSE.merge) continue;
+      if ([i0, i0 + 1].some((i) => i === -1 || i === 0) || [j0, j0 + 1].some((j) => j === -1 || j === 0)) continue;
+      const cells = [
+        [i0, j0],
+        [i0 + 1, j0],
+        [i0, j0 + 1],
+        [i0 + 1, j0 + 1],
+      ];
+      const n = cells.filter(([i, j]) => kb(i, j)).length;
+      for (const [i, j] of cells) n >= 2 ? keep.add(`${i},${j}`) : keep.delete(`${i},${j}`);
+      if (n >= 2) merged.add(`${i0},${j0}`);
+    }
+  /** 升の属する組（まとめた組なら北西の升、ほかは自分） */
+  const tileOf = (i: number, j: number) => (merged.has(`${even(i)},${even(j)}`) ? `${even(i)},${even(j)}` : `${i},${j}`);
 
   // ---- 道: 南北の線 x = k·PITCH と東西の線 z = m·PITCH。残した区画に面する区間だけ。交わる所に点 ----
   const nodeId = (k: number, m: number) => 1 + (k + HALF) * (2 * HALF + 1) + (m + HALF);
-  /** 交わる点の位置（ゆがめて 0.1m に丸める） */
-  const at = (k: number, m: number): P2 => warpAt(seed, k * PITCH, m * PITCH).map((v) => Math.round(v * 10) / 10) as P2;
-  /** 区間: 南北の線 k の m〜m+1（ns）、東西の線 m の k〜k+1。残した区画に面していれば有る */
-  const segOn = (ns: boolean, line: number, s0: number) => (ns ? kb(line - 1, s0) || kb(line, s0) : kb(s0, line - 1) || kb(s0, line));
+  const at = (k: number, m: number): P2 => [k * PITCH, m * PITCH];
+  const segKey = (ns: boolean, line: number, s0: number) => `${ns ? "n" : "e"}${line},${s0}`;
+  /** 区間の両側の升 */
+  const cellsOf = (ns: boolean, line: number, s0: number): [number, number][] =>
+    ns
+      ? [
+          [line - 1, s0],
+          [line, s0],
+        ]
+      : [
+          [s0, line - 1],
+          [s0, line],
+        ];
+  // ---- 縁の角を曲がった道にする: 外枠の階段の区間を消し、角を削った道を引く ----
+  const cutSeg = new Set<string>();
+  const curves: P2[][] = [];
+  /** 使った曲がった道の EDGE_CURVES の番号（ほかの種の町では、外枠に合わない物を使わない） */
+  const curveOf: number[] = [];
+  EDGE_CURVES.forEach(({ path, bow }, ci) => {
+    const segs: string[] = [];
+    for (let q = 0; q + 1 < path.length; q++) {
+      const [a, b] = [path[q], path[q + 1]];
+      const ns = a[0] === b[0];
+      const line = ns ? a[0] : a[1];
+      const [lo, hi] = ns ? [Math.min(a[1], b[1]), Math.max(a[1], b[1])] : [Math.min(a[0], b[0]), Math.max(a[0], b[0])];
+      for (let s0 = lo; s0 < hi; s0++) {
+        // 外枠の区間（片側だけ残した区画）でなければ使わない（島の種 1128 では全部使う。tests/island-town.test.ts）
+        const [c1, c2] = cellsOf(ns, line, s0);
+        if (kb(c1[0], c1[1]) === kb(c2[0], c2[1])) return;
+        segs.push(segKey(ns, line, s0));
+      }
+    }
+    for (const k of segs) cutSeg.add(k);
+    curveOf.push(ci);
+    // 両端を結ぶ弧（2 次のベジェ）。制御点は、両端の中点から階段の角（中の点の平均）へ bow 倍（0 で真っ直ぐ、1 で角の平均）
+    const w = path.map(([k, m]): P2 => [k * PITCH, m * PITCH]);
+    const [p0, p2] = [w[0], w[w.length - 1]];
+    const mid: P2 = [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2];
+    const inner = w.slice(1, -1);
+    const avg: P2 = [inner.reduce((a, p) => a + p[0], 0) / inner.length, inner.reduce((a, p) => a + p[1], 0) / inner.length];
+    const c: P2 = [mid[0] + (avg[0] - mid[0]) * bow, mid[1] + (avg[1] - mid[1]) * bow];
+    const n = Math.max(8, Math.ceil(Math.hypot(p2[0] - p0[0], p2[1] - p0[1]) / 15));
+    curves.push(
+      [...Array(n + 1).keys()].map((q): P2 => {
+        const t = q / n;
+        const x = (1 - t) * (1 - t) * p0[0] + 2 * t * (1 - t) * c[0] + t * t * p2[0];
+        const z = (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * c[1] + t * t * p2[1];
+        return [Math.round(x * 10) / 10, Math.round(z * 10) / 10];
+      }),
+    );
+  });
+  /** 区間: 南北の線 k の m〜m+1（ns）、東西の線 m の k〜k+1。残した区画に面していれば有る。まとめた区画の中と、曲がった道にした所は無い */
+  const segOn = (ns: boolean, line: number, s0: number) => {
+    if (cutSeg.has(segKey(ns, line, s0))) return false;
+    const [c1, c2] = cellsOf(ns, line, s0);
+    return (kb(c1[0], c1[1]) || kb(c2[0], c2[1])) && tileOf(c1[0], c1[1]) !== tileOf(c2[0], c2[1]);
+  };
   /** 区間ごとの道の種類（線の種類。下で縁の角の所だけ替える） */
   const kindOver = new Map<string, LineKind>();
   const segKind = (ns: boolean, line: number, s0: number): LineKind => kindOver.get(`${ns ? "n" : "e"}${line},${s0}`) ?? lineKind(line, ns);
@@ -301,38 +420,72 @@ export function buildTown(seed: number): Town {
       nodes.push({ id: nodeId(k, m), x, z });
     }
 
-  // ---- 区画（除いた区画も、乱数の並びを保つために配列には入れる） ----
+  // ---- 区画 ----
+  // 乱数の並び（敷地の番号）を中心の町で前と同じにするため、まず 400 升を今までの決め方（線の種類だけ）で並べる。
+  // 除いた升・まとめた組の升・縁の角で道の種類を替えた升は、その升を gone にし、本当の形の区画を後ろに足す
+  const RANK: Record<LineKind, number> = { street: 0, sub: 1, main: 2 };
+  /** 辺の道の種類（まとめた組の辺は 2 区間。広い方） */
+  const sideOf = (ns: boolean, line: number, s0: number, n: number): LineKind => {
+    let best: LineKind = "street";
+    for (let q = 0; q < n; q++) {
+      const k = segKind(ns, line, s0 + q);
+      if (RANK[k] > RANK[best]) best = k;
+    }
+    return best;
+  };
+  const zoneOf = (i: number, j: number): Zone => {
+    // 基準線に面した区画と中心の周りは店とビル。北1条西1丁目は旧役場（名所）の区画。本町通の東 5〜8 丁目は商店街
+    const central = Math.abs(i + 0.5) <= 2.5 && Math.abs(j + 0.5) <= 2.5;
+    return i === -1 && j === -1
+      ? "civic"
+      : (j === -1 || j === 0) && i >= ARCADE.i0 && i <= ARCADE.i1
+        ? "arcade"
+        : i === -1 || i === 0 || j === -1 || j === 0 || central
+          ? "commercial"
+          : "residential";
+  };
+  const makeBlock = (i: number, j: number, i0: number, j0: number, span: number, sides: Record<Side, LineKind>, gone: boolean): Block => {
+    const rect = {
+      x0: i0 * PITCH + HALF_WIDTH[sides.w] + WALK,
+      x1: (i0 + span) * PITCH - HALF_WIDTH[sides.e] - WALK,
+      z0: j0 * PITCH + HALF_WIDTH[sides.n] + WALK,
+      z1: (j0 + span) * PITCH - HALF_WIDTH[sides.s] - WALK,
+    };
+    return { i, j, span, i0, j0, sides, name: blockName(i, j), rect, quad: corners(rect), zone: zoneOf(i, j), gone };
+  };
   const blocks: Block[] = [];
+  const extra: Block[] = [];
   for (let j = -HALF; j < HALF; j++)
     for (let i = -HALF; i < HALF; i++) {
-      const hN = HALF_WIDTH[segKind(false, j, i)];
-      const hE = HALF_WIDTH[segKind(true, i + 1, j)];
-      const hS = HALF_WIDTH[segKind(false, j + 1, i)];
-      const hW = HALF_WIDTH[segKind(true, i, j)];
-      const rect = {
-        x0: i * PITCH + hW + WALK,
-        x1: (i + 1) * PITCH - hE - WALK,
-        z0: j * PITCH + hN + WALK,
-        z1: (j + 1) * PITCH - hS - WALK,
-      };
-      // 基準線に面した区画と中心の周りは店とビル。北1条西1丁目は旧役場（名所）の区画。本町通の東 5〜8 丁目は商店街
-      const central = Math.abs(i + 0.5) <= 2.5 && Math.abs(j + 0.5) <= 2.5;
-      const zone: Zone =
-        i === -1 && j === -1
-          ? "civic"
-          : (j === -1 || j === 0) && i >= ARCADE.i0 && i <= ARCADE.i1
-            ? "arcade"
-            : i === -1 || i === 0 || j === -1 || j === 0 || central
-              ? "commercial"
-              : "residential";
-      const quad = insetQuad([at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)], [hN, hE, hS, hW].map((h) => h + WALK));
-      blocks.push({ i, j, name: blockName(i, j), rect, quad, zone, gone: !kb(i, j) });
+      const plain: Record<Side, LineKind> = { n: lineKind(j, false), s: lineKind(j + 1, false), w: lineKind(i, true), e: lineKind(i + 1, true) };
+      const isMerged = merged.has(`${even(i)},${even(j)}`);
+      if (!kb(i, j) || isMerged) {
+        blocks.push(makeBlock(i, j, i, j, 1, plain, true));
+        continue;
+      }
+      const sides = { n: sideOf(false, j, i, 1), s: sideOf(false, j + 1, i, 1), w: sideOf(true, i, j, 1), e: sideOf(true, i + 1, j, 1) };
+      const changed = (Object.keys(sides) as Side[]).some((k) => sides[k] !== plain[k]);
+      blocks.push(makeBlock(i, j, i, j, 1, plain, changed));
+      if (changed) extra.push(makeBlock(i, j, i, j, 1, sides, false));
     }
+  // まとめた組: 名前は組の中でいちばん中心に近い升
+  for (const key of merged) {
+    const [i0, j0] = key.split(",").map(Number);
+    const cells = [
+      [i0, j0],
+      [i0 + 1, j0],
+      [i0, j0 + 1],
+      [i0 + 1, j0 + 1],
+    ];
+    const [li, lj] = cells.reduce((a, c) => (Math.abs(c[0] + 0.5) + Math.abs(c[1] + 0.5) < Math.abs(a[0] + 0.5) + Math.abs(a[1] + 0.5) ? c : a));
+    extra.push(makeBlock(li, lj, i0, j0, 2, { n: sideOf(false, j0, i0, 2), s: sideOf(false, j0 + 2, i0, 2), w: sideOf(true, i0, j0, 2), e: sideOf(true, i0 + 2, j0, 2) }, false));
+  }
+  blocks.push(...extra);
 
   // ---- 敷地 ----
   const lots: Lot[] = [];
   /** 辺の向かいの道の種類 */
-  const sideKind = (b: Block, s: Side): LineKind => (s === "n" ? segKind(false, b.j, b.i) : s === "s" ? segKind(false, b.j + 1, b.i) : s === "w" ? segKind(true, b.i, b.j) : segKind(true, b.i + 1, b.j));
+  const sideKind = (b: Block, s: Side): LineKind => b.sides[s];
   /** 間口の幅の範囲（blocks.ts の FRONT_MAIN・FRONT_HOUSE。ビルの並ぶ所は広め） */
   const frontRange = (b: Block, s: Side): [number, number] => {
     if (b.zone === "arcade" && sideKind(b, s) === "main") return [6.5, 9.5];
@@ -351,8 +504,16 @@ export function buildTown(seed: number): Town {
     out.push(a1);
     return out;
   };
+  /** 家の敷地を空き地・畑にする割合（中心からの東西・南北の大きい方で、SPARSE.from から縁まで 0 → SPARSE.vacant） */
+  const vacancy = (b: Block) => {
+    const r = Math.max(Math.abs((b.i0 + b.span / 2) * PITCH), Math.abs((b.j0 + b.span / 2) * PITCH));
+    return SPARSE.vacant * Math.min(1, Math.max(0, (r - SPARSE.from) / (L - SPARSE.from)));
+  };
   blocks.forEach((b, bi) => {
     const r = b.rect;
+    const vac = vacancy(b);
+    /** 家を空き地（畑）にするか。中心では乱数を引かない（中心の町を前と同じにする） */
+    const empty = (k: number, salt: number) => vac > 0 && u(bi, k, salt) < vac;
     if (b.zone === "civic") {
       lots.push({ block: bi, rect: r, front: null, corner: null, use: "civic", no: 1, poly: [] });
       return;
@@ -372,7 +533,8 @@ export function buildTown(seed: number): Town {
         return v < 0.5 ? "shop" : v < 0.92 ? "house" : "parking";
       }
       if (sideKind(b, s) === "sub" && v < 0.12) return "shop";
-      return v < 0.9 ? "house" : v < 0.96 ? "parking" : "vacant";
+      const use: LotUse = v < 0.9 ? "house" : v < 0.96 ? "parking" : "vacant";
+      return use === "house" && empty(k, 61 + s.charCodeAt(0)) ? "vacant" : use;
     };
     // 北と南の列は区画の幅いっぱい（両端が角の敷地）。西と東の列はその間
     const rows: { s: Side; rect: Rect; along: "x" | "z" }[] = [
@@ -392,6 +554,11 @@ export function buildTown(seed: number): Town {
     }
     // 中の敷地: 長い向きに 1〜3 つ。住宅の区画では、そのうち家の並ぶ所は奥の家の敷地（札幌の旗竿地にあたる）に切る
     const core = { x0: r.x0 + dW, x1: r.x1 - dE, z0: r.z0 + dN, z1: r.z1 - dS };
+    // まとめた区画の中は畑（建物なし）
+    if (b.span > 1) {
+      lots.push({ block: bi, rect: core, front: null, corner: null, use: "field", no: 0, poly: [] });
+      return;
+    }
     const cw = core.x1 - core.x0;
     const ch = core.z1 - core.z0;
     const n = 1 + Math.floor(u(bi, 31) * 3);
@@ -409,7 +576,7 @@ export function buildTown(seed: number): Town {
         const z0 = rect.z0 + (ch * row) / rowsN;
         const z1 = rect.z0 + (ch * (row + 1)) / rowsN;
         const cs = cuts(rect.x0, rect.x1, [12, 16], bi * 8 + 100 + k * 4 + row);
-        for (let q = 0; q + 1 < cs.length; q++) lots.push({ block: bi, rect: { x0: cs[q], x1: cs[q + 1], z0, z1 }, front: null, corner: null, use: u(bi, k * 16 + q, 35 + row) < 0.88 ? "house" : "green", no: 0, poly: [] });
+        for (let q = 0; q + 1 < cs.length; q++) lots.push({ block: bi, rect: { x0: cs[q], x1: cs[q + 1], z0, z1 }, front: null, corner: null, use: u(bi, k * 16 + q, 35 + row) < 0.88 && !empty(k * 16 + q, 71 + row) ? "house" : "green", no: 0, poly: [] });
       }
     }
   });
@@ -453,14 +620,15 @@ export function buildTown(seed: number): Town {
     }
   }
 
-  // ---- 敷地を、区画のゆがめた四角へ写す（碁盤の中心では元のまま） ----
-  /** 碁盤のままの点を、区画 b のゆがめた四角の上へ */
-  const mapIn = (b: Block, x: number, z: number): P2 => bilinear(b.quad, (x - b.rect.x0) / (b.rect.x1 - b.rect.x0), (z - b.rect.z0) / (b.rect.z1 - b.rect.z0));
-  for (const lot of lots) {
-    const b = blocks[lot.block];
-    const r = lot.rect;
-    lot.poly = [mapIn(b, r.x0, r.z0), mapIn(b, r.x1, r.z0), mapIn(b, r.x1, r.z1), mapIn(b, r.x0, r.z1)];
-  }
+  for (const lot of lots) lot.poly = corners(lot.rect);
+  // 曲がった道で削った角（階段と道の間）の敷地と、道に近すぎる敷地には建てない
+  curves.forEach((c, ci) => {
+    const region = [...EDGE_CURVES[curveOf[ci]].path.map(([k, m]): P2 => [k * PITCH, m * PITCH]), ...c.slice().reverse()];
+    for (const lot of lots) {
+      if (blocks[lot.block].gone) continue;
+      if (lot.poly.some((p) => inPoly(region, p) || lineDist(c, p) < HALF_WIDTH.street + WALK - 0.05)) lot.use = "green";
+    }
+  });
 
   // ---- 建物（敷地の中。通りの側は下がりを取る） ----
   const buildings: RawBuilding[] = [];
@@ -553,64 +721,16 @@ export function buildTown(seed: number): Town {
       [z0, z1] = clampSpan(z0, z1, maxAlong, "mid");
     }
     if (x1 - x0 < 5 || z1 - z0 < 5) return;
-    // ゆがめた区画へ写す: 中心を写し、向きは通りに面した辺に平行（中の敷地は長い向き）。長方形のまま、敷地からはみ出すなら縮める
-    const b = blocks[lot.block];
-    const cx = (x0 + x1) / 2;
-    const cz = (z0 + z1) / 2;
-    const c = mapIn(b, cx, cz);
-    const ex = mapIn(b, x1, cz);
-    const ez = mapIn(b, cx, z1);
-    const sx = Math.hypot(ex[0] - c[0], ex[1] - c[1]) / ((x1 - x0) / 2);
-    const sz = Math.hypot(ez[0] - c[0], ez[1] - c[1]) / ((z1 - z0) / 2);
-    const byX = lot.front === "n" || lot.front === "s" || (lot.front === null && x1 - x0 >= z1 - z0);
-    const axis = byX ? ex : ez;
-    const al = Math.hypot(axis[0] - c[0], axis[1] - c[1]);
-    // a: x の向き（東）にあたる単位、bv: z の向き（南）にあたる単位（a を時計回りに 90°）
-    let a: P2;
-    let bv: P2;
-    if (byX) {
-      a = [(ex[0] - c[0]) / al, (ex[1] - c[1]) / al];
-      bv = [-a[1], a[0]];
-    } else {
-      bv = [(ez[0] - c[0]) / al, (ez[1] - c[1]) / al];
-      a = [bv[1], -bv[0]];
-    }
-    // 中心の碁盤（ゆがみ無し）では元の値のまま。ほかは 0.1m に丸めてから敷地の中かを見る
-    const r0 = b.rect;
-    const plain = [r0.x0, r0.z0, r0.x1, r0.z0, r0.x1, r0.z1, r0.x0, r0.z1].every((v, k) => Math.abs(b.quad[k >> 1][k & 1] - v) < 1e-6);
-    let hx = ((x1 - x0) / 2) * Math.min(1, sx);
-    let hz = ((z1 - z0) / 2) * Math.min(1, sz);
-    let ring: number[] | null = null;
-    for (let tries = 0; tries < 8 && hx >= 2.5 && hz >= 2.5; tries++) {
-      const pts: P2[] = plain
-        ? [
-            [Math.ceil(x0 * 10) / 10, Math.ceil(z0 * 10) / 10],
-            [Math.floor(x1 * 10) / 10, Math.ceil(z0 * 10) / 10],
-            [Math.floor(x1 * 10) / 10, Math.floor(z1 * 10) / 10],
-            [Math.ceil(x0 * 10) / 10, Math.floor(z1 * 10) / 10],
-          ]
-        : ([
-            [-1, -1],
-            [1, -1],
-            [1, 1],
-            [-1, 1],
-          ] as P2[]).map(([p, q]): P2 => [Math.round((c[0] + a[0] * hx * p + bv[0] * hz * q) * 10) / 10, Math.round((c[1] + a[1] * hx * p + bv[1] * hz * q) * 10) / 10]);
-      if (pts.every((p) => insideQuad(lot.poly, p, -0.05))) {
-        ring = pts.flat();
-        break;
-      }
-      if (plain) break;
-      hx *= 0.93;
-      hz *= 0.93;
-    }
-    if (!ring) return;
-    buildings.push({ id: `g${li}`, ring, tags });
+    // 0.1m に丸める（内側へ）
+    x0 = Math.ceil(x0 * 10) / 10;
+    z0 = Math.ceil(z0 * 10) / 10;
+    x1 = Math.floor(x1 * 10) / 10;
+    z1 = Math.floor(z1 * 10) / 10;
+    buildings.push({ id: `g${li}`, ring: [x0, z0, x1, z0, x1, z1, x0, z1], tags });
   });
 
-  const addresses = blocks.filter((b) => !b.gone).map((b) => {
-    const [x, z] = bilinear(b.quad, 0.5, 0.5);
-    return { name: b.name, x: Math.round(x * 10) / 10, z: Math.round(z * 10) / 10 };
-  });
+  // 丁目の点は区画（まとめた区画は組）の真ん中
+  const addresses = blocks.filter((b) => !b.gone).map((b) => ({ name: b.name, x: (b.i0 + b.span / 2) * PITCH, z: (b.j0 + b.span / 2) * PITCH }));
   // 喫茶店【初期値】: 変換は 1.5km 四方に 1 軒だけ残すので、別の升目の区画に 1 軒ずつ（南1条東1丁目・北7条西6丁目・南6条西6丁目・北7条東7丁目）。
   // 通りに面した店の敷地（無ければ通りに面した敷地）の真ん中
   const cafes: { x: number; z: number }[] = [];
@@ -620,7 +740,9 @@ export function buildTown(seed: number): Town {
     [-6, 5],
     [6, -7],
   ]) {
-    const inBlock = lots.filter((l) => blocks[l.block].i === ci && blocks[l.block].j === cj && !blocks[l.block].gone && l.front);
+    // その升を含む区画（まとめた区画も）
+    const has = (b: Block) => !b.gone && ci >= b.i0 && ci < b.i0 + b.span && cj >= b.j0 && cj < b.j0 + b.span;
+    const inBlock = lots.filter((l) => has(blocks[l.block]) && l.front);
     // 南の辺の店を選ぶ（南1条東1丁目では、起点のある本町通から離す。起点で止まった時に喫茶店の画面が開かないように）
     const lot = inBlock.find((l) => l.use === "shop" && l.front === "s") ?? inBlock.find((l) => l.use === "shop") ?? inBlock[0];
     if (lot) {
@@ -628,6 +750,22 @@ export function buildTown(seed: number): Town {
       cafes.push({ x, z });
     }
   }
+  // ---- 土地利用: 残した区画は道の中心線まで市街地。まとめた区画は通りに面した帯だけ市街地で、中は畑 ----
+  const urban: Rect[] = [];
+  const fields: Rect[] = [];
+  blocks.forEach((b, bi) => {
+    if (b.gone) return;
+    const c = { x0: b.i0 * PITCH, x1: (b.i0 + b.span) * PITCH, z0: b.j0 * PITCH, z1: (b.j0 + b.span) * PITCH };
+    const f = lots.find((l) => l.block === bi && l.use === "field");
+    if (!f) {
+      urban.push(c);
+      return;
+    }
+    const r = f.rect;
+    urban.push({ ...c, z1: r.z0 }, { ...c, z0: r.z1 }, { x0: c.x0, x1: r.x0, z0: r.z0, z1: r.z1 }, { x0: r.x1, x1: c.x1, z0: r.z0, z1: r.z1 });
+    fields.push(r);
+  });
+
   // ---- 外枠: 残した区画の外周の辺を時計回り（区画の右が中）につなぐ ----
   const next = new Map<string, string>();
   for (const key of keep) {
@@ -649,6 +787,18 @@ export function buildTown(seed: number): Town {
     outline.push(at(k, m));
   }
   if (outline.length !== next.size) throw new Error(`outline has ${outline.length} of ${next.size} edges (holes or pinches)`);
+  // 外枠の階段を曲がった道に置き換える（外枠は時計回り。道の向きを合わせる）
+  curves.forEach((c, ci) => {
+    const path = EDGE_CURVES[curveOf[ci]].path.map(([k, m]) => at(k, m));
+    const idx = (p: P2) => outline.findIndex((q) => q[0] === p[0] && q[1] === p[1]);
+    const i0 = idx(path[0]);
+    const forward = outline[(i0 + 1) % outline.length][0] === path[1][0] && outline[(i0 + 1) % outline.length][1] === path[1][1];
+    const [a, b, pts] = forward ? [path[0], path[path.length - 1], c] : [path[path.length - 1], path[0], c.slice().reverse()];
+    const ia = idx(a);
+    const rot = [...outline.slice(ia), ...outline.slice(0, ia)];
+    const ib = rot.findIndex((q) => q[0] === b[0] && q[1] === b[1]);
+    outline.splice(0, outline.length, ...pts, ...rot.slice(ib + 1));
+  });
   // 線の端（外へ延びる道の起点）
   const ends: Town["ends"] = { n: new Map(), e: new Map(), s: new Map(), w: new Map() };
   for (let line = -HALF; line <= HALF; line++) {
@@ -663,5 +813,5 @@ export function buildTown(seed: number): Town {
       ends.e.set(line, at(ewSegs[ewSegs.length - 1] + 1, line));
     }
   }
-  return { roads: { nodes, ways }, blocks, lots, buildings, addresses, cafes, bounds: { x0: -L, z0: -L, x1: L, z1: L }, outline, ends };
+  return { roads: { nodes, ways }, blocks, lots, buildings, addresses, cafes, bounds: { x0: -L, z0: -L, x1: L, z1: L }, outline, urban, fields, curves, ends };
 }
