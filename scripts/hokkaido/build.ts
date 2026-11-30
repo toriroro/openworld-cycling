@@ -511,7 +511,7 @@ const landAt = (x: number, z: number) => {
   if (i < 0 || j < 0 || i >= nx || j >= nz) return 0;
   return water.data[j * nx + i] ? -1 : landuse.data[j * nx + i];
 };
-const signOut = buildSigns(built.roads, sidewalkOut.shapes, sidewalkOut.cross, sidewalkOut.roadIndex, sidewalkOut.roadside, streetOut, sidewalkOut.indexes, coverage, wayInfo, 250, landAt, pads);
+const signOut = buildSigns(built.roads, sidewalkOut.shapes, sidewalkOut.cross, sidewalkOut.roadIndex, sidewalkOut.roadside, streetOut, sidewalkOut.indexes, coverage, wayInfo, 250, landAt, pads, ISLAND ? ISLAND.landmarks.flatMap((l) => l.features.filter((f) => f.t === "gate").map((f) => f.pts)) : []);
 lap(`標識 ${JSON.stringify(signOut.stats)}`);
 
 // ---- 書き出し（北海道の草案 20 章: 地形・建物・走らない道・歩道は 2km 四方の頁に分ける） ----

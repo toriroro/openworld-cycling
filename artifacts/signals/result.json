@@ -1,0 +1,499 @@
+{
+  "portrait-standard-11h": {
+    "errors": [],
+    "views": {
+      "approach": {
+        "signals": 46,
+        "lamps": 92,
+        "lampCalls": 1,
+        "calls": 230,
+        "triangles": 1269763
+      },
+      "corner": {
+        "signals": 46,
+        "lamps": 92,
+        "lampCalls": 1,
+        "calls": 248,
+        "triangles": 1328531
+      },
+      "sub": {
+        "signals": 40,
+        "lamps": 77,
+        "lampCalls": 1,
+        "calls": 202,
+        "triangles": 1012612
+      },
+      "close": {
+        "signals": 46,
+        "lamps": 90,
+        "lampCalls": 1,
+        "calls": 222,
+        "triangles": 1195978
+      }
+    },
+    "near": [
+      [
+        -7.1,
+        10.77,
+        -19.84,
+        0,
+        1,
+        832,
+        3.85
+      ],
+      [
+        -19.84,
+        10.71,
+        7.1,
+        1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        19.84,
+        10.72,
+        -7.1,
+        -1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        7.1,
+        10.66,
+        19.84,
+        0,
+        -1,
+        832,
+        3.85
+      ]
+    ]
+  },
+  "portrait-standard-21h": {
+    "errors": [],
+    "views": {
+      "approach": {
+        "signals": 46,
+        "lamps": 86,
+        "lampCalls": 1,
+        "calls": 163,
+        "triangles": 840109
+      },
+      "corner": {
+        "signals": 46,
+        "lamps": 87,
+        "lampCalls": 1,
+        "calls": 181,
+        "triangles": 858021
+      },
+      "sub": {
+        "signals": 40,
+        "lamps": 77,
+        "lampCalls": 1,
+        "calls": 154,
+        "triangles": 757716
+      },
+      "close": {
+        "signals": 46,
+        "lamps": 87,
+        "lampCalls": 1,
+        "calls": 155,
+        "triangles": 855040
+      }
+    },
+    "near": [
+      [
+        -7.1,
+        10.77,
+        -19.84,
+        0,
+        1,
+        832,
+        3.85
+      ],
+      [
+        -19.84,
+        10.71,
+        7.1,
+        1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        19.84,
+        10.72,
+        -7.1,
+        -1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        7.1,
+        10.66,
+        19.84,
+        0,
+        -1,
+        832,
+        3.85
+      ]
+    ]
+  },
+  "portrait-light-21h": {
+    "errors": [],
+    "views": {
+      "approach": {
+        "signals": 16,
+        "lamps": 31,
+        "lampCalls": 1,
+        "calls": 143,
+        "triangles": 455407
+      },
+      "corner": {
+        "signals": 16,
+        "lamps": 31,
+        "lampCalls": 1,
+        "calls": 155,
+        "triangles": 470159
+      },
+      "sub": {
+        "signals": 14,
+        "lamps": 26,
+        "lampCalls": 1,
+        "calls": 124,
+        "triangles": 411052
+      },
+      "close": {
+        "signals": 16,
+        "lamps": 32,
+        "lampCalls": 1,
+        "calls": 125,
+        "triangles": 436422
+      }
+    },
+    "near": [
+      [
+        -7.1,
+        10.77,
+        -19.84,
+        0,
+        1,
+        832,
+        3.85
+      ],
+      [
+        -19.84,
+        10.71,
+        7.1,
+        1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        19.84,
+        10.72,
+        -7.1,
+        -1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        7.1,
+        10.66,
+        19.84,
+        0,
+        -1,
+        832,
+        3.85
+      ]
+    ]
+  },
+  "landscape-standard-11h": {
+    "errors": [],
+    "views": {
+      "approach": {
+        "signals": 46,
+        "lamps": 92,
+        "lampCalls": 1,
+        "calls": 348,
+        "triangles": 1470248
+      },
+      "corner": {
+        "signals": 46,
+        "lamps": 89,
+        "lampCalls": 1,
+        "calls": 328,
+        "triangles": 1462833
+      },
+      "sub": {
+        "signals": 40,
+        "lamps": 77,
+        "lampCalls": 1,
+        "calls": 298,
+        "triangles": 1201349
+      },
+      "close": {
+        "signals": 46,
+        "lamps": 92,
+        "lampCalls": 1,
+        "calls": 308,
+        "triangles": 1397108
+      }
+    },
+    "near": [
+      [
+        -7.1,
+        10.77,
+        -19.84,
+        0,
+        1,
+        832,
+        3.85
+      ],
+      [
+        -19.84,
+        10.71,
+        7.1,
+        1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        19.84,
+        10.72,
+        -7.1,
+        -1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        7.1,
+        10.66,
+        19.84,
+        0,
+        -1,
+        832,
+        3.85
+      ]
+    ]
+  },
+  "landscape-standard-21h": {
+    "errors": [],
+    "views": {
+      "approach": {
+        "signals": 46,
+        "lamps": 92,
+        "lampCalls": 1,
+        "calls": 286,
+        "triangles": 1056491
+      },
+      "corner": {
+        "signals": 46,
+        "lamps": 88,
+        "lampCalls": 1,
+        "calls": 266,
+        "triangles": 1003992
+      },
+      "sub": {
+        "signals": 40,
+        "lamps": 77,
+        "lampCalls": 1,
+        "calls": 255,
+        "triangles": 934218
+      },
+      "close": {
+        "signals": 46,
+        "lamps": 87,
+        "lampCalls": 1,
+        "calls": 245,
+        "triangles": 1004061
+      }
+    },
+    "near": [
+      [
+        -7.1,
+        10.77,
+        -19.84,
+        0,
+        1,
+        832,
+        3.85
+      ],
+      [
+        -19.84,
+        10.71,
+        7.1,
+        1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        19.84,
+        10.72,
+        -7.1,
+        -1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        7.1,
+        10.66,
+        19.84,
+        0,
+        -1,
+        832,
+        3.85
+      ]
+    ]
+  },
+  "landscape-light-11h": {
+    "errors": [],
+    "views": {
+      "approach": {
+        "signals": 16,
+        "lamps": 32,
+        "lampCalls": 1,
+        "calls": 203,
+        "triangles": 570508
+      },
+      "corner": {
+        "signals": 16,
+        "lamps": 32,
+        "lampCalls": 1,
+        "calls": 195,
+        "triangles": 552942
+      },
+      "sub": {
+        "signals": 14,
+        "lamps": 28,
+        "lampCalls": 1,
+        "calls": 172,
+        "triangles": 511736
+      },
+      "close": {
+        "signals": 16,
+        "lamps": 32,
+        "lampCalls": 1,
+        "calls": 171,
+        "triangles": 533924
+      }
+    },
+    "near": [
+      [
+        -7.1,
+        10.77,
+        -19.84,
+        0,
+        1,
+        832,
+        3.85
+      ],
+      [
+        -19.84,
+        10.71,
+        7.1,
+        1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        19.84,
+        10.72,
+        -7.1,
+        -1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        7.1,
+        10.66,
+        19.84,
+        0,
+        -1,
+        832,
+        3.85
+      ]
+    ]
+  },
+  "landscape-light-21h": {
+    "errors": [],
+    "views": {
+      "approach": {
+        "signals": 16,
+        "lamps": 31,
+        "lampCalls": 1,
+        "calls": 205,
+        "triangles": 543350
+      },
+      "corner": {
+        "signals": 16,
+        "lamps": 31,
+        "lampCalls": 1,
+        "calls": 197,
+        "triangles": 525916
+      },
+      "sub": {
+        "signals": 14,
+        "lamps": 28,
+        "lampCalls": 1,
+        "calls": 174,
+        "triangles": 485108
+      },
+      "close": {
+        "signals": 16,
+        "lamps": 32,
+        "lampCalls": 1,
+        "calls": 173,
+        "triangles": 507164
+      }
+    },
+    "near": [
+      [
+        -7.1,
+        10.77,
+        -19.84,
+        0,
+        1,
+        832,
+        3.85
+      ],
+      [
+        -19.84,
+        10.71,
+        7.1,
+        1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        19.84,
+        10.72,
+        -7.1,
+        -1,
+        0,
+        833,
+        3.85
+      ],
+      [
+        7.1,
+        10.66,
+        19.84,
+        0,
+        -1,
+        832,
+        3.85
+      ]
+    ]
+  }
+}

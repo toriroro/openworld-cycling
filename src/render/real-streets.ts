@@ -22,20 +22,22 @@ interface Layer {
 
 /** 標識の柱からこの距離 (m) より近い街路樹は植えない【初期値】（幹が標識の板に食い込んでいた。標識を先に置く） */
 const TREE_SIGN_GAP = 1.1;
+/** 信号機の柱からこの距離 (m) より近い街路樹は植えない【初期値】（枝が灯器と腕を隠す） */
+const TREE_SIGNAL_GAP = 3.5;
 
 /** 標識（規制・案内・矢羽根）の柱に近すぎる街路樹の番号 */
 export function treesBlockedBySigns(S: HokkaidoSidewalks, cells: string[]): Set<number> {
   const out = new Set<number>();
   const G = 4;
-  const posts = new Map<number, [number, number][]>();
+  const posts = new Map<number, [number, number, number][]>();
   const D = S.signs;
   for (const k of cells)
     for (const t of S.index.signs[k] ?? []) {
       const o = t * SIGN_REC;
       const type = D[o + 5];
-      if (type < SIGN_TYPES.stop || type > SIGN_TYPES.yabane) continue;
+      if ((type < SIGN_TYPES.stop || type > SIGN_TYPES.yabane) && type !== SIGN_TYPES.signal) continue;
       const key = Math.floor(D[o] / G) * 100003 + Math.floor(D[o + 2] / G);
-      (posts.get(key) ?? posts.set(key, []).get(key)!).push([D[o], D[o + 2]]);
+      (posts.get(key) ?? posts.set(key, []).get(key)!).push([D[o], D[o + 2], type === SIGN_TYPES.signal ? TREE_SIGNAL_GAP : TREE_SIGN_GAP]);
     }
   if (!posts.size) return out;
   const T = S.trees;
@@ -45,8 +47,8 @@ export function treesBlockedBySigns(S: HokkaidoSidewalks, cells: string[]): Set<
       const gx = Math.floor(x / G), gz = Math.floor(z / G);
       search: for (let i = -1; i <= 1; i++)
         for (let j = -1; j <= 1; j++)
-          for (const [px, pz] of posts.get((gx + i) * 100003 + gz + j) ?? [])
-            if ((px - x) ** 2 + (pz - z) ** 2 < TREE_SIGN_GAP * TREE_SIGN_GAP) {
+          for (const [px, pz, gap] of posts.get((gx + i) * 100003 + gz + j) ?? [])
+            if ((px - x) ** 2 + (pz - z) ** 2 < gap * gap) {
               out.add(t);
               break search;
             }

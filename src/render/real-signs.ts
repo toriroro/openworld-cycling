@@ -3,10 +3,13 @@
 // 案内標識の板は、近い順に 16 枚まで、文字を描いた絵の表（canvas）の枠に描いて 1 つの形にする。描画命令は 2。
 // 文字は標識の決まった文字（止まれ・一方通行・数字）と、案内標識の道路名だけ。
 // 北海道の草案 28 章: 矢羽根（固定式視線誘導柱）、防雪柵、住宅街の道の停止線も同じ形に焼く。
+// 信号機（都市と交通の草案 6.4）: 柱・腕・縦型の灯器・消えた灯は同じ形に焼き、点いている灯だけを 1 つのインスタンスの形で
+// 描く（描画命令 +1）。色は世界共通の時刻から（src/shared/world/signal.ts）。灯の光で周りは照らさない。
 // 北海道の草案 29 章: 矢羽根と防雪柵は、標識の範囲の外も遠くの範囲（farRange）まで、もう 1 つの形に焼いて描く（開けた農地で途中から消えないように）。
 
 import * as THREE from "three";
 import { type HokkaidoSidewalks, SIGN_REC, SIGN_TYPES } from "../shared/world/hokkaido.ts";
+import { CAR, carLight, PED, pedLight } from "../shared/world/signal.ts";
 import type { TerrainLike } from "../shared/world/terrain.ts";
 
 /** 規制標識の絵の表: 128px の枠、横 8・縦 4 */
@@ -28,6 +31,8 @@ const CELLS = {
   yabane: [0, 3],
   louver: [1, 3],
   roadStop: [2, 3],
+  /** 信号の灯（白い円。頂点の色で消えた灯の色にする） */
+  lamp: [3, 3],
 } as const;
 const speedCell = (v: number): [number, number] => {
   let best = 0;
@@ -288,6 +293,67 @@ function drawRegulation(): HTMLCanvasElement {
     circle(x, y, CELL / 2 - 2);
     c.fill();
   }
+  {
+    const [x, y] = at(CELLS.lamp);
+    c.fillStyle = "#fff";
+    circle(x, y, CELL / 2 - 3);
+    c.fill();
+  }
+  return cv;
+}
+
+/** 点いている灯の絵の表: 横 4 枠（0 円い灯、1 立ち止まる人、2 歩く人）。白い形を灯の色で塗る */
+function drawLamps(): HTMLCanvasElement {
+  const S = 64;
+  const cv = document.createElement("canvas");
+  cv.width = S * 4;
+  cv.height = S;
+  const c = cv.getContext("2d")!;
+  c.fillStyle = "#fff";
+  c.beginPath();
+  c.arc(S / 2, S / 2, S / 2 - 2, 0, Math.PI * 2);
+  c.fill();
+  // 人の形（頭・胴・手足）。立つ人と歩く人
+  const person = (ox: number, walk: boolean) => {
+    c.save();
+    c.translate(ox, 0);
+    c.fillStyle = "#fff";
+    c.strokeStyle = "#fff";
+    c.lineCap = "round";
+    c.beginPath();
+    c.arc(S / 2, 12, 6, 0, Math.PI * 2);
+    c.fill();
+    c.lineWidth = 9;
+    c.beginPath();
+    c.moveTo(S / 2, 22);
+    c.lineTo(S / 2, 40);
+    c.stroke();
+    c.lineWidth = 6;
+    c.beginPath();
+    if (walk) {
+      c.moveTo(S / 2, 24);
+      c.lineTo(S / 2 - 10, 36);
+      c.moveTo(S / 2, 24);
+      c.lineTo(S / 2 + 10, 34);
+      c.moveTo(S / 2, 40);
+      c.lineTo(S / 2 - 11, 58);
+      c.moveTo(S / 2, 40);
+      c.lineTo(S / 2 + 10, 58);
+    } else {
+      c.moveTo(S / 2 - 5, 24);
+      c.lineTo(S / 2 - 7, 42);
+      c.moveTo(S / 2 + 5, 24);
+      c.lineTo(S / 2 + 7, 42);
+      c.moveTo(S / 2 - 3, 40);
+      c.lineTo(S / 2 - 4, 59);
+      c.moveTo(S / 2 + 3, 40);
+      c.lineTo(S / 2 + 4, 59);
+    }
+    c.stroke();
+    c.restore();
+  };
+  person(S, false);
+  person(S * 2, true);
   return cv;
 }
 
@@ -433,6 +499,47 @@ const WHITE = [1, 1, 1];
 const POST = [0.6, 0.61, 0.6];
 const GUIDE_BACK = [0.55, 0.56, 0.55];
 const FENCE_POST = [0.5, 0.52, 0.54];
+/** 信号機: 柱・腕（灰色）、灯器の箱、消えた灯の色（赤・黄・青・歩行者） */
+const SIGNAL_POST = [0.56, 0.57, 0.55];
+const SIGNAL_BOX = [0.3, 0.31, 0.3];
+const LAMP_OFF = [
+  [0.22, 0.06, 0.05],
+  [0.24, 0.17, 0.04],
+  [0.04, 0.17, 0.14],
+];
+const PED_OFF = [0.08, 0.08, 0.08];
+/** 点いた灯の色（赤・黄・青、歩行者の赤・青） */
+const LIT = {
+  red: new THREE.Color("#ff2b1c"),
+  yellow: new THREE.Color("#ffb21a"),
+  green: new THREE.Color("#18e6b4"),
+};
+/** 車の灯器: 柱の根元からの腕の高さ、灯器の中心の高さ、灯の間隔・半径 (m)【初期値】 */
+const SIG_ARM_Y = 6.0;
+const SIG_HEAD_Y = 5.2;
+const SIG_LAMP_DY = 0.42;
+const SIG_LAMP_R = 0.15;
+const SIG_BOX_D = 0.26;
+/** 歩行者の灯器: 中心の高さ、柱からの距離、灯の上下の間隔・大きさ (m) */
+const PED_Y = 2.75;
+const PED_OUT = 0.3;
+const PED_DY = 0.17;
+const PED_S = 0.26;
+const PED_BOX_D = 0.2;
+/** 点いた灯を描く数の上限（信号機 1 基で 2 つ） */
+const LAMP_MAX = 600;
+
+/** 信号機 1 基の、車の灯器の中心・歩行者の灯器の中心（柱の根元 (x, y, z) からの位置） */
+function signalHeads(x: number, y: number, z: number, fx: number, fz: number, reach: number) {
+  // 道の方
+  const gx = fz, gz = -fx;
+  return {
+    car: { x: x + gx * reach, y: y + SIG_HEAD_Y, z: z + gz * reach },
+    ped: { x: x + gx * PED_OUT, y: y + PED_Y, z: z + gz * PED_OUT },
+    gx,
+    gz,
+  };
+}
 /** 住宅街の道の路面の上げ（city-build.ts の STREET_LIFT と、折れ線ごとのずらしの最大）より少し上 */
 const STOP_LINE_LIFT = 0.075;
 
@@ -485,8 +592,17 @@ export class RealSigns {
   private originX = 0;
   private originZ = 0;
   private at = { x: 0, z: 0 };
-  stats = { signs: 0, guides: 0 };
+  stats = { signs: 0, guides: 0, signals: 0, lamps: 0 };
   readonly buildMs: number[] = [];
+  /** 点いている灯（信号機 1 基で車と歩行者の 2 つ）。描画命令 1 */
+  readonly lamps: THREE.InstancedMesh;
+  private readonly lampCell: THREE.InstancedBufferAttribute;
+  /** 範囲の中の信号機: 1 基ごとに [x, y, z, fx, fz, code, reach]（世界座標） */
+  private signals: number[] = [];
+  private lampState = new Uint8Array(0);
+  private lampT = 0;
+  /** 信号の色に使う世界共通の時刻（秒）。既定は端末の時計 */
+  clock: () => number = () => Date.now() / 1000;
 
   constructor(
     private data: HokkaidoSidewalks,
@@ -506,6 +622,29 @@ export class RealSigns {
     this.guideTexture.colorSpace = THREE.SRGBColorSpace;
     this.guideTexture.anisotropy = anisotropy;
     this.guideMaterial = new THREE.MeshStandardMaterial({ map: this.guideTexture, roughness: 0.6 });
+    // 点いた灯: 1 枚の板を絵の表の枠（円・立つ人・歩く人）ごとに切り替える（インスタンスごとの枠の番号を uv に足す）
+    const lampTex = new THREE.CanvasTexture(drawLamps());
+    lampTex.colorSpace = THREE.SRGBColorSpace;
+    const lampMat = new THREE.MeshBasicMaterial({ map: lampTex, alphaTest: 0.5, toneMapped: false });
+    lampMat.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nattribute float lampCell;")
+        .replace("#include <uv_vertex>", "#include <uv_vertex>\n#ifdef USE_MAP\nvMapUv = vMapUv * vec2(0.25, 1.0) + vec2(lampCell * 0.25, 0.0);\n#endif");
+    };
+    lampMat.customProgramCacheKey = () => "signal-lamp";
+    const lampGeo = new THREE.PlaneGeometry(1, 1);
+    this.lampCell = new THREE.InstancedBufferAttribute(new Float32Array(LAMP_MAX), 1);
+    this.lampCell.setUsage(THREE.DynamicDrawUsage);
+    lampGeo.setAttribute("lampCell", this.lampCell);
+    this.lamps = new THREE.InstancedMesh(lampGeo, lampMat, LAMP_MAX);
+    this.lamps.name = "real-signs:lamps";
+    this.lamps.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.lamps.setColorAt(0, LIT.red);
+    this.lamps.count = 0;
+    this.lamps.frustumCulled = false;
+    this.lamps.castShadow = false;
+    this.lamps.receiveShadow = false;
+    this.group.add(this.lamps);
   }
 
   setQuality(light: boolean) {
@@ -520,6 +659,7 @@ export class RealSigns {
     this.originX = x;
     this.originZ = z;
     for (const o of this.objects) o.position.set(this.at.x - x, 0, this.at.z - z);
+    this.lamps.position.set(this.at.x - x, 0, this.at.z - z);
   }
 
   private cellsWithin(cx: number, cz: number, range: number): string[] {
@@ -537,6 +677,10 @@ export class RealSigns {
 
   update(cx: number, cz: number) {
     const now = performance.now();
+    if (now - this.lampT >= 100) {
+      this.lampT = now;
+      this.updateLamps(this.clock());
+    }
     if (now - this.lastT < 300) return;
     this.lastT = now;
     const cells = this.cellsWithin(cx, cz, this.range);
@@ -553,6 +697,56 @@ export class RealSigns {
     if (key === this.key && !pending) return;
     this.key = key;
     this.rebuild(cells, gcells, fcells, cx, cz, Math.round(cx / 256) * 256, Math.round(cz / 256) * 256);
+  }
+
+  /** 点いている灯を、色が変わった時だけ並べ直す（t は世界共通の時刻、秒） */
+  updateLamps(t: number) {
+    const S = this.signals;
+    const n = S.length / 7;
+    if (this.lampState.length !== n * 2) this.lampState = new Uint8Array(n * 2).fill(255);
+    let changed = false;
+    for (let i = 0; i < n; i++) {
+      const code = S[i * 7 + 5];
+      const c = carLight(t, code), p = pedLight(t, code);
+      if (this.lampState[i * 2] !== c || this.lampState[i * 2 + 1] !== p) {
+        this.lampState[i * 2] = c;
+        this.lampState[i * 2 + 1] = p;
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+    const ax = this.at.x, az = this.at.z;
+    let k = 0;
+    const put = (x: number, y: number, z: number, nx: number, nz: number, size: number, cell: number, color: THREE.Color) => {
+      if (k >= LAMP_MAX) return;
+      q.setFromAxisAngle(up, Math.atan2(nx, nz));
+      m.compose(pos.set(x - ax, y, z - az), q, sc.set(size, size, 1));
+      this.lamps.setMatrixAt(k, m);
+      this.lamps.setColorAt(k, color);
+      this.lampCell.setX(k, cell);
+      k++;
+    };
+    for (let i = 0; i < n; i++) {
+      const o = i * 7;
+      const fx = S[o + 3], fz = S[o + 4];
+      const h = signalHeads(S[o], S[o + 1], S[o + 2], fx, fz, S[o + 6]);
+      const c = this.lampState[i * 2], p = this.lampState[i * 2 + 1];
+      // 車の灯: 上から赤・黄・青
+      const slot = c === CAR.red ? 0 : c === CAR.yellow ? 1 : 2;
+      const fo = SIG_BOX_D / 2 + 0.012;
+      put(h.car.x + fx * fo, h.car.y + SIG_LAMP_DY * (1 - slot), h.car.z + fz * fo, fx, fz, SIG_LAMP_R * 2, 0, c === CAR.red ? LIT.red : c === CAR.yellow ? LIT.yellow : LIT.green);
+      // 歩行者の灯: 上が赤（立つ人）、下が青（歩く人）。点滅の消えている間は無し
+      if (p === PED.off) continue;
+      const po = PED_BOX_D / 2 + 0.012;
+      const red = p === PED.red;
+      put(h.ped.x + h.gx * po, h.ped.y + (red ? PED_DY : -PED_DY), h.ped.z + h.gz * po, h.gx, h.gz, PED_S, red ? 1 : 2, red ? LIT.red : LIT.green);
+    }
+    this.lamps.count = k;
+    this.lamps.instanceMatrix.needsUpdate = true;
+    if (this.lamps.instanceColor) this.lamps.instanceColor.needsUpdate = true;
+    this.lampCell.needsUpdate = true;
+    this.stats.lamps = k;
   }
 
   /** 区画 1 つの規制標識と、案内標識の柱・腕・裏を焼き込む（区画の隅からの相対） */
@@ -586,6 +780,44 @@ export class RealSigns {
           q.plate(ax, y + 4.6, az, -fz, fx, 0.42, 1.1, cellUv(CELLS.yabane));
           q.plate(ax, y + 4.6, az, fz, -fx, 0.42, 1.1, cellUv(CELLS.yabane));
         }
+        continue;
+      }
+      if (type === SIGN_TYPES.signal) {
+        // 柱・道の上へ張り出す腕・縦型の灯器（上から赤・黄・青）と庇・歩行者の灯器（上が赤、下が青）
+        const reach = D[o + 7];
+        const h = signalHeads(x, y, z, fx, fz, reach);
+        b.prism(x, y - 0.3, z, fx, fz, 0.2, 0.2, SIG_ARM_Y + 0.55, SIGNAL_POST, WHITE_UV);
+        b.beam(x, y + SIG_ARM_Y, z, h.gx, h.gz, reach + 0.25, 0.12, SIGNAL_POST, WHITE_UV);
+        const c = h.car;
+        b.prism(c.x, c.y + 0.68, c.z, fx, fz, 0.06, 0.06, SIG_ARM_Y - SIG_HEAD_Y - 0.68, SIGNAL_POST, WHITE_UV);
+        b.prism(c.x, c.y - 0.68, c.z, fx, fz, 0.44, SIG_BOX_D, 1.36, SIGNAL_BOX, WHITE_UV);
+        // 箱の上と下
+        for (const [yy, ny] of [
+          [c.y + 0.68, 1],
+          [c.y - 0.68, -1],
+        ] as const) {
+          const ax = fx * (SIG_BOX_D / 2), az = fz * (SIG_BOX_D / 2), rx = h.gx * 0.22, rz = h.gz * 0.22;
+          const q0 = [c.x - ax - rx, yy, c.z - az - rz], q1 = [c.x + ax - rx, yy, c.z + az - rz], q2 = [c.x + ax + rx, yy, c.z + az + rz], q3 = [c.x - ax + rx, yy, c.z - az + rz];
+          if (ny > 0) b.quad(q0, q1, q2, q3, [0, 1, 0], WHITE_UV, SIGNAL_BOX);
+          else b.quad(q3, q2, q1, q0, [0, -1, 0], WHITE_UV, SIGNAL_BOX);
+        }
+        const fo = SIG_BOX_D / 2 + 0.004;
+        for (let i = 0; i < 3; i++) {
+          const ly = c.y + SIG_LAMP_DY * (1 - i);
+          b.plate(c.x + fx * fo, ly, c.z + fz * fo, fx, fz, SIG_LAMP_R * 2, SIG_LAMP_R * 2, cellUv(CELLS.lamp), LAMP_OFF[i]);
+          // 庇（灯の上に前へ出る板。上下両面）
+          const top = ly + SIG_LAMP_R + 0.03, d = 0.2, w = 0.19;
+          const p0 = [c.x + fx * fo - h.gx * w, top, c.z + fz * fo - h.gz * w], p1 = [c.x + fx * fo + h.gx * w, top, c.z + fz * fo + h.gz * w];
+          const p2 = [p1[0] + fx * d, top - 0.04, p1[2] + fz * d], p3 = [p0[0] + fx * d, top - 0.04, p0[2] + fz * d];
+          // p0 → p1 → p2 の並びは下から見て反時計回り
+          b.quad(p0, p1, p2, p3, [0, -1, 0], WHITE_UV, SIGNAL_BOX);
+          b.quad(p3, p2, p1, p0, [0, 1, 0], WHITE_UV, SIGNAL_BOX);
+        }
+        // 歩行者の灯器（道の方を向く。柱に付ける）
+        const pd = h.ped;
+        b.prism(pd.x, pd.y - 0.36, pd.z, h.gx, h.gz, 0.34, PED_BOX_D, 0.72, SIGNAL_BOX, WHITE_UV);
+        const po = PED_BOX_D / 2 + 0.004;
+        for (const dy of [PED_DY, -PED_DY]) b.plate(pd.x + h.gx * po, pd.y + dy, pd.z + h.gz * po, h.gx, h.gz, PED_S, PED_S, WHITE_UV, PED_OFF);
         continue;
       }
       if (type === SIGN_TYPES.fence) {
@@ -795,7 +1027,19 @@ export class RealSigns {
       o.position.set(ox - this.originX, 0, oz - this.originZ);
       this.group.add(o);
     }
-    this.stats = { signs, guides: shown.length };
+    // 信号機（規制標識の範囲の区画）。点いている灯は updateLamps で並べる
+    this.signals = [];
+    for (const k of cells)
+      for (const t of this.data.index.signs[k]) {
+        const o = t * SIGN_REC;
+        if (D[o + 5] !== SIGN_TYPES.signal) continue;
+        const y = Number.isNaN(D[o + 1]) ? this.heights.height(D[o], D[o + 2]) : D[o + 1];
+        this.signals.push(D[o], y, D[o + 2], D[o + 3], D[o + 4], D[o + 6], D[o + 7]);
+      }
+    this.lampState = new Uint8Array(0);
+    this.lamps.position.set(ox - this.originX, 0, oz - this.originZ);
+    this.updateLamps(this.clock());
+    this.stats = { signs, guides: shown.length, signals: this.signals.length / 7, lamps: this.stats.lamps };
     this.buildMs.push(performance.now() - t0);
     if (this.buildMs.length > 200) this.buildMs.splice(0, 100);
   }

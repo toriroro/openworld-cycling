@@ -11,8 +11,12 @@
 // 北海道の草案 28 章: 案内標識は幹線どうしの交差点だけにし、同じ向きの案内標識を 300m 以内に重ねない。
 //   町の外の道の端に矢羽根（固定式視線誘導柱）、開けた農地・草地の道の北西側に防雪柵、住宅街の道の止まれに停止線
 // 北海道の草案 29 章: 走る道の止まれの腕にも停止線（接続点へ入る側の車線）と路面の「止まれ」の文字。住宅街の道にも文字
+// 信号機（都市と交通の草案 6.4）: 町の中の、幹線・一般道の腕が 3 本以上ある接続点。腕ごとに、出ていく向きの左の角の少し外に
+//   縦型の信号機（車の灯は向かってくる車の方、歩行者の灯はその腕の横断歩道の向こう側の方）。信号のある接続点には止まれを立てない
 
+import { hashString } from "../../src/shared/world/hash.ts";
 import { SIGN_REC, SIGN_TYPES, type HokkaidoStreetIndex } from "../../src/shared/world/hokkaido.ts";
+import { signalCode } from "../../src/shared/world/signal.ts";
 import type { JunctionShape } from "../../src/sim/junction-shape.ts";
 import type { BuiltRoad } from "./roads.ts";
 import { type BuildingIndex, coverageAt, type CoverageGrid, type CrossMark, CURB, type RideIndex, type RoadsideSample, type StreetIndex } from "./sidewalks.ts";
@@ -36,6 +40,11 @@ const YABANE_PITCH = 48;
 /** 防雪柵: 道の端からの距離、続く長さの下限 (m)【初期値】 */
 const FENCE_OFFSET = 6;
 const FENCE_MIN_RUN = 120;
+/** 信号を置く接続点の込み具合の下限【初期値】: 幹線を含む接続点と、一般道どうしの接続点 */
+const SIGNAL_COV_MAIN = 0.06;
+const SIGNAL_COV = 0.2;
+/** 信号機の柱の、口からの道のり (m)【初期値】（横断歩道 0.8〜4.8m のすぐ外） */
+const SIGNAL_AT = 5.6;
 /** 冬の季節風の吹いてくる向き（北西。世界座標の北は −z） */
 const WIND = [-Math.SQRT1_2, -Math.SQRT1_2];
 
@@ -54,11 +63,13 @@ export function buildSigns(
   land: (x: number, z: number) => number,
   /** 接続点の舗装面（住宅街の道が走る道に出る所を見つける。北海道の草案 31 章） */
   pads?: { inside(x: number, z: number, margin: number): boolean },
+  /** 道をまたぐ名所の物（門など）の線分 [x0, z0, x1, z1]。向こう側の信号機を隠すなら、手前に置く */
+  screens: number[][] = [],
 ) {
   const pts: number[] = [];
   const index: Record<string, number[]> = {};
   const guides: [string, string, string][] = [];
-  const stats = { stop: 0, streetStop: 0, crosswalk: 0, oneway: 0, noEntry: 0, speed: 0, speedFromOsm: 0, guide: 0, guideSkippedNear: 0, yabane: 0, fencePanels: 0, fenceKm: 0, stopLine: 0, rideStopLine: 0, roadText: 0 };
+  const stats = { signalJunctions: 0, signals: 0, signalSkipped: 0, signalNearSide: 0, stop: 0, streetStop: 0, crosswalk: 0, oneway: 0, noEntry: 0, speed: 0, speedFromOsm: 0, guide: 0, guideSkippedNear: 0, yabane: 0, fencePanels: 0, fenceKm: 0, stopLine: 0, rideStopLine: 0, roadText: 0 };
   // 置いた案内標識（同じ向きのものを近くに重ねない）
   const guideGrid = new Map<string, number[]>();
   const guideNear = (x: number, z: number, fx: number, fz: number) => {
@@ -114,14 +125,77 @@ export function buildSigns(
     // 案内標識を立てる接続点: 名前の違う幹線が 2 本以上交わる所（北海道の草案 28 章。前は幹線と名前のある一般道でも立て、碁盤の目の中心部でほぼ全部の交差点に立った）
     const names = new Set(sh.arms.filter((a) => a.road.cls === 0 && a.road.name).map((a) => a.road.name));
     const guideJunction = names.size >= 2;
+    // 信号のある接続点: 舗装の幹線・一般道の腕が 3 本以上。幹線を含めば町の中、一般道だけなら町の中心
+    const majors = sh.arms.filter((a) => a.road.cls <= 1 && a.road.surface === "paved" && a.road.kind !== "cycleway");
+    const cvAt = coverageAt(cov, sh.center.x, sh.center.z);
+    const signal = majors.length >= 3 && cvAt >= (majors.some((a) => a.road.cls === 0) ? SIGNAL_COV_MAIN : SIGNAL_COV);
+    if (signal) {
+      stats.signalJunctions++;
+      const seed = hashString(sh.junction.id) % 1000;
+      const first = [...majors].sort((p, q) => p.road.cls - q.road.cls)[0];
+      for (const a of sh.arms) {
+        const ri = roadIndex.get(a.road.id);
+        if (ri === undefined || a.road.surface !== "paved" || a.hw < 2) continue;
+        const dir = a.arm.dir;
+        // 一方通行でこの腕へ出ていけないなら、向かってくる車がいない
+        if (noInbound(ri, dir === 1 ? -1 : 1)) continue;
+        // 出ていく向きの左（外向きに見て左 = −dir の側）の角の少し外
+        let p: ReturnType<typeof roadsideAt> = null;
+        for (const extra of [0, 1.2, 2.4, -0.8]) {
+          p = roadsideAt(ri, dir === 1 ? -1 : 1, a.mouthS + dir * (SIGNAL_AT + extra), 0.6, 0.9);
+          if (p) break;
+        }
+        if (!p) {
+          stats.signalSkipped++;
+          continue;
+        }
+        const axis = Math.abs(a.ux * first.ux + a.uz * first.uz) >= 0.5 ? 0 : 1;
+        // 車の灯は出ていく向きの左の車線の上（道の中心から半幅の半分）
+        let reach = Math.max(0.6, p.off - a.hw * 0.5);
+        let fx = -a.ox, fz = -a.oz;
+        // 門などが接続点と灯の間をまたぐなら、向かい側の腕（入ってくる腕）の手前の左に置く
+        const hx = p.x + fz * reach, hz = p.z - fx * reach;
+        if (screens.some((g) => segmentsCross(sh.center.x, sh.center.z, hx, hz, g[0], g[1], g[2], g[3]))) {
+          const b = sh.arms.find((q) => q !== a && q.ux * a.ux + q.uz * a.uz < -0.7);
+          const rb = b ? roadIndex.get(b.road.id) : undefined;
+          const pb = b && rb !== undefined ? roadsideAt(rb, b.arm.dir, b.mouthS + b.arm.dir * SIGNAL_AT, 0.6, 0.9) : null;
+          if (!b || !pb) {
+            stats.signalSkipped++;
+            continue;
+          }
+          p = pb;
+          fx = b.ox;
+          fz = b.oz;
+          reach = Math.max(0.6, pb.off - b.hw * 0.5);
+          stats.signalNearSide++;
+        }
+        push(p.x, p.y, p.z, fx, fz, SIGN_TYPES.signal, signalCode(seed, axis), reach);
+        stats.signals++;
+      }
+    }
     for (const a of sh.arms) {
       const ri = roadIndex.get(a.road.id);
       if (ri === undefined) continue;
       const dir = a.arm.dir;
       const mark = marks?.[sh.junction.arms.indexOf(a.arm)] ?? 0;
       const ox = a.ox, oz = a.oz;
-      // 止まれ: 下位の道（横断歩道の無い腕）
-      if (a.road.cls > minCls && !mark && !noInbound(ri, dir)) {
+      // 信号のある接続点: 横断歩道の無い舗装の腕に停止線だけ（入る側の車線）
+      if (signal) {
+        if (!mark && a.road.surface === "paved" && a.hw >= 2 && !noInbound(ri, dir)) {
+          const list = roadside.get(ri + "|" + dir);
+          let best: RoadsideSample | null = null;
+          for (const q of list ?? []) if (!best || Math.abs(q.s - (a.mouthS + dir * 1.5)) < Math.abs(best.s - (a.mouthS + dir * 1.5))) best = q;
+          if (best && Math.abs(best.s - (a.mouthS + dir * 1.5)) <= 2.5 && !best.span) {
+            const oneway = roads[ri].oneway && info[ri].forward !== null;
+            const lo = oneway ? -(a.hw - 0.3) : 0.1, hi = a.hw - 0.3;
+            const c = (lo + hi) / 2;
+            push(best.x + best.nx * c, best.y, best.z + best.nz * c, -ox, -oz, SIGN_TYPES.stopLine, Math.round((hi - lo) * 100) / 100, 0.016);
+            stats.rideStopLine++;
+          }
+        }
+      }
+      // 止まれ: 下位の道（横断歩道の無い腕）。信号のある接続点には立てない
+      else if (a.road.cls > minCls && !mark && !noInbound(ri, dir)) {
         const p = roadsideAt(ri, dir, a.mouthS + dir * 2.5);
         if (p) {
           push(p.x, p.y, p.z, ox, oz, SIGN_TYPES.stop);
@@ -359,4 +433,12 @@ export function buildSigns(
     }
 
   return { pts: Float32Array.from(pts), index, guides, stats: { ...stats, fenceKm: Math.round(stats.fenceKm * 10) / 10, MB: +((pts.length * 4) / 1048576).toFixed(1) } };
+}
+
+/** 線分 (a0, a1) と (b0, b1) が交わるか */
+function segmentsCross(ax: number, az: number, bx: number, bz: number, cx: number, cz: number, dx: number, dz: number): boolean {
+  const o = (px: number, pz: number, qx: number, qz: number, rx: number, rz: number) => (qx - px) * (rz - pz) - (qz - pz) * (rx - px);
+  const d1 = o(ax, az, bx, bz, cx, cz), d2 = o(ax, az, bx, bz, dx, dz);
+  const d3 = o(cx, cz, dx, dz, ax, az), d4 = o(cx, cz, dx, dz, bx, bz);
+  return d1 * d2 < 0 && d3 * d4 < 0;
 }
