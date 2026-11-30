@@ -364,7 +364,16 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
     // 丘へ上る短い道（碁盤の西の端から丘を回る道まで）の、丘の坂の所には家を置かない（道の脇の地面を路面に合わせるので、坂の家の土台が浮いた。15.24）
     if (r.kind === "spoke" && Math.hypot(x - HILL.x, z - HILL.z) < HILL.r * 1.2) return null;
     // 東の工業地帯（東町。15.23）: 道に沿って工場・倉庫が並ぶ
-    if (town === "東町") return { p: 0.85, f: [30, 46] as P, d: [32, 40] as P, use: (v: number) => (v < 0.55 ? "warehouse" : "factory") as OutLot["use"], dense: true };
+    if (town === "東町")
+      return {
+        p: 0.85,
+        f: [30, 46] as P,
+        d: [32, 40] as P,
+        use: (v: number) => (v < 0.55 ? "warehouse" : "factory") as OutLot["use"],
+        dense: true,
+        // 4 つに 1 つほどは物流倉庫・大きな工場（間口 80〜130m、奥行き 55〜75m）
+        big: { p: 0.25, f: [80, 130] as P, d: [55, 75] as P },
+      };
     // 海沿いの道: 家が並ぶ（海側は砂浜なので置かない。下の side の判定）。つなぎの道も家
     // 家の出る割合は 2026-11-30 に下げた（郊外の沿道に家が建ちすぎ。島の草案 15.22）。さらに HAMLET で集まる所とまばらな所に分ける
     if (r.kind === "coast") return { p: 0.7, f: [11, 15] as P, d: [18, 22] as P, use: (v: number) => (v < 0.9 ? "house" : "shop") as OutLot["use"] };
@@ -408,7 +417,10 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
       while (s < total - 8) {
         const a = at(s);
         const pr = profile(r, a[0], a[1]);
-        const f = pr ? pr.f[0] + (pr.f[1] - pr.f[0]) * u(salt, side, k * 3) : 12;
+        // 大きな施設（工業地帯の物流倉庫・工場。15.25）: big の割合で、間口・奥行きを big の範囲にする
+        const huge = !!pr && "big" in pr && !!pr.big && u(salt, side, k * 3 + 9) < pr.big.p;
+        const fr = huge && pr && "big" in pr && pr.big ? pr.big.f : pr ? pr.f : ([12, 12] as P);
+        const f = fr[0] + (fr[1] - fr[0]) * u(salt, side, k * 3);
         const b = at(Math.min(total, s + f));
         k++;
         s += f;
@@ -416,7 +428,8 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
         const tx = (b[0] - a[0]) / (len(a, b) || 1), tz = (b[1] - a[1]) / (len(a, b) || 1);
         // 外向きの法線（進む向きの右が side = 1）
         const nx = -tz * side, nz = tx * side;
-        const d = pr.d[0] + (pr.d[1] - pr.d[0]) * u(salt, side, k * 3 + 2);
+        const dr = huge && "big" in pr && pr.big ? pr.big.d : pr.d;
+        const d = dr[0] + (dr[1] - dr[0]) * u(salt, side, k * 3 + 2);
         // 海沿いの道の海側（中心から離れる向き）は砂浜にする
         if (r.kind === "coast" && nx * a[0] + nz * a[1] > 0) continue;
         const o0 = r.hw + WALK;

@@ -46,6 +46,8 @@ const ISLAND_PLACES = [
   ["edge-n", -300, -1180],
   // 東の工業地帯（15.23）
   ["industry", 1450, 0],
+  // オフィス街（15.25）
+  ["office", 60, -400],
 ];
 const places = WORLD === "island" ? ISLAND_PLACES : PLACES;
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;

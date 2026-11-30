@@ -148,7 +148,14 @@ const LINE_TAGS: Record<LineKind, Tags> = {
   street: { highway: "residential", maxspeed: "30" },
 };
 
-export type Zone = "civic" | "arcade" | "commercial" | "residential" | "industrial";
+export type Zone = "civic" | "arcade" | "commercial" | "residential" | "industrial" | "office";
+/**
+ * オフィス街（ユーザーの指定 2026-12-01「市街部にオフィス街も追加したい」。島の草案 15.25）【初期値】: 中央通の両側の北2条〜北5条・西3丁目〜東3丁目の区画。
+ * 区画を 2〜4 つの大きな敷地に分け、8〜20 階のオフィスビル（中心に近いほど高い）。一部は広場
+ */
+export const OFFICE = { i0: -3, i1: 2, j0: -5, j1: -2, floors: [8, 20] as [number, number], plaza: 0.15 } as const;
+/** 工業地帯の大きな施設: まとめた区画のうち、この割合を 1 つの大きな工場（敷地の 7 割ほどの建物と構内）にする【初期値】 */
+export const BIG_PLANT = 0.45;
 /** 工業地帯（ユーザーの指定 2026-11-30「東側のエリアを工業地帯に」。島の草案 15.23）: この番号より東のまとめた区画（東9・10丁目）は工場と倉庫 */
 export const INDUSTRY_I0 = 8;
 type Side = "n" | "s" | "w" | "e";
@@ -174,7 +181,7 @@ export interface Block {
   gone: boolean;
 }
 
-export type LotUse = "house" | "shop" | "tenant" | "apartment" | "civic" | "store" | "parking" | "green" | "vacant" | "field" | "factory";
+export type LotUse = "house" | "shop" | "tenant" | "apartment" | "civic" | "store" | "parking" | "green" | "vacant" | "field" | "factory" | "plant" | "office";
 
 export interface Lot {
   block: number;
@@ -467,8 +474,13 @@ export function buildTown(seed: number): Town {
       }
       const sides = { n: sideOf(false, j, i, 1), s: sideOf(false, j + 1, i, 1), w: sideOf(true, i, j, 1), e: sideOf(true, i + 1, j, 1) };
       const changed = (Object.keys(sides) as Side[]).some((k) => sides[k] !== plain[k]);
-      blocks.push(makeBlock(i, j, i, j, 1, plain, changed));
-      if (changed) extra.push(makeBlock(i, j, i, j, 1, sides, false));
+      const office = i >= OFFICE.i0 && i <= OFFICE.i1 && j >= OFFICE.j0 && j <= OFFICE.j1;
+      blocks.push(makeBlock(i, j, i, j, 1, plain, changed || office));
+      if (office) {
+        const ob = makeBlock(i, j, i, j, 1, sides, false);
+        ob.zone = "office";
+        extra.push(ob);
+      } else if (changed) extra.push(makeBlock(i, j, i, j, 1, sides, false));
     }
   // まとめた組: 名前は組の中でいちばん中心に近い升
   for (const key of merged) {
@@ -520,6 +532,25 @@ export function buildTown(seed: number): Town {
     const empty = (k: number, salt: number) => vac > 0 && u(bi, k, salt) < vac;
     if (b.zone === "civic") {
       lots.push({ block: bi, rect: r, front: null, corner: null, use: "civic", no: 1, poly: [] });
+      return;
+    }
+    if (b.zone === "office") {
+      // オフィス街: 区画を 2×2（ときどき 1×2）の大きな敷地に分ける。敷地の間に 8m の通り抜け
+      const gap = 8;
+      const halves = (a0: number, a1: number, n: number) => [...Array(n).keys()].map((k): [number, number] => [a0 + ((a1 - a0 + gap) * k) / n, a0 + ((a1 - a0 + gap) * (k + 1)) / n - gap]);
+      const nx = u(bi, 401) < 0.3 ? 1 : 2;
+      for (const [z0, z1] of halves(r.z0, r.z1, 2))
+        for (const [x0, x1] of halves(r.x0, r.x1, nx)) {
+          const front: Side = z0 === r.z0 ? "n" : "s";
+          const corner: Side | null = x0 === r.x0 ? "w" : x1 === r.x1 ? "e" : null;
+          const k = lots.length;
+          lots.push({ block: bi, rect: { x0, x1, z0, z1 }, front, corner, use: u(bi, k, 403) < OFFICE.plaza ? "green" : "office", no: 0, poly: [] });
+        }
+      return;
+    }
+    if (b.zone === "industrial" && u(bi, 501) < BIG_PLANT) {
+      // 大きな工場: 区画の全部を 1 つの構内に（建物は下の plant。周りは構内の空き地）
+      lots.push({ block: bi, rect: r, front: null, corner: null, use: "plant", no: 0, poly: [] });
       return;
     }
     if (b.zone === "industrial") {
@@ -718,6 +749,25 @@ export function buildTown(seed: number): Town {
         style("strip", 1);
         break;
       }
+      case "plant": {
+        // 大きな工場: 構内の真ん中に、構内の 6〜7 割の長さの建物（平屋か 2〜3 階）
+        inset = { n: 12, s: 12, w: 12, e: 12 };
+        maxAlong = (r.x1 - r.x0) * (0.6 + 0.12 * t(1));
+        maxDepth = (r.z1 - r.z0) * (0.45 + 0.15 * t(2));
+        tags.building = "industrial";
+        style("strip", 1 + Math.floor(t(3) * 3));
+        break;
+      }
+      case "office": {
+        // オフィスビル: 敷地いっぱいに近く（通りの側は 5m 下がる）。中心に近いほど高い
+        inset = { n: 3, s: 3, w: 3, e: 3 };
+        const b = blocks[lot.block];
+        const near = Math.max(Math.abs(b.i + 0.5), Math.abs(b.j + 0.5)) * PITCH;
+        const tall = 1 - Math.min(1, Math.max(0, (near - 2 * PITCH) / (3.5 * PITCH)));
+        tags.building = "office";
+        style("tenant", Math.round(OFFICE.floors[0] + (OFFICE.floors[1] - OFFICE.floors[0]) * (0.35 * tall + 0.65 * t(1) * (0.5 + 0.5 * tall))), t(2) < 0.4);
+        break;
+      }
       case "factory": {
         // 工業地帯の工場・倉庫（外の港町と同じ形）
         inset = { n: 3, s: 3, w: 3, e: 3 };
@@ -732,7 +782,7 @@ export function buildTown(seed: number): Town {
         return;
     }
     // 通りに面した辺は下がりを取る（家は前庭、店は軒先）。角の敷地の横の辺は 2m 以上
-    if (lot.front) inset[lot.front] = lot.use === "house" ? 2 + 2.5 * t(7) : 1.4 + 0.6 * t(7);
+    if (lot.front) inset[lot.front] = lot.use === "house" ? 2 + 2.5 * t(7) : lot.use === "office" ? 5 : 1.4 + 0.6 * t(7);
     if (lot.corner) inset[lot.corner] = Math.max(inset[lot.corner], 2 + t(8));
     let x0 = r.x0 + inset.w;
     let x1 = r.x1 - inset.e;

@@ -1,7 +1,7 @@
 // 初期の島の中心の町（scripts/island/town.ts。島の草案 4 章・9 章 I-a、15.19 の縁の不揃い、15.21・15.22 の外ほど少ない道と建物、縁の角の曲がった道）の決め事を確かめる。
 
 import { describe, expect, it } from "vitest";
-import { blockName, buildTown, CORE, EDGE_CURVES, HALF, INDUSTRY_I0, insideQuad, PITCH, SPARSE, WALK } from "../scripts/island/town.ts";
+import { blockName, buildTown, CORE, EDGE_CURVES, HALF, INDUSTRY_I0, insideQuad, OFFICE, PITCH, SPARSE, WALK } from "../scripts/island/town.ts";
 import { parseAddressName } from "../src/shared/world/address.ts";
 
 describe("島の中心の町", () => {
@@ -67,6 +67,20 @@ describe("島の中心の町", () => {
     }
     // ほかの区画は工業地帯にしない
     for (const b of kept) if (b.span === 1 || b.i0 < INDUSTRY_I0) expect(b.zone).not.toBe("industrial");
+  });
+
+  it("オフィス街: 北2条〜北5条・西3丁目〜東3丁目は 8〜20 階のオフィスビル。工業地帯には大きな工場がある", () => {
+    const office = kept.filter((b) => b.zone === "office");
+    expect(office.length).toBe((OFFICE.i1 - OFFICE.i0 + 1) * (OFFICE.j1 - OFFICE.j0 + 1));
+    const towers = town.buildings.filter((x) => town.blocks[town.lots[Number(x.id.slice(1))].block].zone === "office");
+    expect(towers.length).toBeGreaterThan(office.length);
+    for (const x of towers) {
+      const lv = Number(x.tags["building:levels"]);
+      expect(lv).toBeGreaterThanOrEqual(OFFICE.floors[0]);
+      expect(lv).toBeLessThanOrEqual(OFFICE.floors[1]);
+    }
+    const plants = town.lots.filter((l) => l.use === "plant" && !town.blocks[l.block].gone);
+    expect(plants.length).toBeGreaterThan(0);
   });
 
   it("縁の角の曲がった道: 両端は碁盤の道の点、その間の碁盤の道は無い", () => {
