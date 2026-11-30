@@ -48,6 +48,9 @@ const MOON = 2;
 /** 月の高さ（向きの上の成分。水平の成分は 1 前後）。0.75（約 37°）→ 3（約 72°）で、屋根と道の面に光を回す */
 const MOON_UP = 3;
 const MOON_DIM = 0.5;
+/** 月の光が効き始める日の高さと、満ちる日の高さ（rad）。前は日が沈んでから（-0.02 rad より下、夜の量で -0.2 まで）だった */
+const MOON_FROM = 0.0;
+const MOON_TO = 0.2;
 /** 光を受けない材質の夜の明るさ（0.22 → 0.42） */
 const UNLIT_NIGHT = 0.42;
 /** 夜の露出（1.0 → 1.2） */
@@ -86,6 +89,7 @@ export class Environment {
   private tmp = new THREE.Color();
   private sunColor = new THREE.Color();
   private sunDir = new THREE.Vector3(0, 1, 0);
+  private tmpDir = new THREE.Vector3();
 
   constructor(private scene: THREE.Scene) {
     this.sky = new Sky();
@@ -194,17 +198,17 @@ export class Environment {
     su.rayleigh.value = 1.4 * (1 - 0.5 * oc);
     su.turbidity.value = 4 + 8 * dim;
 
-    // 日の光。日が沈んだら月の光（向きは太陽の反対側の上）
+    // 日の光と月の光（向きは太陽の反対側の上）を 1 つの光に重ねる。
+    // 夕方・明け方は日が地平線にあって日の光がほぼ無いので、月の光を日が 0.2 rad（約 11°）より低い所から効かせる
     const sunColor = this.sunColor.setRGB(1, 0.94 - 0.25 * low, 0.86 - 0.4 * low);
-    if (el > -0.02) {
-      this.sunDir.copy(dir);
-      this.sun.intensity = 3.2 * smooth(el, -0.02, 0.3) * (1 - 0.88 * dim);
-      this.sun.color.copy(sunColor);
-    } else {
-      this.sunDir.set(-dir.x, MOON_UP, -dir.z).normalize();
-      this.sun.intensity = MOON * night * (1 - MOON_DIM * dim);
-      this.sun.color.copy(C_MOON);
-    }
+    const sunI = el > -0.02 ? 3.2 * smooth(el, -0.02, 0.3) * (1 - 0.88 * dim) : 0;
+    const moonI = MOON * (1 - smooth(el, MOON_FROM, MOON_TO)) * (1 - MOON_DIM * dim);
+    const total = sunI + moonI;
+    const mw = total > 1e-6 ? moonI / total : 0;
+    this.tmpDir.set(-dir.x, MOON_UP, -dir.z).normalize();
+    this.sunDir.copy(dir).multiplyScalar(1 - mw).addScaledVector(this.tmpDir, mw).normalize();
+    this.sun.intensity = total;
+    this.sun.color.copy(sunColor).lerp(C_MOON, mw);
     this.sun.castShadow = this.shadows && el > 0.02 && dim < 0.6;
 
     this.hemi.color.copy(C_HEMI_NIGHT).lerp(C_HEMI_DAY, day).lerp(C_HEMI_OVERCAST, dim * day);

@@ -1,12 +1,12 @@
 // 夜の明るさの確認。島の同じ所・同じ時刻を、スマホの見える大きさ（縦 402×680、横 874×342＋左右 61px）で撮る。
 // 開発サーバーが動いている前提（MAP_BASE、既定 5183）。
 //   OUT=artifacts/night/before node scripts/night-shots.mjs
-// 組: 時刻（21・2・18・5 時、晴れ）、21 時の曇り・霧、21 時の画質「軽量」。
+// 組: 時刻（21・2・18・5・17・19 時、晴れ）、18 時の曇り、21 時の曇り・霧、21 時の画質「軽量」。
 // 視点は 2 つ（eye: 自転車の後ろの少し上、high: 斜め上 40m）。画面の部品は隠す。
 // 出力: <OUT>/<組>-<視点>-<縦|横>.png と、画面の真ん中の帯の平均の明るさ（0〜255）を result.json に。
 
 import { chromium } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const base = process.env.MAP_BASE || "http://localhost:5183";
 const out = process.env.OUT || "artifacts/night/shots";
@@ -19,6 +19,9 @@ const CASES = [
   { name: "02h", time: 2, weather: "clear" },
   { name: "18h", time: 18, weather: "clear" },
   { name: "05h", time: 5, weather: "clear" },
+  { name: "17h", time: 17, weather: "clear" },
+  { name: "19h", time: 19, weather: "clear" },
+  { name: "18h-cloudy", time: 18, weather: "cloudy" },
   { name: "12h", time: 12, weather: "clear" },
   { name: "21h-cloudy", time: 21, weather: "cloudy" },
   { name: "21h-fog", time: 21, weather: "fog" },
@@ -26,7 +29,9 @@ const CASES = [
 ].filter((c) => !process.env.ONLY || process.env.ONLY.split(",").includes(c.name));
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
-const result = {};
+// 前の結果に書き足す（ONLY で一部の組だけ撮り直す時のため）
+const resultFile = `${out}/result.json`;
+const result = existsSync(resultFile) ? JSON.parse(readFileSync(resultFile, "utf8")) : {};
 for (const c of CASES) {
   const page = await (await browser.newContext({ viewport: { width: 402, height: 680 }, deviceScaleFactor: 2, hasTouch: true })).newPage();
   const errors = [];
@@ -36,10 +41,20 @@ for (const c of CASES) {
   const ready = () => page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   await ready();
   await page.waitForTimeout(5000);
-  const pose = await page.evaluate(() => {
-    const q = window.__dev.game.ride.pose();
-    return { x: q.x, y: q.y, z: q.z, dx: q.dx, dz: q.dz };
-  });
+  // ほかの作業で頁が読み直された時は、もう一度待つ
+  let pose = null;
+  for (let i = 0; i < 5 && !pose; i++) {
+    pose = await page
+      .evaluate(() => {
+        const q = window.__dev?.game?.ride?.pose();
+        return q ? { x: q.x, y: q.y, z: q.z, dx: q.dx, dz: q.dz } : null;
+      })
+      .catch(() => null);
+    if (!pose) {
+      await ready();
+      await page.waitForTimeout(4000);
+    }
+  }
   // 画面の部品は隠し、カメラを決める（3D の明るさを比べる。island-shots.mjs と同じ形）。
   // ほかの作業で頁が読み直されることがあるので、撮る度に確かめて入れ直す
   const setCam = async (view) => {
@@ -84,6 +99,7 @@ for (const c of CASES) {
       return Math.round((s / (d.length / 4)) * 10) / 10;
     }, `data:image/png;base64,${buf.toString("base64")}`);
     result[`${c.name}-${tag}`] = lum;
+    writeFileSync(resultFile, JSON.stringify(result, null, 1));
     console.log(file, "明るさ", lum);
   };
   for (const v of ["eye", "high"]) {
@@ -99,5 +115,4 @@ for (const c of CASES) {
   if (errors.length) console.log(c.name, errors.slice(0, 3));
   await page.close();
 }
-writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 1));
 await browser.close();
