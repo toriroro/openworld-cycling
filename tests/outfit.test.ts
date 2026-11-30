@@ -27,4 +27,12 @@ describe("自転車と装いの設定", () => {
     withOutfit(DEFAULT_OUTFIT, { rider: { jerseyPattern: "stripes" } });
     expect(JSON.stringify(DEFAULT_OUTFIT)).toBe(before);
   });
+
+  it("体: 古い保存データ（体の項目が無い）は男性、知らない値も男性、選んだ体は残る", () => {
+    const old = JSON.parse(JSON.stringify(DEFAULT_OUTFIT));
+    delete old.rider.body;
+    expect(sanitizeOutfit(old).rider.body).toBe("man");
+    expect(sanitizeOutfit({ rider: { body: "robot" } }).rider.body).toBe("man");
+    for (const b of ["woman", "youth", "senior"] as const) expect(withOutfit(DEFAULT_OUTFIT, { rider: { body: b } }).rider.body).toBe(b);
+  });
 });

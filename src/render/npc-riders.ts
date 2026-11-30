@@ -3,7 +3,7 @@
 // sim/traffic の状態を読むだけ。
 
 import * as THREE from "three";
-import { DEFAULT_OUTFIT, type Outfit } from "../shared/outfit.ts";
+import { type BodyType, DEFAULT_OUTFIT, type Outfit } from "../shared/outfit.ts";
 import type { Traffic, Vehicle } from "../sim/traffic/traffic.ts";
 import { CyclistModel } from "./cyclist/cyclist.ts";
 
@@ -14,9 +14,20 @@ const RANGE = 70;
 const FRAMES = ["#2a2d30", "#8e9497", "#e9e7e0", "#2b4f8e", "#16191c"];
 const SKINS = ["#b07850", "#c99a74", "#8d5a3a", "#d8b08c"];
 const HELMETS = ["#e9e7e0", "#16191c", "#8e9497"];
+/** 配達員の体の割合（2026-11-30、ユーザーの指定「女性や老若男女」）【初期値】: 20 人あたり 男性 7・女性 6・若者 4・年配 3 */
+const BODIES: BodyType[] = [...Array(7).fill("man"), ...Array(6).fill("woman"), ...Array(4).fill("youth"), ...Array(3).fill("senior")];
+/** 髪の色: 年配は灰・白、ほかは黒・焦げ茶・茶（若者は金も） */
+const HAIR: Record<BodyType, string[]> = {
+  man: ["#141210", "#141210", "#3b2a1e"],
+  woman: ["#141210", "#3b2a1e", "#7a5434"],
+  youth: ["#141210", "#3b2a1e", "#7a5434", "#c09a62"],
+  senior: ["#8c8a86", "#e2e0da", "#8c8a86"],
+};
 
 function outfitFor(v: Vehicle): Outfit {
   const k = v.id;
+  // 体は識別子を混ぜて選ぶ（色の選び方 k % n と並びがそろわないように）
+  const body = BODIES[(Math.imul(k, 0x9e3779b1) >>> 7) % BODIES.length];
   return {
     ...DEFAULT_OUTFIT,
     bike: { ...DEFAULT_OUTFIT.bike, frame: k % 3 === 0 ? "steel" : "climb", frameColor: FRAMES[k % FRAMES.length], accentColor: "#16191c", tireWall: "black", wheels: "low" },
@@ -28,6 +39,8 @@ function outfitFor(v: Vehicle): Outfit {
       bibColor: "#1c1d20",
       helmetColor: HELMETS[(k >>> 2) % HELMETS.length],
       skinColor: SKINS[(k >>> 1) % SKINS.length],
+      body,
+      hairColor: HAIR[body][(k >>> 3) % HAIR[body].length],
       sockLength: "short",
       sockColor: "#1c1d20",
       shoeColor: "#2a2d30",

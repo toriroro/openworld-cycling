@@ -1,6 +1,10 @@
 {
   "portrait": {
     "errors": [],
+    "body": {
+      "type": "man",
+      "scale": 1
+    },
     "card": {
       "open": true,
       "title": "自転車店",
@@ -44,10 +48,10 @@
       }
     ],
     "ground": {
-      "frames": 307,
+      "frames": 291,
       "wheelGapM": {
         "min": 0,
-        "max": 0.032
+        "max": 0.025
       },
       "footGapM": {
         "min": 0.012
@@ -58,17 +62,17 @@
       }
     },
     "walk": {
-      "frames": 379,
+      "frames": 362,
       "pathM": 8.02,
       "sameRoad": true,
-      "walkFrames": 307,
-      "walkSeconds": 5.65,
-      "maxStepM": 0.146,
+      "walkFrames": 291,
+      "walkSeconds": 5.25,
+      "maxStepM": 0.223,
       "maxAt": {
         "from": "walk",
         "to": "walk",
-        "dtMs": 13.6,
-        "speedMs": 10.76
+        "dtMs": 170.1,
+        "speedMs": 1.31
       },
       "endPhase": "done"
     },
@@ -77,11 +81,15 @@
       "maxSideStepM": 0.042,
       "laneShift": 1.6,
       "offset": -1.65,
-      "speedKmh": 25.8
+      "speedKmh": 25.9
     }
   },
   "landscape": {
     "errors": [],
+    "body": {
+      "type": "man",
+      "scale": 1
+    },
     "card": {
       "open": true,
       "title": "自転車店",
@@ -125,7 +133,7 @@
       }
     ],
     "ground": {
-      "frames": 305,
+      "frames": 304,
       "wheelGapM": {
         "min": 0,
         "max": 0.032
@@ -139,23 +147,23 @@
       }
     },
     "walk": {
-      "frames": 375,
+      "frames": 376,
       "pathM": 8.02,
       "sameRoad": true,
-      "walkFrames": 305,
-      "walkSeconds": 5.81,
+      "walkFrames": 304,
+      "walkSeconds": 5.65,
       "maxStepM": 0.223,
       "maxAt": {
         "from": "walk",
         "to": "walk",
-        "dtMs": 270.6,
-        "speedMs": 0.82
+        "dtMs": 219,
+        "speedMs": 1.02
       },
       "endPhase": "done"
     },
     "junction": {
       "pressed": true,
-      "maxSideStepM": 0.187,
+      "maxSideStepM": 0.042,
       "laneShift": 1.6,
       "offset": -1.65,
       "speedKmh": 25.7

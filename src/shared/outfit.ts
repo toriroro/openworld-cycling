@@ -9,6 +9,8 @@ export const TIRE_WALLS = ["black", "tan"] as const;
 export const JERSEY_PATTERNS = ["plain", "band", "shoulder", "stripes"] as const;
 export const HELMET_SHAPES = ["road", "aero"] as const;
 export const SOCK_LENGTHS = ["short", "long"] as const;
+/** 乗る人の体（2026-11-30、ユーザーの指定「女性や老若男女の配達員」）。man は今までの体 */
+export const BODY_TYPES = ["man", "woman", "youth", "senior"] as const;
 
 export type FrameShape = (typeof FRAME_SHAPES)[number];
 export type RimDepth = (typeof RIM_DEPTHS)[number];
@@ -16,6 +18,9 @@ export type TireWall = (typeof TIRE_WALLS)[number];
 export type JerseyPattern = (typeof JERSEY_PATTERNS)[number];
 export type HelmetShape = (typeof HELMET_SHAPES)[number];
 export type SockLength = (typeof SOCK_LENGTHS)[number];
+export type BodyType = (typeof BODY_TYPES)[number];
+/** 体の名前（設定の画面） */
+export const BODY_NAMES: Record<BodyType, string> = { man: "男性", woman: "女性", youth: "若者", senior: "年配" };
 
 export interface BikeOutfit {
   frame: FrameShape;
@@ -29,6 +34,8 @@ export interface BikeOutfit {
 }
 
 export interface RiderOutfit {
+  /** 体。古い保存データには無いので man */
+  body: BodyType;
   jerseyPattern: JerseyPattern;
   jerseyColor: string;
   jerseyAccent: string;
@@ -123,6 +130,7 @@ export const DEFAULT_OUTFIT: Outfit = {
     saddleColor: "#16191c",
   },
   rider: {
+    body: "man",
     jerseyPattern: "shoulder",
     jerseyColor: "#3f9aa8",
     jerseyAccent: "#16191c",
@@ -177,6 +185,7 @@ export function sanitizeOutfit(value: unknown): Outfit {
       saddleColor: color(b.saddleColor, db.saddleColor),
     },
     rider: {
+      body: pick(r.body, BODY_TYPES, dr.body),
       jerseyPattern: pick(r.jerseyPattern, JERSEY_PATTERNS, dr.jerseyPattern),
       jerseyColor: color(r.jerseyColor, dr.jerseyColor),
       jerseyAccent: color(r.jerseyAccent, dr.jerseyAccent),

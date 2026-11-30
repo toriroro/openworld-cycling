@@ -27,7 +27,8 @@ for (const [w, h] of [[1440, 900], [844, 390], [390, 844], [1024, 768]]) {
   const bike = await check();
   // ライダーの頁に切り替え、ジャージの色を1つ選ぶ
   await page.click(".of-tab:nth-child(2)");
-  await page.click(".of-row:nth-child(2) .of-swatch:nth-child(8)");
+  // 乗る人の 1 行目は体、2 行目はジャージの柄、3 行目がジャージの色（2026-11-30 に体を足した）
+  await page.click(".of-row:nth-child(3) .of-swatch:nth-child(8)");
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${out}/panel-rider-${w}x${h}.png` });
   const rider = await check();
