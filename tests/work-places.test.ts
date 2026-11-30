@@ -53,6 +53,21 @@ const seedFor = (sign: number, k: number) => {
 describe("町の仕事の出どころ（配達の草案 16 章）", () => {
   const roads = streets();
 
+  it("自転車店・燃料店はほかの業種の 1/5 ほど。業種は隣の種どうしで固まらない", () => {
+    const c = new Array(32).fill(0);
+    let same = 0;
+    for (let s = 1; s <= 64000; s++) {
+      c[signOf(s)]++;
+      if (signOf(s) === signOf(s + 1)) same++;
+    }
+    const other = (64000 - c[27] - c[29]) / 30;
+    expect(c[27] / other).toBeGreaterThan(0.15);
+    expect(c[27] / other).toBeLessThan(0.25);
+    expect(c[29] / other).toBeGreaterThan(0.15);
+    expect(c[29] / other).toBeLessThan(0.25);
+    expect(same / 64000).toBeLessThan(0.05);
+  });
+
   it("店の業種の並びは看板の文字と同じ", () => {
     expect([...SHOP_SIGNS]).toEqual([...SIGN_TEXT]);
     expect(MEAL_SIGNS.map((i) => SHOP_SIGNS[i])).toEqual(["食堂", "そば処", "寿司", "焼肉", "ラーメン"]);

@@ -47,7 +47,25 @@ export interface WorkBuilding {
  * 2026-11-30: 前は (種 >>> 6) % 32 で、続き番号の建物（島の建物）の種はこの桁がほとんど変わらず、
  * 隣り合う 4〜10 棟が同じ業種になって、自転車店・燃料店の置き看板が並んでいた。種を混ぜてから取る（ユーザーの指定）
  */
-export const signOf = (seed: number) => hash(0x5164, seed) % 32;
+export function signOf(seed: number): number {
+  const h = hash(0x5164, seed);
+  const sign = h % 32;
+  if (!RARE_SIGNS.has(sign) || (h >>> 8) % RARE_KEEP === 0) return sign;
+  // 自転車店・燃料店にならなかった分は、ほかの 30 の業種へ割り振る
+  let k = (h >>> 16) % (32 - RARE_SIGNS.size);
+  for (let i = 0; i < 32; i++) {
+    if (RARE_SIGNS.has(i)) continue;
+    if (k-- === 0) return i;
+  }
+  return 0;
+}
+
+/**
+ * 数を減らす業種（自転車店 27・燃料店 29）と、残す割合（1 / RARE_KEEP）。
+ * 2026-11-30: 業種を同じ割合にすると、島の中心の 450m に自転車店が 29 軒・燃料店が 23 軒あった（ユーザーの指定で減らす）
+ */
+const RARE_SIGNS: ReadonlySet<number> = new Set([27, 29]);
+const RARE_KEEP = 5;
 
 function scan(b: HokkaidoBuildings, cx: number, cz: number, r: number, keep: (style: number, seed: number) => number | null, inside?: (x: number, z: number) => boolean): WorkBuilding[] {
   const cell = b.index.cell;
