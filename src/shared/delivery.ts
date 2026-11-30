@@ -187,6 +187,14 @@ export function sameWay(o: { pickup: { x: number; z: number }; dropoff: { x: num
 }
 const d2s = (a: { x: number; z: number }, b: { x: number; z: number }) => Math.hypot(a.x - b.x, a.z - b.z);
 
+/**
+ * 雨の日の注文【初期値】（2026-12-01 ユーザーの指定）: 届く間隔を gap 倍（注文が増える）、報酬を reward 倍（10 円単位に丸める）
+ */
+export const RAIN_ORDERS = { gap: 0.7, reward: 1.2 };
+export function rainReward(reward: number, raining: boolean): number {
+  return raining ? Math.round((reward * RAIN_ORDERS.reward) / 10) * 10 : reward;
+}
+
 /** 報酬 (円)。10 円単位 */
 export function orderReward(distance: number, kind: OrderKind = "meal", approach = 0, factor = 1): number {
   const t = KIND_TERMS[kind];

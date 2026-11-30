@@ -134,3 +134,20 @@ describe("雪の路面の自転車（2026-11-30）", () => {
     expect(until(sn.legs)).toBeLessThan(until(1) * 0.5);
   });
 });
+
+describe("雨の日の自転車（2026-12-01）", () => {
+  it("雨の日はブレーキ 0.7 倍、体力の減り 1.1 倍。脚の減りは変わらない", async () => {
+    const { rainBikeEffects, paceWatts, Stamina, DEFAULT_STAMINA } = await import("../src/shared/stamina.ts");
+    expect(rainBikeEffects(false)).toEqual({ brake: 1, energy: 1 });
+    const r = rainBikeEffects(true);
+    expect(r).toEqual({ brake: 0.7, energy: 1.1 });
+    const fair = new Stamina(), rain = new Stamina();
+    for (let i = 0; i < 600; i++) {
+      fair.update(paceWatts(3, DEFAULT_STAMINA.cp), 1);
+      rain.update(paceWatts(3, DEFAULT_STAMINA.cp), 1, r.energy);
+    }
+    expect(rain.legs).toBe(fair.legs);
+    const usedFair = DEFAULT_STAMINA.energy - fair.energy, usedRain = DEFAULT_STAMINA.energy - rain.energy;
+    expect(usedRain / usedFair).toBeCloseTo(1.1, 6);
+  });
+});

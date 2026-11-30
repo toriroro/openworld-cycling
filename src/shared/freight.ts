@@ -23,9 +23,11 @@ export { tonsFactor } from "./hauls.ts";
 const FOG_SLOW = 1.25;
 /** 雪の時の遅さ【初期値】（2026-11-30 ユーザーの指定。配達の草案 22 章「遅れ・天候（雪）」） */
 const SNOW_SLOW = 1.5;
-/** 行き先の天候による遅さの倍率（雪 1.5、霧 1.25、ほかは 1） */
+/** 雨の時の遅さ【初期値】（2026-12-01 ユーザーの指定） */
+const RAIN_SLOW = 1.1;
+/** 行き先の天候による遅さの倍率（雪 1.5、霧 1.25、雨 1.1、ほかは 1） */
 export function freightSlow(kind: WeatherKind): number {
-  return kind === "snow" ? SNOW_SLOW : kind === "fog" ? FOG_SLOW : 1;
+  return kind === "snow" ? SNOW_SLOW : kind === "fog" ? FOG_SLOW : kind === "rain" ? RAIN_SLOW : 1;
 }
 const ACCIDENT = 0.03;
 /** 信頼: 期限内 +、遅れ −、落とした荷 − */

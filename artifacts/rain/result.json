@@ -1,0 +1,19 @@
+{
+ "errors": [],
+ "rain": {
+  "weather": "rain",
+  "orders": 7,
+  "seen": 8,
+  "yenPerOrder": 424,
+  "brake": 0.6998911106870079,
+  "flash": "雨　注文が増え報酬 1.2 倍　ブレーキが効きにくい"
+ },
+ "clear": {
+  "weather": "clear",
+  "orders": 5,
+  "seen": 6,
+  "yenPerOrder": 378,
+  "brake": 0.9998444438388052,
+  "flash": ""
+ }
+}

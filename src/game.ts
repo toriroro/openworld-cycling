@@ -54,7 +54,7 @@ import { JOURNEY_MAX_S, JourneySim } from "./sim/journey.ts";
 import { JourneyPanel } from "./ui/journey-panel.ts";
 import { AddressBook, type AddressPoint, banchiAt, parseAddressName, shortAddress } from "./shared/world/address.ts";
 import type { Junction } from "./shared/world/types.ts";
-import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, REGULAR_AFTER, sameWay } from "./shared/delivery.ts";
+import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
 import { closeMask, mineId, newsLines, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
@@ -71,7 +71,7 @@ import { type Walker, walkersNear } from "./sim/pedestrians.ts";
 import { DeliveryPanel, DeliveryStrip, OfferCard } from "./ui/delivery-panel.ts";
 import { OrderPhone } from "./ui/order-phone.ts";
 import { OrderFeed } from "./sim/order-feed.ts";
-import { CAR_HIT, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, REST_S, snowBikeEffects, Stamina } from "./shared/stamina.ts";
+import { CAR_HIT, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, rainBikeEffects, REST_S, snowBikeEffects, Stamina } from "./shared/stamina.ts";
 import { planPath, ROUTE_STYLE_LABELS, type RouteStyle } from "./sim/route-plan.ts";
 import type { HandoffKind, HandoffMark } from "./render/handoff-marks.ts";
 import type { AddressSign } from "./render/address-signs.ts";
@@ -434,6 +434,8 @@ export class Game {
   private snowSlow = false;
   /** 雪の日に自転車で走っている（知らせを 1 回だけ出す） */
   private snowBike = false;
+  /** 雨の日に自転車で走っている（知らせを 1 回だけ出す） */
+  private rainBike = false;
   private carOdo = NaN;
   private fuelWarned = 1;
   private cargoKey = "";
@@ -1943,10 +1945,13 @@ export class Game {
         (no) => {
           const seed = orderSeed(this.worldUnix());
           const regular = hasRegular && this.streetWork && (!this.appOn || hash(seed, no, 0x7e9) % 3 === 0) ? this.streetWork.regularPlaces(p.x, p.z, 800, this.regulars) : [];
-          if (regular.length) return makeOrder(this.openPoints(), p.x, p.z, no, seed, { pickups: regular.filter((r) => this.inOpenArea(r.x, r.z)), source: "regular" });
-          return this.appOn ? this.appOrder(p.x, p.z, no, seed) : null;
+          const o = regular.length ? makeOrder(this.openPoints(), p.x, p.z, no, seed, { pickups: regular.filter((r) => this.inOpenArea(r.x, r.z)), source: "regular" }) : this.appOn ? this.appOrder(p.x, p.z, no, seed) : null;
+          // 雨の日は報酬が上がる（2026-12-01）
+          if (o) o.reward = rainReward(o.reward, this.weatherNow.kind === "rain");
+          return o;
         },
-        feedGapFactor(this.areas.size, this.areaRules.areas.length),
+        // 雨の日は注文が増える（間隔が短い。2026-12-01）
+        feedGapFactor(this.areas.size, this.areaRules.areas.length) * (this.weatherNow.kind === "rain" ? RAIN_ORDERS.gap : 1),
       );
     const limit = this.carry();
     const items = this.feed.items.map((it) => ({
@@ -3670,8 +3675,12 @@ export class Game {
     if (snowing && !this.snowBike && on) this.hud.flash("雪の路面　進みが遅く、脚が減りやすい", "ok");
     this.snowBike = snowing;
     ride.careCrr = e.crr * snowBikeEffects(snowing).crr;
+    // 雨の路面はブレーキが効きにくい（2026-12-01）。雨になったら知らせる（注文・報酬は配達アプリの側で上がる）
+    const raining = !this.driving && this.weatherNow.kind === "rain";
+    if (raining && !this.rainBike && on) this.hud.flash(`雨　注文が増え報酬 ${RAIN_ORDERS.reward} 倍　ブレーキが効きにくい`, "ok");
+    this.rainBike = raining;
     ride.careDrive = e.drive;
-    ride.careBrake = e.brake;
+    ride.careBrake = e.brake * rainBikeEffects(raining).brake;
   }
 
   /**
@@ -4285,7 +4294,7 @@ export class Game {
         const nominal = this.manual.pedal ? this.manual.setting : paceWatts(pace, this.manual.cp);
         ride.cruise = assisted && nominal > 0 ? (PACE_SPEED[pace] / 3.6) * Math.min(1, this.manual.cap / nominal) * snowBikeEffects(this.snowBike).speed : 0;
         ride.step(DT);
-        if (!this.watching && work) this.stamina.update(ride.watts * snowBikeEffects(this.snowBike).legs, DT);
+        if (!this.watching && work) this.stamina.update(ride.watts * snowBikeEffects(this.snowBike).legs, DT, rainBikeEffects(this.rainBike).energy);
         this.acc -= DT;
         n++;
       }

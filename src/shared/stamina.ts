@@ -60,6 +60,15 @@ export function snowBikeEffects(snowing: boolean): { crr: number; speed: number;
   return snowing ? { ...SNOW_BIKE } : { crr: 1, speed: 1, legs: 1 };
 }
 
+/**
+ * 雨の日の自転車【初期値】（2026-12-01 ユーザーの指定）: 濡れた路面でブレーキの効きが brake 倍、
+ * 体が冷えて体力の減りが energy 倍（脚は変えない）
+ */
+export const RAIN_BIKE = { brake: 0.7, energy: 1.1 };
+export function rainBikeEffects(raining: boolean): { brake: number; energy: number } {
+  return raining ? { ...RAIN_BIKE } : { brake: 1, energy: 1 };
+}
+
 /** 車に当たった時に減る体力（体力の量に対する割合）【初期値】 */
 export const CAR_HIT = 0.03;
 
@@ -83,15 +92,15 @@ export class Stamina {
     this.energy = p.energy;
   }
 
-  /** 漕いだ出力 (W) で dt 秒進める */
-  update(watts: number, dt: number) {
+  /** 漕いだ出力 (W) で dt 秒進める。energyMul は体力の減りに掛ける倍率（雨の日） */
+  update(watts: number, dt: number, energyMul = 1) {
     const { cp, wPrime } = this.p;
     if (watts > cp) this.legs = Math.max(0, this.legs - (watts - cp) * dt);
     else this.legs = Math.min(wPrime, this.legs + (cp - watts) * RECOVER * dt);
     if (this.legs <= 0) this.exhausted = true;
     else if (this.exhausted && this.legs >= wPrime * LEGS_BACK) this.exhausted = false;
     const hard = Math.max(0, watts - cp);
-    this.energy = Math.max(0, this.energy - (watts - hard + hard * HARD_COST) * dt);
+    this.energy = Math.max(0, this.energy - (watts - hard + hard * HARD_COST) * dt * energyMul);
   }
 
   /** いま出せる出力の上限 (W) */

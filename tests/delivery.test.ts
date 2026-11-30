@@ -88,3 +88,14 @@ describe("注文", () => {
     expect(late.reward).toBeLessThan(o.reward);
   });
 });
+
+describe("雨の日の注文（2026-12-01）", () => {
+  it("雨の日は報酬 1.2 倍（10 円単位）、注文の間隔 0.7 倍。雨でなければ変わらない", async () => {
+    const { RAIN_ORDERS, rainReward } = await import("../src/shared/delivery.ts");
+    expect(RAIN_ORDERS).toEqual({ gap: 0.7, reward: 1.2 });
+    expect(rainReward(500, false)).toBe(500);
+    expect(rainReward(500, true)).toBe(600);
+    expect(rainReward(730, true)).toBe(880);
+    expect(rainReward(730, true) % 10).toBe(0);
+  });
+});
