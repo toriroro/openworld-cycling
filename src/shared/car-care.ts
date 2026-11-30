@@ -135,8 +135,17 @@ export const PAINT_CHOICES: { color: string | null; name: string }[] = [
   { color: "#2b4f8e", name: "青" },
 ];
 
-/** 冬タイヤが効く天候があるか（今の天候は晴れ・曇り・霧だけで、雪は無い） */
-export const SNOW_WEATHER = false;
+/** 冬タイヤが効く天候があるか（2026-11-30 に雪の天候を足した。src/shared/world/weather.ts） */
+export const SNOW_WEATHER = true;
+
+/**
+ * 雪の日の車の走り【初期値】（2026-11-30 ユーザーの指定）: 冬タイヤが無いと、速さの上限 7 割・加速 6 割・ブレーキ 6 割。
+ * 冬タイヤがあれば遅くならない（配達の草案 36.8 の 70）。雪でなければどれも 1
+ */
+export const SNOW_CAR = { speed: 0.7, accel: 0.6, brake: 0.6 };
+export function snowCarEffects(snowing: boolean, winter: boolean): { speed: number; accel: number; brake: number } {
+  return snowing && !winter ? { ...SNOW_CAR } : { speed: 1, accel: 1, brake: 1 };
+}
 
 export type ModId = "shelf" | "winter" | `paint:${string}`;
 

@@ -1,0 +1,36 @@
+{
+ "errors": [],
+ "snow-no-winter": {
+  "driving": "kei",
+  "weather": "snow",
+  "car": {
+   "accel": 1.3198605934045744,
+   "brake": 3.599860899014273,
+   "speed": 0.7
+  },
+  "speedKmh": 35,
+  "flash": "軽自動車に乗った　同時に 2 件まで　雪の路面　冬タイヤが無いので速さ 7 割"
+ },
+ "snow-winter": {
+  "driving": "kei",
+  "weather": "snow",
+  "car": {
+   "accel": 2.1996573795171885,
+   "brake": 5.999658126538113,
+   "speed": 1
+  },
+  "speedKmh": 50,
+  "flash": "軽自動車に乗った　同時に 2 件まで"
+ },
+ "clear": {
+  "driving": "kei",
+  "weather": "clear",
+  "car": {
+   "accel": 2.199654558722138,
+   "brake": 5.999655311788111,
+   "speed": 1
+  },
+  "speedKmh": 50,
+  "flash": "軽自動車に乗った　同時に 2 件まで"
+ }
+}

@@ -86,7 +86,7 @@ import type { PhoneInfo } from "./ui/order-phone.ts";
 import { KIND_LABELS, kindOf, DRIVE_CARRY, type DriveKind, driveCheck, setDrive, VEHICLES } from "./shared/economy.ts";
 import { PlayerCar } from "./render/player-car.ts";
 import { applyMod, type CarMods, type ModId, modBlock, modCost, NO_MODS, PAINT, PAINT_CHOICES, SHELF, USED_KEI, WINTER } from "./shared/car-care.ts";
-import { CAR_PART_LABELS, CAR_PARTS, type CarCare, carEffects, type CarService, carServiceBlock, carServicePrice, CAR_SERVICES, driveWear, freshCar, RESCUE, rescueCar, serviceCar, TANK, worstCarPart } from "./shared/car-care.ts";
+import { CAR_PART_LABELS, CAR_PARTS, type CarCare, carEffects, type CarService, carServiceBlock, carServicePrice, CAR_SERVICES, driveWear, freshCar, RESCUE, rescueCar, serviceCar, SNOW_CAR, snowCarEffects, TANK, worstCarPart } from "./shared/car-care.ts";
 import { PACE_LABELS } from "./shared/stamina.ts";
 
 /** 自分の車（D7a。配達の草案 33 章）: ペースの段ごとの速さ (km/h)、加速・ブレーキ (m/s²)、大きさ (m)、受け渡しで歩く時間 (s)【初期値】 */
@@ -146,6 +146,9 @@ const LANDMARK_VIEW: Record<string, { r: number; eye: number; look: number }> = 
   okurayama: { r: 220, eye: 60, look: 40 },
   hitsujigaoka: { r: 18, eye: 5, look: 4 },
 };
+
+/** 雪の日に冬タイヤが無い車の知らせ（2026-11-30） */
+const SNOW_SLOW_NOTE = `雪の路面　冬タイヤが無いので速さ ${Math.round(SNOW_CAR.speed * 10)} 割`;
 
 export class Game {
   readonly input = new Input();
@@ -427,6 +430,8 @@ export class Game {
   carCare: Partial<Record<DriveKind, CarCare>> = {};
   /** 自分の車の付け替え（車の種類ごと。D7c） */
   carMods: Partial<Record<DriveKind, CarMods>> = {};
+  /** 雪の日で、冬タイヤが無く遅くなっている（知らせを 1 回だけ出す） */
+  private snowSlow = false;
   private carOdo = NaN;
   private fuelWarned = 1;
   private cargoKey = "";
@@ -2874,7 +2879,13 @@ export class Game {
       const spec = k ? CAR_SPEC[k] : null;
       // 傷みは加速とブレーキに効く（D7b。配達の草案 34 章）
       const e = k ? carEffects(this.carNow(k)) : null;
-      ride.car = spec && e ? { accel: spec.accel * e.accel, brake: spec.brake * e.brake } : null;
+      // 雪の日は、冬タイヤが無いと遅くなる（2026-11-30）
+      const sn = snowCarEffects(this.weatherNow.kind === "snow", !!k && this.modsNow(k).winter);
+      ride.car = spec && e ? { accel: spec.accel * e.accel * sn.accel, brake: spec.brake * e.brake * sn.brake, speed: sn.speed } : null;
+      // 走っている間に雪になった時に知らせる（乗った時は、乗った知らせに足す）
+      const slow = !!k && sn.speed < 1;
+      if (slow && !this.snowSlow && k === this.driving) this.hud.flash(SNOW_SLOW_NOTE, "ok");
+      this.snowSlow = slow;
     }
     if (k === this.driving) return;
     this.driving = k;
@@ -2883,7 +2894,7 @@ export class Game {
     this.carOdo = ride?.odometer ?? NaN;
     this.playerCar.set(k, k ? this.carColor(k) : "#d8642a");
     this.player.group.visible = !k;
-    this.hud.flash(k ? `${VEHICLES[k].label}に乗った　同時に ${this.carry()} 件まで` : "自転車に乗った", "ok");
+    this.hud.flash(k ? `${VEHICLES[k].label}に乗った　同時に ${this.carry()} 件まで${this.snowSlow ? `　${SNOW_SLOW_NOTE}` : ""}` : "自転車に乗った", "ok");
     // 自転車道を通る経路を引き直す
     if (ride?.goal) ride.setGoal(ride.goal.x, ride.goal.z);
   }

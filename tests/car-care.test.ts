@@ -43,19 +43,30 @@ describe("車の燃料と傷み（D7b）", () => {
 });
 
 describe("車の付け替え（D7c）", () => {
-  it("荷室の棚は 1 回だけ。冬タイヤは雪の天候が入るまで付けられない。塗装は今と違う色だけ", async () => {
-    const { applyMod, modBlock, modsFromJSON, NO_MODS, SHELF } = await import("../src/shared/car-care.ts");
+  it("荷室の棚は 1 回だけ。冬タイヤは 1 回だけ（雪の天候が入ったので付けられる）。塗装は今と違う色だけ", async () => {
+    const { applyMod, modBlock, modsFromJSON, NO_MODS, SHELF, WINTER } = await import("../src/shared/car-care.ts");
     expect(modBlock("shelf", NO_MODS, SHELF.price - 1)).toBe("資金が足りない");
     expect(modBlock("shelf", NO_MODS, SHELF.price)).toBeNull();
     const m = applyMod("shelf", NO_MODS);
     expect(m.shelf).toBe(true);
     expect(modBlock("shelf", m, 1e9)).toBe("付いている");
-    expect(modBlock("winter", NO_MODS, 1e9)).toBe("雪の天候が入ってから");
+    expect(modBlock("winter", NO_MODS, WINTER.price - 1)).toBe("資金が足りない");
+    expect(modBlock("winter", NO_MODS, WINTER.price)).toBeNull();
+    expect(modBlock("winter", applyMod("winter", NO_MODS), 1e9)).toBe("付いている");
     expect(modBlock("paint:", NO_MODS, 1e9)).toBe("この色に塗ってある");
     const red = applyMod("paint:#c8323f", m);
     expect(red).toEqual({ shelf: true, winter: false, paint: "#c8323f" });
     expect(modBlock("paint:#c8323f", red, 1e9)).toBe("この色に塗ってある");
     expect(applyMod("paint:", red).paint).toBeNull();
     expect(modsFromJSON({ shelf: true, paint: "#123456" })).toEqual({ shelf: true, winter: false, paint: null });
+  });
+});
+
+describe("雪の日の車（2026-11-30）", () => {
+  it("冬タイヤが無いと雪の日は速さ 7 割・加速 6 割・ブレーキ 6 割。冬タイヤがあれば・雪でなければ変わらない", async () => {
+    const { snowCarEffects } = await import("../src/shared/car-care.ts");
+    expect(snowCarEffects(true, false)).toEqual({ speed: 0.7, accel: 0.6, brake: 0.6 });
+    expect(snowCarEffects(true, true)).toEqual({ speed: 1, accel: 1, brake: 1 });
+    expect(snowCarEffects(false, false)).toEqual({ speed: 1, accel: 1, brake: 1 });
   });
 });

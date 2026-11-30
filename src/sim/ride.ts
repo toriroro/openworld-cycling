@@ -114,7 +114,8 @@ export class Ride {
    * 車で走る（D7a。配達の草案 33 章）: 速さの目標 (m/s)・加速・ブレーキ (m/s²)。null なら自転車。
    * 車の時は自転車の物理（出力）を使わず、目標の速さへ加速し、ブレーキで減速する。自転車道へは曲がらない
    */
-  car: { accel: number; brake: number } | null = null;
+  /** 車の加速・ブレーキ (m/s²)。speed は道の制限速度に掛ける倍率（雪の日、冬タイヤが無い時。省くと 1） */
+  car: { accel: number; brake: number; speed?: number } | null = null;
   carTarget = 0;
   /** はね返りの残りの時間 (s)。0 なら跳ねていない */
   bumpT = 0;
@@ -384,7 +385,7 @@ export class Ride {
     let dist: number;
     if (this.car) {
       // 車: 目標の速さ（道の制限速度まで）へ加速。ブレーキ・自動の減速・U ターンの減速で減速。上りでは加速が鈍る
-      const lim = (SPEED_LIMIT[road.cls] ?? 8) * 1.0;
+      const lim = (SPEED_LIMIT[road.cls] ?? 8) * (this.car.speed ?? 1);
       const target = this.uTurnPending && !slowEnough ? 0 : Math.min(this.carTarget, lim, slowEnough && this.turn ? 2 : Infinity);
       const v0 = this.speed;
       let v = v0;
