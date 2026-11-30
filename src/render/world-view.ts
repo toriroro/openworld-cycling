@@ -32,6 +32,9 @@ import { BeachProps } from "./beach-props.ts";
 import { type IslandPropFile, islandPropsUrl } from "../shared/world/island.ts";
 import { loadLandmarks } from "../workers/hokkaido-load.ts";
 import { POLE_FLAGS, POLE_REC } from "../shared/world/hokkaido.ts";
+
+/** 展望広場（landmarks/models.ts の半径 17m）の周りで、地形の植生が木を置かない半径 (m) */
+const VIEWPOINT_CLEAR = 22;
 import { crowdFactor } from "../sim/pedestrians.ts";
 import { heightOnRun, type SidewalkRun, sidewalkHeightAt, sidewalkRunAt } from "../sim/walk-surface.ts";
 
@@ -193,15 +196,43 @@ export class WorldView {
       this.scene.add(rsg.group);
     }
     const hb = hbData;
+    const local = this.world.local;
+    // 名所の展望広場と建物の円（世界座標 [x, z, r]）。地形の植生が広場・建物に木を置かないように、建物の敷地と同じに渡す（島の草案 15.23）。
+    // 名所を読むまでは null で、その間は植生のあるタイルを作らない
+    let plazas: number[] | null = local ? null : [];
+    const plazaLots = (r: { x0: number; z0: number; x1: number; z1: number }) => {
+      const out: number[] = [];
+      for (let k = 0; plazas && k < plazas.length; k += 3) {
+        const [x, z, rr] = [plazas[k], plazas[k + 1], plazas[k + 2]];
+        if (x + rr >= r.x0 && x - rr <= r.x1 && z + rr >= r.z0 && z - rr <= r.z1) out.push(x - r.x0, z - r.z0, rr);
+      }
+      return out;
+    };
+    this.towns.extraReady = () => plazas !== null;
+    this.towns.extraLots = plazaLots;
     if (hb && city) {
       const rb = new RealBuildings(hb, this.buildings, city);
       this.realBuildings = rb;
-      this.towns.extraLots = (r) => rb.lotsIn(r);
+      this.towns.extraLots = (r) => [...rb.lotsIn(r), ...plazaLots(r)];
       this.scene.add(rb.group);
     }
-    const local = this.world.local;
     if (local)
-      void loadLandmarks(this.world.base).then((file) => {
+      void loadLandmarks(this.world.base)
+        .catch(() => null)
+        .then((file) => {
+        plazas = (file?.landmarks ?? []).flatMap((l) =>
+          l.features.flatMap((f) => {
+            if (f.t === "viewpoint") return [f.pts[0], f.pts[1], VIEWPOINT_CLEAR];
+            if (f.t !== "building") return [];
+            // 名所の建物（展望台の休憩所・神社の社殿など）: 外形を囲む円
+            const n = f.pts.length / 2;
+            let cx = 0, cz = 0;
+            for (let k = 0; k < n; k++) (cx += f.pts[k * 2] / n), (cz += f.pts[k * 2 + 1] / n);
+            let r = 0;
+            for (let k = 0; k < n; k++) r = Math.max(r, Math.hypot(f.pts[k * 2] - cx, f.pts[k * 2 + 1] - cz));
+            return [cx, cz, r + 2];
+          }),
+        );
         if (!file) return;
         const lv = new LandmarkView(file, local, this.heights, { geometry: this.districts.treeGeometry, material: this.districts.treeMaterial });
         lv.setQuality(this.quality === "light");

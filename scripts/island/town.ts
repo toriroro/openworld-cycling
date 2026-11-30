@@ -148,7 +148,9 @@ const LINE_TAGS: Record<LineKind, Tags> = {
   street: { highway: "residential", maxspeed: "30" },
 };
 
-export type Zone = "civic" | "arcade" | "commercial" | "residential";
+export type Zone = "civic" | "arcade" | "commercial" | "residential" | "industrial";
+/** 工業地帯（ユーザーの指定 2026-11-30「東側のエリアを工業地帯に」。島の草案 15.23）: この番号より東のまとめた区画（東9・10丁目）は工場と倉庫 */
+export const INDUSTRY_I0 = 8;
 type Side = "n" | "s" | "w" | "e";
 
 export interface Block {
@@ -172,7 +174,7 @@ export interface Block {
   gone: boolean;
 }
 
-export type LotUse = "house" | "shop" | "tenant" | "apartment" | "civic" | "store" | "parking" | "green" | "vacant" | "field";
+export type LotUse = "house" | "shop" | "tenant" | "apartment" | "civic" | "store" | "parking" | "green" | "vacant" | "field" | "factory";
 
 export interface Lot {
   block: number;
@@ -478,7 +480,9 @@ export function buildTown(seed: number): Town {
       [i0 + 1, j0 + 1],
     ];
     const [li, lj] = cells.reduce((a, c) => (Math.abs(c[0] + 0.5) + Math.abs(c[1] + 0.5) < Math.abs(a[0] + 0.5) + Math.abs(a[1] + 0.5) ? c : a));
-    extra.push(makeBlock(li, lj, i0, j0, 2, { n: sideOf(false, j0, i0, 2), s: sideOf(false, j0 + 2, i0, 2), w: sideOf(true, i0, j0, 2), e: sideOf(true, i0 + 2, j0, 2) }, false));
+    const mb = makeBlock(li, lj, i0, j0, 2, { n: sideOf(false, j0, i0, 2), s: sideOf(false, j0 + 2, i0, 2), w: sideOf(true, i0, j0, 2), e: sideOf(true, i0 + 2, j0, 2) }, false);
+    if (i0 >= INDUSTRY_I0) mb.zone = "industrial";
+    extra.push(mb);
   }
   blocks.push(...extra);
 
@@ -516,6 +520,28 @@ export function buildTown(seed: number): Town {
     const empty = (k: number, salt: number) => vac > 0 && u(bi, k, salt) < vac;
     if (b.zone === "civic") {
       lots.push({ block: bi, rect: r, front: null, corner: null, use: "civic", no: 1, poly: [] });
+      return;
+    }
+    if (b.zone === "industrial") {
+      // 工場・倉庫: 通りに面した間口の広い敷地（30〜46m、奥行き 34〜44m）。中は資材置き場（建物なし）
+      const d = (s: Side) => range(34, 44, bi, s.charCodeAt(0), 3);
+      const [iN, iS, iW, iE] = [d("n"), d("s"), d("w"), d("e")];
+      const rows: { s: Side; rect: Rect; along: "x" | "z" }[] = [
+        { s: "n", rect: { x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z0 + iN }, along: "x" },
+        { s: "s", rect: { x0: r.x0, x1: r.x1, z0: r.z1 - iS, z1: r.z1 }, along: "x" },
+        { s: "w", rect: { x0: r.x0, x1: r.x0 + iW, z0: r.z0 + iN, z1: r.z1 - iS }, along: "z" },
+        { s: "e", rect: { x0: r.x1 - iE, x1: r.x1, z0: r.z0 + iN, z1: r.z1 - iS }, along: "z" },
+      ];
+      for (const row of rows) {
+        const [a0, a1] = row.along === "x" ? [row.rect.x0, row.rect.x1] : [row.rect.z0, row.rect.z1];
+        const cs = cuts(a0, a1, [30, 46], bi * 8 + row.s.charCodeAt(0) + 500);
+        for (let k = 0; k + 1 < cs.length; k++) {
+          const rect = row.along === "x" ? { ...row.rect, x0: cs[k], x1: cs[k + 1] } : { ...row.rect, z0: cs[k], z1: cs[k + 1] };
+          const corner: Side | null = row.along === "x" ? (k === 0 ? "w" : k === cs.length - 2 ? "e" : null) : null;
+          lots.push({ block: bi, rect, front: row.s, corner, use: u(bi, k, 81 + row.s.charCodeAt(0)) < 0.9 ? "factory" : "parking", no: 0, poly: [] });
+        }
+      }
+      lots.push({ block: bi, rect: { x0: r.x0 + iW, x1: r.x1 - iE, z0: r.z0 + iN, z1: r.z1 - iS }, front: null, corner: null, use: "parking", no: 0, poly: [] });
       return;
     }
     const shopZone = b.zone === "commercial" || b.zone === "arcade";
@@ -690,6 +716,15 @@ export function buildTown(seed: number): Town {
         maxDepth = 30;
         tags.building = "retail";
         style("strip", 1);
+        break;
+      }
+      case "factory": {
+        // 工業地帯の工場・倉庫（外の港町と同じ形）
+        inset = { n: 3, s: 3, w: 3, e: 3 };
+        maxAlong = 42;
+        maxDepth = 28;
+        tags.building = t(1) < 0.5 ? "warehouse" : "industrial";
+        style("strip", t(2) < 0.35 ? 2 : 1);
         break;
       }
       default:

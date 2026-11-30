@@ -50,6 +50,8 @@ export class Towns {
   version = 0;
   /** ほかの建物の敷地（北海道の世界の建物）。矩形の左上からの相対で [x, z, r, ...] */
   extraLots: ((r: Rect) => number[]) | null = null;
+  /** ほかの敷地がまだ決まっていない間は false（名所の読み込み待ち。植生を敷地に置かないため） */
+  extraReady: (() => boolean) | null = null;
 
   constructor(
     private seed: number,
@@ -66,6 +68,7 @@ export class Towns {
   ready(r: Rect): boolean {
     // 街区の面はタイルから DISTRICT_REACH 以内の町のものが要り、その町の計画には町から TOWN_REACH 以内の道路が要る
     const m = TOWN_REACH + DISTRICT_REACH + 60;
+    if (this.extraReady && !this.extraReady()) return false;
     return this.roads.ready({ x0: r.x0 - m, z0: r.z0 - m, x1: r.x1 + m, z1: r.z1 + m });
   }
 

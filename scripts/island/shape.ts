@@ -13,18 +13,19 @@ export interface Rect {
 }
 
 /** 変換の範囲（地形の格子の外枠。海を含む） */
-export const ISLAND_RECT: Rect = { x0: -2750, z0: -2350, x1: 2850, z1: 2350 };
+export const ISLAND_RECT: Rect = { x0: -2500, z0: -2150, x1: 2600, z1: 2150 };
 
-/** 陸の外形の半径（東西・南北）。2026-11-30 に 3000・2500 → 2350・2100 → 2150・1950 と縮めた（ユーザーの指定「岸と街をもっと近く」。島の草案 15.20・15.21） */
-const A = 2150;
-const B = 1950;
+/** 陸の外形の半径（東西・南北）。2026-11-30 に 3000・2500 → 2350・2100 → 2150・1950 → 1900・1750 と縮めた（ユーザーの指定「岸と街をもっと近く」。島の草案 15.20・15.21・15.23） */
+const A = 1900;
+const B = 1750;
 
 /** 丘（北西。展望台）・森の山（北。神社）・岬（東。灯台）の中心と大きさ【初期値】 */
-export const HILL = { x: -1550, z: -1000, h: 42, r: 300 };
-export const FOREST = { x: 200, z: -1760, h: 60, r: 470 };
-export const CAPE = { x: 2280, z: -150 };
+/** 丘は 15.23 で西（碁盤の西、北2条の線の先。× で消した西の 2 本の間）へ移し、小さくした */
+export const HILL = { x: -1490, z: -250, h: 25, r: 180 };
+export const FOREST = { x: 200, z: -1520, h: 40, r: 360 };
+export const CAPE = { x: 2030, z: -150 };
 /** 丘を回る道の半径 */
-export const HILL_LOOP = 180;
+export const HILL_LOOP = 130;
 /**
  * 砂浜（南西の岸。ユーザーの指定 2026-11-29）【初期値】。中心から見た向き（x = 東、z = 南の atan2 の度）の範囲。
  * 波打ち際から SAND m は 0.3〜0.5m（地形の色が砂になる高さ。src/workers/terrain-tile.ts の sand）、ROAD m で海沿いの道の高さ、
@@ -32,7 +33,7 @@ export const HILL_LOOP = 180;
  */
 export const BEACH = { th0: 126, th1: 156, ends: 5, sand: 60, road: 120, roadH: 2.5, back: 140, roadV: 0.87 };
 /** 港の岸壁（南。中央通の先）。この範囲は平らにする */
-export const PORT = { x0: -1250, x1: 400, z0: 1500, z1: 1850, quay: 1800, h: 2.5 };
+export const PORT = { x0: -1100, x1: 400, z0: 1300, z1: 1650, quay: 1600, h: 2.5 };
 
 const sstep = (e0: number, e1: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
