@@ -342,7 +342,7 @@
 - `/legal/support` と `/legal/privacy`。サイトのパスワードの門の外に置いた（`worker/auth.ts`、GET と HEAD だけ。`/legal/` の外へは抜けない）。外部のフォント・スクリプトは使わない。暗い表示にも合わせる。
 - サポート: 問い合わせの連絡先、よくある質問（保存・アカウント・パスワードを忘れた・アカウントを消す・影を出さない・音・重い時）、ライセンスの場所。
 - プライバシーポリシー: 端末だけに置く物、アカウントで置く物（ID・ログイン鍵を変換した値・登録とログインの記録・User-Agent の先頭 120 文字・セーブ・島の位置の記録）、ほかの人に見える物、乱用を防ぐための IP の変換値（最長 1 時間）、扱わない物、使い道、預け先（Cloudflare）、消し方、変更、問い合わせ。
-- **埋めていない所が 2 つある**: サポートの「連絡先」と、プライバシーポリシーの「運営者の名前」（`【…を入れる】` の印）。決まるまで本番には出さない。
+- ~~埋めていない所が 2 つある~~ → 7.8 で、連絡先は問い合わせの頁にした。運営者の名前の行は外した（ユーザーの指定は問い合わせの頁だけ。名前を載せる時は足す）。
 - 頁はまだ `X-Robots-Tag: noindex`（`public/_headers`）。審査には差し支えない見込み【仮定】。
 - 法律の確認は受けていない。申請の前に、アプリのプライバシーの申告（4 章）と中身をそろえる。
 
@@ -358,7 +358,16 @@
 - iPhone の実機での、オープニングの見え方と、BGM を鳴らしている時の重さ（音の数: 16 分音符ごとに数個）。
 - ほかのアプリの音楽と重ねた時（iOS の設定、包装の後）。
 
-## 出典（2026-11-28 に読んだ頁）
+### 7.8 問い合わせの頁と本番（2026-11-30、ユーザーの指定「問い合わせ用の頁にして本番に出して」）
+
+- `/legal/contact`（`public/legal/contact.html`・`contact.js`）: 種類（不具合・質問・そのほか）・内容（5〜2000 文字）・アプリの版と端末（任意。アプリの設定の「問い合わせ」から開くと `?v=` で版が入る）・返信先のメールアドレス（任意）。送ると「送りました（受付番号 n）」。
+- `POST /api/support`（`worker/support.ts`、`migrations/0003_support.sql` の `support_messages`）: ログインは要らない。同じ接続元から 1 時間に 5 件、全体で 1 日 300 件まで。人には見えない罠の欄が埋まっていたら受けたふりをして置かない。1 年より古い物は、新しく受けた時に消す。止めるスイッチ `ONLINE_STOP=all` で止まる。
+- 読むのは運営者だけ: `npm run support:list`（本番の D1 の新しい 50 件。時刻は日本時間）。返信はメールで手で送る（返信先がある時だけ）。
+- サポートの頁は問い合わせの頁へつなぎ、プライバシーポリシーに「5. 問い合わせの頁から送った情報」を足して番号を送った。運営者の名前の行は外した。
+- 設定の画面に「問い合わせ」のボタンを足した。
+- 本番へは、ほかの作業のコミットしていない変更を入れないよう、コミットした物だけのきれいな作業ツリーから出す（`git worktree`）。
+
+
 
 - 国土地理院: [測量成果の複製・使用](https://www.gsi.go.jp/LAW/2930-index.html)、[申請の流れ](https://www.gsi.go.jp/LAW/2930-flow.html)、[承認申請 Q&A](https://www.gsi.go.jp/LAW/2930-qa.html)、[提出先](https://www.gsi.go.jp/LAW/2930-teisyutu.html)、[出典の記載](https://www.gsi.go.jp/LAW/2930-meizi.html)、[基盤地図情報 FAQ](https://www.gsi.go.jp/kiban/faq.html)、[利用手続ナビ](https://service.gsi.go.jp/onestop/navi/index/)（未読）
 - Apple: [年齢の区分の更新](https://developer.apple.com/news/?id=ks775ehf)、[年齢の区分の新しい項目](https://developer.apple.com/news/?id=yxkh08us)、[スクリーンショットの仕様](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)、[SDK の下限](https://developer.apple.com/news/upcoming-requirements/?id=04282026a)、[EU の DSA の取引者](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements)

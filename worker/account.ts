@@ -52,19 +52,19 @@ function pepperOf(env: ApiEnv): string {
 }
 
 /** 接続元（IP はそのまま残さずハッシュに） */
-async function ipKey(req: Request): Promise<string> {
+export async function ipKey(req: Request): Promise<string> {
   const ip = req.headers.get("CF-Connecting-IP") ?? "local";
   return (await sha256Hex("ip:" + ip)).slice(0, 32);
 }
 
 // ---- 試行の回数 ----
 
-async function rateCount(env: ApiEnv, key: string, now: number): Promise<number> {
+export async function rateCount(env: ApiEnv, key: string, now: number): Promise<number> {
   const r = await env.DB.prepare("SELECT count FROM rate_limits WHERE key = ?1 AND reset_at > ?2").bind(key, now).first<{ count: number }>();
   return r?.count ?? 0;
 }
 
-async function rateHit(env: ApiEnv, key: string, windowMs: number, now: number): Promise<number> {
+export async function rateHit(env: ApiEnv, key: string, windowMs: number, now: number): Promise<number> {
   const r = await env.DB.prepare(
     `INSERT INTO rate_limits (key, count, reset_at) VALUES (?1, 1, ?2)
      ON CONFLICT(key) DO UPDATE SET

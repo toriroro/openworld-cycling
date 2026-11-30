@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>問い合わせ - はまなす島</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="legal.css" />
+    <script src="contact.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><clipPath id="disc"><circle cx="60" cy="60" r="57" /></clipPath></defs>
+        <circle cx="60" cy="60" r="57" fill="#123a52" />
+        <path d="M0 84 Q28 70 46 76 T80 72 T120 82 L120 120 L0 120 Z" fill="#2f6b4f" clip-path="url(#disc)" />
+        <g fill="#e2527f" stroke="#b83a63" stroke-width="1.5">
+          <ellipse cx="60" cy="33" rx="17" ry="22" transform="rotate(0 60 56)" />
+          <ellipse cx="60" cy="33" rx="17" ry="22" transform="rotate(72 60 56)" />
+          <ellipse cx="60" cy="33" rx="17" ry="22" transform="rotate(144 60 56)" />
+          <ellipse cx="60" cy="33" rx="17" ry="22" transform="rotate(216 60 56)" />
+          <ellipse cx="60" cy="33" rx="17" ry="22" transform="rotate(288 60 56)" />
+        </g>
+        <circle cx="60" cy="56" r="10" fill="#f3c63f" stroke="#d9a520" stroke-width="1.5" />
+      </svg>
+      <div>
+        <div class="name">はまなす島</div>
+        <div class="modes">戦国デリバリー ・ サイクリング</div>
+      </div>
+    </header>
+    <nav><a href="support">サポート</a><a href="contact">問い合わせ</a><a href="privacy">プライバシーポリシー</a></nav>
+
+    <h1>問い合わせ</h1>
+    <p class="note">不具合の報告・質問・そのほかを送れます。返信が要る時だけ、メールアドレスを書いてください。送った内容の扱いは<a href="privacy">プライバシーポリシー</a>の 5 にあります。</p>
+
+    <form id="contact" class="form" novalidate>
+      <label for="kind">種類</label>
+      <select id="kind" name="kind" required>
+        <option value="bug">不具合</option>
+        <option value="question">質問</option>
+        <option value="other">そのほか</option>
+      </select>
+
+      <label for="body">内容</label>
+      <textarea id="body" name="body" rows="8" maxlength="2000" required placeholder="不具合なら、何をしたら何が起きたか"></textarea>
+      <div class="count"><span id="count">0</span> / 2000</div>
+
+      <label for="appInfo">アプリの版・端末（任意）</label>
+      <input id="appInfo" name="appInfo" type="text" maxlength="200" autocomplete="off" placeholder="例: 版 0.1.0、iPhone 15、iOS 26" />
+      <p class="note">版は、起動した時の画面の右下にあります。</p>
+
+      <label for="replyTo">返信先のメールアドレス（任意）</label>
+      <input id="replyTo" name="replyTo" type="email" maxlength="200" autocomplete="email" inputmode="email" />
+
+      <div class="trap" aria-hidden="true">
+        <label for="website">この欄は空のまま</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button id="send" type="submit">送る</button>
+      <p id="result" class="result" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer>はまなす島（戦国デリバリー ・ サイクリング）</footer>
+  </body>
+</html>

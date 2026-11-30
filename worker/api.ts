@@ -8,6 +8,7 @@ import type { D1Like } from "./db.ts";
 import { errorResponse, HttpError, json } from "./http.ts";
 import { getRiders, putTrack } from "./riders.ts";
 import { getSave, putSave } from "./save.ts";
+import { postSupport } from "./support.ts";
 
 import type { RateLimiter } from "./auth.ts";
 
@@ -50,6 +51,8 @@ const ROUTES: Record<string, Handler> = {
   // 島でほかの人と走る（影。島でほかの人と走る草案 3 章）
   "PUT /api/island/track": putTrack,
   "GET /api/island/riders": getRiders,
+  // 問い合わせ（App Store の草案 7.8。/legal/contact の頁から）
+  "POST /api/support": postSupport,
 };
 
 const RIDER_PATHS = new Set(["/api/island/track", "/api/island/riders"]);

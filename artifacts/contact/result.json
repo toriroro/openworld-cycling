@@ -1,0 +1,34 @@
+{
+  "errors": [],
+  "support": {
+    "status": "サポート - はまなす島",
+    "links": [
+      "サポート",
+      "問い合わせ",
+      "プライバシーポリシー"
+    ],
+    "todo": false,
+    "overflow": false
+  },
+  "privacy": {
+    "status": "プライバシーポリシー - はまなす島",
+    "links": [
+      "サポート",
+      "問い合わせ",
+      "プライバシーポリシー"
+    ],
+    "todo": false,
+    "overflow": false
+  },
+  "contact": {
+    "appInfo": "版 0.1.0",
+    "trapVisible": false,
+    "overflow": false
+  },
+  "short": "内容は 5 文字以上で書いてください",
+  "sent": "送りました（受付番号 1）",
+  "afterReset": {
+    "body": "",
+    "count": "0"
+  }
+}

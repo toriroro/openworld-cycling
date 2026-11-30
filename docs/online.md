@@ -26,6 +26,7 @@
 | `src/online/account.ts` | ログインの状態とセーブの同期 |
 | `src/ui/account-panel.ts` | アカウントの画面（起動画面とメニューの「アカウント」） |
 | `migrations/0001_accounts.sql` | D1 の表 |
+| `worker/support.ts`・`migrations/0003_support.sql`・`public/legal/` | 問い合わせ `POST /api/support`（ログイン不要）とサポート・問い合わせ・プライバシーの頁（門の外。[App Store の草案](history/specs/2026-11-28-app-store-draft.md) 7.5・7.8） |
 | `worker/riders.ts`・`migrations/0002_rider_tracks.sql` | 島でほかの人と走る（影）: 記録を置く `PUT /api/island/track`・読む `GET /api/island/riders`（[草案](history/specs/2026-11-29-online-riding-draft.md)） |
 | `src/shared/rider-track.ts`・`src/online/riders.ts`・`src/render/remote-riders.ts` | 影の記録の形と検査、送る・読む・再生、描く |
 | `scripts/riders-check.mjs` | 2 つの端末で影が走るかの確認（`artifacts/online/riders`） |
@@ -92,4 +93,5 @@ Vite の開発サーバー（5180）には API が無い。ゲストのままな
 
 - 公開: `npm run deploy`（`https://openworld-cycling.kaerukun-dev.workers.dev`）
 - 表を足した時: `npm run db:migrate`（本番の D1 に当てる）
+- 問い合わせを読む: `npm run support:list`（新しい 50 件）
 - 止める: `npx wrangler secret put ONLINE_STOP` に `riders`（影だけ）か `all`（`/api` すべて）。戻す: `npx wrangler secret delete ONLINE_STOP`

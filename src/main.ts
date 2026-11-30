@@ -141,6 +141,7 @@ if (q.get("mode") === "m2" && devTools) {
   game.settingsPanel.addButton("ライセンス", () => licenses.open());
   const site = platform.apiBase || location.origin;
   game.settingsPanel.addButton("サポート", () => platform.openExternal(`${site}/legal/support`));
+  game.settingsPanel.addButton("問い合わせ", () => platform.openExternal(`${site}/legal/contact?v=${APP_VERSION}`));
   game.settingsPanel.addButton("プライバシー", () => platform.openExternal(`${site}/legal/privacy`));
   if (opening) {
     opening.onStart = () => void game.sound.start().then(() => game.sound.play("theme"));
