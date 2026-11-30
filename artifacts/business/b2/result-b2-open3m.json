@@ -1,0 +1,4497 @@
+{
+  "errors": [],
+  "weeks": 28,
+  "rideH": 0,
+  "rideYen": 5500,
+  "fight": true,
+  "respond": false,
+  "runs": [
+    {
+      "place": "岬町28番地",
+      "reached": {
+        "kei": 0,
+        "freight": 2,
+        "mid": 2,
+        "large": 29,
+        "s20": 29,
+        "t10": 65
+      },
+      "moves": {
+        "price": 0,
+        "depotPrice": 0,
+        "close": 0,
+        "flyer": 0,
+        "buy": 0,
+        "rides": 0,
+        "bidWon": 12,
+        "bidLost": 1
+      },
+      "price": 520,
+      "events": [
+        {
+          "d": 0,
+          "what": "軽自動車を買って乗る（資金 2380000）"
+        },
+        {
+          "d": 2,
+          "what": "便（本土・北の港（フェリー）・1 日 2 便・トラック 2 台）"
+        },
+        {
+          "d": 5,
+          "what": "便（本土・南の港（フェリー）・1 日 1 便・トラック 2 台）"
+        },
+        {
+          "d": 11,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 18,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 21,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 25,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 29,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 32,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 37,
+          "what": "便（本土・南の港（フェリー）・1 日 1 便・トラック 2 台）"
+        },
+        {
+          "d": 42,
+          "what": "便（本土・南の港（フェリー）・1 日 1 便・トラック 2 台）"
+        },
+        {
+          "d": 46,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 49,
+          "what": "便（本土・北の港（フェリー）・1 日 2 便・トラック 2 台）"
+        }
+      ],
+      "weekly": [
+        {
+          "w": 1,
+          "cash": 509959,
+          "staff": 16,
+          "depots": 6,
+          "contracts": 2,
+          "of": 9,
+          "rank": 6,
+          "rankTown": 6,
+          "line": "town",
+          "town": 681235,
+          "island": 0,
+          "long": 310300,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 411k",
+            "シマエナガ便 175k"
+          ],
+          "npcLong": [
+            "はまなす便 1112k town",
+            "ハスカップ便 456k town",
+            "ななかまど急便 241k town",
+            "えぞまつ運輸 63k town"
+          ]
+        },
+        {
+          "w": 2,
+          "cash": 503883,
+          "staff": 17,
+          "depots": 6,
+          "contracts": 3,
+          "of": 9,
+          "rank": 3,
+          "rankTown": 5,
+          "line": "mixed",
+          "town": 875362,
+          "island": 0,
+          "long": 836000,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "シマエナガ便 358k"
+          ],
+          "npcLong": [
+            "はまなす便 1132k town",
+            "ハスカップ便 555k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 261k town",
+            "シマエナガ便 246k town"
+          ]
+        },
+        {
+          "w": 3,
+          "cash": 603037,
+          "staff": 17,
+          "depots": 6,
+          "contracts": 4,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 5,
+          "line": "mixed",
+          "town": 846158,
+          "island": 0,
+          "long": 1011850,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "シマエナガ便 341k"
+          ],
+          "npcLong": [
+            "はまなす便 1113k town",
+            "ハスカップ便 733k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 239k town",
+            "シマエナガ便 275k town"
+          ]
+        },
+        {
+          "w": 4,
+          "cash": 538392,
+          "staff": 19,
+          "depots": 6,
+          "contracts": 6,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 5,
+          "line": "mixed",
+          "town": 878343,
+          "island": 0,
+          "long": 1449700,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "シマエナガ便 342k"
+          ],
+          "npcLong": [
+            "はまなす便 973k town",
+            "ハスカップ便 733k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 261k town",
+            "シマエナガ便 287k town"
+          ]
+        },
+        {
+          "w": 5,
+          "cash": 700462,
+          "staff": 25,
+          "depots": 8,
+          "contracts": 8,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 4,
+          "line": "mixed",
+          "town": 1100707,
+          "island": 0,
+          "long": 1820300,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "シマエナガ便 347k"
+          ],
+          "npcLong": [
+            "はまなす便 1267k town",
+            "ハスカップ便 297k town",
+            "ななかまど急便 251k town",
+            "えぞまつ運輸 187k town",
+            "シマエナガ便 275k town"
+          ]
+        },
+        {
+          "w": 6,
+          "cash": 1074734,
+          "staff": 28,
+          "depots": 8,
+          "contracts": 9,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1279421,
+          "island": 0,
+          "long": 2083080,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "シマエナガ便 353k"
+          ],
+          "npcLong": [
+            "はまなす便 1302k town",
+            "ハスカップ便 318k town",
+            "ななかまど急便 502k town",
+            "えぞまつ運輸 296k town",
+            "シマエナガ便 41k town"
+          ]
+        },
+        {
+          "w": 7,
+          "cash": 1184087,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 11,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1357140,
+          "island": 0,
+          "long": 2529090,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "ななかまど急便 70k",
+            "シマエナガ便 337k"
+          ],
+          "npcLong": [
+            "はまなす便 1315k town",
+            "ハスカップ便 162k town",
+            "ななかまど急便 495k town",
+            "えぞまつ運輸 347k town",
+            "シマエナガ便 190k town"
+          ]
+        },
+        {
+          "w": 8,
+          "cash": 2174565,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 9,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1424803,
+          "island": 0,
+          "long": 3100610,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "ななかまど急便 101k",
+            "シマエナガ便 331k"
+          ],
+          "npcLong": [
+            "はまなす便 789k town",
+            "ハスカップ便 155k town",
+            "ななかまど急便 495k town",
+            "えぞまつ運輸 347k town",
+            "シマエナガ便 792k town"
+          ]
+        },
+        {
+          "w": 9,
+          "cash": 4190412,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1412652,
+          "island": 0,
+          "long": 3138180,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "ななかまど急便 105k",
+            "シマエナガ便 338k"
+          ],
+          "npcLong": [
+            "はまなす便 683k town",
+            "ハスカップ便 139k town",
+            "ななかまど急便 287k town",
+            "えぞまつ運輸 331k town",
+            "シマエナガ便 850k mixed"
+          ]
+        },
+        {
+          "w": 10,
+          "cash": 6219745,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 6,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1410106,
+          "island": 0,
+          "long": 3154200,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "ななかまど急便 107k",
+            "シマエナガ便 340k"
+          ],
+          "npcLong": [
+            "はまなす便 803k town",
+            "ハスカップ便 60k town",
+            "えぞまつ運輸 51k town",
+            "シマエナガ便 847k mixed"
+          ]
+        },
+        {
+          "w": 11,
+          "cash": 8201354,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1402754,
+          "island": 0,
+          "long": 3113480,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "ハスカップ便 47k",
+            "ななかまど急便 106k",
+            "シマエナガ便 328k"
+          ],
+          "npcLong": [
+            "はまなす便 828k town",
+            "ハスカップ便 485k town",
+            "ななかまど急便 683k town",
+            "えぞまつ運輸 115k town",
+            "シマエナガ便 677k mixed"
+          ]
+        },
+        {
+          "w": 12,
+          "cash": 10191970,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1359142,
+          "island": 0,
+          "long": 3164980,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "ハスカップ便 108k",
+            "ななかまど急便 127k",
+            "シマエナガ便 300k"
+          ],
+          "npcLong": [
+            "はまなす便 753k town",
+            "ハスカップ便 474k town",
+            "ななかまど急便 872k town",
+            "えぞまつ運輸 208k town",
+            "シマエナガ便 75k mixed"
+          ]
+        },
+        {
+          "w": 13,
+          "cash": 12118562,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 6,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1327176,
+          "island": 0,
+          "long": 3131190,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "ハスカップ便 102k",
+            "ななかまど急便 198k",
+            "シマエナガ便 283k"
+          ],
+          "npcLong": [
+            "はまなす便 588k town",
+            "ハスカップ便 496k mixed",
+            "ななかまど急便 847k town",
+            "えぞまつ運輸 218k town",
+            "シマエナガ便 356k town"
+          ]
+        },
+        {
+          "w": 14,
+          "cash": 14054951,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 6,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1333140,
+          "island": 0,
+          "long": 3134880,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ハスカップ便 102k",
+            "ななかまど急便 212k",
+            "シマエナガ便 284k"
+          ],
+          "npcLong": [
+            "はまなす便 592k town",
+            "ハスカップ便 414k mixed",
+            "ななかまど急便 865k mixed",
+            "えぞまつ運輸 218k town",
+            "シマエナガ便 759k town"
+          ]
+        },
+        {
+          "w": 15,
+          "cash": 15938546,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1277750,
+          "island": 0,
+          "long": 3136020,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 372k",
+            "ハスカップ便 93k",
+            "ななかまど急便 219k",
+            "えぞまつ運輸 49k",
+            "シマエナガ便 280k"
+          ],
+          "npcLong": [
+            "はまなす便 582k town",
+            "ななかまど急便 282k mixed",
+            "えぞまつ運輸 93k town",
+            "シマエナガ便 752k town"
+          ]
+        },
+        {
+          "w": 16,
+          "cash": 17800808,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1231817,
+          "island": 0,
+          "long": 3124500,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 386k",
+            "ハスカップ便 69k",
+            "ななかまど急便 254k",
+            "シマエナガ便 304k"
+          ],
+          "npcLong": [
+            "はまなす便 576k town",
+            "ハスカップ便 123k mixed",
+            "ななかまど急便 595k town",
+            "シマエナガ便 752k town"
+          ]
+        },
+        {
+          "w": 17,
+          "cash": 19645452,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1166045,
+          "island": 0,
+          "long": 3109290,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 383k",
+            "ハスカップ便 25k",
+            "ななかまど急便 279k",
+            "シマエナガ便 325k"
+          ],
+          "npcLong": [
+            "はまなす便 251k town",
+            "ハスカップ便 286k town",
+            "ななかまど急便 577k town",
+            "シマエナガ便 625k town"
+          ]
+        },
+        {
+          "w": 18,
+          "cash": 21587709,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 6,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1173544,
+          "island": 0,
+          "long": 3173160,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 378k",
+            "ななかまど急便 302k",
+            "シマエナガ便 333k"
+          ],
+          "npcLong": [
+            "はまなす便 314k town",
+            "ハスカップ便 286k town",
+            "ななかまど急便 595k town",
+            "シマエナガ便 1094k town"
+          ]
+        },
+        {
+          "w": 19,
+          "cash": 23411682,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1162387,
+          "island": 0,
+          "long": 3065710,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 363k",
+            "ななかまど急便 316k",
+            "シマエナガ便 334k"
+          ],
+          "npcLong": [
+            "はまなす便 343k town",
+            "ハスカップ便 286k mixed",
+            "ななかまど急便 467k town",
+            "シマエナガ便 1110k town"
+          ]
+        },
+        {
+          "w": 20,
+          "cash": 25352419,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1135846,
+          "island": 0,
+          "long": 3208340,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 352k",
+            "ななかまど急便 322k",
+            "シマエナガ便 338k"
+          ],
+          "npcLong": [
+            "はまなす便 358k town",
+            "ハスカップ便 164k mixed",
+            "ななかまど急便 250k town",
+            "シマエナガ便 1092k town"
+          ]
+        },
+        {
+          "w": 21,
+          "cash": 27209505,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1122322,
+          "island": 0,
+          "long": 3137790,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 345k",
+            "ななかまど急便 322k",
+            "シマエナガ便 346k"
+          ],
+          "npcLong": [
+            "はまなす便 256k town",
+            "ななかまど急便 767k town",
+            "シマエナガ便 873k town"
+          ]
+        },
+        {
+          "w": 22,
+          "cash": 29046914,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1094242,
+          "island": 0,
+          "long": 3145290,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 333k",
+            "ななかまど急便 337k",
+            "シマエナガ便 343k"
+          ],
+          "npcLong": [
+            "はまなす便 930k town",
+            "ななかまど急便 759k town",
+            "シマエナガ便 384k town"
+          ]
+        },
+        {
+          "w": 23,
+          "cash": 30907807,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1075505,
+          "island": 0,
+          "long": 3154200,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 328k",
+            "ななかまど急便 337k",
+            "シマエナガ便 347k"
+          ],
+          "npcLong": [
+            "はまなす便 1547k town",
+            "ななかまど急便 760k town",
+            "シマエナガ便 872k town"
+          ]
+        },
+        {
+          "w": 24,
+          "cash": 32747234,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1034266,
+          "island": 0,
+          "long": 3147840,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 322k",
+            "ななかまど急便 340k",
+            "シマエナガ便 351k"
+          ],
+          "npcLong": [
+            "はまなす便 1534k mixed",
+            "ななかまど急便 757k town",
+            "シマエナガ便 951k town"
+          ]
+        },
+        {
+          "w": 25,
+          "cash": 34590560,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 998153,
+          "island": 0,
+          "long": 3154200,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 321k",
+            "ななかまど急便 338k",
+            "シマエナガ便 354k"
+          ],
+          "npcLong": [
+            "はまなす便 1556k mixed",
+            "ななかまど急便 1014k town",
+            "シマエナガ便 933k town"
+          ]
+        },
+        {
+          "w": 26,
+          "cash": 36465405,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1005205,
+          "island": 0,
+          "long": 3154200,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 321k",
+            "ななかまど急便 338k",
+            "シマエナガ便 354k"
+          ],
+          "npcLong": [
+            "はまなす便 975k mixed",
+            "ななかまど急便 1014k town",
+            "シマエナガ便 561k town"
+          ]
+        },
+        {
+          "w": 27,
+          "cash": 38328556,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1001751,
+          "island": 0,
+          "long": 3145950,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 321k",
+            "ななかまど急便 338k",
+            "シマエナガ便 354k"
+          ],
+          "npcLong": [
+            "はまなす便 838k mixed",
+            "ななかまど急便 1024k town",
+            "シマエナガ便 404k town"
+          ]
+        },
+        {
+          "w": 28,
+          "cash": 40191171,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1001479,
+          "island": 0,
+          "long": 3145680,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 321k",
+            "ななかまど急便 338k",
+            "シマエナガ便 354k"
+          ],
+          "npcLong": [
+            "はまなす便 838k mixed",
+            "ななかまど急便 785k town",
+            "シマエナガ便 624k town"
+          ]
+        }
+      ],
+      "fleet": {
+        "kei": 1,
+        "truck": 17
+      },
+      "crew": 30,
+      "contracts": [
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 2,
+          "tons": 1,
+          "min": 57,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 387,
+          "total": 448,
+          "sum": {
+            "trips": 387,
+            "late": 5,
+            "dropped": 0,
+            "sales": 10948200
+          }
+        },
+        {
+          "town": "本土・南の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 97,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 191,
+          "total": 224,
+          "sum": {
+            "trips": 190,
+            "late": 1,
+            "dropped": 0,
+            "sales": 10376590
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 0.5,
+          "min": 57,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 185,
+          "total": 196,
+          "sum": {
+            "trips": 185,
+            "late": 6,
+            "dropped": 0,
+            "sales": 3389200
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 57,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 178,
+          "total": 196,
+          "sum": {
+            "trips": 178,
+            "late": 1,
+            "dropped": 0,
+            "sales": 6361660
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 1,
+          "min": 57,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 175,
+          "total": 196,
+          "sum": {
+            "trips": 175,
+            "late": 1,
+            "dropped": 0,
+            "sales": 4804250
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 57,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 171,
+          "total": 196,
+          "sum": {
+            "trips": 171,
+            "late": 3,
+            "dropped": 0,
+            "sales": 5477220
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 1.5,
+          "min": 57,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 167,
+          "total": 196,
+          "sum": {
+            "trips": 167,
+            "late": 5,
+            "dropped": 0,
+            "sales": 4915350
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 0.5,
+          "min": 57,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 164,
+          "total": 196,
+          "sum": {
+            "trips": 164,
+            "late": 4,
+            "dropped": 0,
+            "sales": 3451360
+          }
+        },
+        {
+          "town": "本土・南の港（フェリー）",
+          "loads": 1,
+          "tons": 1.5,
+          "min": 97,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 159,
+          "total": 168,
+          "sum": {
+            "trips": 158,
+            "late": 1,
+            "dropped": 0,
+            "sales": 6181840
+          }
+        },
+        {
+          "town": "本土・南の港（フェリー）",
+          "loads": 1,
+          "tons": 1,
+          "min": 97,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 154,
+          "total": 168,
+          "sum": {
+            "trips": 153,
+            "late": 0,
+            "dropped": 0,
+            "sales": 5967000
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 57,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 150,
+          "total": 168,
+          "sum": {
+            "trips": 150,
+            "late": 2,
+            "dropped": 0,
+            "sales": 4721040
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 2,
+          "tons": 1.5,
+          "min": 57,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 294,
+          "total": 336,
+          "sum": {
+            "trips": 293,
+            "late": 5,
+            "dropped": 0,
+            "sales": 9386300
+          }
+        }
+      ],
+      "ledger": [
+        {
+          "d": 168,
+          "sales": 167241,
+          "served": 322,
+          "wages": 218600,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3512,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 33032315
+        },
+        {
+          "d": 169,
+          "sales": 133333,
+          "served": 256,
+          "wages": 218600,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2808,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 33277303
+        },
+        {
+          "d": 170,
+          "sales": 132231,
+          "served": 254,
+          "wages": 218600,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2790,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 33528096
+        },
+        {
+          "d": 171,
+          "sales": 132417,
+          "served": 255,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2794,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 33784974
+        },
+        {
+          "d": 172,
+          "sales": 132964,
+          "served": 256,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2793,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 34042401
+        },
+        {
+          "d": 173,
+          "sales": 133462,
+          "served": 257,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2797,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 34300322
+        },
+        {
+          "d": 174,
+          "sales": 166506,
+          "served": 320,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3524,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 34590560
+        },
+        {
+          "d": 175,
+          "sales": 167041,
+          "served": 321,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3507,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 34883646
+        },
+        {
+          "d": 176,
+          "sales": 133871,
+          "served": 257,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2812,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35137369
+        },
+        {
+          "d": 177,
+          "sales": 133442,
+          "served": 257,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2813,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35397550
+        },
+        {
+          "d": 178,
+          "sales": 134162,
+          "served": 258,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2823,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35656146
+        },
+        {
+          "d": 179,
+          "sales": 134625,
+          "served": 259,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2838,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35915188
+        },
+        {
+          "d": 180,
+          "sales": 134104,
+          "served": 258,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2824,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36173724
+        },
+        {
+          "d": 181,
+          "sales": 167960,
+          "served": 323,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3535,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36465405
+        },
+        {
+          "d": 182,
+          "sales": 166314,
+          "served": 320,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3504,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36757767
+        },
+        {
+          "d": 183,
+          "sales": 132888,
+          "served": 256,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2810,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 37010509
+        },
+        {
+          "d": 184,
+          "sales": 133822,
+          "served": 257,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2825,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 37271058
+        },
+        {
+          "d": 185,
+          "sales": 133563,
+          "served": 257,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2817,
+          "fsales": 423100,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 13,
+          "late": 0,
+          "dropped": 0,
+          "cash": 37501560
+        },
+        {
+          "d": 186,
+          "sales": 134989,
+          "served": 260,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2857,
+          "fsales": 442350,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 1,
+          "dropped": 0,
+          "cash": 37752698
+        },
+        {
+          "d": 187,
+          "sales": 132379,
+          "served": 255,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2802,
+          "fsales": 478100,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38037031
+        },
+        {
+          "d": 188,
+          "sales": 167796,
+          "served": 323,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3527,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38328556
+        },
+        {
+          "d": 189,
+          "sales": 164697,
+          "served": 317,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3493,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38619312
+        },
+        {
+          "d": 190,
+          "sales": 133127,
+          "served": 256,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2796,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38874603
+        },
+        {
+          "d": 191,
+          "sales": 133722,
+          "served": 257,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2837,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39132744
+        },
+        {
+          "d": 192,
+          "sales": 133042,
+          "served": 256,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2812,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39390230
+        },
+        {
+          "d": 193,
+          "sales": 136430,
+          "served": 262,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2858,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39651058
+        },
+        {
+          "d": 194,
+          "sales": 132817,
+          "served": 255,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2818,
+          "fsales": 450600,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39908313
+        },
+        {
+          "d": 195,
+          "sales": 167644,
+          "served": 322,
+          "wages": 210400,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3522,
+          "fsales": 442080,
+          "fuel": 36944,
+          "fee": 0,
+          "trips": 14,
+          "late": 1,
+          "dropped": 0,
+          "cash": 40191171
+        }
+      ]
+    },
+    {
+      "place": "西町26番地",
+      "reached": {
+        "kei": 0,
+        "freight": 2,
+        "mid": 2,
+        "large": 30,
+        "s20": 30,
+        "t10": 65
+      },
+      "moves": {
+        "price": 0,
+        "depotPrice": 0,
+        "close": 0,
+        "flyer": 0,
+        "buy": 0,
+        "rides": 0,
+        "bidWon": 12,
+        "bidLost": 1
+      },
+      "price": 520,
+      "events": [
+        {
+          "d": 0,
+          "what": "軽自動車を買って乗る（資金 2380000）"
+        },
+        {
+          "d": 2,
+          "what": "便（本土・北の港（フェリー）・1 日 2 便・トラック 2 台）"
+        },
+        {
+          "d": 5,
+          "what": "便（本土・南の港（フェリー）・1 日 1 便・トラック 2 台）"
+        },
+        {
+          "d": 11,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 18,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 25,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 27,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 30,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 37,
+          "what": "便（本土・南の港（フェリー）・1 日 1 便・トラック 2 台）"
+        },
+        {
+          "d": 41,
+          "what": "便（本土・北の港（フェリー）・1 日 2 便・トラック 2 台）"
+        },
+        {
+          "d": 46,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 49,
+          "what": "便（本土・北の港（フェリー）・1 日 2 便・トラック 2 台）"
+        },
+        {
+          "d": 51,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        }
+      ],
+      "weekly": [
+        {
+          "w": 1,
+          "cash": 491432,
+          "staff": 15,
+          "depots": 6,
+          "contracts": 2,
+          "of": 9,
+          "rank": 6,
+          "rankTown": 6,
+          "line": "town",
+          "town": 669031,
+          "island": 0,
+          "long": 298100,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 411k",
+            "シマエナガ便 176k"
+          ],
+          "npcLong": [
+            "はまなす便 1112k town",
+            "ハスカップ便 456k town",
+            "ななかまど急便 241k town",
+            "えぞまつ運輸 63k town"
+          ]
+        },
+        {
+          "w": 2,
+          "cash": 479366,
+          "staff": 16,
+          "depots": 6,
+          "contracts": 3,
+          "of": 9,
+          "rank": 3,
+          "rankTown": 6,
+          "line": "mixed",
+          "town": 847598,
+          "island": 0,
+          "long": 807300,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "シマエナガ便 368k"
+          ],
+          "npcLong": [
+            "はまなす便 1132k town",
+            "ハスカップ便 555k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 261k town"
+          ]
+        },
+        {
+          "w": 3,
+          "cash": 527492,
+          "staff": 17,
+          "depots": 6,
+          "contracts": 4,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 6,
+          "line": "mixed",
+          "town": 815128,
+          "island": 0,
+          "long": 976360,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "シマエナガ便 344k"
+          ],
+          "npcLong": [
+            "はまなす便 1113k town",
+            "ハスカップ便 733k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 239k town"
+          ]
+        },
+        {
+          "w": 4,
+          "cash": 298285,
+          "staff": 19,
+          "depots": 6,
+          "contracts": 6,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 5,
+          "line": "mixed",
+          "town": 864083,
+          "island": 0,
+          "long": 1243900,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "シマエナガ便 240k"
+          ],
+          "npcLong": [
+            "はまなす便 973k town",
+            "ハスカップ便 733k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 261k town"
+          ]
+        },
+        {
+          "w": 5,
+          "cash": 939828,
+          "staff": 25,
+          "depots": 8,
+          "contracts": 7,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 3,
+          "line": "mixed",
+          "town": 1121632,
+          "island": 0,
+          "long": 1710400,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "シマエナガ便 196k"
+          ],
+          "npcLong": [
+            "はまなす便 1267k town",
+            "ハスカップ便 297k town",
+            "ななかまど急便 251k town",
+            "えぞまつ運輸 187k town"
+          ]
+        },
+        {
+          "w": 6,
+          "cash": 320111,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 9,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 2,
+          "line": "mixed",
+          "town": 1409796,
+          "island": 0,
+          "long": 2000080,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "えぞまつ運輸 25k",
+            "シマエナガ便 190k"
+          ],
+          "npcLong": [
+            "はまなす便 1302k town",
+            "ハスカップ便 318k town",
+            "ななかまど急便 502k town",
+            "えぞまつ運輸 296k town",
+            "シマエナガ便 619k town"
+          ]
+        },
+        {
+          "w": 7,
+          "cash": 1546820,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 10,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1481527,
+          "island": 0,
+          "long": 2552400,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ななかまど急便 73k",
+            "えぞまつ運輸 163k",
+            "シマエナガ便 155k"
+          ],
+          "npcLong": [
+            "はまなす便 1315k town",
+            "ハスカップ便 162k town",
+            "ななかまど急便 495k town",
+            "えぞまつ運輸 347k town",
+            "シマエナガ便 726k town"
+          ]
+        },
+        {
+          "w": 8,
+          "cash": 2166012,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12,
+          "of": 9,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1548990,
+          "island": 0,
+          "long": 3162140,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ななかまど急便 105k",
+            "えぞまつ運輸 163k",
+            "シマエナガ便 154k"
+          ],
+          "npcLong": [
+            "はまなす便 789k town",
+            "ハスカップ便 155k town",
+            "ななかまど急便 495k town",
+            "えぞまつ運輸 347k town",
+            "シマエナガ便 737k mixed"
+          ]
+        },
+        {
+          "w": 9,
+          "cash": 4314544,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1560206,
+          "island": 0,
+          "long": 3249930,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ななかまど急便 109k",
+            "えぞまつ運輸 167k",
+            "シマエナガ便 157k"
+          ],
+          "npcLong": [
+            "はまなす便 683k town",
+            "ハスカップ便 139k town",
+            "ななかまど急便 287k town",
+            "えぞまつ運輸 331k town",
+            "シマエナガ便 716k mixed"
+          ]
+        },
+        {
+          "w": 10,
+          "cash": 6402610,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1529278,
+          "island": 0,
+          "long": 3219500,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ななかまど急便 124k",
+            "えぞまつ運輸 166k",
+            "シマエナガ便 158k"
+          ],
+          "npcLong": [
+            "はまなす便 803k town",
+            "ハスカップ便 60k town",
+            "えぞまつ運輸 51k town",
+            "シマエナガ便 397k mixed"
+          ]
+        },
+        {
+          "w": 11,
+          "cash": 8497561,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1513013,
+          "island": 0,
+          "long": 3242160,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 411k",
+            "ハスカップ便 44k",
+            "ななかまど急便 199k",
+            "えぞまつ運輸 146k",
+            "シマエナガ便 140k"
+          ],
+          "npcLong": [
+            "はまなす便 828k town",
+            "ハスカップ便 485k town",
+            "ななかまど急便 535k town",
+            "えぞまつ運輸 115k town",
+            "シマエナガ便 419k mixed"
+          ]
+        },
+        {
+          "w": 12,
+          "cash": 10571157,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1471454,
+          "island": 0,
+          "long": 3261370,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ハスカップ便 102k",
+            "ななかまど急便 197k",
+            "えぞまつ運輸 137k",
+            "シマエナガ便 133k"
+          ],
+          "npcLong": [
+            "はまなす便 753k town",
+            "ハスカップ便 474k town",
+            "ななかまど急便 800k town",
+            "えぞまつ運輸 208k town",
+            "シマエナガ便 419k town"
+          ]
+        },
+        {
+          "w": 13,
+          "cash": 12626899,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1466275,
+          "island": 0,
+          "long": 3248520,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 411k",
+            "ハスカップ便 103k",
+            "ななかまど急便 210k",
+            "えぞまつ運輸 137k",
+            "シマエナガ便 134k"
+          ],
+          "npcLong": [
+            "はまなす便 588k town",
+            "ハスカップ便 496k mixed",
+            "ななかまど急便 799k town",
+            "えぞまつ運輸 218k town",
+            "シマエナガ便 419k town"
+          ]
+        },
+        {
+          "w": 14,
+          "cash": 14672884,
+          "staff": 36,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1470796,
+          "island": 0,
+          "long": 3234090,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 410k",
+            "ハスカップ便 103k",
+            "ななかまど急便 224k",
+            "えぞまつ運輸 138k",
+            "シマエナガ便 135k"
+          ],
+          "npcLong": [
+            "はまなす便 592k town",
+            "ハスカップ便 414k mixed",
+            "ななかまど急便 811k mixed",
+            "えぞまつ運輸 218k town",
+            "シマエナガ便 120k town"
+          ]
+        },
+        {
+          "w": 15,
+          "cash": 16702200,
+          "staff": 35,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1414493,
+          "island": 0,
+          "long": 3235200,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 396k",
+            "ハスカップ便 97k",
+            "ななかまど急便 247k",
+            "えぞまつ運輸 137k",
+            "シマエナガ便 135k"
+          ],
+          "npcLong": [
+            "はまなす便 582k town",
+            "ななかまど急便 375k town",
+            "えぞまつ運輸 93k town",
+            "シマエナガ便 264k town"
+          ]
+        },
+        {
+          "w": 16,
+          "cash": 18719283,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1312867,
+          "island": 0,
+          "long": 3259200,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 407k",
+            "ハスカップ便 14k",
+            "ななかまど急便 292k",
+            "えぞまつ運輸 148k",
+            "シマエナガ便 145k"
+          ],
+          "npcLong": [
+            "はまなす便 576k town",
+            "ななかまど急便 595k town",
+            "えぞまつ運輸 319k town",
+            "シマエナガ便 295k town"
+          ]
+        },
+        {
+          "w": 17,
+          "cash": 20718160,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1293599,
+          "island": 0,
+          "long": 3233670,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 404k",
+            "ななかまど急便 312k",
+            "えぞまつ運輸 151k",
+            "シマエナガ便 147k"
+          ],
+          "npcLong": [
+            "はまなす便 251k town",
+            "ななかまど急便 577k town",
+            "えぞまつ運輸 451k town",
+            "シマエナガ便 308k town"
+          ]
+        },
+        {
+          "w": 18,
+          "cash": 22713133,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1280681,
+          "island": 0,
+          "long": 3242340,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 391k",
+            "ななかまど急便 326k",
+            "えぞまつ運輸 150k",
+            "シマエナガ便 146k"
+          ],
+          "npcLong": [
+            "はまなす便 314k town",
+            "ななかまど急便 595k town",
+            "えぞまつ運輸 421k mixed",
+            "シマエナガ便 295k town"
+          ]
+        },
+        {
+          "w": 19,
+          "cash": 24630111,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1270543,
+          "island": 0,
+          "long": 3174140,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 379k",
+            "ななかまど急便 338k",
+            "えぞまつ運輸 150k",
+            "シマエナガ便 146k"
+          ],
+          "npcLong": [
+            "はまなす便 343k town",
+            "ななかまど急便 467k town",
+            "えぞまつ運輸 451k mixed",
+            "シマエナガ便 44k town"
+          ]
+        },
+        {
+          "w": 20,
+          "cash": 26698852,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1250223,
+          "island": 0,
+          "long": 3311230,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 372k",
+            "ななかまど急便 343k",
+            "えぞまつ運輸 151k",
+            "シマエナガ便 146k"
+          ],
+          "npcLong": [
+            "はまなす便 358k town",
+            "ななかまど急便 250k town",
+            "えぞまつ運輸 291k mixed",
+            "シマエナガ便 258k town"
+          ]
+        },
+        {
+          "w": 21,
+          "cash": 28752456,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1277758,
+          "island": 0,
+          "long": 3243210,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 374k",
+            "ななかまど急便 353k",
+            "えぞまつ運輸 134k",
+            "シマエナガ便 152k"
+          ],
+          "npcLong": [
+            "はまなす便 256k town",
+            "ななかまど急便 767k town",
+            "えぞまつ運輸 267k mixed",
+            "シマエナガ便 441k town"
+          ]
+        },
+        {
+          "w": 22,
+          "cash": 30785725,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1251804,
+          "island": 0,
+          "long": 3248130,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 358k",
+            "ななかまど急便 375k",
+            "えぞまつ運輸 132k",
+            "シマエナガ便 148k"
+          ],
+          "npcLong": [
+            "はまなす便 930k town",
+            "ななかまど急便 759k town",
+            "えぞまつ運輸 279k mixed",
+            "シマエナガ便 431k town"
+          ]
+        },
+        {
+          "w": 23,
+          "cash": 32808271,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1237772,
+          "island": 0,
+          "long": 3251100,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 354k",
+            "ななかまど急便 376k",
+            "えぞまつ運輸 132k",
+            "シマエナガ便 151k"
+          ],
+          "npcLong": [
+            "はまなす便 1547k town",
+            "ななかまど急便 760k town",
+            "えぞまつ運輸 279k mixed",
+            "シマエナガ便 441k town"
+          ]
+        },
+        {
+          "w": 24,
+          "cash": 34855741,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1254854,
+          "island": 0,
+          "long": 3259200,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 398k",
+            "ななかまど急便 407k",
+            "えぞまつ運輸 18k",
+            "シマエナガ便 173k"
+          ],
+          "npcLong": [
+            "はまなす便 1534k town",
+            "ななかまど急便 757k town",
+            "えぞまつ運輸 119k mixed",
+            "シマエナガ便 184k town"
+          ]
+        },
+        {
+          "w": 25,
+          "cash": 36844407,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1236727,
+          "island": 0,
+          "long": 3218120,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 404k",
+            "ななかまど急便 412k",
+            "シマエナガ便 180k"
+          ],
+          "npcLong": [
+            "はまなす便 1556k mixed",
+            "ななかまど急便 1014k town",
+            "シマエナガ便 636k town"
+          ]
+        },
+        {
+          "w": 26,
+          "cash": 38895401,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1244203,
+          "island": 0,
+          "long": 3273220,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 401k",
+            "ななかまど急便 412k",
+            "シマエナガ便 185k"
+          ],
+          "npcLong": [
+            "はまなす便 975k mixed",
+            "ななかまど急便 1014k town",
+            "シマエナガ便 1113k mixed"
+          ]
+        },
+        {
+          "w": 27,
+          "cash": 40870376,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1230649,
+          "island": 0,
+          "long": 3210310,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 399k",
+            "ななかまど急便 412k",
+            "シマエナガ便 190k"
+          ],
+          "npcLong": [
+            "はまなす便 838k mixed",
+            "ななかまど急便 1024k town",
+            "シマエナガ便 1081k mixed"
+          ]
+        },
+        {
+          "w": 28,
+          "cash": 42840028,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1223625,
+          "island": 0,
+          "long": 3211790,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 397k",
+            "ななかまど急便 412k",
+            "シマエナガ便 193k"
+          ],
+          "npcLong": [
+            "はまなす便 838k town",
+            "ななかまど急便 785k town",
+            "シマエナガ便 1097k mixed"
+          ]
+        }
+      ],
+      "fleet": {
+        "kei": 1,
+        "truck": 17
+      },
+      "crew": 33,
+      "contracts": [
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 2,
+          "tons": 1,
+          "min": 54,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 387,
+          "total": 448,
+          "sum": {
+            "trips": 387,
+            "late": 5,
+            "dropped": 0,
+            "sales": 10485600
+          }
+        },
+        {
+          "town": "本土・南の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 94,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 191,
+          "total": 224,
+          "sum": {
+            "trips": 190,
+            "late": 1,
+            "dropped": 0,
+            "sales": 10111010
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 0.5,
+          "min": 54,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 185,
+          "total": 196,
+          "sum": {
+            "trips": 185,
+            "late": 5,
+            "dropped": 0,
+            "sales": 3266300
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 54,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 178,
+          "total": 196,
+          "sum": {
+            "trips": 178,
+            "late": 1,
+            "dropped": 0,
+            "sales": 6112880
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 54,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 171,
+          "total": 196,
+          "sum": {
+            "trips": 171,
+            "late": 3,
+            "dropped": 0,
+            "sales": 5273100
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 1.5,
+          "min": 54,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 169,
+          "total": 196,
+          "sum": {
+            "trips": 169,
+            "late": 6,
+            "dropped": 0,
+            "sales": 5283520
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 54,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 166,
+          "total": 196,
+          "sum": {
+            "trips": 165,
+            "late": 3,
+            "dropped": 0,
+            "sales": 6055290
+          }
+        },
+        {
+          "town": "本土・南の港（フェリー）",
+          "loads": 1,
+          "tons": 1.5,
+          "min": 94,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 159,
+          "total": 168,
+          "sum": {
+            "trips": 158,
+            "late": 1,
+            "dropped": 0,
+            "sales": 6024140
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 2,
+          "tons": 1,
+          "min": 54,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 309,
+          "total": 336,
+          "sum": {
+            "trips": 309,
+            "late": 6,
+            "dropped": 0,
+            "sales": 8294400
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 54,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 150,
+          "total": 168,
+          "sum": {
+            "trips": 150,
+            "late": 2,
+            "dropped": 0,
+            "sales": 4541760
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 2,
+          "tons": 1.5,
+          "min": 54,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 294,
+          "total": 336,
+          "sum": {
+            "trips": 293,
+            "late": 5,
+            "dropped": 0,
+            "sales": 9007350
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 1,
+          "min": 54,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 145,
+          "total": 168,
+          "sum": {
+            "trips": 145,
+            "late": 6,
+            "dropped": 0,
+            "sales": 3121760
+          }
+        }
+      ],
+      "ledger": [
+        {
+          "d": 168,
+          "sales": 205931,
+          "served": 396,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 4759,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35176501
+        },
+        {
+          "d": 169,
+          "sales": 164866,
+          "served": 317,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3832,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35448291
+        },
+        {
+          "d": 170,
+          "sales": 164486,
+          "served": 316,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3820,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35728544
+        },
+        {
+          "d": 171,
+          "sales": 164942,
+          "served": 317,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3821,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36007044
+        },
+        {
+          "d": 172,
+          "sales": 164934,
+          "served": 317,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3815,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36285544
+        },
+        {
+          "d": 173,
+          "sales": 164740,
+          "served": 317,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3802,
+          "fsales": 434000,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36532262
+        },
+        {
+          "d": 174,
+          "sales": 206829,
+          "served": 398,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 4792,
+          "fsales": 456120,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 36844407
+        },
+        {
+          "d": 175,
+          "sales": 206031,
+          "served": 396,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 4766,
+          "fsales": 497200,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 16,
+          "late": 0,
+          "dropped": 0,
+          "cash": 37196860
+        },
+        {
+          "d": 176,
+          "sales": 165965,
+          "served": 319,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3845,
+          "fsales": 434000,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 37438136
+        },
+        {
+          "d": 177,
+          "sales": 165005,
+          "served": 317,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3832,
+          "fsales": 456120,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 37709417
+        },
+        {
+          "d": 178,
+          "sales": 166202,
+          "served": 320,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3872,
+          "fsales": 497200,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 16,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38020727
+        },
+        {
+          "d": 179,
+          "sales": 166542,
+          "served": 320,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3867,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38300782
+        },
+        {
+          "d": 180,
+          "sales": 167006,
+          "served": 321,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3878,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38581289
+        },
+        {
+          "d": 181,
+          "sales": 207452,
+          "served": 399,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 4828,
+          "fsales": 457500,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 38895401
+        },
+        {
+          "d": 182,
+          "sales": 205440,
+          "served": 395,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 4762,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39215668
+        },
+        {
+          "d": 183,
+          "sales": 164077,
+          "served": 316,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3799,
+          "fsales": 428700,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39449803
+        },
+        {
+          "d": 184,
+          "sales": 164870,
+          "served": 317,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3804,
+          "fsales": 454530,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 39719387
+        },
+        {
+          "d": 185,
+          "sales": 164295,
+          "served": 316,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3788,
+          "fsales": 502500,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 16,
+          "late": 0,
+          "dropped": 0,
+          "cash": 40034174
+        },
+        {
+          "d": 186,
+          "sales": 165529,
+          "served": 318,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3838,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 40313244
+        },
+        {
+          "d": 187,
+          "sales": 162080,
+          "served": 312,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3740,
+          "fsales": 412200,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 13,
+          "late": 0,
+          "dropped": 0,
+          "cash": 40535564
+        },
+        {
+          "d": 188,
+          "sales": 204357,
+          "served": 393,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 4714,
+          "fsales": 481180,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 16,
+          "late": 2,
+          "dropped": 0,
+          "cash": 40870376
+        },
+        {
+          "d": 189,
+          "sales": 200958,
+          "served": 386,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 4647,
+          "fsales": 459060,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 41179735
+        },
+        {
+          "d": 190,
+          "sales": 162536,
+          "served": 313,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3749,
+          "fsales": 480860,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 16,
+          "late": 1,
+          "dropped": 0,
+          "cash": 41464538
+        },
+        {
+          "d": 191,
+          "sales": 163661,
+          "served": 315,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3784,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 41744003
+        },
+        {
+          "d": 192,
+          "sales": 163476,
+          "served": 314,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3775,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 42021084
+        },
+        {
+          "d": 193,
+          "sales": 165836,
+          "served": 319,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3782,
+          "fsales": 465600,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 42300518
+        },
+        {
+          "d": 194,
+          "sales": 162182,
+          "served": 312,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3771,
+          "fsales": 428700,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 42539409
+        },
+        {
+          "d": 195,
+          "sales": 204976,
+          "served": 394,
+          "wages": 235900,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 4716,
+          "fsales": 446370,
+          "fuel": 36320,
+          "fee": 0,
+          "trips": 15,
+          "late": 2,
+          "dropped": 0,
+          "cash": 42840028
+        }
+      ]
+    },
+    {
+      "place": "岬町54番地",
+      "reached": {
+        "kei": 0,
+        "freight": 2,
+        "mid": 2,
+        "large": 30,
+        "s20": 30,
+        "t10": 65
+      },
+      "moves": {
+        "price": 0,
+        "depotPrice": 0,
+        "close": 0,
+        "flyer": 0,
+        "buy": 0,
+        "rides": 0,
+        "bidWon": 12,
+        "bidLost": 1
+      },
+      "price": 520,
+      "events": [
+        {
+          "d": 0,
+          "what": "軽自動車を買って乗る（資金 2380000）"
+        },
+        {
+          "d": 2,
+          "what": "便（本土・北の港（フェリー）・1 日 2 便・トラック 2 台）"
+        },
+        {
+          "d": 5,
+          "what": "便（本土・南の港（フェリー）・1 日 1 便・トラック 2 台）"
+        },
+        {
+          "d": 11,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 18,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 25,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 27,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 30,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 37,
+          "what": "便（本土・南の港（フェリー）・1 日 1 便・トラック 2 台）"
+        },
+        {
+          "d": 41,
+          "what": "便（本土・北の港（フェリー）・1 日 2 便・トラック 2 台）"
+        },
+        {
+          "d": 46,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        },
+        {
+          "d": 49,
+          "what": "便（本土・北の港（フェリー）・1 日 2 便・トラック 2 台）"
+        },
+        {
+          "d": 51,
+          "what": "便（本土・北の港（フェリー）・1 日 1 便・トラック 1 台）"
+        }
+      ],
+      "weekly": [
+        {
+          "w": 1,
+          "cash": 497576,
+          "staff": 16,
+          "depots": 6,
+          "contracts": 2,
+          "of": 9,
+          "rank": 6,
+          "rankTown": 6,
+          "line": "town",
+          "town": 676983,
+          "island": 0,
+          "long": 302100,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 411k",
+            "シマエナガ便 175k"
+          ],
+          "npcLong": [
+            "はまなす便 1112k town",
+            "ハスカップ便 456k town",
+            "ななかまど急便 241k town",
+            "えぞまつ運輸 63k town"
+          ]
+        },
+        {
+          "w": 2,
+          "cash": 468969,
+          "staff": 17,
+          "depots": 6,
+          "contracts": 3,
+          "of": 9,
+          "rank": 3,
+          "rankTown": 5,
+          "line": "mixed",
+          "town": 871501,
+          "island": 0,
+          "long": 816300,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "シマエナガ便 360k"
+          ],
+          "npcLong": [
+            "はまなす便 1132k town",
+            "ハスカップ便 555k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 261k town",
+            "シマエナガ便 246k town"
+          ]
+        },
+        {
+          "w": 3,
+          "cash": 540149,
+          "staff": 17,
+          "depots": 6,
+          "contracts": 4,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 5,
+          "line": "mixed",
+          "town": 840579,
+          "island": 0,
+          "long": 987600,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "シマエナガ便 342k"
+          ],
+          "npcLong": [
+            "はまなす便 1113k town",
+            "ハスカップ便 733k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 239k town",
+            "シマエナガ便 275k town"
+          ]
+        },
+        {
+          "w": 4,
+          "cash": 336887,
+          "staff": 19,
+          "depots": 6,
+          "contracts": 6,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 5,
+          "line": "mixed",
+          "town": 861154,
+          "island": 0,
+          "long": 1258900,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "シマエナガ便 344k"
+          ],
+          "npcLong": [
+            "はまなす便 973k town",
+            "ハスカップ便 733k town",
+            "ななかまど急便 289k town",
+            "えぞまつ運輸 261k town",
+            "シマエナガ便 287k town"
+          ]
+        },
+        {
+          "w": 5,
+          "cash": 946269,
+          "staff": 24,
+          "depots": 8,
+          "contracts": 7,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 4,
+          "line": "mixed",
+          "town": 1046176,
+          "island": 0,
+          "long": 1732000,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "シマエナガ便 348k"
+          ],
+          "npcLong": [
+            "はまなす便 1267k town",
+            "ハスカップ便 297k town",
+            "ななかまど急便 251k town",
+            "えぞまつ運輸 187k town",
+            "シマエナガ便 275k town"
+          ]
+        },
+        {
+          "w": 6,
+          "cash": 291933,
+          "staff": 28,
+          "depots": 8,
+          "contracts": 9,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1237568,
+          "island": 0,
+          "long": 2024760,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 413k",
+            "シマエナガ便 355k"
+          ],
+          "npcLong": [
+            "はまなす便 1302k town",
+            "ハスカップ便 318k town",
+            "ななかまど急便 502k town",
+            "えぞまつ運輸 296k town",
+            "シマエナガ便 41k town"
+          ]
+        },
+        {
+          "w": 7,
+          "cash": 1502134,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 10,
+          "of": 9,
+          "rank": 2,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1322431,
+          "island": 0,
+          "long": 2583000,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ななかまど急便 70k",
+            "シマエナガ便 339k"
+          ],
+          "npcLong": [
+            "はまなす便 1315k town",
+            "ハスカップ便 162k town",
+            "ななかまど急便 495k town",
+            "えぞまつ運輸 347k town",
+            "シマエナガ便 360k town"
+          ]
+        },
+        {
+          "w": 8,
+          "cash": 2111508,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 9,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1389218,
+          "island": 0,
+          "long": 3200770,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ななかまど急便 101k",
+            "シマエナガ便 336k"
+          ],
+          "npcLong": [
+            "はまなす便 789k town",
+            "ハスカップ便 155k town",
+            "ななかまど急便 495k town",
+            "えぞまつ運輸 347k town",
+            "シマエナガ便 889k town"
+          ]
+        },
+        {
+          "w": 9,
+          "cash": 4241287,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 9,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1390158,
+          "island": 0,
+          "long": 3289710,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ななかまど急便 104k",
+            "シマエナガ便 343k"
+          ],
+          "npcLong": [
+            "はまなす便 683k town",
+            "ハスカップ便 139k town",
+            "ななかまど急便 287k town",
+            "えぞまつ運輸 331k town",
+            "シマエナガ便 879k mixed"
+          ]
+        },
+        {
+          "w": 10,
+          "cash": 6324815,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1374348,
+          "island": 0,
+          "long": 3258810,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ななかまど急便 107k",
+            "シマエナガ便 346k"
+          ],
+          "npcLong": [
+            "はまなす便 803k town",
+            "ハスカップ便 60k town",
+            "えぞまつ運輸 51k town",
+            "シマエナガ便 861k mixed"
+          ]
+        },
+        {
+          "w": 11,
+          "cash": 8420662,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1363158,
+          "island": 0,
+          "long": 3281890,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ハスカップ便 48k",
+            "ななかまど急便 106k",
+            "シマエナガ便 333k"
+          ],
+          "npcLong": [
+            "はまなす便 828k town",
+            "ハスカップ便 485k town",
+            "ななかまど急便 683k town",
+            "えぞまつ運輸 115k town",
+            "シマエナガ便 603k mixed"
+          ]
+        },
+        {
+          "w": 12,
+          "cash": 10516557,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 2,
+          "line": "long",
+          "town": 1343189,
+          "island": 0,
+          "long": 3301370,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ハスカップ便 109k",
+            "ななかまど急便 127k",
+            "シマエナガ便 303k"
+          ],
+          "npcLong": [
+            "はまなす便 753k town",
+            "ハスカップ便 474k town",
+            "ななかまど急便 872k town",
+            "えぞまつ運輸 208k town",
+            "シマエナガ便 248k mixed"
+          ]
+        },
+        {
+          "w": 13,
+          "cash": 12573244,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1315291,
+          "island": 0,
+          "long": 3288300,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 412k",
+            "ハスカップ便 102k",
+            "ななかまど急便 197k",
+            "シマエナガ便 286k"
+          ],
+          "npcLong": [
+            "はまなす便 588k town",
+            "ハスカップ便 496k mixed",
+            "ななかまど急便 847k town",
+            "えぞまつ運輸 218k town",
+            "シマエナガ便 771k mixed"
+          ]
+        },
+        {
+          "w": 14,
+          "cash": 14591010,
+          "staff": 34,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 3,
+          "line": "long",
+          "town": 1290243,
+          "island": 0,
+          "long": 3273660,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 410k",
+            "ハスカップ便 102k",
+            "ななかまど急便 210k",
+            "シマエナガ便 288k"
+          ],
+          "npcLong": [
+            "はまなす便 592k town",
+            "ハスカップ便 414k mixed",
+            "ななかまど急便 865k mixed",
+            "えぞまつ運輸 218k town",
+            "シマエナガ便 872k town"
+          ]
+        },
+        {
+          "w": 15,
+          "cash": 16611820,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1255889,
+          "island": 0,
+          "long": 3274770,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 381k",
+            "ハスカップ便 96k",
+            "ななかまど急便 241k",
+            "シマエナガ便 294k"
+          ],
+          "npcLong": [
+            "はまなす便 582k town",
+            "ななかまど急便 282k mixed",
+            "えぞまつ運輸 93k town",
+            "シマエナガ便 825k town"
+          ]
+        },
+        {
+          "w": 16,
+          "cash": 18647224,
+          "staff": 33,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1218998,
+          "island": 0,
+          "long": 3299100,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 395k",
+            "ハスカップ便 14k",
+            "ななかまど急便 286k",
+            "シマエナガ便 318k"
+          ],
+          "npcLong": [
+            "はまなす便 576k town",
+            "ハスカップ便 123k mixed",
+            "ななかまど急便 595k town",
+            "シマエナガ便 851k town"
+          ]
+        },
+        {
+          "w": 17,
+          "cash": 20627306,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1152442,
+          "island": 0,
+          "long": 3273240,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 359k",
+            "ハスカップ便 56k",
+            "ななかまど急便 290k",
+            "シマエナガ便 307k"
+          ],
+          "npcLong": [
+            "はまなす便 251k town",
+            "ハスカップ便 286k town",
+            "ななかまど急便 577k town",
+            "シマエナガ便 495k town"
+          ]
+        },
+        {
+          "w": 18,
+          "cash": 22635159,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1145091,
+          "island": 0,
+          "long": 3282000,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 349k",
+            "ハスカップ便 45k",
+            "ななかまど急便 309k",
+            "シマエナガ便 310k"
+          ],
+          "npcLong": [
+            "はまなす便 314k town",
+            "ハスカップ便 286k town",
+            "ななかまど急便 595k town",
+            "シマエナガ便 730k town"
+          ]
+        },
+        {
+          "w": 19,
+          "cash": 24565020,
+          "staff": 32,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1135888,
+          "island": 0,
+          "long": 3212940,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 352k",
+            "ななかまど急便 338k",
+            "シマエナガ便 323k"
+          ],
+          "npcLong": [
+            "はまなす便 343k town",
+            "ハスカップ便 286k mixed",
+            "ななかまど急便 467k town",
+            "シマエナガ便 698k town"
+          ]
+        },
+        {
+          "w": 20,
+          "cash": 26639324,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1107555,
+          "island": 0,
+          "long": 3351810,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 343k",
+            "ななかまど急便 344k",
+            "シマエナガ便 326k"
+          ],
+          "npcLong": [
+            "はまなす便 358k town",
+            "ハスカップ便 164k mixed",
+            "ななかまど急便 250k town",
+            "シマエナガ便 730k town"
+          ]
+        },
+        {
+          "w": 21,
+          "cash": 28656665,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1094100,
+          "island": 0,
+          "long": 3282990,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 336k",
+            "ななかまど急便 344k",
+            "シマエナガ便 333k"
+          ],
+          "npcLong": [
+            "はまなす便 256k town",
+            "ななかまど急便 767k town",
+            "シマエナガ便 776k town"
+          ]
+        },
+        {
+          "w": 22,
+          "cash": 30667733,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1082492,
+          "island": 0,
+          "long": 3287880,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 327k",
+            "ななかまど急便 354k",
+            "シマエナガ便 332k"
+          ],
+          "npcLong": [
+            "はまなす便 930k town",
+            "ななかまど急便 759k town",
+            "シマエナガ便 816k town"
+          ]
+        },
+        {
+          "w": 23,
+          "cash": 32677110,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1077634,
+          "island": 0,
+          "long": 3290910,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 323k",
+            "ななかまど急便 353k",
+            "シマエナガ便 337k"
+          ],
+          "npcLong": [
+            "はまなす便 1547k town",
+            "ななかまど急便 760k town",
+            "シマエナガ便 1114k town"
+          ]
+        },
+        {
+          "w": 24,
+          "cash": 34675278,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1057146,
+          "island": 0,
+          "long": 3299100,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 317k",
+            "ななかまど急便 356k",
+            "シマエナガ便 340k"
+          ],
+          "npcLong": [
+            "はまなす便 1534k mixed",
+            "ななかまど急便 554k town",
+            "シマエナガ便 1059k town"
+          ]
+        },
+        {
+          "w": 25,
+          "cash": 36606552,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1031318,
+          "island": 0,
+          "long": 3257370,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 314k",
+            "ななかまど急便 352k",
+            "シマエナガ便 346k"
+          ],
+          "npcLong": [
+            "はまなす便 1556k mixed",
+            "ななかまど急便 514k town",
+            "シマエナガ便 1362k town"
+          ]
+        },
+        {
+          "w": 26,
+          "cash": 38602690,
+          "staff": 31,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1040326,
+          "island": 0,
+          "long": 3313380,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 313k",
+            "ななかまど急便 350k",
+            "シマエナガ便 350k"
+          ],
+          "npcLong": [
+            "はまなす便 975k mixed",
+            "ななかまど急便 545k town",
+            "シマエナガ便 978k town"
+          ]
+        },
+        {
+          "w": 27,
+          "cash": 40552101,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 12,
+          "of": 8,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1024470,
+          "island": 0,
+          "long": 3249520,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 313k",
+            "ななかまど急便 350k",
+            "シマエナガ便 350k"
+          ],
+          "npcLong": [
+            "はまなす便 838k mixed",
+            "ななかまど急便 545k town",
+            "シマエナガ便 910k town"
+          ]
+        },
+        {
+          "w": 28,
+          "cash": 42521328,
+          "staff": 30,
+          "depots": 8,
+          "contracts": 12,
+          "of": 7,
+          "rank": 1,
+          "rankTown": 4,
+          "line": "long",
+          "town": 1017986,
+          "island": 0,
+          "long": 3251040,
+          "ties": 0,
+          "npcIsle": [
+            "はまなす便 313k",
+            "ななかまど急便 350k",
+            "シマエナガ便 350k"
+          ],
+          "npcLong": [
+            "はまなす便 838k mixed",
+            "ななかまど急便 499k town",
+            "シマエナガ便 991k town"
+          ]
+        }
+      ],
+      "fleet": {
+        "kei": 1,
+        "truck": 17
+      },
+      "crew": 30,
+      "contracts": [
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 2,
+          "tons": 1,
+          "min": 55,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 387,
+          "total": 448,
+          "sum": {
+            "trips": 387,
+            "late": 5,
+            "dropped": 0,
+            "sales": 10639800
+          }
+        },
+        {
+          "town": "本土・南の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 95,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 191,
+          "total": 224,
+          "sum": {
+            "trips": 190,
+            "late": 1,
+            "dropped": 0,
+            "sales": 10186890
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 0.5,
+          "min": 55,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 185,
+          "total": 196,
+          "sum": {
+            "trips": 185,
+            "late": 5,
+            "dropped": 0,
+            "sales": 3303000
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 55,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 178,
+          "total": 196,
+          "sum": {
+            "trips": 178,
+            "late": 1,
+            "dropped": 0,
+            "sales": 6201730
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 55,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 171,
+          "total": 196,
+          "sum": {
+            "trips": 171,
+            "late": 3,
+            "dropped": 0,
+            "sales": 5341140
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 1.5,
+          "min": 55,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 169,
+          "total": 196,
+          "sum": {
+            "trips": 169,
+            "late": 6,
+            "dropped": 0,
+            "sales": 5367120
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 55,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 166,
+          "total": 196,
+          "sum": {
+            "trips": 165,
+            "late": 3,
+            "dropped": 0,
+            "sales": 6137340
+          }
+        },
+        {
+          "town": "本土・南の港（フェリー）",
+          "loads": 1,
+          "tons": 1.5,
+          "min": 95,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 159,
+          "total": 168,
+          "sum": {
+            "trips": 158,
+            "late": 1,
+            "dropped": 0,
+            "sales": 6071450
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 2,
+          "tons": 1,
+          "min": 55,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 309,
+          "total": 336,
+          "sum": {
+            "trips": 309,
+            "late": 6,
+            "dropped": 0,
+            "sales": 8386560
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 2,
+          "min": 55,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 150,
+          "total": 168,
+          "sum": {
+            "trips": 150,
+            "late": 2,
+            "dropped": 0,
+            "sales": 4601520
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 2,
+          "tons": 1.5,
+          "min": 55,
+          "runs": [
+            "truck",
+            "truck"
+          ],
+          "need": 2,
+          "next": 294,
+          "total": 336,
+          "sum": {
+            "trips": 293,
+            "late": 5,
+            "dropped": 0,
+            "sales": 9123950
+          }
+        },
+        {
+          "town": "本土・北の港（フェリー）",
+          "loads": 1,
+          "tons": 1,
+          "min": 55,
+          "runs": [
+            "truck"
+          ],
+          "need": 1,
+          "next": 145,
+          "total": 168,
+          "sum": {
+            "trips": 145,
+            "late": 6,
+            "dropped": 0,
+            "sales": 3164720
+          }
+        }
+      ],
+      "ledger": [
+        {
+          "d": 168,
+          "sales": 170611,
+          "served": 328,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3583,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 34982158
+        },
+        {
+          "d": 169,
+          "sales": 137855,
+          "served": 265,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2894,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35248043
+        },
+        {
+          "d": 170,
+          "sales": 136700,
+          "served": 263,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2872,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35521722
+        },
+        {
+          "d": 171,
+          "sales": 137482,
+          "served": 264,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2885,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 35793938
+        },
+        {
+          "d": 172,
+          "sales": 137772,
+          "served": 265,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2887,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36066442
+        },
+        {
+          "d": 173,
+          "sales": 137852,
+          "served": 265,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2882,
+          "fsales": 439200,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36306932
+        },
+        {
+          "d": 174,
+          "sales": 173047,
+          "served": 333,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3649,
+          "fsales": 461670,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 36606552
+        },
+        {
+          "d": 175,
+          "sales": 173422,
+          "served": 334,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3623,
+          "fsales": 503400,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 16,
+          "late": 0,
+          "dropped": 0,
+          "cash": 36948304
+        },
+        {
+          "d": 176,
+          "sales": 138778,
+          "served": 267,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2906,
+          "fsales": 439200,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 37183000
+        },
+        {
+          "d": 177,
+          "sales": 137761,
+          "served": 265,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2894,
+          "fsales": 461670,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 37448089
+        },
+        {
+          "d": 178,
+          "sales": 138631,
+          "served": 267,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2906,
+          "fsales": 503400,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 16,
+          "late": 0,
+          "dropped": 0,
+          "cash": 37753534
+        },
+        {
+          "d": 179,
+          "sales": 139020,
+          "served": 267,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2918,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38027256
+        },
+        {
+          "d": 180,
+          "sales": 138512,
+          "served": 266,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2902,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38300486
+        },
+        {
+          "d": 181,
+          "sales": 174202,
+          "served": 335,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3660,
+          "fsales": 463110,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 38602690
+        },
+        {
+          "d": 182,
+          "sales": 170695,
+          "served": 328,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3593,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 38909644
+        },
+        {
+          "d": 183,
+          "sales": 136021,
+          "served": 262,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2880,
+          "fsales": 433900,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39136308
+        },
+        {
+          "d": 184,
+          "sales": 137593,
+          "served": 265,
+          "wages": 221000,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2903,
+          "fsales": 460080,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 39399630
+        },
+        {
+          "d": 185,
+          "sales": 136486,
+          "served": 262,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2878,
+          "fsales": 508700,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 16,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39716458
+        },
+        {
+          "d": 186,
+          "sales": 137609,
+          "served": 265,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2915,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 39996971
+        },
+        {
+          "d": 187,
+          "sales": 135224,
+          "served": 260,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2859,
+          "fsales": 417100,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 13,
+          "late": 0,
+          "dropped": 0,
+          "cash": 40220955
+        },
+        {
+          "d": 188,
+          "sales": 170843,
+          "served": 329,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3588,
+          "fsales": 487140,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 16,
+          "late": 2,
+          "dropped": 0,
+          "cash": 40552101
+        },
+        {
+          "d": 189,
+          "sales": 167040,
+          "served": 321,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3535,
+          "fsales": 464670,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 1,
+          "dropped": 0,
+          "cash": 40857028
+        },
+        {
+          "d": 190,
+          "sales": 135058,
+          "served": 260,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2834,
+          "fsales": 486770,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 16,
+          "late": 1,
+          "dropped": 0,
+          "cash": 41146078
+        },
+        {
+          "d": 191,
+          "sales": 135868,
+          "served": 261,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2873,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 41424893
+        },
+        {
+          "d": 192,
+          "sales": 134898,
+          "served": 259,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2848,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 41702764
+        },
+        {
+          "d": 193,
+          "sales": 139037,
+          "served": 267,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2904,
+          "fsales": 471300,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 0,
+          "dropped": 0,
+          "cash": 41984717
+        },
+        {
+          "d": 194,
+          "sales": 135260,
+          "served": 260,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 2865,
+          "fsales": 433900,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 14,
+          "late": 0,
+          "dropped": 0,
+          "cash": 42225532
+        },
+        {
+          "d": 195,
+          "sales": 170825,
+          "served": 329,
+          "wages": 212800,
+          "depots": 32000,
+          "vehicles": 44000,
+          "dist": 3581,
+          "fsales": 451800,
+          "fuel": 36680,
+          "fee": 0,
+          "trips": 15,
+          "late": 2,
+          "dropped": 0,
+          "cash": 42521328
+        }
+      ]
+    }
+  ]
+}

@@ -92,14 +92,19 @@ export class Market {
       this.now = this.compute(today);
       this.yesterday = this.compute(today - 1);
       this.version++;
+    } else if (sums.some((x) => x.sales > 0)) {
+      // 今日の便の運賃も順位の売上に入る（業態の草案 B-0）
+      this.now = this.compute(today);
+      this.version++;
     }
     return n;
   }
 
-  /** プレイヤーが届けた。届け先の丁目が場の中なら件数に入れ、縄張りを計算し直す */
-  record(today: number, chome: string, reward: number, late = false): boolean {
+  /** プレイヤーが届けた。届け先の丁目が場の中なら件数に入れ、縄張りを計算し直す。isleFrom は運輸の荷の受け取りの位置 */
+  record(today: number, chome: string, reward: number, late = false, isleFrom?: { x: number; z: number }): boolean {
     if (!this.arena.index.has(chome)) return false;
-    recordPlayer(this.state, today, chome, reward, late);
+    // 運輸の荷（大きい荷・家具・家電）は島内の運輸の売上と荷主との取引に入れる（業態の草案 B-2）
+    recordPlayer(this.state, today, chome, reward, late, isleFrom ? { arena: this.arena, from: isleFrom } : undefined);
     this.now = this.compute(today);
     this.version++;
     return true;

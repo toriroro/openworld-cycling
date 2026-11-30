@@ -33,6 +33,18 @@ const PLACES = process.env.PLACES ? process.env.PLACES.split(",") : process.env.
 const FIGHT = process.env.FIGHT !== "0";
 const RESPOND = process.env.RESPOND === "1";
 const LABEL = process.env.LABEL || `${RIDE_H}h`;
+// 長距離の入札の運賃の割合（業態の草案 B-1。既定 1）。HAUL の上書き（JSON、例 TUNE_HAUL='{"offers":4}'）
+const BID = Number(process.env.BID || 1);
+const TUNE_HAUL = JSON.parse(process.env.TUNE_HAUL || "{}");
+// 島内の運輸（業態の草案 B-2）: 中堅になった後、資金が軽バンの値段 + 20 万円を超えるたびに 1 台買って運輸に回す（ISLE_VANS 台まで。既定 0）。ISLE の上書き（TUNE_ISLE）
+// 業態の寄せ方（業態の草案 6 章・B-4）: LINE=all（既定。便あり・運輸なし）/ town（町の配達だけ）/ isle（運輸寄り: 便なし・軽バンを ISLE_VANS 台、既定 12）/ long（長距離寄り: all と同じ）
+const LINE = process.env.LINE || "all";
+const ISLE_VANS = Number(process.env.ISLE_VANS || (LINE === "isle" ? 12 : 0));
+const FREIGHT = LINE !== "town" && LINE !== "isle";
+const TUNE_ISLE = JSON.parse(process.env.TUNE_ISLE || "{}");
+// 得意ごとの決め事の上書き（JSON、例 TUNE_LINE='{"island":{"staffMax":6}}'）と、便の数値の上書き（FREIGHT_TUNE。例 '{"ratePerMin":160}'）
+const TUNE_LINE = JSON.parse(process.env.TUNE_LINE || "{}");
+const TUNE_FREIGHT = JSON.parse(process.env.TUNE_FREIGHT || "{}");
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const page = await (await browser.newContext({ viewport: { width: 1000, height: 700 } })).newPage();
@@ -43,7 +55,7 @@ await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notit
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.game.market && window.__dev.game.roads?.world?.local, null, { timeout: 240000, polling: 250 });
 
 const runs = await page.evaluate(
-  async ({ PLACES: PLACES0, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN, FIGHT, RESPOND }) => {
+  async ({ PLACES: PLACES0, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN, FIGHT, RESPOND, BID, TUNE_HAUL, ISLE_VANS, TUNE_ISLE, FREIGHT, TUNE_LINE, TUNE_FREIGHT }) => {
     const E = await import("/src/shared/economy.ts");
     const F = await import("/src/shared/freight.ts");
     const W = await import("/src/shared/world/weather.ts");
@@ -51,6 +63,14 @@ const runs = await page.evaluate(
     const m = gm.market;
     const defaults = { ...E.BALANCE };
     Object.assign(E.BALANCE, TUNE);
+    const hdef = { ...E.HAUL };
+    Object.assign(E.HAUL, TUNE_HAUL);
+    const idef = { ...E.ISLE };
+    Object.assign(E.ISLE, TUNE_ISLE);
+    const ldef = JSON.parse(JSON.stringify(E.LINE_RULES));
+    for (const [k, v] of Object.entries(TUNE_LINE)) Object.assign(E.LINE_RULES[k], v);
+    const fdef = { ...E.FREIGHT_RATE };
+    Object.assign(E.FREIGHT_RATE, TUNE_FREIGHT);
     const prices = Object.fromEntries(Object.keys(TUNE_VEH).map((k) => [k, E.VEHICLES[k].price]));
     for (const [k, p] of Object.entries(TUNE_VEH)) E.VEHICLES[k].price = p;
     const arena = m.arena;
@@ -69,14 +89,16 @@ const runs = await page.evaluate(
       return [0.05, 0.5, 0.85].map((f) => free[Math.min(free.length - 1, Math.floor(f * free.length))].name);
     };
     const PLACES = PLACES0 ?? pick();
-    const towns = gm.roads.world.local.meta.nodes.filter((n) => n.kind === "town" && n.name !== "札幌市" && !n.name.endsWith("区"));
+    // 行き先はゲームと同じ（島は本土の港へのフェリー。道のりと時間を足す。game.ts の destsFor。業態の草案 B-1 で合わせた）
+    const ferry = gm.view.world.delivery?.freight;
+    const towns = ferry ? ferry.map((f) => ({ name: f.name, x: f.x, z: f.z, extraKm: f.extraKm, extraMin: f.extraMin })) : gm.roads.world.local.meta.nodes.filter((n) => n.kind === "town" && n.name !== "札幌市" && !n.name.endsWith("区")).map((n) => ({ name: n.name, x: n.x, z: n.z, extraKm: 0, extraMin: 0 }));
     const destsFrom = new Map();
     const dests = async (from) => {
       if (destsFrom.has(from)) return destsFrom.get(from);
       const p = arena.chomes[arena.index.get(from)];
       const routes = await Promise.all(towns.map((t) => gm.roads.truckRoute(p.x, p.z, t.x, t.z)));
       const o = [];
-      routes.forEach((r, j) => r && o.push({ town: towns[j].name, x: towns[j].x, z: towns[j].z, km: Math.round(r.m / 100) / 10, min: Math.round(r.s / 60) }));
+      routes.forEach((r, j) => r && o.push({ town: towns[j].name, x: towns[j].x, z: towns[j].z, km: Math.round(r.m / 100) / 10 + towns[j].extraKm, min: Math.round(r.s / 60) + towns[j].extraMin }));
       destsFrom.set(from, o);
       return o;
     };
@@ -101,7 +123,7 @@ const runs = await page.evaluate(
       const weekly = [];
       let idle = 0;
       let rideLeft = 0;
-      const moves = { price: 0, depotPrice: 0, close: 0, flyer: 0, buy: 0, rides: 0 };
+      const moves = { price: 0, depotPrice: 0, close: 0, flyer: 0, buy: 0, rides: 0, bidWon: 0, bidLost: 0 };
       const gain = (d, alt) => {
         const e = E.estimate(arena, s, c, d, alt);
         return e.revenue - e.cost;
@@ -199,15 +221,27 @@ const runs = await page.evaluate(
           mark("kei", d);
           events.push({ d: d - today, what: `軽自動車を買って乗る（資金 ${c.cash}）` });
         }
+        // 島内の運輸: 軽バンを買って運輸に回す（運転手は配達員から。1 人雇い足す）
+        // 軽バンを買えなければ軽自動車（B-4）
+        const isleCar = c.cash > E.VEHICLES.van.price + 200_000 ? "van" : c.cash > E.VEHICLES.kei.price + 100_000 ? "kei" : null;
+        if (ISLE_VANS && isleCar && E.kindOf(c.staff) !== "solo" && (c.isleCars?.van ?? 0) + (c.isleCars?.kei ?? 0) < ISLE_VANS && E.buyVehicle(c, isleCar)) {
+          hire(d);
+          E.setIsleCars(c, isleCar, (c.isleCars?.[isleCar] ?? 0) + 1);
+          mark("isle", d);
+          events.push({ d: d - today, what: `${E.VEHICLES[isleCar].label}を運輸に回す（${JSON.stringify(c.isleCars)}）` });
+        }
         // 長距離の便
-        if (!F.freightCheck(c) && (c.contracts ?? []).length < F.contractMax(c.staff) && c.cash > E.VEHICLES.truck.price + TRUCK_BUFFER) {
+        if (FREIGHT && !F.freightCheck(c) && (c.contracts ?? []).length < F.contractMax(c.staff) && c.cash > E.VEHICLES.truck.price + TRUCK_BUFFER) {
           const ds = await dests(c.depots[0]);
           // 要るトラックを全部買える申し込みだけ（足りないと便を落として違約金がかさむ）
           const can = Math.floor((c.cash - TRUCK_BUFFER) / E.VEHICLES.truck.price);
           const offers = F.freightOffers(s, c, d, ds).filter((o) => o.tons <= 2 && F.trucksNeeded(o) <= can);
           const best = offers.map((o) => ({ o, e: F.contractEstimate(o, F.trucksNeeded(o), 7000) })).sort((a, b) => b.e.profit - a.e.profit)[0];
           if (best && best.e.profit > 0) {
-            const k = F.takeContract(s, c, d, noon, ds, best.o.id);
+            const r = F.bidContract(s, c, d, noon, ds, best.o.id, BID);
+            if (r.won) moves.bidWon++;
+            else if (r.to) moves.bidLost++;
+            const k = r.won;
             if (k) {
               const need = F.trucksNeeded(best.o);
               // 運転手は配達員から回すので、その分を雇い足す
@@ -226,7 +260,8 @@ const runs = await page.evaluate(
         if (RIDE_H) c.cash += Math.round((RIDE_H * RIDE_YEN) / 7);
         if (RESPOND && (d - today) % 3 === 2) respond(d);
         if (RIDE_H) ride(d);
-        E.advance(arena, s, d, (dd) => F.runFreight(s, Math.min(noon, W.dayStartMs(dd + 1))));
+        // 日を締める前に、その日の終わりまで便を進める（ゲームの Market.update と同じ。正午で締めると午後に着いた便の運賃が収支から落ちる。業態の草案 B-1 で直した）
+        E.advance(arena, s, d, (dd) => F.runFreight(s, W.dayStartMs(dd + 1)));
         F.runFreight(s, noon);
         if (E.kindOf(c.staff) !== "solo") mark("mid", d);
         if (E.kindOf(c.staff) === "large") mark("large", d);
@@ -236,22 +271,37 @@ const runs = await page.evaluate(
           events.push({ d: d - today, what: `廃業（${c.reason}）` });
           break;
         }
-        if ((d - today) % 7 === 6) weekly.push({ w: (d - today + 1) / 7, cash: c.cash, staff: c.staff, depots: c.depots.length, contracts: (c.contracts ?? []).length });
+        if ((d - today) % 7 === 6) {
+          // 順位（業態の草案 B-0）: 全体の売上 1 週と、町の配達だけで数えた順位、業態
+          const t = E.territory(arena, s, d, cache);
+          const ents = t.entities.filter((x) => x.kind !== "player");
+          const me = ents.find((x) => x.id === c.id);
+          const rankBy = (f) => 1 + ents.filter((x) => f(x) > f(me) || (f(x) === f(me) && x.id < me.id)).length;
+          weekly.push({ w: (d - today + 1) / 7, cash: c.cash, staff: c.staff, depots: c.depots.length, contracts: (c.contracts ?? []).length, of: ents.length, rank: me ? rankBy((x) => x.salesWeek) : null, rankTown: me ? rankBy((x) => x.byLine.town.week) : null, rankIsle: me ? rankBy((x) => x.byLine.island.week) : null, rankLong: me ? rankBy((x) => x.byLine.long.week) : null, line: me?.line, town: me?.byLine.town.week, island: me?.byLine.island.week, long: me?.byLine.long.week, ties: Object.values(c.ties ?? {}).filter((t) => t >= E.ISLE.tieAt).length, npcIsle: ents.filter((x) => x.id !== c.id && x.byLine.island.week > 0).map((x) => `${x.name} ${Math.round(x.byLine.island.week / 1000)}k`), npcAll: ents.filter((x) => x.id !== c.id).map((x) => { const o = s.companies.find((y) => y.id === x.id); return `${x.name}(${o ? E.FOCUS_LABELS[E.focusOf(o)] : "?"}・${x.staff}人) 町${Math.round(x.byLine.town.week / 1000)}k 運${Math.round(x.byLine.island.week / 1000)}k 長${Math.round(x.byLine.long.week / 1000)}k`; }), npcLong: ents.filter((x) => x.id !== c.id && x.byLine.long.week > 0).map((x) => `${x.name} ${Math.round(x.byLine.long.week / 1000)}k ${x.line}`) });
+        }
       }
-      out.push({ place, reached, moves, price: c.price, events, weekly, ledger: (c.ledger ?? []).slice(-60).map((l) => ({ d: l.day - today, sales: l.sales, served: l.served, wages: l.wages, depots: l.depots, vehicles: l.vehicles, dist: l.dist, fsales: l.fsales, fuel: l.fuel, fee: l.fee, trips: l.trips, late: l.late, dropped: l.dropped, cash: l.cash })) });
+      out.push({ place, reached, moves, price: c.price, events, weekly, fleet: c.fleet, crew: c.crew?.length ?? 0, contracts: (c.contracts ?? []).map((k) => ({ town: k.town, loads: k.loads, tons: k.tons, min: k.min, runs: k.runs.map((r) => r.v), need: F.trucksNeeded(k), next: k.next, total: k.total, sum: k.sum })), ledger: (c.ledger ?? []).slice(-60).map((l) => ({ d: l.day - today, sales: l.sales, served: l.served, wages: l.wages, depots: l.depots, vehicles: l.vehicles, dist: l.dist, fsales: l.fsales, fuel: l.fuel, fee: l.fee, trips: l.trips, late: l.late, dropped: l.dropped, cash: l.cash })) });
     }
     Object.assign(E.BALANCE, defaults);
+    Object.assign(E.HAUL, hdef);
+    Object.assign(E.ISLE, idef);
+    for (const [k, v] of Object.entries(ldef)) Object.assign(E.LINE_RULES[k], v);
+    Object.assign(E.FREIGHT_RATE, fdef);
     Object.assign(E.RIVAL, rdef);
     for (const [k, v] of Object.entries(tdef)) Object.assign(E.TEMPER_RULES[k], v);
     for (const [k, p] of Object.entries(prices)) E.VEHICLES[k].price = p;
     return out;
   },
-  { PLACES, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN, FIGHT, RESPOND },
+  { PLACES, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN, FIGHT, RESPOND, BID, TUNE_HAUL, ISLE_VANS, TUNE_ISLE, FREIGHT, TUNE_LINE, TUNE_FREIGHT },
 );
 writeFileSync(`${out}/result-${LABEL}.json`, JSON.stringify({ errors, weeks: WEEKS, rideH: RIDE_H, rideYen: RIDE_YEN, fight: FIGHT, respond: RESPOND, runs }, null, 2));
 for (const r of runs) {
   const last = r.weekly?.[r.weekly.length - 1];
   console.log(r.place.padEnd(10), JSON.stringify(r.reached), last ? `${last.w}週 ${Math.round(last.cash / 1000)}k ${last.staff}人 営${last.depots} 便${last.contracts} ${r.price}円` : r.error ?? "", r.moves ? JSON.stringify(r.moves) : "");
+  // 順位の移り（4 週ごと。全体／町の配達だけ、業態）
+  if (r.weekly) console.log("  NPC の運賃 1 週（28 週） 長距離", r.weekly.at(-1)?.npcLong?.join("、") || "無し", " 運輸", r.weekly.at(-1)?.npcIsle?.join("、") || "無し");
+  if (r.weekly) console.log("  NPC（28 週）", r.weekly.at(-1)?.npcAll?.join("、"));
+  if (r.weekly) console.log("  順位", r.weekly.filter((x) => x.w % 4 === 0).map((x) => `${x.w}週 ${x.rank}/${x.rankTown}位(${x.of}社) ${x.line} 町${Math.round((x.town ?? 0) / 1000)}k 運${Math.round((x.island ?? 0) / 1000)}k 長${Math.round((x.long ?? 0) / 1000)}k 取${x.ties}`).join("  "));
 }
 console.log("errors", errors.length, errors.slice(0, 3));
 await browser.close();

@@ -47,7 +47,7 @@ export type OrderSource = "app" | "street" | "house" | "regular";
 /** 注文の種類 */
 export type OrderKind = "meal" | "forgot" | "shopping" | "papers" | "parcel" | "cargo" | "moving";
 
-export const ORDER_KIND_LABELS: Record<OrderKind, string> = { meal: "出前", forgot: "忘れ物を届ける", shopping: "買い物", papers: "急ぎの書類", parcel: "小包", cargo: "大きい荷", moving: "家具・家電" };
+export const ORDER_KIND_LABELS: Record<OrderKind, string> = { meal: "出前", forgot: "忘れ物を届ける", shopping: "買い物", papers: "急ぎの書類", parcel: "小包", cargo: "運輸・大きい荷", moving: "運輸・家具・家電" };
 export const ORDER_SOURCE_LABELS: Record<OrderSource, string> = { app: "配達アプリ", street: "頼み事", house: "家からの発送", regular: "店から（常連）" };
 
 /**

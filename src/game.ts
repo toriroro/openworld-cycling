@@ -58,7 +58,7 @@ import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRI
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
 import { closeMask, mineId, newsLines, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
-import { Arena, type EconomyState, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownCompany, windUp } from "./shared/economy.ts";
+import { Arena, type EconomyState, FOCUS_LABELS, focusOf, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownCompany, windUp } from "./shared/economy.ts";
 import { Market } from "./sim/market.ts";
 import { type FreightDest, truckState } from "./shared/freight.ts";
 import { RankingPanel } from "./ui/ranking-panel.ts";
@@ -2269,7 +2269,8 @@ export class Game {
     const book = this.addresses;
     if (!book) return;
     const center = book.byName.get(this.view.world.delivery?.home ?? "") ?? { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 };
-    const arena = new Arena(list, { x0: a.x, z0: a.z, x1: b.x, z1: b.z }, center, (x, z) => book.at(x, z), this.roads.seed);
+    const zoneOf = this.view.world.delivery?.areas.areaOf;
+    const arena = new Arena(list, { x0: a.x, z0: a.z, x1: b.x, z1: b.z }, center, (x, z) => book.at(x, z), this.roads.seed, undefined, zoneOf ? (p) => zoneOf(p) : undefined);
     this.market = new Market(arena, this.roads.seed, this.worldToday(), this.economySaved, this.nowMs());
     this.checkClosed();
     this.checkAway();
@@ -2422,7 +2423,7 @@ export class Game {
       return;
     }
     m.update(this.worldToday());
-    const info = new Map(m.state.companies.filter((c) => c.closed === null).map((c) => [c.id, { policy: c.policy, depots: c.depots.length, temper: c.player ? undefined : TEMPER_LABELS[temperOf(c)], price: priceLabel(c) }]));
+    const info = new Map(m.state.companies.filter((c) => c.closed === null).map((c) => [c.id, { policy: c.policy, depots: c.depots.length, temper: c.player ? undefined : TEMPER_LABELS[temperOf(c)], focus: c.player ? undefined : FOCUS_LABELS[focusOf(c)], price: priceLabel(c) }]));
     this.rankingPanel.open({
       entities: m.now.entities,
       yesterday: m.yesterday.entities,
@@ -3833,7 +3834,7 @@ export class Game {
     }
     // 届け先の丁目の件数に入れる（所属の業者、無ければ個人。縄張り）
     const dropAt = this.addresses.at(r.order.dropoff.x, r.order.dropoff.z);
-    if (dropAt && this.market) this.market.record(this.worldToday(), dropAt.name, r.reward, r.late);
+    if (dropAt && this.market) this.market.record(this.worldToday(), dropAt.name, r.reward, r.late, r.order.car || r.order.truck ? r.order.pickup : undefined);
     if (dropAt) this.record.places.add(dropAt.name);
     this.deliveries = this.deliveries.filter((x) => x !== d);
     if (d.order.no === this.waitingNo) this.waitingPerson = null;

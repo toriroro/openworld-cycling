@@ -1127,6 +1127,34 @@ html, body {
   background: var(--accent);
   color: #111;
 }
+/* 業態のタブ（上の段）と業態の札（業態の草案 B-0） */
+.ranking-groups {
+  padding-bottom: 4px;
+}
+.ranking-tabs.hidden {
+  display: none;
+}
+.ranking-line {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  vertical-align: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+}
+.ranking-line.line-island {
+  background: rgba(60, 180, 75, 0.3);
+}
+.ranking-line.line-long {
+  background: rgba(66, 212, 244, 0.25);
+}
+.ranking-line.line-mixed {
+  background: rgba(255, 207, 74, 0.25);
+}
 .ranking-rank {
   min-width: 1.6em;
   text-align: right;

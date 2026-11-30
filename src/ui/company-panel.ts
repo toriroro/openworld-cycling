@@ -50,9 +50,14 @@ import {
   vehicleCheck,
   VEHICLE_KINDS,
   VEHICLES,
+  isleCheck,
+  isleCtx,
+  setIsleCars,
 } from "../shared/economy.ts";
 import {
   addTruck,
+  bidCheck,
+  bidContract,
   cancelContract,
   canRenew,
   contractEnd,
@@ -64,13 +69,15 @@ import {
   type FreightSummary,
   removeTruck,
   renewContract,
-  takeContract,
+  rivalBids,
   truckCheck,
   truckFor,
   freeTruckFor,
   trucksNeeded,
   truckState,
 } from "../shared/freight.ts";
+import { awardOf, BID_RATIOS, offerBase } from "../shared/hauls.ts";
+import { ISLE, ISLE_CARS, isleAllocate, isleCap, isleCarsOf, isleShippers, tiesOf } from "../shared/isle.ts";
 import { newsLines, rivalLine } from "../shared/news.ts";
 import { DAY_MS, WEEKDAYS, worldDay } from "../shared/world/weather.ts";
 import type { Market } from "../sim/market.ts";
@@ -106,13 +113,14 @@ export interface CompanyContext {
   dests: FreightDest[] | null;
 }
 
-export type CompanyTab = "ledger" | "crew" | "vehicles" | "depots" | "freight";
+export type CompanyTab = "ledger" | "crew" | "vehicles" | "depots" | "isle" | "freight";
 type Tab = CompanyTab;
 const TABS: [Tab, string][] = [
   ["ledger", "収支"],
   ["crew", "配達員"],
   ["vehicles", "乗り物"],
   ["depots", "営業所"],
+  ["isle", "運輸"],
   ["freight", "便"],
 ];
 /** 現実の時間の長さ（分・時間） */
@@ -290,7 +298,10 @@ export class CompanyPanel {
     const k = kpis(this.list);
     k.classList.add("company-kpis");
     kpi(k, "資金", yen(c.cash), `信頼 ${c.trust.toFixed(2)}`, c.cash < 0 ? "bad" : "accent");
-    kpi(k, `今日（${weekday(ctx.today)}）の見込み`, signed(e.revenue - e.cost), `売上 ${yen(e.revenue)}`, e.revenue - e.cost >= 0 ? "good" : "bad");
+    // 島内の運輸の運賃も足す（車と運転手の費用は町の費用に入っている。業態の草案 B-2）
+    const isleSales = isleCarsOf(c) ? (isleAllocate(m.arena, m.state, isleCtx()).by.get(c.id)?.sales ?? 0) : 0;
+    const est = e.revenue + isleSales - e.cost;
+    kpi(k, `今日（${weekday(ctx.today)}）の見込み`, signed(est), `売上 ${yen(e.revenue + isleSales)}${isleSales ? `（運輸 ${yen(isleSales)}）` : ""}`, est >= 0 ? "good" : "bad");
     kpi(k, "配達員", `${c.staff} 人`, KIND_LABELS[kindOf(c.staff)]);
     kpi(k, "商圏", `${ent?.chomes ?? 0} 丁目`, ha(ent?.area ?? 0));
     for (const b of this.tabs.children) (b as HTMLElement).classList.toggle("selected", (b as HTMLElement).dataset.key === this.tab);
@@ -298,6 +309,7 @@ export class CompanyPanel {
     else if (this.tab === "crew") this.renderCrew(ctx, c);
     else if (this.tab === "vehicles") this.renderVehicles(ctx, c);
     else if (this.tab === "freight") this.renderFreight(ctx, c);
+    else if (this.tab === "isle") this.renderIsle(ctx, c);
     else this.renderDepots(ctx, c);
   }
 
@@ -315,7 +327,7 @@ export class CompanyPanel {
     const ledger7 = [...(c.ledger ?? [])].slice(-7);
     if (ledger7.length) {
       const chart = section(this.list, "締めた日の利益", `${ledger7.length} 日`);
-      const profit = (l: (typeof ledger7)[number]) => l.sales + l.own + l.fsales - (l.wages + l.depots + l.vehicles + l.dist + l.fuel + l.fee);
+      const profit = (l: (typeof ledger7)[number]) => l.sales + l.own + l.fsales + (l.isales ?? 0) - (l.wages + l.depots + l.vehicles + l.dist + l.fuel + l.fee);
       bars(chart, ledger7.map(profit), ledger7.map((l) => weekday(l.day)), (v) => `${v >= 0 ? "" : "−"}${Math.abs(Math.round(v / 1000))}千`);
     }
     const pr = this.item("値段 1 件", [`${yen(PRICE_MIN)}〜${yen(PRICE_MAX)}。高いほど取れる注文が減る`, c.prices && Object.keys(c.prices).length ? "営業所ごとの値段を決めた営業所は、その値段（営業所のタブ）" : ""], undefined, { right: yen(c.price), tone: "accent" });
@@ -332,11 +344,11 @@ export class CompanyPanel {
     if (!ledger.length) h("div", "stamp-empty", "締めた日はまだ無い", this.list);
     for (const l of ledger) {
       const cost = l.wages + l.depots + l.vehicles + l.dist + l.fuel + l.fee;
-      const sales = l.sales + l.own + l.fsales;
+      const sales = l.sales + l.own + l.fsales + (l.isales ?? 0);
       this.item(
         `${weekday(l.day)}曜`,
         [
-          `売上 ${yen(sales)}（配達員 ${l.served} 件 ${yen(l.sales)}、自分 ${l.ownCount} 件 ${yen(l.own)}${l.trips || l.dropped ? `、便 ${l.trips} 便 ${yen(l.fsales)}` : ""}）`,
+          `売上 ${yen(sales)}（配達員 ${l.served} 件 ${yen(l.sales)}、自分 ${l.ownCount} 件 ${yen(l.own)}${l.isales ? `、運輸 ${l.iloads ?? 0} 件 ${yen(l.isales)}` : ""}${l.trips || l.dropped ? `、便 ${l.trips} 便 ${yen(l.fsales)}` : ""}）`,
           `費用 ${yen(cost)}（給料 ${yen(l.wages)}・営業所 ${yen(l.depots)}・乗り物 ${yen(l.vehicles)}・距離 ${yen(l.dist)}${l.fuel ? `・燃料 ${yen(l.fuel)}` : ""}${l.fee ? `・違約金 ${yen(l.fee)}` : ""}）`,
           `締めた後の資金 ${yen(l.cash)}`,
         ],
@@ -519,18 +531,89 @@ export class CompanyPanel {
     }
     const offers = freightOffers(s, c, ctx.today, ctx.dests);
     if (!offers.length) h("div", "stamp-empty", "今日の申し込みは無い", this.list);
+    else h("div", "stamp-meta", "入札は 1 件に 1 回。荷主は運賃・信頼・定時の率・空いたトラックで選ぶ。負けた申し込みは相手が取る", this.list);
     const wage = plan.drivers[0]?.wage ?? 7000;
     for (const o of offers) {
       const need = trucksNeeded(o);
       const e = contractEstimate(o, need, wage);
+      const bwhy = bidCheck(c, ctx.today, o);
+      const rivals = rivalBids(s, ctx.today, o.id).length;
+      const chips: [string, Tone?][] = [[`入札する業者 ${rivals} 社`, rivals ? "accent" : "plain"]];
+      if (o.big) chips.unshift(["大口", "good"]);
       const act = this.item(`${o.town}へ ${o.cargo}（${o.shipper}）`, [
         `1 日 ${o.loads} 便  荷 ${o.tons} トン（${VEHICLES[truckFor(o.tons) ?? "t10"].label}から${freeTruckFor(c, o.tons) ? "。空いたトラックあり" : ""}）  1 便 ${yen(o.rate)}  片道 ${o.km.toFixed(1)} km・${Math.round(o.min)} 分  期間 世界の 28 日`,
         `トラック ${need} 台で 1 日 ${e.trips.toFixed(1)} 便。見込み 1 日 運賃 ${yen(e.sales)} − 燃料 ${yen(e.fuel)} − トラック ${yen(e.trucks)} − 運転手 ${yen(e.wages)} = ${signed(e.profit)}`,
-      ]);
-      this.button(act, "契約する", () => {
-        if (ctx.dests) takeContract(s, c, ctx.today, ctx.now, ctx.dests, o.id);
+        ...(bwhy && bwhy !== why ? [bwhy] : []),
+      ], undefined, { chips });
+      for (const r of BID_RATIOS)
+        this.button(act, `入札 ${Math.round(r * 100)}%（${yen(Math.round((o.rate * r) / 100) * 100)}）`, () => {
+          if (ctx.dests) bidContract(s, c, ctx.today, ctx.now, ctx.dests, o.id, r);
+          this.changed();
+        }, !!bwhy);
+    }
+    // 今日、入札で負けた申し込み
+    for (const a of s.awarded ?? []) {
+      if (a.day !== ctx.today || !a.lost) continue;
+      const b = offerBase(s.seed, a.day, Number(a.id.slice(a.id.indexOf("-") + 1)));
+      const to = s.companies.find((x) => x.id === awardOf(s, a.id)?.co);
+      h("div", "stamp-meta", `${b.cargo}（${b.shipper}） 入札で負けた（${to?.name ?? "—"}が取る）`, this.list);
+    }
+  }
+
+  /** 島内の運輸（業態の草案 B-2）: 運輸に回す車、今日の見込み、荷主と取引の深さ */
+  private renderIsle(ctx: CompanyContext, c: Company) {
+    const m = ctx.market;
+    const s = m.state;
+    const ictx = isleCtx();
+    const cap = isleCap(c, ictx);
+    const a = isleAllocate(m.arena, s, ictx);
+    const mine = a.by.get(c.id);
+    const tk = kpis(section(this.list, `今日（${weekday(ctx.today)}）の見込み`, "世界の 1 日の終わりに締める"));
+    kpi(tk, "運ぶ荷", `${(mine?.loads ?? 0).toFixed(1)} 件`, `1 日に運べる ${cap} 件`);
+    kpi(tk, "運賃", yen(mine?.sales ?? 0));
+    kpi(tk, "取引先", `${tiesOf(c)} 社`, `取引 ${Math.round(ISLE.tieAt * 100)}% から`);
+    const iwhy = isleCheck(c);
+    if (iwhy) h("div", "stamp-meta", iwhy, this.list);
+    h("div", "stamp-meta", `地区をまたぐ大きめの荷。車 1 台に配達員 1 人を運転手に回す（町の配達からは外れる）。荷主は運輸の車の数・信頼・営業所からの近さ・取引の深さで頼む先を分ける。遅れると取引が浅くなる`, this.list);
+    // 運輸に回す車
+    const freeCrew = ictx.freeCrew(c);
+    for (const v of ISLE_CARS) {
+      const own = c.fleet?.[v] ?? 0;
+      const used = c.isleCars?.[v] ?? 0;
+      const spare = own - used - (c.drive === v ? 1 : 0);
+      const act = this.item(`${VEHICLES[v].label}`, [`持っている ${own} 台（運輸 ${used} 台${c.drive === v ? "・自分で乗る 1 台" : ""}）  1 台 1 日 ${ISLE.perCar[v]} 件`], undefined, { right: `運輸 ${used} 台`, tone: used ? "accent" : "plain" });
+      this.button(act, "−", () => {
+        setIsleCars(c, v, used - 1);
         this.changed();
-      }, !!why);
+      }, used <= 0);
+      const why = isleCheck(c) ?? (spare <= 0 ? "空いた車が無い（乗り物のタブで買う）" : freeCrew <= isleCarsOf(c) ? "運転手に回せる配達員がいない" : null);
+      this.button(act, "+", () => {
+        setIsleCars(c, v, used + 1);
+        this.changed();
+      }, !!why).title = why ?? "";
+    }
+    // 荷主（取引の深い順、次に近い順）
+    const ships = isleShippers(m.arena, s.seed);
+    if (!ships.length) {
+      h("div", "stamp-empty", "荷主がいない（地区が 1 つだけの場）", this.list);
+      return;
+    }
+    this.sub(`荷主 ${ships.length} 社（地区ごとに ${ISLE.shippers} 社）`);
+    const depot = c.depots.map((d) => m.arena.chomes[m.arena.index.get(d) ?? -1]).filter(Boolean);
+    const dist = (x: { x: number; z: number }) => Math.min(...depot.map((p) => Math.hypot(p.x - x.x, p.z - x.z)), 1e9);
+    const rows = [...ships].sort((p, q) => (c.ties?.[q.id] ?? 0) - (c.ties?.[p.id] ?? 0) || dist(p) - dist(q));
+    for (const sh of rows) {
+      const tie = c.ties?.[sh.id] ?? 0;
+      const got = a.served.get(sh.id)?.get(c.id) ?? 0;
+      const chips: [string, Tone?][] = [[`取引 ${Math.round(tie * 100)}%`, tie >= ISLE.tieAt ? "good" : tie > 0 ? "accent" : "plain"]];
+      if (tie >= ISLE.tieAt) chips.unshift(["取引先", "good"]);
+      this.item(sh.name, [`${sh.chome}  1 日 ${sh.loads} 件  1 件 ${yen(sh.rate)}  営業所から ${(dist(sh) / 1000).toFixed(1)} km`, got > 0 ? `今日の見込み ${got.toFixed(1)} 件` : ""], undefined, { chips });
+    }
+    // 直近 7 日
+    const rows7 = (c.isled ?? []).slice(-7).reverse();
+    if (rows7.length) {
+      this.sub("締めた日の運輸");
+      for (const r of rows7) h("div", "stamp-meta", `${weekday(r.day)}曜  ${r.loads} 件  ${yen(r.sales)}${r.late ? `  遅れ ${r.late} 件` : ""}`, this.list);
     }
   }
 

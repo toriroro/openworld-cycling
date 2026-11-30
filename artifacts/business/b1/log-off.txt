@@ -1,0 +1,10 @@
+北4条東9丁目    {"mid":49,"freight":116,"kei":148,"large":183,"s20":183} 28週 491k 28人 営8 便9 520円 {"price":0,"depotPrice":0,"close":0,"flyer":0,"buy":0,"rides":0,"bidWon":9,"bidLost":0}
+  NPC の運賃 1 週（28 週） 無し
+  順位 4週 8/8位(9社) town 町146k 長0k  8週 8/8位(8社) town 町536k 長0k  12週 6/6位(8社) town 町848k 長0k  16週 6/6位(8社) town 町866k 長0k  20週 4/5位(8社) town 町886k 長330k  24週 4/5位(8社) town 町943k 長517k  28週 1/4位(8社) mixed 町1357k 長1896k
+岬町28番地     {"mid":28} 16週 -59k 10人 営6 便0 520円 {"price":0,"depotPrice":0,"close":0,"flyer":0,"buy":0,"rides":0,"bidWon":0,"bidLost":0}
+  NPC の運賃 1 週（28 週） 無し
+  順位 4週 8/8位(9社) town 町369k 長0k  8週 8/8位(8社) town 町625k 長0k  12週 7/7位(8社) town 町797k 長0k  16週 7/7位(8社) town 町664k 長0k
+西町26番地     {"mid":63,"freight":116,"kei":150,"large":174,"s20":174} 28週 894k 29人 営8 便9 520円 {"price":0,"depotPrice":0,"close":0,"flyer":0,"buy":0,"rides":0,"bidWon":9,"bidLost":0}
+  NPC の運賃 1 週（28 週） 無し
+  順位 4週 8/8位(9社) town 町169k 長0k  8週 7/7位(8社) town 町388k 長0k  12週 5/5位(8社) town 町846k 長0k  16週 5/5位(8社) town 町857k 長0k  20週 4/4位(8社) town 町914k 長415k  24週 4/4位(8社) town 町957k 長697k  28週 1/4位(8社) mixed 町1390k 長1923k
+errors 0 []

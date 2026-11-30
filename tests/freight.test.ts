@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applicants, Arena, BALANCE, buyVehicle, CARRIER_FACTOR, CARRIER_PRICE, type Contract, createEconomy, crewPlan, giveCarrier, hire, MONTH, nameChoices, openCompany, sanitizeEconomy, sellVehicle, vehicleCheck, VEHICLES, windUp } from "../src/shared/economy.ts";
+import { applicants, Arena, BALANCE, FREIGHT_RATE, buyVehicle, CARRIER_FACTOR, CARRIER_PRICE, type Contract, createEconomy, crewPlan, giveCarrier, hire, MONTH, nameChoices, openCompany, sanitizeEconomy, sellVehicle, vehicleCheck, VEHICLES, windUp } from "../src/shared/economy.ts";
 import {
   addTruck,
   canRenew,
@@ -76,8 +76,8 @@ describe("長距離の便（配達の草案 22 章、D5）", () => {
     for (const o of offers) {
       expect(o.loads).toBeGreaterThanOrEqual(1);
       expect(o.loads).toBeLessThanOrEqual(3);
-      // 運賃は 1 往復の分数 × 220 円 × 荷の量の倍率 × 0.85〜1.15
-      const base = 220 * (2 * o.min + 40) * tonsFactor(o.tons);
+      // 運賃は 1 往復の分数 × 1 分の運賃（FREIGHT_RATE。B-4 で 220 → 180 円）× 荷の量の倍率 × 0.85〜1.15
+      const base = FREIGHT_RATE.perMin * (2 * o.min + 40) * tonsFactor(o.tons);
       expect(o.rate).toBeGreaterThanOrEqual(Math.floor((base * 0.85) / 100) * 100);
       expect(o.rate).toBeLessThanOrEqual(Math.ceil((base * 1.15) / 100) * 100);
     }

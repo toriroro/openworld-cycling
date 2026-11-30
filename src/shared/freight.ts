@@ -3,7 +3,11 @@
 // 便の結果は荷の番号と契約から決まるハッシュと、行き先の天候で決まり、閉じていた間もまとめて同じ結果になる。
 // 分岐に関わる計算は加減乗除と floor・min・max だけ（モック 4.2）。
 
-import { BALANCE, type Company, type Contract, type EconomyState, type FreightDay, kindOf, MONTH, ownCompany, runsOf, runsOfKind, TRUCK_KINDS, type TruckKind, VEHICLES, WEEK } from "./economy.ts";
+import { BALANCE, type Company, type Contract, type EconomyState, type FreightDay, haulCtx, kindOf, MONTH, ownCompany, runsOf, runsOfKind, TRUCK_KINDS, type TruckKind, VEHICLES, WEEK } from "./economy.ts";
+import { isleCarsOf } from "./isle.ts";
+import { awardOf, type Bid, bigCheck, bidScore, HAUL, npcBids, offerBase, ontimeOf, pushAward, rateOf } from "./hauls.ts";
+import { pushNews } from "./news.ts";
+import { temperOf } from "./rivals.ts";
 import { hash, hashString, hashUnit } from "./world/hash.ts";
 import { DAY_MS, weatherAt, type WeatherKind, worldDay } from "./world/weather.ts";
 
@@ -14,11 +18,7 @@ const DUE_EXTRA_MS = 60 * 60_000;
 const LATE_PAY = 0.7;
 /** 落とした荷の違約金（運賃に対する割合） */
 const DROP_FEE = 0.5;
-/** 運賃 (円/分。1 往復の分数に掛ける。2 トン分の荷の時） */
-const RATE_PER_MIN = 220;
-/** 荷の量（トン）の候補。運賃は 2 トンを 1 倍として 0.5 + 0.25 × 量 倍（22.6 の 51）【初期値】 */
-const TONS = [0.5, 1, 1.5, 2, 2, 3, 3, 5, 8];
-export const tonsFactor = (tons: number) => 0.5 + 0.25 * tons;
+export { tonsFactor } from "./hauls.ts";
 /** 霧の時の遅さ、事故の割合と遅れ (分) */
 const FOG_SLOW = 1.25;
 /** 雪の時の遅さ【初期値】（2026-11-30 ユーザーの指定。配達の草案 22 章「遅れ・天候（雪）」） */
@@ -32,26 +32,8 @@ const ACCIDENT = 0.03;
 const TRUST_ON_TIME = 0.001;
 const TRUST_LATE = -0.005;
 const TRUST_DROP = -0.01;
-/** 世界の 1 日の申し込みの数 */
-const OFFERS = 3;
 /** 留守とみなす間（これより長く進めなかった分を「留守の間の便」にまとめる） */
 export const AWAY_MS = 10 * 60_000;
-
-/** 荷主（架空）と荷 */
-const SHIPPERS: [string, string][] = [
-  ["あかしあ製菓", "菓子"],
-  ["ポプラ乳業", "乳製品"],
-  ["つばめ精機", "機械の部品"],
-  ["雪原ファーム", "野菜"],
-  ["みずなら木材", "建材"],
-  ["くるみ書房", "本・雑誌"],
-  ["北斗冷凍食品", "冷凍食品"],
-  ["はるにれ薬品", "医薬品"],
-  ["ひばり印刷", "印刷物"],
-  ["こまどり衣料", "衣料"],
-  ["いしかり水産加工", "水産加工品"],
-  ["やまぶどう酒造", "酒"],
-];
 
 /** 行き先の候補（市町の中心と、本店からの道のり・時間。game が Worker の経路から作る） */
 export interface FreightDest {
@@ -74,6 +56,8 @@ export interface FreightOffer {
   loads: number;
   rate: number;
   tons: number;
+  /** 大口（荷 HAUL.bigTons トン以上。業態の草案 B-1） */
+  big: boolean;
 }
 
 /** 契約の数の上限（6.7・22.1 の 44）。個人は 0 */
@@ -92,33 +76,90 @@ export function freightCheck(c: Company): string | null {
   return null;
 }
 
-/** その日の申し込み（世界の 1 日に 3 件。荷主・行き先・便数・運賃が違う。契約した物は出さない） */
+/**
+ * その日の申し込み（世界の 1 日に HAUL.offers 件。荷主・行き先・便数・運賃が違う）。契約した物と、ほかの業者が取った・入札で負けた物は出さない。
+ * 荷主・荷・便数・量は世界で同じ（hauls.ts の offerBase）。行き先と運賃は本店からの道で決まる
+ */
 export function freightOffers(s: EconomyState, c: Company, day: number, dests: FreightDest[]): FreightOffer[] {
   if (!dests.length) return [];
   const taken = new Set([...(c.taken ?? []), ...(c.contracts ?? []).map((k) => k.id)]);
   const out: FreightOffer[] = [];
-  for (let i = 0; i < OFFERS; i++) {
-    const id = `k${day}-${i}`;
-    if (taken.has(id)) continue;
-    const u = (k: number) => hashUnit(s.seed ^ 0xf4e, day, i, k);
+  for (let i = 0; i < HAUL.offers; i++) {
+    const b = offerBase(s.seed, day, i);
+    if (taken.has(b.id) || awardOf(s, b.id)) continue;
     const d = dests[hash(s.seed ^ 0xf4f, day, i) % dests.length];
-    const [shipper, cargo] = SHIPPERS[hash(s.seed ^ 0xf50, day, i) % SHIPPERS.length];
-    const loads = 1 + Math.floor(u(1) * 3);
-    const tons = TONS[hash(s.seed ^ 0xf51, day, i) % TONS.length];
-    const rate = Math.round((RATE_PER_MIN * (2 * d.min + (2 * LOAD_MS) / 60_000) * tonsFactor(tons) * (0.85 + 0.3 * u(2))) / 100) * 100;
-    out.push({ id, shipper, cargo, town: d.town, x: d.x, z: d.z, km: d.km, min: d.min, loads, rate, tons });
+    out.push({ id: b.id, shipper: b.shipper, cargo: b.cargo, town: d.town, x: d.x, z: d.z, km: d.km, min: d.min, loads: b.loads, rate: rateOf(b, d.min), tons: b.tons, big: b.big });
   }
   return out;
 }
 
-/** 契約する（荷は今から出始める。期間は世界の 1 か月） */
-export function takeContract(s: EconomyState, c: Company, day: number, now: number, dests: FreightDest[], id: string): Contract | null {
-  const o = freightOffers(s, c, day, dests).find((x) => x.id === id);
-  if (!o || freightCheck(c)) return null;
-  const k: Contract = { ...o, from: c.depots[0] ?? "", t0: now, total: o.loads * MONTH, next: 0, runs: [], pending: [], sum: { trips: 0, late: 0, dropped: 0, sales: 0 } };
+/** 契約する（荷は今から出始める。期間は世界の 1 か月）。ratio は入札の運賃の割合 */
+export function takeContract(s: EconomyState, c: Company, day: number, now: number, dests: FreightDest[], id: string, ratio = 1): Contract | null {
+  const found = freightOffers(s, c, day, dests).find((x) => x.id === id);
+  if (!found || freightCheck(c)) return null;
+  const { big: _big, ...o } = found;
+  const k: Contract = { ...o, rate: Math.round((o.rate * ratio) / 100) * 100, from: c.depots[0] ?? "", t0: now, total: o.loads * MONTH, next: 0, runs: [], pending: [], sum: { trips: 0, late: 0, dropped: 0, sales: 0 } };
   c.contracts = [...(c.contracts ?? []), k];
   c.freightAt ??= now;
   return k;
+}
+
+// ---- 入札（業態の草案 4 章、B-1） ----
+
+/** 定時の率と便の数（直近 1 か月の収支と、締める前の便） */
+export function freightOntime(c: Company, day: number): { rate: number; trips: number } {
+  return ontimeOf([...(c.ledger ?? []), ...(c.freight ?? [])], day, MONTH);
+}
+
+/** 申し込みに入札できるか（できなければ理由）。大口は信頼と定時の率が要る */
+export function bidCheck(c: Company, day: number, o: { big: boolean }): string | null {
+  const why = freightCheck(c);
+  if (why) return why;
+  return o.big ? bigCheck(c.trust, freightOntime(c, day)) : null;
+}
+
+/** 申し込みに手を挙げている NPC（点の高い順） */
+export const rivalBids = (s: EconomyState, day: number, id: string): Bid[] => {
+  const i = Number(id.slice(id.indexOf("-") + 1));
+  return npcBids(s, day, offerBase(s.seed, day, i), haulCtx(), temperOf);
+};
+
+/** 入札の点（プレイヤー。運賃の割合 ratio） */
+export function playerScore(s: EconomyState, c: Company, day: number, o: { id: string; tons: number }, ratio: number): number {
+  return bidScore(s.seed, o.id, c.id, c.trust, freightOntime(c, day).rate, ratio, !!freeTruckFor(c, o.tons));
+}
+
+export interface BidResult {
+  /** 取れた契約（負けた・入札できない時は null） */
+  won: Contract | null;
+  /** 負けた相手の名前 */
+  to?: string;
+  /** 入札できない理由 */
+  error?: string;
+}
+
+/**
+ * 入札する（申し込み 1 件に 1 回）。荷主は点のいちばん高い業者を選ぶ: 勝てば契約になり、負ければその NPC が日の締めで取る。
+ * NPC の入札はその日の業者の形で決まるので、いつ入札しても同じ結果になる
+ */
+export function bidContract(s: EconomyState, c: Company, day: number, now: number, dests: FreightDest[], id: string, ratio: number): BidResult {
+  const o = freightOffers(s, c, day, dests).find((x) => x.id === id);
+  if (!o) return { won: null, error: "申し込みが無い" };
+  const why = bidCheck(c, day, o);
+  if (why) return { won: null, error: why };
+  const best = rivalBids(s, day, id)[0];
+  const mine = playerScore(s, c, day, o, ratio);
+  const pct = Math.round(ratio * 100);
+  if (best && (best.score > mine || (best.score === mine && best.id < c.id))) {
+    pushAward(s, { id, day, co: best.id, lost: true });
+    pushNews(s, { day, kind: "bid", co: best.id, mine: true, text: `${o.shipper}の${o.cargo}の入札で${best.name}に負けた（入札 ${pct}%）` });
+    return { won: null, to: best.name };
+  }
+  const k = takeContract(s, c, day, now, dests, id, ratio);
+  if (!k) return { won: null, error: "契約できない" };
+  pushAward(s, { id, day, co: c.id });
+  pushNews(s, { day, kind: "bid", co: c.id, mine: true, text: `${o.shipper}の${o.cargo}の便を取った（${o.town}へ、入札 ${pct}%${best ? `、相手 ${rivalBids(s, day, id).length} 社` : ""}）` });
+  return { won: k };
 }
 
 /** 更新できるか（終わりの 1 週の間だけ） */
@@ -143,7 +184,7 @@ export function freeTruckFor(c: Company, tons: number): TruckKind | null {
 /** トラックを付けられるか（できなければ理由） */
 export function truckCheck(c: Company, k: { tons: number }): string | null {
   if (!freeTruckFor(c, k.tons)) return `${k.tons} トンを積める空いたトラックが無い（${VEHICLES[truckFor(k.tons) ?? "t10"].label}から）`;
-  if ((c.crew?.length ?? 0) <= runsOf(c)) return "運転手に回せる配達員がいない";
+  if ((c.crew?.length ?? 0) <= runsOf(c) + isleCarsOf(c)) return "運転手に回せる配達員がいない";
   return null;
 }
 

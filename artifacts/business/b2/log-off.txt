@@ -1,0 +1,8 @@
+北4条東9丁目    undefined 配達の範囲の外 
+岬町28番地     {"mid":78} 16週 -87k 5人 営4 便0 520円 {"price":0,"depotPrice":0,"close":0,"flyer":0,"buy":0,"rides":0,"bidWon":0,"bidLost":0}
+  NPC の運賃 1 週（28 週） 長距離 はまなす便 576k town、ハスカップ便 176k town、ななかまど急便 527k town、えぞまつ運輸 319k town、シマエナガ便 572k town、えぞりす運輸 551k mixed  運輸 無し
+  順位 4週 8/8位(9社) town 町142k 運0k 長0k 取0  8週 7/7位(8社) town 町327k 運0k 長0k 取0  12週 7/7位(8社) town 町388k 運0k 長0k 取0  16週 7/7位(8社) town 町314k 運0k 長0k 取0
+西町26番地     {"mid":134} 28週 78k 10人 営6 便0 520円 {"price":0,"depotPrice":0,"close":0,"flyer":0,"buy":0,"rides":0,"bidWon":0,"bidLost":0}
+  NPC の運賃 1 週（28 週） 長距離 はまなす便 838k town、ななかまど急便 1075k town、シマエナガ便 1648k town  運輸 無し
+  順位 4週 9/9位(9社) town 町135k 運0k 長0k 取0  8週 8/8位(9社) town 町241k 運0k 長0k 取0  12週 7/7位(9社) town 町262k 運0k 長0k 取0  16週 7/7位(8社) town 町364k 運0k 長0k 取0  20週 7/6位(8社) town 町436k 運0k 長0k 取0  24週 4/4位(8社) town 町533k 運0k 長0k 取0  28週 4/4位(8社) town 町684k 運0k 長0k 取0
+errors 0 []

@@ -90,7 +90,9 @@ describe("経済の場（配達の草案 18 章）", () => {
     for (let i = 0; i < 800; i++) recordPlayer(s, TODAY, name, 500);
     t = territory(arena, s, TODAY, new Map());
     expect(t.entities[t.owner[arena.index.get(name)!]].id).toBe(co.id);
-    expect(t.entities.find((e) => e.id === co.id)!.staff).toBe(co.staff + 1);
+    // 便の運転手（業態の草案 B-1）も従業員に入る
+    const drivers = (co.hauls ?? []).reduce((p, h) => p + (h.from <= TODAY && TODAY <= h.until ? h.trucks : 0), 0);
+    expect(t.entities.find((e) => e.id === co.id)!.staff).toBe(co.staff + 1 + drivers);
   });
 
   it("資金がマイナスのまま 1 か月で廃業し（その前に営業所を売り切れば身売りで）、業者が減ると新しい業者が開業する", () => {

@@ -20,7 +20,7 @@ function mini(owner: number[], sales: number[], lead: number[] = [10, 10, 10], s
     runner: Int16Array.from(owner.map((o) => (o === 0 ? 1 : 0))),
     lead: Float32Array.from(lead),
     second: Float32Array.from(second),
-    entities: ["a", "b"].map((id, i) => ({ id, name: `${id}便`, color: "#000", kind: "mid" as const, staff: 5, salesWeek: sales[i], salesMonth: sales[i] * 4, chomes: owner.filter((o) => o === i).length, area: owner.filter((o) => o === i).length * 100 })),
+    entities: ["a", "b"].map((id, i) => ({ id, name: `${id}便`, color: "#000", kind: "mid" as const, staff: 5, salesWeek: sales[i], salesMonth: sales[i] * 4, byLine: { town: { week: sales[i], month: sales[i] * 4 }, island: { week: 0, month: 0 }, long: { week: 0, month: 0 } }, line: "town" as const, chomes: owner.filter((o) => o === i).length, area: owner.filter((o) => o === i).length * 100 })),
   };
 }
 

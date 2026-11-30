@@ -9,11 +9,19 @@
 // 縄張り: 丁目ごとに、直近 1 か月の配達の件数がいちばん多い業者が持つ（14.5・17.2）。プレイヤーの配達は所属の業者（無ければ「個人」）の件数に入る。
 
 import { type News, NEWS_DAYS, pushNews } from "./news.ts";
-import { HANDS, isVacant, leaveVacant, newTemper, priceOf, RIVAL, rivalStep, type Temper } from "./rivals.ts";
+import { HANDS, isVacant, leaveVacant, newTemper, priceOf, RIVAL, rivalStep, type Temper, temperOf } from "./rivals.ts";
+import { type Award, awardOf, HAUL, HAUL_TEMPER, type Haul, type HaulCtx, haulDay, type HaulDay, npcBids, npcTake, offerBase, pushAward } from "./hauls.ts";
+import { DAY_MS } from "./world/weather.ts";
+import { AREAS, ISLAND_AREAS } from "./areas.ts";
+import { ISLE, type IsleCar, isleCarsOf, type IsleCtx, isleDay, type IsleDay, shipperNear } from "./isle.ts";
+import { bidRatioOf, bidResult, type Focus, focusOf, LINE_RULES, lineCap, lineStep, nextFocus, npcSize, START_FOCUS } from "./lines.ts";
 
 export { HANDS, priceOf };
 // 試算の道具が同じ表を書き換えられるように（開発サーバーが読み込み先に印を付けると、別に読んだ rivals.ts は別物になる）
 export { RIVAL, TEMPER_RULES, temperOf } from "./rivals.ts";
+export { FREIGHT_RATE, HAUL, HAUL_TEMPER } from "./hauls.ts";
+export { ISLE, ISLE_TEMPER } from "./isle.ts";
+export { FOCUS_LABELS, focusOf, LINE_HANDS, LINE_RULES } from "./lines.ts";
 import { hash, hashString, hashUnit } from "./world/hash.ts";
 
 /** 1 か月（日） */
@@ -41,7 +49,7 @@ const LOW_SHARE = 0.005;
  * shrinkUtil: NPC が配達員を減らし始める、運べる件数に対する使った割合。closeDays: 資金のマイナス・シェアの低さが続くと廃業する日数
  * playerDepotMax: プレイヤーの業者の営業所の上限（個人・中堅・大手。25.3 の 62 で 2・4・8 → 4・6・8）
  */
-export const BALANCE = { depotCost: DEPOT_COST, staffRoot: 4, npcStaffMax: Infinity, npcDepotGap: 300, playerDepotGap: 300, shrinkUtil: 0.6, closeDays: MONTH, playerDepotMax: [4, 6, 8], contractMax: [0, 8, 12], kindStaff: [7, 20], priceExp: 2 as 1.5 | 2, rideTrust: 0.001 };
+export const BALANCE = { depotCost: DEPOT_COST, staffRoot: 4, npcStaffMax: 30, npcDepotGap: 300, playerDepotGap: 300, shrinkUtil: 0.6, closeDays: MONTH, playerDepotMax: [4, 6, 8], contractMax: [0, 8, 12], kindStaff: [7, 20], priceExp: 2 as 1.5 | 2, rideTrust: 0.001 };
 
 export type CompanyKind = "large" | "mid" | "solo";
 export type Policy = "cheap" | "fast" | "wide";
@@ -109,6 +117,18 @@ export interface Company {
   prices?: Record<string, number>;
   /** チラシ（営業所の丁目と、効く最初と最後の日。草案 5.2） */
   flyers?: Flyer[];
+  /** NPC の長距離の便と、日ごとの便の記録（直近 1 か月）、空いたトラックを抱えた日数（業態の草案 B-1。hauls.ts）。トラックは fleet に持つ */
+  hauls?: Haul[];
+  hauled?: HaulDay[];
+  idle?: number;
+  /** 島内の運輸（業態の草案 B-2。isle.ts）: 運輸に回している車、荷主ごとの取引の深さ（0〜1）、日ごとの運輸の記録（直近 1 か月） */
+  isleCars?: Partial<Record<IsleCar, number>>;
+  ties?: Record<string, number>;
+  isled?: IsleDay[];
+  /** NPC の得意の業態、長距離の入札の運賃の割合（負けて下げた値）、運輸で運べる数を超えた日の続き（業態の草案 B-3。lines.ts） */
+  focus?: Focus;
+  bidRatio?: number;
+  isleFull?: number;
 }
 
 /** チラシ: その営業所の HANDS.flyerM の内で、取りやすさ HANDS.flyerFactor 倍（from〜until の日） */
@@ -242,6 +262,9 @@ export interface Ledger {
   dropped: number;
   /** 締めた後の資金 */
   cash: number;
+  /** 島内の運輸: 配達員が車で運んだ売上と荷の数（業態の草案 B-2。前の保存には無い） */
+  isales?: number;
+  iloads?: number;
 }
 
 /** 1 日の割り振りに使う、業者のその日の形 */
@@ -271,6 +294,8 @@ export interface PlayerDay {
   sales: Record<string, number>;
   /** 期限内に届けた件数（counts と同じ鍵。地元の評判。草案 5.3） */
   ontime?: Record<string, number>;
+  /** 自分で運んだ運輸の荷（配達アプリの大きい荷・家具・家電）の売上（業者の id → 円。業態の草案 B-2）。丁目の件数には入れない */
+  isle?: Record<string, number>;
 }
 
 export interface EconomyState {
@@ -289,6 +314,8 @@ export interface EconomyState {
   news?: News[];
   /** 空き営業所（廃業した業者の跡。7 日。3.4） */
   vacant?: { chome: string; until: number; from: string }[];
+  /** 長距離の申し込みの取り手（直近 2 日。業態の草案 B-1。hauls.ts） */
+  awarded?: Award[];
 }
 
 /** 中堅・大手になる配達員の数（BALANCE.kindStaff） */
@@ -323,9 +350,14 @@ export class Arena {
   readonly chomes: ArenaChome[];
   readonly index = new Map<string, number>();
   readonly raster: ArenaRaster;
+  /** 丁目ごとの地区の id（島内の運輸の荷主と届け先。業態の草案 B-2） */
+  readonly zone: string[];
 
-  /** points は場の中の丁目の点、rect は場の範囲、center は町の中心（注文が多い） */
-  constructor(points: { name: string; x: number; z: number }[], rect: { x0: number; z0: number; x1: number; z1: number }, center: { x: number; z: number }, nearest: NearestChome, seed: number, cell = 20) {
+  /**
+   * points は場の中の丁目の点、rect は場の範囲、center は町の中心（注文が多い）。
+   * zoneOf は丁目の地区（配達の地区。areas.ts）。無ければ場の範囲を東西 3・南北 2 に分ける
+   */
+  constructor(points: { name: string; x: number; z: number }[], rect: { x0: number; z0: number; x1: number; z1: number }, center: { x: number; z: number }, nearest: NearestChome, seed: number, cell = 20, zoneOf?: (p: { name: string; x: number; z: number }) => string) {
     const inside = points.filter((p) => p.x >= rect.x0 && p.x <= rect.x1 && p.z >= rect.z0 && p.z <= rect.z1).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     this.chomes = inside.map((p, i) => {
       const d = Math.sqrt((p.x - center.x) * (p.x - center.x) + (p.z - center.z) * (p.z - center.z));
@@ -333,6 +365,7 @@ export class Arena {
       return { name: p.name, x: p.x, z: p.z, base: (0.8 + 4.2 * near) * (0.7 + 0.6 * hashUnit(seed ^ 0xa7e, i)), area: 0 };
     });
     this.chomes.forEach((c, i) => this.index.set(c.name, i));
+    this.zone = this.chomes.map((c) => (zoneOf ? zoneOf(c) : gridZone(c, rect)));
     const nx = Math.ceil((rect.x1 - rect.x0) / cell);
     const nz = Math.ceil((rect.z1 - rect.z0) / cell);
     const idx = new Int32Array(nx * nz).fill(-1);
@@ -346,6 +379,19 @@ export class Arena {
       }
     this.raster = { x0: rect.x0, z0: rect.z0, cell, nx, nz, idx };
   }
+
+  /** 地区の名前（配達の地区の名前。無ければ方角） */
+  zoneName(z: string): string {
+    return [...AREAS, ...ISLAND_AREAS].find((a) => a.id === z)?.name ?? GRID_ZONE_NAMES[z] ?? z;
+  }
+}
+
+/** 地区の決め事が無い場の地区（東西 3・南北 2。北が z の小さい方） */
+const GRID_ZONE_NAMES: Record<string, string> = { g0: "北西", g1: "北", g2: "北東", g3: "南西", g4: "南", g5: "南東" };
+function gridZone(p: { x: number; z: number }, r: { x0: number; z0: number; x1: number; z1: number }): string {
+  const i = Math.min(2, Math.max(0, Math.floor((3 * (p.x - r.x0)) / Math.max(1, r.x1 - r.x0))));
+  const j = Math.min(1, Math.max(0, Math.floor((2 * (p.z - r.z0)) / Math.max(1, r.z1 - r.z0))));
+  return `g${j * 3 + i}`;
 }
 
 // ---- 1 日の割り振り ----
@@ -525,7 +571,7 @@ function closeCompany(s: EconomyState, c: Company, day: number) {
   leaveVacant(s, c, day);
 }
 
-function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKind): Company | null {
+function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKind, focus: Focus = "town"): Company | null {
   const used = new Set(active(s).map((c) => c.name));
   const usedColors = new Set(active(s).map((c) => c.color));
   const serial = s.serial++;
@@ -560,7 +606,12 @@ function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKin
     negDays: 0,
     lowDays: 0,
     temper,
+    focus,
   };
+  // 得意の業態の元手（業態の草案 B-3）: 運輸は軽バン、長距離は 2 トン
+  const k = kind === "large" ? 2 : kind === "mid" ? 1 : 0;
+  if (LINE_RULES[focus].startCars[k]) c.isleCars = { van: LINE_RULES[focus].startCars[k] };
+  if (LINE_RULES[focus].startTrucks[k]) c.fleet = { truck: LINE_RULES[focus].startTrucks[k] };
   for (let i = 0; i < depotN; i++) {
     const d = pickDepot(arena, s, c.depots, serial * 16 + i);
     if (d) c.depots.push(d);
@@ -571,23 +622,107 @@ function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKin
 /** 新しい経済を作る。始めの日の 1 か月前から進めて、始めから縄張りがある状態にする */
 export function createEconomy(arena: Arena, seed: number, today: number): EconomyState {
   const s: EconomyState = { v: 1, seed, day: today - MONTH - 1, serial: 0, lastOpen: -1e9, companies: [], history: [], player: { company: null, days: [] } };
-  for (const kind of ["large", "large", "mid", "mid", "mid", "solo", "solo", "solo"] as CompanyKind[]) {
-    const c = newCompany(arena, s, s.day, kind);
+  (["large", "large", "mid", "mid", "mid", "solo", "solo", "solo"] as CompanyKind[]).forEach((kind, i) => {
+    const c = newCompany(arena, s, s.day, kind, START_FOCUS[i]);
     if (c) s.companies.push(c);
-  }
+  });
   advance(arena, s, today - 1);
   return s;
 }
 
+/** 長距離の取り合いに渡す数値（hauls.ts。業態の草案 B-1） */
+export function haulCtx(): HaulCtx {
+  return {
+    max: (c) => lineCap(c, "hauls", kindOf),
+    focus: focusOf,
+    ratio: bidRatioOf,
+    spare: (c) => (!c.player && focusOf(c) === "long" ? 1 : 0),
+    truckFor: (tons) => TRUCK_KINDS.find((v) => (VEHICLES[v].tons ?? 0) >= tons) ?? "t10",
+    spec: (v) => ({ price: VEHICLES[v].price, daily: VEHICLES[v].daily, fuel: VEHICLES[v].fuel ?? 40 }),
+    wage: WAGE,
+    month: MONTH,
+    dayMs: DAY_MS,
+  };
+}
+
+/** 島内の運輸に渡す数値（isle.ts。業態の草案 B-2） */
+export function isleCtx(): IsleCtx {
+  return {
+    month: MONTH,
+    wage: WAGE,
+    spec: (v) => ({ price: VEHICLES[v].price, daily: VEHICLES[v].daily }),
+    npcMax: (c) => lineCap(c, "isle", kindOf),
+    focus: focusOf,
+    temperOf,
+    freeCrew: (c) => Math.max(0, (c.crew?.length ?? 0) - runsOf(c)),
+  };
+}
+
+/** 島内の運輸を始められるか（できなければ理由）。中堅から（業態の草案 2 章） */
+export function isleCheck(c: Company): string | null {
+  return kindOf(c.staff) === "solo" ? `島内の運輸は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人` : null;
+}
+
+/** 運輸に回す車の数を決める（空いた車と、運転手に回せる配達員の数まで。業態の草案 B-2）。減らすのはいつでもできる */
+export function setIsleCars(c: Company, v: IsleCar, n: number): boolean {
+  if (n > (c.isleCars?.[v] ?? 0) && isleCheck(c)) return false;
+  const spare = (c.fleet?.[v] ?? 0) - (c.drive === v ? 1 : 0);
+  const other = isleCarsOf(c) - (c.isleCars?.[v] ?? 0);
+  const crew = Math.max(0, (c.crew?.length ?? 0) - runsOf(c) - other);
+  const k = Math.max(0, Math.min(n, spare, crew));
+  if (k === (c.isleCars?.[v] ?? 0) && n !== k) return false;
+  const cars = { ...(c.isleCars ?? {}), [v]: k };
+  if (!cars[v]) delete cars[v];
+  if (Object.keys(cars).length) c.isleCars = cars;
+  else delete c.isleCars;
+  return k === n;
+}
+
+const HAUL_TEMPER_RATIO = (c: Company) => HAUL_TEMPER[temperOf(c)].ratio;
+
+/** その日の申し込みを締める: プレイヤーが取っていない物は、点のいちばん高い NPC が取る（手を挙げた NPC が無ければ流れる） */
+function awardDay(s: EconomyState, day: number, ctx: HaulCtx) {
+  for (let i = 0; i < HAUL.offers; i++) {
+    const b = offerBase(s.seed, day, i);
+    const got = awardOf(s, b.id);
+    const bids = npcBids(s, day, b, ctx, temperOf);
+    // 入札の結果で、長距離・総合の NPC は運賃の割合を動かす（負けると下げ、勝つと戻す。業態の草案 B-3）
+    const winner = got && !got.lost ? got.co : bids[0]?.id;
+    for (const x of bids) {
+      const o = s.companies.find((y) => y.id === x.id);
+      if (o) bidResult(o, HAUL_TEMPER_RATIO(o), x.id === winner);
+    }
+    if (got && !got.lost) continue;
+    const w = bids[0];
+    const c = w && s.companies.find((x) => x.id === w.id);
+    if (!c) continue;
+    const h = npcTake(c, day, b, w.ratio, ctx);
+    if (!got) pushAward(s, { id: b.id, day, co: c.id });
+    pushNews(s, { day, kind: "haul", co: c.id, mine: !!got, text: `${c.name}が${b.shipper}の${b.cargo}の便を取った（1 日 ${b.loads} 便${b.big ? "・大口" : ""}・1 便 ${Math.round(h.rate / 1000).toLocaleString("ja-JP")} 千円）` });
+  }
+}
+
+/** NPC の営業所の上限（大きさと得意の小さい方。運輸・長距離が得意の NPC は大きさに運転手も数える） */
+const npcDepotMax = (c: Company) => {
+  const k = kindOf(focusOf(c) === "town" || focusOf(c) === "mixed" ? c.staff : npcSize(c));
+  return Math.min(k === "large" ? 8 : k === "mid" ? 4 : 2, LINE_RULES[focusOf(c)].depotMax);
+};
+
 /** 1 日進める（その日の割り振りを返す） */
 export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc {
   const day = s.day + 1;
+  // 長距離の申し込みは、その日の業者の形のまま締める（プレイヤーの入札と同じ形。業態の草案 B-1）
+  const hctx = haulCtx();
+  if (!frozen) awardDay(s, day, hctx);
   const list = active(s);
   const snaps = list.map((c) => snapOf(s, c, day));
   const a = allocate(arena, snaps, day, s.seed);
+  // 島内の運輸（業態の草案 B-2）: 業者の形は締めの前のまま。プレイヤーの車と運転手の費用は収支の費用に入っている
+  const isle = isleDay(arena, s, day, isleCtx(), frozen);
   const pd = s.player.days.find((x) => x.day === day);
   list.forEach((c, k) => {
-    const profit = a.revenue[k] - a.cost[k];
+    const ib = isle.get(c.id);
+    const profit = a.revenue[k] - a.cost[k] + (c.player ? 0 : haulDay(s.seed, c, day, hctx)) + (ib ? ib.sales - ib.cost : 0);
     c.cash = Math.round(c.cash + profit);
     c.profit = Math.round(c.profit * 0.7 + profit * 0.3);
     const cap = snaps[k].cap ?? c.staff * PER_STAFF;
@@ -599,7 +734,8 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
     if (pd) for (const [key, n] of Object.entries(pd.counts)) if (key.startsWith(`${c.id}|`)) ownCount += n;
     const share = (a.total[k] + ownCount) / Math.max(1, a.demand);
     c.negDays = c.cash < 0 ? c.negDays + 1 : 0;
-    c.lowDays = share < LOW_SHARE ? c.lowDays + 1 : 0;
+    // 運輸・長距離が得意の NPC は、町の配達の取り分が低くても廃業しない（業態の草案 B-3）
+    c.lowDays = share < LOW_SHARE && (c.player || LINE_RULES[focusOf(c)].lowShare) ? c.lowDays + 1 : 0;
     if (c.player) {
       const p = crewPlan(c, day);
       const f = c.freight?.find((x) => x.day === day);
@@ -611,7 +747,7 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
           sales: Math.round(a.revenue[k]),
           served: Math.round(a.total[k]),
           lost: Math.round(a.lost[k]),
-          own: Math.round(pd?.sales[c.id] ?? 0),
+          own: Math.round((pd?.sales[c.id] ?? 0) + (pd?.isle?.[c.id] ?? 0)),
           ownCount,
           wages: p.wages,
           depots: c.depots.length * BALANCE.depotCost,
@@ -624,6 +760,8 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
           late: f?.late ?? 0,
           dropped: f?.dropped ?? 0,
           cash: c.cash,
+          isales: ib?.sales ?? 0,
+          iloads: Math.round((c.isled?.find((r) => r.day === day)?.loads ?? 0) * 10) / 10,
         },
       ].slice(-LEDGER_DAYS);
       c.taken = (c.taken ?? []).filter((id) => applicantDay(id) >= day);
@@ -647,12 +785,15 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
     const u = (salt: number) => hashUnit(s.seed ^ 0x9c0, hashString(c.id), day, salt);
     // 配達員: 運びきれない・余裕がない時は増やし、暇なら減らす
     // 配達員: 忙しくて儲かっていれば増やし、暇か赤字なら減らす
-    if (util > 0.9 && c.profit > 0 && c.cash > WAGE * 20 && c.staff < BALANCE.npcStaffMax) c.staff += kindOf(c.staff) === "large" && u(1) < 0.5 ? 2 : 1;
-    else if ((util < BALANCE.shrinkUtil || c.profit < 0 || c.staff > BALANCE.npcStaffMax) && c.staff > 1 && u(2) < 0.5) c.staff -= 1;
+    // 配達員の上限は得意で変わる（運輸・長距離が得意の NPC は町の配達を広げすぎない。業態の草案 B-3）
+    const staffMax = Math.min(BALANCE.npcStaffMax, LINE_RULES[focusOf(c)].staffMax);
+    if (util > 0.9 && c.profit > 0 && c.cash > WAGE * 20 && c.staff < staffMax) c.staff += kindOf(c.staff) === "large" && u(1) < 0.5 ? 2 : 1;
+    else if ((util < BALANCE.shrinkUtil || c.profit < 0 || c.staff > staffMax) && c.staff > 1 && u(2) < 0.5) c.staff -= 1;
     // 営業所: 資金に余裕があり忙しければ増やす。資金が尽きたら、2 つ以上あれば 1 つ閉じる
     const kind = kindOf(c.staff);
     const depotCash = kind === "large" ? 1_500_000 : kind === "mid" ? 600_000 : 400_000;
-    const depotMax = kind === "large" ? 8 : kind === "mid" ? 4 : 2;
+    // 運輸が得意の NPC は、町の配達の伸びでは出店しない（荷主の近くに出る。lines.ts の lineStep）
+    const depotMax = focusOf(c) === "island" ? 0 : npcDepotMax(c);
     if (c.cash > depotCash && util > 0.8 && c.profit > 0 && c.depots.length < depotMax && u(3) < 0.15) {
       const d = pickDepot(arena, s, c.depots, day);
       if (d) {
@@ -676,15 +817,17 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
     rivalStep(arena, s, a, h7 ? allocate(arena, h7.snaps, h7.day, s.seed) : null, day, {
       pastLong: hl ? allocate(arena, hl.snaps, hl.day, s.seed) : null,
       depotOk: (c, n) => depotFree(arena, s, c.depots, n),
-      depotMax: (c) => (kindOf(c.staff) === "large" ? 8 : kindOf(c.staff) === "mid" ? 4 : 2),
+      depotMax: npcDepotMax,
       closeDays: BALANCE.closeDays,
     });
+    // 業態ごとの手（業態の草案 B-3。lines.ts）
+    lineStep(arena, s, day, { kindOf, depotOk: (c, n) => depotFree(arena, s, c.depots, n), depotMax: npcDepotMax, depotPrice: RIVAL.depotPrice, truckPrice: VEHICLES.truck.price, buffer: HAUL.npcBuffer });
     for (const c of active(s)) if (c.reason && !c.player) closeCompany(s, c, day);
   }
   // 新しい業者（数が目安より少なく、前の開業から 2 週あいていれば。場の運べる量が注文の 1.3 倍を超えていれば出さない）
   const capAll = active(s).reduce((p, c) => p + (c.player ? (snaps.find((x) => x.id === c.id)?.cap ?? 0) : c.staff * PER_STAFF), 0);
   if (!frozen && capAll < 1.3 * a.demand && active(s).length < Math.min(MAX_COMPANIES, TARGET_COMPANIES) && day - s.lastOpen >= 2 * WEEK && hashUnit(s.seed ^ 0x0be, day) < 0.3) {
-    const c = newCompany(arena, s, day, "solo");
+    const c = newCompany(arena, s, day, "solo", nextFocus(s));
     if (c) {
       s.companies.push(c);
       s.lastOpen = day;
@@ -715,7 +858,7 @@ export function advance(arena: Arena, s: EconomyState, until: number, before?: (
 // ---- プレイヤーの配達 ----
 
 /** プレイヤーが届けた（届け先の丁目・報酬）を記録する。所属・経営の業者があれば、期限内なら信頼が少し上がり、遅れると下がる（21.2） */
-export function recordPlayer(s: EconomyState, day: number, chome: string, reward: number, late = false) {
+export function recordPlayer(s: EconomyState, day: number, chome: string, reward: number, late = false, isle?: { arena: Arena; from: { x: number; z: number } }) {
   let d = s.player.days.find((x) => x.day === day);
   if (!d) {
     d = { day, counts: {}, sales: {} };
@@ -724,11 +867,23 @@ export function recordPlayer(s: EconomyState, day: number, chome: string, reward
     while (s.player.days.length && s.player.days[0].day <= day - MONTH) s.player.days.shift();
   }
   const co = s.player.company ?? "self";
+  const c = s.companies.find((x) => x.id === s.player.company && x.closed === null);
+  // 運輸の荷（業態の草案 B-2）: 丁目の件数・地元の評判には入れず、運輸の売上と、受け取りに近い荷主との取引に入れる
+  if (isle) {
+    (d.isle ??= {})[co] = (d.isle[co] ?? 0) + reward;
+    const sh = shipperNear(isle.arena, s.seed, isle.from);
+    if (c && sh) {
+      const t = Math.round(Math.min(1, Math.max(0, (c.ties?.[sh.id] ?? 0) + (late ? -ISLE.ownTie : ISLE.ownTie))) * 1000) / 1000;
+      c.ties = { ...(c.ties ?? {}), [sh.id]: t };
+      if (!t) delete c.ties[sh.id];
+    }
+    if (c) c.trust = Math.min(1.5, Math.max(0.5, c.trust + (late ? -0.01 : BALANCE.rideTrust)));
+    return;
+  }
   const key = `${co}|${chome}`;
   d.counts[key] = (d.counts[key] ?? 0) + 1;
   d.sales[co] = (d.sales[co] ?? 0) + reward;
   if (!late) (d.ontime ??= {})[key] = (d.ontime[key] ?? 0) + 1;
-  const c = s.companies.find((x) => x.id === s.player.company && x.closed === null);
   if (c) c.trust = Math.min(1.5, Math.max(0.5, c.trust + (late ? -0.01 : BALANCE.rideTrust)));
 }
 
@@ -754,15 +909,37 @@ export function fameOf(s: EconomyState, co: string, day: number): Record<string,
 
 export const SELF = "self";
 
+/**
+ * 業態（業態の草案 2 章）: 町の配達（自転車・バイクの配達）、島内の運輸（B-2 で足す。今は 0）、長距離（便の運賃）。
+ * 業者の業態は 1 か月の売上の割合で決まる（LINE_SHARE 以上を占める業態、どれも届かなければ総合。売上が無ければ町の配達）
+ */
+export type Line = "town" | "island" | "long";
+export const LINES: Line[] = ["town", "island", "long"];
+export type LineTag = Line | "mixed";
+export const LINE_LABELS: Record<LineTag, string> = { town: "町の配達", island: "島内の運輸", long: "長距離", mixed: "総合" };
+export const LINE_SHARE = 0.6;
+
+/** 業態ごとの売上（直近 1 週・1 か月。円）から業態を決める。割合の比べは掛け算だけで行う */
+export function lineOf(by: Record<Line, { week: number; month: number }>): LineTag {
+  const total = LINES.reduce((p, l) => p + by[l].month, 0);
+  if (total <= 0) return "town";
+  for (const l of LINES) if (by[l].month >= LINE_SHARE * total) return l;
+  return "mixed";
+}
+
 export interface Entity {
   id: string;
   name: string;
   color: string;
   kind: CompanyKind | "player";
   staff: number;
-  /** 直近 1 週・1 か月の売上 (円) */
+  /** 直近 1 週・1 か月の売上 (円)。全部の業態の合計（業態の草案 B-0） */
   salesWeek: number;
   salesMonth: number;
+  /** 業態ごとの売上（直近 1 週・1 か月。円） */
+  byLine: Record<Line, { week: number; month: number }>;
+  /** 業態（lineOf） */
+  line: LineTag;
   /** 持っている丁目の数と面積 (m²) */
   chomes: number;
   area: number;
@@ -789,9 +966,10 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
   const at = new Map<string, number>();
   const add = (id: string, name: string, color: string, kind: Entity["kind"], staff: number) => {
     at.set(id, ents.length);
-    ents.push({ id, name, color, kind, staff, salesWeek: 0, salesMonth: 0, chomes: 0, area: 0 });
+    ents.push({ id, name, color, kind, staff, salesWeek: 0, salesMonth: 0, byLine: { town: { week: 0, month: 0 }, island: { week: 0, month: 0 }, long: { week: 0, month: 0 } }, line: "town", chomes: 0, area: 0 });
   };
-  for (const c of active(s)) add(c.id, c.name, c.color, kindOf(c.staff), c.staff + (s.player.company === c.id ? 1 : 0));
+  // NPC の従業員には便の運転手（トラックの台数）と運輸の車の運転手を足す
+  for (const c of active(s)) add(c.id, c.name, c.color, kindOf(c.staff), c.staff + (s.player.company === c.id ? 1 : 0) + (c.hauls ?? []).reduce((p, h) => p + (h.from <= end && end <= h.until ? h.trucks : 0), 0) + (c.player ? 0 : isleCarsOf(c)));
   // 経営している間は「あなた（個人）」を並べない
   if (!ownCompany(s)) add(SELF, playerName, "#ffffff", "player", 0);
   const C = arena.chomes.length;
@@ -808,8 +986,8 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
       const e = at.get(id);
       if (e === undefined) return;
       for (let c = 0; c < C; c++) count[c * E + e] += a.served[c * a.ids.length + k];
-      ents[e].salesMonth += a.revenue[k];
-      if (h.day > end - WEEK) ents[e].salesWeek += a.revenue[k];
+      ents[e].byLine.town.month += a.revenue[k];
+      if (h.day > end - WEEK) ents[e].byLine.town.week += a.revenue[k];
     });
   }
   for (const d of s.player.days) {
@@ -824,8 +1002,34 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
     for (const [id, yen] of Object.entries(d.sales)) {
       const e = at.get(id);
       if (e === undefined) continue;
-      ents[e].salesMonth += yen;
-      if (d.day > end - WEEK) ents[e].salesWeek += yen;
+      ents[e].byLine.town.month += yen;
+      if (d.day > end - WEEK) ents[e].byLine.town.week += yen;
+    }
+    // 自分で運んだ運輸の荷（業態の草案 B-2）
+    for (const [id, yen] of Object.entries(d.isle ?? {})) {
+      const e = at.get(id);
+      if (e === undefined) continue;
+      ents[e].byLine.island.month += yen;
+      if (d.day > end - WEEK) ents[e].byLine.island.week += yen;
+    }
+  }
+  // 長距離の便の運賃（締めた日は収支、締める前の日は freight。業態の草案 B-0）
+  for (const c of active(s)) {
+    const e = at.get(c.id);
+    if (e === undefined) continue;
+    const add = (day: number, yen: number) => {
+      if (day > end || day <= end - MONTH || !yen) return;
+      ents[e].byLine.long.month += yen;
+      if (day > end - WEEK) ents[e].byLine.long.week += yen;
+    };
+    for (const l of c.ledger ?? []) add(l.day, l.fsales);
+    for (const f of c.freight ?? []) if (f.day > s.day) add(f.day, f.sales);
+    for (const h of c.hauled ?? []) add(h.day, h.sales);
+    // 島内の運輸（業態の草案 B-2）
+    for (const r of c.isled ?? []) {
+      if (r.day > end || r.day <= end - MONTH) continue;
+      ents[e].byLine.island.month += r.sales;
+      if (r.day > end - WEEK) ents[e].byLine.island.week += r.sales;
     }
   }
   const owner = new Int16Array(C).fill(-1);
@@ -859,8 +1063,13 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
     }
   }
   for (const e of ents) {
-    e.salesWeek = Math.round(e.salesWeek);
-    e.salesMonth = Math.round(e.salesMonth);
+    for (const l of LINES) {
+      e.byLine[l].week = Math.round(e.byLine[l].week);
+      e.byLine[l].month = Math.round(e.byLine[l].month);
+    }
+    e.salesWeek = LINES.reduce((p, l) => p + e.byLine[l].week, 0);
+    e.salesMonth = LINES.reduce((p, l) => p + e.byLine[l].month, 0);
+    e.line = lineOf(e.byLine);
   }
   return { day: end, owner, runner, lead, second, entities: ents };
 }
@@ -871,7 +1080,8 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
 export const OPEN_MONEY = 15_000;
 export const OPEN_DELIVERED = 30;
 export const DEPOT_OPEN = 20_000;
-const LEDGER_DAYS = 14;
+/** 収支を残す日数（順位の 1 か月の便の運賃に使うため 1 か月。業態の草案 B-0。前は 14 日） */
+const LEDGER_DAYS = MONTH;
 /** 値段の下限（R-4 で 420 → 460 円。経営と縄張り争いの草案 16 章） */
 export const PRICE_MIN = 460;
 export const PRICE_MAX = 680;
@@ -926,12 +1136,15 @@ export const runsOf = (c: Company) => (c.contracts ?? []).reduce((a, k) => a + k
  */
 export function crewPlan(c: Company, day: number): { slots: CrewSlot[]; drivers: Crew[]; cap: number; reach: number; wages: number; vehicles: number } {
   const all = [...(c.crew ?? [])].sort((a, b) => b.speed - a.speed || a.no - b.no);
-  const nd = Math.min(all.length, runsOf(c));
+  // 運転手: 便のトラックと、島内の運輸に回した車（業態の草案 B-2）。遅い配達員から
+  const nd = Math.min(all.length, runsOf(c) + isleCarsOf(c));
   const crew = all.slice(0, all.length - nd);
   const drivers = all.slice(all.length - nd);
   const left: Record<Vehicle, number> = { ebike: c.fleet?.ebike ?? 0, moto: c.fleet?.moto ?? 0, kei: c.fleet?.kei ?? 0, van: c.fleet?.van ?? 0, truck: 0, t3: 0, t10: 0 };
   // 経営者が自分で乗っている車は配達員に割り当てない（33 章）
   if (c.drive && left[c.drive] > 0) left[c.drive]--;
+  // 運輸に回した車も町の配達に割り当てない
+  for (const v of ["kei", "van"] as const) left[v] = Math.max(0, left[v] - (c.isleCars?.[v] ?? 0));
   const slots: CrewSlot[] = crew.map((m) => {
     const v = VEHICLE_KINDS.find((k) => left[k] > 0) ?? "own";
     if (v !== "own") left[v]--;
@@ -1340,6 +1553,8 @@ function sanitizeLedger(v: unknown): Ledger[] {
       if (typeof o.day !== "number") return null;
       const l = { day: o.day } as Ledger;
       for (const k of keys) l[k] = Math.round(num(o[k], 0));
+      if (typeof o.isales === "number") l.isales = Math.round(num(o.isales, 0));
+      if (typeof o.iloads === "number") l.iloads = Math.round(num(o.iloads, 0) * 10) / 10;
       return l;
     })
     .filter((x): x is Ledger => !!x);
@@ -1434,6 +1649,50 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
         .filter((f) => typeof f.depot === "string" && typeof f.from === "number" && typeof f.until === "number")
         .slice(0, 16)
         .map((f) => ({ depot: str(f.depot, ""), from: num(f.from, 0), until: num(f.until, 0) }));
+    // 島内の運輸（業態の草案 B-2）
+    {
+      const ic = obj(c.isleCars);
+      const cars: Partial<Record<IsleCar, number>> = {};
+      for (const k of ["kei", "van"] as const) if (typeof ic[k] === "number" && ic[k] > 0) cars[k] = Math.max(0, Math.min(200, Math.round(num(ic[k], 0))));
+      if (Object.keys(cars).length) co.isleCars = cars;
+      if (c.ties && typeof c.ties === "object") {
+        const t: Record<string, number> = {};
+        for (const [k, x] of Object.entries(obj(c.ties)).slice(0, 64)) if (typeof x === "number" && x > 0) t[k] = Math.min(1, x);
+        if (Object.keys(t).length) co.ties = t;
+      }
+      if (Array.isArray(c.isled)) {
+        const rows = c.isled
+          .map(obj)
+          .filter((r) => typeof r.day === "number")
+          .slice(-MONTH)
+          .map((r) => ({ day: r.day as number, sales: Math.round(num(r.sales, 0)), loads: Math.max(0, num(r.loads, 0)), late: Math.max(0, num(r.late, 0)) }));
+        if (rows.length) co.isled = rows;
+      }
+    }
+    // NPC の便とトラック（業態の草案 B-1）
+    if (c.player !== true) {
+      const f = obj(c.fleet);
+      const fl: Fleet = {};
+      for (const k of TRUCK_KINDS) if (typeof f[k] === "number" && f[k] > 0) fl[k] = Math.max(0, Math.min(200, Math.round(num(f[k], 0))));
+      if (Object.keys(fl).length) co.fleet = fl;
+      if (Array.isArray(c.hauls)) {
+        const hs = sanitizeHauls(c.hauls);
+        if (hs.length) co.hauls = hs;
+      }
+      if (Array.isArray(c.hauled)) {
+        const hd = c.hauled
+          .map(obj)
+          .filter((r) => typeof r.day === "number")
+          .slice(-MONTH)
+          .map((r) => ({ day: r.day as number, sales: Math.round(num(r.sales, 0)), trips: Math.max(0, Math.round(num(r.trips, 0))), late: Math.max(0, Math.round(num(r.late, 0))) }));
+        if (hd.length) co.hauled = hd;
+      }
+      if (typeof c.idle === "number" && c.idle > 0) co.idle = Math.round(num(c.idle, 0));
+      // 得意の業態（業態の草案 B-3）。前の保存の業者は focusOf が持っている物から決める
+      if (c.focus === "town" || c.focus === "island" || c.focus === "long" || c.focus === "mixed") co.focus = c.focus;
+      if (typeof c.bidRatio === "number") co.bidRatio = Math.min(1, Math.max(0.5, c.bidRatio));
+      if (typeof c.isleFull === "number" && c.isleFull > 0) co.isleFull = Math.round(num(c.isleFull, 0));
+    }
     if (c.player === true) {
       co.player = true;
       co.price = Math.min(PRICE_MAX, Math.max(PRICE_MIN, co.price));
@@ -1463,7 +1722,7 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
   const days = (Array.isArray(p.days) ? p.days : [])
     .map((d) => {
       const x = obj(d);
-      return typeof x.day === "number" ? { day: x.day, counts: counts(x.counts), sales: counts(x.sales), ...(x.ontime && typeof x.ontime === "object" ? { ontime: counts(x.ontime) } : {}) } : null;
+      return typeof x.day === "number" ? { day: x.day, counts: counts(x.counts), sales: counts(x.sales), ...(x.ontime && typeof x.ontime === "object" ? { ontime: counts(x.ontime) } : {}), ...(x.isle && typeof x.isle === "object" ? { isle: counts(x.isle) } : {}) } : null;
     })
     .filter((d): d is PlayerDay => !!d)
     .slice(-MONTH);
@@ -1486,10 +1745,38 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
             .map((v) => ({ chome: str(v.chome, ""), until: num(v.until, 0), from: str(v.from, "") })),
         }
       : {}),
+    ...(Array.isArray(o.awarded)
+      ? {
+          awarded: o.awarded
+            .map(obj)
+            .filter((a) => typeof a.id === "string" && typeof a.day === "number" && typeof a.co === "string")
+            .slice(-32)
+            .map((a) => ({ id: str(a.id, ""), day: a.day as number, co: str(a.co, ""), ...(a.lost === true ? { lost: true } : {}) })),
+        }
+      : {}),
   };
 }
 
-const NEWS_KINDS = new Set(["took", "lost", "rank", "top", "depot", "depotClose", "closed", "opened", "kind", "price", "hire", "raid", "invade", "retreat", "sold", "flyer", "buy"]);
+function sanitizeHauls(v: unknown[]): Haul[] {
+  return v
+    .map(obj)
+    .filter((h) => typeof h.id === "string" && typeof h.from === "number" && typeof h.until === "number" && TRUCK_KINDS.includes(h.truck as TruckKind))
+    .slice(0, 16)
+    .map((h) => ({
+      id: str(h.id, ""),
+      shipper: str(h.shipper, ""),
+      cargo: str(h.cargo, ""),
+      loads: Math.max(1, Math.min(8, Math.round(num(h.loads, 1)))),
+      tons: Math.max(0, num(h.tons, 1)),
+      rate: Math.max(0, Math.round(num(h.rate, 0))),
+      truck: h.truck as TruckKind,
+      trucks: Math.max(1, Math.min(16, Math.round(num(h.trucks, 1)))),
+      from: h.from as number,
+      until: h.until as number,
+    }));
+}
+
+const NEWS_KINDS = new Set(["took", "lost", "rank", "top", "depot", "depotClose", "closed", "opened", "kind", "price", "hire", "raid", "invade", "retreat", "sold", "flyer", "buy", "haul", "bid"]);
 function sanitizeNews(v: unknown, today: number): News[] {
   if (!Array.isArray(v)) return [];
   const out: News[] = [];

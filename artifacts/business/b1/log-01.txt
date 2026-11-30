@@ -1,0 +1,10 @@
+北4条東9丁目    {"mid":50,"freight":174,"kei":195} 28週 153k 13人 営6 便1 520円 {"price":0,"depotPrice":0,"close":0,"flyer":0,"buy":0,"rides":0,"bidWon":1,"bidLost":0}
+  NPC の運賃 1 週（28 週） はまなす便 539k town、ななかまど急便 278k town、えぞまつ運輸 221k town、シマエナガ便 611k town
+  順位 4週 8/8位(9社) town 町144k 長0k  8週 7/7位(8社) town 町503k 長0k  12週 6/6位(8社) town 町792k 長0k  16週 5/5位(8社) town 町813k 長0k  20週 5/5位(7社) town 町793k 長0k  24週 5/5位(8社) town 町854k 長0k  28週 5/5位(8社) town 町915k 長0k
+岬町28番地     {"mid":84} 28週 500k 11人 営6 便0 520円 {"price":0,"depotPrice":0,"close":0,"flyer":0,"buy":0,"rides":0,"bidWon":0,"bidLost":0}
+  NPC の運賃 1 週（28 週） はまなす便 539k town、ななかまど急便 278k town、シマエナガ便 611k town
+  順位 4週 7/7位(9社) town 町345k 長0k  8週 8/8位(8社) town 町337k 長0k  12週 7/7位(8社) town 町353k 長0k  16週 7/7位(8社) town 町444k 長0k  20週 7/7位(7社) town 町451k 長0k  24週 4/4位(8社) town 町727k 長0k  28週 4/4位(8社) town 町790k 長0k
+西町26番地     {"mid":35,"freight":152,"kei":169} 28週 225k 14人 営6 便3 520円 {"price":0,"depotPrice":0,"close":0,"flyer":0,"buy":0,"rides":0,"bidWon":3,"bidLost":0}
+  NPC の運賃 1 週（28 週） はまなす便 539k town、ななかまど急便 507k town、シマエナガ便 1097k town
+  順位 4週 8/8位(9社) town 町218k 長0k  8週 7/7位(8社) town 町492k 長0k  12週 6/6位(8社) town 町783k 長0k  16週 4/4位(8社) town 町788k 長0k  20週 4/4位(8社) town 町789k 長0k  24週 4/4位(8社) town 町848k 長0k  28週 4/4位(8社) town 町857k 長24k
+errors 0 []

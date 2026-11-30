@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   advance,
+  BALANCE,
   allocate,
   applicants,
   Arena,
@@ -210,7 +211,16 @@ describe("プレイヤーの手（経営と縄張り争いの草案 5 章、R-3�
     const cuts = (gap: number) => {
       const was = RIVAL.matchGap;
       RIVAL.matchGap = gap;
+      // NPC の配達員の上限（B-4 で 30 人）は外して見る
+      const staff0 = BALANCE.npcStaffMax;
+      BALANCE.npcStaffMax = Infinity;
       const s = createEconomy(arena, 7, TODAY);
+      // 町の配達の争いだけを見る（NPC はみな町の配達が得意にし、便・運輸の車を外す。業態の草案 B-1〜B-3）
+      for (const x of s.companies) {
+        x.focus = "town";
+        delete x.hauls;
+        delete x.isleCars;
+      }
       const o = s.companies.find((x) => !x.player && x.closed === null)!;
       o.temper = "defend";
       o.cash = 1e8;
@@ -226,6 +236,7 @@ describe("プレイヤーの手（経営と縄張り争いの草案 5 章、R-3�
         n += (s.news ?? []).filter((x) => x.day === d && x.kind === "price" && x.co === o.id && /値下げ/.test(x.text)).length;
       }
       RIVAL.matchGap = was;
+      BALANCE.npcStaffMax = staff0;
       return n;
     };
     expect(cuts(40)).toBeGreaterThan(cuts(0));

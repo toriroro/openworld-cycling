@@ -1,7 +1,8 @@
 // 順位と縄張り（配達の草案 14.5・18 章、D3）: 経済の場の業者とプレイヤーを、売上（1 週・1 か月）・従業員・商圏面積で並べる。
+// 全体と業態ごと（町の配達・島内の運輸・長距離）に分け、業者の行に業態の札を出す（業態の草案 B-0・B-2）。
 // 所属する業者を選べる。文言は操作・状態・事実情報だけ。
 
-import { type Entity, KIND_LABELS, POLICY_LABELS, type Policy } from "../shared/economy.ts";
+import { type Entity, KIND_LABELS, LINE_LABELS, POLICY_LABELS, type Policy } from "../shared/economy.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -11,21 +12,47 @@ const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ""
   return e;
 };
 
-export type RankKey = "salesWeek" | "salesMonth" | "staff" | "area" | "news";
-const KEYS: [RankKey, string][] = [
-  ["salesWeek", "売上 1 週"],
-  ["salesMonth", "売上 1 か月"],
-  ["staff", "従業員"],
-  ["area", "商圏面積"],
+/**
+ * タブは 2 段（業態の草案 B-0・B-2）: 上は 全体／町の配達／島内の運輸／長距離／速報、下はその物差し。
+ * 全体: 売上 1 週・1 か月（全部の業態の合計）・従業員・商圏面積。町の配達: 売上 1 週・1 か月・商圏面積。島内の運輸・長距離: 運賃 1 週・1 か月
+ */
+export type RankGroup = "all" | "town" | "island" | "long" | "news";
+export type RankKey = "salesWeek" | "salesMonth" | "staff" | "area";
+const GROUPS: [RankGroup, string][] = [
+  ["all", "全体"],
+  ["town", "町の配達"],
+  ["island", "島内の運輸"],
+  ["long", "長距離"],
   ["news", "速報"],
 ];
+const KEYS: Record<Exclude<RankGroup, "news">, [RankKey, string][]> = {
+  all: [
+    ["salesWeek", "売上 1 週"],
+    ["salesMonth", "売上 1 か月"],
+    ["staff", "従業員"],
+    ["area", "商圏面積"],
+  ],
+  town: [
+    ["salesWeek", "売上 1 週"],
+    ["salesMonth", "売上 1 か月"],
+    ["area", "商圏面積"],
+  ],
+  island: [
+    ["salesWeek", "運賃 1 週"],
+    ["salesMonth", "運賃 1 か月"],
+  ],
+  long: [
+    ["salesWeek", "運賃 1 週"],
+    ["salesMonth", "運賃 1 か月"],
+  ],
+};
 
 export interface RankingView {
   entities: Entity[];
   /** 昨日までの縄張り（商圏面積の差を出す） */
   yesterday: Entity[];
   /** 会社ごとの方針と営業所の数 */
-  info: Map<string, { policy: Policy; depots: number; temper?: string; price?: string }>;
+  info: Map<string, { policy: Policy; depots: number; temper?: string; focus?: string; price?: string }>;
   /** 所属・経営している業者の id（個人なら null） */
   company: string | null;
   /** 経営している（ほかの業者に入れない） */
@@ -46,8 +73,10 @@ export class RankingPanel {
   readonly root: HTMLElement;
   private title: HTMLElement;
   private note: HTMLElement;
+  private groups: HTMLElement;
   private tabs: HTMLElement;
   private list: HTMLElement;
+  private group: RankGroup = "all";
   private key: RankKey = "area";
   private view: RankingView | null = null;
   onJoin: (id: string | null) => void = () => {};
@@ -61,16 +90,19 @@ export class RankingPanel {
     close.type = "button";
     close.addEventListener("click", () => this.close());
     this.note = h("div", "ranking-note", "", this.root);
-    this.tabs = h("div", "ranking-tabs", "", this.root);
-    for (const [k, label] of KEYS) {
-      const b = h("button", "btn ranking-tab", label, this.tabs);
+    this.groups = h("div", "ranking-tabs ranking-groups", "", this.root);
+    for (const [g, label] of GROUPS) {
+      const b = h("button", "btn ranking-tab", label, this.groups);
       b.type = "button";
-      b.dataset.key = k;
+      b.dataset.key = g;
       b.addEventListener("click", () => {
-        this.key = k;
+        this.group = g;
+        // 選んでいた物差しが無い業態なら、その業態の最初の物差しにする
+        if (g !== "news" && !KEYS[g].some(([k]) => k === this.key)) this.key = KEYS[g][0][0];
         this.render();
       });
     }
+    this.tabs = h("div", "ranking-tabs", "", this.root);
     this.list = h("div", "stamp-list ranking-list", "", this.root);
   }
 
@@ -89,7 +121,28 @@ export class RankingPanel {
   }
 
   private value(e: Entity): number {
-    return this.key === "area" ? e.area : this.key === "staff" ? e.staff : this.key === "news" ? 0 : e[this.key];
+    if (this.key === "area") return e.area;
+    if (this.key === "staff") return e.staff;
+    const week = this.key === "salesWeek";
+    if (this.group === "town") return week ? e.byLine.town.week : e.byLine.town.month;
+    if (this.group === "long") return week ? e.byLine.long.week : e.byLine.long.month;
+    if (this.group === "island") return week ? e.byLine.island.week : e.byLine.island.month;
+    return week ? e.salesWeek : e.salesMonth;
+  }
+
+  private renderTabs() {
+    for (const b of this.groups.children) (b as HTMLElement).classList.toggle("selected", (b as HTMLElement).dataset.key === this.group);
+    this.tabs.replaceChildren();
+    this.tabs.classList.toggle("hidden", this.group === "news");
+    if (this.group === "news") return;
+    for (const [k, label] of KEYS[this.group]) {
+      const b = h("button", `btn ranking-tab${k === this.key ? " selected" : ""}`, label, this.tabs);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        this.key = k;
+        this.render();
+      });
+    }
   }
 
   private render() {
@@ -98,8 +151,8 @@ export class RankingPanel {
     const mine = v.company ? v.entities.find((e) => e.id === v.company) : null;
     this.title.textContent = `順位  ${v.weekday}`;
     this.note.textContent = [`${v.owns ? "経営" : "所属"} ${mine ? mine.name : "個人"}  昨日から持ち主が変わった丁目 ${v.changed}`, v.rival].filter(Boolean).join("\n");
-    for (const b of this.tabs.children) (b as HTMLElement).classList.toggle("selected", (b as HTMLElement).dataset.key === this.key);
-    if (this.key === "news") {
+    this.renderTabs();
+    if (this.group === "news") {
       this.list.replaceChildren();
       if (!v.news.length) h("div", "stamp-meta ranking-news", "まだ無い（世界の 1 日の終わりに締めると出る）", this.list);
       let last = "";
@@ -110,22 +163,28 @@ export class RankingPanel {
       return;
     }
     const before = new Map(v.yesterday.map((e) => [e.id, e]));
-    const rows = [...v.entities].sort((a, b) => this.value(b) - this.value(a));
+    // 島内の運輸・長距離は運賃のある業者だけ（自分は 0 でも出す）。同じ値は id で並べる（news.ts の salesOrder と同じ）
+    const isMe = (e: Entity) => e.kind === "player" || e.id === v.company;
+    const line = this.group === "long" || this.group === "island" ? this.group : null;
+    const rows = [...v.entities].filter((e) => !line || e.byLine[line].month > 0 || isMe(e)).sort((a, b) => this.value(b) - this.value(a) || (a.id < b.id ? -1 : 1));
     this.list.replaceChildren();
+    if (line && !rows.some((e) => e.byLine[line].month > 0)) h("div", "stamp-meta ranking-news", line === "long" ? "直近 1 か月に便の運賃のある業者は無い" : "直近 1 か月に運輸の運賃のある業者は無い", this.list);
     rows.forEach((e, i) => {
-      const me = e.kind === "player" || e.id === v.company;
+      const me = isMe(e);
       const item = h("div", `stamp-item ranking-item${me ? " mine" : ""}`, "", this.list);
       h("div", "ranking-rank", String(i + 1), item);
       const sw = h("span", "ranking-swatch", "", item);
       sw.style.background = e.color;
       const text = h("div", "stamp-text", "", item);
       const inf = v.info.get(e.id);
-      h("div", "stamp-name", `${e.name}${e.id === v.company ? (v.owns ? "（経営）" : "（所属）") : ""}`, text);
+      const name = h("div", "stamp-name", `${e.name}${e.id === v.company ? (v.owns ? "（経営）" : "（所属）") : ""}`, text);
+      if (e.kind !== "player") h("span", `ranking-line line-${e.line}`, LINE_LABELS[e.line], name);
       const prev = before.get(e.id);
       const dArea = prev ? e.area - prev.area : e.area;
       const meta = [
-        e.kind === "player" ? "個人" : `${KIND_LABELS[e.kind]}  方針 ${inf ? POLICY_LABELS[inf.policy] : "—"}${inf?.temper ? `  気質 ${inf.temper}` : ""}  営業所 ${inf?.depots ?? 0}${inf?.price ? `  ${inf.price}` : ""}`,
+        e.kind === "player" ? "個人" : `${KIND_LABELS[e.kind]}  方針 ${inf ? POLICY_LABELS[inf.policy] : "—"}${inf?.focus ? `  得意 ${inf.focus}` : ""}${inf?.temper ? `  気質 ${inf.temper}` : ""}  営業所 ${inf?.depots ?? 0}${inf?.price ? `  ${inf.price}` : ""}`,
         `売上 1 週 ${yen(e.salesWeek)}  1 か月 ${yen(e.salesMonth)}`,
+        ...(e.byLine.long.month > 0 || e.byLine.island.month > 0 ? [`1 か月の内訳  町の配達 ${yen(e.byLine.town.month)}${e.byLine.island.month > 0 ? `  運輸 ${yen(e.byLine.island.month)}` : ""}${e.byLine.long.month > 0 ? `  長距離 ${yen(e.byLine.long.month)}` : ""}`] : []),
         `従業員 ${e.staff} 人  商圏 ${ha(e.area)}（${e.chomes} 丁目、昨日から ${dArea >= 0 ? "+" : "−"}${ha(Math.abs(dArea))}）`,
       ];
       for (const m of meta) h("div", "stamp-meta", m, text);

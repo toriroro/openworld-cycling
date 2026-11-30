@@ -4,7 +4,7 @@
 
 import type { Arena, EconomyState, Territory } from "./economy.ts";
 
-export type NewsKind = "took" | "lost" | "rank" | "top" | "depot" | "depotClose" | "closed" | "opened" | "kind" | "price" | "hire" | "raid" | "invade" | "retreat" | "sold" | "flyer" | "buy";
+export type NewsKind = "took" | "lost" | "rank" | "top" | "depot" | "depotClose" | "closed" | "opened" | "kind" | "price" | "hire" | "raid" | "invade" | "retreat" | "sold" | "flyer" | "buy" | "haul" | "bid";
 
 export interface News {
   /** 締めた日（世界の日の通し番号） */
@@ -45,7 +45,7 @@ export const mineId = (s: EconomyState) => s.player.company ?? "self";
 
 const names = (list: string[]) => (list.length <= LIST_N ? list.join("・") : `${list.slice(0, LIST_N).join("・")}ほか ${list.length - LIST_N} か所`);
 
-/** 順位（売上 1 週）の並び。同じ値は id で並べる（どこで計算しても同じ） */
+/** 順位（売上 1 週。町の配達と長距離の便の運賃を合わせた全体の売上。業態の草案 B-0）の並び。同じ値は id で並べる（どこで計算しても同じ） */
 export function salesOrder(t: Territory): number[] {
   return t.entities.map((_, i) => i).sort((a, b) => t.entities[b].salesWeek - t.entities[a].salesWeek || (t.entities[a].id < t.entities[b].id ? -1 : 1));
 }
