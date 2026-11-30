@@ -1,6 +1,6 @@
 // ホーム画面と操作の説明（App Store の草案 6 章）。文言は操作・状態・事実情報だけ（CLAUDE.md）。
 // ホーム: メインの戦国デリバリーとサブのサイクリングの札を並べ、それぞれ保存の事実（所持金・届けた件数／総距離・チェックポイント）と
-// 始めるボタンを出す。下に設定・操作・アカウント。舞台は、はまなす島だけ（世界の選択は出さない。札幌などは開発のビルドの ?world= だけ）。
+// 始めるボタンを出す。下に設定・操作・アカウント。見出しは戦国デリバリー（舞台の島の名前は出さない）。世界の選択は出さない（札幌などは開発のビルドの ?world= だけ）。
 // 今読み込んでいない遊び方のボタンは onMode で読み込み直してから始める（main.ts の ?start=）。
 
 import type { SaveData } from "../shared/save.ts";
@@ -54,14 +54,18 @@ export class TitleScreen {
     document.body.appendChild(this.root);
     const panel = h("div", "title-panel home-panel", "", this.root);
     const head = h("div", "home-head", "", panel);
-    h("h1", "title-name", world?.label ?? "はまなす島", head);
+    // 前に出すのは配達の遊び方（島の名前は出さない。2026-11-30 のユーザーの指定）。開発用のほかの世界だけ世界の名前を出す
+    const island = !world || world.id === "island";
+    h("h1", "title-name", island ? PLAY_LABELS.delivery : world.label, head);
+    if (island) h("div", "title-place", "配達・経営シミュレーション", head);
     if (world?.delivery && world.id !== "island") h("div", "title-place", world.delivery.text, head);
     const cards = h("div", "home-cards", "", panel);
     const card = (m: PlayMode) => {
       const c = h("section", `home-card home-card-${m}${m === mode ? " current" : ""}`, "", cards);
       const top = h("div", "home-card-top", "", c);
       h("span", "home-card-kind", CARD_TEXT[m].kind, top);
-      h("h2", "home-card-name", PLAY_LABELS[m], top);
+      // 見出しが戦国デリバリーなので、メインの札は中身の名前にする
+      h("h2", "home-card-name", m === "delivery" && island ? "配達と経営" : PLAY_LABELS[m], top);
       h("p", "home-card-desc", CARD_TEXT[m].desc, c);
       return { info: h("div", "title-info", "", c), buttons: h("div", "title-buttons", "", c) };
     };
