@@ -4,6 +4,8 @@
 import "./outfit-panel.css";
 import {
   type BikeOutfit,
+  BODY_NAMES,
+  BODY_TYPES,
   DEFAULT_OUTFIT,
   HAIR_COLORS,
   LENS_COLORS,
@@ -42,6 +44,7 @@ const BIKE_ROWS: Row<keyof BikeOutfit>[] = [
 ];
 
 const RIDER_ROWS: Row<keyof RiderOutfit>[] = [
+  { key: "body", label: "体", choices: BODY_TYPES.map((b) => ({ value: b, label: BODY_NAMES[b] })) },
   { key: "jerseyPattern", label: "ジャージの柄", choices: [{ value: "plain", label: "無地" }, { value: "band", label: "胸の帯" }, { value: "shoulder", label: "肩" }, { value: "stripes", label: "縦じま" }] },
   { key: "jerseyColor", label: "ジャージの色", swatches: PAINT_COLORS },
   { key: "jerseyAccent", label: "ジャージの差し色", swatches: PAINT_COLORS },

@@ -11,8 +11,13 @@ downhill-3D の scripts/build-cyclist.py（MakeHuman / MPFB2 の CC0 人体に�
   通気孔とジャージの柄は描画時に画素ごとに塗る（palette.ts）。
 - 軽量画質用に三角形を減らした版（名前の末尾 _lod1）を同じ GLB に入れる。
 座標: Blender は +X が左、-Y が前、+Z が上（three.js では (x, z, -y)）。
+
+体の種類（2026-11-30、ユーザーの指定「女性や老若男女の配達員」）: 環境変数 CYCLIST_BODY で選ぶ。
+    man（既定。cyclist-v2.glb）・woman・youth・senior・senior-woman（cyclist-v2-<種類>.glb と rig-v2-<種類>.json）
+体は背丈 1.78m にそろえて作り（服の境目・髪・ヘルメットの高さの決め打ちがそのまま合う）、本当の背丈との比を rig の scale に書く。
+描く側は自転車ごと scale 倍する（src/render/cyclist/cyclist.ts）。女性は同じ出どころ（MPFB2 の同じ版）の asian-female-young.target.gz を使う。
 """
-import bpy, bmesh, json, pathlib, gzip, math, hashlib
+import bpy, bmesh, json, pathlib, gzip, math, hashlib, os
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
@@ -21,7 +26,26 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'assets-source/rider/makehuman-v1'
 OUT = ROOT / 'public/assets/rider'
 OUT.mkdir(parents=True, exist_ok=True)
-WORK = ROOT / 'assets-source/rider/cyclist-v2'
+
+# 体の種類【初期値】: 体型の差分（MakeHuman の target と重み）、本当の背丈、形の手直し、髪
+BODIES = {
+    'man': dict(targets=[('asian-male-young.target.gz', 1), ('universal-male-young-averagemuscle-averageweight.target.gz', .65),
+                         ('universal-male-young-maxmuscle-averageweight.target.gz', .35)], height=1.78),
+    # 女性: MakeHuman の女性の差分（asian-female-young。2026-11-30 にユーザーの了承で足した。universal の女性・平均は中身が空）。
+    # 肩を少し狭く。後ろで束ねた髪がヘルメットの下から出る
+    'woman': dict(targets=[('asian-female-young.target.gz', 1)], height=1.62, shoulders=.96, ponytail=True, hair_back=1.60),
+    # 若者: 細身（筋肉の差分を減らす）。低め。襟足の髪が長い
+    'youth': dict(targets=[('asian-male-young.target.gz', 1), ('universal-male-young-averagemuscle-averageweight.target.gz', 1)], height=1.67, slim=.92, hair_back=1.605),
+    # 年配: MakeHuman の年配の男性の差分（asian-male-old。2026-11-30 にユーザーの指定で足した。universal の年配・平均は中身が空）。
+    # 腹が出る、口ひげ
+    'senior': dict(targets=[('asian-male-old.target.gz', 1)], height=1.70, belly=.05, mustache=True),
+    # 年配の女性: MakeHuman の年配の女性の差分（asian-female-old。2026-11-30 にユーザーの指定で足した）。後ろでまとめた髪（お団子）
+    'senior-woman': dict(targets=[('asian-female-old.target.gz', 1)], height=1.56, shoulders=.97, belly=.025, bun=True, hair_back=1.60),
+}
+BODY = os.environ.get('CYCLIST_BODY', 'man')
+SPEC = BODIES[BODY]
+SUFFIX = '' if BODY == 'man' else f'-{BODY}'
+WORK = ROOT / 'assets-source/rider/cyclist-v2' / ('' if BODY == 'man' else BODY)
 WORK.mkdir(parents=True, exist_ok=True)
 
 # palette.ts の SLOT と同じ番号
@@ -43,8 +67,7 @@ for line in (SRC / 'base.obj').read_text().splitlines():
         f = [int(x.split('/')[0]) - 1 for x in p[1:]]
         groups.setdefault(group, set()).update(f)
         if group == 'body': faces.append(f)
-for file, weight in [('asian-male-young.target.gz', 1), ('universal-male-young-averagemuscle-averageweight.target.gz', .65),
-                     ('universal-male-young-maxmuscle-averageweight.target.gz', .35)]:
+for file, weight in SPEC['targets']:
     for line in gzip.open(SRC / file, 'rt'):
         p = line.split()
         if len(p) == 4 and not p[0].startswith('#'):
@@ -53,6 +76,26 @@ for file, weight in [('asian-male-young.target.gz', 1), ('universal-male-young-a
 bottom = min(verts[i].y for i in groups['body']); top = max(verts[i].y for i in groups['body'])
 scale = 1.78 / (top - bottom)
 coords = [Vector((p.x * scale, -p.z * scale, (p.y - bottom) * scale)) for p in verts]
+# 体型の手直し（1.78m にそろえた後。頭 z > 1.55 は変えない）
+def shape(p):
+    x, y, z = p.x, p.y, p.z
+    if 'shoulders' in SPEC:
+        # 胸から上（腕を含む）を横に狭く。首から上へ戻す
+        k = 1 + (SPEC['shoulders'] - 1) * min(1, max(0, (z - 1.15) / .2)) * (1 - min(1, max(0, (z - 1.5) / .06)))
+        x *= k
+    if 'hips' in SPEC:
+        k = 1 + (SPEC['hips'] - 1) * math.exp(-((z - .95) / .13) ** 2)
+        x *= k
+    if 'slim' in SPEC and z < 1.55:
+        x *= SPEC['slim']; y *= 1 - (1 - SPEC['slim']) * .7
+    if 'belly' in SPEC and abs(x) < .2 and y < .05:
+        # 前（-y）へ。へその辺りが最大
+        w = math.exp(-((z - 1.07) / .12) ** 2) * math.exp(-(x / .13) ** 2)
+        y -= SPEC['belly'] * w
+        x *= 1 + .06 * math.exp(-((z - 1.05) / .15) ** 2)
+    return Vector((x, y, z))
+if BODY != 'man':
+    coords = [shape(p) for p in coords]
 used = sorted(groups['body']); remap = {old: i for i, old in enumerate(used)}
 mesh = bpy.data.meshes.new('human_surface')
 mesh.from_pydata([coords[i] for i in used], [], [[remap[i] for i in f] for f in faces]); mesh.update()
@@ -183,7 +226,7 @@ def body_parts(lod):
         yb = p.y - cy  # 正が後ろ
         if abs(p.x) > .062 and -.04 < yb < .04 and p.z < 1.715: return False  # 耳のまわり
         if p.z > 1.745: return True
-        if yb > .045 and p.z > 1.63: return True
+        if yb > .045 and p.z > SPEC.get('hair_back', 1.63): return True
         if yb > -.02 and p.z > 1.69: return True
         return False
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if not is_hair(f.calc_center_median())], context='FACES')
@@ -210,7 +253,16 @@ def body_parts(lod):
         if loc is None: raise ValueError('glasses ray missed')
         return loc.y
     y1 = front_y(.032, 1.668) - .02; y2 = front_y(.068, 1.668) - .013
+    if BODY != 'man':
+        # 目のくぼんだ顔（年配の女性）では、目の高さ 1 点だけで決めるとレンズが眉と頬の内に入って見えない。
+        # レンズの範囲の高さでいちばん前の点から離す（男性は今までのまま）
+        lens_z = [1.645, 1.657, 1.668, 1.68, 1.692]
+        y1 = min(y1, min(front_y(.032, z) for z in lens_z) - .012)
+        y2 = min(y2, min(front_y(.068, z) for z in lens_z) - .008)
     b = (y2 - y1) / (.068 ** 2 - .032 ** 2); a = y1 - b * .032 ** 2
+    if BODY != 'man':
+        # 真ん中は鼻筋より前
+        a = min(a, min(front_y(0, z) for z in lens_z) - .006)
     nx = 16 if lod == 0 else 8; nz = 4 if lod == 0 else 2
     vs = []; fs = []
     for i in range(nx + 1):
@@ -258,6 +310,59 @@ def body_parts(lod):
             # 髪のある高さでは髪の上を通す
             over_hair = lambda p: .0025 + .0075 * max(0.0, min(1.0, (p.z - 1.615) / .03))
             parts.append(ribbon(f'strap_{lod}', pts, .01, .0014, SLOT['STRAP'], over_hair, samples=6 if lod == 0 else 2))
+    # 後ろで束ねた髪（女性）: 頭の後ろ（ヘルメットの縁の下）から下へ、先を細く
+    if SPEC.get('ponytail'):
+        loc, nor, _, _ = body_bvh.ray_cast(Vector((0, cy + .3, 1.645)), Vector((0, -1, 0)))
+        if loc is None: raise ValueError('ponytail ray missed')
+        path = [loc + Vector((0, -.01, 0)), loc + Vector((0, .03, -.03)), loc + Vector((0, .05, -.09)), loc + Vector((0, .055, -.16)), loc + Vector((0, .045, -.21))]
+        radius = [.026, .03, .026, .018, .006]
+        seg = 10 if lod == 0 else 6
+        vs = []; fs = []
+        for i, c in enumerate(path):
+            t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+            u = Vector((1, 0, 0)); w = t.cross(u).normalized()
+            for j in range(seg):
+                ang = 2 * math.pi * j / seg
+                vs.append(c + u * math.cos(ang) * radius[i] * 1.15 + w * math.sin(ang) * radius[i])
+            if i:
+                k = i * seg
+                for j in range(seg): fs.append((k - seg + j, k - seg + (j + 1) % seg, k + (j + 1) % seg, k + j))
+        fs.append(tuple(range(seg - 1, -1, -1)))
+        last = (len(path) - 1) * seg
+        fs.append(tuple(range(last, last + seg)))
+        parts.append(link(f'ponytail_{lod}', vs, fs, SLOT['HAIR']))
+    # 後ろでまとめた髪（年配の女性）: 頭の後ろ（ヘルメットの縁の下）に少し平たい玉
+    if SPEC.get('bun'):
+        loc, _, _, _ = body_bvh.ray_cast(Vector((0, cy + .3, 1.64)), Vector((0, -1, 0)))
+        if loc is None: raise ValueError('bun ray missed')
+        c = loc + Vector((0, .022, -.004))
+        rings, seg = (7, 12) if lod == 0 else (4, 7)
+        vs = [c + Vector((0, 0, .03))]; fs = []
+        for i in range(1, rings):
+            th = math.pi * i / rings
+            for j in range(seg):
+                ph = 2 * math.pi * j / seg
+                vs.append(c + Vector((math.sin(th) * math.cos(ph) * .042, math.sin(th) * math.sin(ph) * .03, math.cos(th) * .03)))
+        vs.append(c + Vector((0, 0, -.03)))
+        for j in range(seg): fs.append((0, 1 + j, 1 + (j + 1) % seg))
+        for i in range(rings - 2):
+            for j in range(seg):
+                a = 1 + i * seg + j; b = 1 + i * seg + (j + 1) % seg
+                fs.append((a, a + seg, b + seg, b))
+        last = len(vs) - 1; base = 1 + (rings - 2) * seg
+        for j in range(seg): fs.append((base + j, last, base + (j + 1) % seg))
+        parts.append(link(f'bun_{lod}', vs, fs, SLOT['HAIR']))
+    # 口ひげ（年配）: 鼻の下に沿う帯
+    if SPEC.get('mustache'):
+        # 鼻の先（顔の真ん中でいちばん前の点）の少し下。年配の差分で鼻と口の高さが下がるので決め打ちにしない
+        nose = min((v.co for v in mesh.vertices if abs(v.co.x) < .006 and 1.55 < v.co.z < 1.72), key=lambda p: p.y)
+        hits = []
+        for x in [-.026, -.013, 0, .013, .026]:
+            z = nose.z - .011 - 8 * x * x
+            loc, _, _, _ = body_bvh.ray_cast(Vector((x, cy - .3, z)), Vector((0, 1, 0)))
+            if loc is None: raise ValueError('mustache ray missed')
+            hits.append(loc)
+        parts.append(ribbon(f'mustache_{lod}', hits, .012, .004, SLOT['HAIR'], .0015, samples=3 if lod == 0 else 1))
     for o in parts[1:]: rigid(o, 'head')  # 髪以外は頭に固定
     return parts
 
@@ -463,17 +568,18 @@ tri = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
 counts = {o.name: tri(o) for o in bpy.data.objects if o.type == 'MESH'}
 report = {
     'source': 'MakeHuman / MPFB2 CC0 core data', 'commit': (SRC / 'commit.txt').read_text().strip(), 'height': 1.78,
+    'body': BODY, 'scale': round(SPEC['height'] / 1.78, 4),
     'bodyVertices': len(used), 'build': 'scripts/build-cyclist.py (openworld-cycling)', 'triangles': counts,
     'helmetCenter': [HEAD_C.x, HEAD_C.z, -HEAD_C.y],
     'bones': {n: {'head': list(b.head_local), 'tail': list(b.tail_local), 'length': b.length, 'parent': b.parent.name if b.parent else None} for n, b in arm.bones.items()},
 }
 (WORK / 'rig-report.json').write_text(json.dumps(report, indent=2))
-(OUT / 'rig-v2.json').write_text(json.dumps(report))
+(OUT / f'rig-v2{SUFFIX}.json').write_text(json.dumps(report))
 bpy.ops.wm.save_as_mainfile(filepath=str(WORK / 'cyclist.blend'))
-bpy.ops.export_scene.gltf(filepath=str(OUT / 'cyclist-v2.glb'), export_format='GLB', export_animations=False, export_cameras=False,
+bpy.ops.export_scene.gltf(filepath=str(OUT / f'cyclist-v2{SUFFIX}.glb'), export_format='GLB', export_animations=False, export_cameras=False,
                           export_lights=False, export_texcoords=True, export_normals=True, export_morph=False)
 manifest = []
 for p in sorted(SRC.iterdir()):
     if p.is_file(): manifest.append({'file': p.name, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'bytes': p.stat().st_size})
 (WORK / 'source-manifest.json').write_text(json.dumps(manifest, indent=2))
-print('BUILD ' + json.dumps({'glbBytes': (OUT / 'cyclist-v2.glb').stat().st_size, 'triangles': counts, 'bones': len(arm.bones)}))
+print('BUILD ' + json.dumps({'body': BODY, 'glbBytes': (OUT / f'cyclist-v2{SUFFIX}.glb').stat().st_size, 'triangles': counts, 'bones': len(arm.bones)}))

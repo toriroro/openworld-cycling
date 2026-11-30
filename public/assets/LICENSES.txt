@@ -27,7 +27,9 @@ https://github.com/makehumancommunity/mpfb2
 Pinned commit: d0a32e57a7f915cb2f2b95410e2117648c7bbb7e
 Files used: base.obj, rig.game_engine.json, weights.game_engine.json,
 asian-male-young.target.gz, universal-male-young-averagemuscle-averageweight.target.gz,
-universal-male-young-maxmuscle-averageweight.target.gz.
+universal-male-young-maxmuscle-averageweight.target.gz,
+asian-female-young.target.gz, asian-male-old.target.gz and asian-female-old.target.gz (added 2026-11-30
+for the female, senior and senior female courier bodies, same pinned commit).
 Original license: assets-source/rider/makehuman-v1/LICENSE.ASSETS.md
 Modifications: 1.78m body, athlete proportions, clothing material boundaries,
 fitted rear pockets, helmet, glasses, straps, shoes, first-person arms and GLB export.

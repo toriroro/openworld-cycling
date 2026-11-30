@@ -11,6 +11,8 @@ playwright-report/
 # Blender の作業ファイル（scripts/build-cyclist.py で作り直せる）
 assets-source/rider/cyclist-v2/*.blend
 assets-source/rider/cyclist-v2/*.blend1
+assets-source/rider/cyclist-v2/*/*.blend
+assets-source/rider/cyclist-v2/*/*.blend1
 
 # 北海道の元データ（大きいので入れない。取得の記録 manifest.json だけ入れる。北海道の草案 4 章）
 assets-source/hokkaido/**/*.png
