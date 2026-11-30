@@ -43,6 +43,12 @@ export interface SaveSettings {
   camera: string;
   volume: number;
   muted: boolean;
+  /** 系統ごとの音量 0〜1（App Store の草案 3.4。BGM・効果音・環境音） */
+  bgm: number;
+  sfx: number;
+  env: number;
+  /** ボタンを押した時の音 */
+  clicks: boolean;
   /** 眺める乗り方でフレームレートを 30 に抑える */
   fps30: boolean;
   /** 眺める乗り方の進路: 道なり / 未走行の道を優先 */
@@ -198,6 +204,10 @@ export const DEFAULT_SETTINGS: SaveSettings = {
   camera: "chase",
   volume: 0.3,
   muted: false,
+  bgm: 0.6,
+  sfx: 1,
+  env: 1,
+  clicks: true,
   fps30: true,
   watchRoute: "unridden",
   bodyMass: 75,
@@ -229,6 +239,10 @@ export function sanitizeSettings(value: unknown): SaveSettings {
     camera: str(s.camera, d.camera, 20),
     volume: num(s.volume, d.volume, 0, 1),
     muted: typeof s.muted === "boolean" ? s.muted : d.muted,
+    bgm: num(s.bgm, d.bgm, 0, 1),
+    sfx: num(s.sfx, d.sfx, 0, 1),
+    env: num(s.env, d.env, 0, 1),
+    clicks: typeof s.clicks === "boolean" ? s.clicks : d.clicks,
     fps30: typeof s.fps30 === "boolean" ? s.fps30 : d.fps30,
     watchRoute: s.watchRoute === "follow" || s.watchRoute === "unridden" ? s.watchRoute : d.watchRoute,
     bodyMass: num(s.bodyMass, d.bodyMass, BODY_MASS.min, BODY_MASS.max),

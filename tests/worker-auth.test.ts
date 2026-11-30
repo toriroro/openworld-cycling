@@ -201,4 +201,16 @@ describe("ログイン", () => {
     const res = await handle(get('/"><script>alert(1)</script>', { Accept: "text/html" }), makeEnv(), NOW);
     expect(await res.text()).not.toContain("<script>");
   });
+
+  it("サポート・プライバシーの頁（/legal/）だけは門の外。ほかの道に抜けない", async () => {
+    const env = makeEnv();
+    expect((await handle(get("/legal/support", { Accept: "text/html" }), env, NOW)).status).toBe(200);
+    expect((await handle(get("/legal/legal.css"), env, NOW)).status).toBe(200);
+    for (const p of ["/legal/../index.html", "/legal/%2e%2e/index.html", "/legalx/support", "/legal"]) {
+      expect((await handle(get(p), env, NOW)).status).toBe(401);
+    }
+    const post = await handle(new Request(ORIGIN + "/legal/support", { method: "POST" }), env, NOW);
+    expect(post.status).toBe(401);
+    expect(env.served).toEqual(["/legal/support", "/legal/legal.css"]);
+  });
 });

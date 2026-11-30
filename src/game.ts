@@ -3,6 +3,7 @@
 // 保存（モック仕様 7.3）: 現在地・総距離・獲得標高・走行時間・走った区間・スタンプ・設定・装いを platform の保存に残し、起動時は続きから始める。
 
 import { SoundSystem } from "./audio/sound.ts";
+import type { MusicState } from "./audio/music.ts";
 import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
 import { FIXED_WEATHER, type Weather, type WeatherKind, WEATHER_LABELS, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
@@ -241,6 +242,8 @@ export class Game {
   /** サイクリングのチェックポイント（名所のそばを通る。App Store の草案 6.3）を調べた時刻 */
   private checkpointAt = 0;
   private muteSel: HTMLSelectElement;
+  /** 系統ごとの音量とボタンの音（App Store の草案 3.4） */
+  private soundSels: { bgm: HTMLSelectElement; sfx: HTMLSelectElement; env: HTMLSelectElement; clicks: HTMLSelectElement } | null = null;
   private stampBook = new StampBook();
   private fpsSel: HTMLSelectElement;
   /** トレーナー・心拍計（トレーナー連携の草案）。時刻は実時間（機器の通知と同じ） */
@@ -324,6 +327,8 @@ export class Game {
     return c ? c.cash : this.wallet;
   }
   set money(v: number) {
+    // 払った時の音（店・自販機・買い物。受け取るお金は届けた音に入れてある）
+    if (this.loaded && v < this.money - 0.5) this.sound.play("coin");
     const c = this.market ? ownCompany(this.market.state) : null;
     if (c) c.cash = Math.round(v);
     else this.wallet = v;
@@ -493,6 +498,7 @@ export class Game {
       },
     );
     this.sound.setVolume(this.settings.volume, this.settings.muted);
+    this.addSoundSettings();
     this.trafficSel = this.hud.addSelect(
       "交通量",
       [
@@ -770,6 +776,69 @@ export class Game {
   }
 
   /** 設定を変える（画面から、または保存データから） */
+  /** BGM の場面（App Store の草案 3.4。music.ts の表） */
+  private musicState(): MusicState {
+    const env = this.view.env;
+    const night = env.daylight < 0.35;
+    const dim = env.cloud > 0.75 || env.mist > 0.4;
+    if (this.title.visible) return { scene: "home", urgent: false, night, dim };
+    if (this.paused || this.stop || this.settingsPanel.isOpen || document.hidden) return { scene: "quiet", urgent: false, night, dim };
+    if (this.mode === "cycling" || !this.appOn) return { scene: "cycling", urgent: false, night, dim };
+    const d = this.delivery;
+    if (!d) return { scene: "wait", urgent: false, night, dim };
+    if (d.phase === "pickup") return { scene: "pickup", urgent: false, night, dim };
+    const left = this.ride ? d.remaining(this.ride.time) : d.order.limit;
+    return { scene: "carry", urgent: left < Math.min(120, d.order.limit * 0.25), night, dim };
+  }
+
+  /** 設定に BGM・効果音・環境音の音量とボタンの音を足す（App Store の草案 3.4） */
+  private addSoundSettings() {
+    const levels: [string, string][] = [
+      ["1", "100%"],
+      ["0.6", "60%"],
+      ["0.3", "30%"],
+      ["0", "切"],
+    ];
+    const bus = (label: string, key: "bgm" | "sfx" | "env") =>
+      this.hud.addSelect(label, levels, String(this.settings[key]), (v) => {
+        this.settings[key] = Number(v);
+        this.sound.setBuses(this.settings);
+        void this.save();
+      });
+    this.soundSels = {
+      bgm: bus("BGM", "bgm"),
+      sfx: bus("効果音", "sfx"),
+      env: bus("環境音", "env"),
+      clicks: this.hud.addSelect(
+        "ボタンの音",
+        [
+          ["on", "入"],
+          ["off", "切"],
+        ],
+        this.settings.clicks ? "on" : "off",
+        (v) => {
+          this.settings.clicks = v === "on";
+          this.sound.clicks = this.settings.clicks;
+          void this.save();
+        },
+      ),
+    };
+    this.syncSoundSettings();
+  }
+
+  private syncSoundSettings() {
+    const s = this.settings;
+    this.sound.setBuses(s);
+    this.sound.clicks = s.clicks;
+    if (!this.soundSels) return;
+    // 選べる段階にない値は近い段階にそろえる
+    for (const k of ["bgm", "sfx", "env"] as const) {
+      const near = [1, 0.6, 0.3, 0].reduce((a, b) => (Math.abs(b - s[k]) < Math.abs(a - s[k]) ? b : a));
+      this.soundSels[k].value = String(near);
+    }
+    this.soundSels.clicks.value = s.clicks ? "on" : "off";
+  }
+
   private applySettings(s: Partial<Settings>, fromUser: boolean) {
     const view = this.view;
     if (s.power !== undefined) {
@@ -832,6 +901,7 @@ export class Game {
     }
     this.sound.setVolume(this.settings.volume, d.settings.muted);
     this.muteSel.value = d.settings.muted ? "on" : "off";
+    this.syncSoundSettings();
     this.fpsSel.value = d.settings.fps30 ? "30" : "free";
     this.trafficSel.value = d.settings.traffic;
     if (this.othersSel && this.riderLink) {
@@ -2354,6 +2424,7 @@ export class Game {
     this.deliveries.push(d);
     // 受注のカットイン（配達の草案 28 章）
     const o = this.offer;
+    this.sound.play("order");
     this.hud.cutIn("受注！", `${o.pickedAtStart ? "その場で受け取り" : o.pickup.name} → ${o.dropoff.name}　${o.reward.toLocaleString("ja-JP")} 円${extra > 0 ? `　期限 +${Math.round(extra / 60)} 分` : ""}`);
     this.offer = null;
     this.deliveryPanel.hide();
@@ -2476,6 +2547,7 @@ export class Game {
         }
         this.deliveryNote = { text: "受け取った", until: performance.now() + 4000 };
         this.hud.flash("受け取った", "ok");
+        this.sound.play("pickup");
         if (d === this.delivery) this.guideTo(d.target);
         continue;
       }
@@ -2585,6 +2657,7 @@ export class Game {
         const rz = p.z - v.z;
         this.traffic.collide(v, -rx * v.dz + rz * v.dx > 0 ? -1 : 1);
         this.hud.flash(v.type === "courier" ? "配達員に当たった" : "車に当たった", "hit");
+        this.sound.play("hit");
         continue;
       }
       // 車の中心から自転車への向きを、自転車の右（-dz, dx）に映して、ずれる向きを決める
@@ -2605,6 +2678,7 @@ export class Game {
       const sz = p.dx * side;
       this.traffic.collide(v, sx * -v.dz + sz * v.dx > 0 ? -1 : 1);
       const who = v.type === "courier" ? "配達員" : "車";
+      this.sound.play("hit");
       if (this.mode === "delivery") {
         this.stamina.hit(CAR_HIT);
         this.hud.flash(`${who}に当たった　体力 −${Math.round(CAR_HIT * 100)}%`, "hit");
@@ -2858,6 +2932,7 @@ export class Game {
     this.areas.add(a.id);
     this.openPts = null;
     this.money += AREA_BONUS;
+    this.sound.play("stage");
     this.hud.cutIn(a.name, `この地区の注文が来る。手当 ${AREA_BONUS.toLocaleString("ja-JP")} 円`);
     void this.save();
   }
@@ -3031,7 +3106,10 @@ export class Game {
     const fresh = newlyDone(this.careerSeen, steps);
     for (const s of fresh) this.careerSeen.add(s.id);
     const s = fresh[fresh.length - 1];
-    if (s) this.hud.cutIn(s.title, s.unlocks);
+    if (s) {
+      this.sound.play("stage");
+      this.hud.cutIn(s.title, s.unlocks);
+    }
   }
 
   /** マイページの中身（配達の草案 32 章） */
@@ -3608,6 +3686,7 @@ export class Game {
     if (!r.late) ds.onTime++;
     // 実績の記録（島の草案 6 章）
     if (isFast(r.elapsed, r.order.limit)) this.record.fast++;
+    this.sound.play(r.late ? "deliver-late" : isFast(r.elapsed, r.order.limit) ? "deliver-fast" : "deliver");
     if (isPerfectDay(ds) && this.record.perfectDay !== ds.day) {
       this.record.perfectDays++;
       this.record.perfectDay = ds.day;
@@ -3821,6 +3900,8 @@ export class Game {
       this.stamps.push({ poi: id, name: lm.name, date: new Date().toLocaleDateString("sv-SE"), visits: 0, x: p.x, z: p.z, elevation: p.y, road: ride.pos.road, s: ride.pos.s });
       this.stampSet.add(id);
       const done = this.stamps.filter((x) => isLandmarkStamp(x.poi)).length;
+
+      this.sound.play("checkpoint");
       this.hud.cutIn("チェックポイント", `${lm.name}  ${done} / ${list.length}${done === list.length ? "  すべて" : ""}`);
       if (this.goalLandmark === lm) {
         this.goalLandmark = null;
@@ -4032,6 +4113,7 @@ export class Game {
     }
     // 眺めている間の立ち寄り（冒険の距離が尽きて止まった所など）は、20 秒見せてから出発する（冒険の草案 4.1）
     if (this.watching && this.stop && !this.paused && t - this.stop.t0 > WATCH_STOP_MS) this.depart();
+    this.sound.setMusic(this.musicState());
     this.sound.update({
       speed: this.ride?.speed ?? 0,
       surface: this.ride?.road?.surface ?? "paved",

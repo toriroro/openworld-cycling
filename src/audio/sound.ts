@@ -5,8 +5,23 @@
 // - 出口は 1 つ（主音量・消音）。音の系統ごとにバスを持ち、後から BGM の系統を足せるようにする
 // - 最初の操作で再生を始める（ブラウザの自動再生の制限）
 // - 2026-11-14: 近くを通る車の音（低めの雑音の大きさと高さを、近さと速さで変える）
+// - 2026-11-30: BGM（music.ts）と効果音（受注・受け取り・届けた・お金・段・チェックポイント・衝突・ボタン。App Store の草案 3.3・3.4）。
+//   系統（BGM・効果音・環境音）ごとに音量を持つ（設定で別々に変える）
+
+import { Music, type MusicState } from "./music.ts";
 
 export type Surface = "paved" | "gravel";
+
+export type SoundName = "yose" | "order" | "pickup" | "deliver" | "deliver-fast" | "deliver-late" | "coin" | "stage" | "checkpoint" | "hit" | "tap" | "theme";
+
+/** 系統ごとの音量（0〜1） */
+export interface BusVolumes {
+  bgm: number;
+  sfx: number;
+  env: number;
+}
+
+const midiHz = (m: number) => 440 * 2 ** ((m - 69) / 12);
 
 export interface SoundState {
   /** 速さ (m/s) */
@@ -49,7 +64,7 @@ export class SoundSystem {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private analyser: AnalyserNode | null = null;
-  /** 系統ごとの出口（今は環境音だけ。BGM はここに足す） */
+  /** 系統ごとの出口（env・sfx・bgm） */
   private buses = new Map<string, GainNode>();
   private wind: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private paved: { gain: GainNode; filter: BiquadFilterNode } | null = null;
@@ -62,6 +77,11 @@ export class SoundSystem {
   readonly played: string[] = [];
   private volume = 0.3;
   private muted = false;
+  private busVol: BusVolumes = { bgm: 0.6, sfx: 1, env: 1 };
+  /** ボタンの音（設定で消せる） */
+  clicks = true;
+  private music: Music | null = null;
+  private musicState: MusicState = { scene: "home", urgent: false, night: false, dim: false };
   /** 使えない環境（AudioContext がない・作れない） */
   failed = false;
 
@@ -70,16 +90,26 @@ export class SoundSystem {
     const kick = () => this.start();
     addEventListener("pointerdown", kick, { passive: true });
     addEventListener("keydown", kick);
+    // ボタンを押した時の小さい音（画面のどのボタンでも。設定で消せる）
+    addEventListener(
+      "pointerdown",
+      (e) => {
+        const el = e.target as Element | null;
+        if (this.clicks && el?.closest?.("button, select, summary, .btn")) this.play("tap");
+      },
+      { passive: true, capture: true },
+    );
   }
 
-  /** 再生を始める（2 回目以降は止まっていれば再開するだけ） */
-  start() {
-    if (this.failed) return;
+  /** 再生を始める（2 回目以降は止まっていれば再開するだけ）。鳴らせる状態になったら解決する */
+  start(): Promise<void> {
+    if (this.failed) return Promise.resolve();
     try {
       if (!this.ctx) this.build();
-      void this.ctx!.resume().catch(() => undefined);
+      return this.ctx!.resume().catch(() => undefined);
     } catch {
       this.failed = true;
+      return Promise.resolve();
     }
   }
 
@@ -99,6 +129,15 @@ export class SoundSystem {
     const sfx = ctx.createGain();
     sfx.connect(this.master);
     this.buses.set("sfx", sfx);
+    // BGM（music.ts）。ほかの系統より小さめに混ぜる
+    const bgm = ctx.createGain();
+    bgm.connect(this.master);
+    this.buses.set("bgm", bgm);
+    this.music = new Music(ctx);
+    this.music.out.connect(bgm);
+    this.music.set(this.musicState);
+    this.music.start();
+    this.applyBuses();
     this.burst = noiseBuffer(ctx, 0.4, 0.3, 1.5);
     const loop =(buf: AudioBuffer, type: BiquadFilterType, freq: number, q = 0.7) => {
       const src = ctx.createBufferSource();
@@ -127,6 +166,26 @@ export class SoundSystem {
     this.volume = Math.max(0, Math.min(1, volume));
     this.muted = muted;
     this.applyVolume();
+  }
+
+  /** 系統ごとの音量（BGM・効果音・環境音） */
+  setBuses(v: BusVolumes) {
+    this.busVol = { bgm: clamp01(v.bgm), sfx: clamp01(v.sfx), env: clamp01(v.env) };
+    this.applyBuses();
+  }
+
+  private applyBuses() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this.buses.get("bgm")?.gain.setTargetAtTime(this.busVol.bgm * 0.55, t, 0.05);
+    this.buses.get("sfx")?.gain.setTargetAtTime(this.busVol.sfx, t, 0.05);
+    this.buses.get("env")?.gain.setTargetAtTime(this.busVol.env, t, 0.05);
+  }
+
+  /** BGM の場面（毎フレーム呼んでよい。変わった時だけ効く） */
+  setMusic(s: MusicState) {
+    this.musicState = s;
+    this.music?.set(s);
   }
 
   private applyVolume() {
@@ -162,12 +221,13 @@ export class SoundSystem {
    * 効果音を 1 回鳴らす（配達の草案 39 章）。
    * yose: 「横」が当たった。低く短いぶつかる音（下がっていく低音と、こもった雑音）と、少し遅れてブレーキのきしみ
    */
-  play(name: "yose") {
+  play(name: SoundName) {
     const ctx = this.ctx;
     const bus = this.buses.get("sfx");
     if (!ctx || !bus || !this.burst || ctx.state !== "running") return;
     const t0 = ctx.currentTime + 0.005;
-    if (name === "yose") {
+    if (name !== "yose") this.chime(name, t0, bus);
+    else {
       // ぶつかる低音: 150Hz → 55Hz を 0.14 秒
       const osc = ctx.createOscillator();
       osc.type = "sine";
@@ -212,12 +272,132 @@ export class SoundSystem {
     if (this.played.length > 8) this.played.shift();
   }
 
+  /** 鐘の音（基音に少し高い倍音を重ねる） */
+  private bell(midi: number, t: number, peak: number, len: number, bus: AudioNode, type: OscillatorType = "sine") {
+    const ctx = this.ctx!;
+    for (const [mul, k] of [
+      [1, 1],
+      [2.01, 0.35],
+      [3.02, 0.12],
+    ] as const) {
+      const o = ctx.createOscillator();
+      o.type = type;
+      o.frequency.value = midiHz(midi) * mul;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak * k, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len / mul);
+      o.connect(g).connect(bus);
+      o.start(t);
+      o.stop(t + len + 0.05);
+    }
+  }
+
+  private thump(t: number, from: number, to: number, peak: number, bus: AudioNode) {
+    const ctx = this.ctx!;
+    const o = ctx.createOscillator();
+    o.type = "sine";
+    o.frequency.setValueAtTime(from, t);
+    o.frequency.exponentialRampToValueAtTime(to, t + 0.14);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+    o.connect(g).connect(bus);
+    o.start(t);
+    o.stop(t + 0.22);
+  }
+
+  private noiseHit(t: number, freq: number, peak: number, len: number, bus: AudioNode) {
+    const ctx = this.ctx!;
+    const n = ctx.createBufferSource();
+    n.buffer = this.burst;
+    const f = ctx.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.value = freq;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(peak, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    n.connect(f).connect(g).connect(bus);
+    n.start(t);
+    n.stop(t + len + 0.02);
+  }
+
+  /** yose 以外の効果音。音は BGM と同じ調（ニ長調）に合わせる */
+  private chime(name: Exclude<SoundName, "yose">, t: number, bus: AudioNode) {
+    switch (name) {
+      case "tap":
+        this.bell(93, t, 0.035, 0.05, bus);
+        break;
+      case "order":
+        // 受注: 上がる 2 音
+        this.bell(81, t, 0.16, 0.5, bus);
+        this.bell(86, t + 0.09, 0.16, 0.7, bus);
+        break;
+      case "pickup":
+        // 受け取った: 軽く置く音と 1 音
+        this.noiseHit(t, 600, 0.12, 0.06, bus);
+        this.bell(78, t + 0.02, 0.15, 0.45, bus);
+        break;
+      case "deliver":
+      case "deliver-fast":
+        // 届けた: 和音を上がる。早い時は 1 音高くまで
+        [74, 78, 81, 86, ...(name === "deliver-fast" ? [90] : [])].forEach((m, i) => this.bell(m, t + i * 0.07, 0.13, 0.9, bus));
+        this.coins(t + 0.3, name === "deliver-fast" ? 5 : 3, bus);
+        break;
+      case "deliver-late":
+        // 遅れて届けた: 下がる 3 音（小さめ）
+        [74, 71, 69].forEach((m, i) => this.bell(m, t + i * 0.11, 0.1, 0.7, bus));
+        this.coins(t + 0.36, 2, bus);
+        break;
+      case "coin":
+        // 支払い（店・自販機・買い物）
+        this.coins(t, 2, bus);
+        break;
+      case "stage":
+        // 段が済んだ・地区が開いた: 短いファンファーレ
+        [74, 78, 81].forEach((m, i) => this.bell(m, t + i * 0.1, 0.12, 0.5, bus, "triangle"));
+        for (const m of [74, 78, 81, 86]) this.bell(m, t + 0.32, 0.08, 1.4, bus, "triangle");
+        break;
+      case "checkpoint":
+        // チェックポイント: 鐘 2 つ
+        this.bell(81, t, 0.17, 1.2, bus);
+        this.bell(88, t + 0.16, 0.13, 1.4, bus);
+        break;
+      case "hit":
+        // 車との衝突: ぶつかる低い音と、こもった雑音
+        this.thump(t, 140, 50, 0.55, bus);
+        this.noiseHit(t, 1100, 0.4, 0.12, bus);
+        break;
+      case "theme":
+        // 題の画面: 短い主題（BGM の旋律の頭）
+        [74, 76, 78, 81].forEach((m, i) => this.bell(m, t + i * 0.12, 0.12, 0.6, bus, "triangle"));
+        for (const m of [62, 66, 69, 74]) this.bell(m, t + 0.5, 0.06, 2.0, bus, "triangle");
+        break;
+    }
+  }
+
+  /** お金の音（高い短い音を数回） */
+  private coins(t: number, n: number, bus: AudioNode) {
+    for (let i = 0; i < n; i++) this.bell(i % 2 ? 95 : 100, t + i * 0.06, 0.06, 0.12, bus, "square");
+  }
+
   /** 確認用: 鳴っている音の大きさ（RMS）と状態 */
   stats() {
     if (!this.analyser || !this.ctx) return { state: this.failed ? "failed" : "uninitialized", rms: 0, volume: this.volume, muted: this.muted };
     this.analyser.getFloatTimeDomainData(this.wave);
     let sum = 0;
     for (const x of this.wave) sum += x * x;
-    return { state: this.ctx.state, rms: Math.sqrt(sum / this.wave.length), volume: this.volume, muted: this.muted };
+    return {
+      state: this.ctx.state,
+      rms: Math.sqrt(sum / this.wave.length),
+      volume: this.volume,
+      muted: this.muted,
+      buses: { ...this.busVol },
+      music: this.music ? { scene: this.music.scene, notes: { ...this.music.notes } } : null,
+      played: this.played.slice(),
+    };
   }
 }
+
+const clamp01 = (v: number) => Math.max(0, Math.min(1, Number.isFinite(v) ? v : 0));

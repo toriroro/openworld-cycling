@@ -18,6 +18,11 @@ import { WORLD_SEED } from "./shared/world/constants.ts";
 import { RoadClient } from "./workers/road-client.ts";
 import { generatedWorld, hokkaidoWorld, islandWorld, PLAY_KEY, type PlayMode, type WorldChoice } from "./world-choice.ts";
 import { TITLE_CHOICES, type TitleChoice } from "./ui/title.ts";
+import { LicensePanel } from "./ui/license-panel.ts";
+import { Opening } from "./ui/opening.ts";
+
+/** アプリの版（package.json の version と合わせる） */
+const APP_VERSION = "0.1.0";
 
 const q = new URLSearchParams(location.search);
 const devTools = import.meta.env.DEV || q.get("dev") === "1" || navigator.webdriver;
@@ -28,6 +33,11 @@ if (startChoice) {
   u.searchParams.delete("start");
   history.replaceState(null, "", u.toString());
 }
+// オープニング（題の画面）: ホームを出す起動の時だけ、読み込みの前から出す。遊び方を選び直した後（?start=）は出さない
+const opening =
+  (q.get("title") === "1" || !navigator.webdriver) && q.get("notitle") !== "1" && !q.has("x") && !q.has("z") && q.get("fresh") !== "1" && !startChoice && q.get("mode") !== "m2"
+    ? new Opening(APP_VERSION)
+    : null;
 const num = (k: string, d: number) => (q.has(k) ? Number(q.get(k)) : d);
 const seed = num("seed", WORLD_SEED);
 
@@ -126,6 +136,19 @@ if (q.get("mode") === "m2" && devTools) {
   game.settingsPanel.addButton("アカウント", () => accountPanel.open());
   if (account.syncState() === "remote" || account.syncState() === "conflict") accountPanel.open();
   game.title.onMode = (m, c) => void switchPlay(m, c);
+  // ライセンス・サポート・プライバシー（App Store の草案 4.3・5 章）。頁はサイトのパスワードの門の外（worker/auth.ts）
+  const licenses = new LicensePanel();
+  game.settingsPanel.addButton("ライセンス", () => licenses.open());
+  const site = platform.apiBase || location.origin;
+  game.settingsPanel.addButton("サポート", () => platform.openExternal(`${site}/legal/support`));
+  game.settingsPanel.addButton("プライバシー", () => platform.openExternal(`${site}/legal/privacy`));
+  if (opening) {
+    opening.onStart = () => void game.sound.start().then(() => game.sound.play("theme"));
+    void game.ready.then(
+      () => opening.setReady(),
+      () => opening.setReady(),
+    );
+  }
   if (q.get("perf") === "1") startPerfOverlay(view, game);
   // 検証用: ?time= と ?weather=clear|cloudy|fog で時刻・天候を決める（保存しない）
   if (q.has("time") || skyWeather) {

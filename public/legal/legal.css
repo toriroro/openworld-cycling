@@ -1,0 +1,106 @@
+/* サポート・プライバシーの頁（公開。サイトのパスワードの門の外）。外部のフォント・スクリプトは使わない */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f5;
+  --ink: #1d2328;
+  --sub: #55616b;
+  --line: #d9dee2;
+  --accent: #b83a63;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11171c;
+    --ink: #eef1f2;
+    --sub: #a5b1ba;
+    --line: #2b353d;
+    --accent: #f08aac;
+  }
+}
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  line-height: 1.75;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+header svg {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+header .name {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+header .modes {
+  font-size: 13px;
+  color: var(--sub);
+}
+nav {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+nav a {
+  margin-right: 14px;
+}
+a {
+  color: var(--accent);
+}
+h1 {
+  font-size: 22px;
+  margin: 28px 0 8px;
+}
+h2 {
+  font-size: 17px;
+  margin: 28px 0 6px;
+}
+p,
+li {
+  font-size: 15px;
+}
+ul {
+  padding-left: 1.3em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 6px;
+}
+th {
+  width: 32%;
+  font-weight: 700;
+}
+.note {
+  color: var(--sub);
+  font-size: 13px;
+}
+.contact {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+footer {
+  margin-top: 40px;
+  font-size: 12px;
+  color: var(--sub);
+}

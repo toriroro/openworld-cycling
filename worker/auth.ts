@@ -206,6 +206,8 @@ export async function handle(request: Request, env: Env, nowMs: number): Promise
   // API は門の外（アプリから使う。島でほかの人と走る草案 R5）。アカウントと回数の上限で守る。
   // 静的ファイル（ゲームの中身）は今までどおり門の内側
   if (url.pathname.startsWith("/api/")) return serveApi(request, env, nowMs);
+  // サポート・プライバシーの頁（public/legal/）も門の外。App Store の審査と遊ぶ人が開く（App Store の草案 5 章）
+  if (url.pathname.startsWith("/legal/") && (request.method === "GET" || request.method === "HEAD")) return env.ASSETS.fetch(request);
 
   const s = readSecrets(env);
   if (!s) return page(messagePage("パスワードが設定されていないため、開けません"), 503);
