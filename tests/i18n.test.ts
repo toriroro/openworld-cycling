@@ -40,3 +40,19 @@ describe("画面の言葉（英語の名前の草案 7 章）", () => {
     for (const w of Object.values(WEATHER_LABELS)) expect(UI_EN[w], w).toBeTruthy();
   });
 });
+
+describe("画面ごとの英語の表", () => {
+  it("同じ日本語に違う英語が付いていない（後から読む表が黙って上書きしないように）", async () => {
+    const parts = [
+      (await import("../src/shared/i18n-en/delivery.ts")).EN_DELIVERY,
+      (await import("../src/shared/i18n-en/business.ts")).EN_BUSINESS,
+      (await import("../src/shared/i18n-en/people.ts")).EN_PEOPLE,
+      (await import("../src/shared/i18n-en/cycling.ts")).EN_CYCLING,
+    ];
+    // 表どうし・共通の表（UI_EN が最後に読む）と食い違う訳が無い。同じ訳が二つにあるのは構わない
+    const clash = parts.flatMap((p) => Object.entries(p).filter(([k, v]) => UI_EN[k] !== v).map(([k, v]) => `${k}: ${v} / ${UI_EN[k]}`));
+    expect(clash).toEqual([]);
+    const JA2 = /[\u3040-\u30ff\u3400-\u9fff]/;
+    for (const p of parts) expect(Object.values(p).filter((v) => JA2.test(v))).toEqual([]);
+  });
+});

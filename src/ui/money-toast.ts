@@ -2,7 +2,8 @@
 // 画面の上寄りに「−600 円」と、所持金（経営している間は業者の資金）が前の額から減っていくのを 2 秒ほど出す。
 // 続けて払った時は 1 つにまとめ、払った額を足していく。押せない（下の札の操作を邪魔しない）。
 
-import { countUp, yen } from "./count-up.ts";
+import { countUp } from "./count-up.ts";
+import { tr, yen } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -47,7 +48,7 @@ export class MoneyToast {
     this.sum = merging ? this.sum + amount : amount;
     this.target = now;
     this.amount.textContent = `−${yen(Math.round(this.sum))}`;
-    this.label.textContent = label;
+    this.label.textContent = tr(label);
     this.root.classList.remove("hidden");
     // 出る動きをやり直す
     this.root.classList.remove("pop");

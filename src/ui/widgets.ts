@@ -1,18 +1,25 @@
 // 画面の部品（配達の草案 32 章）: 数字の札（KPI）・棒（メーター）・小さな札（チップ）・日ごとの棒グラフ・見出しの欄。
 // マイページ・経営の画面・配達アプリの画面で使う。文言は呼ぶ側が決める（操作・状態・事実情報だけ）。
+// 字は el で tr を通す（決まった文言は英語の表で引く。英語の時に英語を渡されても、そのまま出る）。
+
+import { L, tr, yen as yenText } from "../shared/i18n.ts";
 
 export const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
 
 export type Tone = "plain" | "good" | "bad" | "warn" | "accent";
 
-export const yen = (n: number) => `${Math.round(n).toLocaleString("ja-JP")} 円`;
-export const signedYen = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(Math.round(n)).toLocaleString("ja-JP")} 円`;
+export const yen = (n: number) => yenText(Math.round(n));
+export const signedYen = (n: number) => {
+  const s = n >= 0 ? "+" : "−";
+  const a = Math.abs(Math.round(n));
+  return L(`${s}${a.toLocaleString("ja-JP")} 円`, `${s}¥${a.toLocaleString("en-US")}`);
+};
 
 /** 見出しの付いた欄 */
 export function section(parent: HTMLElement, title: string, right = ""): HTMLElement {
@@ -69,7 +76,7 @@ export function bars(parent: HTMLElement, values: number[], labels: string[], fo
   const anyNeg = values.some((v) => v < 0);
   values.forEach((v, i) => {
     const col = el("div", "w-bar-col", "", box);
-    col.title = `${labels[i]} ${format(v)}`;
+    col.title = `${tr(labels[i])} ${format(v)}`;
     el("div", "w-bar-value", format(v), col);
     const area = el("div", `w-bar-area${anyNeg ? " has-neg" : ""}`, "", col);
     const bar = el("div", `w-bar ${v >= 0 ? "pos" : "neg"}`, "", area);

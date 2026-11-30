@@ -5,11 +5,12 @@ import * as acc from "../online/account.ts";
 import { api, ApiError } from "../online/api.ts";
 import { type CloudDoc, CLOUD_WORLDS, loginIdProblem, PASSWORD_MAX, passwordProblem } from "../shared/online.ts";
 import { WORLD_LABELS } from "../world-choice.ts";
+import { L, lang, tr, yen } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -20,7 +21,7 @@ const btn = (label: string, parent: HTMLElement, cls = "") => {
   return b;
 };
 
-const when = (ms: number) => (ms ? new Date(ms).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—");
+const when = (ms: number) => (ms ? new Date(ms).toLocaleString(lang() === "en" ? "en-US" : "ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—");
 
 /** 保存一式の中身の要約（世界ごと）。読めない項目は飛ばす */
 export function docLines(d: CloudDoc): string[] {
@@ -28,12 +29,12 @@ export function docLines(d: CloudDoc): string[] {
   for (const w of CLOUD_WORLDS) {
     const s = d.worlds[w] as { odometer?: unknown; savedAt?: unknown; work?: { money?: unknown; delivered?: unknown } } | undefined;
     if (!s) continue;
-    const parts = [WORLD_LABELS[w]];
+    const parts = [tr(WORLD_LABELS[w])];
     if (typeof s.odometer === "number") parts.push(`${(s.odometer / 1000).toFixed(1)} km`);
-    if (typeof s.work?.money === "number") parts.push(`所持金 ${Math.round(s.work.money).toLocaleString("ja-JP")} 円`);
-    if (typeof s.work?.delivered === "number") parts.push(`届けた ${s.work.delivered} 件`);
-    if (typeof s.savedAt === "string" && s.savedAt) parts.push(`保存 ${when(Date.parse(s.savedAt))}`);
-    out.push(parts.join("・"));
+    if (typeof s.work?.money === "number") parts.push(L(`所持金 ${Math.round(s.work.money).toLocaleString("ja-JP")} 円`, `Money ${yen(Math.round(s.work.money))}`));
+    if (typeof s.work?.delivered === "number") parts.push(L(`届けた ${s.work.delivered} 件`, `${s.work.delivered} delivered`));
+    if (typeof s.savedAt === "string" && s.savedAt) parts.push(L(`保存 ${when(Date.parse(s.savedAt))}`, `Saved ${when(Date.parse(s.savedAt))}`));
+    out.push(parts.join(L("・", " · ")));
   }
   return out.length ? out : ["保存なし"];
 }
@@ -96,7 +97,7 @@ export class AccountPanel {
     if (a) return this.renderSignedIn();
     const expired = acc.expiredAccount();
     if (expired) {
-      h("div", "account-note", `${expired.loginId} のログインの期限が切れた。ログインし直すと、この端末で進めた分を送る。`, this.body);
+      h("div", "account-note", L(`${expired.loginId} のログインの期限が切れた。ログインし直すと、この端末で進めた分を送る。`, `${expired.loginId}: sign-in expired. Sign in again to send the progress made on this device.`), this.body);
       this.renderForm("login", expired.loginId);
       this.section("ゲストで遊ぶ");
       h("div", "account-note", "この端末のゲストの保存で走る。アカウントの保存はこの端末に残る。", this.body);
@@ -139,10 +140,10 @@ export class AccountPanel {
       const loginId = id.value.trim();
       const problem = kind === "register" ? loginIdProblem(loginId) ?? passwordProblem(pw.value, loginId) ?? (pw.value !== pw2!.value ? "2 つのパスワードが違う" : null) : !loginId || !pw.value ? "ユーザー ID とパスワードを入れる" : null;
       if (problem) {
-        err.textContent = problem;
+        err.textContent = tr(problem);
         return;
       }
-      err.textContent = "確かめている";
+      err.textContent = tr("確かめている");
       void this.run(async () => {
         try {
           await this.onSaveNow();
@@ -152,7 +153,7 @@ export class AccountPanel {
           else if (r.check !== "conflict") this.onReload(false);
           else await this.render();
         } catch (e) {
-          err.textContent = e instanceof ApiError ? e.message : "ログインできなかった";
+          err.textContent = tr(e instanceof ApiError ? e.message : "ログインできなかった");
         }
       });
     });
@@ -186,7 +187,7 @@ export class AccountPanel {
     btn("ログアウト", actions).addEventListener("click", () => void this.run(async () => {
       await this.onSaveNow();
       const sent = await acc.signOut();
-      if (!sent) window.alert("送れていない保存はこの端末に残した。次にログインした時に送る。");
+      if (!sent) window.alert(tr("送れていない保存はこの端末に残した。次にログインした時に送る。"));
       this.onReload(false);
     }));
 
@@ -209,17 +210,17 @@ export class AccountPanel {
       e.preventDefault();
       const problem = passwordProblem(next.value, a.loginId);
       if (problem) {
-        perr.textContent = problem;
+        perr.textContent = tr(problem);
         return;
       }
-      perr.textContent = "確かめている";
+      perr.textContent = tr("確かめている");
       void this.run(async () => {
         try {
           await acc.changePassword(cur.value, next.value);
-          perr.textContent = "変えた。ほかの端末はログアウトした";
+          perr.textContent = tr("変えた。ほかの端末はログアウトした");
           cur.value = next.value = "";
         } catch (err) {
-          perr.textContent = err instanceof ApiError ? err.message : "変えられなかった";
+          perr.textContent = tr(err instanceof ApiError ? err.message : "変えられなかった");
         }
       });
     });
@@ -236,18 +237,18 @@ export class AccountPanel {
       e.preventDefault();
       if (!armed) {
         armed = true;
-        del.textContent = "もう一度押すと消す";
+        del.textContent = tr("もう一度押すと消す");
         return;
       }
-      derr.textContent = "確かめている";
+      derr.textContent = tr("確かめている");
       void this.run(async () => {
         try {
           await acc.deleteAccount(dpw.value);
           this.onReload(false);
         } catch (err) {
           armed = false;
-          del.textContent = "消す";
-          derr.textContent = err instanceof ApiError ? err.message : "消せなかった";
+          del.textContent = tr("消す");
+          derr.textContent = tr(err instanceof ApiError ? err.message : "消せなかった");
         }
       });
     });
@@ -257,7 +258,7 @@ export class AccountPanel {
   private async renderRemote(c: acc.Conflict) {
     const conflict = acc.syncState() === "conflict";
     this.row("同期", acc.SYNC_LABELS[acc.syncState()]);
-    this.section(`サーバーの保存（${when(c.updatedAt)}）`);
+    this.section(L(`サーバーの保存（${when(c.updatedAt)}）`, `Server save (${when(c.updatedAt)})`));
     for (const l of docLines(c.data)) h("div", "account-note", l, this.body);
     this.section("この端末の保存");
     for (const l of docLines(await acc.localSnapshot())) h("div", "account-note", l, this.body);

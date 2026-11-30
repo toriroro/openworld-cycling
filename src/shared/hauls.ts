@@ -8,6 +8,7 @@
 import type { Company, EconomyState, Fleet, TruckKind } from "./economy.ts";
 import type { Temper } from "./rivals.ts";
 import { hash, hashString, hashUnit } from "./world/hash.ts";
+import { L } from "./i18n.ts";
 
 /** 荷主（架空）と荷 */
 export const SHIPPERS: [string, string][] = [
@@ -177,7 +178,10 @@ export function ontimeOf(rows: { day: number; trips: number; late: number }[], d
 /** 大口の申し込みに入札できるか（できなければ理由） */
 export function bigCheck(trust: number, ot: { rate: number; trips: number }): string | null {
   if (trust >= HAUL.bigTrust && ot.trips >= HAUL.bigTrips && ot.rate >= HAUL.bigOntime) return null;
-  return `大口は信頼 ${HAUL.bigTrust.toFixed(2)} 以上・直近 1 か月に ${HAUL.bigTrips} 便以上・定時 ${Math.round(HAUL.bigOntime * 100)}% 以上（今 信頼 ${trust.toFixed(2)}・${ot.trips} 便・定時 ${Math.round(ot.rate * 100)}%）`;
+  return L(
+    `大口は信頼 ${HAUL.bigTrust.toFixed(2)} 以上・直近 1 か月に ${HAUL.bigTrips} 便以上・定時 ${Math.round(HAUL.bigOntime * 100)}% 以上（今 信頼 ${trust.toFixed(2)}・${ot.trips} 便・定時 ${Math.round(ot.rate * 100)}%）`,
+    `Large jobs need trust ${HAUL.bigTrust.toFixed(2)}+, ${HAUL.bigTrips}+ trips in the last month, ${Math.round(HAUL.bigOntime * 100)}%+ on time (now: trust ${trust.toFixed(2)}, ${ot.trips} trips, ${Math.round(ot.rate * 100)}% on time)`,
+  );
 }
 
 export interface Bid {

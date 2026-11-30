@@ -1,6 +1,9 @@
 // 実績（島の草案 6 章、I5 a）: 島で「慣れる」「実績を作る」ための、取った・取っていないの一覧。
 // マイページの段の道筋（配達の草案 36.9）とは別。判定は今ある記録から決める純粋な関数（後でサーバーでも同じ判定をするため）。
 // 文言は事実だけ（何をしたら取れるか）。DOM・Three.js に依存しない。
+// 題と条件の文は今の言語で作る（L。判定と id は言語に関わらない）。
+
+import { L } from "./i18n.ts";
 
 export type AchievementGroup = "delivered" | "speed" | "town" | "landmark" | "regular" | "stage" | "territory" | "mainland";
 
@@ -51,23 +54,23 @@ const REGULAR_STEPS = [1, 5, 10] as const;
 export function achievements(i: AchievementInput): Achievement[] {
   const out: Achievement[] = [];
   for (const n of DELIVERED_STEPS)
-    out.push({ id: `delivered-${n}`, group: "delivered", title: n === 1 ? "はじめての配達" : `${n} 件届けた`, detail: `通算 ${n} 件届ける`, done: i.delivered >= n, now: Math.min(i.delivered, n), goal: n });
-  out.push({ id: "fast-1", group: "speed", title: "期限の半分で届けた", detail: "期限の半分の時間で届ける", done: i.fast >= 1 });
-  out.push({ id: "perfect-day", group: "speed", title: "遅れ 0 の 1 日", detail: `1 日に ${PERFECT_DAY_MIN} 件以上、遅れ 0 で届ける`, done: i.perfectDays >= 1 });
+    out.push({ id: `delivered-${n}`, group: "delivered", title: n === 1 ? L("はじめての配達", "First delivery") : L(`${n} 件届けた`, `${n} deliveries`), detail: L(`通算 ${n} 件届ける`, `Deliver ${n} ${n === 1 ? "order" : "orders"} in total`), done: i.delivered >= n, now: Math.min(i.delivered, n), goal: n });
+  out.push({ id: "fast-1", group: "speed", title: L("期限の半分で届けた", "Half-time delivery"), detail: L("期限の半分の時間で届ける", "Deliver within half the time limit"), done: i.fast >= 1 });
+  out.push({ id: "perfect-day", group: "speed", title: L("遅れ 0 の 1 日", "A day with no delays"), detail: L(`1 日に ${PERFECT_DAY_MIN} 件以上、遅れ 0 で届ける`, `Deliver ${PERFECT_DAY_MIN}+ orders in a day, none late`), done: i.perfectDays >= 1 });
   // 割合は整数で比べる（done·100 ≥ 割合·total）
   for (const p of TOWN_STEPS) {
     const need = Math.ceil((p * i.places.total) / 100);
-    out.push({ id: `town-${p}`, group: "town", title: `町の ${p}% に届けた`, detail: `届けたことのある丁目・番地が島の ${p}%`, done: i.places.total > 0 && i.places.done * 100 >= p * i.places.total, now: Math.min(i.places.done, need), goal: need });
+    out.push({ id: `town-${p}`, group: "town", title: L(`町の ${p}% に届けた`, `Delivered to ${p}% of town`), detail: L(`届けたことのある丁目・番地が島の ${p}%`, `Deliver to ${p}% of the island's blocks`), done: i.places.total > 0 && i.places.done * 100 >= p * i.places.total, now: Math.min(i.places.done, need), goal: need });
   }
-  out.push({ id: "landmarks-all", group: "landmark", title: "名所をすべて回った", detail: `名所 ${i.landmarks.total} か所すべてに寄る`, done: i.landmarks.total > 0 && i.landmarks.done >= i.landmarks.total, now: i.landmarks.done, goal: i.landmarks.total });
-  for (const n of REGULAR_STEPS) out.push({ id: `regular-${n}`, group: "regular", title: `常連の店 ${n} 軒`, detail: `常連の店を ${n} 軒にする`, done: i.regulars >= n, now: Math.min(i.regulars, n), goal: n });
-  out.push({ id: "stage-carrier", group: "stage", title: "リアキャリア", detail: "リアキャリアを付ける", done: i.carrier });
-  out.push({ id: "stage-car", group: "stage", title: "自分の車", detail: "中古の軽自動車を買う", done: i.ownCar });
-  out.push({ id: "stage-open", group: "stage", title: "開業", detail: "自分の業者を開く", done: i.opened });
-  out.push({ id: "stage-mid", group: "stage", title: "中堅", detail: "自分の業者を中堅にする", done: i.mid });
-  out.push({ id: "territory-1", group: "territory", title: "地区で 1 位", detail: "1 つの地区で配達のシェア 1 位", done: i.areasTop.top >= 1 });
-  out.push({ id: "territory-all", group: "territory", title: "全地区で 1 位", detail: `${i.areasTop.total} 地区すべてで配達のシェア 1 位`, done: i.areasTop.total > 0 && i.areasTop.top >= i.areasTop.total, now: i.areasTop.top, goal: i.areasTop.total });
-  out.push({ id: "mainland", group: "mainland", title: "本土へ渡れる", detail: "全地区でシェア 1 位になると、本土へ渡れるようになる（本土は準備中）", done: mainlandOpen(i) });
+  out.push({ id: "landmarks-all", group: "landmark", title: L("名所をすべて回った", "Every landmark"), detail: L(`名所 ${i.landmarks.total} か所すべてに寄る`, `Visit all ${i.landmarks.total} landmarks`), done: i.landmarks.total > 0 && i.landmarks.done >= i.landmarks.total, now: i.landmarks.done, goal: i.landmarks.total });
+  for (const n of REGULAR_STEPS) out.push({ id: `regular-${n}`, group: "regular", title: L(`常連の店 ${n} 軒`, n === 1 ? "1 regular shop" : `${n} regular shops`), detail: L(`常連の店を ${n} 軒にする`, n === 1 ? "Become a regular at 1 shop" : `Become a regular at ${n} shops`), done: i.regulars >= n, now: Math.min(i.regulars, n), goal: n });
+  out.push({ id: "stage-carrier", group: "stage", title: L("リアキャリア", "Rear rack"), detail: L("リアキャリアを付ける", "Fit a rear rack"), done: i.carrier });
+  out.push({ id: "stage-car", group: "stage", title: L("自分の車", "Your own car"), detail: L("中古の軽自動車を買う", "Buy a used kei car"), done: i.ownCar });
+  out.push({ id: "stage-open", group: "stage", title: L("開業", "Open for business"), detail: L("自分の業者を開く", "Start your own company"), done: i.opened });
+  out.push({ id: "stage-mid", group: "stage", title: L("中堅", "Mid-size"), detail: L("自分の業者を中堅にする", "Grow your company to mid-size"), done: i.mid });
+  out.push({ id: "territory-1", group: "territory", title: L("地区で 1 位", "No. 1 in a district"), detail: L("1 つの地区で配達のシェア 1 位", "Top delivery share in 1 district"), done: i.areasTop.top >= 1 });
+  out.push({ id: "territory-all", group: "territory", title: L("全地区で 1 位", "No. 1 everywhere"), detail: L(`${i.areasTop.total} 地区すべてで配達のシェア 1 位`, `Top delivery share in all ${i.areasTop.total} districts`), done: i.areasTop.total > 0 && i.areasTop.top >= i.areasTop.total, now: i.areasTop.top, goal: i.areasTop.total });
+  out.push({ id: "mainland", group: "mainland", title: L("本土へ渡れる", "Mainland open"), detail: L("全地区でシェア 1 位になると、本土へ渡れるようになる（本土は準備中）", "Top share in every district opens the mainland (coming soon)"), done: mainlandOpen(i) });
   return out;
 }
 

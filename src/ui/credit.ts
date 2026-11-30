@@ -3,16 +3,17 @@
 
 import { platform } from "../platform/index.ts";
 import type { WorldChoice } from "../world-choice.ts";
+import { L, tr } from "../shared/i18n.ts";
 
 /** 1 行の出典（項目ごとに押すと元のページを開く） */
 export function creditLine(world: WorldChoice, cls: string): HTMLElement {
   const root = document.createElement("div");
   root.className = cls;
   world.attribution.forEach((a, i) => {
-    if (i) root.append("・");
+    if (i) root.append(L("・", " · "));
     const link = document.createElement("a");
     link.href = a.url;
-    link.textContent = a.text;
+    link.textContent = tr(a.text);
     link.addEventListener("click", (e) => {
       e.preventDefault();
       platform.openExternal(a.url);

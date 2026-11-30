@@ -5,6 +5,7 @@ import type { Poi, Road } from "../shared/world/types.ts";
 import type { RiddenLog } from "../sim/ridden.ts";
 import { platform } from "../platform/index.ts";
 import { drawLandmark, REST_COLORS, ROUTE_COLOR, TARGET_COLORS } from "./world-map.ts";
+import { L, tr } from "../shared/i18n.ts";
 
 const RIDDEN = "#ff8a1f";
 const ROAD = "rgba(245,245,240,0.85)";
@@ -55,7 +56,7 @@ export class Minimap {
     this.root = document.createElement("button");
     this.root.type = "button";
     this.root.className = "minimap";
-    this.root.setAttribute("aria-label", "地図を開く");
+    this.root.setAttribute("aria-label", tr("地図を開く"));
     this.canvas = document.createElement("canvas");
     this.root.appendChild(this.canvas);
     this.wrap.appendChild(this.root);
@@ -66,7 +67,7 @@ export class Minimap {
       b.type = "button";
       b.className = "btn minimap-zoom-btn";
       b.textContent = text;
-      b.setAttribute("aria-label", label);
+      b.setAttribute("aria-label", tr(label));
       b.addEventListener("pointerdown", (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -102,7 +103,7 @@ export class Minimap {
     this.updateButtons();
     void platform.storage.save(RANGE_KEY, String(next));
     // 変えた時だけ、半径を少しの間出す
-    this.rangeEl.textContent = next >= 1000 ? `半径 ${next / 1000} km` : `半径 ${next} m`;
+    this.rangeEl.textContent = L(next >= 1000 ? `半径 ${next / 1000} km` : `半径 ${next} m`, next >= 1000 ? `Radius ${next / 1000} km` : `Radius ${next} m`);
     this.rangeEl.classList.remove("hidden");
     clearTimeout(this.rangeTimer);
     this.rangeTimer = window.setTimeout(() => this.rangeEl.classList.add("hidden"), 1500);

@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import type { Ghost } from "../online/riders.ts";
 import { DEFAULT_OUTFIT } from "../shared/outfit.ts";
+import { L, nm, tr } from "../shared/i18n.ts";
 import { CyclistModel } from "./cyclist/cyclist.ts";
 
 /** 描く人数と距離 (m)【初期値】 */
@@ -104,7 +105,7 @@ export class RemoteRiderView {
       s.model.group.visible = true;
       s.model.update(dt, p.x - originX, p.y + 0.02, p.z - originZ, p.dx, p.dz, 0, p.v, p.v > 0.5 ? 150 : 0, s.distance, false);
       const who = g.track.company?.name ?? (g.track.mode === "delivery" ? "配達員" : "サイクリング");
-      const text = `${who}・${g.agoMin}分前`;
+      const text = L(`${who}・${g.agoMin}分前`, `${g.track.company ? nm(who) : tr(who)} · ${g.agoMin} min ago`);
       this.drawLabel(s, text, g.track.company?.color ?? null);
       s.label.visible = true;
       s.label.position.set(p.x - originX, p.y + 2.25, p.z - originZ);

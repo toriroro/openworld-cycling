@@ -3,11 +3,12 @@
 // 所属する業者を選べる。文言は操作・状態・事実情報だけ。
 
 import { type Entity, KIND_LABELS, LINE_LABELS, POLICY_LABELS, type Policy } from "../shared/economy.ts";
+import { L, tr } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -66,7 +67,7 @@ export interface RankingView {
   news: { ago: string; text: string; mine: boolean }[];
 }
 
-const yen = (n: number) => `${Math.round(n / 1000).toLocaleString("ja-JP")} 千円`;
+const yen = (n: number) => L(`${Math.round(n / 1000).toLocaleString("ja-JP")} 千円`, `¥${Math.round(n / 1000).toLocaleString("en-US")}k`);
 const ha = (m2: number) => `${(m2 / 10000).toFixed(1)} ha`;
 
 export class RankingPanel {
@@ -149,8 +150,8 @@ export class RankingPanel {
     const v = this.view;
     if (!v) return;
     const mine = v.company ? v.entities.find((e) => e.id === v.company) : null;
-    this.title.textContent = `順位  ${v.weekday}`;
-    this.note.textContent = [`${v.owns ? "経営" : "所属"} ${mine ? mine.name : "個人"}  昨日から持ち主が変わった丁目 ${v.changed}`, v.rival].filter(Boolean).join("\n");
+    this.title.textContent = L(`順位  ${v.weekday}`, `Ranking  ${tr(v.weekday)}`);
+    this.note.textContent = [L(`${v.owns ? "経営" : "所属"} ${mine ? mine.name : "個人"}  昨日から持ち主が変わった丁目 ${v.changed}`, `${v.owns ? "Running" : "Member of"} ${mine ? tr(mine.name) : "Solo"}  Blocks that changed hands since yesterday ${v.changed}`), v.rival].filter(Boolean).join("\n");
     this.renderTabs();
     if (this.group === "news") {
       this.list.replaceChildren();
@@ -177,19 +178,31 @@ export class RankingPanel {
       sw.style.background = e.color;
       const text = h("div", "stamp-text", "", item);
       const inf = v.info.get(e.id);
-      const name = h("div", "stamp-name", `${e.name}${e.id === v.company ? (v.owns ? "（経営）" : "（所属）") : ""}`, text);
+      const name = h("div", "stamp-name", L(`${e.name}${e.id === v.company ? (v.owns ? "（経営）" : "（所属）") : ""}`, `${tr(e.name)}${e.id === v.company ? (v.owns ? " (yours)" : " (member)") : ""}`), text);
       if (e.kind !== "player") h("span", `ranking-line line-${e.line}`, LINE_LABELS[e.line], name);
       const prev = before.get(e.id);
       const dArea = prev ? e.area - prev.area : e.area;
       const meta = [
-        e.kind === "player" ? "個人" : `${KIND_LABELS[e.kind]}  方針 ${inf ? POLICY_LABELS[inf.policy] : "—"}${inf?.focus ? `  得意 ${inf.focus}` : ""}${inf?.temper ? `  気質 ${inf.temper}` : ""}  営業所 ${inf?.depots ?? 0}${inf?.price ? `  ${inf.price}` : ""}`,
-        `売上 1 週 ${yen(e.salesWeek)}  1 か月 ${yen(e.salesMonth)}`,
-        ...(e.byLine.long.month > 0 || e.byLine.island.month > 0 ? [`1 か月の内訳  町の配達 ${yen(e.byLine.town.month)}${e.byLine.island.month > 0 ? `  運輸 ${yen(e.byLine.island.month)}` : ""}${e.byLine.long.month > 0 ? `  長距離 ${yen(e.byLine.long.month)}` : ""}`] : []),
-        `従業員 ${e.staff} 人  商圏 ${ha(e.area)}（${e.chomes} 丁目、昨日から ${dArea >= 0 ? "+" : "−"}${ha(Math.abs(dArea))}）`,
+        e.kind === "player"
+          ? "個人"
+          : L(
+              `${KIND_LABELS[e.kind]}  方針 ${inf ? POLICY_LABELS[inf.policy] : "—"}${inf?.focus ? `  得意 ${inf.focus}` : ""}${inf?.temper ? `  気質 ${inf.temper}` : ""}  営業所 ${inf?.depots ?? 0}${inf?.price ? `  ${inf.price}` : ""}`,
+              `${tr(KIND_LABELS[e.kind])}  Strategy ${inf ? tr(POLICY_LABELS[inf.policy]) : "—"}${inf?.focus ? `  Focus ${tr(inf.focus)}` : ""}${inf?.temper ? `  Style ${tr(inf.temper)}` : ""}  Depots ${inf?.depots ?? 0}${inf?.price ? `  ${inf.price}` : ""}`,
+            ),
+        L(`売上 1 週 ${yen(e.salesWeek)}  1 か月 ${yen(e.salesMonth)}`, `Sales 1 wk ${yen(e.salesWeek)}  1 mo ${yen(e.salesMonth)}`),
+        ...(e.byLine.long.month > 0 || e.byLine.island.month > 0
+          ? [
+              L(
+                `1 か月の内訳  町の配達 ${yen(e.byLine.town.month)}${e.byLine.island.month > 0 ? `  運輸 ${yen(e.byLine.island.month)}` : ""}${e.byLine.long.month > 0 ? `  長距離 ${yen(e.byLine.long.month)}` : ""}`,
+                `1 mo by line  Town ${yen(e.byLine.town.month)}${e.byLine.island.month > 0 ? `  Transport ${yen(e.byLine.island.month)}` : ""}${e.byLine.long.month > 0 ? `  Long haul ${yen(e.byLine.long.month)}` : ""}`,
+              ),
+            ]
+          : []),
+        L(`従業員 ${e.staff} 人  商圏 ${ha(e.area)}（${e.chomes} 丁目、昨日から ${dArea >= 0 ? "+" : "−"}${ha(Math.abs(dArea))}）`, `Staff ${e.staff}  Territory ${ha(e.area)} (${e.chomes} blocks, ${dArea >= 0 ? "+" : "−"}${ha(Math.abs(dArea))} since yesterday)`),
       ];
       for (const m of meta) h("div", "stamp-meta", m, text);
       if (e.kind !== "player" && !v.owns) {
-        const join = h("button", "btn", e.id === v.company ? "やめる" : "入る", item);
+        const join = h("button", "btn", e.id === v.company ? L("やめる", "Leave") : "入る", item);
         join.type = "button";
         join.addEventListener("click", () => this.onJoin(e.id === v.company ? null : e.id));
       }

@@ -2,11 +2,12 @@
 // 文言は事実だけ（CLAUDE.md）。
 
 import type { JourneyLog } from "../sim/journey.ts";
+import { L, nm, tr } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -66,12 +67,12 @@ export class JourneyPanel {
     row("走った時間", dur(log.seconds));
     row("走った距離", km(log.distance));
     row("新しく走った道", km(log.explored));
-    row("冒険の残り", `${km(balance)}${log.exhausted ? "（尽きた）" : ""}`);
+    row("冒険の残り", `${km(balance)}${log.exhausted ? L("（尽きた）", " (used up)") : ""}`);
     if (Number.isFinite(log.maxElevation) && log.maxElevation > -1e6) row("最高地点", `${Math.round(log.maxElevation)} m`);
     const list = (title: string, items: string[]) => {
       if (!items.length) return;
       h("div", "menu-head", title, b);
-      h("div", "journey-list", items.join("・"), b);
+      h("div", "journey-list", items.map(nm).join(L("・", ", ")), b);
     };
     list("通った町", log.towns);
     list("前を通った喫茶店（スタンプ）", log.cafes.map((c) => c.name));

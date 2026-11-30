@@ -3,6 +3,7 @@
 
 import { platform } from "../platform/index.ts";
 import { GUIDE_MASCOT_SVG } from "./guide-mascot.ts";
+import { tr } from "../shared/i18n.ts";
 
 export interface CoachStep {
   id: string;
@@ -92,10 +93,10 @@ export class Coach {
     face.innerHTML = GUIDE_MASCOT_SVG;
     const text = document.createElement("span");
     text.className = "coach-text";
-    text.textContent = step.text;
+    text.textContent = tr(step.text);
     const ok = document.createElement("button");
     ok.className = "btn coach-ok";
-    ok.textContent = "分かった";
+    ok.textContent = tr("分かった");
     ok.addEventListener("click", () => this.close(true));
     bubble.append(face, text, ok);
     this.parent.append(ring, bubble);

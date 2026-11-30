@@ -1,11 +1,12 @@
 // 喫茶店の立ち寄りの表示とスタンプ帳（モック仕様 7.1）。文言は操作・状態・事実情報だけ。
 
 import type { Stamp } from "../shared/save.ts";
+import { L, tr } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -41,13 +42,13 @@ export class StopPanel {
       e.addEventListener("click", x.onClick);
     }
     if (!this.note) this.note = h("div", "stop-note", "", this.root);
-    this.note.textContent = note;
+    this.note.textContent = tr(note);
     this.root.insertBefore(this.note, this.extras);
   }
 
   /** landmarks: 名所の立ち寄りの時の、行った名所の数と全部の数 */
   show(stamp: Stamp, total: number, landmarks?: { done: number; all: number }) {
-    this.nameEl.textContent = stamp.name;
+    this.nameEl.textContent = tr(stamp.name);
     this.rows.replaceChildren();
     const row = (k: string, v: string) => {
       h("dt", "", k, this.rows);
@@ -55,9 +56,9 @@ export class StopPanel {
     };
     row("標高", `${Math.round(stamp.elevation)} m`);
     row("初めて来た日", stamp.date);
-    row("来た回数", `${stamp.visits} 回`);
+    row("来た回数", L(`${stamp.visits} 回`, `${stamp.visits}`));
     if (landmarks) row("名所", `${landmarks.done} / ${landmarks.all}`);
-    else row("スタンプ", `${total} 個`);
+    else row("スタンプ", L(`${total} 個`, `${total}`));
     this.root.classList.remove("hidden");
   }
 
@@ -98,7 +99,7 @@ export class StampBook {
       const item = h("div", "stamp-item", "", this.list);
       const text = h("div", "stamp-text", "", item);
       h("div", "stamp-name", s.name, text);
-      h("div", "stamp-meta", `${s.date}  標高 ${Math.round(s.elevation)} m  ${s.visits} 回`, text);
+      h("div", "stamp-meta", L(`${s.date}  標高 ${Math.round(s.elevation)} m  ${s.visits} 回`, `${s.date}  Elev. ${Math.round(s.elevation)} m  ${s.visits} visit${s.visits === 1 ? "" : "s"}`), text);
       const go = h("button", "btn", "ここから走る", item);
       go.type = "button";
       go.addEventListener("click", () => {

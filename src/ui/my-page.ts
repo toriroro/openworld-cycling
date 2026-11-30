@@ -4,6 +4,7 @@
 
 import type { Achievement } from "../shared/achievements.ts";
 import type { CareerStep, DayRecord } from "../shared/career.ts";
+import { L } from "../shared/i18n.ts";
 import { bars, chip, el, kpi, kpis, meter, progress, section, yen } from "./widgets.ts";
 
 export interface MyPageInfo {
@@ -38,7 +39,13 @@ export interface MyPageInfo {
   weekdayOf: (day: number) => string;
 }
 
-const fmtUnit = (u: "yen" | "count" | "person" | "area") => (n: number) => (u === "yen" ? yen(n) : u === "count" ? `${Math.round(n)} 件` : u === "area" ? `${Math.round(n)} 地区` : `${Math.round(n)} 人`);
+// 英語は数だけ（「3 / 10」。単位は欄の名前で分かる）
+const fmtUnit = (u: "yen" | "count" | "person" | "area") => (n: number) => (u === "yen" ? yen(n) : L(u === "count" ? `${Math.round(n)} 件` : u === "area" ? `${Math.round(n)} 地区` : `${Math.round(n)} 人`, `${Math.round(n)}`));
+/** 曜日の字（英語は略した名前。1 字の鍵は表に置かず、ここで引く） */
+const WEEKDAYS_EN: Record<string, string> = { 月: "Mon", 火: "Tue", 水: "Wed", 木: "Thu", 金: "Fri", 土: "Sat", 日: "Sun" };
+const wd = (s: string) => L(s, WEEKDAYS_EN[s] ?? s);
+/** 届けた件数（「3 件」「3 deliveries」） */
+const jobs = (n: number) => L(`${n} 件`, `${n} ${n === 1 ? "delivery" : "deliveries"}`);
 const mmss = (s: number) => {
   const t = Math.max(0, Math.round(s));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
@@ -92,10 +99,10 @@ export class MyPage {
     }
 
     const k = kpis(this.body);
-    kpi(k, "所持金", yen(i.money), i.companyCash !== null ? `業者の資金 ${yen(i.companyCash)}` : "", "accent");
-    kpi(k, `今日（${i.today.weekday}）の稼ぎ`, yen(i.today.earned), `${i.today.delivered} 件`, i.today.earned > 0 ? "good" : "plain");
-    kpi(k, "届けた件数", `${i.delivered} 件`, `常連の店 ${i.regulars} 店`);
-    kpi(k, "期限内", i.delivered ? `${Math.round((i.onTime / i.delivered) * 100)}%` : "−", `${i.onTime} 件`, i.delivered && i.onTime / i.delivered < 0.8 ? "bad" : "plain");
+    kpi(k, "所持金", yen(i.money), i.companyCash !== null ? L(`業者の資金 ${yen(i.companyCash)}`, `Company funds ${yen(i.companyCash)}`) : "", "accent");
+    kpi(k, L(`今日（${i.today.weekday}）の稼ぎ`, `Today (${wd(i.today.weekday)})`), yen(i.today.earned), jobs(i.today.delivered), i.today.earned > 0 ? "good" : "plain");
+    kpi(k, "届けた件数", L(`${i.delivered} 件`, `${i.delivered}`), L(`常連の店 ${i.regulars} 店`, `${i.regulars} regular ${i.regulars === 1 ? "shop" : "shops"}`));
+    kpi(k, "期限内", i.delivered ? `${Math.round((i.onTime / i.delivered) * 100)}%` : "−", L(`${i.onTime} 件`, `${i.onTime} on time`), i.delivered && i.onTime / i.delivered < 0.8 ? "bad" : "plain");
 
     const body = section(this.body, "体の具合", i.exhausted ? "脚が尽きた（20% まで抑える）" : "");
     meter(body, "体力", i.energy, `${Math.round(i.energy * 100)}%`);
@@ -105,9 +112,9 @@ export class MyPage {
     for (const c of i.care) meter(bike, c.label, c.share, `${Math.round(c.share * 100)}%`);
     const gear = el("div", "my-chips", "", bike);
     chip(gear, i.gear, "accent");
-    chip(gear, `同時に ${i.carry} 件まで`);
+    chip(gear, L(`同時に ${i.carry} 件まで`, `Up to ${i.carry} at once`));
 
-    const dl = section(this.body, "持っている注文", `${i.deliveries.length} / ${i.carry} 件`);
+    const dl = section(this.body, "持っている注文", L(`${i.deliveries.length} / ${i.carry} 件`, `${i.deliveries.length} / ${i.carry}`));
     if (!i.deliveries.length) el("div", "w-note", "無い（配達アプリで受ける）", dl);
     for (const d of i.deliveries) {
       const card = el("div", "w-card", "", dl);
@@ -115,18 +122,18 @@ export class MyPage {
       chip(head, d.phase === "pickup" ? "受け取り" : "届け先", d.phase === "pickup" ? "warn" : "good");
       el("span", "w-card-title", d.target, head);
       el("span", "w-card-right", yen(d.reward), head);
-      el("div", "w-note", `残り ${mmss(d.remaining)}`, card).classList.toggle("my-late", d.remaining < 60);
+      el("div", "w-note", L(`残り ${mmss(d.remaining)}`, `${mmss(d.remaining)} left`), card).classList.toggle("my-late", d.remaining < 60);
     }
 
     if (i.days.length) {
       const sum = i.days.reduce((a, d) => a + d.earned, 0);
       const n = i.days.reduce((a, d) => a + d.delivered, 0);
-      const s = section(this.body, `直近 ${i.days.length} 日の稼ぎ`, `${yen(sum)}・${n} 件`);
+      const s = section(this.body, L(`直近 ${i.days.length} 日の稼ぎ`, `Earnings, last ${i.days.length} days`), L(`${yen(sum)}・${n} 件`, `${yen(sum)} · ${jobs(n)}`));
       const last = i.days.length - 1;
       bars(
         s,
         i.days.map((d) => d.earned),
-        i.days.map((d, k) => (k === last ? "今日" : i.weekdayOf(d.day))),
+        i.days.map((d, k) => (k === last ? "今日" : wd(i.weekdayOf(d.day)))),
         (v) => (v >= 10_000 ? `${Math.round(v / 1000)}k` : v ? `${Math.round(v / 100) / 10}k` : ""),
       );
     }
@@ -138,7 +145,7 @@ export class MyPage {
       const state = c.done ? "done" : c === now ? "now" : "later";
       const card = el("div", `w-card career-step career-${state}`, "", road);
       const head = el("div", "w-card-head", "", card);
-      chip(head, c.done ? "済み" : c === now ? "次" : "先", c.done ? "good" : c === now ? "accent" : "plain");
+      chip(head, c.done ? "済み" : c === now ? L("次", "Next") : L("先", "Later"), c.done ? "good" : c === now ? "accent" : "plain");
       el("span", "w-card-title", c.title, head);
       el("div", "w-note", c.unlocks, card);
       if (c === now) for (const r of c.rows) progress(card, r.label, r.now, r.goal, fmtUnit(r.unit));

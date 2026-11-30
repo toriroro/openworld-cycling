@@ -8,6 +8,7 @@
 //   4. 業者が少なければ新しい個人業者が開業する（6.7 のスリザリオの形。上限あり）
 // 縄張り: 丁目ごとに、直近 1 か月の配達の件数がいちばん多い業者が持つ（14.5・17.2）。プレイヤーの配達は所属の業者（無ければ「個人」）の件数に入る。
 
+import { L, nm, tr, yen } from "./i18n.ts";
 import { type News, NEWS_DAYS, pushNews } from "./news.ts";
 import { HANDS, isVacant, leaveVacant, newTemper, priceOf, RIVAL, rivalStep, type Temper, temperOf } from "./rivals.ts";
 import { type Award, awardOf, HAUL, HAUL_TEMPER, type Haul, type HaulCtx, haulDay, type HaulDay, npcBids, npcTake, offerBase, pushAward } from "./hauls.ts";
@@ -227,8 +228,8 @@ export const DRIVE_CARRY: Record<DriveKind, number> = { kei: 3, van: 4, truck: 2
 
 /** 自分で乗れるか。乗れなければ理由 */
 export function driveCheck(c: Company, v: DriveKind): string | null {
-  if (!(c.fleet?.[v] ?? 0)) return v === "truck" ? "持っていない（便のタブで買う）" : "持っていない（乗り物のタブで買う）";
-  if (v === "truck" && (c.fleet?.truck ?? 0) <= runsOfKind(c, "truck")) return "2 トンはどれも便に付けている";
+  if (!(c.fleet?.[v] ?? 0)) return tr(v === "truck" ? "持っていない（便のタブで買う）" : "持っていない（乗り物のタブで買う）");
+  if (v === "truck" && (c.fleet?.truck ?? 0) <= runsOfKind(c, "truck")) return tr("2 トンはどれも便に付けている");
   return null;
 }
 
@@ -660,7 +661,7 @@ export function isleCtx(): IsleCtx {
 
 /** 島内の運輸を始められるか（できなければ理由）。中堅から（業態の草案 2 章） */
 export function isleCheck(c: Company): string | null {
-  return kindOf(c.staff) === "solo" ? `島内の運輸は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人` : null;
+  return kindOf(c.staff) === "solo" ? L(`島内の運輸は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人`, `Island transport needs Mid-size (${BALANCE.kindStaff[0]} couriers). Now ${c.staff}`) : null;
 }
 
 /** 運輸に回す車の数を決める（空いた車と、運転手に回せる配達員の数まで。業態の草案 B-2）。減らすのはいつでもできる */
@@ -1197,20 +1198,20 @@ export function applicants(s: EconomyState, c: Company, day: number): Crew[] {
 
 /** 開業できるか（できなければ理由） */
 export function openCheck(arena: Arena, s: EconomyState, chome: string | null, money: number, delivered: number): string | null {
-  if (ownCompany(s)) return "経営中";
-  if (money < OPEN_MONEY) return `所持金が ${OPEN_MONEY.toLocaleString("ja-JP")} 円に届いていない`;
-  if (delivered < OPEN_DELIVERED) return `届けた数が ${OPEN_DELIVERED} 件に届いていない`;
-  if (active(s).length >= MAX_COMPANIES) return `業者の数が上限（${MAX_COMPANIES} 社）`;
+  if (ownCompany(s)) return tr("経営中");
+  if (money < OPEN_MONEY) return L(`所持金が ${OPEN_MONEY.toLocaleString("ja-JP")} 円に届いていない`, `Money below ${yen(OPEN_MONEY)}`);
+  if (delivered < OPEN_DELIVERED) return L(`届けた数が ${OPEN_DELIVERED} 件に届いていない`, `Deliveries below ${OPEN_DELIVERED}`);
+  if (active(s).length >= MAX_COMPANIES) return L(`業者の数が上限（${MAX_COMPANIES} 社）`, `Company limit reached (${MAX_COMPANIES})`);
   return depotCheck(arena, s, chome, null);
 }
 
 /** 営業所を開けるか（できなければ理由） */
 export function depotCheck(arena: Arena, s: EconomyState, chome: string | null, c: Company | null): string | null {
-  if (!chome || !arena.index.has(chome)) return "配達の範囲の外";
-  for (const o of active(s)) if (o.depots.includes(chome)) return o === c ? "この丁目には営業所がある" : `${o.name}の営業所がある丁目`;
+  if (!chome || !arena.index.has(chome)) return tr("配達の範囲の外");
+  for (const o of active(s)) if (o.depots.includes(chome)) return o === c ? tr("この丁目には営業所がある") : L(`${o.name}の営業所がある丁目`, `${nm(o.name)} has a depot here`);
   if (c) {
-    if (c.depots.length >= depotMax(c.staff)) return `営業所の数が上限（配達員 ${c.staff} 人で ${depotMax(c.staff)} か所）`;
-    if (c.cash < depotPrice(s, chome)) return "資金が足りない";
+    if (c.depots.length >= depotMax(c.staff)) return L(`営業所の数が上限（配達員 ${c.staff} 人で ${depotMax(c.staff)} か所）`, `Depot limit reached (${depotMax(c.staff)} with ${c.staff} couriers)`);
+    if (c.cash < depotPrice(s, chome)) return tr("資金が足りない");
   }
   return null;
 }
@@ -1282,8 +1283,8 @@ export function dismiss(c: Company, id: string): boolean {
 
 /** 乗り物を買えるか（できなければ理由）。10 トンは大手から（22.6 の 52） */
 export function vehicleCheck(c: Company, v: Vehicle): string | null {
-  if (v === "t10" && kindOf(c.staff) !== "large") return `10 トンは大手（配達員 ${BALANCE.kindStaff[1]} 人）から。今 ${c.staff} 人`;
-  if (c.cash < VEHICLES[v].price) return "資金が足りない";
+  if (v === "t10" && kindOf(c.staff) !== "large") return L(`10 トンは大手（配達員 ${BALANCE.kindStaff[1]} 人）から。今 ${c.staff} 人`, `10-ton trucks need Large (${BALANCE.kindStaff[1]} couriers). Now ${c.staff}`);
+  if (c.cash < VEHICLES[v].price) return tr("資金が足りない");
   return null;
 }
 
@@ -1338,7 +1339,7 @@ export function closeDepot(c: Company, chome: string): boolean {
 
 /** 営業所ごとの値段を決められるか（中堅から。草案 6 章。できなければ理由） */
 export function depotPriceCheck(c: Company): string | null {
-  return kindOf(c.staff) === "solo" ? `営業所ごとの値段は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人` : null;
+  return kindOf(c.staff) === "solo" ? L(`営業所ごとの値段は中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人`, `Per-depot prices need Mid-size (${BALANCE.kindStaff[0]} couriers). Now ${c.staff}`) : null;
 }
 
 /** 営業所の値段を決める（業者の値段と同じになれば、営業所ごとの値段を消す） */
@@ -1354,8 +1355,8 @@ export function setDepotPrice(c: Company, depot: string, price: number): boolean
 /** チラシを撒けるか（できなければ理由）。今日から HANDS.flyerDays 日 */
 export function flyerCheck(c: Company, depot: string, day: number): string | null {
   const f = (c.flyers ?? []).find((x) => x.depot === depot && x.until >= day);
-  if (f) return `チラシが効いている（あと ${f.until - day + 1} 日）`;
-  if (c.cash < HANDS.flyerPrice) return "資金が足りない";
+  if (f) return L(`チラシが効いている（あと ${f.until - day + 1} 日）`, `Flyers active (${f.until - day + 1} days left)`);
+  if (c.cash < HANDS.flyerPrice) return tr("資金が足りない");
   return null;
 }
 
@@ -1389,7 +1390,7 @@ export function buyOffers(s: EconomyState): BuyOffer[] {
     if (o.player || !o.depots.length) continue;
     for (const d of o.depots) {
       const w = o.weak?.[d] ?? 0;
-      const why = o.negDays >= HANDS.buyWeakDays ? `資金がマイナス ${o.negDays} 日` : w >= HANDS.buyWeakDays ? `周りの取り分 ${Math.round(RIVAL.weakShare * 100)}% 未満が ${w} 日` : "";
+      const why = o.negDays >= HANDS.buyWeakDays ? L(`資金がマイナス ${o.negDays} 日`, `Negative funds for ${o.negDays} days`) : w >= HANDS.buyWeakDays ? L(`周りの取り分 ${Math.round(RIVAL.weakShare * 100)}% 未満が ${w} 日`, `Local share under ${Math.round(RIVAL.weakShare * 100)}% for ${w} days`) : "";
       if (!why) continue;
       const crew = Math.max(1, Math.round(o.staff / o.depots.length / 2));
       out.push({ co: o.id, name: o.name, color: o.color, depot: d, crew, price: DEPOT_OPEN + crew * WAGE * HANDS.buyWageDays, why });
@@ -1400,11 +1401,11 @@ export function buyOffers(s: EconomyState): BuyOffer[] {
 
 /** 営業所を買えるか（できなければ理由）。中堅から */
 export function buyCheck(s: EconomyState, c: Company, offer: BuyOffer): string | null {
-  if (kindOf(c.staff) === "solo") return `買うのは中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人`;
-  if (c.depots.length >= depotMax(c.staff)) return `営業所の数が上限（配達員 ${c.staff} 人で ${depotMax(c.staff)} か所）`;
-  if ((c.crew?.length ?? 0) + offer.crew > MAX_CREW) return `配達員が ${MAX_CREW} 人を超える`;
-  if (c.cash < offer.price) return "資金が足りない";
-  if (!buyOffers(s).some((x) => x.co === offer.co && x.depot === offer.depot)) return "もう買えない";
+  if (kindOf(c.staff) === "solo") return L(`買うのは中堅（配達員 ${BALANCE.kindStaff[0]} 人）から。今 ${c.staff} 人`, `Buying needs Mid-size (${BALANCE.kindStaff[0]} couriers). Now ${c.staff}`);
+  if (c.depots.length >= depotMax(c.staff)) return L(`営業所の数が上限（配達員 ${c.staff} 人で ${depotMax(c.staff)} か所）`, `Depot limit reached (${depotMax(c.staff)} with ${c.staff} couriers)`);
+  if ((c.crew?.length ?? 0) + offer.crew > MAX_CREW) return L(`配達員が ${MAX_CREW} 人を超える`, `Over ${MAX_CREW} couriers`);
+  if (c.cash < offer.price) return tr("資金が足りない");
+  if (!buyOffers(s).some((x) => x.co === offer.co && x.depot === offer.depot)) return tr("もう買えない");
   return null;
 }
 

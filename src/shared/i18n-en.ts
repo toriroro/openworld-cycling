@@ -1,8 +1,13 @@
 // 画面の決まった文言の英語（日本語をそのまま鍵にする。src/shared/i18n.ts の tr）。英語の名前の草案 7 章。
 // 書き方は日本語と同じ規則（CLAUDE.md の画面の文言）: ボタン・欄は短く事実で書く。標語・地の文は置かない。
-// 業者・店・住所・名所の名前はここではなく names-en.ts。
+// 業者・店・住所・名所の名前はここではなく names-en.ts。画面ごとの表は i18n-en/ に分ける（ここは共通の物と、題・設定・走行中の表示）。
 
-export const UI_EN: Readonly<Record<string, string>> = {
+import { EN_BUSINESS } from "./i18n-en/business.ts";
+import { EN_CYCLING } from "./i18n-en/cycling.ts";
+import { EN_DELIVERY } from "./i18n-en/delivery.ts";
+import { EN_PEOPLE } from "./i18n-en/people.ts";
+
+const CORE: Readonly<Record<string, string>> = {
   // 題・ホーム
   戦国デリバリー: "Sengoku Delivery",
   サイクリング: "Cycling",
@@ -86,6 +91,8 @@ export const UI_EN: Readonly<Record<string, string>> = {
   店の前で止まる: "Stop in front of the shop",
 
   版: "Ver.",
+  "受注！": "Order accepted!",
+  持っていない: "None",
   // 走行中の表示
   止まる: "Stop",
   ゆっくり: "Easy",
@@ -198,3 +205,5 @@ export const UI_EN: Readonly<Record<string, string>> = {
   順位: "Ranking",
   経営: "Business",
 };
+
+export const UI_EN: Readonly<Record<string, string>> = { ...EN_DELIVERY, ...EN_BUSINESS, ...EN_PEOPLE, ...EN_CYCLING, ...CORE };

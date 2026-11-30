@@ -6,6 +6,7 @@
 // economy.ts との循環を避けるため、economy.ts からは型だけを読み、数値は IsleCtx で受け取る。
 
 import type { Arena, Company, EconomyState } from "./economy.ts";
+import { lang, tr } from "./i18n.ts";
 import type { Temper } from "./rivals.ts";
 import { hash, hashString, hashUnit } from "./world/hash.ts";
 
@@ -48,6 +49,14 @@ export const ISLE_TEMPER: Record<Temper, number> = { attack: 1.5, defend: 0.5, c
 
 /** 荷主の業種（架空の名前に使う） */
 const TRADES = ["青果の卸", "建材店", "役場の出張所", "病院", "ホームセンター", "酒の卸", "印刷所", "製パン所", "クリーニング工場", "家具店", "水産の卸", "薬の卸"];
+
+/** 荷主の名前を画面に出す形にする（英語なら「業種 (地区)」。保存・比べるのは日本語の name のまま） */
+export function shipperLabel(name: string): string {
+  if (lang() !== "en") return name;
+  const t = TRADES.find((x) => name.endsWith(`の${x}`));
+  if (!t) return tr(name);
+  return `${tr(t)} (${tr(name.slice(0, name.length - t.length - 1))})`;
+}
 
 export interface IsleShipper {
   /** 地区の id と番号（<地区>-<番号>） */

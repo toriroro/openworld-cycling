@@ -2,6 +2,7 @@
 // 画面（マイページ）と、段が済んだ時の知らせ（カットイン）が使う。純粋な関数（後でサーバーでも同じ計算をするため）。
 
 import { USED_KEI } from "./car-care.ts";
+import { L, tr, yen } from "./i18n.ts";
 import { CARRIER_COST, type Gear } from "./delivery.ts";
 import { BALANCE, type Fleet, OPEN_DELIVERED, OPEN_MONEY, VEHICLES } from "./economy.ts";
 
@@ -45,64 +46,64 @@ export function careerSteps(i: CareerInput): CareerStep[] {
   const staff = c?.staff ?? 0;
   const has = (k: keyof Fleet) => (c?.fleet?.[k] ?? 0) > 0;
   const steps: CareerStep[] = [
-    { id: "start", title: "自転車で配達", unlocks: "背負い鞄で 1 件ずつ。配達アプリで注文を受ける", done: true, rows: [] },
+    { id: "start", title: tr("自転車で配達"), unlocks: tr("背負い鞄で 1 件ずつ。配達アプリで注文を受ける"), done: true, rows: [] },
     {
       id: "carrier",
-      title: "リアキャリア",
-      unlocks: "同時に 2 件。大きめの小包",
+      title: tr("リアキャリア"),
+      unlocks: tr("同時に 2 件。大きめの小包"),
       done: i.gear === "carrier",
-      rows: [{ label: c ? "業者の資金" : "所持金", now: c ? cash : i.money, goal: CARRIER_COST, unit: "yen" }],
+      rows: [{ label: tr(c ? "業者の資金" : "所持金"), now: c ? cash : i.money, goal: CARRIER_COST, unit: "yen" }],
     },
     {
       id: "car",
-      title: "自分の車",
+      title: tr("自分の車"),
       // 開業の前は個人の中古の軽自動車（同時に 2 件）、開業の後は業者の軽自動車・軽バン（36.8 の 74）
-      unlocks: c ? "業者の軽自動車・軽バンに自分で乗る。同時に 3〜4 件。車の注文" : `中古の軽自動車（${USED_KEI.price / 10_000} 万円）。同時に ${USED_KEI.carry} 件。車の注文`,
+      unlocks: c ? tr("業者の軽自動車・軽バンに自分で乗る。同時に 3〜4 件。車の注文") : L(`中古の軽自動車（${USED_KEI.price / 10_000} 万円）。同時に ${USED_KEI.carry} 件。車の注文`, `Used kei car (${yen(USED_KEI.price)}). ${USED_KEI.carry} orders at once. Car orders`),
       done: has("kei") || has("van") || !!i.ownCar,
-      rows: [c ? { label: "業者の資金", now: cash, goal: VEHICLES.kei.price, unit: "yen" } : { label: "所持金", now: i.money, goal: USED_KEI.price, unit: "yen" }],
+      rows: [c ? { label: tr("業者の資金"), now: cash, goal: VEHICLES.kei.price, unit: "yen" } : { label: tr("所持金"), now: i.money, goal: USED_KEI.price, unit: "yen" }],
     },
     {
       id: "open",
-      title: "開業",
-      unlocks: "営業所を開き、配達員を雇う",
+      title: tr("開業"),
+      unlocks: tr("営業所を開き、配達員を雇う"),
       done: c !== null,
       rows: [
-        { label: "所持金", now: i.money, goal: OPEN_MONEY, unit: "yen" },
-        { label: "届けた件数", now: i.delivered, goal: OPEN_DELIVERED, unit: "count" },
+        { label: tr("所持金"), now: i.money, goal: OPEN_MONEY, unit: "yen" },
+        { label: tr("届けた件数"), now: i.delivered, goal: OPEN_DELIVERED, unit: "count" },
       ],
     },
     {
       id: "mid",
-      title: "中堅",
-      unlocks: `営業所 ${BALANCE.playerDepotMax[1]} か所まで。長距離の便 ${BALANCE.contractMax[1]} 本まで（運転手も配達員の数に入る）`,
+      title: tr("中堅"),
+      unlocks: L(`営業所 ${BALANCE.playerDepotMax[1]} か所まで。長距離の便 ${BALANCE.contractMax[1]} 本まで（運転手も配達員の数に入る）`, `Up to ${BALANCE.playerDepotMax[1]} depots. Up to ${BALANCE.contractMax[1]} long-haul contracts (drivers count as couriers)`),
       done: c !== null && staff >= BALANCE.kindStaff[0],
-      rows: [{ label: "配達員", now: staff, goal: BALANCE.kindStaff[0], unit: "person" }],
+      rows: [{ label: L("配達員", "Couriers"), now: staff, goal: BALANCE.kindStaff[0], unit: "person" }],
     },
     {
       id: "freight",
-      title: "長距離の便",
-      unlocks: `トラックで町と町を結ぶ便（2 トン ${VEHICLES.truck.price / 10_000} 万円）。便に付けていない 2 トンには自分で乗れる`,
+      title: tr("長距離の便"),
+      unlocks: L(`トラックで町と町を結ぶ便（2 トン ${VEHICLES.truck.price / 10_000} 万円）。便に付けていない 2 トンには自分で乗れる`, `Truck runs between towns (2-ton truck ${yen(VEHICLES.truck.price)}). You can drive a 2-ton truck not on a run`),
       done: (c?.contracts ?? 0) > 0,
       rows: [
-        { label: "配達員", now: staff, goal: BALANCE.kindStaff[0], unit: "person" },
-        { label: "業者の資金", now: cash, goal: VEHICLES.truck.price, unit: "yen" },
+        { label: L("配達員", "Couriers"), now: staff, goal: BALANCE.kindStaff[0], unit: "person" },
+        { label: tr("業者の資金"), now: cash, goal: VEHICLES.truck.price, unit: "yen" },
       ],
     },
     {
       id: "large",
-      title: "大手",
-      unlocks: `営業所 ${BALANCE.playerDepotMax[2]} か所まで。便 ${BALANCE.contractMax[2]} 本まで。10 トン`,
+      title: tr("大手"),
+      unlocks: L(`営業所 ${BALANCE.playerDepotMax[2]} か所まで。便 ${BALANCE.contractMax[2]} 本まで。10 トン`, `Up to ${BALANCE.playerDepotMax[2]} depots. Up to ${BALANCE.contractMax[2]} contracts. 10-ton trucks`),
       done: c !== null && staff >= BALANCE.kindStaff[1],
-      rows: [{ label: "配達員", now: staff, goal: BALANCE.kindStaff[1], unit: "person" }],
+      rows: [{ label: L("配達員", "Couriers"), now: staff, goal: BALANCE.kindStaff[1], unit: "person" }],
     },
     {
       id: "t10",
-      title: "10 トン",
-      unlocks: "8 トンまでの荷の便",
+      title: tr("10 トン"),
+      unlocks: tr("8 トンまでの荷の便"),
       done: has("t10"),
       rows: [
-        { label: "配達員", now: staff, goal: BALANCE.kindStaff[1], unit: "person" },
-        { label: "業者の資金", now: cash, goal: VEHICLES.t10.price, unit: "yen" },
+        { label: L("配達員", "Couriers"), now: staff, goal: BALANCE.kindStaff[1], unit: "person" },
+        { label: tr("業者の資金"), now: cash, goal: VEHICLES.t10.price, unit: "yen" },
       ],
     },
   ];
@@ -110,10 +111,10 @@ export function careerSteps(i: CareerInput): CareerStep[] {
   if (i.areas)
     steps.splice(1, 0, {
       id: "areas",
-      title: "地区を開く",
-      unlocks: "配達の範囲の全部で注文が来る",
+      title: tr("地区を開く"),
+      unlocks: tr("配達の範囲の全部で注文が来る"),
       done: i.areas.open >= i.areas.total,
-      rows: [{ label: "開いた地区", now: i.areas.open, goal: i.areas.total, unit: "area" }],
+      rows: [{ label: tr("開いた地区"), now: i.areas.open, goal: i.areas.total, unit: "area" }],
     });
   return steps;
 }

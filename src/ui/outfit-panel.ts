@@ -17,6 +17,7 @@ import {
   type Swatch,
   withOutfit,
 } from "../shared/outfit.ts";
+import { tr } from "../shared/i18n.ts";
 
 type Tab = "bike" | "rider";
 
@@ -62,7 +63,7 @@ const RIDER_ROWS: Row<keyof RiderOutfit>[] = [
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 }
@@ -80,7 +81,7 @@ export class OutfitPanel {
     this.outfit = outfit;
     this.root = el("div", "outfit-panel hidden", "", parent);
     this.root.setAttribute("role", "dialog");
-    this.root.setAttribute("aria-label", "自転車と装い");
+    this.root.setAttribute("aria-label", tr("自転車と装い"));
     const head = el("div", "of-head", "", this.root);
     const tabs = el("div", "of-tabs", "", head);
     tabs.setAttribute("role", "tablist");
@@ -151,7 +152,7 @@ export class OutfitPanel {
     el("div", "of-label", r.label, row);
     const box = el("div", "choices" in r ? "of-choices" : "of-swatches", "", row);
     box.setAttribute("role", "radiogroup");
-    box.setAttribute("aria-label", r.label);
+    box.setAttribute("aria-label", tr(r.label));
     if ("choices" in r) {
       for (const c of r.choices) {
         const b = el("button", "of-btn of-choice", c.label, box);
@@ -167,8 +168,8 @@ export class OutfitPanel {
         b.type = "button";
         b.style.setProperty("--swatch", s.hex);
         b.setAttribute("role", "radio");
-        b.setAttribute("aria-label", s.name);
-        b.title = s.name;
+        b.setAttribute("aria-label", tr(s.name));
+        b.title = tr(s.name);
         b.setAttribute("aria-checked", String(s.hex === current));
         b.classList.toggle("active", s.hex === current);
         b.addEventListener("click", () => pick(s.hex));

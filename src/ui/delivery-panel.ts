@@ -2,15 +2,33 @@
 // 文言は操作・状態・事実情報だけ。
 
 import { type DeliveryOrder, type DeliveryResult, ORDER_KIND_LABELS, ORDER_SOURCE_LABELS } from "../shared/delivery.ts";
-import { countUp, yen } from "./count-up.ts";
+import { countUp } from "./count-up.ts";
+import { L, lang, nm, tr, yen } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
+
+/** 碁盤の丁目の略（南1東2・大通東1）を英語にする（S1 E2・Odori E1）。ほかは名前の表で引く */
+function shortEn(s: string): string {
+  const g = /^(北|南)(\d+)(東|西)(\d+)$/.exec(s);
+  if (g) return `${g[1] === "北" ? "N" : "S"}${g[2]} ${g[3] === "東" ? "E" : "W"}${g[4]}`;
+  const o = /^大通(東|西)(\d+)$/.exec(s);
+  if (o) return `Odori ${o[1] === "東" ? "E" : "W"}${o[2]}`;
+  return nm(s);
+}
+
+/** 受け取り・届け先の名前を画面に出す形にする（「酒店（南1東2）」→「Liquor Store (S1 E2)」）。名前そのものは識別子なので変えない */
+export function placeName(ja: string): string {
+  if (lang() === "ja") return ja;
+  const m = /^(.+?)（(.*)）$/.exec(ja);
+  if (m) return m[2] ? `${tr(m[1])} (${shortEn(m[2])})` : tr(m[1]);
+  return nm(ja);
+}
 
 export function fmtDuration(s: number): string {
   const neg = s < 0;
@@ -59,7 +77,7 @@ export class DeliveryPanel {
   }
 
   private fill(title: string, rows: [string, string][]) {
-    this.title.textContent = title;
+    this.title.textContent = tr(title);
     this.rows.replaceChildren();
     for (const [k, v] of rows) {
       h("dt", "", k, this.rows);
@@ -72,13 +90,13 @@ export class DeliveryPanel {
   showOrder(o: DeliveryOrder, money: number) {
     this.fill("注文", [
       ["内容", ORDER_KIND_LABELS[o.kind]],
-      ["受け取り", o.pickup.name],
-      ["届け先", o.dropoff.name],
-      ["受け取りまで", `直線 ${km(o.approach)}`],
-      ["受け取りから届け先", `直線 ${km(o.distance)}`],
+      ["受け取り", placeName(o.pickup.name)],
+      ["届け先", placeName(o.dropoff.name)],
+      ["受け取りまで", L(`直線 ${km(o.approach)}`, `${km(o.approach)} away`)],
+      ["受け取りから届け先", L(`直線 ${km(o.distance)}`, `${km(o.distance)} away`)],
       ["期限", fmtDuration(o.limit)],
-      ["報酬", `${o.reward} 円`],
-      ["所持金", `${money} 円`],
+      ["報酬", L(`${o.reward} 円`, yen(o.reward))],
+      ["所持金", L(`${money} 円`, yen(money))],
     ]);
     this.button("受ける", () => this.onAccept(), true);
     this.button("ほかの注文", () => this.onOther());
@@ -89,18 +107,18 @@ export class DeliveryPanel {
   showActive(list: { o: DeliveryOrder; picked: boolean; remaining: number }[], room: boolean) {
     const rows: [string, string][] = [];
     list.forEach(({ o, picked, remaining }, i) => {
-      const head = list.length > 1 ? `${i + 1} 件目${i === 0 ? "（向かっている）" : ""} ` : "";
+      const head = list.length > 1 ? L(`${i + 1} 件目${i === 0 ? "（向かっている）" : ""} `, `#${i + 1}${i === 0 ? " (heading)" : ""} `) : "";
       rows.push(
-        [`${head}受け取り`, `${o.pickup.name}${picked ? "（済み）" : ""}`],
-        [`${head}届け先`, o.dropoff.name],
-        [`${head}残り`, `${fmtDuration(remaining)}  報酬 ${o.reward} 円`],
+        [`${head}${tr("受け取り")}`, `${placeName(o.pickup.name)}${picked ? L("（済み）", " (done)") : ""}`],
+        [`${head}${tr("届け先")}`, placeName(o.dropoff.name)],
+        [`${head}${L("残り", "Left")}`, L(`${fmtDuration(remaining)}  報酬 ${o.reward} 円`, `${fmtDuration(remaining)}  Reward ${yen(o.reward)}`)],
       );
     });
     this.fill("配達中", rows);
     this.button("閉じる", () => this.onClose(), true);
-    for (let i = 1; i < list.length; i++) this.button(`${i + 1} 件目へ向かう`, () => this.onFocus(i));
+    for (let i = 1; i < list.length; i++) this.button(L(`${i + 1} 件目へ向かう`, `Go to #${i + 1}`), () => this.onFocus(i));
     if (room) this.button("配達アプリを開く", () => this.onOther());
-    list.forEach((_, i) => this.button(list.length > 1 ? `${i + 1} 件目をやめる` : "注文をやめる", () => this.onCancel(i)));
+    list.forEach((_, i) => this.button(list.length > 1 ? L(`${i + 1} 件目をやめる`, `Cancel #${i + 1}`) : "注文をやめる", () => this.onCancel(i)));
   }
 
   /** 自転車の装備（22.6 の 49） */
@@ -111,15 +129,15 @@ export class DeliveryPanel {
   showGear(gear: string, carry: number, money: number, price: number, has: boolean, care: [string, string][] = [], car: { has: boolean; driving: boolean; price: number; carry: number; note: string } | null = null) {
     this.fill("装備", [
       ["今の装備", gear],
-      ["同時に持てる注文", `${carry} 件`],
+      ["同時に持てる注文", L(`${carry} 件`, `${carry}`)],
       ["大きめの小包（家からの発送）", has ? "運べる" : "リアキャリアが要る（自転車店でも買える）"],
       ...care,
-      ...(car ? ([["中古の軽自動車", car.has ? (car.driving ? "乗っている" : "持っている") : `${car.price.toLocaleString("ja-JP")} 円。同時に ${car.carry} 件、車の注文を受けられる。開業すると業者の車になる`]] as [string, string][]) : []),
+      ...(car ? ([["中古の軽自動車", car.has ? (car.driving ? "乗っている" : "持っている") : L(`${car.price.toLocaleString("ja-JP")} 円。同時に ${car.carry} 件、車の注文を受けられる。開業すると業者の車になる`, `${yen(car.price)}. Takes car orders, ${car.carry} at once. Becomes a company car when you start a company.`)]] as [string, string][]) : []),
       ...(car?.note ? ([["", car.note]] as [string, string][]) : []),
-      ["所持金", `${money} 円`],
+      ["所持金", L(`${money} 円`, yen(money))],
     ]);
-    if (!has) this.button(`リアキャリアを買う ${price.toLocaleString("ja-JP")} 円`, () => this.onBuyGear(), true, money < price);
-    if (car && !car.has) this.button(`中古の軽自動車を買う ${car.price.toLocaleString("ja-JP")} 円`, () => this.onBuyCar(), has, money < car.price);
+    if (!has) this.button(L(`リアキャリアを買う ${price.toLocaleString("ja-JP")} 円`, `Buy rear rack ${yen(price)}`), () => this.onBuyGear(), true, money < price);
+    if (car && !car.has) this.button(L(`中古の軽自動車を買う ${car.price.toLocaleString("ja-JP")} 円`, `Buy used kei car ${yen(car.price)}`), () => this.onBuyCar(), has, money < car.price);
     if (car?.has) this.button(car.driving ? "自転車に戻る" : "軽自動車に乗る", () => this.onRideCar(!car.driving), true);
     this.button("閉じる", () => this.onClose(), has && !car);
   }
@@ -133,14 +151,14 @@ export class DeliveryPanel {
 
   showResult(r: DeliveryResult, money: number, count: number, onTime: number, extra: [string, string][] = []) {
     this.fill("届けた", [
-      ["内容", `${ORDER_KIND_LABELS[r.order.kind]}（${ORDER_SOURCE_LABELS[r.order.source]}）`],
-      ["届け先", r.order.dropoff.name],
+      ["内容", L(`${ORDER_KIND_LABELS[r.order.kind]}（${ORDER_SOURCE_LABELS[r.order.source]}）`, `${tr(ORDER_KIND_LABELS[r.order.kind])} (${tr(ORDER_SOURCE_LABELS[r.order.source])})`)],
+      ["届け先", placeName(r.order.dropoff.name)],
       ["かかった時間", fmtDuration(r.elapsed)],
-      ["期限", `${fmtDuration(r.order.limit)}${r.late ? "（遅れ）" : ""}`],
+      ["期限", `${fmtDuration(r.order.limit)}${r.late ? L("（遅れ）", " (late)") : ""}`],
       ["走った距離", km(r.ridden)],
       ["報酬", yen(0)],
       ["所持金", yen(money - r.reward)],
-      ["届けた数", `${count} 件（期限内 ${onTime} 件）`],
+      ["届けた数", L(`${count} 件（期限内 ${onTime} 件）`, `${count} (${onTime} on time)`)],
       ...extra,
     ]);
     this.button("配達アプリを開く", () => this.onOther(), true);
@@ -153,7 +171,7 @@ export class DeliveryPanel {
    * 横に「+報酬」を出す。数えている間も、ボタンはすぐ押せる
    */
   private countMoney(reward: number, money: number) {
-    const dd = (k: string) => [...this.rows.querySelectorAll("dt")].find((d) => d.textContent === k)?.nextElementSibling as HTMLElement | undefined;
+    const dd = (k: string) => [...this.rows.querySelectorAll("dt")].find((d) => d.textContent === tr(k))?.nextElementSibling as HTMLElement | undefined;
     const rew = dd("報酬");
     const wal = dd("所持金");
     if (!rew || !wal) return;
@@ -189,11 +207,12 @@ export class DeliveryStrip {
   update(st: { phase: "pickup" | "dropoff"; name: string; remaining: number; note: string; more?: number } | null) {
     this.root.classList.toggle("hidden", !st);
     if (!st) return;
-    const t = `${st.phase === "pickup" ? "受け取り" : "届け先"} ${st.name}${st.more ? `（ほか ${st.more} 件）` : ""}`;
+    const t = `${tr(st.phase === "pickup" ? "受け取り" : "届け先")} ${placeName(st.name)}${st.more ? L(`（ほか ${st.more} 件）`, ` (+${st.more} more)`) : ""}`;
     if (this.target.textContent !== t) this.target.textContent = t;
-    this.time.textContent = `残り ${fmtDuration(st.remaining)}`;
+    this.time.textContent = L(`残り ${fmtDuration(st.remaining)}`, `${fmtDuration(st.remaining)} left`);
     this.time.classList.toggle("late", st.remaining < 0);
-    if (this.note.textContent !== st.note) this.note.textContent = st.note;
+    const note = tr(st.note);
+    if (this.note.textContent !== note) this.note.textContent = note;
   }
 }
 
@@ -232,14 +251,14 @@ export class OfferCard {
   show(o: DeliveryOrder, fromHere: number, block: string | null = null) {
     this.body.replaceChildren();
     this.ok.disabled = !!block;
-    this.title.textContent = ORDER_SOURCE_LABELS[o.source];
+    this.title.textContent = tr(ORDER_SOURCE_LABELS[o.source]);
     this.timer.textContent = "";
     for (const [k, v] of [
       ["内容", ORDER_KIND_LABELS[o.kind]],
-      ["受け取り", o.pickedAtStart ? "その場で" : `${o.pickup.name}  直線 ${km(fromHere)}`],
-      ["届け先", `${o.dropoff.name}  直線 ${km(o.distance)}`],
+      ["受け取り", o.pickedAtStart ? "その場で" : L(`${o.pickup.name}  直線 ${km(fromHere)}`, `${placeName(o.pickup.name)}  ${km(fromHere)}`)],
+      ["届け先", L(`${o.dropoff.name}  直線 ${km(o.distance)}`, `${placeName(o.dropoff.name)}  ${km(o.distance)}`)],
       ["期限", fmtDuration(o.limit)],
-      ["報酬", `${o.reward} 円`],
+      ["報酬", L(`${o.reward} 円`, yen(o.reward))],
       ...(o.big ? [["大きさ", "大きめ"]] : []),
       ...(o.car ? [["運ぶ物", "車だけ"]] : []),
       ...(block ? [["受けられない", block]] : []),
@@ -251,7 +270,7 @@ export class OfferCard {
   }
 
   setTimer(s: number) {
-    const t = `${Math.max(0, Math.ceil(s))} 秒`;
+    const t = L(`${Math.max(0, Math.ceil(s))} 秒`, `${Math.max(0, Math.ceil(s))}s`);
     if (this.timer.textContent !== t) this.timer.textContent = t;
   }
 

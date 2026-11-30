@@ -45,4 +45,4 @@ export function countUp(el: HTMLElement, from: number, to: number, fmt: (n: numb
   });
 }
 
-export const yen = (n: number) => `${n.toLocaleString("ja-JP")} 円`;
+export { yen } from "../shared/i18n.ts";

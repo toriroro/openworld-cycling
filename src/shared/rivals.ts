@@ -4,6 +4,7 @@
 // 7 日より前の分（閉じていた間の古い分）は呼ばない（economy.ts の frozen と同じ）。
 
 import type { Arena, Company, DayAlloc, EconomyState } from "./economy.ts";
+import { L } from "./i18n.ts";
 import { pushNews } from "./news.ts";
 import { hashString, hashUnit } from "./world/hash.ts";
 
@@ -75,10 +76,10 @@ export const priceOf = (c: Company, depot: string) => c.prices?.[depot] ?? c.pri
 /** 値段の表示（営業所ごとに違えば「460〜520 円」） */
 export function priceLabel(c: Company): string {
   const ps = c.depots.map((d) => priceOf(c, d));
-  if (!ps.length) return `${c.price} 円`;
+  if (!ps.length) return L(`${c.price} 円`, `¥${c.price}`);
   const lo = Math.min(...ps);
   const hi = Math.max(...ps);
-  return lo === hi ? `${lo} 円` : `${lo}〜${hi} 円`;
+  return lo === hi ? L(`${lo} 円`, `¥${lo}`) : L(`${lo}〜${hi} 円`, `¥${lo}–${hi}`);
 }
 
 /** 業者の気質（無い業者は id から決める。前の保存の業者も同じ気質になる） */

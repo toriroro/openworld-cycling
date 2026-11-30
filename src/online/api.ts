@@ -5,6 +5,7 @@
 import { platform } from "../platform/index.ts";
 import { type Account, type AuthResponse, type CloudDoc, deriveLoginKey, type SaveResponse } from "../shared/online.ts";
 import type { TrackWire } from "../shared/rider-track.ts";
+import { L } from "../shared/i18n.ts";
 
 export class ApiError extends Error {
   constructor(
@@ -50,7 +51,7 @@ async function call<T>(method: string, path: string, opts: { token?: string | nu
     /* 本文が JSON でない（門の 401 など） */
   }
   if (!res.ok) {
-    const msg = typeof json.message === "string" ? json.message : `サーバーのエラー（${res.status}）`;
+    const msg = typeof json.message === "string" ? json.message : L(`サーバーのエラー（${res.status}）`, `Server error (${res.status})`);
     throw new ApiError(res.status, typeof json.error === "string" ? json.error : "error", msg, json);
   }
   return json as T;

@@ -3,6 +3,7 @@
 // 中身はその場の事実（頼み事・行き先・期限・結果・値段）に結びつける。物語の地の文・標語は置かない（CLAUDE.md の画面の文言）。
 
 import type { OrderKind } from "./delivery.ts";
+import { L, lang, nm, tr, yen } from "./i18n.ts";
 
 export type TalkScene = "request" | "ship" | "pickup" | "dropoff" | "rest" | "shoved";
 
@@ -36,8 +37,18 @@ export interface Talk {
   line: string;
 }
 
+/** 言葉の組（日本語・英語）。同じ並びの番号で選ぶので、どちらの言語でも同じ人は同じ言い方になる */
+type Pair = readonly [ja: string, en: string];
+
 /** 忘れ物の品（種で選ぶ） */
-const FORGOT_ITEMS = ["鍵", "財布", "弁当", "傘", "充電器", "定期入れ"];
+const FORGOT_ITEMS: readonly Pair[] = [
+  ["鍵", "house key"],
+  ["財布", "wallet"],
+  ["弁当", "lunch box"],
+  ["傘", "umbrella"],
+  ["充電器", "phone charger"],
+  ["定期入れ", "commuter pass"],
+];
 
 /** 種と場面から 0 以上の整数（三角関数を使わない。モック仕様 4.2） */
 export function talkHash(seed: number, salt: number): number {
@@ -49,8 +60,25 @@ export function talkHash(seed: number, salt: number): number {
 }
 
 const pick = <T>(list: readonly T[], seed: number, salt: number): T => list[talkHash(seed, salt) % list.length];
+/** 組から今の言語の方 */
+const say = (p: Pair): string => L(p[0], p[1]);
+/** 立場と言葉（立場は今の言語で） */
+const talk = (who: Pair, line: string): Talk => ({ who: say(who), line });
+
+const ASKER: Pair = ["頼む人", "Client"];
+const HOME: Pair = ["家の人", "Resident"];
+const SHOP: Pair = ["店の人", "Shop staff"];
+const RECEIVER: Pair = ["受け取る人", "Recipient"];
+const RIDER: Pair = ["配達員", "Courier"];
 
 function fill(t: string, i: TalkInput, item = "") {
+  if (lang() === "en")
+    return t
+      .replaceAll("{dest}", nm(i.dest ?? ""))
+      .replaceAll("{min}", String(i.minutes ?? ""))
+      .replaceAll("{late}", String(i.lateMin ?? ""))
+      .replaceAll("{item}", item || tr(i.item ?? ""))
+      .replaceAll("{price}", yen(i.price ?? 0));
   return t
     .replaceAll("{dest}", i.dest ?? "")
     .replaceAll("{min}", String(i.minutes ?? ""))
@@ -64,37 +92,108 @@ export function talkLine(i: TalkInput): Talk | null {
   switch (i.scene) {
     case "request": {
       if (i.kind === "forgot") {
-        const item = pick(FORGOT_ITEMS, i.seed, 1);
-        return { who: "頼む人", line: fill(pick(["{dest}まで、この{item}を届けてほしい。{min} 分以内で", "{item}を忘れていった人がいて。{dest}まで頼める？ {min} 分以内だと助かる"], i.seed, 2), i, item) };
+        const item = say(pick(FORGOT_ITEMS, i.seed, 1));
+        const lines: Pair[] = [
+          ["{dest}まで、この{item}を届けてほしい。{min} 分以内で", "Could you take this {item} to {dest}? Within {min} min, please."],
+          ["{item}を忘れていった人がいて。{dest}まで頼める？ {min} 分以内だと助かる", "Someone left their {item} here. Can you get it to {dest}? {min} min would be great."],
+        ];
+        return talk(ASKER, fill(say(pick(lines, i.seed, 2)), i, item));
       }
-      if (i.kind === "shopping") return { who: "頼む人", line: fill(pick(["{dest}で頼んである物を受け取って、ここまで持ってきて。{min} 分以内で", "{dest}の品を取ってきてほしい。ここで待ってる。{min} 分以内で"], i.seed, 2), i) };
-      if (i.kind === "papers") return { who: "頼む人", line: fill(pick(["この書類を{dest}へ。{min} 分以内に着かないと間に合わない", "急ぎの書類。{dest}まで {min} 分以内でお願い"], i.seed, 2), i) };
+      if (i.kind === "shopping") {
+        const lines: Pair[] = [
+          ["{dest}で頼んである物を受け取って、ここまで持ってきて。{min} 分以内で", "Pick up my order at {dest} and bring it here. Within {min} min."],
+          ["{dest}の品を取ってきてほしい。ここで待ってる。{min} 分以内で", "Could you grab my things from {dest}? I'll wait here. {min} min, tops."],
+        ];
+        return talk(ASKER, fill(say(pick(lines, i.seed, 2)), i));
+      }
+      if (i.kind === "papers") {
+        const lines: Pair[] = [
+          ["この書類を{dest}へ。{min} 分以内に着かないと間に合わない", "These papers go to {dest}. If they're not there in {min} min, I'm done for."],
+          ["急ぎの書類。{dest}まで {min} 分以内でお願い", "Rush papers! {dest} in {min} min, please."],
+        ];
+        return talk(ASKER, fill(say(pick(lines, i.seed, 2)), i));
+      }
       return null;
     }
-    case "ship":
-      return { who: "家の人", line: fill(pick(["この箱を{dest}まで。{min} 分以内でお願い", "{dest}宛ての荷物、頼めるかな。{min} 分以内で"], i.seed, 2), i) };
+    case "ship": {
+      const lines: Pair[] = [
+        ["この箱を{dest}まで。{min} 分以内でお願い", "This box goes to {dest}. Within {min} min, please."],
+        ["{dest}宛ての荷物、頼めるかな。{min} 分以内で", "Can you take this parcel to {dest}? Within {min} min."],
+      ];
+      return talk(HOME, fill(say(pick(lines, i.seed, 2)), i));
+    }
     case "pickup": {
       const n = i.count ?? 0;
       const at = i.regularAt ?? 3;
-      if (n >= at) return { who: "店の人", line: fill(pick(["いつもありがとう。{dest}まで頼むよ", "また来てくれた。{dest}までお願い"], i.seed, 3), i) };
-      if (n === at - 1) return { who: "店の人", line: fill(`うちから ${at} 件目だね。届けてくれたら、次から直接頼むよ`, i) };
-      return { who: "店の人", line: fill(pick(["できてるよ。{dest}までお願い", "はい、これ。{dest}までね", "お待たせ。{dest}まで頼むね"], i.seed, 3), i) };
+      if (n >= at) {
+        const lines: Pair[] = [
+          ["いつもありがとう。{dest}まで頼むよ", "Thanks as always. {dest}, please!"],
+          ["また来てくれた。{dest}までお願い", "You again! Good. This one's for {dest}."],
+        ];
+        return talk(SHOP, fill(say(pick(lines, i.seed, 3)), i));
+      }
+      if (n === at - 1) return talk(SHOP, fill(L(`うちから ${at} 件目だね。届けてくれたら、次から直接頼むよ`, `That's order no. ${at} from us. Deliver this and we'll call you directly next time.`), i));
+      const lines: Pair[] = [
+        ["できてるよ。{dest}までお願い", "All ready. {dest}, please."],
+        ["はい、これ。{dest}までね", "Here you go. To {dest}!"],
+        ["お待たせ。{dest}まで頼むね", "Sorry for the wait. {dest}, please."],
+      ];
+      return talk(SHOP, fill(say(pick(lines, i.seed, 3)), i));
     }
     case "dropoff": {
-      if ((i.lateMin ?? 0) > 0) return { who: "受け取る人", line: fill(pick(["{late} 分遅れたね。受け取りました", "待ってたよ。{late} 分遅れか。どうも"], i.seed, 4), i) };
-      if ((i.share ?? 1) < 0.5) return { who: "受け取る人", line: pick(["もう着いたの？ 早いね。ありがとう", "早い。助かりました"], i.seed, 4) };
-      return { who: "受け取る人", line: pick(["ありがとう、受け取りました", "どうも、ご苦労さま", "はい、確かに"], i.seed, 4) };
+      if ((i.lateMin ?? 0) > 0) {
+        const lines: Pair[] = [
+          ["{late} 分遅れたね。受け取りました", "{late} min late. Well, I've got it."],
+          ["待ってたよ。{late} 分遅れか。どうも", "I've been waiting. {late} min late... thanks, I guess."],
+        ];
+        return talk(RECEIVER, fill(say(pick(lines, i.seed, 4)), i));
+      }
+      if ((i.share ?? 1) < 0.5) {
+        const lines: Pair[] = [
+          ["もう着いたの？ 早いね。ありがとう", "Here already? That was quick. Thanks!"],
+          ["早い。助かりました", "Wow, fast. You saved me!"],
+        ];
+        return talk(RECEIVER, say(pick(lines, i.seed, 4)));
+      }
+      const lines: Pair[] = [
+        ["ありがとう、受け取りました", "Thanks, got it."],
+        ["どうも、ご苦労さま", "Thanks. Good work!"],
+        ["はい、確かに", "Yep, that's everything."],
+      ];
+      return talk(RECEIVER, say(pick(lines, i.seed, 4)));
     }
-    case "rest":
-      return { who: "店の人", line: fill(pick(["{item}ですね。{price} 円です", "{item}、{price} 円になります"], i.seed, 5), i) };
+    case "rest": {
+      const lines: Pair[] = [
+        ["{item}ですね。{price} 円です", "One {item}? That's {price}."],
+        ["{item}、{price} 円になります", "{item}. That'll be {price}."],
+      ];
+      return talk(SHOP, fill(say(pick(lines, i.seed, 5)), i));
+    }
     case "shoved": {
       // 「横」で押された配達員（配達の草案 39 章）。count はこの人を押した回数（今回を含む）。
       // 1 回目と、体力が尽きた時は必ず。ほかは 3 回に 1 回ほど（種と回数で決まる）
       const n = i.count ?? 1;
-      if ((i.energy ?? 100) <= 0) return { who: "配達員", line: pick(["もう脚が残ってない。ゆっくり行くよ", "勘弁して。もう速く走れない"], i.seed, 6) };
+      if ((i.energy ?? 100) <= 0) {
+        const lines: Pair[] = [
+          ["もう脚が残ってない。ゆっくり行くよ", "My legs are gone. I'm taking it slow."],
+          ["勘弁して。もう速く走れない", "Give me a break. I can't go fast anymore."],
+        ];
+        return talk(RIDER, say(pick(lines, i.seed, 6)));
+      }
       if (n > 1 && talkHash(i.seed, 60 + n) % 3 !== 0) return null;
-      if (n >= 3) return { who: "配達員", line: pick(["何回押すんだ！", "しつこいな、もう！"], i.seed, 6 + n) };
-      return { who: "配達員", line: pick(["危ないな！", "うわっ、寄りすぎ！", "ちょっと、押さないで！"], i.seed, 6 + n) };
+      if (n >= 3) {
+        const lines: Pair[] = [
+          ["何回押すんだ！", "How many times are you gonna shove me?!"],
+          ["しつこいな、もう！", "Knock it off already!"],
+        ];
+        return talk(RIDER, say(pick(lines, i.seed, 6 + n)));
+      }
+      const lines: Pair[] = [
+        ["危ないな！", "Watch it!"],
+        ["うわっ、寄りすぎ！", "Whoa, too close!"],
+        ["ちょっと、押さないで！", "Hey, quit pushing!"],
+      ];
+      return talk(RIDER, say(pick(lines, i.seed, 6 + n)));
     }
   }
 }

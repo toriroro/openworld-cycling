@@ -3,6 +3,8 @@
 // 文言は画面の文言の規則どおり、事実と数値だけ。
 
 import type { Arena, EconomyState, Territory } from "./economy.ts";
+import { L, lang, tr } from "./i18n.ts";
+import { shipperLabel } from "./isle.ts";
 
 export type NewsKind = "took" | "lost" | "rank" | "top" | "depot" | "depotClose" | "closed" | "opened" | "kind" | "price" | "hire" | "raid" | "invade" | "retreat" | "sold" | "flyer" | "buy" | "haul" | "bid";
 
@@ -138,14 +140,73 @@ export function nextRival(t: Territory, mine: string): { rank: number; id: strin
 }
 
 /** 速報の日の見出し（今日・昨日・n 日前） */
-export const newsAgo = (day: number, today: number) => (day >= today ? "今日" : day === today - 1 ? "昨日" : `${today - day} 日前`);
+export const newsAgo = (day: number, today: number) => (day >= today ? tr("今日") : day === today - 1 ? tr("昨日") : L(`${today - day} 日前`, `${today - day} days ago`));
+
+// ---- 速報の英語（保存した text は日本語のまま。画面に出す時だけ、決まった形の文を組み直す） ----
+
+/** 業者・丁目・荷主の名前（島内の運輸の荷主は「業種 (地区)」） */
+const nmx = shipperLabel;
+/** 「A・B」「A・Bほか 2 か所」 */
+const listEn = (x: string) => {
+  const m = /^(.+)ほか (\d+) か所$/.exec(x);
+  const parts = (m ? m[1] : x).split("・").map(nmx).join(", ");
+  return m ? `${parts} +${m[2]} more` : parts;
+};
+/** 廃業の理由（Company.reason） */
+const reasonEn = (r: string) => {
+  const dur = (d: string) => (d === "1 か月" ? "1 month" : d.replace(/^(\d+) 日$/, "$1 days"));
+  let m = /^資金がマイナスのまま (.+)$/.exec(r);
+  if (m) return `negative funds for ${dur(m[1])}`;
+  m = /^シェア ([\d.]+)% 未満のまま (.+)$/.exec(r);
+  if (m) return `share under ${m[1]}% for ${dur(m[2])}`;
+  m = /^営業所の周りの取り分 (\d+)% 未満が (\d+) 日$/.exec(r);
+  if (m) return `local share under ${m[1]}% for ${m[2]} days`;
+  return tr(r);
+};
+const yenEn = (n: string) => `¥${Number(n).toLocaleString("en-US")}`;
+const NEWS_EN: [RegExp, (m: RegExpExecArray) => string][] = [
+  [/^(.+?)が廃業（(.+?)）(?:。(.+)の営業所が空いた（(\d+) 日）)?$/, (m) => `${nmx(m[1])} closed (${reasonEn(m[2])})${m[3] ? `. Depots free at ${listEn(m[3])} (${m[4]} days)` : ""}`],
+  [/^(.+?)が(.+?)の(.+?)の便を取った（1 日 (\d+) 便(・大口)?・1 便 ([\d,]+) 千円）$/, (m) => `${nmx(m[1])} won ${nmx(m[2])}'s ${tr(m[3]).toLowerCase()} freight (${m[4]} runs/day${m[5] ? ", bulk" : ""}, ¥${m[6]}k/run)`],
+  [/^(.+?)の(.+?)の便を取った（(.+?)へ、入札 (\d+)%(?:、相手 (\d+) 社)?）$/, (m) => `Won ${nmx(m[1])}'s ${tr(m[2]).toLowerCase()} freight (to ${nmx(m[3])}, bid ${m[4]}%${m[5] ? `, ${m[5]} rivals` : ""})`],
+  [/^(.+?)の(.+?)の入札で(.+?)に負けた（入札 (\d+)%）$/, (m) => `Lost the ${nmx(m[1])} ${tr(m[2]).toLowerCase()} bid to ${nmx(m[3])} (bid ${m[4]}%)`],
+  [/^(.+?)が(.+?)の(.+?)の営業所を買った（配達員 (\d+) 人も移る）$/, (m) => `${nmx(m[1])} bought ${nmx(m[2])}'s depot at ${nmx(m[3])} (${m[4]} couriers move too)`],
+  [/^(.+?)が(.+?)の営業所を(.+?)に売った（配達員 (\d+) 人も移る）$/, (m) => `${nmx(m[1])} sold its ${nmx(m[2])} depot to ${nmx(m[3])} (${m[4]} couriers move too)`],
+  [/^(.+?)が(.+?)の営業所を閉じた（周りの取り分 (\d+)% 未満が (\d+) 日）$/, (m) => `${nmx(m[1])} closed its ${nmx(m[2])} depot (local share under ${m[3]}% for ${m[4]} days)`],
+  [/^(.+?)が(.+?)の営業所を閉じた$/, (m) => `${nmx(m[1])} closed its ${nmx(m[2])} depot`],
+  [/^(.+?)が値段を戻した（(\d+) → (\d+) 円）$/, (m) => `${nmx(m[1])} reset its price (${yenEn(m[2])} → ${yenEn(m[3])})`],
+  [/^(.+?)が(.+?)の値段を戻した（(\d+) → (\d+) 円）$/, (m) => `${nmx(m[1])} reset prices at ${listEn(m[2])} (${yenEn(m[3])} → ${yenEn(m[4])})`],
+  [/^(.+?)が(.+?)の営業所で値下げ（(\d+) → (\d+) 円。(.+?)に押されて）$/, (m) => `${nmx(m[1])} cut prices at ${nmx(m[2])} (${yenEn(m[3])} → ${yenEn(m[4])}, pressed by ${nmx(m[5])})`],
+  [/^(.+?)が配達員を (\d+) 人足した（(.+?)に押されて、(\d+) 人）$/, (m) => `${nmx(m[1])} hired ${m[2]} couriers (pressed by ${nmx(m[3])}, now ${m[4]})`],
+  [/^(.+?)が(.+?)の周りにチラシ（(\d+) 日。(.+?)に押されて）$/, (m) => `${nmx(m[1])} put out flyers around ${nmx(m[2])} (${m[3]} days, pressed by ${nmx(m[4])})`],
+  [/^(.+?)が(.+?)の地元の(.+?)に営業所（(.+?)は赤字）$/, (m) => `${nmx(m[1])} opened a depot at ${nmx(m[3])} on ${nmx(m[2])}'s home turf (${nmx(m[4])} is losing money)`],
+  [/^(.+?)が(.+?)の多く運ぶ(.+?)に営業所$/, (m) => `${nmx(m[1])} opened a depot at ${nmx(m[3])}, a busy block for ${nmx(m[2])}`],
+  [/^(.+?)が(.+)の近くの(.+?)に営業所（運輸）$/, (m) => `${nmx(m[1])} opened a depot at ${nmx(m[3])} near ${nmx(m[2])} (transport)`],
+  [/^(.+?)が(.+?)に営業所$/, (m) => `${nmx(m[1])} opened a depot at ${nmx(m[2])}`],
+  [/^(.+?)が開業（(.+?)、配達員 (\d+) 人）$/, (m) => `${nmx(m[1])} started (${listEn(m[2])}, ${m[3]} couriers)`],
+  [/^(.+?)が(大手|中堅|個人)に（配達員 (\d+) 人）$/, (m) => `${nmx(m[1])} is now ${tr(m[2])} (${m[3]} couriers)`],
+  [/^(.+?)を取った(?:（(.+?)から）)?$/, (m) => `Took ${listEn(m[1])}${m[2] ? ` from ${nmx(m[2])}` : ""}`],
+  [/^(.+?)を(.+?)に取られた$/, (m) => `Lost ${listEn(m[1])} to ${nmx(m[2])}`],
+  [/^(.+?)の持ち主が無くなった$/, (m) => `${listEn(m[1])} now has no owner`],
+  [/^売上 1 週で (\d+) 位 → (\d+) 位(?:（(.+?)を抜いた）|（(.+?)に抜かれた）)?$/, (m) => `Weekly sales rank ${m[1]} → ${m[2]}${m[3] ? ` (passed ${listEn(m[3])})` : m[4] ? ` (passed by ${listEn(m[4])})` : ""}`],
+  [/^商圏面積の 1 位が (.+?) → (.+)$/, (m) => `Largest territory: ${nmx(m[1])} → ${nmx(m[2])}`],
+];
+
+/** 速報の 1 行を今の言語にする（英語の形が無ければ日本語のまま） */
+export function newsText(text: string): string {
+  if (lang() !== "en") return text;
+  for (const [re, f] of NEWS_EN) {
+    const m = re.exec(text);
+    if (m) return f(m);
+  }
+  return text;
+}
 
 /** 速報の行（新しい順に n 行）。mineOnly で自分に関わる行だけ */
 export function newsLines(s: EconomyState, today: number, n: number, mineOnly = false): { ago: string; text: string; mine: boolean }[] {
   // 日の新しい順（同じ日は記録した順のまま）
   const list = (s.news ?? []).filter((x) => !mineOnly || x.mine).sort((a, b) => a.day - b.day);
   const out: { ago: string; text: string; mine: boolean }[] = [];
-  for (let i = list.length - 1; i >= 0 && out.length < n; i--) out.push({ ago: newsAgo(list[i].day, today), text: list[i].text, mine: !!list[i].mine });
+  for (let i = list.length - 1; i >= 0 && out.length < n; i--) out.push({ ago: newsAgo(list[i].day, today), text: newsText(list[i].text), mine: !!list[i].mine });
   return out;
 }
 
@@ -154,8 +215,8 @@ export function rivalLine(arena: Arena, t: Territory, mine: string): string {
   const r = nextRival(t, mine);
   const f = closeFights(arena, t, mine);
   const parts: string[] = [];
-  if (r) parts.push(`次に抜く相手 ${r.name}（売上 1 週 ${r.rank - 1} 位、差 ${Math.round(r.gapSales / 1000).toLocaleString("ja-JP")} 千円）`);
-  else if (t.entities.some((e) => e.id === mine)) parts.push("売上 1 週 1 位");
-  if (f.length) parts.push(`接戦の丁目 ${f.length}（リード ${f.filter((x) => x.leading).length}）`);
+  if (r) parts.push(L(`次に抜く相手 ${r.name}（売上 1 週 ${r.rank - 1} 位、差 ${Math.round(r.gapSales / 1000).toLocaleString("ja-JP")} 千円）`, `Next to pass: ${tr(r.name)} (#${r.rank - 1} weekly sales, gap ¥${Math.round(r.gapSales / 1000).toLocaleString("en-US")}k)`));
+  else if (t.entities.some((e) => e.id === mine)) parts.push(tr("売上 1 週 1 位"));
+  if (f.length) parts.push(L(`接戦の丁目 ${f.length}（リード ${f.filter((x) => x.leading).length}）`, `Close blocks ${f.length} (leading ${f.filter((x) => x.leading).length})`));
   return parts.join("  ");
 }

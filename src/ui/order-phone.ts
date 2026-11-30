@@ -3,10 +3,11 @@
 
 import { platform } from "../platform/index.ts";
 import { type DeliveryOrder, ORDER_KIND_LABELS, ORDER_SOURCE_LABELS } from "../shared/delivery.ts";
-import { fmtDuration } from "./delivery-panel.ts";
+import { fmtDuration, placeName } from "./delivery-panel.ts";
+import { L, nm, tr, yen } from "../shared/i18n.ts";
 import type { Talk, TalkLook } from "../shared/talk.ts";
 import { talkRow } from "./talk-view.ts";
-import { chip, el, kpi, kpis, line, yen } from "./widgets.ts";
+import { chip, el, kpi, kpis, line, yen as wyen } from "./widgets.ts";
 
 /** アプリの下のタブ（配達の草案 32 章）: 注文（届いた物の一覧）・配達中（持っている注文）・記録（今日と合わせての数） */
 export type PhoneTab = "orders" | "active" | "record";
@@ -29,10 +30,12 @@ export interface PhoneInfo {
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
+/** お金（日本語は「1,200 円」、英語は ¥1,200） */
+const money = wyen;
 const km = (m: number) => `${(m / 1000).toFixed(1)} km`;
 const OPEN_KEY = "phone-open";
 
@@ -102,7 +105,7 @@ export class OrderPhone {
     h("span", "phone-battery", "", icons);
     this.head = h("button", "phone-head", "", screen);
     this.head.type = "button";
-    this.head.setAttribute("aria-label", "配達アプリを開く・畳む");
+    this.head.setAttribute("aria-label", tr("配達アプリを開く・畳む"));
     h("span", "phone-app-icon", "", this.head);
     h("span", "phone-title", "配達アプリ", this.head);
     this.count = h("span", "phone-count", "", this.head);
@@ -166,39 +169,40 @@ export class OrderPhone {
     const top = p.scrollTop;
     p.replaceChildren();
     if (this.tab === "active") {
-      if (!n) el("div", "phone-empty", `持っている注文は無い（同時に ${info.carry} 件まで）`, p);
+      if (!n) el("div", "phone-empty", L(`持っている注文は無い（同時に ${info.carry} 件まで）`, `No orders held (up to ${info.carry})`), p);
       for (const a of info.active) {
         const card = el("div", `phone-item phone-active${a.heading ? " heading" : ""}`, "", p);
         const top = el("div", "phone-top", "", card);
-        el("span", "phone-reward", yen(a.reward), top);
-        chip(top, a.phase === "pickup" ? "受け取り" : "届け先", a.phase === "pickup" ? "warn" : "good");
-        const left = el("span", "phone-remain", `残り ${fmtDuration(a.remaining)}`, top);
+        el("span", "phone-reward", money(a.reward), top);
+        chip(top, tr(a.phase === "pickup" ? "受け取り" : "届け先"), a.phase === "pickup" ? "warn" : "good");
+        const left = el("span", "phone-remain", L(`残り ${fmtDuration(a.remaining)}`, `${fmtDuration(a.remaining)} left`), top);
         if (a.remaining < 60) left.classList.add("late");
-        el("div", "phone-line", a.target, card);
+        el("div", "phone-line", placeName(a.target), card);
         const track = el("div", "phone-track", "", card);
         el("div", "phone-bar", "", track).style.transform = `scaleX(${Math.max(0, Math.min(1, a.remaining / Math.max(1, a.limit)))})`;
         if (!a.heading) {
-          const go = el("button", "btn delivery-primary phone-ok phone-go", "こちらへ向かう", card);
+          const go = el("button", "btn delivery-primary phone-ok phone-go", tr("こちらへ向かう"), card);
           go.type = "button";
           go.addEventListener("click", () => this.onFocus(a.no));
-        } else el("div", "phone-line phone-limit", "向かっている", card);
+        } else el("div", "phone-line phone-limit", tr("向かっている"), card);
       }
     } else {
       const k = kpis(p);
       k.classList.add("phone-kpis");
-      kpi(k, `今日（${info.today.weekday}）`, yen(info.today.earned), `${info.today.delivered} 件`);
-      kpi(k, "所持金", yen(info.money), info.company ?? "");
+      kpi(k, L(`今日（${info.today.weekday}）`, `Today (${tr(`${info.today.weekday}曜`)})`), money(info.today.earned), L(`${info.today.delivered} 件`, `${info.today.delivered} delivered`));
+      kpi(k, tr("所持金"), money(info.money), info.company ? nm(info.company) : "");
       const box = el("div", "phone-item phone-record", "", p);
-      line(box, "今日 届けた", `${info.today.delivered} 件（期限内 ${info.today.onTime} 件）`);
-      line(box, "合わせて 届けた", `${info.total.delivered} 件`);
-      line(box, "期限内", info.total.delivered ? `${Math.round((info.total.onTime / info.total.delivered) * 100)}%` : "−");
-      line(box, "常連の店", `${info.total.regulars} 店`);
+      line(box, tr("今日 届けた"), L(`${info.today.delivered} 件（期限内 ${info.today.onTime} 件）`, `${info.today.delivered} (${info.today.onTime} on time)`));
+      line(box, tr("合わせて 届けた"), L(`${info.total.delivered} 件`, `${info.total.delivered}`));
+      line(box, tr("期限内"), info.total.delivered ? `${Math.round((info.total.onTime / info.total.delivered) * 100)}%` : "−");
+      line(box, tr("常連の店"), L(`${info.total.regulars} 店`, `${info.total.regulars}`));
     }
     p.scrollTop = top;
   }
 
   /** 一覧の上の帯。text が空なら隠す。onTap があれば押せる（押すと経路を引く） */
-  setTip(text: string, onTap: (() => void) | null) {
+  setTip(ja: string, onTap: (() => void) | null) {
+    const text = tr(ja);
     if (this.tip.textContent !== text) {
       this.tip.textContent = text;
       this.tip.title = text;
@@ -221,11 +225,12 @@ export class OrderPhone {
   /** 一覧を描き直す（届いた物を足し、消えた物を薄くしてから外す） */
   update(items: PhoneItem[], note: string) {
     const n = items.length;
-    const c = n ? `${n} 件` : "";
+    const c = n ? L(`${n} 件`, `${n}`) : "";
     if (this.count.textContent !== c) this.count.textContent = c;
+    note = tr(note);
     if (this.state.textContent !== note) this.state.textContent = note;
     this.root.classList.toggle("has-items", n > 0);
-    const emptyText = n ? "" : note ? note : "注文を待っている";
+    const emptyText = n ? "" : note ? note : tr("注文を待っている");
     if (this.empty.textContent !== emptyText) this.empty.textContent = emptyText;
     this.empty.classList.toggle("hidden", n > 0);
     const live = new Set(items.map((x) => x.order.no));
@@ -251,17 +256,17 @@ export class OrderPhone {
         else this.tip.after(r.root);
       }
       prev = r.root;
-      const left = it.here ? "目の前" : `残り ${fmtDuration(it.remain)}`;
+      const left = it.here ? tr("目の前") : L(`残り ${fmtDuration(it.remain)}`, `${fmtDuration(it.remain)} left`);
       if (r.remain.textContent !== left) r.remain.textContent = left;
       r.bar.style.transform = `scaleX(${it.here ? 1 : Math.max(0, Math.min(1, it.remain / it.life))})`;
       r.root.classList.toggle("soon", !it.here && it.remain < 15);
       r.root.classList.toggle("here", !!it.here);
       r.way.classList.toggle("hidden", !it.sameWay);
       r.fight.classList.toggle("hidden", !it.contested);
-      const from = it.order.pickedAtStart ? "受け取り その場で" : `受け取り ${it.order.pickup.name}  ${km(it.fromHere)}`;
+      const from = it.order.pickedAtStart ? L("受け取り その場で", "Pickup right here") : L(`受け取り ${it.order.pickup.name}  ${km(it.fromHere)}`, `Pickup ${placeName(it.order.pickup.name)}  ${km(it.fromHere)}`);
       if (r.from.textContent !== from) r.from.textContent = from;
       r.ok.disabled = !!it.block;
-      const why = it.block ?? "";
+      const why = tr(it.block ?? "");
       if (r.why.textContent !== why) r.why.textContent = why;
       r.root.classList.toggle("open", this.selected === it.order.no);
     }
@@ -272,16 +277,16 @@ export class OrderPhone {
     setTimeout(() => root.classList.remove("new"), 600);
     if (talk) root.append(talkRow(talk.talk, talk.look, "talk-row phone-talk"));
     const top = h("div", "phone-top", "", root);
-    h("span", "phone-reward", `${o.reward} 円`, top);
-    h("span", "phone-kind", o.source === "app" ? ORDER_KIND_LABELS[o.kind] : `${ORDER_KIND_LABELS[o.kind]}・${ORDER_SOURCE_LABELS[o.source]}`, top);
+    h("span", "phone-reward", L(`${o.reward} 円`, yen(o.reward)), top);
+    h("span", "phone-kind", o.source === "app" ? ORDER_KIND_LABELS[o.kind] : L(`${ORDER_KIND_LABELS[o.kind]}・${ORDER_SOURCE_LABELS[o.source]}`, `${tr(ORDER_KIND_LABELS[o.kind])} · ${tr(ORDER_SOURCE_LABELS[o.source])}`), top);
     if (o.big) h("span", "phone-kind", "大きめ", top);
     if (o.car) h("span", "phone-kind car-only", "車", top);
     const way = h("span", "phone-kind same-way hidden", "同じ方面", top);
     const fight = h("span", "phone-kind contested hidden", "接戦", top);
     const remain = h("span", "phone-remain", "", top);
     const from = h("div", "phone-line", "", root);
-    h("div", "phone-line", `届け先 ${o.dropoff.name}  ${km(o.distance)}`, root);
-    h("div", "phone-line phone-limit", `期限 ${fmtDuration(o.limit)}`, root);
+    h("div", "phone-line", L(`届け先 ${o.dropoff.name}  ${km(o.distance)}`, `Drop-off ${placeName(o.dropoff.name)}  ${km(o.distance)}`), root);
+    h("div", "phone-line phone-limit", L(`期限 ${fmtDuration(o.limit)}`, `Limit ${fmtDuration(o.limit)}`), root);
     const track = h("div", "phone-track", "", root);
     const bar = h("div", "phone-bar", "", track);
     const act = h("div", "phone-act", "", root);

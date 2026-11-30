@@ -2,13 +2,20 @@
 // 品・頼める事ごとに値段・効き目・かかる時間と、押す釦。文言は操作・状態・事実情報だけ。中身は src/game.ts が作る。
 
 import type { RestStop } from "../shared/rest-stops.ts";
+import { L, tr, yen } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
+};
+
+/** 値段の欄（「1,200 円」の形）を今の言語にする。ほかの形は表で引く */
+const priceText = (s: string) => {
+  const m = /^([\d,]+) 円$/.exec(s);
+  return m ? L(s, yen(Number(m[1].replace(/,/g, "")))) : tr(s);
 };
 
 /** 札の 1 行（押せる釦） */
@@ -23,7 +30,7 @@ export interface CardEntry {
 }
 
 export function fmtSeconds(s: number): string {
-  return s < 60 ? `${s} 秒` : `${Math.round(s / 60)} 分`;
+  return s < 60 ? L(`${s} 秒`, `${s}s`) : L(`${Math.round(s / 60)} 分`, `${Math.round(s / 60)} min`);
 }
 
 export class RestCard {
@@ -58,11 +65,11 @@ export class RestCard {
 
   /** 出す・出し直す。state は見出しの右、rows は具合などの行、entries は押せる釦の並び、close は閉じる釦の字（自転車店は「配達に戻る」） */
   show(stop: RestStop, state: string, rows: [string, string][], entries: CardEntry[], note = "", close = "閉じる") {
-    this.close.textContent = close;
+    this.close.textContent = tr(close);
     this.close.classList.toggle("primary", close !== "閉じる");
     this.stop = stop;
-    this.title.textContent = stop.name;
-    this.state.textContent = state;
+    this.title.textContent = tr(stop.name);
+    this.state.textContent = tr(state);
     this.rows.replaceChildren();
     for (const [k, v] of rows) {
       h("dt", "", k, this.rows);
@@ -74,12 +81,12 @@ export class RestCard {
       b.type = "button";
       b.disabled = !!e.why;
       h("span", "rest-name", e.name, b);
-      h("span", "rest-price", e.price, b);
+      h("span", "rest-price", priceText(e.price), b);
       if (e.gain) h("span", "rest-gain", e.gain, b);
       if (e.why) h("span", "rest-why", e.why, b);
       b.addEventListener("click", e.onClick);
     }
-    this.note.textContent = note;
+    this.note.textContent = tr(note);
     this.root.classList.remove("hidden");
   }
 

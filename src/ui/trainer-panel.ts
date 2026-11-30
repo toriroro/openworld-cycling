@@ -3,11 +3,12 @@
 
 import { BIKE_MASS, BODY_MASS } from "../shared/save.ts";
 import type { DeviceRole, SlotInfo } from "../sim/trainer/link.ts";
+import { L, tr } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -174,23 +175,23 @@ export class TrainerPanel {
 
   update(v: TrainerView) {
     this.note.classList.toggle("hidden", v.available && !v.error);
-    this.note.textContent = !v.available ? "このブラウザは Bluetooth に対応していない（PC・Android の Chrome か Edge で使える）" : v.error ? `接続できなかった: ${v.error}` : "";
+    this.note.textContent = !v.available ? tr("このブラウザは Bluetooth に対応していない（PC・Android の Chrome か Edge で使える）") : v.error ? L(`接続できなかった: ${v.error}`, `Couldn't connect: ${tr(v.error)}`) : "";
     for (const role of ["trainer", "heart"] as const) {
       const r = this.rows[role];
       const s = v[role];
-      r.name.textContent = s ? s.name : "";
-      r.state.textContent = v.busy === role ? "接続している" : s ? stateText(role, s, v.signal) : "未接続";
+      r.name.textContent = s ? tr(s.name) : "";
+      r.state.textContent = tr(v.busy === role ? "接続している" : s ? stateText(role, s, v.signal) : "未接続");
       r.connect.disabled = !v.available || v.busy !== null;
-      r.connect.textContent = s ? "選び直す" : "つなぐ";
+      r.connect.textContent = tr(s ? "選び直す" : "つなぐ");
       r.drop.disabled = !s;
       if (r.virtual) r.virtual.disabled = v.busy !== null;
     }
     const rc = v.record;
     this.rec.state.textContent = rc.samples
-      ? `${fmtDuration(rc.seconds)}・${(rc.distance / 1000).toFixed(2)} km${rc.full ? "・上限の 12 時間に達した" : ""}`
-      : "記録なし（トレーナーで走ると残る）";
+      ? `${fmtDuration(rc.seconds)}${L("・", " · ")}${(rc.distance / 1000).toFixed(2)} km${rc.full ? L("・上限の 12 時間に達した", " · Reached the 12-hour limit") : ""}`
+      : tr("記録なし（トレーナーで走ると残る）");
     this.rec.exp.disabled = !rc.samples;
     this.rec.clear.disabled = !rc.samples;
-    this.rec.clear.textContent = rc.clearArmed ? "もう一度押すと消す" : "記録を消す";
+    this.rec.clear.textContent = tr(rc.clearArmed ? "もう一度押すと消す" : "記録を消す");
   }
 }

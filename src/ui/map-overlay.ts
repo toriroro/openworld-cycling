@@ -4,17 +4,28 @@
 import type { WorldChoice } from "../world-choice.ts";
 import { platform } from "../platform/index.ts";
 import { creditLine } from "./credit.ts";
+import { lang, tr } from "../shared/i18n.ts";
 import { type GameMapLayer, WorldMap } from "./world-map.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
 
 const MPP_KEY = "map-mpp";
+
+/** 地図の下の案内（Game が日本語で組んだ文）を今の言語にする。形の分かる物だけ組み直し、ほかは tr */
+function infoText(text: string): string {
+  if (lang() === "ja") return text;
+  const goal = /^(.+)まで 直線 ([\d.]+) km(（経路を探索中）)?$/.exec(text);
+  if (goal) return `${tr(goal[1])}: ${goal[2]} km straight${goal[3] ? " (finding a route)" : ""}`;
+  const route = /^(?:(受け取り|届け先)の)?(.+)へ経路を引いた$/.exec(text);
+  if (route) return `Route set to ${route[1] ? `${tr(route[1])}: ` : ""}${tr(route[2])}`;
+  return tr(text);
+}
 
 export class MapOverlay {
   readonly root: HTMLElement;
@@ -54,11 +65,11 @@ export class MapOverlay {
     this.warpBtn.addEventListener("click", () => this.setWarping(!this.warping));
     const zin = h("button", "btn", "＋", bar);
     zin.type = "button";
-    zin.setAttribute("aria-label", "拡大");
+    zin.setAttribute("aria-label", tr("拡大"));
     zin.addEventListener("click", () => this.zoom(0.5));
     const zout = h("button", "btn", "－", bar);
     zout.type = "button";
-    zout.setAttribute("aria-label", "縮小");
+    zout.setAttribute("aria-label", tr("縮小"));
     zout.addEventListener("click", () => this.zoom(2));
     const close = h("button", "btn", "閉じる", bar);
     close.type = "button";
@@ -101,6 +112,7 @@ export class MapOverlay {
   setInfo(text: string, hasGoal: boolean, note = "") {
     if (note) text = note;
     else if (this.warping) text = "地図を押すと、その近くの走る道へワープ";
+    text = infoText(text);
     if (this.info.textContent !== text) this.info.textContent = text;
     this.clearBtn.disabled = !hasGoal;
   }

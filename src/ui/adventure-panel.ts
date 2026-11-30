@@ -2,11 +2,12 @@
 // 文言は操作・状態・事実情報だけ。帳簿の計算は Game と sim/adventure.ts が行い、ここは表示と押した操作を伝えるだけ。
 
 import { type ImportedActivity, type Sport, SPORT_LABELS } from "../sim/adventure.ts";
+import { L, tr } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -41,6 +42,19 @@ const date = (unix: number) => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 };
 const dur = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}`;
+
+/** 読めなかったファイルの知らせ（「ファイル名: 理由 / …」）の理由だけを今の言語にする */
+const errorText = (error: string) =>
+  L(
+    error,
+    error
+      .split(" / ")
+      .map((p) => {
+        const i = p.lastIndexOf(": ");
+        return i < 0 ? tr(p) : `${p.slice(0, i + 2)}${tr(p.slice(i + 2))}`;
+      })
+      .join(" / "),
+  );
 
 export class AdventurePanel {
   readonly root: HTMLElement;
@@ -146,8 +160,8 @@ export class AdventurePanel {
     for (const i of [...v.imports].reverse().slice(0, 50)) {
       const item = h("div", "stamp-item", "", this.list);
       const t = h("div", "stamp-text", "", item);
-      h("div", "stamp-name", `${SPORT_LABELS[i.sport]}  ${km(i.distance)}`, t);
-      h("div", "stamp-meta", `${date(i.start)}  ${dur(i.seconds)}  冒険 +${km(i.credit)}`, t);
+      h("div", "stamp-name", `${tr(SPORT_LABELS[i.sport])}  ${km(i.distance)}`, t);
+      h("div", "stamp-meta", L(`${date(i.start)}  ${dur(i.seconds)}  冒険 +${km(i.credit)}`, `${date(i.start)}  ${dur(i.seconds)}  Adventure +${km(i.credit)}`), t);
     }
   }
 
@@ -155,15 +169,15 @@ export class AdventurePanel {
   showPreview(rows: PreviewRow[], error = "") {
     this.preview.replaceChildren();
     this.preview.classList.toggle("hidden", !rows.length && !error);
-    if (error) h("div", "trainer-note", error, this.preview);
+    if (error) h("div", "trainer-note", errorText(error), this.preview);
     if (!rows.length) return;
     h("div", "menu-head", "取り込む記録", this.preview);
     rows.forEach((r, idx) => {
       const item = h("div", "stamp-item", "", this.preview);
       const t = h("div", "stamp-text", "", item);
-      h("div", "stamp-name", `${r.sport ? SPORT_LABELS[r.sport] : "種目なし"}  ${km(r.distance)}`, t);
+      h("div", "stamp-name", `${tr(r.sport ? SPORT_LABELS[r.sport] : "種目なし")}  ${km(r.distance)}`, t);
       h("div", "stamp-meta", `${date(r.start)}  ${dur(r.seconds)}  ${r.file}`, t);
-      h("div", "stamp-meta", r.credit !== null ? `冒険 +${km(r.credit)}` : `取り込まない: ${r.reason}`, t);
+      h("div", "stamp-meta", r.credit !== null ? L(`冒険 +${km(r.credit)}`, `Adventure +${km(r.credit)}`) : L(`取り込まない: ${r.reason}`, `Skipped: ${tr(r.reason)}`), t);
       if (!r.sport || r.reason === "種目を選ぶ") {
         const sel = h("select", "", "", item);
         h("option", "", "種目を選ぶ", sel).value = "";
@@ -174,7 +188,7 @@ export class AdventurePanel {
     });
     const total = rows.reduce((a, r) => a + (r.credit ?? 0), 0);
     const btns = h("div", "adventure-actions", "", this.preview);
-    const ok = h("button", "btn primary", `取り込む（冒険 +${km(total)}）`, btns);
+    const ok = h("button", "btn primary", L(`取り込む（冒険 +${km(total)}）`, `Import (adventure +${km(total)})`), btns);
     ok.type = "button";
     ok.disabled = total <= 0;
     ok.addEventListener("click", () => this.onConfirm());

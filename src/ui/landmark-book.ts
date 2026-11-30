@@ -3,11 +3,12 @@
 
 import type { Stamp } from "../shared/save.ts";
 import type { LandmarkData } from "../shared/world/landmarks.ts";
+import { L, nm, tr } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -55,14 +56,17 @@ export class LandmarkBook {
 
   open(rows: LandmarkRow[]) {
     const done = rows.filter((r) => r.stamp).length;
-    this.title.textContent = `チェックポイント  ${done} / ${rows.length}`;
+    this.title.textContent = `${tr("チェックポイント")}  ${done} / ${rows.length}`;
     this.list.replaceChildren();
     for (const r of [...rows].sort((a, b) => a.distance - b.distance)) {
       const item = h("div", `stamp-item${r.stamp ? " visited" : ""}${r.goal ? " goal" : ""}`, "", this.list);
       const text = h("div", "stamp-text", "", item);
-      h("div", "stamp-name", r.lm.name, text);
+      h("div", "stamp-name", nm(r.lm.name), text);
       const km = r.distance < 950 ? `${Math.round(r.distance / 10) * 10} m` : `${(r.distance / 1000).toFixed(1)} km`;
-      h("div", "stamp-meta", `${r.dir} ${km}  ${r.stamp ? `取った日 ${r.stamp.date}${r.stamp.visits ? `  寄った ${r.stamp.visits} 回` : ""}` : "まだ"}${r.goal ? "  行き先" : ""}`, text);
+      h("div", "stamp-meta", L(
+        `${r.dir} ${km}  ${r.stamp ? `取った日 ${r.stamp.date}${r.stamp.visits ? `  寄った ${r.stamp.visits} 回` : ""}` : "まだ"}${r.goal ? "  行き先" : ""}`,
+        `${tr(r.dir)} ${km}  ${r.stamp ? `Taken ${r.stamp.date}${r.stamp.visits ? `  Visits ${r.stamp.visits}` : ""}` : "Not yet"}${r.goal ? "  Destination" : ""}`,
+      ), text);
       const btns = h("div", "landmark-btns", "", item);
       const go = h("button", "btn", r.goal ? "行き先" : "行き先にする", btns);
       go.type = "button";

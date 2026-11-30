@@ -3,11 +3,12 @@
 // Capacitor とプラグインを足した時は、ここに全文を足す。
 
 import threeLicense from "../../node_modules/three/LICENSE?raw";
+import { tr } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -45,7 +46,7 @@ export class LicensePanel {
       .then((t) => (this.assets.textContent = t.trim()))
       .catch(() => {
         this.loaded = false;
-        this.assets.textContent = "読み込めなかった";
+        this.assets.textContent = tr("読み込めなかった");
       });
   }
 

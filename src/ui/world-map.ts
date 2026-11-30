@@ -8,6 +8,7 @@ import type { Junction, Poi, RailLine, Road, WorldNode } from "../shared/world/t
 import type { CrossingInfo, Rect } from "../shared/world/world.ts";
 import type { RiddenLog } from "../sim/ridden.ts";
 import { type AddressBook, shortAddress } from "../shared/world/address.ts";
+import { L, lang, nm, tr } from "../shared/i18n.ts";
 import { TILE_PX } from "../workers/map-tile.ts";
 import type { RegionPayload, WorldRequest, WorldResponse } from "../workers/world-protocol.ts";
 
@@ -88,6 +89,8 @@ export interface GameMapLayer {
 export const REST_COLORS = { vending: "#4cc3ff", shop: "#e2771e", bike: "#2a9d5a", car: "#5c6670" };
 /** 世界地図の丸の中の字（自販機は字なし） */
 const REST_MARK: Record<string, string> = { gyudon: "食", teishoku: "食", bike: "自", car: "車" };
+/** 英語の時の丸の中の字（F = 食べる所、B = 自転車店、C = 燃料店） */
+const REST_MARK_EN: Record<string, string> = { gyudon: "F", teishoku: "F", bike: "B", car: "C" };
 
 /** 経路の線と、受け取り・届け先の色（3D の光の柱・円と同じ。配達の草案 26 章） */
 export const ROUTE_COLOR = "#2fd0ff";
@@ -758,8 +761,9 @@ export class WorldMap {
             ctx.fillStyle = "#111";
             ctx.strokeStyle = "rgba(255,255,255,0.85)";
             ctx.lineWidth = 3;
-            ctx.strokeText(`${st.name}駅`, sx + r + 3, sy + 4);
-            ctx.fillText(`${st.name}駅`, sx + r + 3, sy + 4);
+            const stName = L(`${st.name}駅`, `${tr(st.name)} Sta.`);
+            ctx.strokeText(stName, sx + r + 3, sy + 4);
+            ctx.fillText(stName, sx + r + 3, sy + 4);
           }
         }
       }
@@ -821,7 +825,7 @@ export class WorldMap {
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 10px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(REST_MARK[r.kind] ?? "", sx, sy + 3.5);
+        ctx.fillText((lang() === "en" ? REST_MARK_EN : REST_MARK)[r.kind] ?? "", sx, sy + 3.5);
         ctx.textAlign = "start";
       }
       if (this.mpp <= 3) label(ctx, r.name, sx + 10, sy + 4, 11, "#1b1b1b");
@@ -861,7 +865,7 @@ export class WorldMap {
       for (const p of book.points) {
         if (p.x < v.x0 || p.x > v.x1 || p.z < v.z0 || p.z > v.z1 || marked.has(p.name)) continue;
         const [sx, sy] = toScreen(p.x, p.z);
-        label(ctx, full ? p.name : shortAddress(p), sx, sy + 4, full ? 12 : 11, "#3a3a52");
+        label(ctx, full || lang() === "en" ? p.name : shortAddress(p), sx, sy + 4, full ? 12 : 11, "#3a3a52");
       }
       ctx.textAlign = "start";
     }
@@ -891,7 +895,7 @@ export class WorldMap {
         ctx.lineWidth = 2;
         ctx.strokeStyle = "#ffffff";
         ctx.strokeRect(sx - 6, sy - 6, 12, 12);
-        if (this.mpp <= 2.6) label(ctx, `${d.company} 営業所`, sx + 9, sy + 4, 12, "#202020");
+        if (this.mpp <= 2.6) label(ctx, L(`${d.company} 営業所`, `${nm(d.company)} depot`), sx + 9, sy + 4, 12, "#202020");
       }
     // 長距離の便: 経路の線、行き先の名前、トラック（向かう = 塗り、戻る = 白抜き）
     for (const f of this.opts.game?.freight?.() ?? []) {
@@ -911,7 +915,7 @@ export class WorldMap {
       ctx.setLineDash([]);
       const n = f.path.length;
       const [ex, ey] = toScreen(f.path[n - 2], f.path[n - 1]);
-      label(ctx, `便 ${f.town}`, ex + 8, ey - 6, 13, "#202020");
+      label(ctx, L(`便 ${f.town}`, `Haul to ${nm(f.town)}`), ex + 8, ey - 6, 13, "#202020");
       for (const t of f.trucks) {
         const [sx, sy] = toScreen(t.x, t.z);
         ctx.fillStyle = t.back ? "#ffffff" : f.color;
@@ -934,7 +938,7 @@ export class WorldMap {
         ctx.fillRect(x + 2, y - 9, 11, 11);
         ctx.fillStyle = "#f2f2f2";
         ctx.font = "12px sans-serif";
-        ctx.fillText(r.name, x + 19, y + 1);
+        ctx.fillText(tr(r.name), x + 19, y + 1);
         y += 18;
       }
     }
@@ -1028,7 +1032,7 @@ export class WorldMap {
       ctx.fillStyle = "#ffffff";
       ctx.fill();
       // 名前の札
-      const text = `${TARGET_LABELS[m.kind]}　${m.name}`;
+      const text = L(`${TARGET_LABELS[m.kind]}　${m.name}`, `${tr(TARGET_LABELS[m.kind])}  ${tr(m.name)}`);
       ctx.font = "bold 13px sans-serif";
       const tw = ctx.measureText(text).width;
       // 右に入らなければ針の左に出す
@@ -1251,6 +1255,7 @@ function segDist2(px: number, pz: number, ax: number, az: number, bx: number, bz
 }
 
 function label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, color: string) {
+  text = tr(text);
   ctx.font = `600 ${size}px system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif`;
   ctx.lineWidth = 3;
   ctx.strokeStyle = "rgba(255,255,255,0.9)";

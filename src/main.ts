@@ -22,7 +22,7 @@ import { TITLE_CHOICES, type TitleChoice } from "./ui/title.ts";
 import { LicensePanel } from "./ui/license-panel.ts";
 import { Opening } from "./ui/opening.ts";
 import { initLang } from "./ui/lang.ts";
-import { missingEn } from "./shared/i18n.ts";
+import { L, missingEn, tr } from "./shared/i18n.ts";
 
 /** アプリの版（package.json の version と合わせる） */
 const APP_VERSION = "0.1.0";
@@ -129,7 +129,7 @@ if (q.get("mode") === "m2" && devTools) {
   };
   const accountLabel = () => {
     const a = account.currentAccount() ?? account.expiredAccount();
-    game.title.setAccount(a ? `${a.loginId}・${account.SYNC_LABELS[account.syncState()]}` : "ゲスト（ログインしていない）");
+    game.title.setAccount(a ? L(`${a.loginId}・${account.SYNC_LABELS[account.syncState()]}`, `${a.loginId} · ${tr(account.SYNC_LABELS[account.syncState()])}`) : "ゲスト（ログインしていない）");
   };
   accountLabel();
   account.onSyncState((s) => {
