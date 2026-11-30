@@ -1,0 +1,1802 @@
+{
+  "errors": [],
+  "chooseDrive": null,
+  "driving": {
+    "kind": "van",
+    "paused": false
+  },
+  "car-away": {
+    "courierId": 34,
+    "roadWidth": 9.75,
+    "room": 103,
+    "playerOffset": -2.44,
+    "courierOffset": -2.44,
+    "bumps": 0,
+    "bumpSpeeds": [],
+    "bumpKeep": [],
+    "aheadBrakeFrames": 15,
+    "minKmh": 12,
+    "meanKmh": 24.4,
+    "trace": [
+      {
+        "ahead": [
+          "kei*@8.4/-0.00"
+        ],
+        "t": 101,
+        "v": 15.9,
+        "courier": 30.4,
+        "rel": 8.4,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@8.8/-0.00"
+        ],
+        "t": 206,
+        "v": 13.7,
+        "courier": 30.8,
+        "rel": 8.8,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@9.3/-0.00"
+        ],
+        "t": 317,
+        "v": 12,
+        "courier": 31.1,
+        "rel": 9.3,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@9.9/-0.00"
+        ],
+        "t": 417,
+        "v": 12.8,
+        "courier": 31.5,
+        "rel": 9.9,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@10.0/-0.00"
+        ],
+        "t": 668,
+        "v": 13,
+        "courier": 31.5,
+        "rel": 10,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@11.1/-0.00"
+        ],
+        "t": 791,
+        "v": 14.4,
+        "courier": 32.2,
+        "rel": 11.1,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@11.7/0.00"
+        ],
+        "t": 896,
+        "v": 15.2,
+        "courier": 32.6,
+        "rel": 11.7,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@12.2/0.00"
+        ],
+        "t": 1000,
+        "v": 15.9,
+        "courier": 32.9,
+        "rel": 12.2,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@12.7/0.00"
+        ],
+        "t": 1112,
+        "v": 16.7,
+        "courier": 33.2,
+        "rel": 12.7,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@13.2/0.00"
+        ],
+        "t": 1217,
+        "v": 17.4,
+        "courier": 33.5,
+        "rel": 13.2,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@13.7/0.00"
+        ],
+        "t": 1329,
+        "v": 18.2,
+        "courier": 33.9,
+        "rel": 13.7,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@14.1/0.00"
+        ],
+        "t": 1429,
+        "v": 18.9,
+        "courier": 34.2,
+        "rel": 14.1,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@14.5/0.00"
+        ],
+        "t": 1530,
+        "v": 19.5,
+        "courier": 34.4,
+        "rel": 14.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@14.9/0.00"
+        ],
+        "t": 1637,
+        "v": 20.2,
+        "courier": 34.7,
+        "rel": 14.9,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@15.4/0.00"
+        ],
+        "t": 1745,
+        "v": 21,
+        "courier": 35,
+        "rel": 15.4,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@15.8/0.01"
+        ],
+        "t": 1849,
+        "v": 21.7,
+        "courier": 35.3,
+        "rel": 15.8,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@16.2/0.01"
+        ],
+        "t": 1950,
+        "v": 22.4,
+        "courier": 35.5,
+        "rel": 16.2,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@16.6/0.01"
+        ],
+        "t": 2063,
+        "v": 23.2,
+        "courier": 35.8,
+        "rel": 16.6,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@16.9/0.01"
+        ],
+        "t": 2168,
+        "v": 23.8,
+        "courier": 36.1,
+        "rel": 16.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@17.3/0.01"
+        ],
+        "t": 2280,
+        "v": 24.6,
+        "courier": 36.4,
+        "rel": 17.3,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@17.6/0.01"
+        ],
+        "t": 2388,
+        "v": 25.3,
+        "courier": 36.6,
+        "rel": 17.6,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@18.0/0.01"
+        ],
+        "t": 2500,
+        "v": 26.1,
+        "courier": 36.9,
+        "rel": 18,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@18.3/0.01"
+        ],
+        "t": 2606,
+        "v": 26.8,
+        "courier": 37.1,
+        "rel": 18.3,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@18.6/0.01"
+        ],
+        "t": 2714,
+        "v": 27.6,
+        "courier": 37.4,
+        "rel": 18.6,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@18.9/0.01"
+        ],
+        "t": 2815,
+        "v": 28.2,
+        "courier": 37.6,
+        "rel": 18.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@19.1/0.02"
+        ],
+        "t": 2918,
+        "v": 28.9,
+        "courier": 37.8,
+        "rel": 19.1,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@19.4/0.02"
+        ],
+        "t": 3030,
+        "v": 29.7,
+        "courier": 38,
+        "rel": 19.4,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@19.7/0.02"
+        ],
+        "t": 3131,
+        "v": 30,
+        "courier": 38.2,
+        "rel": 19.7,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@19.9/0.02"
+        ],
+        "t": 3231,
+        "v": 30,
+        "courier": 38.4,
+        "rel": 19.9,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@20.1/0.02"
+        ],
+        "t": 3339,
+        "v": 30,
+        "courier": 38.6,
+        "rel": 20.1,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@20.4/0.02"
+        ],
+        "t": 3448,
+        "v": 30,
+        "courier": 38.8,
+        "rel": 20.4,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@20.7/0.03"
+        ],
+        "t": 3557,
+        "v": 30,
+        "courier": 39,
+        "rel": 20.7,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@21.0/0.03"
+        ],
+        "t": 3668,
+        "v": 30,
+        "courier": 39.2,
+        "rel": 21,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@21.2/0.03"
+        ],
+        "t": 3775,
+        "v": 30,
+        "courier": 39.4,
+        "rel": 21.2,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@21.5/0.03"
+        ],
+        "t": 3880,
+        "v": 30,
+        "courier": 39.6,
+        "rel": 21.5,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@21.8/0.04"
+        ],
+        "t": 3980,
+        "v": 30,
+        "courier": 39.7,
+        "rel": 21.8,
+        "lat": 0.04,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@22.1/0.04"
+        ],
+        "t": 4087,
+        "v": 30,
+        "courier": 39.9,
+        "rel": 22.1,
+        "lat": 0.04,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@22.4/0.04"
+        ],
+        "t": 4199,
+        "v": 30,
+        "courier": 40.1,
+        "rel": 22.4,
+        "lat": 0.04,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@22.7/0.05"
+        ],
+        "t": 4299,
+        "v": 30,
+        "courier": 40.2,
+        "rel": 22.7,
+        "lat": 0.05,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@23.0/0.05"
+        ],
+        "t": 4413,
+        "v": 30,
+        "courier": 40.4,
+        "rel": 23,
+        "lat": 0.05,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@23.3/0.06"
+        ],
+        "t": 4514,
+        "v": 30,
+        "courier": 40.5,
+        "rel": 23.3,
+        "lat": 0.06,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@23.6/0.06"
+        ],
+        "t": 4617,
+        "v": 30,
+        "courier": 40.6,
+        "rel": 23.6,
+        "lat": 0.06,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@23.9/0.06"
+        ],
+        "t": 4717,
+        "v": 30,
+        "courier": 40.8,
+        "rel": 23.9,
+        "lat": 0.06,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@24.2/0.07"
+        ],
+        "t": 4821,
+        "v": 30,
+        "courier": 40.9,
+        "rel": 24.2,
+        "lat": 0.07,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@24.6/0.08"
+        ],
+        "t": 4929,
+        "v": 30,
+        "courier": 41,
+        "rel": 24.6,
+        "lat": 0.08,
+        "road": true
+      },
+      {
+        "ahead": [
+          "kei*@24.9/0.08"
+        ],
+        "t": 5030,
+        "v": 30,
+        "courier": 41.2,
+        "rel": 24.9,
+        "lat": 0.08,
+        "road": true
+      }
+    ]
+  },
+  "follow-inline": {
+    "courierId": 31,
+    "roadWidth": 9.75,
+    "room": 88,
+    "playerOffset": -4.08,
+    "courierOffset": -4.08,
+    "bumps": 0,
+    "bumpSpeeds": [],
+    "bumpKeep": [],
+    "aheadBrakeFrames": 88,
+    "minKmh": 22.5,
+    "meanKmh": 27.3,
+    "trace": [
+      {
+        "ahead": [
+          "courier*@20.0/0.03"
+        ],
+        "t": 139,
+        "v": 23,
+        "courier": 22.2,
+        "rel": 20,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@20.0/0.03"
+        ],
+        "t": 246,
+        "v": 23.9,
+        "courier": 22.2,
+        "rel": 20,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@19.9/0.03"
+        ],
+        "t": 346,
+        "v": 24.5,
+        "courier": 22.2,
+        "rel": 19.9,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@19.8/0.03"
+        ],
+        "t": 450,
+        "v": 25.3,
+        "courier": 22.2,
+        "rel": 19.8,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@19.7/0.03"
+        ],
+        "t": 560,
+        "v": 26.1,
+        "courier": 22.2,
+        "rel": 19.7,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@19.6/0.02"
+        ],
+        "t": 668,
+        "v": 26.8,
+        "courier": 22.2,
+        "rel": 19.6,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@19.4/0.02"
+        ],
+        "t": 776,
+        "v": 27.6,
+        "courier": 22.2,
+        "rel": 19.4,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@19.3/0.02"
+        ],
+        "t": 878,
+        "v": 28.2,
+        "courier": 22.2,
+        "rel": 19.3,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@19.1/0.02"
+        ],
+        "t": 980,
+        "v": 28.9,
+        "courier": 22.2,
+        "rel": 19.1,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@18.9/0.02"
+        ],
+        "t": 1095,
+        "v": 29.7,
+        "courier": 22.2,
+        "rel": 18.9,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@18.6/0.02"
+        ],
+        "t": 1198,
+        "v": 30.4,
+        "courier": 22.2,
+        "rel": 18.6,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@18.4/0.02"
+        ],
+        "t": 1302,
+        "v": 31.1,
+        "courier": 22.2,
+        "rel": 18.4,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@18.1/0.01"
+        ],
+        "t": 1425,
+        "v": 31.8,
+        "courier": 22.2,
+        "rel": 18.1,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@17.8/0.01"
+        ],
+        "t": 1526,
+        "v": 32.7,
+        "courier": 22.2,
+        "rel": 17.8,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@17.5/0.01"
+        ],
+        "t": 1627,
+        "v": 33.4,
+        "courier": 22.2,
+        "rel": 17.5,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@17.2/0.01"
+        ],
+        "t": 1731,
+        "v": 34.1,
+        "courier": 22.2,
+        "rel": 17.2,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@16.8/0.01"
+        ],
+        "t": 1834,
+        "v": 34.3,
+        "courier": 22.2,
+        "rel": 16.8,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@16.5/0.01"
+        ],
+        "t": 1936,
+        "v": 33.5,
+        "courier": 22.2,
+        "rel": 16.5,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@16.1/0.01"
+        ],
+        "t": 2044,
+        "v": 32.9,
+        "courier": 22.2,
+        "rel": 16.1,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@15.8/0.01"
+        ],
+        "t": 2146,
+        "v": 32.6,
+        "courier": 22.2,
+        "rel": 15.8,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@15.6/0.01"
+        ],
+        "t": 2247,
+        "v": 31.9,
+        "courier": 22.2,
+        "rel": 15.6,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@15.2/0.01"
+        ],
+        "t": 2359,
+        "v": 31.8,
+        "courier": 22.2,
+        "rel": 15.2,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@15.0/0.01"
+        ],
+        "t": 2463,
+        "v": 31,
+        "courier": 22.2,
+        "rel": 15,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@14.7/0.01"
+        ],
+        "t": 2576,
+        "v": 30.4,
+        "courier": 22.2,
+        "rel": 14.7,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@14.5/0.01"
+        ],
+        "t": 2676,
+        "v": 30.1,
+        "courier": 22.2,
+        "rel": 14.5,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@14.3/0.01"
+        ],
+        "t": 2778,
+        "v": 29.9,
+        "courier": 22.2,
+        "rel": 14.3,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@14.0/0.00"
+        ],
+        "t": 2893,
+        "v": 29.2,
+        "courier": 22.2,
+        "rel": 14,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@13.8/0.00"
+        ],
+        "t": 2993,
+        "v": 29,
+        "courier": 22.2,
+        "rel": 13.8,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@13.7/0.00"
+        ],
+        "t": 3099,
+        "v": 28.7,
+        "courier": 22.2,
+        "rel": 13.7,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@13.5/0.00"
+        ],
+        "t": 3209,
+        "v": 28.1,
+        "courier": 22.2,
+        "rel": 13.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@13.3/0.00"
+        ],
+        "t": 3313,
+        "v": 27.8,
+        "courier": 22.2,
+        "rel": 13.3,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@13.2/0.00"
+        ],
+        "t": 3418,
+        "v": 27.6,
+        "courier": 22.2,
+        "rel": 13.2,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@13.0/0.00"
+        ],
+        "t": 3527,
+        "v": 26.9,
+        "courier": 22.2,
+        "rel": 13,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.9/0.00"
+        ],
+        "t": 3629,
+        "v": 26.7,
+        "courier": 22.2,
+        "rel": 12.9,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.7/0.00"
+        ],
+        "t": 3743,
+        "v": 26.5,
+        "courier": 22.2,
+        "rel": 12.7,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.6/0.00"
+        ],
+        "t": 3843,
+        "v": 26.3,
+        "courier": 22.2,
+        "rel": 12.6,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.5/0.00"
+        ],
+        "t": 3944,
+        "v": 26,
+        "courier": 22.2,
+        "rel": 12.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.4/0.00"
+        ],
+        "t": 4062,
+        "v": 25.4,
+        "courier": 22.2,
+        "rel": 12.4,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.3/0.00"
+        ],
+        "t": 4167,
+        "v": 25.1,
+        "courier": 22.2,
+        "rel": 12.3,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.2/0.00"
+        ],
+        "t": 4277,
+        "v": 25,
+        "courier": 22.2,
+        "rel": 12.2,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.1/0.00"
+        ],
+        "t": 4385,
+        "v": 24.7,
+        "courier": 22.2,
+        "rel": 12.1,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.1/0.00"
+        ],
+        "t": 4494,
+        "v": 24.5,
+        "courier": 22.2,
+        "rel": 12.1,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@12.0/0.00"
+        ],
+        "t": 4604,
+        "v": 24.3,
+        "courier": 22.2,
+        "rel": 12,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.9/0.00"
+        ],
+        "t": 4711,
+        "v": 24.1,
+        "courier": 22.2,
+        "rel": 11.9,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.9/0.00"
+        ],
+        "t": 4814,
+        "v": 23.9,
+        "courier": 22.2,
+        "rel": 11.9,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.8/0.00"
+        ],
+        "t": 4915,
+        "v": 24.1,
+        "courier": 22.2,
+        "rel": 11.8,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.8/0.00"
+        ],
+        "t": 5027,
+        "v": 23.9,
+        "courier": 22.2,
+        "rel": 11.8,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.7/0.00"
+        ],
+        "t": 5135,
+        "v": 23.7,
+        "courier": 22.2,
+        "rel": 11.7,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.7/0.00"
+        ],
+        "t": 5243,
+        "v": 23.5,
+        "courier": 22.2,
+        "rel": 11.7,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.6/0.00"
+        ],
+        "t": 5346,
+        "v": 23.2,
+        "courier": 22.2,
+        "rel": 11.6,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.6/0.00"
+        ],
+        "t": 5449,
+        "v": 23.5,
+        "courier": 22.2,
+        "rel": 11.6,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.6/0.00"
+        ],
+        "t": 5561,
+        "v": 23.1,
+        "courier": 22.2,
+        "rel": 11.6,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.6/0.00"
+        ],
+        "t": 5666,
+        "v": 23.3,
+        "courier": 22.2,
+        "rel": 11.6,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.5/0.00"
+        ],
+        "t": 5778,
+        "v": 22.7,
+        "courier": 22.2,
+        "rel": 11.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.5/0.00"
+        ],
+        "t": 5878,
+        "v": 22.9,
+        "courier": 22.2,
+        "rel": 11.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.4/0.00"
+        ],
+        "t": 5995,
+        "v": 22.8,
+        "courier": 22.2,
+        "rel": 11.4,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "courier*@11.4/0.00"
+        ],
+        "t": 6095,
+        "v": 22.5,
+        "courier": 22.2,
+        "rel": 11.4,
+        "lat": 0,
+        "road": true
+      }
+    ]
+  },
+  "car-slow": {
+    "courierId": 52,
+    "roadWidth": 9.75,
+    "room": 95,
+    "playerOffset": -2.44,
+    "courierOffset": -2.44,
+    "bumps": 0,
+    "bumpSpeeds": [],
+    "bumpKeep": [],
+    "aheadBrakeFrames": 85,
+    "minKmh": 40.7,
+    "meanKmh": 42.8,
+    "trace": [
+      {
+        "ahead": [
+          "sedan*@24.6/0.21"
+        ],
+        "t": 114,
+        "v": 43,
+        "courier": 30.5,
+        "rel": 24.6,
+        "lat": 0.21,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@24.2/0.16"
+        ],
+        "t": 225,
+        "v": 43.8,
+        "courier": 31,
+        "rel": 24.2,
+        "lat": 0.16,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@23.9/0.13"
+        ],
+        "t": 334,
+        "v": 44.4,
+        "courier": 31.3,
+        "rel": 23.9,
+        "lat": 0.13,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@23.4/0.10"
+        ],
+        "t": 451,
+        "v": 45.2,
+        "courier": 31.8,
+        "rel": 23.4,
+        "lat": 0.1,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@23.0/0.08"
+        ],
+        "t": 559,
+        "v": 46,
+        "courier": 32.2,
+        "rel": 23,
+        "lat": 0.08,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@22.6/0.06"
+        ],
+        "t": 659,
+        "v": 46.7,
+        "courier": 32.5,
+        "rel": 22.6,
+        "lat": 0.06,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@22.2/0.05"
+        ],
+        "t": 765,
+        "v": 46.5,
+        "courier": 32.9,
+        "rel": 22.2,
+        "lat": 0.05,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@21.8/0.04"
+        ],
+        "t": 876,
+        "v": 45.8,
+        "courier": 33.3,
+        "rel": 21.8,
+        "lat": 0.04,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@21.4/0.04"
+        ],
+        "t": 977,
+        "v": 45.6,
+        "courier": 33.6,
+        "rel": 21.4,
+        "lat": 0.04,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@21.1/0.03"
+        ],
+        "t": 1078,
+        "v": 45.3,
+        "courier": 34,
+        "rel": 21.1,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@20.8/0.03"
+        ],
+        "t": 1198,
+        "v": 45.2,
+        "courier": 34.4,
+        "rel": 20.8,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@20.5/0.03"
+        ],
+        "t": 1299,
+        "v": 44.9,
+        "courier": 34.7,
+        "rel": 20.5,
+        "lat": 0.03,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@20.2/0.02"
+        ],
+        "t": 1402,
+        "v": 44.2,
+        "courier": 35,
+        "rel": 20.2,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@19.9/0.02"
+        ],
+        "t": 1510,
+        "v": 44,
+        "courier": 35.4,
+        "rel": 19.9,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@19.7/0.02"
+        ],
+        "t": 1631,
+        "v": 43.9,
+        "courier": 35.8,
+        "rel": 19.7,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@19.4/0.02"
+        ],
+        "t": 1743,
+        "v": 43.2,
+        "courier": 36.2,
+        "rel": 19.4,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@19.2/0.02"
+        ],
+        "t": 1851,
+        "v": 43,
+        "courier": 36.5,
+        "rel": 19.2,
+        "lat": 0.02,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@19.0/0.01"
+        ],
+        "t": 1959,
+        "v": 42.8,
+        "courier": 36.8,
+        "rel": 19,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.9/0.01"
+        ],
+        "t": 2059,
+        "v": 42.5,
+        "courier": 37.1,
+        "rel": 18.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.7/0.01"
+        ],
+        "t": 2162,
+        "v": 42.3,
+        "courier": 37.4,
+        "rel": 18.7,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.6/0.01"
+        ],
+        "t": 2276,
+        "v": 42.1,
+        "courier": 37.8,
+        "rel": 18.6,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.4/0.01"
+        ],
+        "t": 2385,
+        "v": 41.9,
+        "courier": 38,
+        "rel": 18.4,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.3/0.01"
+        ],
+        "t": 2494,
+        "v": 41.7,
+        "courier": 38.4,
+        "rel": 18.3,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.2/0.01"
+        ],
+        "t": 2599,
+        "v": 41.5,
+        "courier": 38.7,
+        "rel": 18.2,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.2/0.01"
+        ],
+        "t": 2712,
+        "v": 41.3,
+        "courier": 39,
+        "rel": 18.2,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.1/0.01"
+        ],
+        "t": 2829,
+        "v": 41.2,
+        "courier": 39.3,
+        "rel": 18.1,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.0/0.01"
+        ],
+        "t": 2930,
+        "v": 41.4,
+        "courier": 39.5,
+        "rel": 18,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.0/0.01"
+        ],
+        "t": 3043,
+        "v": 41.2,
+        "courier": 39.8,
+        "rel": 18,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.0/0.01"
+        ],
+        "t": 3150,
+        "v": 41,
+        "courier": 40.1,
+        "rel": 18,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@17.9/0.01"
+        ],
+        "t": 3258,
+        "v": 40.8,
+        "courier": 40.4,
+        "rel": 17.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@17.9/0.01"
+        ],
+        "t": 3361,
+        "v": 41,
+        "courier": 40.6,
+        "rel": 17.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@17.9/0.01"
+        ],
+        "t": 3461,
+        "v": 40.7,
+        "courier": 40.9,
+        "rel": 17.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@17.9/0.01"
+        ],
+        "t": 3562,
+        "v": 41,
+        "courier": 41.1,
+        "rel": 17.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@17.9/0.01"
+        ],
+        "t": 3664,
+        "v": 41.2,
+        "courier": 41.3,
+        "rel": 17.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@17.9/0.01"
+        ],
+        "t": 3781,
+        "v": 41,
+        "courier": 41.6,
+        "rel": 17.9,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.0/0.01"
+        ],
+        "t": 3882,
+        "v": 41.2,
+        "courier": 41.8,
+        "rel": 18,
+        "lat": 0.01,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.0/0.00"
+        ],
+        "t": 3994,
+        "v": 41.1,
+        "courier": 42.1,
+        "rel": 18,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.0/0.00"
+        ],
+        "t": 4101,
+        "v": 41.3,
+        "courier": 42.3,
+        "rel": 18,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.0/0.00"
+        ],
+        "t": 4216,
+        "v": 41.6,
+        "courier": 42.5,
+        "rel": 18,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.1/0.00"
+        ],
+        "t": 4318,
+        "v": 41.3,
+        "courier": 42.7,
+        "rel": 18.1,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.1/0.00"
+        ],
+        "t": 4428,
+        "v": 41.7,
+        "courier": 42.9,
+        "rel": 18.1,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.2/0.00"
+        ],
+        "t": 4534,
+        "v": 41.9,
+        "courier": 43.1,
+        "rel": 18.2,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.2/0.00"
+        ],
+        "t": 4643,
+        "v": 42.2,
+        "courier": 43.3,
+        "rel": 18.2,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.2/0.00"
+        ],
+        "t": 4743,
+        "v": 41.9,
+        "courier": 43.5,
+        "rel": 18.2,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.3/0.00"
+        ],
+        "t": 4851,
+        "v": 42.2,
+        "courier": 43.6,
+        "rel": 18.3,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.3/0.00"
+        ],
+        "t": 4961,
+        "v": 42.5,
+        "courier": 43.7,
+        "rel": 18.3,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.4/0.00"
+        ],
+        "t": 5062,
+        "v": 42.7,
+        "courier": 43.8,
+        "rel": 18.4,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.4/0.00"
+        ],
+        "t": 5176,
+        "v": 42.5,
+        "courier": 43.9,
+        "rel": 18.4,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.4/0.00"
+        ],
+        "t": 5278,
+        "v": 42.7,
+        "courier": 43.9,
+        "rel": 18.4,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.5/0.00"
+        ],
+        "t": 5380,
+        "v": 43,
+        "courier": 43.9,
+        "rel": 18.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.5/0.00"
+        ],
+        "t": 5502,
+        "v": 42.8,
+        "courier": 43.9,
+        "rel": 18.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.5/0.00"
+        ],
+        "t": 5611,
+        "v": 43.1,
+        "courier": 43.8,
+        "rel": 18.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.5/0.00"
+        ],
+        "t": 5713,
+        "v": 43.3,
+        "courier": 43.7,
+        "rel": 18.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.5/0.00"
+        ],
+        "t": 5816,
+        "v": 43.1,
+        "courier": 43.6,
+        "rel": 18.5,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.6/0.00"
+        ],
+        "t": 5928,
+        "v": 43.4,
+        "courier": 43.4,
+        "rel": 18.6,
+        "lat": 0,
+        "road": true
+      },
+      {
+        "ahead": [
+          "sedan*@18.6/0.00"
+        ],
+        "t": 6030,
+        "v": 43.1,
+        "courier": 43.2,
+        "rel": 18.6,
+        "lat": 0,
+        "road": true
+      }
+    ]
+  }
+}

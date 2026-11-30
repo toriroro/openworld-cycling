@@ -1,7 +1,7 @@
 // NPC の配達員（自転車）・離れていく車の近くで、自分の自転車（DRIVE=1 で自分の車）が減速していたことの確認。
 // 配達員・車と同じ道・同じ向きに自分を置き、速さを 0.1 秒ごとに記録する（場面は下の scenes・driveScenes）。
 // 跳ねた回数（ride.bump）・前の車へのブレーキ（carAheadBrake）が効いたフレーム数・速さの最小と平均を出す。
-// DRIVE=1 は開業して軽自動車に乗ってから測る。OLD=1 はページの中だけ前の車へのブレーキを直す前の形にする（比べるため）。
+// DRIVE=1（kei）・van・truck は開業してその車に乗ってから測る。OLD=1 はページの中だけ前の車へのブレーキを直す前の形にする（比べるため）。
 // 開発サーバーが動いている前提（MAP_BASE、既定 5183）。node scripts/courier-slowdown-check.mjs。結果は artifacts/courier-slowdown（OUT で変える）。
 
 import { chromium } from "@playwright/test";
@@ -24,8 +24,10 @@ await page.mouse.click(437, 40);
 await g(() => window.__dev.game.coach?.setOff(true));
 await page.waitForFunction(() => window.__dev.game.traffic.vehicles.some((v) => v.type === "courier" && !v.turn && v.speed > 3), null, { timeout: 90000, polling: 250 }).catch(() => null);
 
-// DRIVE=1: 開業して軽自動車を買い、自分の車で測る（scripts/ux34-check.mjs と同じ手順）
-const drive = process.env.DRIVE === "1";
+// DRIVE=1（または kei）・van・truck: 開業して、その車に乗ってから測る。
+// 軽自動車は乗り物のタブで買う（scripts/ux34-check.mjs と同じ手順）。軽バン・2 トンは業者の乗り物へ 1 台足して乗る（ブレーキの確かめには買う画面は関わらない）
+const driveKind = process.env.DRIVE === "1" ? "kei" : process.env.DRIVE || null;
+const drive = !!driveKind;
 if (drive) {
   await g(() => {
     const gm = window.__dev.game;
@@ -36,16 +38,25 @@ if (drive) {
   await page.waitForTimeout(300);
   await page.locator(".company-open .btn").first().click();
   await page.waitForTimeout(400);
-  await page.locator(".ranking-tab", { hasText: "乗り物" }).click();
-  await page.waitForTimeout(300);
-  await page.locator(".company-card", { hasText: "軽自動車" }).locator(".btn", { hasText: "買う" }).click();
-  await page.waitForTimeout(300);
-  await page.locator(".btn", { hasText: "軽自動車に乗る" }).click();
-  await page.waitForTimeout(400);
+  if (driveKind === "kei") {
+    await page.locator(".ranking-tab", { hasText: "乗り物" }).click();
+    await page.waitForTimeout(300);
+    await page.locator(".company-card", { hasText: "軽自動車" }).locator(".btn", { hasText: "買う" }).click();
+    await page.waitForTimeout(300);
+    await page.locator(".btn", { hasText: "軽自動車に乗る" }).click();
+    await page.waitForTimeout(400);
+  } else {
+    result.chooseDrive = await g((k) => {
+      const gm = window.__dev.game;
+      const c = gm.market.own();
+      c.fleet = { ...c.fleet, [k]: (c.fleet?.[k] ?? 0) + 1 };
+      return gm.chooseDrive(k);
+    }, driveKind);
+  }
   await page.locator(".company .btn", { hasText: "閉じる" }).first().click();
   await page.waitForTimeout(800);
   result.driving = await g(() => ({ kind: window.__dev.game.driving, paused: window.__dev.game.paused }));
-  console.log("driving", JSON.stringify(result.driving));
+  console.log("driving", JSON.stringify(result.driving), result.chooseDrive ?? "");
 }
 
 // OLD=1: 前の車へのブレーキを、直す前（配達の草案 41 章の前）の形に差し替えて測る（比べるため。ソースは変えない）
