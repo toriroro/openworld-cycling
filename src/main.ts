@@ -21,6 +21,8 @@ import { generatedWorld, hokkaidoWorld, islandWorld, PLAY_KEY, type PlayMode, ty
 import { TITLE_CHOICES, type TitleChoice } from "./ui/title.ts";
 import { LicensePanel } from "./ui/license-panel.ts";
 import { Opening } from "./ui/opening.ts";
+import { initLang } from "./ui/lang.ts";
+import { missingEn } from "./shared/i18n.ts";
 
 /** アプリの版（package.json の version と合わせる） */
 const APP_VERSION = "0.1.0";
@@ -34,6 +36,8 @@ if (startChoice) {
   u.searchParams.delete("start");
   history.replaceState(null, "", u.toString());
 }
+// 言語（英語の名前の草案 7 章）: 画面を作る前に決める
+await initLang(q);
 // オープニング（題の画面）: ホームを出す起動の時だけ、読み込みの前から出す。遊び方を選び直した後（?start=）は出さない
 const opening =
   (q.get("title") === "1" || !navigator.webdriver) && q.get("notitle") !== "1" && !q.has("x") && !q.has("z") && q.get("fresh") !== "1" && !startChoice && q.get("mode") !== "m2"
@@ -162,6 +166,8 @@ if (q.get("mode") === "m2" && devTools) {
     view,
     roads,
     game,
+    /** 英語で出した時に表に無かった文言（英語の名前の草案 7 章） */
+    missingEn,
     state() {
       const r = game.ride;
       return {

@@ -7,11 +7,12 @@ import type { SaveData } from "../shared/save.ts";
 import { isLandmarkStamp } from "../shared/world/landmarks.ts";
 import { PLAY_LABELS, type PlayMode, type WorldChoice } from "../world-choice.ts";
 import { creditLine } from "./credit.ts";
+import { L, nm, tr, yen } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -82,7 +83,7 @@ export class TitleScreen {
 
   /** アカウントのボタンの文言（「ゲスト」「rider_01・同期済み」など） */
   setAccount(text: string) {
-    this.account.textContent = `アカウント: ${text}`;
+    this.account.textContent = `${tr("アカウント")}: ${tr(text)}`;
   }
 
   get visible() {
@@ -111,11 +112,11 @@ export class TitleScreen {
     const w = save?.work ?? null;
     const hasProgress = !!w && (w.delivered > 0 || !!w.economy);
     if (save && w && hasProgress) {
-      this.row("delivery", "所持金", `${w.money.toLocaleString("ja-JP")} 円`);
-      this.row("delivery", "届けた件数", `${w.delivered} 件（期限内 ${w.onTime} 件）`);
+      this.row("delivery", "所持金", yen(w.money));
+      this.row("delivery", "届けた件数", L(`${w.delivered} 件（期限内 ${w.onTime} 件）`, `${w.delivered} (${w.onTime} on time)`));
       const e = w.economy;
       const own = e?.player.company ? e.companies.find((c) => c.id === e.player.company) : null;
-      if (own) this.row("delivery", "業者", own.name);
+      if (own) this.row("delivery", "業者", nm(own.name));
       if (save.savedAt) this.row("delivery", "最後に遊んだ日", new Date(save.savedAt).toLocaleDateString("sv-SE"));
     }
     btn(hasProgress ? "続きから" : "はじめる", box, "primary").addEventListener("click", () => this.choose("delivery", "continue"));
@@ -137,7 +138,7 @@ export class TitleScreen {
       row("総距離", `${(save.odometer / 1000).toFixed(1)} km`);
       const cp = save.stamps.filter((s) => isLandmarkStamp(s.poi)).length;
       row("チェックポイント", this.checkpointTotal ? `${cp} / ${this.checkpointTotal}` : `${cp}`);
-      row("スタンプ", `${save.stamps.filter((s) => !isLandmarkStamp(s.poi)).length} 個`);
+      row("スタンプ", L(`${save.stamps.filter((s) => !isLandmarkStamp(s.poi)).length} 個`, `${save.stamps.filter((s) => !isLandmarkStamp(s.poi)).length}`));
       if (save.adventure?.mode === "adventure") row("冒険の残り", `${(save.adventure.balance / 1000).toFixed(1)} km`);
     }
     // 戦国デリバリーで走った距離も総距離に入るので、続きからは記録があればいつも出す

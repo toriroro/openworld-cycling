@@ -4,10 +4,12 @@
 // 絵は外部の素材を使わず SVG で描いたアイコン（縄張りの地図・箱の入ったピン・配達の自転車。2026-11-30 のユーザーの指定）。前に出すのは配達の遊び方「戦国デリバリー」（2026-11-30 のユーザーの指定。
 // 島の名前は出さない）。ゲームの名前は未定（App Store の草案 4.2）なので、決まったら差し替える。
 
+import { tr } from "../shared/i18n.ts";
+
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -35,13 +37,13 @@ export class Opening {
   constructor(version: string) {
     this.root = h("div", "opening");
     this.root.setAttribute("role", "button");
-    this.root.setAttribute("aria-label", "はじめる");
+    this.root.setAttribute("aria-label", tr("はじめる"));
     const center = h("div", "opening-center", "", this.root);
     center.appendChild(emblem());
     h("h1", "opening-name", "戦国デリバリー", center);
     h("div", "opening-modes", "配達・経営シミュレーション", center);
     this.status = h("div", "opening-status", "読み込み中", this.root);
-    h("div", "opening-version", `版 ${version}`, this.root);
+    h("div", "opening-version", `${tr("版")} ${version}`, this.root);
     document.body.appendChild(this.root);
     const go = (e: Event) => {
       if (!this.ready || this.done) return;
@@ -58,7 +60,7 @@ export class Opening {
   setReady() {
     this.ready = true;
     const touch = matchMedia("(pointer: coarse)").matches;
-    this.status.textContent = touch ? "画面に触れてはじめる" : "クリックしてはじめる";
+    this.status.textContent = tr(touch ? "画面に触れてはじめる" : "クリックしてはじめる");
     this.status.classList.add("ready");
   }
 

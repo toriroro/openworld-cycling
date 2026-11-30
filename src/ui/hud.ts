@@ -8,6 +8,7 @@ import type { Upcoming } from "../sim/ride.ts";
 import type { Action, Input } from "./input.ts";
 import { PACE_LABELS } from "../shared/stamina.ts";
 import { PLAY_LABELS, type PlayMode } from "../world-choice.ts";
+import { L, nm, tr } from "../shared/i18n.ts";
 
 /** メニューのボタンを置く欄 */
 export type MenuPlace = "main" | "mode" | "other";
@@ -77,7 +78,7 @@ export interface Settings {
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (text) e.textContent = text;
+  if (text) e.textContent = tr(text);
   parent?.appendChild(e);
   return e;
 };
@@ -393,7 +394,8 @@ export class Hud {
   /** ペースの釦の字を変える（自分の車では速さの段。配達の草案 33 章） */
   setPaceLabels(labels: readonly string[]) {
     [...this.paceRow.children].forEach((el, i) => {
-      if (labels[i] && el.textContent !== labels[i]) el.textContent = labels[i];
+      const t = labels[i] ? tr(labels[i]) : "";
+      if (t && el.textContent !== t) el.textContent = t;
     });
   }
 
@@ -404,7 +406,7 @@ export class Hud {
       ["energy", energy],
     ] as const) {
       const l = this.gauges[k].root.firstElementChild;
-      if (l && l.textContent !== t) l.textContent = t;
+      if (l && l.textContent !== tr(t)) l.textContent = tr(t);
     }
   }
 
@@ -474,7 +476,7 @@ export class Hud {
     if (this.statusSpeed.textContent !== kmh) this.statusSpeed.textContent = kmh;
     this.stats.elev.textContent = String(Math.round(st.elevation));
     this.stats.clock.parentElement!.classList.toggle("hidden", st.hour === undefined);
-    if (st.hour !== undefined) this.stats.clock.textContent = `${st.weekday ? `${st.weekday} ` : ""}${fmtHour(st.hour)}${st.weather ? ` ${st.weather}` : ""}`;
+    if (st.hour !== undefined) this.stats.clock.textContent = `${st.weekday ? `${tr(st.weekday)} ` : ""}${fmtHour(st.hour)}${st.weather ? ` ${tr(st.weather)}` : ""}`;
     this.stats.watts.textContent = String(Math.round(st.watts));
     this.stats.grade.textContent = (st.grade * 100).toFixed(1);
     this.stats.dist.textContent = (st.odometer / 1000).toFixed(2);
@@ -506,10 +508,11 @@ export class Hud {
       });
     this.stats.adventure.parentElement!.classList.toggle("hidden", st.adventure == null);
     if (st.adventure != null) this.stats.adventure.textContent = (st.adventure / 1000).toFixed(1);
-    const main = st.address ?? st.roadName;
+    const main = nm(st.address ?? st.roadName);
     if (this.whereMain.textContent !== main) this.whereMain.textContent = main;
     const hd = st.heading ?? 0;
-    const dirText = `${COMPASS_8[Math.round(hd / 45) % 8]}へ`;
+    const dir8 = COMPASS_8[Math.round(hd / 45) % 8];
+    const dirText = L(`${dir8}へ`, `→ ${tr(dir8)}`);
     if (this.whereDir.textContent !== dirText) this.whereDir.textContent = dirText;
     // 上が進む向きなので、北は −heading の向き（1° 以上変わった時だけ動かす）
     if (!(Math.abs(hd - this.headingShown) < 1)) {
@@ -517,7 +520,9 @@ export class Hud {
       this.needle.style.transform = `rotate(${-hd}deg)`;
     }
     // 2 行目は道の名前・持ち主の業者・行き先までと、知らせだけ（標高・時刻・天候は詳しい数字の方へ。配達の草案 27.6）
-    const sub = `${st.address && st.roadName ? st.roadName : ""}${st.owner ? `  ${st.owner}` : ""}${st.goalDistance != null ? `  ${st.goalName ?? "行き先"}まで ${(st.goalDistance / 1000).toFixed(1)} km` : ""}${st.watching ? "  眺める" : ""}${st.autoBrake ? "  自動減速" : ""}${st.trainerNote ? `  ${st.trainerNote}` : ""}${st.adventureNote ? `  ${st.adventureNote}` : ""}`;
+    const goal = st.goalDistance != null ? `${(st.goalDistance / 1000).toFixed(1)} km` : "";
+    const goalTo = goal ? L(`  ${st.goalName ?? "行き先"}まで ${goal}`, `  ${tr(st.goalName ?? "行き先")} ${goal}`) : "";
+    const sub = `${st.address && st.roadName ? nm(st.roadName) : ""}${st.owner ? `  ${nm(st.owner)}` : ""}${goalTo}${st.watching ? `  ${tr("眺める")}` : ""}${st.autoBrake ? `  ${tr("自動減速")}` : ""}${st.trainerNote ? `  ${tr(st.trainerNote)}` : ""}${st.adventureNote ? `  ${tr(st.adventureNote)}` : ""}`;
     if (this.whereSub.textContent !== sub) this.whereSub.textContent = sub;
     this.pauseEl.classList.toggle("hidden", !st.paused);
     // ペースで漕ぐ間は「漕ぐ」を出さない（タッチの操作を減らす。配達の草案 27.6）
@@ -561,14 +566,14 @@ export class Hud {
         });
       });
     }
-    (this.branch.firstChild as HTMLElement).textContent = `分岐まで ${Math.round(u.distance)} m`;
+    (this.branch.firstChild as HTMLElement).textContent = L(`分岐まで ${Math.round(u.distance)} m`, `Turn in ${Math.round(u.distance)} m`);
     [...this.branch.querySelectorAll(".choice")].forEach((el, i) => el.classList.toggle("selected", i === active));
   }
 
   /** 短い知らせを画面の上の方に出す。hit は画面の縁を赤く光らせる */
   flash(text: string, tone: "ok" | "hit") {
     const f = this.flashEl;
-    f.textContent = text;
+    f.textContent = tr(text);
     f.className = `flash flash-${tone}`;
     // 同じ知らせを続けて出しても動きを始めからにする
     void f.offsetWidth;
@@ -587,8 +592,8 @@ export class Hud {
 
   /** カットイン（約 1.2 秒。押せない）。main は大きな字、sub は下の小さな行 */
   cutIn(main: string, sub: string) {
-    this.cutMain.textContent = main;
-    this.cutSub.textContent = sub;
+    this.cutMain.textContent = tr(main);
+    this.cutSub.textContent = tr(sub);
     const el = this.cutEl;
     el.classList.remove("hidden", "show");
     void el.offsetWidth;
