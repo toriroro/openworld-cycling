@@ -1,0 +1,189 @@
+// ゲーム内ラジオの画面（App Store の草案 7.13）。
+// - スマートフォンの「ラジオ」のアプリ: 今の局と曲（題名・歌い手・進み具合）、局の一覧（切と 3 局）、曲の間の知らせ
+// - 車に乗っている間は、ペースの列の上にカーオーディオ（電源・局の表示・前後の局）を出す。どちらから替えても同じ局になる
+// - ラジオを点けている間は、スマートフォンの見出しの下に今の曲の 1 行（畳んでいても出す）
+// 選んだ局は端末に覚える（次に遊ぶ時も同じ局から）。曲は radio.ts・radio-synth.ts。
+
+import "./radio.css";
+import type { SoundSystem } from "../audio/sound.ts";
+import { type RadioInfo, type RadioSong, STATIONS, STATION_IDS, type StationId, breakNotice, nextStation, parseStation } from "../audio/radio.ts";
+import { L, tr } from "../shared/i18n.ts";
+import { platform } from "../platform/index.ts";
+import type { OrderPhone } from "./order-phone.ts";
+
+const KEY = "radio";
+/** 知らせを出しておく秒 */
+const NOTICE_S = 5;
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  parent?.appendChild(e);
+  return e;
+};
+const name = (id: StationId) => L(STATIONS[id].name.ja, STATIONS[id].name.en);
+const songLine = (s: RadioSong) => L(`♪ ${s.title.ja} — ${s.artist.ja}`, `♪ ${s.title.en} — ${s.artist.en}`);
+const mmss = (t: number) => {
+  const s = Math.max(0, Math.floor(t));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+export class RadioApp {
+  /** 点けている局（null は切） */
+  station: StationId | null = null;
+  /** 電源を入れた時の局（最後に聞いた局） */
+  private last: StationId = "shiokaze";
+  private notice: { text: string; until: number } | null = null;
+  private stationName: HTMLElement;
+  private songTitle: HTMLElement;
+  private bar: HTMLElement;
+  private time: HTMLElement;
+  private btns = new Map<StationId | "off", HTMLButtonElement>();
+  private car: HTMLElement;
+  private carPower: HTMLButtonElement;
+  private carName: HTMLElement;
+  private carText: HTMLElement;
+  private shownAt = 0;
+  /** 確認用: 出した知らせ（新しい順に 10 まで） */
+  readonly notices: string[] = [];
+
+  constructor(
+    private phone: OrderPhone,
+    hudRoot: HTMLElement,
+    private sound: SoundSystem,
+    private info: () => RadioInfo,
+  ) {
+    // スマートフォンのラジオのアプリ
+    const p = phone.radioPane;
+    // 今の局と曲（横の画面では高さが 80px ほどしか無いので、2 行と細い帯に詰める）
+    const now = el("div", "radio-now", "", p);
+    const top = el("div", "radio-now-top", "", now);
+    this.stationName = el("span", "radio-station", "", top);
+    this.time = el("span", "radio-time", "", top);
+    this.songTitle = el("div", "radio-song", "", now);
+    const track = el("div", "radio-track", "", now);
+    this.bar = el("div", "radio-bar", "", track);
+    // 局は横 1 列の札（収まらなければ横に送る）
+    const list = el("div", "radio-list", "", p);
+    for (const id of [...STATION_IDS, "off"] as const) {
+      const b = el("button", `radio-pick pick-${id}`, "", list);
+      b.type = "button";
+      if (id === "off") el("span", "radio-pick-name", L("切る", "Off"), b);
+      else {
+        el("span", "radio-pick-name", name(id), b);
+        b.title = L(STYLE_JA[STATIONS[id].style], STYLE_EN[STATIONS[id].style]);
+      }
+      b.addEventListener("click", () => this.set(id === "off" ? null : id));
+      this.btns.set(id, b);
+    }
+    // 車のオーディオ（ペースの列の上。無ければ画面に直に置く）
+    this.car = el("div", "car-radio hidden");
+    this.carPower = el("button", "car-radio-btn car-radio-power", "", this.car);
+    this.carPower.type = "button";
+    this.carPower.setAttribute("aria-label", L("ラジオの電源", "Radio power"));
+    this.carPower.addEventListener("click", () => this.set(this.station ? null : this.last));
+    const prev = el("button", "car-radio-btn car-radio-prev", "◀", this.car);
+    prev.type = "button";
+    prev.setAttribute("aria-label", L("前の局", "Previous station"));
+    prev.addEventListener("click", () => this.step(-1));
+    const disp = el("div", "car-radio-display", "", this.car);
+    this.carName = el("div", "car-radio-name", "", disp);
+    this.carText = el("div", "car-radio-text", "", disp);
+    const next = el("button", "car-radio-btn car-radio-next", "▶", this.car);
+    next.type = "button";
+    next.setAttribute("aria-label", L("次の局", "Next station"));
+    next.addEventListener("click", () => this.step(1));
+    // 横はペースの列の上、縦は分岐の案内の下（縦でペースの列の上に置くと、ブレーキ・小地図と重なる）
+    const pace = hudRoot.querySelector(".pace-bar");
+    const portrait = matchMedia("(orientation: portrait)");
+    const place = () => {
+      const top = portrait.matches || !pace;
+      this.car.classList.toggle("car-radio-top", top);
+      if (top) hudRoot.appendChild(this.car);
+      else pace.prepend(this.car);
+    };
+    place();
+    portrait.addEventListener("change", place);
+
+    sound.onRadioSong = (s) => this.say(songLine(s));
+    sound.onRadioBreak = (id) => {
+      const n = breakNotice(id, this.info(), tr);
+      this.say(L(n.ja, n.en));
+    };
+    void platform.storage.load(KEY).then((v) => {
+      const id = parseStation(v);
+      if (id) this.set(id, false);
+      else this.render();
+    });
+    this.render();
+  }
+
+  /** 局を替える（null で切る） */
+  set(id: StationId | null, remember = true) {
+    if (id) this.last = id;
+    this.station = id;
+    this.notice = null;
+    // ボタンを押した時は音を始める（ブラウザの自動再生の制限。音が始まる前でも局は覚える）
+    if (remember) void this.sound.start();
+    this.sound.setRadio(id);
+    if (remember) void platform.storage.save(KEY, id ?? "off");
+    this.render();
+  }
+
+  /** 前後の局へ（切を挟んで回る） */
+  private step(dir: 1 | -1) {
+    let id = nextStation(this.station, dir);
+    // 車の ◀ ▶ は局の間だけを回る（切は電源で）
+    if (!id) id = nextStation(id, dir);
+    this.set(id);
+  }
+
+  private say(text: string) {
+    this.notice = { text, until: performance.now() + NOTICE_S * 1000 };
+    this.notices.unshift(text);
+    this.notices.length = Math.min(this.notices.length, 10);
+    this.render();
+  }
+
+  /** 毎フレーム呼ぶ（中では 4 回/秒だけ描き直す）。driving は車に乗っていてペースの列が見えている */
+  update(driving: boolean) {
+    this.car.classList.toggle("hidden", !driving);
+    const t = performance.now();
+    if (t - this.shownAt < 250) return;
+    this.shownAt = t;
+    this.render();
+  }
+
+  private render() {
+    const id = this.station;
+    const np = this.sound.radioNow();
+    const live = this.notice && performance.now() < this.notice.until ? this.notice.text : null;
+    if (!live) this.notice = null;
+    const song = np && !np.gap ? songLine(np.song) : null;
+    // スマートフォンのアプリ
+    set(this.stationName, id ? name(id) : L("ラジオは切っている", "Radio off"));
+    set(this.songTitle, id ? (song ?? L("曲の間", "Between songs")) : L("局を選ぶと流れる。点けている間は BGM を止める", "Pick a station. BGM stops while it plays."));
+    const share = np && !np.gap ? Math.min(1, np.t / np.song.dur) : 0;
+    this.bar.style.transform = `scaleX(${share})`;
+    set(this.time, np && !np.gap ? `${mmss(np.t)} / ${mmss(np.song.dur)}` : "");
+    // 曲の間の知らせは、曲の行に出す
+    this.songTitle.classList.toggle("notice", !!live && !!id && live !== song);
+    if (live && id) set(this.songTitle, live);
+    for (const [k, b] of this.btns) b.classList.toggle("selected", (k === "off" && !id) || k === id);
+    // 見出しの下の 1 行
+    this.phone.setTicker(id ? (live ?? `${name(id)}　${song ?? L("曲の間", "Between songs")}`) : null);
+    // 車のオーディオ
+    this.car.classList.toggle("on", !!id);
+    set(this.carPower, id ? L("切", "Off") : L("入", "On"));
+    set(this.carName, id ? name(id) : L("ラジオ 切", "Radio off"));
+    set(this.carText, id ? (live ?? song ?? "") : "");
+  }
+}
+
+const STYLE_JA = { mellow: "ゆったり", pop: "街のポップ", night: "夜の静かな局" } as const;
+const STYLE_EN = { mellow: "Mellow", pop: "City pop", night: "Quiet nights" } as const;
+
+function set(e: HTMLElement, text: string) {
+  if (e.textContent !== text) e.textContent = text;
+}

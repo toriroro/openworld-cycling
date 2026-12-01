@@ -1,0 +1,295 @@
+{
+  "errors": [],
+  "steps": [
+    {
+      "name": "ラジオ切（BGM が鳴る）",
+      "station": null,
+      "now": null,
+      "radioLayers": {},
+      "bgmNotes": 12,
+      "musicOut": 1,
+      "radioGain": 0,
+      "bgmGain": 0.33,
+      "cut": 7000,
+      "ticker": null,
+      "notices": []
+    },
+    {
+      "name": "shiokaze を点ける",
+      "station": "shiokaze",
+      "now": {
+        "station": "shiokaze",
+        "index": 4,
+        "title": "灯台まで",
+        "bpm": 79,
+        "t": 24.4,
+        "dur": 121.5,
+        "gap": false,
+        "section": "a"
+      },
+      "radioLayers": {
+        "keys": 16,
+        "bass": 1,
+        "kick": 1
+      },
+      "bgmNotes": 4,
+      "musicOut": 0,
+      "radioGain": 1,
+      "bgmGain": 0.33,
+      "cut": 7000,
+      "ticker": "♪ 灯台まで — 波止場トリオ",
+      "notices": [
+        "♪ 灯台まで — 波止場トリオ"
+      ]
+    },
+    {
+      "name": "machikado を点ける",
+      "station": "machikado",
+      "now": {
+        "station": "machikado",
+        "index": 3,
+        "title": "週末パレード",
+        "bpm": 115,
+        "t": 39.8,
+        "dur": 116.9,
+        "gap": false,
+        "section": "b"
+      },
+      "radioLayers": {
+        "bass": 18,
+        "hat": 18,
+        "kick": 9,
+        "clap": 4,
+        "stab": 27,
+        "lead": 15
+      },
+      "bgmNotes": 0,
+      "musicOut": 0,
+      "radioGain": 1,
+      "bgmGain": 0.33,
+      "cut": 7000,
+      "ticker": "♪ 週末パレード — 三丁目ボーイズ",
+      "notices": [
+        "♪ 週末パレード — 三丁目ボーイズ",
+        "♪ 灯台まで — 波止場トリオ"
+      ]
+    },
+    {
+      "name": "yofuke を点ける",
+      "station": "yofuke",
+      "now": {
+        "station": "yofuke",
+        "index": 6,
+        "title": "午前二時",
+        "bpm": 64,
+        "t": 20.7,
+        "dur": 120,
+        "gap": false,
+        "section": "a"
+      },
+      "radioLayers": {
+        "keys": 4,
+        "bass": 1,
+        "bell": 2
+      },
+      "bgmNotes": 0,
+      "musicOut": 0,
+      "radioGain": 1,
+      "bgmGain": 0.33,
+      "cut": 7000,
+      "ticker": "♪ 午前二時 — 灯",
+      "notices": [
+        "♪ 午前二時 — 灯",
+        "♪ 週末パレード — 三丁目ボーイズ",
+        "♪ 灯台まで — 波止場トリオ"
+      ]
+    },
+    {
+      "name": "車: ▶ で次の局",
+      "station": "yofuke",
+      "now": {
+        "station": "yofuke",
+        "index": 6,
+        "title": "午前二時",
+        "bpm": 64,
+        "t": 108.8,
+        "dur": 120,
+        "gap": false,
+        "section": "outro"
+      },
+      "radioLayers": {
+        "keys": 4
+      },
+      "bgmNotes": 0,
+      "musicOut": 0,
+      "radioGain": 1,
+      "bgmGain": 0.33,
+      "cut": 7000,
+      "ticker": "♪ 午前二時 — 灯",
+      "notices": [
+        "♪ 午前二時 — 灯",
+        "♪ 角を曲がれば — 三丁目ボーイズ",
+        "まちかど POP　11:00　晴れ　今日の目当て 0 / 3",
+        "♪ 週末パレード — 三丁目ボーイズ"
+      ]
+    },
+    {
+      "name": "車: ◀ で前の局",
+      "station": "machikado",
+      "now": {
+        "station": "machikado",
+        "index": 4,
+        "title": "角を曲がれば",
+        "bpm": 124,
+        "t": 15.2,
+        "dur": 108.4,
+        "gap": false,
+        "section": "intro"
+      },
+      "radioLayers": {
+        "bass": 1,
+        "hat": 17,
+        "kick": 9,
+        "stab": 24
+      },
+      "bgmNotes": 0,
+      "musicOut": 0,
+      "radioGain": 1,
+      "bgmGain": 0.33,
+      "cut": 7000,
+      "ticker": "♪ 角を曲がれば — 三丁目ボーイズ",
+      "notices": [
+        "♪ 角を曲がれば — 三丁目ボーイズ",
+        "♪ 午前二時 — 灯",
+        "♪ 角を曲がれば — 三丁目ボーイズ",
+        "まちかど POP　11:00　晴れ　今日の目当て 0 / 3"
+      ]
+    },
+    {
+      "name": "車: 電源を切る（BGM に戻る）",
+      "station": null,
+      "now": null,
+      "radioLayers": {},
+      "bgmNotes": 33,
+      "musicOut": 1,
+      "radioGain": 0,
+      "bgmGain": 0.33,
+      "cut": 7000,
+      "ticker": null,
+      "notices": [
+        "♪ 角を曲がれば — 三丁目ボーイズ",
+        "♪ 午前二時 — 灯",
+        "♪ 角を曲がれば — 三丁目ボーイズ",
+        "まちかど POP　11:00　晴れ　今日の目当て 0 / 3"
+      ]
+    },
+    {
+      "name": "車: 電源を入れる（最後の局）",
+      "station": "machikado",
+      "now": {
+        "station": "machikado",
+        "index": 4,
+        "title": "角を曲がれば",
+        "bpm": 124,
+        "t": 23.4,
+        "dur": 108.4,
+        "gap": false,
+        "section": "a"
+      },
+      "radioLayers": {
+        "bass": 17,
+        "hat": 17,
+        "kick": 9,
+        "clap": 5,
+        "stab": 24
+      },
+      "bgmNotes": 0,
+      "musicOut": 0,
+      "radioGain": 1,
+      "bgmGain": 0.33,
+      "cut": 7000,
+      "ticker": "♪ 角を曲がれば — 三丁目ボーイズ",
+      "notices": [
+        "♪ 角を曲がれば — 三丁目ボーイズ",
+        "♪ 角を曲がれば — 三丁目ボーイズ",
+        "♪ 午前二時 — 灯",
+        "♪ 角を曲がれば — 三丁目ボーイズ"
+      ]
+    }
+  ],
+  "shots": [
+    "artifacts/radio/landscape-1-home.png",
+    "artifacts/radio/landscape-2-radio-off.png",
+    "artifacts/radio/landscape-3-radio-shiokaze.png",
+    "artifacts/radio/landscape-3-radio-machikado.png",
+    "artifacts/radio/landscape-3-radio-yofuke.png",
+    "artifacts/radio/landscape-4-break-notice.png",
+    "artifacts/radio/landscape-5-folded-ticker.png",
+    "artifacts/radio/landscape-6-car-radio.png",
+    "artifacts/radio/landscape-7-car-radio-off.png",
+    "artifacts/radio/portrait-1-home.png",
+    "artifacts/radio/portrait-2-radio.png",
+    "artifacts/radio/portrait-3-car-radio.png",
+    "artifacts/radio/landscape-8-cycling-radio.png"
+  ],
+  "songBreak": {
+    "station": "machikado",
+    "waited": 70,
+    "before": {
+      "station": "machikado",
+      "index": 3,
+      "title": "週末パレード",
+      "bpm": 115,
+      "t": 47.7,
+      "dur": 116.9,
+      "gap": false,
+      "section": "b"
+    },
+    "inGap": {
+      "station": "machikado",
+      "index": 3,
+      "title": "週末パレード",
+      "bpm": 115,
+      "t": 119.7,
+      "dur": 116.9,
+      "gap": true,
+      "section": null
+    },
+    "after": {
+      "station": "machikado",
+      "index": 4,
+      "title": "角を曲がれば",
+      "bpm": 124,
+      "t": 3.9,
+      "dur": 108.4,
+      "gap": false,
+      "section": "intro"
+    },
+    "jingle": 4,
+    "notices": [
+      "♪ 角を曲がれば — 三丁目ボーイズ",
+      "まちかど POP　11:00　晴れ　今日の目当て 0 / 3",
+      "♪ 週末パレード — 三丁目ボーイズ",
+      "♪ 午前二時 — 灯"
+    ],
+    "ticker": "まちかど POP　11:00　晴れ　今日の目当て 0 / 3"
+  },
+  "carVisible": true,
+  "bgmOff": 0,
+  "bgmBack": 0.33,
+  "otherAudio": 0.001,
+  "otherAudioOff": 0.328,
+  "saved": {
+    "before": "machikado",
+    "after": "machikado"
+  },
+  "cycling": {
+    "phoneShown": true,
+    "app": "radio",
+    "deliveryTile": false
+  },
+  "snow": {
+    "radioCut": 1600,
+    "musicCut": 1600
+  }
+}

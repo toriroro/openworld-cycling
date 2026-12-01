@@ -1,5 +1,7 @@
 // 配達アプリの画面（配達の草案 27・31 章）: スマートフォンの形（黒い縁・上の時刻と電波・電池の印・明るいアプリの画面・下のホームバー）。届いた注文が上から並び、それぞれの残りの時間の帯が縮んで、
 // 期限が来ると薄くなって消える。押すと開いて「受ける」。見出しを押すと畳む（畳んだ時は件数だけ）。sim の状態は読むだけ。
+// 2026-12-01: アプリを切り替えられるスマートフォンにした（App Store の草案 7.13）。下のホームバーか見出しの右の印でホーム画面を開き、
+// 「配達アプリ」と「ラジオ」を選ぶ。ラジオの中身は radio-app.ts。ラジオを点けている間は、見出しの下に今の曲の 1 行（畳んでいても出す）。
 
 import { platform } from "../platform/index.ts";
 import { type DeliveryOrder, ORDER_KIND_LABELS, ORDER_SOURCE_LABELS } from "../shared/delivery.ts";
@@ -16,6 +18,9 @@ const PHONE_TABS: [PhoneTab, string][] = [
   ["active", "配達中"],
   ["record", "記録"],
 ];
+
+/** スマートフォンのアプリ */
+export type PhoneApp = "delivery" | "radio";
 
 /** 配達中・記録のタブの中身（src/game.ts が集める） */
 export interface PhoneInfo {
@@ -88,6 +93,22 @@ export class OrderPhone {
   private pane: HTMLElement;
   private tabBtns = new Map<PhoneTab, HTMLButtonElement>();
   private paneKey = "";
+  app: PhoneApp = "delivery";
+  /** ホーム画面を出している */
+  home = false;
+  /** 配達アプリが使える（配達の範囲がある。サイクリングではラジオだけ） */
+  private deliveryOn = true;
+  private icon: HTMLElement;
+  private title: HTMLElement;
+  private tabBar: HTMLElement;
+  private homePane: HTMLElement;
+  private homeDelivery: HTMLButtonElement;
+  private homeBadge: HTMLElement;
+  private ticker: HTMLButtonElement;
+  /** ラジオのアプリの中身を置く所（radio-app.ts が描く） */
+  readonly radioPane: HTMLElement;
+  /** アプリを替えた */
+  onApp: (app: PhoneApp) => void = () => {};
   onAccept: (no: number) => void = () => {};
   /** 配達中のタブで「向かう」を押した（注文の番号） */
   onFocus: (no: number) => void = () => {};
@@ -106,11 +127,28 @@ export class OrderPhone {
     this.head = h("button", "phone-head", "", screen);
     this.head.type = "button";
     this.head.setAttribute("aria-label", tr("配達アプリを開く・畳む"));
-    h("span", "phone-app-icon", "", this.head);
-    h("span", "phone-title", "配達アプリ", this.head);
+    this.icon = h("span", "phone-app-icon", "", this.head);
+    this.title = h("span", "phone-title", "配達アプリ", this.head);
     this.count = h("span", "phone-count", "", this.head);
     this.state = h("span", "phone-state", "", this.head);
-    this.head.addEventListener("click", () => this.setOpen(!this.open));
+    this.head.addEventListener("click", () => {
+      // ホーム画面を出している時は、見出しを押すと今のアプリへ戻る
+      if (this.home && this.open) return this.showHome(false);
+      this.setOpen(!this.open);
+    });
+    // 見出しの右: ホーム画面を開く印（見出しの button の中に button を置けないので、帯の上に重ねる）
+    const appsBtn = h("button", "phone-apps-btn", "", screen);
+    appsBtn.type = "button";
+    appsBtn.setAttribute("aria-label", L("アプリを選ぶ", "Choose app"));
+    for (let i = 0; i < 4; i++) h("i", "", "", appsBtn);
+    appsBtn.addEventListener("click", () => this.showHome(!this.home || !this.open));
+    // ラジオの今の曲（畳んでいても出す。押すとラジオのアプリを開く）
+    this.ticker = h("button", "phone-ticker hidden", "", screen);
+    this.ticker.type = "button";
+    this.ticker.addEventListener("click", () => {
+      this.setApp("radio");
+      this.setOpen(true);
+    });
     this.list = h("div", "phone-list", "", screen);
     // 地区の帯は一覧の先頭に置く（一覧と一緒に送られる。横画面では一覧の高さが 1 件分ほどしか無いため）
     this.tip = h("button", "phone-tip hidden", "", this.list);
@@ -119,7 +157,22 @@ export class OrderPhone {
     this.empty = h("div", "phone-empty", "", this.list);
     // 配達中・記録のタブの中身（一覧と同じ所に、どちらかを出す）
     this.pane = h("div", "phone-list phone-pane hidden", "", screen);
-    const bar = h("div", "phone-tabs", "", screen);
+    this.radioPane = h("div", "phone-list phone-radio hidden", "", screen);
+    // ホーム画面: アプリのアイコンを並べる
+    this.homePane = h("div", "phone-list phone-homescreen hidden", "", screen);
+    const grid = h("div", "phone-app-grid", "", this.homePane);
+    const appBtn = (app: PhoneApp, label: string) => {
+      const b = h("button", `phone-app-tile app-${app}`, "", grid);
+      b.type = "button";
+      h("span", `phone-app-icon${app === "radio" ? " radio" : ""}`, "", b);
+      h("span", "phone-app-name", label, b);
+      b.addEventListener("click", () => this.setApp(app));
+      return b;
+    };
+    this.homeDelivery = appBtn("delivery", "配達アプリ");
+    this.homeBadge = h("span", "phone-app-badge", "", this.homeDelivery);
+    appBtn("radio", L("ラジオ", "Radio"));
+    const bar = (this.tabBar = h("div", "phone-tabs", "", screen));
     for (const [k, label] of PHONE_TABS) {
       const b = h("button", `phone-tab tab-${k}`, "", bar);
       b.type = "button";
@@ -128,7 +181,10 @@ export class OrderPhone {
       b.addEventListener("click", () => this.setTab(k));
       this.tabBtns.set(k, b);
     }
-    h("div", "phone-home", "", screen);
+    const homeBar = h("button", "phone-home", "", screen);
+    homeBar.type = "button";
+    homeBar.setAttribute("aria-label", L("ホーム画面", "Home screen"));
+    homeBar.addEventListener("click", () => this.showHome(true));
     this.setTab("orders");
     // 既定は大きな画面で開き、スマホの大きさでは畳む。端末に覚える
     this.setOpen(innerWidth >= 700 && innerHeight >= 500, false);
@@ -143,12 +199,65 @@ export class OrderPhone {
     if (remember) void platform.storage.save(OPEN_KEY, on ? "1" : "0");
   }
 
+  /** アプリを開く（ホーム画面を閉じる） */
+  setApp(app: PhoneApp) {
+    if (app === "delivery" && !this.deliveryOn) app = "radio";
+    const changed = app !== this.app;
+    this.app = app;
+    this.home = false;
+    this.layout();
+    if (changed) this.onApp(app);
+  }
+
+  /** ホーム画面を出す・閉じる（出す時は畳んでいれば開く） */
+  showHome(on: boolean) {
+    this.home = on;
+    if (on && !this.open) this.setOpen(true);
+    this.layout();
+  }
+
+  /** 配達アプリを使えるか（サイクリングではラジオだけ） */
+  setDeliveryOn(on: boolean) {
+    if (on === this.deliveryOn) return;
+    this.deliveryOn = on;
+    this.homeDelivery.classList.toggle("hidden", !on);
+    if (!on && this.app === "delivery") this.setApp("radio");
+    else this.layout();
+  }
+
+  /** ラジオの今の曲の 1 行（null で隠す） */
+  setTicker(text: string | null) {
+    const t = text ?? "";
+    if (this.ticker.textContent !== t) {
+      this.ticker.textContent = t;
+      this.ticker.title = t;
+    }
+    this.ticker.classList.toggle("hidden", !text);
+  }
+
+  /** アプリ・ホーム画面に合わせて、見える物を替える */
+  private layout() {
+    const d = this.app === "delivery" && !this.home;
+    const r = this.app === "radio" && !this.home;
+    this.root.classList.toggle("app-radio", this.app === "radio");
+    this.root.classList.toggle("on-home", this.home);
+    this.icon.classList.toggle("radio", this.app === "radio");
+    const title = this.home ? L("ホーム", "Home") : this.app === "radio" ? L("ラジオ", "Radio") : tr("配達アプリ");
+    if (this.title.textContent !== title) this.title.textContent = title;
+    this.state.classList.toggle("hidden", !d);
+    this.tabBar.classList.toggle("hidden", !d);
+    this.list.classList.toggle("hidden", !d || this.tab !== "orders");
+    this.pane.classList.toggle("hidden", !d || this.tab === "orders");
+    this.radioPane.classList.toggle("hidden", !r);
+    this.homePane.classList.toggle("hidden", !this.home);
+    this.tip.classList.toggle("hidden", !this.tip.textContent || this.tab !== "orders");
+  }
+
   /** タブを選ぶ */
   setTab(t: PhoneTab) {
     this.tab = t;
     for (const [k, b] of this.tabBtns) b.classList.toggle("selected", k === t);
-    this.list.classList.toggle("hidden", t !== "orders");
-    this.pane.classList.toggle("hidden", t === "orders");
+    this.layout();
     this.paneKey = "";
     if (t !== "orders" && this.lastInfo) this.setInfo(this.lastInfo);
   }
@@ -227,6 +336,7 @@ export class OrderPhone {
     const n = items.length;
     const c = n ? L(`${n} 件`, `${n}`) : "";
     if (this.count.textContent !== c) this.count.textContent = c;
+    if (this.homeBadge.textContent !== (n ? String(n) : "")) this.homeBadge.textContent = n ? String(n) : "";
     note = tr(note);
     if (this.state.textContent !== note) this.state.textContent = note;
     this.root.classList.toggle("has-items", n > 0);

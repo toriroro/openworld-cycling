@@ -1,0 +1,322 @@
+/* ゲーム内ラジオ（App Store の草案 7.13）: スマートフォンのホーム画面・ラジオのアプリ・見出しの下の 1 行・車のオーディオ */
+
+/* 見出しの右のホーム画面の印（4 つの点）。見出しの帯の右端に重ねる */
+.phone-screen {
+  position: relative;
+}
+.phone-apps-btn {
+  position: absolute;
+  top: 26px;
+  right: 8px;
+  display: grid;
+  grid-template-columns: 5px 5px;
+  gap: 3px;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(21, 24, 29, 0.07);
+  cursor: pointer;
+}
+.phone-apps-btn i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: #4b5360;
+}
+.phone .phone-head {
+  padding-right: 34px;
+}
+.phone.folded .phone-apps-btn {
+  top: 5px;
+  right: 6px;
+}
+.phone.folded .phone-head {
+  padding-right: 36px;
+}
+/* 畳んだ時はホーム画面・ラジオの中身を出さない（1 行は出す） */
+.phone.folded .phone-homescreen,
+.phone.folded .phone-radio {
+  display: none;
+}
+.phone-home {
+  display: block;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+/* 下のホームバーは押せる所を広く取る（見た目の細い棒はそのまま） */
+.phone-home::after {
+  content: "";
+  display: block;
+  margin: -8px -20px;
+  height: 20px;
+}
+
+/* ラジオのアイコン（橙の地に丸いスピーカーと 1 本のアンテナ） */
+.phone-app-icon.radio {
+  background: linear-gradient(160deg, #ffad42, #f06a1d);
+}
+.phone-app-icon.radio::before {
+  left: 4px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+}
+.phone-app-icon.radio::after {
+  right: 4px;
+  top: 9px;
+  width: 5px;
+  height: 2px;
+  border-width: 0;
+  border-radius: 1px;
+  background: #fff;
+  box-shadow:
+    0 3px 0 #fff,
+    0 6px 0 #fff;
+}
+
+/* ホーム画面 */
+.phone-homescreen {
+  padding: 8px 2px 4px;
+}
+.phone-app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 10px 6px;
+}
+.phone-app-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #15181d;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.phone-app-tile .phone-app-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  transform: none;
+}
+.phone-app-tile .phone-app-icon::before,
+.phone-app-tile .phone-app-icon::after {
+  transform: scale(1.75);
+  transform-origin: 0 0;
+}
+.phone-app-tile.hidden {
+  display: none;
+}
+.phone-app-badge {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 12px);
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #ff3b7f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+}
+.phone-app-badge:empty {
+  display: none;
+}
+
+/* 見出しの下の今の曲の 1 行（畳んでいても出す） */
+.phone-ticker {
+  display: block;
+  max-width: 100%;
+  margin: -4px 2px 6px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: #fff1e6;
+  color: #9a4a12;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.phone.folded .phone-ticker {
+  max-width: 200px;
+  margin: -2px 4px 5px;
+}
+.phone.app-radio:not(.folded):not(.on-home) .phone-ticker {
+  display: none;
+}
+
+/* ラジオのアプリ */
+.phone-radio {
+  gap: 4px;
+}
+.radio-now {
+  flex: none;
+  padding: 4px 9px 5px;
+  border-radius: 11px;
+  background: linear-gradient(150deg, #2b2f38, #15181d);
+  color: #f3f4f6;
+}
+.radio-now-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.radio-station {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.radio-time {
+  margin-left: auto;
+  font-size: 10px;
+  color: #a7aeb9;
+  font-variant-numeric: tabular-nums;
+}
+.radio-song {
+  margin-top: 1px;
+  font-size: 11.5px;
+  color: #ffc58f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.radio-song.notice {
+  color: #9fe3b8;
+}
+.radio-track {
+  height: 3px;
+  margin-top: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.radio-bar {
+  height: 100%;
+  background: #ff9d3c;
+  transform-origin: 0 50%;
+}
+.radio-list {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.radio-list::-webkit-scrollbar {
+  display: none;
+}
+.radio-pick {
+  flex: none;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 15px;
+  background: #fff;
+  color: #15181d;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px #e3e6ea;
+}
+.radio-pick.selected {
+  background: #fff1e6;
+  box-shadow: inset 0 0 0 1.5px #f06a1d;
+}
+.radio-pick.pick-off.selected {
+  background: #eef0f3;
+  box-shadow: inset 0 0 0 1.5px #8a93a0;
+}
+
+/* 車のオーディオ（ペースの列の上。車に乗っている間だけ） */
+.car-radio {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  align-self: center;
+  width: min(360px, calc(100vw - var(--safe-l, 0px) - var(--safe-r, 0px) - 24px));
+  padding: 4px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #23272e, #0d0f12);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.car-radio.hidden {
+  display: none;
+}
+.car-radio-btn {
+  flex: none;
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: #343a44;
+  color: #e6e9ee;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.car-radio.on .car-radio-power {
+  background: #f06a1d;
+  color: #fff;
+}
+.car-radio-display {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #0a1a12;
+  box-shadow: inset 0 0 0 1px rgba(120, 255, 170, 0.18);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+.car-radio-name {
+  color: #7dffb0;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.car-radio-text {
+  color: #5fcf8f;
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.car-radio-text:empty {
+  display: none;
+}
+.car-radio:not(.on) .car-radio-name {
+  color: #4d6b59;
+}
+/* 縦の画面: 分岐の案内の下、スマートフォンの上 */
+.car-radio.car-radio-top {
+  position: fixed;
+  top: calc(var(--safe-t, 0px) + 172px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}

@@ -9,7 +9,7 @@ import { omakaseNet, omakaseSeed, runOmakase } from "./shared/omakase.ts";
 import type { MusicState } from "./audio/music.ts";
 import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
-import { FIXED_WEATHER, type Weather, type WeatherKind, WEATHER_LABELS, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
+import { FIXED_WEATHER, GAME_SPEED, type Weather, type WeatherKind, WEATHER_LABELS, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
 import { type CareerId, careerSteps, type DayRecord, newlyDone, pushDay } from "./shared/career.ts";
 import { DAILY_BONUS, type DailyKind, dailyGoals, dailyTier, unpaidGoals } from "./shared/daily-goals.ts";
 import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, CAFE_REACH, deliveryAddress, feedGapFactor, nextAreaAt, openableAreas, orderRanges, RAMP_END, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
@@ -74,6 +74,8 @@ import { type Walker, walkersNear } from "./sim/pedestrians.ts";
 import { DeliveryPanel, DeliveryStrip, OfferCard, placeName } from "./ui/delivery-panel.ts";
 import { L, nm, tr, yen } from "./shared/i18n.ts";
 import { OrderPhone } from "./ui/order-phone.ts";
+import { RadioApp } from "./ui/radio-app.ts";
+import type { RadioInfo } from "./audio/radio.ts";
 import { OrderFeed } from "./sim/order-feed.ts";
 import { CAR_HIT, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, rainBikeEffects, REST_S, snowBikeEffects, Stamina } from "./shared/stamina.ts";
 import { planPath, ROUTE_STYLE_LABELS, type RouteStyle } from "./sim/route-plan.ts";
@@ -373,6 +375,8 @@ export class Game {
   /** 配達アプリの注文の一覧と、それを出す右上の画面（配達の草案 27 章） */
   readonly feed = new OrderFeed();
   private phone!: OrderPhone;
+  /** ゲーム内ラジオ（App Store の草案 7.13） */
+  radioApp!: RadioApp;
   /** 町で見つかる仕事（頼み事の人・旗の家・店）。北海道の世界で住所を読めた時だけ */
   streetWork: StreetWork | null = null;
   /** 店ごとの届けた件数（常連の判定） */
@@ -613,6 +617,7 @@ export class Game {
     this.phone = new OrderPhone(this.hud.root);
     this.talkToast = new TalkToast(this.hud.root);
     this.phone.onAccept = (no) => this.acceptFromPhone(no);
+    this.radioApp = new RadioApp(this.phone, this.hud.root, this.sound, () => this.radioInfo());
     this.restCard = new RestCard(this.hud.root);
     // 円を押す・クリックする（ドラッグで視点を回した時は除く）
     {
@@ -1977,7 +1982,10 @@ export class Game {
     const area = this.deliveryArea;
     const hasRegular = Object.values(this.regulars).some((n) => n >= REGULAR_AFTER);
     // 頼み事・旗の家の知らせを出している間は、重ならないよう画面を隠す
-    this.phone.show(!!area && !this.watching && !this.restCard.isOpen);
+    // サイクリングでもスマートフォンを出す（ラジオのアプリだけ。App Store の草案 7.13）
+    this.phone.show((!!area || this.mode === "cycling") && !this.watching && !this.restCard.isOpen);
+    this.phone.setDeliveryOn(!!area);
+    this.radioApp.update(!!this.driving && !this.watching);
     if (area && ride) this.phone.setInfo(this.phoneInfo(time));
     this.checkCareer();
     this.updateGuide();
@@ -3297,6 +3305,20 @@ export class Game {
   career() {
     const own = this.market?.own() ?? null;
     return careerSteps({ delivered: this.delivered, money: this.wallet, gear: this.gear, ownCar: this.ownCar, areas: { open: this.areas.size, total: this.areaRules.areas.length }, areasTop: { top: this.areasTop(), total: this.areaRules.areas.length }, company: own ? { cash: own.cash, staff: own.staff, fleet: own.fleet ?? {}, contracts: (own.contracts ?? []).length } : null });
+  }
+
+  /** ラジオの曲の間の知らせの材料（App Store の草案 7.13）: 時刻・天気・1 時間後の天気・今日の目当て */
+  private radioInfo(): RadioInfo {
+    const ms = Date.now() + this.clockOffset;
+    const fixed = this.forceSky?.weather ?? (this.settings.weather === "world" ? null : this.settings.weather);
+    const next = fixed ? null : weatherAt(this.anchor.x, this.anchor.z, ms + 3600000 / GAME_SPEED).kind;
+    const goals = this.mode === "delivery" ? this.dailyGoals() : null;
+    return {
+      hour: this.view.env.hour,
+      weather: WEATHER_LABELS[this.weatherNow.kind],
+      next: next && next !== this.weatherNow.kind ? WEATHER_LABELS[next] : null,
+      goals: goals ? { done: goals.filter((g) => g.done).length, all: goals.length } : null,
+    };
   }
 
   /** 今日の目当て（App Store の草案 3.1 の 2） */

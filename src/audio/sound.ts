@@ -7,9 +7,13 @@
 // - 2026-11-14: 近くを通る車の音（低めの雑音の大きさと高さを、近さと速さで変える）
 // - 2026-11-30: BGM（music.ts）と効果音（受注・受け取り・届けた・お金・段・チェックポイント・衝突・ボタン。App Store の草案 3.3・3.4）。
 //   系統（BGM・効果音・環境音）ごとに音量を持つ（設定で別々に変える）
+// - 2026-12-01: ゲーム内ラジオ（radio-synth.ts。App Store の草案 7.13）。点けている間は BGM を止め、ラジオを BGM の系統に流す（音量は BGM の音量）。
+//   環境音・効果音は重ねる。ほかのアプリの音楽が流れている時は、BGM の系統ごと消える
 // - 2026-11-30: 雨の音（さあっという雑音と、粒の当たるまばらな音）。降る量で大きさを変える。雪は音を足さない
 
-import { Music, type MusicState } from "./music.ts";
+import { Music, type MusicState, weatherTone } from "./music.ts";
+import { RadioPlayer } from "./radio-synth.ts";
+import type { RadioSong, StationId } from "./radio.ts";
 import { platform } from "../platform/index.ts";
 
 export type Surface = "paved" | "gravel";
@@ -87,6 +91,12 @@ export class SoundSystem {
   /** ボタンの音（設定で消せる） */
   clicks = true;
   private music: Music | null = null;
+  private radio: RadioPlayer | null = null;
+  /** 点けているラジオの局（null は切。BGM を流す） */
+  private station: StationId | null = null;
+  /** ラジオの曲が始まった・曲の間に入った（画面の知らせに使う） */
+  onRadioSong: (s: RadioSong) => void = () => {};
+  onRadioBreak: (station: StationId) => void = () => {};
   /** ほかのアプリの音楽が流れている（BGM を消す。App Store の草案 3.4） */
   private otherAudio = platform.otherAudio.playing;
   private musicState: MusicState = { scene: "home", urgent: false, night: false, dim: false };
@@ -152,7 +162,12 @@ export class SoundSystem {
     this.music = new Music(ctx);
     this.music.out.connect(bgm);
     this.music.set(this.musicState);
-    this.music.start();
+    this.radio = new RadioPlayer(ctx);
+    this.radio.out.connect(bgm);
+    this.radio.onSong = (s) => this.onRadioSong(s);
+    this.radio.onBreak = (id) => this.onRadioBreak(id);
+    this.radio.setTone(weatherTone(this.musicState).cut, true);
+    this.applyRadio();
     this.applyBuses();
     this.burst = noiseBuffer(ctx, 0.4, 0.3, 1.5);
     const loop =(buf: AudioBuffer, type: BiquadFilterType, freq: number, q = 0.7) => {
@@ -204,8 +219,42 @@ export class SoundSystem {
 
   /** BGM の場面（毎フレーム呼んでよい。変わった時だけ効く） */
   setMusic(s: MusicState) {
+    const prev = this.musicState;
     this.musicState = s;
     this.music?.set(s);
+    if (this.radio && (prev.night !== s.night || prev.dim !== s.dim || (prev.rain ?? 0) !== (s.rain ?? 0) || (prev.snow ?? 0) !== (s.snow ?? 0))) this.radio.setTone(weatherTone(s).cut);
+  }
+
+  /** ラジオの局を替える（null で切って BGM に戻す。音が始まる前に呼んでもよい） */
+  setRadio(id: StationId | null) {
+    if (id === this.station) return;
+    this.station = id;
+    this.applyRadio();
+  }
+
+  get radioStation(): StationId | null {
+    return this.station;
+  }
+
+  /** 今流れているラジオの曲（切・音が始まる前は null） */
+  radioNow() {
+    return this.radio?.nowPlaying() ?? null;
+  }
+
+  /** ラジオを点けている間は BGM を約 0.5 秒で下げて止め、切ったら BGM を戻す */
+  private applyRadio() {
+    if (!this.ctx || !this.music || !this.radio) return;
+    const t = this.ctx.currentTime;
+    const on = !!this.station;
+    this.music.out.gain.cancelScheduledValues(t);
+    this.music.out.gain.setTargetAtTime(on ? 0 : 1, t, on ? 0.15 : 0.3);
+    if (on) {
+      this.music.stop();
+      this.radio.tune(this.station);
+    } else {
+      this.radio.tune(null);
+      this.music.start();
+    }
   }
 
   private applyVolume() {
@@ -421,10 +470,18 @@ export class SoundSystem {
       buses: { ...this.busVol },
       otherAudio: this.otherAudio,
       bgmGain: Math.round((this.buses.get("bgm")?.gain.value ?? 0) * 1000) / 1000,
+      radio: this.radio ? { station: this.station, now: summarize(this.radio.nowPlaying()), notes: { ...this.radio.notes }, cut: this.radio.cut, gain: Math.round(this.radio.out.gain.value * 1000) / 1000 } : null,
+      musicOut: this.music ? Math.round(this.music.out.gain.value * 1000) / 1000 : null,
       music: this.music ? { scene: this.music.scene, track: this.music.track, timbre: this.music.timbre, tracks: this.music.tracks, switches: this.music.switches.slice(0, 8), notes: { ...this.music.notes } } : null,
       played: this.played.slice(),
     };
   }
+}
+
+/** 確認用: ラジオの今の曲を短く */
+function summarize(p: ReturnType<RadioPlayer["nowPlaying"]>) {
+  if (!p) return null;
+  return { station: p.station, index: p.song.index, title: p.song.title.ja, bpm: p.song.bpm, t: Math.round(p.t * 10) / 10, dur: Math.round(p.song.dur * 10) / 10, gap: p.gap, section: p.section };
 }
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, Number.isFinite(v) ? v : 0));
