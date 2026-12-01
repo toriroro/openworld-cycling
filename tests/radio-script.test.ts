@@ -160,6 +160,25 @@ describe("ラジオの台詞の並べ方（声の草案 3 章・13.1・14 章）
     expect(r.cues.some((c) => /game_econ/.test(c.key) || !c.key)).toBe(false);
   });
 
+  it("ニュースの局（本物の台本と声）: 3 巡りの間、どの回も下地の終わり近くまで読み、記事は続けて同じ物を読まない", () => {
+    let memo = newMemo();
+    const read: string[] = [];
+    for (let n = 0; n < 24; n++) {
+      const i = n % 8;
+      const next = (i + 1) % 8;
+      const r = planBreak({ script, station: "news", index: i, cycle: 3 + Math.floor(n / 8), gap: STATIONS.news.gap, info: { ...info, econ: [{ kind: "took", text: "A社が駅前を取った" }] }, memo, dur });
+      memo = r.memo;
+      const end = STATIONS.news.gap + song("news", next).dur - NEWS_TAIL_S;
+      const last = r.cues.at(-1)!;
+      expect(last.at + last.dur).toBeLessThanOrEqual(end + 1e-6);
+      expect(end - (last.at + last.dur)).toBeLessThan(20);
+      for (const c of r.cues) if (c.key) expect(dur(c.key.split("/")[1])).toBeGreaterThan(0);
+      for (const c of r.cues) if (/news\.news\./.test(c.key)) read.push(c.key);
+    }
+    // 直近 20 本の中で同じ記事を読まない
+    for (let k = 0; k < read.length; k++) expect(read.slice(Math.max(0, k - 20), k)).not.toContain(read[k]);
+  });
+
   it("チルの局: 3 回に 1 回だけ名乗る", () => {
     const sc = fake();
     let memo = newMemo();

@@ -3,7 +3,7 @@
 //   1. しおかぜ FM の 2 曲目の後（長い曲の間）: 合図 → トーク（さざなみとゲン）→ 曲の紹介。声を鳴らした数・字幕・下地の大きさ
 //   2. まちかど POP の 3 曲目の後（ふつうの曲の間）: 声 1 と曲の紹介
 //   3. 声を切って、よふけの 1 曲目の後: 声は鳴らさず、字幕だけ出る
-// 使い方: 頁を開いておき（MAP_BASE）、npx tsx scripts/radio-voice-check.mjs。結果は artifacts/radio/voice-result.json と画面写真。
+// 使い方: 頁を開いておき（MAP_BASE）、npx tsx scripts/radio-voice-check.mjs（ONLY=chill-ident で一部だけ）。結果は artifacts/radio/voice-result.json と画面写真。
 
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -46,6 +46,8 @@ async function shiftTo(station, index, lead) {
 }
 
 async function runCase(name, station, index, wait, { voice = true, app = false } = {}) {
+  // ONLY=名前,名前 で一部の場合だけ回す
+  if (process.env.ONLY && !process.env.ONLY.split(",").includes(name)) return;
   if (app) {
     // ラジオのアプリを開き、車に乗る（カーオーディオにも字幕が出る）
     await page.evaluate(() => {
@@ -65,10 +67,10 @@ async function runCase(name, station, index, wait, { voice = true, app = false }
     const s = window.__dev.game.sound;
     s.setRadioVoice(v);
   }, [voice]);
-  // 局を点けて声を読み込み終えるのを待つ（1 局 約 100 本）
+  // 局を点けて声を読み込み終えるのを待つ（しおかぜ・ニュースは 100 本余り、まどろみは 8 本）
   const had = (await radio())?.voice?.loaded ?? 0;
   await page.evaluate(([id]) => window.__dev.game.radioApp.set(id), [station]);
-  if (voice) await page.waitForFunction((n) => (window.__dev.soundInfo().radio?.voice?.loaded ?? 0) >= n, had + 90, { timeout: 120000 }).catch(() => console.log("声の読み込みを待ちきれなかった"));
+  if (voice) await page.waitForFunction((n) => (window.__dev.soundInfo().radio?.voice?.loaded ?? 0) >= n, had + (station === "chill" ? 8 : 90), { timeout: 120000 }).catch(() => console.log("声の読み込みを待ちきれなかった"));
   const dt = await shiftTo(station, index, 4);
   await page.evaluate(([d, id]) => {
     window.__dt = d;
@@ -98,6 +100,9 @@ if (!process.env.ONLY_APP) {
   await runCase("long-shiokaze", "shiokaze", 1, 60);
   await runCase("normal-shiokaze", "shiokaze", 2, 22);
   await runCase("off-chill", "chill", 0, 14, { voice: false });
+  await runCase("news-weather", "news", 0, 40);
+  await runCase("news-econ", "news", 2, 40);
+  await runCase("chill-ident", "chill", 0, 14);
 }
 await runCase("app-car-shiokaze", "shiokaze", 2, 22, { app: true });
 console.log(`頁の誤り ${result.errors.length}`);

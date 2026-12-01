@@ -106,8 +106,8 @@ function checkText(id, o, { maxText = 40, free = false } = {}) {
     const m = (o.text ?? "").match(re);
     if (m) (why === "数字" && !free ? E : W)(id, `${why}「${m[0]}」: ${o.text}`);
   }
-  // 曲名の中の数（午前二時）は除く
-  const bare = SONG_NAMES.reduce((t, n) => t.replaceAll(n, ""), o.text ?? "");
+  // 曲名の中の数（午前二時）と「十分に・十分な」（数ではない）は除く
+  const bare = SONG_NAMES.reduce((t, n) => t.replaceAll(n, ""), o.text ?? "").replace(/十分(?=[にな])/g, "");
   if (!free && NUMWORD.test(bare)) E(id, `数を言っている: ${o.text}`);
   // 同じ文
   const key = (o.text ?? "").replace(/[、。！？…「」『』　 ]/g, "");
