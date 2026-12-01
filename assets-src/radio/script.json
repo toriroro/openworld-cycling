@@ -5,276 +5,276 @@
       "id": "shiokaze.ident.1",
       "station": "shiokaze",
       "kind": "ident",
-      "text": "しおかぜ FMです。浜田さざなみがお届けしています。",
-      "kana": "しおかぜエフエムです。はまださざなみがおとどけしています。",
-      "en": "You're listening to Shiokaze FM with Sazanami Hamada."
+      "text": "お聞きの局は、しおかぜ FM。浜田さざなみです。",
+      "kana": "おききのきょくは、しおかぜエフエム。はまださざなみです。",
+      "en": "You're listening to Shiokaze FM. I'm Sazanami Hamada."
     },
     {
       "id": "shiokaze.ident.2",
       "station": "shiokaze",
       "kind": "ident",
-      "text": "お相手は浜田さざなみ。しおかぜ FMからお送りします。",
-      "kana": "おあいては、はまださざなみ。しおかぜエフエムからおおくりします。",
-      "en": "I'm Sazanami Hamada, here on Shiokaze FM."
+      "text": "浜田さざなみがお届けしています、しおかぜ FMです。",
+      "kana": "はまださざなみがおとどけしています、しおかぜエフエムです。",
+      "en": "This is Shiokaze FM, with Sazanami Hamada."
     },
     {
       "id": "shiokaze.ident.3",
       "station": "shiokaze",
       "kind": "ident",
-      "text": "こちら、しおかぜ FM。浜田さざなみです。",
-      "kana": "こちら、しおかぜエフエム。はまださざなみです。",
-      "en": "This is Shiokaze FM. I'm Sazanami Hamada."
+      "text": "しおかぜ FMから、浜田さざなみがお相手をしています。",
+      "kana": "しおかぜエフエムから、はまださざなみがおあいてをしています。",
+      "en": "Sazanami Hamada here, keeping you company on Shiokaze FM."
     },
     {
       "id": "shiokaze.time.morning.1",
       "station": "shiokaze",
       "kind": "time",
       "when": "morning",
-      "text": "おはようございます。港もそろそろ動き出す頃ですね。",
-      "kana": "おはようございます。みなともそろそろ、うごきだすころですね。",
-      "en": "Good morning. The harbor is about ready to stir."
+      "text": "おはようございます。港もそろそろ仕事の始まる頃ですね。",
+      "kana": "おはようございます。みなともそろそろしごとのはじまるころですね。",
+      "en": "Good morning. Work at the harbor is getting underway."
     },
     {
       "id": "shiokaze.time.morning.2",
       "station": "shiokaze",
       "kind": "time",
       "when": "morning",
-      "text": "朝の放送です。商店街も開店の支度をする頃でしょう。",
-      "kana": "あさのほうそうです。しょうてんがいも、かいてんのしたくをするころでしょう。",
-      "en": "It's our morning broadcast. Shops will be getting ready to open."
+      "text": "朝ですね。海沿いの道から、町が動き出す頃です。",
+      "kana": "あさですね。うみぞいのみちから、まちがうごきだすころです。",
+      "en": "Morning. The town is waking up along the waterfront."
     },
     {
       "id": "shiokaze.time.noon.1",
       "station": "shiokaze",
       "kind": "time",
       "when": "noon",
-      "text": "お昼の時間帯ですね。港の仕事も続いています。",
-      "kana": "おひるのじかんたいですね。みなとのしごともつづいています。",
-      "en": "It's the middle of the day, and work at the harbor goes on."
+      "text": "こんにちは。港の仕事も、お昼のひと休みですね。",
+      "kana": "こんにちは。みなとのしごとも、おひるのひとやすみですね。",
+      "en": "Hello. It's about time for a lunch break at the harbor."
     },
     {
       "id": "shiokaze.time.noon.2",
       "station": "shiokaze",
       "kind": "time",
       "when": "noon",
-      "text": "こんにちは。商店街を行き来する人もいる頃ですね。",
-      "kana": "こんにちは。しょうてんがいを、いききするひともいるころですね。",
-      "en": "Hello. It's the time of day people are out along the shopping street."
+      "text": "昼の放送です。海沿いの道を行く方も、ごゆっくり。",
+      "kana": "ひるのほうそうです。うみぞいのみちをいくかたも、ごゆっくり。",
+      "en": "Our daytime show. Take your time along the waterfront."
     },
     {
       "id": "shiokaze.time.evening.1",
       "station": "shiokaze",
       "kind": "time",
       "when": "evening",
-      "text": "夕方ですね。帰り道の人も増える頃でしょう。",
-      "kana": "ゆうがたですね。かえりみちのひともふえるころでしょう。",
-      "en": "It's evening. More people will be heading home."
+      "text": "夕暮れの時間ですね。港では帰り支度をする頃でしょう。",
+      "kana": "ゆうぐれのじかんですね。みなとではかえりじたくをするころでしょう。",
+      "en": "Evening is here. Harbor workers will be getting ready to head home."
     },
     {
       "id": "shiokaze.time.evening.2",
       "station": "shiokaze",
       "kind": "time",
       "when": "evening",
-      "text": "日が暮れる時間帯です。港も仕事じまいの頃でしょうか。",
-      "kana": "ひがくれるじかんたいです。みなともしごとじまいのころでしょうか。",
-      "en": "It's around dusk. I wonder who's finishing up at the harbor."
+      "text": "こんばんは。海と空の境目が見えにくくなる頃です。",
+      "kana": "こんばんは。うみとそらのさかいめがみえにくくなるころです。",
+      "en": "Good evening. Soon it will be harder to tell sea from sky."
     },
     {
       "id": "shiokaze.time.night.1",
       "station": "shiokaze",
       "kind": "time",
       "when": "night",
-      "text": "こんばんは。商店街も静かになる頃ですね。",
-      "kana": "こんばんは。しょうてんがいも、しずかになるころですね。",
-      "en": "Good evening. The shopping street will be quieting down."
+      "text": "夜の港は、岸壁の明かりが目に留まりますね。",
+      "kana": "よるのみなとは、がんぺきのあかりがめにとまりますね。",
+      "en": "At night, the lights along the quay stand out."
     },
     {
       "id": "shiokaze.time.night.2",
       "station": "shiokaze",
       "kind": "time",
       "when": "night",
-      "text": "夜の放送です。港ではまだ働く人もいるのでしょうね。",
-      "kana": "よるのほうそうです。みなとでは、まだはたらくひともいるのでしょうね。",
-      "en": "It's our evening broadcast. Some people may still be at work at the harbor."
+      "text": "こんばんは。海沿いを走る方は、足元にもご注意を。",
+      "kana": "こんばんは。うみぞいをはしるかたは、あしもとにもごちゅういを。",
+      "en": "Good evening. Watch the road along the waterfront."
     },
     {
       "id": "shiokaze.time.late.1",
       "station": "shiokaze",
       "kind": "time",
       "when": "late",
-      "text": "夜も更けました。島の道は人通りが少ない頃ですね。",
-      "kana": "よもふけました。しまのみちは、ひとどおりがすくないころですね。",
-      "en": "It's late. The island's roads will be quieter now."
+      "text": "夜も更けました。港の仕事を続ける皆さん、おつかれさまです。",
+      "kana": "よもふけました。みなとのしごとをつづけるみなさん、おつかれさまです。",
+      "en": "It's late. A word of thanks to everyone still working at the harbor."
     },
     {
       "id": "shiokaze.time.late.2",
       "station": "shiokaze",
       "kind": "time",
       "when": "late",
-      "text": "まだ夜中ですね。倉庫の仕事が続くこともある時間です。",
-      "kana": "まだよなかですね。そうこのしごとがつづくこともあるじかんです。",
-      "en": "It's still the middle of the night. Some warehouse shifts may be ongoing."
+      "text": "深夜の放送です。海辺の町も静かになる頃ですね。",
+      "kana": "しんやのほうそうです。うみべのまちもしずかになるころですね。",
+      "en": "It's our late-night show. The seaside town is settling down."
     },
     {
       "id": "shiokaze.weather_now.clear.1",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "clear",
-      "text": "晴れていますね。まぶしい時は無理せず速度を落として。",
-      "kana": "はれていますね。まぶしいときは、むりせずそくどをおとして。",
-      "en": "It's clear out. Slow down if the glare makes it hard to see."
+      "text": "よく晴れています。港からも遠くまで見渡せそうですね。",
+      "kana": "よくはれています。みなとからもとおくまでみわたせそうですね。",
+      "en": "Clear skies. There should be a fine view from the harbor."
     },
     {
       "id": "shiokaze.weather_now.clear.2",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "clear",
-      "text": "いいお天気です。走り続けず、時々休憩を取りましょう。",
-      "kana": "いいおてんきです。はしりつづけず、ときどききゅうけいをとりましょう。",
-      "en": "Fine weather. Do remember to take a break now and then."
+      "text": "晴れていますね。海の色も、空の色を映して見えるでしょう。",
+      "kana": "はれていますね。うみのいろも、そらのいろをうつしてみえるでしょう。",
+      "en": "Clear skies. The sea should be reflecting the color of the sky."
     },
     {
       "id": "shiokaze.weather_now.cloudy.1",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "cloudy",
-      "text": "曇っていますね。見通しの悪い角ではゆっくりと。",
-      "kana": "くもっていますね。みとおしのわるいかどでは、ゆっくりと。",
-      "en": "It's cloudy. Take it slowly at blind corners."
+      "text": "曇り空です。海と雲が似た色に見えることがありますね。",
+      "kana": "くもりぞらです。うみとくもがにたいろにみえることがありますね。",
+      "en": "It's overcast. The sea and clouds can look much the same color."
     },
     {
       "id": "shiokaze.weather_now.cloudy.2",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "cloudy",
-      "text": "雲が広がっています。暗く感じたらライトをどうぞ。",
-      "kana": "くもがひろがっています。くらくかんじたら、ライトをどうぞ。",
-      "en": "Clouds overhead. Switch on your lights if visibility gets poor."
+      "text": "雲が広がっていますね。海沿いでは遠くの景色も淡く見えそうです。",
+      "kana": "くもがひろがっていますね。うみぞいではとおくのけしきもあわくみえそうです。",
+      "en": "Clouds overhead. The distant waterfront may look a little muted."
     },
     {
       "id": "shiokaze.weather_now.fog.1",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "fog",
-      "text": "霧が出ています。前が見える範囲で速度を控えて。",
-      "kana": "きりがでています。まえがみえるはんいで、そくどをひかえて。",
-      "en": "There's fog. Keep your speed low enough for the visibility."
+      "text": "霧が出ています。岬の輪郭もぼんやりして見えるでしょう。",
+      "kana": "きりがでています。みさきのりんかくもぼんやりしてみえるでしょう。",
+      "en": "Fog has rolled in. The cape may look hazy."
     },
     {
       "id": "shiokaze.weather_now.fog.2",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "fog",
-      "text": "霧ですね。いつもより前との間隔を空けてください。",
-      "kana": "きりですね。いつもより、まえとのかんかくをあけてください。",
-      "en": "It's foggy. Leave more room than usual ahead of you."
+      "text": "海辺も霧の中です。見通しの悪い道は速度を落として。",
+      "kana": "うみべもきりのなかです。みとおしのわるいみちはそくどをおとして。",
+      "en": "Fog along the shore. Slow down where visibility is poor."
     },
     {
       "id": "shiokaze.weather_now.rain.1",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "rain",
-      "text": "雨が降っています。曲がる手前で速度を落としましょう。",
-      "kana": "あめがふっています。まがるてまえで、そくどをおとしましょう。",
-      "en": "It's raining. Slow down before turning."
+      "text": "雨ですね。港のコンクリートも濃い色に変わるでしょう。",
+      "kana": "あめですね。みなとのコンクリートもこいいろにかわるでしょう。",
+      "en": "Rain. The concrete at the harbor will be turning a darker shade."
     },
     {
       "id": "shiokaze.weather_now.rain.2",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "rain",
-      "text": "雨ですね。水たまりのそばは慎重にどうぞ。",
-      "kana": "あめですね。みずたまりのそばは、しんちょうにどうぞ。",
-      "en": "It’s raining. Take care around puddles."
+      "text": "雨が降っています。岸壁近くの水たまりにもご注意を。",
+      "kana": "あめがふっています。がんぺきちかくのみずたまりにもごちゅういを。",
+      "en": "It's raining. Watch for puddles near the quay."
     },
     {
       "id": "shiokaze.weather_now.snow.1",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "snow",
-      "text": "雪が降っています。ブレーキは早めに、穏やかに。",
-      "kana": "ゆきがふっています。ブレーキははやめに、おだやかに。",
-      "en": "It's snowing. Brake early and gently."
+      "text": "雪が降っています。港の屋根も白くなりそうですね。",
+      "kana": "ゆきがふっています。みなとのやねもしろくなりそうですね。",
+      "en": "It's snowing. Harbor rooftops may soon turn white."
     },
     {
       "id": "shiokaze.weather_now.snow.2",
       "station": "shiokaze",
       "kind": "weather_now",
       "when": "snow",
-      "text": "雪の道ですね。急な方向転換は避けましょう。",
-      "kana": "ゆきのみちですね。きゅうなほうこうてんかんはさけましょう。",
-      "en": "Snow on the roads. Avoid sudden changes of direction."
+      "text": "雪ですね。海沿いのカーブでは、早めに速度を落としましょう。",
+      "kana": "ゆきですね。うみぞいのカーブでは、はやめにそくどをおとしましょう。",
+      "en": "Snow is falling. Slow down early on coastal bends."
     },
     {
       "id": "shiokaze.weather_change.clear.1",
       "station": "shiokaze",
       "kind": "weather_change",
       "when": "clear",
-      "text": "このあと晴れそうです。日差しでまぶしくなる時はご注意を。",
-      "kana": "このあと、はれそうです。ひざしでまぶしくなるときは、ごちゅういを。",
-      "en": "It looks like it'll clear up. Watch out for glare from the sun."
+      "text": "このあと晴れそうです。濡れた路面はまだ滑ることがあります。",
+      "kana": "このあとはれそうです。ぬれたろめんはまだすべることがあります。",
+      "en": "Skies should clear soon. Wet roads may still be slippery."
     },
     {
       "id": "shiokaze.weather_change.cloudy.1",
       "station": "shiokaze",
       "kind": "weather_change",
       "when": "cloudy",
-      "text": "これから曇りそうですね。ライトの準備をしておきましょう。",
-      "kana": "これからくもりそうですね。ライトのじゅんびをしておきましょう。",
-      "en": "Clouds are expected. Have your lights ready."
+      "text": "雲が広がる見込みです。海の色も少し変わって見えそうですね。",
+      "kana": "くもがひろがるみこみです。うみのいろもすこしかわってみえそうですね。",
+      "en": "Clouds are expected. The sea may take on a different shade."
     },
     {
       "id": "shiokaze.weather_change.fog.1",
       "station": "shiokaze",
       "kind": "weather_change",
       "when": "fog",
-      "text": "この先は霧が出そうです。余裕を持って走りましょう。",
-      "kana": "このさきは、きりがでそうです。よゆうをもってはしりましょう。",
-      "en": "Fog may be on the way. Give yourself plenty of room."
+      "text": "この先、霧が出そうです。海沿いを通る方は見通しにご注意を。",
+      "kana": "このさき、きりがでそうです。うみぞいをとおるかたはみとおしにごちゅういを。",
+      "en": "Fog is expected. Watch visibility along the coast."
     },
     {
       "id": "shiokaze.weather_change.rain.1",
       "station": "shiokaze",
       "kind": "weather_change",
       "when": "rain",
-      "text": "雨になりそうです。荷物がぬれないよう支度をどうぞ。",
-      "kana": "あめになりそうです。にもつがぬれないよう、したくをどうぞ。",
-      "en": "Rain looks likely. Make sure your packages are protected."
+      "text": "雨になる見込みです。荷物が濡れないよう、今のうちに支度を。",
+      "kana": "あめになるみこみです。にもつがぬれないよう、いまのうちにしたくを。",
+      "en": "Rain is expected. Now's a good time to protect your packages."
     },
     {
       "id": "shiokaze.weather_change.snow.1",
       "station": "shiokaze",
       "kind": "weather_change",
       "when": "snow",
-      "text": "このあと雪になりそうですね。滑りやすい道にはご注意を。",
-      "kana": "このあとゆきになりそうですね。すべりやすいみちには、ごちゅういを。",
-      "en": "Snow may be coming. Be careful on slippery roads."
+      "text": "このあと雪になりそうです。路面の変化にお気をつけください。",
+      "kana": "このあとゆきになりそうです。ろめんのへんかにおきをつけください。",
+      "en": "Snow is expected. Watch for changing road conditions."
     },
     {
       "id": "shiokaze.goals.none.1",
       "station": "shiokaze",
       "kind": "goals",
       "when": "none",
-      "text": "今日の目当てはこれからですね。どうぞ無理のないように。",
-      "kana": "きょうのめあては、これからですね。どうぞむりのないように。",
-      "en": "Today's goals are still ahead. Take them at your own pace."
+      "text": "今日の目当てはこれからですね。どうぞ無理のない段取りで。",
+      "kana": "きょうのめあてはこれからですね。どうぞむりのないだんどりで。",
+      "en": "Today's goals are still ahead. Set a manageable pace."
     },
     {
       "id": "shiokaze.goals.some.1",
       "station": "shiokaze",
       "kind": "goals",
       "when": "some",
-      "text": "今日の目当て、進んでいますね。休憩もお忘れなく。",
-      "kana": "きょうのめあて、すすんでいますね。きゅうけいもおわすれなく。",
-      "en": "You're making progress on today's goals. Remember to take breaks."
+      "text": "今日の目当て、途中まで進みましたね。引き続きお気をつけて。",
+      "kana": "きょうのめあて、とちゅうまですすみましたね。ひきつづきおきをつけて。",
+      "en": "You've made progress on today's goals. Take care as you carry on."
     },
     {
       "id": "shiokaze.goals.all_done.1",
       "station": "shiokaze",
       "kind": "goals",
       "when": "all_done",
-      "text": "今日の目当てが済みましたね。おつかれさまでした。",
-      "kana": "きょうのめあてがすみましたね。おつかれさまでした。",
+      "text": "今日の目当てが済みましたね。配達、おつかれさまでした。",
+      "kana": "きょうのめあてがすみましたね。はいたつ、おつかれさまでした。",
       "en": "Today's goals are complete. Thank you for your hard work."
     },
     {
@@ -282,145 +282,145 @@
       "station": "shiokaze",
       "kind": "ride",
       "when": "bike",
-      "text": "自転車で坂を下る時は、手前で速度を落としてくださいね。",
-      "kana": "じてんしゃでさかをくだるときは、てまえでそくどをおとしてくださいね。",
-      "en": "On a bicycle, slow down before going downhill."
+      "text": "海沿いの坂は、下りに入る前から速度を抑えてくださいね。",
+      "kana": "うみぞいのさかは、くだりにはいるまえからそくどをおさえてくださいね。",
+      "en": "Ease your speed before heading down a coastal hill."
     },
     {
       "id": "shiokaze.ride.car.1",
       "station": "shiokaze",
       "kind": "ride",
       "when": "car",
-      "text": "車でお聞きの方、休む時は安全な場所に停めてくださいね。",
-      "kana": "くるまでおききのかた、やすむときはあんぜんなばしょにとめてくださいね。",
-      "en": "If you're driving, pull over somewhere safe before taking a break."
+      "text": "車で港へ向かう方は、倉庫の出入り口にお気をつけて。",
+      "kana": "くるまでみなとへむかうかたは、そうこのでいりぐちにおきをつけて。",
+      "en": "Driving toward the harbor? Watch the warehouse entrances."
     },
     {
       "id": "shiokaze.ride.any.1",
       "station": "shiokaze",
       "kind": "ride",
       "when": "any",
-      "text": "路地から人が出てくることもあります。角ではゆっくりと。",
-      "kana": "ろじからひとがでてくることもあります。かどではゆっくりと。",
-      "en": "Someone may step out of an alley. Take it slowly at corners."
+      "text": "海沿いの道から坂に入ると、町の景色が変わりますね。",
+      "kana": "うみぞいのみちからさかにはいると、まちのけしきがかわりますね。",
+      "en": "The view changes as you leave the waterfront and head uphill."
     },
     {
       "id": "shiokaze.song_intro.0.1",
       "station": "shiokaze",
       "kind": "song_intro",
       "when": "0",
-      "text": "お届けするのは、小森ナギで『朝の港』。",
-      "kana": "おとどけするのは、こもりなぎで、あさのみなと。",
-      "en": "Here's Nagi Komori with “Morning Harbor.”"
+      "text": "続いてお届けするのは、小森ナギの『朝の港』です。",
+      "kana": "つづいておとどけするのは、こもりなぎの、あさのみなとです。",
+      "en": "Coming up, Nagi Komori with “Morning Harbor.”"
     },
     {
       "id": "shiokaze.song_intro.1.1",
       "station": "shiokaze",
       "kind": "song_intro",
       "when": "1",
-      "text": "波止場トリオの『坂の上の喫茶』をどうぞ。",
-      "kana": "はとばトリオの、さかのうえのきっさをどうぞ。",
-      "en": "Enjoy “Café up the Slope” by Pier Trio."
+      "text": "それではお聞きください。波止場トリオで、『坂の上の喫茶』。",
+      "kana": "それではおききください。はとばとりおで、さかのうえのきっさ。",
+      "en": "Please enjoy “Café up the Slope” by Pier Trio."
     },
     {
       "id": "shiokaze.song_intro.2.1",
       "station": "shiokaze",
       "kind": "song_intro",
       "when": "2",
-      "text": "続いては、波止場トリオで『夕凪』です。",
-      "kana": "つづいては、はとばトリオで、ゆうなぎです。",
-      "en": "Up next, “Evening Calm” by Pier Trio."
+      "text": "ここで、波止場トリオの『夕凪』をお届けします。",
+      "kana": "ここで、はとばとりおの、ゆうなぎをおとどけします。",
+      "en": "Here is “Evening Calm” by Pier Trio."
     },
     {
       "id": "shiokaze.song_intro.3.1",
       "station": "shiokaze",
       "kind": "song_intro",
       "when": "3",
-      "text": "小森ナギの『洗濯日和』をお送りします。",
-      "kana": "こもりなぎの、せんたくびよりをおおくりします。",
-      "en": "Here's “Laundry Weather” by Nagi Komori."
+      "text": "曲に戻りましょう。小森ナギで、『洗濯日和』です。",
+      "kana": "きょくにもどりましょう。こもりなぎで、せんたくびよりです。",
+      "en": "Back to the music: Nagi Komori, “Laundry Weather.”"
     },
     {
       "id": "shiokaze.song_intro.4.1",
       "station": "shiokaze",
       "kind": "song_intro",
       "when": "4",
-      "text": "次にお聞きいただくのは、波止場トリオの『灯台まで』。",
-      "kana": "つぎにおききいただくのは、はとばトリオの、とうだいまで。",
-      "en": "Next, let's listen to “To the Lighthouse” by Pier Trio."
+      "text": "次の曲は、波止場トリオの『灯台まで』。どうぞ。",
+      "kana": "つぎのきょくは、はとばとりおの、とうだいまで。どうぞ。",
+      "en": "Up next, “To the Lighthouse” by Pier Trio. Enjoy."
     },
     {
       "id": "shiokaze.song_intro.5.1",
       "station": "shiokaze",
       "kind": "song_intro",
       "when": "5",
-      "text": "ここで潮見ハル、『午後の窓』です。",
-      "kana": "ここで、しおみはる、ごごのまどです。",
-      "en": "Here's Haru Shiomi with “Afternoon Window.”"
+      "text": "お送りするのは、潮見ハルの『午後の窓』です。",
+      "kana": "おおくりするのは、しおみはるの、ごごのまどです。",
+      "en": "On the air next, Haru Shiomi with “Afternoon Window.”"
     },
     {
       "id": "shiokaze.song_intro.6.1",
       "station": "shiokaze",
       "kind": "song_intro",
       "when": "6",
-      "text": "小森ナギで『青い自転車』。お聞きください。",
-      "kana": "こもりなぎで、あおいじてんしゃ。おききください。",
-      "en": "Let's listen to “Blue Bicycle” by Nagi Komori."
+      "text": "小森ナギの『青い自転車』を、お聞きいただきましょう。",
+      "kana": "こもりなぎの、あおいじてんしゃを、おききいただきましょう。",
+      "en": "Let’s listen to “Blue Bicycle” by Nagi Komori."
     },
     {
       "id": "shiokaze.song_intro.7.1",
       "station": "shiokaze",
       "kind": "song_intro",
       "when": "7",
-      "text": "それでは、波止場トリオの『潮だまり』です。",
-      "kana": "それでは、はとばトリオの、しおだまりです。",
-      "en": "And now, “Tide Pool” by Pier Trio."
+      "text": "このあとは音楽で。波止場トリオの『潮だまり』です。",
+      "kana": "このあとはおんがくで。はとばとりおの、しおだまりです。",
+      "en": "And now for some music: Pier Trio, “Tide Pool.”"
     },
     {
       "id": "shiokaze.talk.mail.1",
       "station": "shiokaze",
       "kind": "talk",
       "when": "mail",
-      "title": "玄関の貝殻",
+      "title": "ほどけない結び目",
       "names": [
-        "貝殻の引き出し"
+        "ロープと昼寝"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "ラジオネーム『貝殻の引き出し』さんからです。",
-          "kana": "ラジオネーム、かいがらのひきだしさんからです。",
-          "en": "A letter from a listener called Shell Drawer."
-        },
-        {
-          "speaker": "host",
-          "text": "玄関に貝殻を飾ったら、家族も拾ってくるようになりました。",
-          "kana": "げんかんにかいがらをかざったら、かぞくもひろってくるようになりました。",
-          "en": "I put a shell by the door, and now my family brings them home too."
+          "text": "ロープと昼寝さんから。港で買った古いロープを、庭で使いたいそうです。",
+          "kana": "ロープとひるねさんから。みなとでかったふるいロープを、にわでつかいたいそうです。",
+          "en": "Rope and Nap writes: I bought an old harbor rope to use in my garden."
         },
         {
           "speaker": "partner",
-          "text": "わしの店にもあるなあ。小さな皿に乗せておるよ。",
-          "kana": "わしのみせにもあるなあ。ちいさなさらにのせておるよ。",
-          "en": "I've got some at my café, on a little plate."
+          "text": "船で使う結び方は便利だぞ。わしも若い頃、漁師から教わったもんだなあ。",
+          "kana": "ふねでつかうむすびかたはべんりだぞ。わしもわかいころ、りょうしからおそわったもんだなあ。",
+          "en": "Sailors' knots are handy. A fisherman taught me when I was young."
         },
         {
           "speaker": "host",
-          "text": "こちらのお宅は、もう玄関の棚がいっぱいだそうです。",
-          "kana": "こちらのおたくは、もうげんかんのたながいっぱいだそうです。",
-          "en": "Their hallway shelf is already full, they say."
+          "text": "ところが、結び方の本を見ながら練習したら、ほどけなくなったそうです。",
+          "kana": "ところが、むすびかたのほんをみながられんしゅうしたら、ほどけなくなったそうです。",
+          "en": "But after practicing with a book, they can't undo the knot."
         },
         {
           "speaker": "partner",
-          "text": "そのうち靴のほうが、外に並ぶかもしれんなあ。",
-          "kana": "そのうちくつのほうが、そとにならぶかもしれんなあ。",
-          "en": "Soon it'll be the shoes that have to stay outside."
+          "text": "ああ、ほどく方も練習せんとな。結ぶだけなら、わしでもいくらでもできる。",
+          "kana": "ああ、ほどくほうもれんしゅうせんとな。むすぶだけなら、わしでもいくらでもできる。",
+          "en": "Ah, you must practice untying too. Even I can tie endless knots."
         },
         {
           "speaker": "host",
-          "text": "貝殻用の棚を作るほうが早そうですね。",
-          "kana": "かいがらようのたなをつくるほうが、はやそうですね。",
-          "en": "A shelf just for shells might be the simpler solution."
+          "text": "お便りには、練習に使った椅子が庭に出せなくなったとありますね。",
+          "kana": "おたよりには、れんしゅうにつかったいすがにわにだせなくなったとありますね。",
+          "en": "They say the chair they practiced on can't be moved into the garden."
+        },
+        {
+          "speaker": "partner",
+          "text": "それはもう、椅子ごとロープの使い方を覚えてしまったようなもんだなあ。",
+          "kana": "それはもう、いすごとロープのつかいかたをおぼえてしまったようなもんだなあ。",
+          "en": "Well, I suppose the chair learned how to use the rope too."
         }
       ]
     },
@@ -429,46 +429,46 @@
       "station": "shiokaze",
       "kind": "talk",
       "when": "mail",
-      "title": "坂から届く音",
+      "title": "スープの行方",
       "names": [
-        "坂の途中の耳"
+        "お玉の散歩"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "『坂の途中の耳』さんからお便りです。",
-          "kana": "さかのとちゅうのみみさんから、おたよりです。",
-          "en": "A letter from Ears Halfway Up the Hill."
-        },
-        {
-          "speaker": "host",
-          "text": "坂を歩くと、港の音が途中で聞こえなくなるそうです。",
-          "kana": "さかをあるくと、みなとのおとがとちゅうできこえなくなるそうです。",
-          "en": "They say the sounds of the harbor fade as they walk uphill."
+          "text": "お玉の散歩さんから。家族にスープの味見を頼むと、いつも評判がいいそうです。",
+          "kana": "おたまのさんぽさんから。かぞくにスープのあじみをたのむと、いつもひょうばんがいいそうです。",
+          "en": "Ladle Walk writes: My family always likes the soup when tasting it."
         },
         {
           "speaker": "partner",
-          "text": "建物に遮られるんだなあ。曲がり角でまた聞こえたりする。",
-          "kana": "たてものにさえぎられるんだなあ。まがりかどでまたきこえたりする。",
-          "en": "Buildings block the sound. Sometimes you hear it again around a corner."
+          "text": "味見を頼める人がいるのはいいなあ。わしの店では、たいてい自分で味を見る。",
+          "kana": "あじみをたのめるひとがいるのはいいなあ。わしのみせでは、たいていじぶんであじをみる。",
+          "en": "It's nice to have tasters. At my café, I usually taste it myself."
         },
         {
           "speaker": "host",
-          "text": "その場所では、代わりに何が聞こえるのでしょう。",
-          "kana": "そのばしょでは、かわりになにがきこえるのでしょう。",
-          "en": "I wonder what they hear instead."
+          "text": "でも何度も味見を頼まれるので、夕食の頃には鍋が半分になっているとか。",
+          "kana": "でもなんどもあじみをたのまれるので、ゆうしょくのころにはなべがはんぶんになっているとか。",
+          "en": "But they keep asking for tastes, and by dinner half the pot is gone."
         },
         {
           "speaker": "partner",
-          "text": "わしの店なら、やかんの音かもしれんな。",
-          "kana": "わしのみせなら、やかんのおとかもしれんな。",
-          "en": "Near my café, it might be the kettle."
+          "text": "そりゃ味見じゃなくて、もう食事だなあ。お皿に盛ってやったらどうだろう。",
+          "kana": "そりゃあじみじゃなくて、もうしょくじだなあ。おさらにもってやったらどうだろう。",
+          "en": "That's dinner, not a taste. Why not serve it in bowls?"
         },
         {
           "speaker": "host",
-          "text": "港から喫茶店まで、音の地図ができそうですね。",
-          "kana": "みなとからきっさてんまで、おとのちずができそうですね。",
-          "en": "We could make a map of sounds from the harbor to the café."
+          "text": "ご本人もそう思って、先日は味見用のお皿を食卓に並べたそうですよ。",
+          "kana": "ごほんにんもそうおもって、せんじつはあじみようのおさらをしょくたくにならべたそうですよ。",
+          "en": "They thought so too and set tasting bowls on the table the other day."
+        },
+        {
+          "speaker": "partner",
+          "text": "ほう、それで夕食が無事に済んだなら、料理の順番を変えただけだなあ。",
+          "kana": "ほう、それでゆうしょくがぶじにすんだなら、りょうりのじゅんばんをかえただけだなあ。",
+          "en": "Well, if dinner went fine, all they changed was the serving order."
         }
       ]
     },
@@ -477,51 +477,46 @@
       "station": "shiokaze",
       "kind": "talk",
       "when": "mail",
-      "fit": {
-        "season": [
-          "snow"
-        ]
-      },
-      "title": "雪かきの跡",
+      "title": "手紙の折り方",
       "names": [
-        "手袋の片方"
+        "紙の帆船"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "『手袋の片方』さんからです。雪かきのお話ですね。",
-          "kana": "てぶくろのかたほうさんからです。ゆきかきのおはなしですね。",
-          "en": "A note from One Mitten, about shoveling snow."
-        },
-        {
-          "speaker": "host",
-          "text": "玄関まで道を作ったら、猫がその道を使っていきました。",
-          "kana": "げんかんまでみちをつくったら、ねこがそのみちをつかっていきました。",
-          "en": "I cleared a path to my door, and a cat walked right down it."
+          "text": "紙の帆船さんから。遠くに住む友人へ、久しぶりに手紙を書いたそうです。",
+          "kana": "かみのはんせんさんから。とおくにすむゆうじんへ、ひさしぶりにてがみをかいたそうです。",
+          "en": "Paper Sailboat wrote to a faraway friend for the first time in ages."
         },
         {
           "speaker": "partner",
-          "text": "猫は歩きやすいところをよく知っておるなあ。",
-          "kana": "ねこはあるきやすいところを、よくしっておるなあ。",
-          "en": "Cats know where it's easiest to walk."
+          "text": "手紙かあ。わしは昔、便箋を買うと、まず机の上をきれいに片付けたもんだ。",
+          "kana": "てがみかあ。わしはむかし、びんせんをかうと、まずつくえのうえをきれいにかたづけたもんだ。",
+          "en": "Letters! I used to clear my desk whenever I bought writing paper."
         },
         {
           "speaker": "host",
-          "text": "翌日も雪をかいたら、同じ足跡があったそうです。",
-          "kana": "よくじつもゆきをかいたら、おなじあしあとがあったそうです。",
-          "en": "The next day they shoveled again and found the same paw prints."
+          "text": "この方は書き終えた紙を折っているうちに、船を作ってしまったそうです。",
+          "kana": "このかたはかきおえたかみをおっているうちに、ふねをつくってしまったそうです。",
+          "en": "Our listener ended up folding the finished letter into a paper boat."
         },
         {
           "speaker": "partner",
-          "text": "その道は、もう猫の通勤路だな。",
-          "kana": "そのみちは、もうねこのつうきんろだな。",
-          "en": "That path is the cat's commute now."
+          "text": "昔の遊びを思い出したんだろうなあ。封筒には、ちょっと入りにくそうだ。",
+          "kana": "むかしのあそびをおもいだしたんだろうなあ。ふうとうには、ちょっとはいりにくそうだ。",
+          "en": "Perhaps it brought back childhood memories. Tricky to fit in an envelope."
         },
         {
           "speaker": "host",
-          "text": "ずいぶん小さな常連さんができましたね。",
-          "kana": "ずいぶんちいさなじょうれんさんができましたね。",
-          "en": "They've acquired a rather small regular visitor."
+          "text": "友人からは返事に、紙で折った小さな船が添えられていたそうですよ。",
+          "kana": "ゆうじんからはへんじに、かみでおったちいさなふねがそえられていたそうですよ。",
+          "en": "Their friend's reply came with a little paper boat of its own."
+        },
+        {
+          "speaker": "partner",
+          "text": "それはいいなあ。遠く離れていても、机の上には同じ港ができたわけだ。",
+          "kana": "それはいいなあ。とおくはなれていても、つくえのうえにはおなじみなとができたわけだ。",
+          "en": "Lovely. Far apart, yet they have matching little harbors on their desks."
         }
       ]
     },
@@ -530,44 +525,46 @@
       "station": "shiokaze",
       "kind": "talk",
       "when": "town",
-      "title": "古いベンチ",
-      "names": [],
+      "title": "網の先生",
+      "names": [
+        "網直しのトワ爺"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "港のベンチを塗り直した時の話を聞いたんです。",
-          "kana": "みなとのベンチをぬりなおしたときのはなしをきいたんです。",
-          "en": "I heard a story about repainting a bench at the harbor."
+          "text": "港には網直しのトワ爺と呼ばれる方がいたそうですね。ゲンさん、ご存じですか？",
+          "kana": "みなとにはあみなおしのトワじいとよばれるかたがいたそうですね。ゲンさん、ごぞんじですか？",
+          "en": "Gen, did you know the harbor's old net mender, Grandpa Towa?"
         },
         {
           "speaker": "partner",
-          "text": "ああ、あそこには昔から腰を下ろす人がおってなあ。",
-          "kana": "ああ、あそこにはむかしから、こしをおろすひとがおってなあ。",
-          "en": "Ah, people have been sitting there for years."
+          "text": "ああ、よく知っておる。破れた網を持っていくと、まず針の持ち方から教えるんだ。",
+          "kana": "ああ、よくしっておる。やぶれたあみをもっていくと、まずはりのもちかたからおしえるんだ。",
+          "en": "Oh yes. Bring him a torn net and he'd teach you how to hold the needle."
         },
         {
           "speaker": "host",
-          "text": "新しい色を決める時、意見が分かれたそうですよ。",
-          "kana": "あたらしいいろをきめるとき、いけんがわかれたそうですよ。",
-          "en": "Apparently there were different opinions on the new color."
+          "text": "直してもらうつもりで行ったのに、自分で直すことになるんですね。",
+          "kana": "なおしてもらうつもりでいったのに、じぶんでなおすことになるんですね。",
+          "en": "You went expecting a repair, but ended up doing it yourself."
         },
         {
           "speaker": "partner",
-          "text": "青だと思っていた人と、緑だと思っていた人がおった。",
-          "kana": "あおだとおもっていたひとと、みどりだとおもっていたひとがおった。",
-          "en": "Some remembered it as blue, others as green."
+          "text": "そうだなあ。わしも教わって、帰る頃には小さな穴なら直せるようになった。",
+          "kana": "そうだなあ。わしもおそわって、かえるころにはちいさなあなならなおせるようになった。",
+          "en": "That's right. By the time I left, I could mend small holes myself."
         },
         {
           "speaker": "host",
-          "text": "結局、どちらになったんですか。",
-          "kana": "けっきょく、どちらになったんですか。",
-          "en": "Which color did they choose in the end?"
+          "text": "それで港には、ご自分で網を直せる方が増えていったんでしょうね。",
+          "kana": "それでみなとには、ごじぶんであみをなおせるかたがふえていったんでしょうね。",
+          "en": "So more and more harbor workers learned to mend their own nets."
         },
         {
           "speaker": "partner",
-          "text": "裏を見たら茶色でな。誰も正解しておらんかった。",
-          "kana": "うらをみたらちゃいろでな。だれもせいかいしておらんかった。",
-          "en": "They checked underneath. It was brown. Nobody had it right."
+          "text": "そうそう。大きな網を持っていくと、今度はわしが隣で教える役になったよ。",
+          "kana": "そうそう。おおきなあみをもっていくと、こんどはわしがとなりでおしえるやくになったよ。",
+          "en": "Indeed. When I brought a large net, I ended up teaching beside him."
         }
       ]
     },
@@ -576,44 +573,46 @@
       "station": "shiokaze",
       "kind": "talk",
       "when": "town",
-      "title": "灯台の掃除",
-      "names": [],
+      "title": "風の見本帳",
+      "names": [
+        "風見のユズ婆"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "ゲンさん、昔は灯台の掃除を手伝ったそうですね。",
-          "kana": "ゲンさん、むかしはとうだいのそうじをてつだったそうですね。",
-          "en": "Gen, I hear you used to help clean the lighthouse."
+          "text": "昔の港で、風見のユズ婆と呼ばれていた方のお話を聞かせてください。",
+          "kana": "むかしのみなとで、かざみのユズばあとよばれていたかたのおはなしをきかせてください。",
+          "en": "Tell us about Granny Yuzu, who used to watch the wind at the harbor."
         },
         {
           "speaker": "partner",
-          "text": "ああ。窓を拭いた布が、すぐに潮で白くなるんだなあ。",
-          "kana": "ああ。まどをふいたぬのが、すぐにしおでしろくなるんだなあ。",
-          "en": "Yes. The cloth would turn white with salt in no time."
+          "text": "あの人は洗濯物の揺れ方を見て、風が変わったと教えてくれたもんだなあ。",
+          "kana": "あのひとはせんたくもののゆれかたをみて、かぜがかわったとおしえてくれたもんだなあ。",
+          "en": "She'd tell us when the wind changed by watching the laundry sway."
         },
         {
           "speaker": "host",
-          "text": "それはなかなか終わりませんね。",
-          "kana": "それはなかなかおわりませんね。",
-          "en": "That sounds like a job that never quite ends."
+          "text": "港に出なくても、家の物干しから海の様子を想像できたんですね。",
+          "kana": "みなとにでなくても、いえのものほしからうみのようすをそうぞうできたんですね。",
+          "en": "She could get an idea of conditions at sea without going to the harbor."
         },
         {
           "speaker": "partner",
-          "text": "休憩に外へ出たら、窓より海ばかり見てしまってな。",
-          "kana": "きゅうけいにそとへでたら、まどよりうみばかりみてしまってな。",
-          "en": "On breaks I'd go outside and stare at the sea instead of the windows."
+          "text": "そうだ。それでわしも、店の窓辺に布をつるしてまねしてみたことがある。",
+          "kana": "そうだ。それでわしも、みせのまどべにぬのをつるしてまねしてみたことがある。",
+          "en": "Yes. I once tried hanging a cloth by my café window to copy her."
         },
         {
           "speaker": "host",
-          "text": "掃除の時間より、休憩のほうが長かったのでは？",
-          "kana": "そうじのじかんより、きゅうけいのほうがながかったのでは？",
-          "en": "Did the breaks last longer than the cleaning?"
+          "text": "それは便利そうですね。ゲンさんにも風の変化が分かりましたか？",
+          "kana": "それはべんりそうですね。ゲンさんにもかぜのへんかがわかりましたか？",
+          "en": "Sounds handy. Could you tell when the wind changed?"
         },
         {
           "speaker": "partner",
-          "text": "いやあ、そこは昔のことだから覚えておらんなあ。",
-          "kana": "いやあ、そこはむかしのことだから、おぼえておらんなあ。",
-          "en": "Well, it was so long ago. I don't quite remember."
+          "text": "いやあ、窓を閉めたままだった。風より先に、窓を開けるのを覚えたよ。",
+          "kana": "いやあ、まどをしめたままだった。かぜよりさきに、まどをあけるのをおぼえたよ。",
+          "en": "Well, the window was shut. I learned to open it before reading the wind."
         }
       ]
     },
@@ -622,90 +621,99 @@
       "station": "shiokaze",
       "kind": "talk",
       "when": "town",
-      "title": "看板の裏側",
-      "names": [],
+      "title": "雪国の戸",
+      "names": [
+        "木工のリク爺"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "商店街で古い看板を外したら、裏に文字があったそうです。",
-          "kana": "しょうてんがいでふるいかんばんをはずしたら、うらにもじがあったそうです。",
-          "en": "They took down an old shop sign and found writing on the back."
+          "text": "木工のリク爺は、冬に備えて戸を調整していたそうですね。どんな仕事ですか？",
+          "kana": "もっこうのリクじいは、ふゆにそなえてとをちょうせいしていたそうですね。どんなしごとですか？",
+          "en": "Grandpa Riku the woodworker adjusted doors for winter. What did he do?"
         },
         {
           "speaker": "partner",
-          "text": "板をひっくり返して、使い直したんだろうなあ。",
-          "kana": "いたをひっくりかえして、つかいなおしたんだろうなあ。",
-          "en": "They probably turned the board over and reused it."
+          "text": "木の戸は具合が変わるからなあ。引っかかるところを見て、少しずつ直すんだ。",
+          "kana": "きのとはぐあいがかわるからなあ。ひっかかるところをみて、すこしずつなおすんだ。",
+          "en": "Wooden doors change over time. He'd find where they stuck and fix them."
         },
         {
           "speaker": "host",
-          "text": "表は靴屋さん、裏は文房具屋さんだったんですって。",
-          "kana": "おもてはくつやさん、うらはぶんぼうぐやさんだったんですって。",
-          "en": "Shoes on the front, stationery on the back, apparently."
+          "text": "少しずつというのは、削りすぎると隙間ができてしまうからでしょうか。",
+          "kana": "すこしずつというのは、けずりすぎるとすきまができてしまうからでしょうか。",
+          "en": "Little by little, so he wouldn't shave off too much and leave gaps?"
         },
         {
           "speaker": "partner",
-          "text": "ああ、そういう時代もあったなあ。",
-          "kana": "ああ、そういうじだいもあったなあ。",
-          "en": "Ah, yes. That's how things used to be."
+          "text": "そうだなあ。わしの店では、戸を直す前に床を掃いてくれと言われたよ。",
+          "kana": "そうだなあ。わしのみせでは、とをなおすまえにゆかをはいてくれといわれたよ。",
+          "en": "Exactly. At my café, he asked me to sweep before he repaired the door."
         },
         {
           "speaker": "host",
-          "text": "あの板だけで、お店の歴史が分かるんですね。",
-          "kana": "あのいただけで、おみせのれきしがわかるんですね。",
-          "en": "That one board tells a little piece of the street's history."
+          "text": "戸の下に何か挟まっていたんですか？それなら、木を削らずに済みそうですね。",
+          "kana": "とのしたになにかはさまっていたんですか？それなら、きをけずらずにすみそうですね。",
+          "en": "Was something stuck underneath? Then there'd be no need to shave wood."
         },
         {
           "speaker": "partner",
-          "text": "今度は両面とも残しておいてほしいなあ。",
-          "kana": "こんどはりょうめんとも、のこしておいてほしいなあ。",
-          "en": "I hope they keep both sides this time."
+          "text": "小石が転がっていたんだ。職人の仕事を頼んで、掃除の仕方を教わったよ。",
+          "kana": "こいしがころがっていたんだ。しょくにんのしごとをたのんで、そうじのしかたをおそわったよ。",
+          "en": "It was a pebble. I called a craftsman and got a lesson in sweeping."
         }
-      ]
+      ],
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      }
     },
     {
       "id": "shiokaze.talk.song.1",
       "station": "shiokaze",
       "kind": "talk",
       "when": "song",
-      "title": "青い自転車の色",
-      "names": [],
+      "title": "絵から始まる歌",
+      "names": [
+        "絵描きのミズホ婆"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "小森ナギの『青い自転車』には、こんな話があるそうです。",
-          "kana": "こもりなぎの、あおいじてんしゃには、こんなはなしがあるそうです。",
-          "en": "There's a story behind Nagi Komori's “Blue Bicycle.”"
-        },
-        {
-          "speaker": "host",
-          "text": "曲を書いた頃、借りていた自転車は白だったとか。",
-          "kana": "きょくをかいたころ、かりていたじてんしゃはしろだったとか。",
-          "en": "The bike Nagi borrowed while writing it was actually white."
+          "text": "小森ナギの『朝の港』には、絵描きのミズホ婆が描いた絵が関係しているそうです。",
+          "kana": "こもりなぎの、あさのみなとには、えかきのミズホばあがかいたえがかんけいしているそうです。",
+          "en": "A painting by Granny Mizuho helped inspire Nagi Komori's Morning Harbor."
         },
         {
           "speaker": "partner",
-          "text": "おや、青じゃなかったんか。",
-          "kana": "おや、あおじゃなかったんか。",
-          "en": "Oh? So it wasn't blue at all?"
+          "text": "ああ、船の影だけを描いた絵だなあ。港にいた頃、わしも見せてもらった。",
+          "kana": "ああ、ふねのかげだけをかいたえだなあ。みなとにいたころ、わしもみせてもらった。",
+          "en": "Ah, the painting of boat silhouettes. I saw it in my harbor days."
         },
         {
           "speaker": "host",
-          "text": "青い自転車が欲しくて、先に曲を作ったそうですよ。",
-          "kana": "あおいじてんしゃがほしくて、さきにきょくをつくったそうですよ。",
-          "en": "Apparently Nagi wanted a blue one, so the song came first."
+          "text": "絵の中では海がほとんど描かれていないのに、港だと分かるんですよね。",
+          "kana": "えのなかではうみがほとんどかかれていないのに、みなとだとわかるんですよね。",
+          "en": "There's barely any sea in the picture, yet you know it's a harbor."
         },
         {
           "speaker": "partner",
-          "text": "わしなら、先に自転車屋へ行くところだなあ。",
-          "kana": "わしなら、さきにじてんしゃやへいくところだなあ。",
-          "en": "I'd have gone to the bicycle shop first."
+          "text": "余白を残してあるんだ。見た人が、そこに海を思い浮かべるというわけだなあ。",
+          "kana": "よはくをのこしてあるんだ。みたひとが、そこにうみをおもいうかべるというわけだなあ。",
+          "en": "She left blank space so viewers could imagine the sea there."
         },
         {
           "speaker": "host",
-          "text": "歌を作る人は、順番が少し違うんですね。",
-          "kana": "うたをつくるひとは、じゅんばんがすこしちがうんですね。",
-          "en": "Songwriters do things in a slightly different order, it seems."
+          "text": "曲を書く時にも、音を入れすぎないようにしたそうです。絵と似ていますね。",
+          "kana": "きょくをかくときにも、おとをいれすぎないようにしたそうです。えとにていますね。",
+          "en": "Nagi avoided crowding the song with notes, just as in the painting."
+        },
+        {
+          "speaker": "partner",
+          "text": "なるほど。わしも話に余白を残しておこうか。つい昔話が長くなるもんでね。",
+          "kana": "なるほど。わしもはなしによはくをのこしておこうか。ついむかしばなしがながくなるもんでね。",
+          "en": "I should leave space in my stories too. I do tend to ramble."
         }
       ]
     },
@@ -714,44 +722,46 @@
       "station": "shiokaze",
       "kind": "talk",
       "when": "song",
-      "title": "やかんの合図",
-      "names": [],
+      "title": "潮だまりの拍子",
+      "names": [
+        "太鼓のセッカさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "波止場トリオの『坂の上の喫茶』の練習の話です。",
-          "kana": "はとばトリオの、さかのうえのきっさのれんしゅうのはなしです。",
-          "en": "Here's a rehearsal story about Pier Trio's “Café up the Slope.”"
+          "text": "波止場トリオの『潮だまり』には、太鼓のセッカさんが助言したそうですね。",
+          "kana": "はとばとりおの、しおだまりには、たいこのセッカさんがじょげんしたそうですね。",
+          "en": "Drummer Sekka gave Pier Trio some advice on Tide Pool, I hear."
         },
         {
           "speaker": "partner",
-          "text": "昔、うちの店で合わせておったんだよ。",
-          "kana": "むかし、うちのみせであわせておったんだよ。",
-          "en": "They used to rehearse together at my café."
+          "text": "あの人は島の子供たちに、太鼓の叩き方をよく教えていたもんだなあ。",
+          "kana": "あのひとはしまのこどもたちに、たいこのたたきかたをよくおしえていたもんだなあ。",
+          "en": "They often taught the island's children how to play the drum."
         },
         {
           "speaker": "host",
-          "text": "演奏中に、お湯が沸いたそうですね。",
-          "kana": "えんそうちゅうに、おゆがわいたそうですね。",
-          "en": "I hear the kettle boiled in the middle of a song."
+          "text": "曲の拍子について相談したら、まず手拍子だけで合わせるように言われたとか。",
+          "kana": "きょくのひょうしについてそうだんしたら、まずてびょうしだけであわせるようにいわれたとか。",
+          "en": "Asked about the beat, Sekka told them to start by clapping together."
         },
         {
           "speaker": "partner",
-          "text": "笛の音でな、全員が演奏を止めたんだ。",
-          "kana": "ふえのおとでな、ぜんいんがえんそうをとめたんだ。",
-          "en": "At the whistle, everyone stopped playing."
+          "text": "楽器がなくてもできるからなあ。わしも店で試して、手を叩いてみたよ。",
+          "kana": "がっきがなくてもできるからなあ。わしもみせでためして、てをたたいてみたよ。",
+          "en": "You don't need instruments for that. I tried clapping in my café."
         },
         {
           "speaker": "host",
-          "text": "休憩の合図にしたんですか。",
-          "kana": "きゅうけいのあいずにしたんですか。",
-          "en": "Did they take it as a cue for a break?"
+          "text": "それならお店のお客さんにも、曲の拍子を覚えてもらえそうですね。",
+          "kana": "それならおみせのおきゃくさんにも、きょくのひょうしをおぼえてもらえそうですね。",
+          "en": "Your customers could learn the rhythm too, then."
         },
         {
           "speaker": "partner",
-          "text": "いや、誰かが新しい楽器を持ってきたのかと思ったらしい。",
-          "kana": "いや、だれかがあたらしいがっきをもってきたのかと、おもったらしい。",
-          "en": "No, they thought someone had brought a new instrument."
+          "text": "ところが皆、わしが話を始める合図だと思ってね。すっかり静かになったよ。",
+          "kana": "ところがみな、わしがはなしをはじめるあいずだとおもってね。すっかりしずかになったよ。",
+          "en": "But they thought I was about to give a speech and fell silent."
         }
       ]
     },
@@ -760,44 +770,46 @@
       "station": "shiokaze",
       "kind": "talk",
       "when": "delivery",
-      "title": "窓辺の目印",
-      "names": [],
+      "title": "帰りも大切な荷物",
+      "names": [
+        "風待ち陶房"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "配達先に、窓辺の鉢植えが目印と書いてあったそうです。",
-          "kana": "はいたつさきに、まどべのはちうえがめじるしとかいてあったそうです。",
-          "en": "A delivery note said to look for a potted plant in the window."
+          "text": "島の焼き物を作る風待ち陶房から、ゲンさんのお店にも器が届いたそうですね。",
+          "kana": "しまのやきものをつくるかぜまちとうぼうから、ゲンさんのおみせにもうつわがとどいたそうですね。",
+          "en": "I hear Kazemachi Pottery Workshop supplied your café with cups, Gen."
         },
         {
           "speaker": "partner",
-          "text": "それなら探しやすそうだなあ。",
-          "kana": "それならさがしやすそうだなあ。",
-          "en": "That sounds easy enough to find."
+          "text": "そこの主人は昔、わしの店に湯飲みを届ける時、箱をずいぶん大事に抱えていた。",
+          "kana": "そこのしゅじんはむかし、わしのみせにゆのみをとどけるとき、はこをずいぶんだいじにかかえていた。",
+          "en": "The owner used to carry boxes of teacups very carefully to my café."
         },
         {
           "speaker": "host",
-          "text": "ところが、お隣も、そのお隣も鉢植えを飾っていて。",
-          "kana": "ところが、おとなりも、そのおとなりもはちうえをかざっていて。",
-          "en": "Except the neighbors on both sides had plants in their windows too."
+          "text": "焼き物ですからね。割れないように、箱の中にも詰め物があるんでしょう。",
+          "kana": "やきものですからね。われないように、はこのなかにもつめものがあるんでしょう。",
+          "en": "They're pottery, after all. I imagine the box had plenty of padding."
         },
         {
           "speaker": "partner",
-          "text": "花が好きな通りだったんだな。",
-          "kana": "はながすきなとおりだったんだな。",
-          "en": "Must be a street full of people who love flowers."
+          "text": "そうだなあ。でも帰りも同じように抱えているから、何が入ってるか聞いたんだ。",
+          "kana": "そうだなあ。でもかえりもおなじようにかかえているから、なにがはいってるかきいたんだ。",
+          "en": "Yes. But he carried it just as carefully back, so I asked what was inside."
         },
         {
           "speaker": "host",
-          "text": "結局、届け先を確認して無事に渡せたそうですよ。",
-          "kana": "けっきょく、とどけさきをかくにんして、ぶじにわたせたそうですよ。",
-          "en": "They checked the address and got the package to the right person."
+          "text": "空の箱ではなかったんですね。帰りにも何か運ぶものがあったのでしょうか。",
+          "kana": "からのはこではなかったんですね。かえりにもなにかはこぶものがあったのでしょうか。",
+          "en": "So it wasn't an empty box. Did he have something to take back?"
         },
         {
           "speaker": "partner",
-          "text": "目印は、もう少し珍しいものがいいなあ。",
-          "kana": "めじるしは、もうすこしめずらしいものがいいなあ。",
-          "en": "A landmark that's a little less common might help."
+          "text": "わしが包んだ焼き菓子だよ。陶器と同じ扱いをしてくれて、ありがたかったなあ。",
+          "kana": "わしがつつんだやきがしだよ。とうきとおなじあつかいをしてくれて、ありがたかったなあ。",
+          "en": "Some cookies I wrapped. I appreciated him treating them like pottery."
         }
       ]
     },
@@ -806,46 +818,46 @@
       "station": "shiokaze",
       "kind": "talk",
       "when": "delivery",
-      "title": "坂の呼び名",
+      "title": "箱を包む布",
       "names": [
-        "ため息の坂"
+        "仕立屋のホノさん"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "島の配達員さんは、坂に呼び名をつけることがあるそうです。",
-          "kana": "しまのはいたついんさんは、さかによびなをつけることがあるそうです。",
-          "en": "Island couriers sometimes give hills their own nicknames."
+          "text": "仕立屋のホノさんが、配達の荷物を包む布を縫ってくれたという話を伺いました。",
+          "kana": "したてやのホノさんが、はいたつのにもつをつつむぬのをぬってくれたというはなしをうかがいました。",
+          "en": "I hear Hono the tailor once sewed cloth wraps for delivery packages."
         },
         {
           "speaker": "partner",
-          "text": "昔もあったなあ。わしらは勾配で覚えておった。",
-          "kana": "むかしもあったなあ。わしらはこうばいでおぼえておった。",
-          "en": "We did that years ago. We remembered them by how steep they were."
+          "text": "昔は箱を包んで持って歩くことも多かったなあ。布なら形に合わせて結べる。",
+          "kana": "むかしははこをつつんでもってあるくこともおおかったなあ。ぬのならかたちにあわせてむすべる。",
+          "en": "We often carried wrapped boxes back then. Cloth fits many shapes."
         },
         {
           "speaker": "host",
-          "text": "ある人は、長い坂をため息の坂と呼ぶそうですよ。",
-          "kana": "あるひとは、ながいさかをためいきのさかとよぶそうですよ。",
-          "en": "One rider calls a long climb Sigh Hill."
+          "text": "端に小さな布が縫い付けてあったそうですが、それは何に使うんですか？",
+          "kana": "はしにちいさなぬのがぬいつけてあったそうですが、それはなににつかうんですか？",
+          "en": "There was a little patch sewn to the edge. What was it for?"
         },
         {
           "speaker": "partner",
-          "text": "上りでは、ため息をつく暇もなさそうだなあ。",
-          "kana": "のぼりでは、ためいきをつくひまもなさそうだなあ。",
-          "en": "On the way up, you might not even have time to sigh."
+          "text": "結ぶ場所を見つけやすくする印だなあ。わしも借りて、店の荷物を包んでみたよ。",
+          "kana": "むすぶばしょをみつけやすくするしるしだなあ。わしもかりて、みせのにもつをつつんでみたよ。",
+          "en": "A marker to find where to tie it. I borrowed one for my café packages."
         },
         {
           "speaker": "host",
-          "text": "名前をつけたのは、上りきった後でしょうか。",
-          "kana": "なまえをつけたのは、のぼりきったあとでしょうか。",
-          "en": "Perhaps they named it after reaching the top."
+          "text": "使い心地はいかがでした？慣れれば、包むのにも時間がかからなさそうですね。",
+          "kana": "つかいごこちはいかがでした？なれれば、つつむのにもじかんがかからなさそうですね。",
+          "en": "How was it? With practice, wrapping sounds like it would be quick."
         },
         {
           "speaker": "partner",
-          "text": "それなら息が整ってから、だな。",
-          "kana": "それならいきがととのってから、だな。",
-          "en": "After catching their breath, at least."
+          "text": "上手に包めたが、包んでから中身の確認を忘れたと気づいて、やり直したよ。",
+          "kana": "じょうずにつつめたが、つつんでからなかみのかくにんをわすれたときづいて、やりなおしたよ。",
+          "en": "I wrapped it nicely, then remembered I hadn't checked the contents."
         }
       ]
     },
@@ -853,428 +865,422 @@
       "id": "machikado.ident.1",
       "station": "machikado",
       "kind": "ident",
-      "text": "まちかど POP！お相手はミナトだよ！",
-      "kana": "まちかどポップ！おあいてはミナトだよ！",
-      "en": "Machikado Pop! Minato here!"
+      "text": "まちかど POP、ミナトだよ！引き続き曲を届けるよ。",
+      "kana": "まちかどポップ、ミナトだよ！ひきつづききょくをとどけるよ。",
+      "en": "Machikado Pop, Minato here! More music coming your way."
     },
     {
       "id": "machikado.ident.2",
       "station": "machikado",
       "kind": "ident",
-      "text": "ミナトです！まちかど POPをお届け中！",
-      "kana": "ミナトです！まちかどポップをおとどけちゅう！",
-      "en": "Minato here, bringing you Machikado Pop!"
+      "text": "ミナトだよ！チャンネルは、まちかど POP。",
+      "kana": "ミナトだよ！チャンネルは、まちかどポップ。",
+      "en": "Minato here! You're tuned to Machikado Pop."
     },
     {
       "id": "machikado.ident.3",
       "station": "machikado",
       "kind": "ident",
-      "text": "聞いてくれてありがとう！まちかど POP、ミナトです！",
-      "kana": "きいてくれてありがとう！まちかどポップ、ミナトです！",
-      "en": "Thanks for tuning in! This is Minato on Machikado Pop!"
+      "text": "まちかど POPを聞いてくれてありがと！ミナトだよ。",
+      "kana": "まちかどポップをきいてくれてありがと！ミナトだよ。",
+      "en": "Thanks for tuning in to Machikado Pop! It's Minato."
     },
     {
       "id": "machikado.time.morning.1",
       "station": "machikado",
       "kind": "time",
       "when": "morning",
-      "text": "おはよう！駅前もそろそろ人が増える頃だね。",
-      "kana": "おはよう！えきまえもそろそろ、ひとがふえるころだね。",
-      "en": "Morning! The station area will be getting busier soon."
+      "text": "おはよう！駅前は通勤や通学で人が増える頃だね。",
+      "kana": "おはよう！えきまえはつうきんやつうがくでひとがふえるころだね。",
+      "en": "Morning! The station area is getting busy with commuters and students."
     },
     {
       "id": "machikado.time.morning.2",
       "station": "machikado",
       "kind": "time",
       "when": "morning",
-      "text": "朝だよ！商店街も開店準備の時間だね。",
-      "kana": "あさだよ！しょうてんがいも、かいてんじゅんびのじかんだね。",
-      "en": "It's morning! Time for the shops to get ready to open."
+      "text": "朝だよ！商店街もそろそろ開店準備の時間だね。",
+      "kana": "あさだよ！しょうてんがいもそろそろかいてんじゅんびのじかんだね。",
+      "en": "Morning! Shops will be getting ready to open."
     },
     {
       "id": "machikado.time.noon.1",
       "station": "machikado",
       "kind": "time",
       "when": "noon",
-      "text": "こんにちは！お昼どきはお店の前も混みやすいよ。",
-      "kana": "こんにちは！おひるどきは、おみせのまえもこみやすいよ。",
-      "en": "Hey! Shopfronts can get busy around lunchtime."
+      "text": "こんにちは！お昼の駅前は行き交う人にも気をつけてね。",
+      "kana": "こんにちは！おひるのえきまえはいきかうひとにもきをつけてね。",
+      "en": "Hey there! Watch for pedestrians near the station at lunchtime."
     },
     {
       "id": "machikado.time.noon.2",
       "station": "machikado",
       "kind": "time",
       "when": "noon",
-      "text": "昼の放送だよ！倉庫の周りは働く車にも気をつけてね。",
-      "kana": "ひるのほうそうだよ！そうこのまわりは、はたらくくるまにもきをつけてね。",
-      "en": "It's our daytime show! Watch for work vehicles around the warehouses."
+      "text": "お昼だね！商店街もごはんを求める人でにぎわう頃だよ。",
+      "kana": "おひるだね！しょうてんがいもごはんをもとめるひとでにぎわうころだよ。",
+      "en": "Lunchtime! The shopping street will be busy with people looking for food."
     },
     {
       "id": "machikado.time.evening.1",
       "station": "machikado",
       "kind": "time",
       "when": "evening",
-      "text": "もう夕方！駅前は帰宅する人にも注意してね。",
-      "kana": "もうゆうがた！えきまえは、きたくするひとにもちゅういしてね。",
-      "en": "Evening already! Watch for people heading home near the station."
+      "text": "夕方だよ！駅前は帰り道の人が増えてくる時間だね。",
+      "kana": "ゆうがただよ！えきまえはかえりみちのひとがふえてくるじかんだね。",
+      "en": "It's evening! More people will be heading home past the station."
     },
     {
       "id": "machikado.time.evening.2",
       "station": "machikado",
       "kind": "time",
       "when": "evening",
-      "text": "夕方の放送だよ！商店街もそろそろ閉店の支度かな。",
-      "kana": "ゆうがたのほうそうだよ！しょうてんがいも、そろそろへいてんのしたくかな。",
-      "en": "It's our evening show! Some shops may be getting ready to close."
+      "text": "日が暮れる頃だね。商店街の交差点はゆっくりね！",
+      "kana": "ひがくれるころだね。しょうてんがいのこうさてんはゆっくりね！",
+      "en": "Dusk is coming. Take it easy at shopping street intersections!"
     },
     {
       "id": "machikado.time.night.1",
       "station": "machikado",
       "kind": "time",
       "when": "night",
-      "text": "こんばんは！夜の街ではライトを忘れずにね。",
-      "kana": "こんばんは！よるのまちでは、ライトをわすれずにね。",
-      "en": "Good evening! Don't forget your lights on the streets at night."
+      "text": "こんばんは！店先の明かりが目立つ時間になったね。",
+      "kana": "こんばんは！みせさきのあかりがめだつじかんになったね。",
+      "en": "Good evening! Shopfront lights really stand out at this hour."
     },
     {
       "id": "machikado.time.night.2",
       "station": "machikado",
       "kind": "time",
       "when": "night",
-      "text": "夜になったね！駅前から離れると暗い道もあるよ。",
-      "kana": "よるになったね！えきまえからはなれると、くらいみちもあるよ。",
-      "en": "It's night! Some roads get pretty dark away from the station."
+      "text": "夜だよ！駅前を出る車や人には気をつけてね。",
+      "kana": "よるだよ！えきまえをでるくるまやひとにはきをつけてね。",
+      "en": "It's night! Watch for people and cars leaving the station area."
     },
     {
       "id": "machikado.time.late.1",
       "station": "machikado",
       "kind": "time",
       "when": "late",
-      "text": "こんな遅くまでどうも！商店街も静かな頃だね。",
-      "kana": "こんなおそくまでどうも！しょうてんがいもしずかなころだね。",
-      "en": "Thanks for staying tuned so late! The shops will be quiet by now."
+      "text": "深夜だね！商店街もそろそろ静かになる頃だよ。",
+      "kana": "しんやだね！しょうてんがいもそろそろしずかになるころだよ。",
+      "en": "It's late! The shopping street should be quieting down."
     },
     {
       "id": "machikado.time.late.2",
       "station": "machikado",
       "kind": "time",
       "when": "late",
-      "text": "深夜も放送中！港で働いてるみんなも、おつかれさま！",
-      "kana": "しんやもほうそうちゅう！みなとではたらいてるみんなも、おつかれさま！",
-      "en": "Still on air late at night! A shout-out to everyone working at the harbor!"
+      "text": "遅くまでおつかれ！眠くなったら安全な場所で休んでね。",
+      "kana": "おそくまでおつかれ！ねむくなったらあんぜんなばしょでやすんでね。",
+      "en": "Working late? Take a break somewhere safe if you get sleepy."
     },
     {
       "id": "machikado.weather_now.clear.1",
       "station": "machikado",
       "kind": "weather_now",
       "when": "clear",
-      "text": "晴れてるね！まぶしい場所ではスピードを控えてね。",
-      "kana": "はれてるね！まぶしいばしょでは、スピードをひかえてね。",
-      "en": "Clear skies! Ease off the speed when the glare gets strong."
+      "text": "晴れてるよ！駅前の広い空がよく見えそうだね。",
+      "kana": "はれてるよ！えきまえのひろいそらがよくみえそうだね。",
+      "en": "Clear skies! You should have a great view of the sky by the station."
     },
     {
       "id": "machikado.weather_now.clear.2",
       "station": "machikado",
       "kind": "weather_now",
       "when": "clear",
-      "text": "いい天気だよ！休憩するなら日陰も探してみてね。",
-      "kana": "いいてんきだよ！きゅうけいするなら、ひかげもさがしてみてね。",
-      "en": "Nice weather! Look for some shade when you take a break."
+      "text": "いい晴れ間だね。まぶしい時は無理に進まないでね！",
+      "kana": "いいはれまだね。まぶしいときはむりにすすまないでね！",
+      "en": "Clear skies! Don't push on if the glare makes it hard to see."
     },
     {
       "id": "machikado.weather_now.cloudy.1",
       "station": "machikado",
       "kind": "weather_now",
       "when": "cloudy",
-      "text": "曇りだね！見えにくいところは慎重にいこう。",
-      "kana": "くもりだね！みえにくいところは、しんちょうにいこう。",
-      "en": "It's cloudy! Take extra care wherever it's hard to see."
+      "text": "曇ってるね。商店街の看板は空より色が目立ちそう！",
+      "kana": "くもってるね。しょうてんがいのかんばんはそらよりいろがめだちそう！",
+      "en": "Overcast! The shopping street signs should stand out against the sky."
     },
     {
       "id": "machikado.weather_now.cloudy.2",
       "station": "machikado",
       "kind": "weather_now",
       "when": "cloudy",
-      "text": "空は雲に覆われてるよ。必要ならライトをつけよう！",
-      "kana": "そらはくもにおおわれてるよ。ひつようなら、ライトをつけよう！",
-      "en": "Clouds overhead. Switch on your lights if you need them!"
+      "text": "雲が多いね！暗い路地に入る時は周りをよく見てね。",
+      "kana": "くもがおおいね！くらいろじにはいるときはまわりをよくみてね。",
+      "en": "Lots of clouds! Look around carefully when entering a dark alley."
     },
     {
       "id": "machikado.weather_now.fog.1",
       "station": "machikado",
       "kind": "weather_now",
       "when": "fog",
-      "text": "霧が出てるよ！交差点はゆっくり入ろうね。",
-      "kana": "きりがでてるよ！こうさてんはゆっくりはいろうね。",
-      "en": "Fog out there! Approach intersections slowly."
+      "text": "霧が出てるよ！駅前の建物も輪郭がかすんで見えそう。",
+      "kana": "きりがでてるよ！えきまえのたてものもりんかくがかすんでみえそう。",
+      "en": "It's foggy! Even buildings near the station may look hazy."
     },
     {
       "id": "machikado.weather_now.fog.2",
       "station": "machikado",
       "kind": "weather_now",
       "when": "fog",
-      "text": "白くかすんでるね。ライトをつけて、間隔を空けよう！",
-      "kana": "しろくかすんでるね。ライトをつけて、かんかくをあけよう！",
-      "en": "It's hazy. Lights on, and leave plenty of room!"
+      "text": "遠くが見えにくい霧だね。交差点では早めに減速してね！",
+      "kana": "とおくがみえにくいきりだね。こうさてんでははやめにげんそくしてね！",
+      "en": "Fog limits the view. Slow down early at intersections!"
     },
     {
       "id": "machikado.weather_now.rain.1",
       "station": "machikado",
       "kind": "weather_now",
       "when": "rain",
-      "text": "雨だよ！ぬれた路面では急ブレーキに注意ね。",
-      "kana": "あめだよ！ぬれたろめんでは、きゅうブレーキにちゅういね。",
-      "en": "It's raining! Avoid sudden braking on wet roads."
+      "text": "雨だよ！商店街を行く傘が増えそうだね。",
+      "kana": "あめだよ！しょうてんがいをいくかさがふえそうだね。",
+      "en": "Rain! Expect more umbrellas along the shopping street."
     },
     {
       "id": "machikado.weather_now.rain.2",
       "station": "machikado",
       "kind": "weather_now",
       "when": "rain",
-      "text": "雨が降ってるね。荷物のカバー、大丈夫かな？",
-      "kana": "あめがふってるね。にもつのカバー、だいじょうぶかな？",
-      "en": "It’s raining. Are your packages covered?"
+      "text": "降ってるね。マンホールの上は滑りやすいから注意して！",
+      "kana": "ふってるね。マンホールのうえはすべりやすいからちゅういして！",
+      "en": "It's raining. Watch out for slippery manhole covers!"
     },
     {
       "id": "machikado.weather_now.snow.1",
       "station": "machikado",
       "kind": "weather_now",
       "when": "snow",
-      "text": "雪だね！下り坂はブレーキを早めにね。",
-      "kana": "ゆきだね！くだりざかは、ブレーキをはやめにね。",
-      "en": "Snow! Start braking early on downhill stretches."
+      "text": "雪だね！駅前の広場も白く染まりそうだよ。",
+      "kana": "ゆきだね！えきまえのひろばもしろくそまりそうだよ。",
+      "en": "Snow! The station plaza may soon turn white."
     },
     {
       "id": "machikado.weather_now.snow.2",
       "station": "machikado",
       "kind": "weather_now",
       "when": "snow",
-      "text": "雪が降ってるよ！曲がる時はスピードを落とそう。",
-      "kana": "ゆきがふってるよ！まがるときは、スピードをおとそう。",
-      "en": "It's snowing! Slow down before you turn."
+      "text": "降る雪で道が見えにくいね。急なブレーキは避けよう！",
+      "kana": "ふるゆきでみちがみえにくいね。きゅうなブレーキはさけよう！",
+      "en": "Falling snow can obscure the road. Avoid sudden braking!"
     },
     {
       "id": "machikado.weather_change.clear.1",
       "station": "machikado",
       "kind": "weather_change",
       "when": "clear",
-      "text": "このあと晴れそうだよ！日差しのまぶしさに注意ね。",
-      "kana": "このあと、はれそうだよ！ひざしのまぶしさにちゅういね。",
-      "en": "Looks like it'll clear up! Watch out for glare."
+      "text": "晴れてきそうだよ！雨具をしまうなら止まってからね。",
+      "kana": "はれてきそうだよ！あまぐをしまうならとまってからね。",
+      "en": "Skies should clear! Stop before putting away your rain gear."
     },
     {
       "id": "machikado.weather_change.cloudy.1",
       "station": "machikado",
       "kind": "weather_change",
       "when": "cloudy",
-      "text": "そろそろ曇りそう！ライトの準備もしておこうね。",
-      "kana": "そろそろくもりそう！ライトのじゅんびもしておこうね。",
-      "en": "Clouds are on the way! Have your lights ready."
+      "text": "これから曇りそう。駅前の景色も少し落ち着いた色になりそうだね。",
+      "kana": "これからくもりそう。えきまえのけしきもすこしおちついたいろになりそうだね。",
+      "en": "Clouds are coming. The station area may take on softer colors."
     },
     {
       "id": "machikado.weather_change.fog.1",
       "station": "machikado",
       "kind": "weather_change",
       "when": "fog",
-      "text": "これから霧が出そうだよ。飛ばさずにいこうね。",
-      "kana": "これからきりがでそうだよ。とばさずにいこうね。",
-      "en": "Fog may be coming. Keep your speed down."
+      "text": "霧の予報だよ！曲がり角では周りが見える速度でね。",
+      "kana": "きりのよほうだよ！まがりかどではまわりがみえるそくどでね。",
+      "en": "Fog ahead! Keep your speed low enough to see around corners."
     },
     {
       "id": "machikado.weather_change.rain.1",
       "station": "machikado",
       "kind": "weather_change",
       "when": "rain",
-      "text": "この先は雨になりそう！雨具の用意をしておこう。",
-      "kana": "このさきはあめになりそう！あまぐのよういをしておこう。",
-      "en": "Rain looks likely! Get your rain gear ready."
+      "text": "そろそろ雨が来そう！商店街も傘が目立つようになるかも。",
+      "kana": "そろそろあめがきそう！しょうてんがいもかさがめだつようになるかも。",
+      "en": "Rain's coming! Expect more umbrellas on the shopping street."
     },
     {
       "id": "machikado.weather_change.snow.1",
       "station": "machikado",
       "kind": "weather_change",
       "when": "snow",
-      "text": "雪になりそうだよ！滑りやすい場所は慎重にね。",
-      "kana": "ゆきになりそうだよ！すべりやすいばしょは、しんちょうにね。",
-      "en": "Snow could be on the way! Take care on slippery surfaces."
+      "text": "雪になるみたいだよ！移動の予定には余裕を持っておこう。",
+      "kana": "ゆきになるみたいだよ！いどうのよていにはよゆうをもっておこう。",
+      "en": "Looks like snow is on the way! Allow extra time for your trip."
     },
     {
       "id": "machikado.goals.none.1",
       "station": "machikado",
       "kind": "goals",
       "when": "none",
-      "text": "今日の目当てはまだこれから！まずは落ち着いて準備だね。",
-      "kana": "きょうのめあては、まだこれから！まずはおちついてじゅんびだね。",
-      "en": "Today's goals are ahead of you! Start by getting ready."
+      "text": "今日の目当てはまだこれから！まずは行き先を確認しよう。",
+      "kana": "きょうのめあてはまだこれから！まずはいきさきをかくにんしよう。",
+      "en": "Today's goals are still ahead! Start by checking your destination."
     },
     {
       "id": "machikado.goals.some.1",
       "station": "machikado",
       "kind": "goals",
       "when": "some",
-      "text": "今日の目当て、進んでるね！焦らず続けていこう。",
-      "kana": "きょうのめあて、すすんでるね！あせらずつづけていこう。",
-      "en": "Making progress on today's goals! Keep going at a steady pace."
+      "text": "今日の目当て、進んでるね！次の配達も気をつけて。",
+      "kana": "きょうのめあて、すすんでるね！つぎのはいたつもきをつけて。",
+      "en": "You're making progress on today's goals! Take care on the next delivery."
     },
     {
       "id": "machikado.goals.all_done.1",
       "station": "machikado",
       "kind": "goals",
       "when": "all_done",
-      "text": "今日の目当て、全部クリアだね！おつかれさま！",
-      "kana": "きょうのめあて、ぜんぶクリアだね！おつかれさま！",
-      "en": "Today's goals are all done! Nice work!"
+      "text": "今日の目当て、全部達成だね！配達おつかれ！",
+      "kana": "きょうのめあて、ぜんぶたっせいだね！はいたつおつかれ！",
+      "en": "All today's goals are done! Nice work on those deliveries!"
     },
     {
       "id": "machikado.ride.bike.1",
       "station": "machikado",
       "kind": "ride",
       "when": "bike",
-      "text": "自転車のみんな！疲れたら安全な場所でひと休みね。",
-      "kana": "じてんしゃのみんな！つかれたら、あんぜんなばしょでひとやすみね。",
-      "en": "Cyclists! If you're tired, find a safe spot to take a break."
+      "text": "自転車で走るなら、店から出てくる人にも注意してね！",
+      "kana": "じてんしゃではしるなら、みせからでてくるひとにもちゅういしてね！",
+      "en": "On your bike? Watch for people stepping out of shops!"
     },
     {
       "id": "machikado.ride.car.1",
       "station": "machikado",
       "kind": "ride",
       "when": "car",
-      "text": "車で走ってるみんな、狭い道ではゆっくりいこう！",
-      "kana": "くるまではしってるみんな、せまいみちではゆっくりいこう！",
-      "en": "Drivers, take it easy on narrow streets!"
+      "text": "車で駅前を通るなら、乗り降りする人に気をつけてね。",
+      "kana": "くるまでえきまえをとおるなら、のりおりするひとにきをつけてね。",
+      "en": "Driving past the station? Watch for people getting in and out of cars."
     },
     {
       "id": "machikado.ride.any.1",
       "station": "machikado",
       "kind": "ride",
       "when": "any",
-      "text": "交差点の手前では、周りをよく見てね！",
-      "kana": "こうさてんのてまえでは、まわりをよくみてね！",
-      "en": "Keep an eye on your surroundings as you approach intersections!"
+      "text": "商店街から大通りに出る時は、左右をよく見てね！",
+      "kana": "しょうてんがいからおおどおりにでるときは、さゆうをよくみてね！",
+      "en": "Look both ways when leaving the shopping street for the main road!"
     },
     {
       "id": "machikado.song_intro.0.1",
       "station": "machikado",
       "kind": "song_intro",
       "when": "0",
-      "text": "次はサンデー・ベルで『信号が青になったら』！",
-      "kana": "つぎは、サンデーベルで、しんごうがあおになったら！",
-      "en": "Up next, Sunday Bell with “When the Light Turns Green”!"
+      "text": "さあ、次の曲いくよ！サンデー・ベルで『信号が青になったら』。",
+      "kana": "さあ、つぎのきょくいくよ！さんでーべるで、しんごうがあおになったら。",
+      "en": "Here comes the next track! Sunday Bell, “When the Light Turns Green.”"
     },
     {
       "id": "machikado.song_intro.1.1",
       "station": "machikado",
       "kind": "song_intro",
       "when": "1",
-      "text": "いくよ！サンデー・ベルの『駅前ダッシュ』！",
-      "kana": "いくよ！サンデーベルの、えきまえダッシュ！",
-      "en": "Here we go! “Station Dash” by Sunday Bell!"
+      "text": "サンデー・ベルの『駅前ダッシュ』、続けていくよ！",
+      "kana": "さんでーべるの、えきまえだっしゅ、つづけていくよ！",
+      "en": "Keeping things going with “Station Dash” by Sunday Bell!"
     },
     {
       "id": "machikado.song_intro.2.1",
       "station": "machikado",
       "kind": "song_intro",
       "when": "2",
-      "text": "サンデー・ベル、『サイダーの泡』をどうぞ！",
-      "kana": "サンデーベル、サイダーのあわをどうぞ！",
-      "en": "Here's Sunday Bell with “Soda Bubbles”!"
+      "text": "ここで流すのは、サンデー・ベルの『サイダーの泡』だよ！",
+      "kana": "ここでながすのは、さんでーべるの、さいだーのあわだよ！",
+      "en": "Here’s Sunday Bell with “Soda Bubbles”!"
     },
     {
       "id": "machikado.song_intro.3.1",
       "station": "machikado",
       "kind": "song_intro",
       "when": "3",
-      "text": "ここで三丁目ボーイズ！『週末パレード』だよ！",
-      "kana": "ここで、さんちょうめボーイズ！しゅうまつパレードだよ！",
-      "en": "Here's Sanchome Boys with “Weekend Parade”!"
+      "text": "曲に戻ろう！三丁目ボーイズの『週末パレード』。",
+      "kana": "きょくにもどろう！さんちょうめぼーいずの、しゅうまつぱれーど。",
+      "en": "Back to the music! “Weekend Parade” by Sanchome Boys."
     },
     {
       "id": "machikado.song_intro.4.1",
       "station": "machikado",
       "kind": "song_intro",
       "when": "4",
-      "text": "続いては三丁目ボーイズの『角を曲がれば』！",
-      "kana": "つづいては、さんちょうめボーイズの、かどをまがれば！",
-      "en": "Up next, “Round the Corner” by Sanchome Boys!"
+      "text": "お次はこれ！三丁目ボーイズで『角を曲がれば』。",
+      "kana": "おつぎはこれ！さんちょうめぼーいずで、かどをまがれば。",
+      "en": "Next up! Sanchome Boys, “Round the Corner.”"
     },
     {
       "id": "machikado.song_intro.5.1",
       "station": "machikado",
       "kind": "song_intro",
       "when": "5",
-      "text": "早瀬リコで『晴れのち晴れ』。聞いてね！",
-      "kana": "はやせりこで、はれのちはれ。きいてね！",
-      "en": "Give this a listen: Riko Hayase, “Sunny Then Sunny”!"
+      "text": "早瀬リコの『晴れのち晴れ』をかけるよ！",
+      "kana": "はやせりこの、はれのちはれをかけるよ！",
+      "en": "Let’s play “Sunny Then Sunny” by Riko Hayase!"
     },
     {
       "id": "machikado.song_intro.6.1",
       "station": "machikado",
       "kind": "song_intro",
       "when": "6",
-      "text": "お届けするのは三丁目ボーイズ、『速達ハート』！",
-      "kana": "おとどけするのは、さんちょうめボーイズ、そくたつハート！",
-      "en": "Here's Sanchome Boys with “Express Heart”!"
+      "text": "まだまだ曲を届けるよ！三丁目ボーイズの『速達ハート』。",
+      "kana": "まだまだきょくをとどけるよ！さんちょうめぼーいずの、そくたつはーと。",
+      "en": "More music coming up! Sanchome Boys, “Express Heart.”"
     },
     {
       "id": "machikado.song_intro.7.1",
       "station": "machikado",
       "kind": "song_intro",
       "when": "7",
-      "text": "三丁目ボーイズの『商店街スカイ』、いってみよう！",
-      "kana": "さんちょうめボーイズの、しょうてんがいスカイ、いってみよう！",
-      "en": "Let's hear “Arcade Sky” by Sanchome Boys!"
+      "text": "続くのはこの曲、三丁目ボーイズの『商店街スカイ』！",
+      "kana": "つづくのはこのきょく、さんちょうめぼーいずの、しょうてんがいすかい！",
+      "en": "Coming up next: “Arcade Sky” by Sanchome Boys!"
     },
     {
       "id": "machikado.talk.mail.1",
       "station": "machikado",
       "kind": "talk",
       "when": "mail",
-      "title": "同じ袋がいっぱい",
+      "title": "靴下の会議",
       "names": [
-        "袋の中にも袋"
+        "右足だけ水玉"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "『袋の中にも袋』さんからのお便り！",
-          "kana": "ふくろのなかにもふくろさんからのおたより！",
-          "en": "A letter from Bag Inside a Bag!"
-        },
-        {
-          "speaker": "host",
-          "text": "買い物袋を忘れるたびに、家の袋が増えます。",
-          "kana": "かいものぶくろをわすれるたびに、いえのふくろがふえます。",
-          "en": "Every time I forget my shopping bag, I end up with another one at home."
+          "text": "右足だけ水玉さんから！左右で違う靴下を履いて出かけた日の話だよ。",
+          "kana": "みぎあしだけみずたまさんから！さゆうでちがうくつしたをはいてでかけたひのはなしだよ。",
+          "en": "Right Foot Polka Dots writes about going out in mismatched socks!"
         },
         {
           "speaker": "partner",
-          "text": "玄関に置いておけばいいんじゃないですか？",
-          "kana": "げんかんにおいておけばいいんじゃないですか？",
-          "en": "Why not keep one by the front door?"
+          "text": "忙しい朝だと、靴下をじっくり見ないで履くこともありますからね。",
+          "kana": "いそがしいあさだと、くつしたをじっくりみないではくこともありますからね。",
+          "en": "On a busy morning, you might put on socks without looking closely."
         },
         {
           "speaker": "host",
-          "text": "置いてあるんだって。玄関に袋が山積みだそうです。",
-          "kana": "おいてあるんだって。げんかんにふくろがやまづみだそうです。",
-          "en": "They do! Apparently the hallway is piled high with them."
+          "text": "それが友達に、どうして片方だけ水玉にしたのって聞かれたんだって。",
+          "kana": "それがともだちに、どうしてかたほうだけみずたまにしたのってきかれたんだって。",
+          "en": "A friend asked why only one sock had polka dots."
         },
         {
           "speaker": "partner",
-          "text": "じゃあ、出かける荷物の中に入れましょう。",
-          "kana": "じゃあ、でかけるにもつのなかにいれましょう。",
-          "en": "Then put one inside whatever bag you're taking out."
+          "text": "そこで間違えたと言えばいいのに、何か別の理由を考えたんですかね。",
+          "kana": "そこでまちがえたといえばいいのに、なにかべつのりゆうをかんがえたんですかね。",
+          "en": "Did they invent an excuse instead of admitting the mistake?"
         },
         {
           "speaker": "host",
-          "text": "なるほど。ぼくも今日、袋を忘れました！",
-          "kana": "なるほど。ぼくもきょう、ふくろをわすれました！",
-          "en": "Good idea. I forgot my bag today too!"
+          "text": "うん、今日はそういう組み合わせの日って答えたら、友達もまねしたんだって！",
+          "kana": "うん、きょうはそういうくみあわせのひってこたえたら、ともだちもまねしたんだって！",
+          "en": "Yep! They said it was the look of the day, so their friend copied it!"
         },
         {
           "speaker": "partner",
-          "text": "先輩も帰ったらやってくださいね。",
-          "kana": "せんぱいもかえったら、やってくださいね。",
-          "en": "Make sure you do that when you get home, Minato."
+          "text": "それなら次からは、どっちを選んでも正解ですね。洗濯の時も助かりそうです。",
+          "kana": "それならつぎからは、どっちをえらんでもせいかいですね。せんたくのときもたすかりそうです。",
+          "en": "Now any pair works. That should make sorting laundry easier too."
         }
       ]
     },
@@ -1283,46 +1289,46 @@
       "station": "machikado",
       "kind": "talk",
       "when": "mail",
-      "title": "時計を見比べる",
+      "title": "似顔絵の主役",
       "names": [
-        "時計のとなり"
+        "余白に落書き"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "『時計のとなり』さんから！",
-          "kana": "とけいのとなりさんから！",
-          "en": "Here's a note from Next to the Clock!"
-        },
-        {
-          "speaker": "host",
-          "text": "家の時計がそれぞれ少しずつ違って、困っています。",
-          "kana": "いえのとけいがそれぞれすこしずつちがって、こまっています。",
-          "en": "All the clocks in my house show slightly different times. It's confusing."
+          "text": "余白に落書きさんから。家族の似顔絵を描いて、みんなに見せたんだって！",
+          "kana": "よはくにらくがきさんから。かぞくのにがおえをかいて、みんなにみせたんだって！",
+          "en": "Margin Doodle drew portraits of the family and showed everyone!"
         },
         {
           "speaker": "partner",
-          "text": "時計を合わせればいいですね。",
-          "kana": "とけいをあわせればいいですね。",
-          "en": "Sounds like they should set them all to the same time."
+          "text": "似顔絵って、特徴をどこまで強調するか考えるのが難しいですよね。",
+          "kana": "にがおえって、とくちょうをどこまできょうちょうするかかんがえるのがむずかしいですよね。",
+          "en": "With portraits, it's tricky to decide how much to emphasize features."
         },
         {
           "speaker": "host",
-          "text": "ぼくなら一番早い時計に合わせるな！遅刻しなくなるし。",
-          "kana": "ぼくならいちばんはやいとけいにあわせるな！ちこくしなくなるし。",
-          "en": "I'd go with the fastest one! That way I'd never be late."
+          "text": "一緒に描いた台所の風景が、やたら上手に描けたらしいんだよね。",
+          "kana": "いっしょにかいただいどころのふうけいが、やたらじょうずにかけたらしいんだよね。",
+          "en": "Apparently the kitchen in the background turned out especially well."
         },
         {
           "speaker": "partner",
-          "text": "先輩、その時計が正しいとは限りませんよ。",
-          "kana": "せんぱい、そのとけいがただしいとはかぎりませんよ。",
-          "en": "Minato, that doesn't mean it's showing the right time."
+          "text": "背景を丁寧に描くと、そこに住んでいる感じが伝わってきそうです。",
+          "kana": "はいけいをていねいにかくと、そこにすんでいるかんじがつたわってきそうです。",
+          "en": "A detailed background can really make a place feel lived in."
         },
         {
           "speaker": "host",
-          "text": "あ、まず正しい時刻を調べないとね。",
-          "kana": "あ、まずただしいじこくをしらべないとね。",
-          "en": "Oh, right. Find the actual time first."
+          "text": "家族もすごく褒めてくれたって。特に、流しの横に描いた大根が好評だったんだ。",
+          "kana": "かぞくもすごくほめてくれたって。とくに、ながしのよこにかいただいこんがこうひょうだったんだ。",
+          "en": "The family loved it, especially the radish drawn next to the sink."
+        },
+        {
+          "speaker": "partner",
+          "text": "その大根も入れて、家族の集合写真みたいになったんですね。",
+          "kana": "そのだいこんもいれて、かぞくのしゅうごうしゃしんみたいになったんですね。",
+          "en": "So the radish made it into the family portrait too."
         }
       ]
     },
@@ -1331,46 +1337,46 @@
       "station": "machikado",
       "kind": "talk",
       "when": "mail",
-      "title": "お弁当のふた",
+      "title": "早口の練習",
       "names": [
-        "ふたの迷子"
+        "口笛予備軍"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "ラジオネーム『ふたの迷子』さんから！",
-          "kana": "ラジオネーム、ふたのまいごさんから！",
-          "en": "A message from Lost Lunch Lid!"
-        },
-        {
-          "speaker": "host",
-          "text": "弁当箱のふただけが、どうしても見つかりません。",
-          "kana": "べんとうばこのふただけが、どうしてもみつかりません。",
-          "en": "I just can't find the lid to my lunch box."
+          "text": "口笛予備軍さんから！家で早口言葉を練習してると、お便りが来たよ。",
+          "kana": "くちぶえよびぐんさんから！いえではやくちことばをれんしゅうしてると、おたよりがきたよ。",
+          "en": "Whistler in Training writes: I've been practicing tongue twisters!"
         },
         {
           "speaker": "partner",
-          "text": "よく使う場所の近くにありませんかね。",
-          "kana": "よくつかうばしょのちかくにありませんかね。",
-          "en": "Maybe it's somewhere near where they usually use it."
+          "text": "先輩も放送前にやってますね。ゆっくり始めると、意外と言いやすいですよ。",
+          "kana": "せんぱいもほうそうまえにやってますね。ゆっくりはじめると、いがいといいやすいですよ。",
+          "en": "You do that before the show too. It's easier if you start slowly."
         },
         {
           "speaker": "host",
-          "text": "お便りの続き。あ、見つかりました。皿にしてました。",
-          "kana": "おたよりのつづき。あ、みつかりました。さらにしてました。",
-          "en": "The letter continues: Oh, found it. I was using it as a plate."
+          "text": "この人、家族と交代で新しい早口言葉を考えることにしたんだって。",
+          "kana": "このひと、かぞくとこうたいであたらしいはやくちことばをかんがえることにしたんだって。",
+          "en": "Their family started taking turns inventing new tongue twisters."
         },
         {
           "speaker": "partner",
-          "text": "お便りを書いてる間に解決したんですね。",
-          "kana": "おたよりをかいてるあいだに、かいけつしたんですね。",
-          "en": "So they solved it while writing to us."
+          "text": "自分で考えると楽しそうですね。どんな言葉ができたんでしょうか。",
+          "kana": "じぶんでかんがえるとたのしそうですね。どんなことばができたんでしょうか。",
+          "en": "Making your own sounds fun. What did they come up with?"
         },
         {
           "speaker": "host",
-          "text": "解決報告まで届くなんて、早いなあ！",
-          "kana": "かいけつほうこくまでとどくなんて、はやいなあ！",
-          "en": "A problem and its solution in the same letter! That was quick!"
+          "text": "いつものじゃなくて、ふかふかふとんが吹っ飛んだ、だって。おお、言えた！",
+          "kana": "いつものじゃなくて、ふかふかふとんがふっとんだ、だって。おお、いえた！",
+          "en": "Try this: A fluffy futon flew far away. Hey, I managed it!"
+        },
+        {
+          "speaker": "partner",
+          "text": "先輩、今のはゆっくりでしたね。でも放送では、それくらいが聞きやすいです。",
+          "kana": "せんぱい、いまのはゆっくりでしたね。でもほうそうでは、それくらいがききやすいです。",
+          "en": "That was slow, Minato. But on air, that speed is nice and clear."
         }
       ]
     },
@@ -1379,49 +1385,46 @@
       "station": "machikado",
       "kind": "talk",
       "when": "town",
-      "fit": {
-        "season": [
-          "green"
-        ]
-      },
-      "title": "駅前の花壇",
-      "names": [],
+      "title": "折り紙の広場",
+      "names": [
+        "折り紙のネムさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "駅前で花壇の手入れをする人たちに会ったよ。",
-          "kana": "えきまえで、かだんのていれをするひとたちにあったよ。",
-          "en": "I met some people tending the flower beds by the station."
+          "text": "駅前で折り紙のネムさんが、子供たちに紙の動物を教えてたんだって！",
+          "kana": "えきまえでおりがみのネムさんが、こどもたちにかみのどうぶつをおしえてたんだって！",
+          "en": "Nemu the origami artist taught kids to fold paper animals by the station!"
         },
         {
           "speaker": "partner",
-          "text": "ああ、土を入れ替えていましたね。",
-          "kana": "ああ、つちをいれかえていましたね。",
-          "en": "Oh, yes. They were replacing the soil."
+          "text": "細かい折り方も、実際に手元を見せてもらうと分かりやすいですよね。",
+          "kana": "こまかいおりかたも、じっさいにてもとをみせてもらうとわかりやすいですよね。",
+          "en": "Intricate folds are easier to follow when someone shows you in person."
         },
         {
           "speaker": "host",
-          "text": "ぼくも手伝ったんだ。土が入った袋を運んだよ！",
-          "kana": "ぼくもてつだったんだ。つちがはいったふくろをはこんだよ！",
-          "en": "I helped out too! Carried some bags of soil."
+          "text": "ぼくも折ってみたよ。途中でどう折るのか分からなくなったんだけどね。",
+          "kana": "ぼくもおってみたよ。とちゅうでどうおるのかわからなくなったんだけどね。",
+          "en": "I tried too, but halfway through I lost track of the instructions."
         },
         {
           "speaker": "partner",
-          "text": "それで靴に土がついていたんですね。",
-          "kana": "それでくつにつちがついていたんですね。",
-          "en": "So that's why your shoes were covered in dirt."
+          "text": "ああ、机に置いてあるそれですね。耳みたいなところが立ってますけど。",
+          "kana": "ああ、つくえにおいてあるそれですね。みみみたいなところがたってますけど。",
+          "en": "Ah, that thing on the desk. It seems to have ears sticking up."
         },
         {
           "speaker": "host",
-          "text": "あれ？スタジオまで運んじゃった？",
-          "kana": "あれ？スタジオまではこんじゃった？",
-          "en": "Wait, did I carry some of it all the way into the studio?"
+          "text": "ネムさんが、新しい動物が生まれたねって言ってくれたんだよ！",
+          "kana": "ネムさんが、あたらしいどうぶつがうまれたねっていってくれたんだよ！",
+          "en": "Nemu told me I'd just invented a new animal!"
         },
         {
           "speaker": "partner",
-          "text": "ほうき、持ってきますね。",
-          "kana": "ほうき、もってきますね。",
-          "en": "I'll get the broom."
+          "text": "いい先生ですね。では、その動物の名前も先輩が考えておいてくださいね。",
+          "kana": "いいせんせいですね。では、そのどうぶつのなまえもせんぱいがかんがえておいてくださいね。",
+          "en": "What a good teacher. Now you get to name the animal too."
         }
       ]
     },
@@ -1430,44 +1433,46 @@
       "station": "machikado",
       "kind": "talk",
       "when": "town",
-      "title": "商店街の時計",
-      "names": [],
+      "title": "持ち寄りの椅子",
+      "names": [
+        "木工のカナエさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "商店街の古い時計、修理したそうだよ！",
-          "kana": "しょうてんがいのふるいとけい、しゅうりしたそうだよ！",
-          "en": "They've fixed the old clock on the shopping street!"
+          "text": "商店街で木工のカナエさんが、持ち寄った椅子の修理を手伝ったんだって。",
+          "kana": "しょうてんがいでもっこうのカナエさんが、もちよったいすのしゅうりをてつだったんだって。",
+          "en": "Kanae the woodworker helped fix chairs brought in by local shopkeepers."
         },
         {
           "speaker": "partner",
-          "text": "長いこと針が止まっていましたね。",
-          "kana": "ながいこと、はりがとまっていましたね。",
-          "en": "Its hands hadn't moved for a long time."
+          "text": "長く使っている椅子だと、ちょっとしたがたつきが気になることもありますね。",
+          "kana": "ながくつかっているいすだと、ちょっとしたがたつきがきになることもありますね。",
+          "en": "Well-used chairs can develop little wobbles over time."
         },
         {
           "speaker": "host",
-          "text": "通る人が、今でも止まった時計を見る癖があったんだって。",
-          "kana": "とおるひとが、いまでもとまったとけいをみるくせがあったんだって。",
-          "en": "People had gotten into the habit of looking at it even when it was broken."
+          "text": "修理を待つ間に、みんなで通りに椅子を並べて話してたらしいんだよ。",
+          "kana": "しゅうりをまつあいだに、みんなでとおりにいすをならべてはなしてたらしいんだよ。",
+          "en": "While waiting, everyone lined up their chairs and chatted."
         },
         {
           "speaker": "partner",
-          "text": "これからは本当に時間が分かりますね。",
-          "kana": "これからは、ほんとうにじかんがわかりますね。",
-          "en": "Now it'll actually tell them the time."
+          "text": "順番を待つ場所が、そのまま小さな集会所になったようなものですね。",
+          "kana": "じゅんばんをまつばしょが、そのままちいさなしゅうかいじょになったようなものですね。",
+          "en": "So the waiting area turned into a little gathering place."
         },
         {
           "speaker": "host",
-          "text": "ぼくも見てきたよ。つい自分の時計と比べちゃった。",
-          "kana": "ぼくもみてきたよ。ついじぶんのとけいとくらべちゃった。",
-          "en": "I went to see it. I couldn't help checking it against my own watch."
+          "text": "そう！全部直った後も帰らなくて、今度はお茶を持ってきた人までいたって。",
+          "kana": "そう！ぜんぶなおったあともかえらなくて、こんどはおちゃをもってきたひとまでいたって。",
+          "en": "Right! Even after the repairs, people stayed, and someone brought tea."
         },
         {
           "speaker": "partner",
-          "text": "しばらくは信用を取り戻す期間ですね。",
-          "kana": "しばらくは、しんようをとりもどすきかんですね。",
-          "en": "It'll take a while to earn everyone's trust again."
+          "text": "椅子を直す会だったはずが、座って話す会になっていたわけですね。",
+          "kana": "いすをなおすかいだったはずが、すわってはなすかいになっていたわけですね。",
+          "en": "A chair repair session turned into a sit-down chat."
         }
       ]
     },
@@ -1476,90 +1481,99 @@
       "station": "machikado",
       "kind": "talk",
       "when": "town",
-      "title": "倉庫の絵",
-      "names": [],
+      "title": "雪の迷路",
+      "names": [
+        "広場のユノさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "港の倉庫に、昔は大きな魚の絵があったらしいよ。",
-          "kana": "みなとのそうこに、むかしはおおきなさかなのえがあったらしいよ。",
-          "en": "Apparently there used to be a huge painting of a fish on a harbor warehouse."
+          "text": "広場のユノさんが、雪を集めて小さな迷路を作ったことがあるんだって！",
+          "kana": "ひろばのユノさんが、ゆきをあつめてちいさなめいろをつくったことがあるんだって！",
+          "en": "Yuno once made a little snow maze in the town square!"
         },
         {
           "speaker": "partner",
-          "text": "倉庫を見分ける目印だったそうですね。",
-          "kana": "そうこをみわけるめじるしだったそうですね。",
-          "en": "I hear it helped people tell the warehouses apart."
+          "text": "背の低い雪の壁なら、外から見守る大人にも中の様子が分かりますね。",
+          "kana": "せのひくいゆきのかべなら、そとからみまもるおとなにもなかのようすがわかりますね。",
+          "en": "With low snow walls, adults could keep an eye on the kids inside."
         },
         {
           "speaker": "host",
-          "text": "魚がでっかくて、建物より目立ったんだって！",
-          "kana": "さかながでっかくて、たてものよりめだったんだって！",
-          "en": "It was so big, people noticed the fish before the building!"
+          "text": "子供たちが遊んでたら、途中から自分たちで道を増やし始めたみたい。",
+          "kana": "こどもたちがあそんでたら、とちゅうからじぶんたちでみちをふやしはじめたみたい。",
+          "en": "The kids started adding their own paths as they played."
         },
         {
           "speaker": "partner",
-          "text": "島の古い写真にも写っているそうですよ。",
-          "kana": "しまのふるいしゃしんにもうつっているそうですよ。",
-          "en": "Apparently it's in some old photos of the island too."
+          "text": "迷路を歩くだけじゃなくて、作る方も面白くなってきたんでしょうね。",
+          "kana": "めいろをあるくだけじゃなくて、つくるほうもおもしろくなってきたんでしょうね。",
+          "en": "Making the maze must have become as interesting as exploring it."
         },
         {
           "speaker": "host",
-          "text": "あったら見たいな。絵の魚って何だったのかな。",
-          "kana": "あったらみたいな。えのさかなって、なんだったのかな。",
-          "en": "I'd love to see it. Wonder what kind of fish it was."
+          "text": "最後には全部の行き止まりがなくなって、どこからでも出られたんだって！",
+          "kana": "さいごにはぜんぶのいきどまりがなくなって、どこからでもでられたんだって！",
+          "en": "By the end, there were no dead ends. Every path led out!"
         },
         {
           "speaker": "partner",
-          "text": "写真を見た人も、そこは意見が割れるそうです。",
-          "kana": "しゃしんをみたひとも、そこはいけんがわれるそうです。",
-          "en": "Even the people who've seen the photo can't agree on that."
+          "text": "迷路としては簡単になりましたけど、町の道を作ったみたいでいいですね。",
+          "kana": "めいろとしてはかんたんになりましたけど、まちのみちをつくったみたいでいいですね。",
+          "en": "An easy maze, but it's rather like building your own town."
         }
-      ]
+      ],
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      }
     },
     {
       "id": "machikado.talk.song.1",
       "station": "machikado",
       "kind": "talk",
       "when": "song",
-      "title": "泡の正体",
-      "names": [],
+      "title": "踊る振り付け",
+      "names": [
+        "振り付けのラノさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "サンデー・ベルの『サイダーの泡』、制作の裏話！",
-          "kana": "サンデーベルの、サイダーのあわ、せいさくのうらばなし！",
-          "en": "A behind-the-scenes story about Sunday Bell's “Soda Bubbles”!"
-        },
-        {
-          "speaker": "host",
-          "text": "泡の音を録ろうとして、飲み物を用意したんだって。",
-          "kana": "あわのおとをとろうとして、のみものをよういしたんだって。",
-          "en": "They brought some soda to record the sound of bubbles."
+          "text": "三丁目ボーイズの『週末パレード』には、振り付けのラノさんが踊りを作ったんだ。",
+          "kana": "さんちょうめぼーいずの、しゅうまつぱれーどには、ふりつけのラノさんがおどりをつくったんだ。",
+          "en": "Choreographer Rano made a dance for Sanchome Boys' Weekend Parade."
         },
         {
           "speaker": "partner",
-          "text": "マイクを近づけたんでしょうか。",
-          "kana": "マイクをちかづけたんでしょうか。",
-          "en": "Did they hold the mic close to it?"
+          "text": "大人数で踊る時には、覚えやすい動きにするのも大切なんでしょうね。",
+          "kana": "おおにんずうでおどるときには、おぼえやすいうごきにするのもたいせつなんでしょうね。",
+          "en": "For a group dance, it's important to keep the moves easy to learn."
         },
         {
           "speaker": "host",
-          "text": "録音を始める前に、みんなで飲んじゃったらしい！",
-          "kana": "ろくおんをはじめるまえに、みんなでのんじゃったらしい！",
-          "en": "Apparently they drank it all before recording started!"
+          "text": "うん！ぼくもやってみたよ。まず右手を上げて、それから左手を上げる。",
+          "kana": "うん！ぼくもやってみたよ。まずみぎてをあげて、それからひだりてをあげる。",
+          "en": "Yep! I tried it. First raise your right hand, then your left."
         },
         {
           "speaker": "partner",
-          "text": "音はどうしたんですか？",
-          "kana": "おとはどうしたんですか？",
-          "en": "What did they do about the sound?"
+          "text": "先輩、両手が上がったままですけど、次はどうするんですか？",
+          "kana": "せんぱい、りょうてがあがったままですけど、つぎはどうするんですか？",
+          "en": "Minato, both your hands are still up. What's next?"
         },
         {
           "speaker": "host",
-          "text": "別の音で作ったんだって。泡の録音は次回に持ち越し！",
-          "kana": "べつのおとでつくったんだって。あわのろくおんは、じかいにもちこし！",
-          "en": "They made it another way. The bubbles would have to wait until next time!"
+          "text": "あ、右手を下げるところを忘れてた！これじゃ次の動きに入れないね。",
+          "kana": "あ、みぎてをさげるところをわすれてた！これじゃつぎのうごきにはいれないね。",
+          "en": "Oh, I forgot to lower my right hand! No wonder I got stuck."
+        },
+        {
+          "speaker": "partner",
+          "text": "上げる動きだけじゃなくて、下げる動きも覚えておかないといけませんね。",
+          "kana": "あげるうごきだけじゃなくて、さげるうごきもおぼえておかないといけませんね。",
+          "en": "Remembering when to lower your arms matters just as much."
         }
       ]
     },
@@ -1568,44 +1582,46 @@
       "station": "machikado",
       "kind": "talk",
       "when": "song",
-      "title": "曲名会議",
-      "names": [],
+      "title": "題字のこだわり",
+      "names": [
+        "文字描きのトキワさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "三丁目ボーイズの『角を曲がれば』ってあるでしょ？",
-          "kana": "さんちょうめボーイズの、かどをまがればってあるでしょ？",
-          "en": "You know “Round the Corner” by Sanchome Boys?"
+          "text": "早瀬リコの『晴れのち晴れ』、題字を描いたのは文字描きのトキワさんなんだよ。",
+          "kana": "はやせりこの、はれのちはれ、だいじをかいたのはもじかきのトキワさんなんだよ。",
+          "en": "Tokiwa the letter artist designed the title for Riko Hayase's Sunny Then Sunny."
         },
         {
           "speaker": "partner",
-          "text": "はい。曲名を決めるのに時間がかかったそうですね。",
-          "kana": "はい。きょくめいをきめるのに、じかんがかかったそうですね。",
-          "en": "Yes. Apparently it took them a while to settle on a title."
+          "text": "同じ晴れという字が並びますけど、見比べると少し形が違うんですよね。",
+          "kana": "おなじはれというじがならびますけど、みくらべるとすこしかたちがちがうんですよね。",
+          "en": "The two characters for sunny look slightly different from each other."
         },
         {
           "speaker": "host",
-          "text": "散歩しながら考えて、同じ角を何度も曲がったんだって。",
-          "kana": "さんぽしながらかんがえて、おなじかどをなんどもまがったんだって。",
-          "en": "They went for a walk to think, turning the same corner over and over."
+          "text": "そうそう！後ろの晴れの字は、前の字より大きく元気に描いたんだって。",
+          "kana": "そうそう！うしろのはれのじは、まえのじよりおおきくげんきにかいたんだって。",
+          "en": "Right! The second sunny was drawn bigger and bolder than the first."
         },
         {
           "speaker": "partner",
-          "text": "その間に思いついたんですか。",
-          "kana": "そのあいだにおもいついたんですか。",
-          "en": "Is that when they came up with it?"
+          "text": "題字だけでも、曲が進んでいく感じを表せるんですね。面白い工夫です。",
+          "kana": "だいじだけでも、きょくがすすんでいくかんじをあらわせるんですね。おもしろいくふうです。",
+          "en": "Even lettering can suggest how a song develops. That's clever."
         },
         {
           "speaker": "host",
-          "text": "そう！散歩を終えたら、曲名も決まってたらしい。",
-          "kana": "そう！さんぽをおえたら、きょくめいもきまってたらしい。",
-          "en": "Yep! By the end of the walk, they had their title."
+          "text": "ぼくも放送用のメモでやってみたら、最後の文字が紙からはみ出しちゃった。",
+          "kana": "ぼくもほうそうようのメモでやってみたら、さいごのもじがかみからはみだしちゃった。",
+          "en": "I tried it in my show notes, but the last letter ran off the page."
         },
         {
           "speaker": "partner",
-          "text": "今度は違う道を歩けば、また曲ができるかもしれませんね。",
-          "kana": "こんどはちがうみちをあるけば、またきょくができるかもしれませんね。",
-          "en": "Maybe a different route will give them another song."
+          "text": "放送のメモは読みやすさ優先でお願いします。隣のページに続けないでくださいね。",
+          "kana": "ほうそうのメモはよみやすさゆうせんでおねがいします。となりのページにつづけないでくださいね。",
+          "en": "Keep your show notes readable, please. No spilling onto the next page."
         }
       ]
     },
@@ -1614,44 +1630,46 @@
       "station": "machikado",
       "kind": "talk",
       "when": "delivery",
-      "title": "玄関の置き場所",
-      "names": [],
+      "title": "運ばれた風船",
+      "names": [
+        "風船屋のポロさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "置き配の指定が、玄関の横の箱だったんだって。",
-          "kana": "おきはいのしていが、げんかんのよこのはこだったんだって。",
-          "en": "A delivery note said to leave a package in the box by the front door."
+          "text": "風船屋のポロさんから聞いた話！店から広場まで、風船を届けることになったんだ。",
+          "kana": "ふうせんやのポロさんからきいたはなし！みせからひろばまで、ふうせんをとどけることになったんだ。",
+          "en": "Poro the balloon seller once had balloons delivered to the town square!"
         },
         {
           "speaker": "partner",
-          "text": "よくある指定ですね。",
-          "kana": "よくあるしていですね。",
-          "en": "That's a common instruction."
+          "text": "膨らんだ風船はかさばりますし、尖った物に当たらないように運ばないとですね。",
+          "kana": "ふくらんだふうせんはかさばりますし、とがったものにあたらないようにはこばないとですね。",
+          "en": "Inflated balloons take up space and need to stay clear of sharp objects."
         },
         {
           "speaker": "host",
-          "text": "でも箱が並んでて、全部同じ色だったそうだよ！",
-          "kana": "でもはこがならんでて、ぜんぶおなじいろだったそうだよ！",
-          "en": "But there was a row of boxes, all the same color!"
+          "text": "それで配達員が箱に入った風船を運んで、広場で膨らませることにしたんだよ。",
+          "kana": "それではいたついんがはこにはいったふうせんをはこんで、ひろばでふくらませることにしたんだよ。",
+          "en": "So the courier took a box of flat balloons to inflate at the square."
         },
         {
           "speaker": "partner",
-          "text": "届け先に確認しないと分からないですね。",
-          "kana": "とどけさきにかくにんしないと、わからないですね。",
-          "en": "They'd have to ask the recipient which one to use."
+          "text": "それなら運ぶ時の場所は取らないですね。膨らませる道具も必要ですけど。",
+          "kana": "それならはこぶときのばしょはとらないですね。ふくらませるどうぐもひつようですけど。",
+          "en": "That saves space in transit, though they'll need a pump."
         },
         {
           "speaker": "host",
-          "text": "聞いたら、ちゃんと箱に小さく番号が書いてあったって。",
-          "kana": "きいたら、ちゃんとはこにちいさくばんごうがかいてあったって。",
-          "en": "They asked, and it turned out each box had a tiny number on it."
+          "text": "ちゃんとポンプも持っていったって。配達の後は、風船を結ぶ係になったみたい！",
+          "kana": "ちゃんとポンプももっていったって。はいたつのあとは、ふうせんをむすぶかかりになったみたい！",
+          "en": "They brought a pump! After delivery, the courier helped tie balloons."
         },
         {
           "speaker": "partner",
-          "text": "もう少し大きく書いてもらえると助かりますね。",
-          "kana": "もうすこしおおきくかいてもらえると、たすかりますね。",
-          "en": "A slightly bigger number would certainly help."
+          "text": "荷物を運ぶところから始まって、広場の飾り付けまで手伝ったんですね。",
+          "kana": "にもつをはこぶところからはじまって、ひろばのかざりつけまでてつだったんですね。",
+          "en": "They started out delivering and ended up helping decorate the square."
         }
       ]
     },
@@ -1660,44 +1678,46 @@
       "station": "machikado",
       "kind": "talk",
       "when": "delivery",
-      "title": "坂を見ただけ",
-      "names": [],
+      "title": "届いたのは部品",
+      "names": [
+        "模型屋のノコさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "前に配達の手伝いをして、すごい坂に出会ったよ。",
-          "kana": "まえにはいたつのてつだいをして、すごいさかにであったよ。",
-          "en": "I once helped with a delivery and came across an incredible hill."
+          "text": "模型屋のノコさんのところへ、大きな模型を作る部品が届いたんだって。",
+          "kana": "もけいやのノコさんのところへ、おおきなもけいをつくるぶひんがとどいたんだって。",
+          "en": "Noko the model maker received parts for a large model."
         },
         {
           "speaker": "partner",
-          "text": "上りきれたんですか？",
-          "kana": "のぼりきれたんですか？",
-          "en": "Did you make it to the top?"
+          "text": "部品に分かれていると、完成した模型よりずっと運びやすそうですね。",
+          "kana": "ぶひんにわかれていると、かんせいしたもけいよりずっとはこびやすそうですね。",
+          "en": "Parts must be much easier to carry than a fully assembled model."
         },
         {
           "speaker": "host",
-          "text": "坂の下で地図を確認したら、届け先は手前だったんだ！",
-          "kana": "さかのしたでちずをかくにんしたら、とどけさきはてまえだったんだ！",
-          "en": "I checked the map at the bottom. The address was before the hill!"
+          "text": "配達員が、前にもここに同じ箱を届けたよって話したら、見せてくれたんだ。",
+          "kana": "はいたついんが、まえにもここにおなじはこをとどけたよってはなしたら、みせてくれたんだ。",
+          "en": "The courier mentioned an earlier delivery, so Noko showed them the model."
         },
         {
           "speaker": "partner",
-          "text": "よかったですね。無駄に上らずに済んで。",
-          "kana": "よかったですね。むだにのぼらずにすんで。",
-          "en": "Good thing you didn't climb it for no reason."
+          "text": "ああ、前に届けた部品がどこに使われたか、実際に見られたんですね。",
+          "kana": "ああ、まえにとどけたぶひんがどこにつかわれたか、じっさいにみられたんですね。",
+          "en": "So they could see exactly where the earlier parts had been used."
         },
         {
           "speaker": "host",
-          "text": "でも坂を見た時点で、もう足が疲れた気がしてね。",
-          "kana": "でもさかをみたじてんで、もうあしがつかれたきがしてね。",
-          "en": "But just looking at it made my legs feel tired."
+          "text": "そう！島の町の模型で、自転車を置く場所までちゃんと作ってあったって。",
+          "kana": "そう！しまのまちのもけいで、じてんしゃをおくばしょまでちゃんとつくってあったって。",
+          "en": "Yep! It was a model of the island town, complete with bicycle parking."
         },
         {
           "speaker": "partner",
-          "text": "実際には、まだ上ってないですからね。",
-          "kana": "じっさいには、まだのぼってないですからね。",
-          "en": "Remember, you hadn't actually climbed anything yet."
+          "text": "今度届ける時には、小さな配達員の模型も置いてあるかもしれませんね。",
+          "kana": "こんどとどけるときには、ちいさなはいたついんのもけいもおいてあるかもしれませんね。",
+          "en": "Next time, there might even be a miniature courier in the model."
         }
       ]
     },
@@ -1705,476 +1725,475 @@
       "id": "yofuke.ident.1",
       "station": "yofuke",
       "kind": "ident",
-      "text": "……よふけです。お相手は、ヨル。",
-      "kana": "……よふけです。おあいては、ヨル。",
-      "en": "…This is Yofuke, with Yoru."
+      "text": "お聞きの局は、よふけです。お相手はヨル。",
+      "kana": "おききのきょくは、よふけです。おあいてはヨル。",
+      "en": "This is Yofuke, with Yoru."
     },
     {
       "id": "yofuke.ident.2",
       "station": "yofuke",
       "kind": "ident",
-      "text": "よふけをお聞きいただいています。ヨルです。",
-      "kana": "よふけをおききいただいています。ヨルです。",
-      "en": "You're listening to Yofuke. I'm Yoru."
+      "text": "……ヨルです。局は、よふけ。",
+      "kana": "……ヨルです。きょくは、よふけ。",
+      "en": "…Yoru here. The station is Yofuke."
     },
     {
       "id": "yofuke.ident.3",
       "station": "yofuke",
       "kind": "ident",
-      "text": "ヨルです。……よふけにお付き合いいただき、どうも。",
-      "kana": "ヨルです。……よふけにおつきあいいただき、どうも。",
-      "en": "I'm Yoru. …Thanks for keeping Yofuke company."
+      "text": "よふけ。曲の間は、ヨルがお相手します。",
+      "kana": "よふけ。きょくのあいだは、ヨルがおあいてします。",
+      "en": "Yofuke. I'm Yoru, keeping you company between songs."
     },
     {
       "id": "yofuke.time.morning.1",
       "station": "yofuke",
       "kind": "time",
       "when": "morning",
-      "text": "おはようございます。港にも朝が来ました。",
-      "kana": "おはようございます。みなとにも、あさがきました。",
-      "en": "Good morning. Morning has reached the harbor, too."
+      "text": "おはようございます。道の明かりも消えていく頃です。",
+      "kana": "おはようございます。みちのあかりもきえていくころです。",
+      "en": "Good morning. The streetlights will be going out around now."
     },
     {
       "id": "yofuke.time.morning.2",
       "station": "yofuke",
       "kind": "time",
       "when": "morning",
-      "text": "……朝ですね。駅前も動き出す頃です。",
-      "kana": "……あさですね。えきまえもうごきだすころです。",
-      "en": "…It's morning. The station area will be stirring soon."
+      "text": "朝です。夜通し走っていた方も、おつかれさま。",
+      "kana": "あさです。よどおしはしっていたかたも、おつかれさま。",
+      "en": "Morning. To everyone who's been on the road all night, rest well."
     },
     {
       "id": "yofuke.time.noon.1",
       "station": "yofuke",
       "kind": "time",
       "when": "noon",
-      "text": "こんにちは。昼の島を走る方、おつかれさまです。",
-      "kana": "こんにちは。ひるのしまをはしるかた、おつかれさまです。",
-      "en": "Hello. A quiet greeting to everyone out on the island's roads today."
+      "text": "こんにちは。昼の路地には、建物の影が伸びています。",
+      "kana": "こんにちは。ひるのろじには、たてもののかげがのびています。",
+      "en": "Hello. Buildings cast shadows across the daytime alleys."
     },
     {
       "id": "yofuke.time.noon.2",
       "station": "yofuke",
       "kind": "time",
       "when": "noon",
-      "text": "昼ですね。商店街を抜ける時は、人に気をつけて。",
-      "kana": "ひるですね。しょうてんがいをぬけるときは、ひとにきをつけて。",
-      "en": "It's midday. Watch for people along the shopping street."
+      "text": "お昼です。道端で休むなら、安全な場所を選んで。",
+      "kana": "おひるです。みちばたでやすむなら、あんぜんなばしょをえらんで。",
+      "en": "It's midday. If you stop to rest, choose somewhere safe."
     },
     {
       "id": "yofuke.time.evening.1",
       "station": "yofuke",
       "kind": "time",
       "when": "evening",
-      "text": "夕方です。帰り道の方も、おつかれさま。",
-      "kana": "ゆうがたです。かえりみちのかたも、おつかれさま。",
-      "en": "It's evening. To those heading home, well done today."
+      "text": "夕方です。道の明かりが、そろそろ必要になる頃。",
+      "kana": "ゆうがたです。みちのあかりが、そろそろひつようになるころ。",
+      "en": "Evening. Soon we'll be needing lights on the road."
     },
     {
       "id": "yofuke.time.evening.2",
       "station": "yofuke",
       "kind": "time",
       "when": "evening",
-      "text": "……暮れていく時間です。港の仕事もそろそろ交代でしょうか。",
-      "kana": "……くれていくじかんです。みなとのしごとも、そろそろこうたいでしょうか。",
-      "en": "…Dusk. Perhaps it's nearly shift change at the harbor."
+      "text": "日が暮れる頃です。暗くなる前に、ライトの確認を。",
+      "kana": "ひがくれるころです。くらくなるまえに、ライトのかくにんを。",
+      "en": "Dusk is coming. Check your lights before it gets dark."
     },
     {
       "id": "yofuke.time.night.1",
       "station": "yofuke",
       "kind": "time",
       "when": "night",
-      "text": "こんばんは。街灯の少ない道では、ゆっくりと。",
-      "kana": "こんばんは。がいとうのすくないみちでは、ゆっくりと。",
-      "en": "Good evening. Take it slow on poorly lit roads."
+      "text": "……こんばんは。住宅街の窓の明かりが目立つ時間です。",
+      "kana": "……こんばんは。じゅうたくがいのまどのあかりがめだつじかんです。",
+      "en": "…Good evening. Lights in residential windows stand out now."
     },
     {
       "id": "yofuke.time.night.2",
       "station": "yofuke",
       "kind": "time",
       "when": "night",
-      "text": "夜ですね。帰宅する人も、これから働く人も、おつかれさま。",
-      "kana": "よるですね。きたくするひとも、これからはたらくひとも、おつかれさま。",
-      "en": "It's night. Take care, whether you're heading home or starting work."
+      "text": "夜です。暗い道では、見える範囲でゆっくり。",
+      "kana": "よるです。くらいみちでは、みえるはんいでゆっくり。",
+      "en": "It's night. On dark roads, keep your speed within what you can see."
     },
     {
       "id": "yofuke.time.late.1",
       "station": "yofuke",
       "kind": "time",
       "when": "late",
-      "text": "……深夜です。港の仕事はまだ続いているかもしれません。",
-      "kana": "……しんやです。みなとのしごとは、まだつづいているかもしれません。",
-      "en": "…Late at night. Work may still be going on at the harbor."
+      "text": "深夜です。交差点も、人通りが少なくなる頃。",
+      "kana": "しんやです。こうさてんも、ひとどおりがすくなくなるころ。",
+      "en": "Late night. Even the intersections are growing quieter."
     },
     {
       "id": "yofuke.time.late.2",
       "station": "yofuke",
       "kind": "time",
       "when": "late",
-      "text": "夜が更けました。人通りの少ない時間ですね。",
-      "kana": "よがふけました。ひとどおりのすくないじかんですね。",
-      "en": "It's late. A time when fewer people are out on the streets."
+      "text": "夜更けですね。休める場所があれば、ひと息ついてください。",
+      "kana": "よふけですね。やすめるばしょがあれば、ひといきついてください。",
+      "en": "It's late. If there's somewhere safe to rest, take a moment."
     },
     {
       "id": "yofuke.weather_now.clear.1",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "clear",
-      "text": "空は晴れています。まぶしさには、気をつけて。",
-      "kana": "そらははれています。まぶしさには、きをつけて。",
-      "en": "Clear skies. …Mind the glare."
+      "text": "晴れています。遠くの建物の輪郭まで見えそうです。",
+      "kana": "はれています。とおくのたてもののりんかくまでみえそうです。",
+      "en": "Clear skies. Even distant buildings may have sharp outlines."
     },
     {
       "id": "yofuke.weather_now.clear.2",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "clear",
-      "text": "晴れですね。走り続けたら、どこかで休憩を。",
-      "kana": "はれですね。はしりつづけたら、どこかできゅうけいを。",
-      "en": "It's clear out. If you've been riding a while, find a place to rest."
+      "text": "空は晴れ。建物の間からも、空がよく見えそうです。",
+      "kana": "そらははれ。たてもののあいだからも、そらがよくみえそうです。",
+      "en": "Clear skies. You may get a good view between the buildings."
     },
     {
       "id": "yofuke.weather_now.cloudy.1",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "cloudy",
-      "text": "……曇りです。見えにくければ、速度を落として。",
-      "kana": "……くもりです。みえにくければ、そくどをおとして。",
-      "en": "…Cloudy skies. Slow down if visibility is poor."
+      "text": "曇りです。通りの色も、少し淡く見えそうです。",
+      "kana": "くもりです。とおりのいろも、すこしあわくみえそうです。",
+      "en": "It's overcast. The street may look a little muted."
     },
     {
       "id": "yofuke.weather_now.cloudy.2",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "cloudy",
-      "text": "雲が広がっていますね。暗い道ではライトを。",
-      "kana": "くもがひろがっていますね。くらいみちでは、ライトを。",
-      "en": "Clouds overhead. Use your lights on dark roads."
+      "text": "雲が広がっています。暗い道に入る時は、ゆっくり。",
+      "kana": "くもがひろがっています。くらいみちにはいるときは、ゆっくり。",
+      "en": "Clouds overhead. Slow down when entering darker roads."
     },
     {
       "id": "yofuke.weather_now.fog.1",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "fog",
-      "text": "霧です。ライトをつけて、ゆっくりと。",
-      "kana": "きりです。ライトをつけて、ゆっくりと。",
-      "en": "Fog. Lights on, and take it slowly."
+      "text": "霧です。遠くの信号の色も、にじんで見えることがあります。",
+      "kana": "きりです。とおくのしんごうのいろも、にじんでみえることがあります。",
+      "en": "Fog. Distant traffic lights can appear blurred."
     },
     {
       "id": "yofuke.weather_now.fog.2",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "fog",
-      "text": "視界が白くかすんでいます。前との間隔を空けて。",
-      "kana": "しかいがしろくかすんでいます。まえとのかんかくをあけて。",
-      "en": "Visibility is hazy. Leave plenty of room ahead."
+      "text": "見通しが悪い霧です。前の車との間隔を広めに。",
+      "kana": "みとおしがわるいきりです。まえのくるまとのかんかくをひろめに。",
+      "en": "Visibility is poor in the fog. Leave extra room ahead."
     },
     {
       "id": "yofuke.weather_now.rain.1",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "rain",
-      "text": "……雨ですね。ぬれた道は、慎重に。",
-      "kana": "……あめですね。ぬれたみちは、しんちょうに。",
-      "en": "…Rain. Take care on wet roads."
+      "text": "雨です。路面に映る信号の色が、揺れて見えます。",
+      "kana": "あめです。ろめんにうつるしんごうのいろが、ゆれてみえます。",
+      "en": "Rain. The reflections of traffic lights ripple on the road."
     },
     {
       "id": "yofuke.weather_now.rain.2",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "rain",
-      "text": "雨が降っています。ブレーキは、早めに。",
-      "kana": "あめがふっています。ブレーキは、はやめに。",
-      "en": "It’s raining. Give yourself extra time to brake."
+      "text": "雨の中です。白線の上で急な操作は避けて。",
+      "kana": "あめのなかです。はくせんのうえできゅうなそうさはさけて。",
+      "en": "It's raining. Avoid abrupt maneuvers on painted road markings."
     },
     {
       "id": "yofuke.weather_now.snow.1",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "snow",
-      "text": "雪です。滑りやすいところでは、無理をせず。",
-      "kana": "ゆきです。すべりやすいところでは、むりをせず。",
-      "en": "Snow. Don't push it on slippery surfaces."
+      "text": "……雪です。道の端から白くなっていく頃でしょう。",
+      "kana": "……ゆきです。みちのはしからしろくなっていくころでしょう。",
+      "en": "…Snow. The edges of the road may be turning white."
     },
     {
       "id": "yofuke.weather_now.snow.2",
       "station": "yofuke",
       "kind": "weather_now",
       "when": "snow",
-      "text": "降っていますね、雪。曲がる時はゆっくりと。",
-      "kana": "ふっていますね、ゆき。まがるときは、ゆっくりと。",
-      "en": "Snow is falling. Take your turns slowly."
+      "text": "雪が降っています。踏み固められた雪にも気をつけて。",
+      "kana": "ゆきがふっています。ふみかためられたゆきにもきをつけて。",
+      "en": "Snow is falling. Watch out for packed snow as well."
     },
     {
       "id": "yofuke.weather_change.clear.1",
       "station": "yofuke",
       "kind": "weather_change",
       "when": "clear",
-      "text": "このあと晴れそうです。まぶしくなる場所には、ご注意を。",
-      "kana": "このあと、はれそうです。まぶしくなるばしょには、ごちゅういを。",
-      "en": "Looks like it'll clear up. Be mindful of glare."
+      "text": "このあと晴れそうです。遠くの道も見渡せるようになるでしょう。",
+      "kana": "このあとはれそうです。とおくのみちもみわたせるようになるでしょう。",
+      "en": "Skies should clear. Distant roads may come into view."
     },
     {
       "id": "yofuke.weather_change.cloudy.1",
       "station": "yofuke",
       "kind": "weather_change",
       "when": "cloudy",
-      "text": "雲が広がりそうです。ライトはすぐ使えるように。",
-      "kana": "くもがひろがりそうです。ライトはすぐつかえるように。",
-      "en": "Clouds may move in. Keep your lights ready."
+      "text": "曇りに変わる見込みです。空の明るさも変わりそうです。",
+      "kana": "くもりにかわるみこみです。そらのあかるさもかわりそうです。",
+      "en": "Clouds are expected. The light outside may change."
     },
     {
       "id": "yofuke.weather_change.fog.1",
       "station": "yofuke",
       "kind": "weather_change",
       "when": "fog",
-      "text": "……霧が出そうです。見通しが悪くなったら、減速を。",
-      "kana": "……きりがでそうです。みとおしがわるくなったら、げんそくを。",
-      "en": "…Fog may be coming. Slow down if visibility drops."
+      "text": "このあと霧の予報です。ライトが使えるか、確認を。",
+      "kana": "このあときりのよほうです。ライトがつかえるか、かくにんを。",
+      "en": "Fog is forecast. Make sure your lights are working."
     },
     {
       "id": "yofuke.weather_change.rain.1",
       "station": "yofuke",
       "kind": "weather_change",
       "when": "rain",
-      "text": "この先、雨のようです。雨具の支度を。",
-      "kana": "このさき、あめのようです。あまぐのしたくを。",
-      "en": "Rain looks likely. Have your rain gear ready."
+      "text": "雨になりそうです。濡れる前に、雨具の準備を。",
+      "kana": "あめになりそうです。ぬれるまえに、あまぐのじゅんびを。",
+      "en": "Rain is on the way. Get your rain gear ready before it starts."
     },
     {
       "id": "yofuke.weather_change.snow.1",
       "station": "yofuke",
       "kind": "weather_change",
       "when": "snow",
-      "text": "雪になりそうですね。ブレーキは早めに。",
-      "kana": "ゆきになりそうですね。ブレーキは、はやめに。",
-      "en": "Snow may be on the way. Brake early."
+      "text": "この先は雪になりそうです。急がずに済むよう、早めの支度を。",
+      "kana": "このさきはゆきになりそうです。いそがずにすむよう、はやめのしたくを。",
+      "en": "Snow is expected. Prepare early so you won't need to rush."
     },
     {
       "id": "yofuke.goals.none.1",
       "station": "yofuke",
       "kind": "goals",
       "when": "none",
-      "text": "今日の目当ては、まだこれから。……急がずに。",
-      "kana": "きょうのめあては、まだこれから。……いそがずに。",
-      "en": "Today's goals are still ahead. …No need to rush."
+      "text": "今日の目当ては、まだこれからです。まずは行き先の確認を。",
+      "kana": "きょうのめあては、まだこれからです。まずはいきさきのかくにんを。",
+      "en": "Today's goals are still ahead. Check where you're going first."
     },
     {
       "id": "yofuke.goals.some.1",
       "station": "yofuke",
       "kind": "goals",
       "when": "some",
-      "text": "今日の目当てが進んでいますね。途中で休憩も。",
-      "kana": "きょうのめあてがすすんでいますね。とちゅうできゅうけいも。",
-      "en": "You're making progress on today's goals. Take breaks along the way."
+      "text": "今日の目当ては途中まで済んでいます。残りも、お気をつけて。",
+      "kana": "きょうのめあてはとちゅうまですんでいます。のこりも、おきをつけて。",
+      "en": "You've made progress on today's goals. Take care with the rest."
     },
     {
       "id": "yofuke.goals.all_done.1",
       "station": "yofuke",
       "kind": "goals",
       "when": "all_done",
-      "text": "今日の目当ては済んだようです。……おつかれさま。",
-      "kana": "きょうのめあてはすんだようです。……おつかれさま。",
-      "en": "Today's goals are complete. …Well done."
+      "text": "今日の目当ては、すべて済みました。……おつかれさま。",
+      "kana": "きょうのめあては、すべてすみました。……おつかれさま。",
+      "en": "All today's goals are complete. …Good work."
     },
     {
       "id": "yofuke.ride.bike.1",
       "station": "yofuke",
       "kind": "ride",
       "when": "bike",
-      "text": "自転車の方。手が疲れたら、安全な場所で休憩を。",
-      "kana": "じてんしゃのかた。てがつかれたら、あんぜんなばしょできゅうけいを。",
-      "en": "If you're cycling and your hands are tired, find a safe place to rest."
+      "text": "自転車のライト、荷物で隠れていないか確認を。",
+      "kana": "じてんしゃのライト、にもつでかくれていないかかくにんを。",
+      "en": "Make sure your packages aren't blocking your bike light."
     },
     {
       "id": "yofuke.ride.car.1",
       "station": "yofuke",
       "kind": "ride",
       "when": "car",
-      "text": "車でお聞きの方。眠くなったら、安全な場所でお休みを。",
-      "kana": "くるまでおききのかた。ねむくなったら、あんぜんなばしょでおやすみを。",
-      "en": "Driving? If you feel sleepy, pull over somewhere safe and rest."
+      "text": "車で走る方へ。疲れを感じたら、無理せず休憩を。",
+      "kana": "くるまではしるかたへ。つかれをかんじたら、むりせずきゅうけいを。",
+      "en": "If you're driving and feel tired, stop somewhere safe to rest."
     },
     {
       "id": "yofuke.ride.any.1",
       "station": "yofuke",
       "kind": "ride",
       "when": "any",
-      "text": "……疲れが出る前に、休める場所を探しておきましょう。",
-      "kana": "……つかれがでるまえに、やすめるばしょをさがしておきましょう。",
-      "en": "…Find somewhere safe to rest before tiredness sets in."
+      "text": "住宅街は、家の間から人が出てくることも。ゆっくりと。",
+      "kana": "じゅうたくがいは、いえのあいだからひとがでてくることも。ゆっくりと。",
+      "en": "People may step out between houses. Take it slow in residential areas."
     },
     {
       "id": "yofuke.song_intro.0.1",
       "station": "yofuke",
       "kind": "song_intro",
       "when": "0",
-      "text": "……灯の『街灯』です。",
-      "kana": "……あかりの、がいとうです。",
-      "en": "…“Streetlight” by Akari."
+      "text": "次は、灯の『街灯』です。",
+      "kana": "つぎは、あかりの、がいとうです。",
+      "en": "Next, “Streetlight” by Akari."
     },
     {
       "id": "yofuke.song_intro.1.1",
       "station": "yofuke",
       "kind": "song_intro",
       "when": "1",
-      "text": "次は、夜光で『最終バス』。",
-      "kana": "つぎは、やこうで、さいしゅうバス。",
-      "en": "Next, “Last Bus” by Yakoh."
+      "text": "……音楽に戻ります。夜光の『最終バス』。",
+      "kana": "……おんがくにもどります。やこうの、さいしゅうばす。",
+      "en": "…Back to the music. Yakoh, “Last Bus.”"
     },
     {
       "id": "yofuke.song_intro.2.1",
       "station": "yofuke",
       "kind": "song_intro",
       "when": "2",
-      "text": "灯の『眠らない港』を。",
-      "kana": "あかりの、ねむらないみなとを。",
-      "en": "Here's Akari with “Harbor Awake.”"
+      "text": "灯の歌です。『眠らない港』。",
+      "kana": "あかりのうたです。ねむらないみなと。",
+      "en": "A song by Akari. “Harbor Awake.”"
     },
     {
       "id": "yofuke.song_intro.3.1",
       "station": "yofuke",
       "kind": "song_intro",
       "when": "3",
-      "text": "続いて、霧島レイの『雪の音』です。",
-      "kana": "つづいて、きりしまれいの、ゆきのおとです。",
-      "en": "Up next, “Sound of Snow” by Rei Kirishima."
+      "text": "お聞きください。霧島レイの『雪の音』です。",
+      "kana": "おききください。きりしまれいの、ゆきのおとです。",
+      "en": "Please enjoy “Sound of Snow” by Rei Kirishima."
     },
     {
       "id": "yofuke.song_intro.4.1",
       "station": "yofuke",
       "kind": "song_intro",
       "when": "4",
-      "text": "夜光で、『遠い踏切』。お聞きください。",
-      "kana": "やこうで、とおいふみきり。おききください。",
-      "en": "Listen to “Distant Crossing” by Yakoh."
+      "text": "ここからは、夜光の『遠い踏切』。",
+      "kana": "ここからは、やこうの、とおいふみきり。",
+      "en": "And now, “Distant Crossing” by Yakoh."
     },
     {
       "id": "yofuke.song_intro.5.1",
       "station": "yofuke",
       "kind": "song_intro",
       "when": "5",
-      "text": "……灯で、『月の坂』。",
-      "kana": "……あかりで、つきのさか。",
-      "en": "…Akari, “Moon Slope.”"
+      "text": "続いて、灯の『月の坂』を。",
+      "kana": "つづいて、あかりの、つきのさかを。",
+      "en": "Up next, Akari with “Moon Slope.”"
     },
     {
       "id": "yofuke.song_intro.6.1",
       "station": "yofuke",
       "kind": "song_intro",
       "when": "6",
-      "text": "ここで、灯の『午前二時』。",
-      "kana": "ここで、あかりの、ごぜんにじ。",
-      "en": "Here's “2 A.M.” by Akari."
+      "text": "……次の曲です。灯の『午前二時』。",
+      "kana": "……つぎのきょくです。あかりの、ごぜんにじ。",
+      "en": "…Our next song. “2 A.M.” by Akari."
     },
     {
       "id": "yofuke.song_intro.7.1",
       "station": "yofuke",
       "kind": "song_intro",
       "when": "7",
-      "text": "霧島レイ、『静かな交差点』をどうぞ。",
-      "kana": "きりしまれい、しずかなこうさてんをどうぞ。",
-      "en": "Rei Kirishima with “Quiet Crossing.”"
+      "text": "霧島レイで、『静かな交差点』をお届けします。",
+      "kana": "きりしまれいで、しずかなこうさてんをおとどけします。",
+      "en": "Here is Rei Kirishima with “Quiet Crossing.”"
     },
     {
       "id": "yofuke.talk.mail.1",
       "station": "yofuke",
       "kind": "talk",
       "when": "mail",
-      "title": "冷めないお茶",
+      "title": "湯たんぽの引っ越し",
       "names": [
-        "湯気の残り"
+        "布団の岸辺"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "『湯気の残り』さんから。",
-          "kana": "ゆげののこりさんから。",
-          "en": "A letter from Lingering Steam."
-        },
-        {
-          "speaker": "host",
-          "text": "帰宅してお茶を入れると、飲む前に寝てしまいます。",
-          "kana": "きたくしておちゃをいれると、のむまえにねてしまいます。",
-          "en": "I make tea when I get home, then fall asleep before I drink it."
+          "text": "布団の岸辺さんから。湯たんぽを使っていたら、家族も欲しがったそうです。",
+          "kana": "ふとんのきしべさんから。ゆたんぽをつかっていたら、かぞくもほしがったそうです。",
+          "en": "Futon Shore writes: My family wanted a hot water bottle after seeing mine."
         },
         {
           "speaker": "partner",
-          "text": "ありますね。起きたら冷たくなってる。",
-          "kana": "ありますね。おきたらつめたくなってる。",
-          "en": "That happens. It's cold by the time you wake up."
+          "text": "冬は帰ってから使います。布団の足元に置くと、そこだけ先に暖まるんです。",
+          "kana": "ふゆはかえってからつかいます。ふとんのあしもとにおくと、そこだけさきにあたたまるんです。",
+          "en": "I use one after work in winter. It warms the foot of the bed first."
         },
         {
           "speaker": "host",
-          "text": "最近は、先に寝てからお茶にするそうです。",
-          "kana": "さいきんは、さきにねてからおちゃにするそうです。",
-          "en": "Lately they've started sleeping first and making tea afterward."
+          "text": "ところが、お湯を入れるとすぐ家族の誰かが別の部屋に持っていくそうで。",
+          "kana": "ところが、おゆをいれるとすぐかぞくのだれかがべつのへやにもっていくそうで。",
+          "en": "But as soon as they fill it, someone carries it off to another room."
         },
         {
           "speaker": "partner",
-          "text": "……そっちのほうが、ちゃんと飲める。",
-          "kana": "……そっちのほうが、ちゃんとのめる。",
-          "en": "…At least that way they actually get to drink it."
+          "text": "ああ。自分の布団が暖まる頃には、もう別の布団を暖めてるんですね。",
+          "kana": "ああ。じぶんのふとんがあたたまるころには、もうべつのふとんをあたためてるんですね。",
+          "en": "Ah. By the time their bed is warm, the bottle is warming another."
         },
         {
           "speaker": "host",
-          "text": "お茶にも、待ち時間がなくなりましたね。",
-          "kana": "おちゃにも、まちじかんがなくなりましたね。",
-          "en": "No more waiting around for the tea, either."
+          "text": "最近は、家族で順番にお湯を入れるようになったと書いてあります。",
+          "kana": "さいきんは、かぞくでじゅんばんにおゆをいれるようになったとかいてあります。",
+          "en": "They say the family now takes turns filling it."
+        },
+        {
+          "speaker": "partner",
+          "text": "湯たんぽも忙しいですね。家の中だけで、配達みたいな仕事をしてる。",
+          "kana": "ゆたんぽもいそがしいですね。いえのなかだけで、はいたつみたいなしごとをしてる。",
+          "en": "Busy little bottle. It's doing deliveries without even leaving the house."
         }
-      ]
+      ],
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      }
     },
     {
       "id": "yofuke.talk.mail.2",
       "station": "yofuke",
       "kind": "talk",
       "when": "mail",
-      "fit": {
-        "time": [
-          "night",
-          "late"
-        ]
-      },
-      "title": "窓の明かり",
+      "title": "小さな図書室",
       "names": [
-        "窓辺の帰り道"
+        "ページの端っこ"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "『窓辺の帰り道』さんからのお便りです。",
-          "kana": "まどべのかえりみちさんからのおたよりです。",
-          "en": "A letter from Window on the Way Home."
-        },
-        {
-          "speaker": "host",
-          "text": "帰宅すると、家族が玄関の明かりを残してくれています。",
-          "kana": "きたくすると、かぞくがげんかんのあかりをのこしてくれています。",
-          "en": "When I get home, my family has left the porch light on for me."
+          "text": "ページの端っこさんから。家の本棚を整理して、家族で本を貸し合っているそうです。",
+          "kana": "ページのはしっこさんから。いえのほんだなをせいりして、かぞくでほんをかしあっているそうです。",
+          "en": "Page Edge sorted the family bookshelf. Now everyone lends books to each other."
         },
         {
           "speaker": "partner",
-          "text": "……あれ、遠くからでも見えるんですよね。",
-          "kana": "……あれ、とおくからでもみえるんですよね。",
-          "en": "…You can see it from quite a way off."
+          "text": "いいですね。家族でも、普段どんな本を読んでるのか知らなかったりします。",
+          "kana": "いいですね。かぞくでも、ふだんどんなほんをよんでるのかしらなかったりします。",
+          "en": "Nice. Even in a family, you don't always know what others are reading."
         },
         {
           "speaker": "host",
-          "text": "休みの日は、自分が明かりをつけて待つそうです。",
-          "kana": "やすみのひは、じぶんがあかりをつけてまつそうです。",
-          "en": "On days off, they leave the light on for someone else."
+          "text": "貸した本には、次の人に向けた感想を短く書いた紙を添えているとか。",
+          "kana": "かしたほんには、つぎのひとにむけたかんそうをみじかくかいたかみをそえているとか。",
+          "en": "They slip a short note with their thoughts into each book for the next reader."
         },
         {
           "speaker": "partner",
-          "text": "待つ側になると、帰ってくる音も分かる。",
-          "kana": "まつがわになると、かえってくるおともわかる。",
-          "en": "When you're the one waiting, you learn the sound of them coming home."
+          "text": "それなら、読み終わってから家族の感想を比べることもできますね。",
+          "kana": "それなら、よみおわってからかぞくのかんそうをくらべることもできますね。",
+          "en": "Then you can compare what everyone thought after finishing the book."
         },
         {
           "speaker": "host",
-          "text": "明かりを残す人も、帰る人も。……おつかれさま。",
-          "kana": "あかりをのこすひとも、かえるひとも。……おつかれさま。",
-          "en": "To those leaving a light on, and those heading home… take care."
+          "text": "いちばん短い感想は、お腹がすいた、だったそうです。料理の本ですね。",
+          "kana": "いちばんみじかいかんそうは、おなかがすいた、だったそうです。りょうりのほんですね。",
+          "en": "The shortest note said, I'm hungry. It was a cookbook."
+        },
+        {
+          "speaker": "partner",
+          "text": "それは伝わりますね。次に借りる人も、何か食べてから読むかもしれません。",
+          "kana": "それはつたわりますね。つぎにかりるひとも、なにかたべてからよむかもしれません。",
+          "en": "That says enough. The next reader might have a snack before opening it."
         }
       ]
     },
@@ -2183,46 +2202,46 @@
       "station": "yofuke",
       "kind": "talk",
       "when": "mail",
-      "title": "昼の目覚まし",
+      "title": "枕の下の鉛筆",
       "names": [
-        "寝起きの枕"
+        "夢の下書き"
       ],
       "parts": [
         {
           "speaker": "host",
-          "text": "『寝起きの枕』さんから。",
-          "kana": "ねおきのまくらさんから。",
-          "en": "A note from Sleepy Pillow."
-        },
-        {
-          "speaker": "host",
-          "text": "休みの日だけ、目覚ましより先に起きてしまいます。",
-          "kana": "やすみのひだけ、めざましよりさきにおきてしまいます。",
-          "en": "Only on days off do I wake up before my alarm."
+          "text": "夢の下書きさんから。見た夢を忘れないよう、起きたら書き留めているそうです。",
+          "kana": "ゆめのしたがきさんから。みたゆめをわすれないよう、おきたらかきとめているそうです。",
+          "en": "Dream Draft writes down dreams after waking, before they fade."
         },
         {
           "speaker": "partner",
-          "text": "分かります。仕事の日は鳴るまで起きないのに。",
-          "kana": "わかります。しごとのひはなるまでおきないのに。",
-          "en": "I know the feeling. On workdays I sleep right up to the alarm."
+          "text": "たまに変な夢を見ます。起きた時には、話の途中しか残ってなかったりして。",
+          "kana": "たまにへんなゆめをみます。おきたときには、はなしのとちゅうしかのこってなかったりして。",
+          "en": "I get odd dreams too. Sometimes only a bit of the middle remains."
         },
         {
           "speaker": "host",
-          "text": "シノさんは、休みの日も目覚ましを？",
-          "kana": "シノさんは、やすみのひもめざましを？",
-          "en": "Shino, do you set an alarm on days off too?"
+          "text": "この方は、半分眠ったままで書いた文字が、後から読めなくなったとか。",
+          "kana": "このかたは、はんぶんねむったままでかいたもじが、あとからよめなくなったとか。",
+          "en": "Our listener couldn't read the words they'd written half asleep."
         },
         {
           "speaker": "partner",
-          "text": "はい。止めて、また寝るために。",
-          "kana": "はい。とめて、またねるために。",
-          "en": "Yeah. So I can turn it off and go back to sleep."
+          "text": "ありますね。自分で書いたのに、誰かの残した暗号みたいに見えるんです。",
+          "kana": "ありますね。じぶんでかいたのに、だれかののこしたあんごうみたいにみえるんです。",
+          "en": "I know that. Your own writing looks like someone else's secret code."
         },
         {
           "speaker": "host",
-          "text": "……それは、目覚ましの新しい使い方ですね。",
-          "kana": "……それは、めざましのあたらしいつかいかたですね。",
-          "en": "…That's a new use for an alarm clock."
+          "text": "唯一読めたのは、にんじん、という言葉だったそうです。どんな夢でしょうね。",
+          "kana": "ゆいいつよめたのは、にんじん、ということばだったそうです。どんなゆめでしょうね。",
+          "en": "The only readable word was carrot. I wonder what that dream was about."
+        },
+        {
+          "speaker": "partner",
+          "text": "……次の夢に続きが出てきたら、今度はにんじんの絵を描くとよさそうです。",
+          "kana": "……つぎのゆめにつづきがでてきたら、こんどはにんじんのえをかくとよさそうです。",
+          "en": "…If the dream continues, perhaps try drawing the carrot next time."
         }
       ]
     },
@@ -2231,96 +2250,99 @@
       "station": "yofuke",
       "kind": "talk",
       "when": "town",
-      "fit": {
-        "time": [
-          "night",
-          "late"
-        ]
-      },
-      "title": "夜の踏切",
-      "names": [],
+      "title": "手袋の縫い目",
+      "names": [
+        "手袋のサク婆"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "駅の近くの踏切。夜は音が遠くまで聞こえますね。",
-          "kana": "えきのちかくのふみきり。よるはおとがとおくまできこえますね。",
-          "en": "The crossing near the station can be heard from far away at night."
+          "text": "手袋のサク婆と呼ばれる方が、冬に港の作業員の手袋を直していたそうです。",
+          "kana": "てぶくろのサクばあとよばれるかたが、ふゆにみなとのさぎょういんのてぶくろをなおしていたそうです。",
+          "en": "Granny Saku used to mend gloves for harbor workers in winter."
         },
         {
           "speaker": "partner",
-          "text": "配達中、別の通りにいても聞こえることがあります。",
-          "kana": "はいたつちゅう、べつのとおりにいてもきこえることがあります。",
-          "en": "Sometimes I hear it from another street while out on a delivery."
+          "text": "配達でも手袋は使います。指先だけ先に薄くなってしまうことがありますね。",
+          "kana": "はいたつでもてぶくろはつかいます。ゆびさきだけさきにうすくなってしまうことがありますね。",
+          "en": "I wear gloves on deliveries too. The fingertips often wear thin first."
         },
         {
           "speaker": "host",
-          "text": "道に迷った時、目印になったりしますか。",
-          "kana": "みちにまよったとき、めじるしになったりしますか。",
-          "en": "Does it help you find your bearings when you get lost?"
+          "text": "穴が開く前に、指先に別の糸で小さな当て布を縫い付けていたそうです。",
+          "kana": "あながあくまえに、ゆびさきにべつのいとでちいさなあてぬのをぬいつけていたそうです。",
+          "en": "She sewed little patches onto the fingertips before holes appeared."
         },
         {
           "speaker": "partner",
-          "text": "ええ。でも音が止まると、どっちだっけって。",
-          "kana": "ええ。でもおとがとまると、どっちだっけって。",
-          "en": "Yeah. But when it stops, I forget which way it was."
+          "text": "それなら、まだ使えるうちに手を入れて、長く使えるようにできるんですね。",
+          "kana": "それなら、まだつかえるうちにてをいれて、ながくつかえるようにできるんですね。",
+          "en": "So a little maintenance early on would make them last longer."
         },
         {
           "speaker": "host",
-          "text": "……音の目印は、消えることがありますね。",
-          "kana": "……おとのめじるしは、きえることがありますね。",
-          "en": "…An audible landmark can disappear."
+          "text": "直すたびに色の違う糸を使ったので、何色も混ざった手袋もあったそうです。",
+          "kana": "なおすたびにいろのちがういとをつかったので、なんしょくもまざったてぶくろもあったそうです。",
+          "en": "She used different thread each time, so some gloves had many colors."
         },
         {
           "speaker": "partner",
-          "text": "結局、停まって地図を見ます。",
-          "kana": "けっきょく、とまってちずをみます。",
-          "en": "I end up stopping to check the map."
+          "text": "……使ってきた時間が、手袋に残っているみたいですね。そういうの、いいです。",
+          "kana": "……つかってきたじかんが、てぶくろにのこっているみたいですね。そういうの、いいです。",
+          "en": "…It's like the gloves carry a record of their working lives. I like that."
         }
-      ]
+      ],
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      }
     },
     {
       "id": "yofuke.talk.town.2",
       "station": "yofuke",
       "kind": "talk",
       "when": "town",
-      "title": "倉庫の古い時計",
-      "names": [],
+      "title": "広場の望遠鏡",
+      "names": [
+        "星見のネイさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "港の倉庫に、古い掛け時計が残っているそうです。",
-          "kana": "みなとのそうこに、ふるいかけどけいがのこっているそうです。",
-          "en": "I hear there's an old wall clock in a harbor warehouse."
+          "text": "星見のネイさんは、岬の広場に望遠鏡を持っていくことがあったそうです。",
+          "kana": "ほしみのネイさんは、みさきのひろばにぼうえんきょうをもっていくことがあったそうです。",
+          "en": "Nei the stargazer sometimes brought a telescope to the cape's open square."
         },
         {
           "speaker": "partner",
-          "text": "ああ。針が動かなくなっても、外さないんですね。",
-          "kana": "ああ。はりがうごかなくなっても、はずさないんですね。",
-          "en": "Oh, yes. They kept it up even after its hands stopped moving."
+          "text": "仕事の帰りに、空を見上げることはあります。望遠鏡で見たことはないです。",
+          "kana": "しごとのかえりに、そらをみあげることはあります。ぼうえんきょうでみたことはないです。",
+          "en": "I look up at the sky after work, but I've never used a telescope."
         },
         {
           "speaker": "host",
-          "text": "長く働いていた人が、修理してくれるそうですよ。",
-          "kana": "ながくはたらいていたひとが、しゅうりしてくれるそうですよ。",
-          "en": "Someone who worked there for years has offered to repair it."
+          "text": "覗かせてもらった人が、月には思ったより凸凹があると言っていたとか。",
+          "kana": "のぞかせてもらったひとが、つきにはおもったよりでこぼこがあるといっていたとか。",
+          "en": "Someone who looked through it said the moon was rougher than expected."
         },
         {
           "speaker": "partner",
-          "text": "また、あの音が聞けるのか。",
-          "kana": "また、あのおとがきけるのか。",
-          "en": "So we'll hear that ticking again."
+          "text": "遠くから見ると丸くて、表面まではよく分からないですからね。",
+          "kana": "とおくからみるとまるくて、ひょうめんまではよくわからないですからね。",
+          "en": "From far away it looks round, and you can't see much of its surface."
         },
         {
           "speaker": "host",
-          "text": "時計の音を覚えているんですか。",
-          "kana": "とけいのおとをおぼえているんですか。",
-          "en": "You remember the sound of the clock?"
+          "text": "ネイさんは、次は島の山を見てみようと、昼にも望遠鏡を持ってきたそうです。",
+          "kana": "ネイさんは、つぎはしまのやまをみてみようと、ひるにもぼうえんきょうをもってきたそうです。",
+          "en": "Nei brought it out by day too, to take a closer look at the island's hills."
         },
         {
           "speaker": "partner",
-          "text": "休憩室が静かで。音が聞こえると休憩が短く感じて。",
-          "kana": "きゅうけいしつがしずかで。おとがきこえるときゅうけいがみじかくかんじて。",
-          "en": "The break room was quiet. Hearing it tick made breaks feel shorter."
+          "text": "いつも走ってる島も、見る場所を変えると知らない景色がありそうです。",
+          "kana": "いつもはしってるしまも、みるばしょをかえるとしらないけしきがありそうです。",
+          "en": "Even on familiar routes, a different viewpoint might reveal something new."
         }
       ]
     },
@@ -2329,49 +2351,46 @@
       "station": "yofuke",
       "kind": "talk",
       "when": "town",
-      "fit": {
-        "season": [
-          "snow"
-        ]
-      },
-      "title": "雪の足跡",
-      "names": [],
+      "title": "静かな靴屋",
+      "names": [
+        "靴直しのツグさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "雪が積もった島の路地。足跡がよく残りますね。",
-          "kana": "ゆきがつもったしまのろじ。あしあとがよくのこりますね。",
-          "en": "Footprints linger in the island's snowy alleys."
+          "text": "靴直しのツグさんは、靴底の減り方を見るのが得意だったそうです。",
+          "kana": "くつなおしのツグさんは、くつぞこのへりかたをみるのがとくいだったそうです。",
+          "en": "Tsugu the cobbler was good at reading the wear on shoe soles."
         },
         {
           "speaker": "partner",
-          "text": "朝になると、猫の跡が道を横切ってたりします。",
-          "kana": "あさになると、ねこのあとがみちをよこぎってたりします。",
-          "en": "By morning, you sometimes see cat tracks crossing the road."
+          "text": "配達で歩くことも多いので、僕の靴もかかとの外側が先に減ってきます。",
+          "kana": "はいたつであるくこともおおいので、ぼくのくつもかかとのそとがわがさきにへってきます。",
+          "en": "I walk a lot on deliveries. The outer edges of my heels wear out first."
         },
         {
           "speaker": "host",
-          "text": "人が歩く道とは、違うところを通るんでしょうね。",
-          "kana": "ひとがあるくみちとは、ちがうところをとおるんでしょうね。",
-          "en": "I imagine cats take different routes from people."
+          "text": "ある方が持ってきた靴は、左右でずいぶん違う減り方をしていたとか。",
+          "kana": "あるかたがもってきたくつは、さゆうでずいぶんちがうへりかたをしていたとか。",
+          "en": "One customer brought in shoes that were worn very differently on each side."
         },
         {
           "speaker": "partner",
-          "text": "追って見たら、塀の手前で足跡が終わってました。",
-          "kana": "おってみたら、へいのてまえであしあとがおわってました。",
-          "en": "I followed some once. The tracks ended right at a wall."
+          "text": "歩き方に癖があったんですかね。自分では案外、気づかないものです。",
+          "kana": "あるきかたにくせがあったんですかね。じぶんではあんがい、きづかないものです。",
+          "en": "Maybe it was their gait. You don't always notice your own habits."
         },
         {
           "speaker": "host",
-          "text": "そこから先は、猫だけの道ですね。",
-          "kana": "そこからさきは、ねこだけのみちですね。",
-          "en": "Beyond that, it's a path only cats can take."
+          "text": "坂の途中で毎日同じ向きに立って、港の絵を描く方だったそうですよ。",
+          "kana": "さかのとちゅうでまいにちおなじむきにたって、みなとのえをかくかただったそうですよ。",
+          "en": "They stood facing the same way on a hill each day, painting the harbor."
         },
         {
           "speaker": "partner",
-          "text": "……配達では使えない近道です。",
-          "kana": "……はいたつではつかえないちかみちです。",
-          "en": "…Not much use as a delivery shortcut."
+          "text": "……靴底にも、その人の毎日の過ごし方が出るものなんですね。",
+          "kana": "……くつぞこにも、そのひとのまいにちのすごしかたがでるものなんですね。",
+          "en": "…Even the soles of your shoes can tell a little about your daily life."
         }
       ]
     },
@@ -2380,44 +2399,46 @@
       "station": "yofuke",
       "kind": "talk",
       "when": "song",
-      "title": "窓の外の街灯",
-      "names": [],
+      "title": "最後の余韻",
+      "names": [
+        "弦楽器のオギさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "灯の『街灯』。曲を書いた時の話です。",
-          "kana": "あかりの、がいとう。きょくをかいたときのはなしです。",
-          "en": "A little story about the writing of Akari's “Streetlight.”"
-        },
-        {
-          "speaker": "host",
-          "text": "窓の外を照らす街灯を見ながら、書いたそうです。",
-          "kana": "まどのそとをてらすがいとうをみながら、かいたそうです。",
-          "en": "Akari wrote it while looking at a streetlight outside the window."
+          "text": "夜光の『最終バス』について、弦楽器のオギさんの話が残っています。",
+          "kana": "やこうの、さいしゅうばすについて、げんがっきのオギさんのはなしがのこっています。",
+          "en": "There's a story about string player Ogi and Yakoh's Last Bus."
         },
         {
           "speaker": "partner",
-          "text": "毎日、同じ明かりを見ていたんですね。",
-          "kana": "まいにち、おなじあかりをみていたんですね。",
-          "en": "Looking at that same light every day, then."
+          "text": "曲の終わり方についての話でしたね。最後に音を長く残すか、迷ったとか。",
+          "kana": "きょくのおわりかたについてのはなしでしたね。さいごにおとをながくのこすか、まよったとか。",
+          "en": "About the ending, right? They weren't sure how long to let the note ring."
         },
         {
           "speaker": "host",
-          "text": "曲ができた後も、その部屋に住んでいたとか。",
-          "kana": "きょくができたあとも、そのへやにすんでいたとか。",
-          "en": "Apparently Akari stayed in that room after finishing the song."
+          "text": "オギさんは、最後に乗る人が席に着くまで待つ気持ちで弾いたそうです。",
+          "kana": "オギさんは、さいごにのるひとがせきにつくまでまつきもちでひいたそうです。",
+          "en": "Ogi played as if waiting for the last passenger to settle into a seat."
         },
         {
           "speaker": "partner",
-          "text": "次の曲も、そこから見えるものだったりして。",
-          "kana": "つぎのきょくも、そこからみえるものだったりして。",
-          "en": "Maybe the next song was about something else visible from there."
+          "text": "仕事帰りにバスに乗ると、発車する前にほっとすることがありますね。",
+          "kana": "しごとかえりにバスにのると、はっしゃするまえにほっとすることがありますね。",
+          "en": "On a bus home from work, there's a moment of relief before it sets off."
         },
         {
           "speaker": "host",
-          "text": "……窓の外には、まだ題材がありそうです。",
-          "kana": "……まどのそとには、まだだいざいがありそうです。",
-          "en": "…There may be more songs waiting outside that window."
+          "text": "曲の終わりに、ほんの少し待つ時間を残すことにしたと聞きました。",
+          "kana": "きょくのおわりに、ほんのすこしまつじかんをのこすことにしたとききました。",
+          "en": "I heard they decided to leave a brief moment of waiting at the end."
+        },
+        {
+          "speaker": "partner",
+          "text": "……音が消えてからも曲の続きみたいに感じるのは、そんな工夫なんですね。",
+          "kana": "……おとがきえてからもきょくのつづきみたいにかんじるのは、そんなくふうなんですね。",
+          "en": "…Maybe that's why the song seems to linger even after the sound fades."
         }
       ]
     },
@@ -2426,44 +2447,46 @@
       "station": "yofuke",
       "kind": "talk",
       "when": "song",
-      "title": "録音の外の音",
-      "names": [],
+      "title": "譜面の手書き文字",
+      "names": [
+        "楽譜係のスイさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "霧島レイの『静かな交差点』。録音での小話を。",
-          "kana": "きりしまれいの、しずかなこうさてん。ろくおんでのこばなしを。",
-          "en": "A recording story about Rei Kirishima's “Quiet Crossing.”"
-        },
-        {
-          "speaker": "host",
-          "text": "静かな音を録ろうとしたら、遠くで車の音がしたとか。",
-          "kana": "しずかなおとをとろうとしたら、とおくでくるまのおとがしたとか。",
-          "en": "While trying to record a quiet sound, a car could be heard in the distance."
+          "text": "灯の『月の坂』には、楽譜係のスイさんが書き添えた言葉があるそうです。",
+          "kana": "あかりの、つきのさかには、がくふがかりのスイさんがかきそえたことばがあるそうです。",
+          "en": "Sui, who prepared the sheet music for Akari's Moon Slope, added a note."
         },
         {
           "speaker": "partner",
-          "text": "街の中だと、完全に静かな時って少ないですね。",
-          "kana": "まちのなかだと、かんぜんにしずかなときってすくないですね。",
-          "en": "It's rarely completely quiet in town."
+          "text": "楽譜って、音符以外にも弾き方や速さを伝える言葉が書いてありますね。",
+          "kana": "がくふって、おんぷいがいにもひきかたやはやさをつたえることばがかいてありますね。",
+          "en": "Sheet music has words about tempo and how to play, not just notes."
         },
         {
           "speaker": "host",
-          "text": "結局、車が通り過ぎるのを待って録り直したそうです。",
-          "kana": "けっきょく、くるまがとおりすぎるのをまってとりなおしたそうです。",
-          "en": "They waited until the car passed and recorded it again."
+          "text": "坂を上り切ったところで息を整えるように、と書かれていたそうですよ。",
+          "kana": "さかをのぼりきったところでいきをととのえるように、とかかれていたそうですよ。",
+          "en": "The note said to breathe as if you'd just reached the top of a hill."
         },
         {
           "speaker": "partner",
-          "text": "静けさを録るのも、仕事なんだなあ。",
-          "kana": "しずけさをとるのも、しごとなんだなあ。",
-          "en": "Even recording silence takes work, huh."
+          "text": "自転車で坂を上ると、平らな道に出た時に自然と息が深くなります。",
+          "kana": "じてんしゃでさかをのぼると、たいらなみちにでたときにしぜんといきがふかくなります。",
+          "en": "After cycling uphill, I naturally breathe deeply once the road levels out."
         },
         {
           "speaker": "host",
-          "text": "……音を待つ時間も、録音のうちですね。",
-          "kana": "……おとをまつじかんも、ろくおんのうちですね。",
-          "en": "…Waiting for the right sound is part of recording."
+          "text": "演奏する人にも、坂を上る時の体の感覚を思い出してほしかったんでしょうね。",
+          "kana": "えんそうするひとにも、さかをのぼるときのからだのかんかくをおもいだしてほしかったんでしょうね。",
+          "en": "Perhaps Sui wanted the musicians to recall that physical feeling."
+        },
+        {
+          "speaker": "partner",
+          "text": "……配達で覚えた息の整え方も、思わぬところで役に立ちそうです。",
+          "kana": "……はいたつでおぼえたいきのととのえかたも、おもわぬところでやくにたちそうです。",
+          "en": "…Something I learned on deliveries might come in handy in unexpected ways."
         }
       ]
     },
@@ -2472,44 +2495,46 @@
       "station": "yofuke",
       "kind": "talk",
       "when": "delivery",
-      "title": "空のかばん",
-      "names": [],
+      "title": "お直しの往復",
+      "names": [
+        "傘直しのハクさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "シノさん、配達の帰り道は何か違いますか。",
-          "kana": "シノさん、はいたつのかえりみちは、なにかちがいますか。",
-          "en": "Shino, does the road feel different on your way back from deliveries?"
+          "text": "シノさん、以前、傘直しのハクさんのところへ配達に行ったそうですね。",
+          "kana": "シノさん、いぜん、かさなおしのハクさんのところへはいたつにいったそうですね。",
+          "en": "Shino, I hear you once delivered something to Haku the umbrella repairer."
         },
         {
           "speaker": "partner",
-          "text": "かばんが軽いですね。荷物が全部なくなってるから。",
-          "kana": "かばんがかるいですね。にもつがぜんぶなくなってるから。",
-          "en": "My bag is lighter. All the packages are gone."
+          "text": "はい。傘を直す部品を届けた時、僕の傘の骨が曲がっているのに気づかれて。",
+          "kana": "はい。かさをなおすぶひんをとどけたとき、ぼくのかさのほねがまがっているのにきづかれて。",
+          "en": "Yes. Delivering parts, I had a bent rib on my own umbrella. Haku noticed."
         },
         {
           "speaker": "host",
-          "text": "上り坂も、少し違うでしょうか。",
-          "kana": "のぼりざかも、すこしちがうでしょうか。",
-          "en": "Even the uphill stretches feel a little different, perhaps?"
+          "text": "仕事で使うものですからね。その場で直してもらったのでしょうか。",
+          "kana": "しごとでつかうものですからね。そのばでなおしてもらったのでしょうか。",
+          "en": "Something you use for work. Did you get it repaired then and there?"
         },
         {
           "speaker": "partner",
-          "text": "ええ。軽すぎて、荷物を忘れたかと思ったことも。",
-          "kana": "ええ。かるすぎて、にもつをわすれたかとおもったことも。",
-          "en": "Yeah. Once it was so light I thought I'd forgotten a package."
+          "text": "次の休みに持っていきました。届けた部品を使って、骨を交換してくれました。",
+          "kana": "つぎのやすみにもっていきました。とどけたぶひんをつかって、ほねをこうかんしてくれました。",
+          "en": "I went back on my day off. Haku replaced the rib with a part I'd delivered."
         },
         {
           "speaker": "host",
-          "text": "……確認はしたんですか。",
-          "kana": "……かくにんはしたんですか。",
-          "en": "…Did you check?"
+          "text": "自分で運んだ荷物が、回り回って自分の傘の一部になったんですね。",
+          "kana": "じぶんではこんだにもつが、まわりまわってじぶんのかさのいちぶになったんですね。",
+          "en": "So something you delivered came full circle and became part of your umbrella."
         },
         {
           "speaker": "partner",
-          "text": "しました。全部届け終わってました。",
-          "kana": "しました。ぜんぶとどけおわってました。",
-          "en": "I did. I'd delivered everything."
+          "text": "……それから傘を開くたびに、あの日の配達のことを少し思い出します。",
+          "kana": "……それからかさをひらくたびに、あのひのはいたつのことをすこしおもいだします。",
+          "en": "…Now I remember that delivery whenever I open the umbrella."
         }
       ]
     },
@@ -2518,44 +2543,46 @@
       "station": "yofuke",
       "kind": "talk",
       "when": "delivery",
-      "title": "似た玄関",
-      "names": [],
+      "title": "温度の違う荷物",
+      "names": [
+        "氷屋のセナさん"
+      ],
       "parts": [
         {
           "speaker": "host",
-          "text": "夜の配達で、覚えていることはありますか。",
-          "kana": "よるのはいたつで、おぼえていることはありますか。",
-          "en": "Anything you remember from your nighttime deliveries?"
+          "text": "氷屋のセナさんのところへ行った時、何か変わったことがあったそうですね。",
+          "kana": "こおりやのセナさんのところへいったとき、なにかかわったことがあったそうですね。",
+          "en": "Something unusual happened when you delivered to Sena the ice seller?"
         },
         {
           "speaker": "partner",
-          "text": "玄関が似た家が並んでて。届け先を探したことが。",
-          "kana": "げんかんがにたいえがならんでて。とどけさきをさがしたことが。",
-          "en": "Once I had trouble finding a house. All the front doors looked alike."
+          "text": "保温箱を届けたんです。温かいものを運ぶための箱かと思ってました。",
+          "kana": "ほおんばこをとどけたんです。あたたかいものをはこぶためのはこかとおもってました。",
+          "en": "I delivered an insulated box. I thought it was for carrying warm things."
         },
         {
           "speaker": "host",
-          "text": "暗いと、昼とは見え方が違いますね。",
-          "kana": "くらいと、ひるとはみえかたがちがいますね。",
-          "en": "Things look different in the dark than in daylight."
+          "text": "保温箱なら、冷たいものの温度が上がらないようにすることもできますね。",
+          "kana": "ほおんばこなら、つめたいもののおんどがあがらないようにすることもできますね。",
+          "en": "An insulated box can also keep cold things from warming up."
         },
         {
           "speaker": "partner",
-          "text": "届け先を確認したら、昼にも来たことのある家でした。",
-          "kana": "とどけさきをかくにんしたら、ひるにもきたことのあるいえでした。",
-          "en": "I checked the address. I'd delivered there in daylight before."
+          "text": "そうなんです。セナさんは、その箱で氷を運ぶんだと教えてくれました。",
+          "kana": "そうなんです。セナさんは、そのはこでこおりをはこぶんだとおしえてくれました。",
+          "en": "Right. Sena told me the box was for transporting ice."
         },
         {
           "speaker": "host",
-          "text": "覚えていた目印が、見えなかったんですか。",
-          "kana": "おぼえていためじるしが、みえなかったんですか。",
-          "en": "Was the landmark you remembered hidden in the dark?"
+          "text": "同じ道具でも、中に入れるものによって使い方が変わるんですね。",
+          "kana": "おなじどうぐでも、なかにいれるものによってつかいかたがかわるんですね。",
+          "en": "Same tool, different purpose, depending on what goes inside."
         },
         {
           "speaker": "partner",
-          "text": "はい。玄関の鉢植えの、花の色でした。",
-          "kana": "はい。げんかんのはちうえの、はなのいろでした。",
-          "en": "Yeah. It was the color of the flowers by the door."
+          "text": "……帰りに自分の水筒を見て、これも同じ仕組みだったと気づきました。",
+          "kana": "……かえりにじぶんのすいとうをみて、これもおなじしくみだったときづきました。",
+          "en": "…On the way back, I looked at my flask and realized it works the same way."
         }
       ]
     }
