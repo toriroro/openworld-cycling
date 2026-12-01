@@ -6,9 +6,12 @@ import { POWER_MAX, POWER_MIN } from "../sim/power.ts";
 import type { Quality } from "../render/world-view.ts";
 import type { Upcoming } from "../sim/ride.ts";
 import type { Action, Input } from "./input.ts";
-import { PACE_LABELS } from "../shared/stamina.ts";
+import { LEGS_BACK, PACE_LABELS } from "../shared/stamina.ts";
 import { PLAY_LABELS, type PlayMode } from "../world-choice.ts";
 import { L, nm, tr } from "../shared/i18n.ts";
+import { GaugeTrend, gaugeText, paceLegsMark } from "./gauge-trend.ts";
+import { MENU_ITEMS, menuIcon } from "./menu-icons.ts";
+import "./ride-status.css";
 
 /** メニューのボタンを置く欄 */
 export type MenuPlace = "main" | "mode" | "other";
@@ -62,7 +65,12 @@ export interface HudState {
   energy?: number | null;
   /** 自転車のいちばん傷んだ所 (0〜1)。null なら隠す（配達の草案 29 章） */
   care?: number | null;
+  /** 脚に数える漕いだ出力の倍率（雪の路面で 1.2）。ペースの釦の印に使う（配達の草案 44 章） */
+  legsMul?: number;
 }
+
+/** 自転車の傷みを札に出す境（配達の草案 44 章の 101）【初期値】 */
+const CARE_SHOW = 0.5;
 
 export interface Settings {
   power: number;
@@ -121,7 +129,16 @@ export class Hud {
   private headingShown = NaN;
   private paceBar: HTMLElement;
   private paceRow: HTMLElement;
-  private gauges: Record<"legs" | "energy", { root: HTMLElement; fill: HTMLElement; value: HTMLElement }> = {} as never;
+  private gauges: Record<"legs" | "energy" | "care", { root: HTMLElement; fill: HTMLElement; value: HTMLElement }> = {} as never;
+  private trends = { legs: new GaugeTrend(), energy: new GaugeTrend() };
+  /** 棒が自転車（脚・体力）か、自分の車（燃料・車）か */
+  private gaugeKind: "bike" | "car" = "bike";
+  /** 脚が尽きて 20% に戻るまで（Stamina.exhausted と同じ決まり） */
+  private legsOut = false;
+  private moreEl!: HTMLElement;
+  private paceMarks: HTMLElement[] = [];
+  private paceLabels: HTMLElement[] = [];
+  private menuGroups!: Record<"work" | "ride", HTMLElement>;
   private settingsEls: {
     power: HTMLInputElement;
     powerOut: HTMLElement;
@@ -137,6 +154,8 @@ export class Hud {
   /** 設定の行（設定の画面に移して出す） */
   readonly settingsRows: HTMLElement;
   private buttonBoxes!: Record<MenuPlace, HTMLElement>;
+  private generalRows!: HTMLElement;
+  private mkTile!: (label: string, box: HTMLElement) => HTMLButtonElement;
   onSettings: (s: Partial<Settings>) => void = () => {};
 
   constructor(
@@ -149,6 +168,16 @@ export class Hud {
 
     // 左下（縦画面では上）: 走行情報
     const info = h("div", "ride-info", "", this.root);
+    // 脚・体力・自転車の説明（自転車で配達している時だけ。配達の草案 44 章）
+    const help = h("div", "ride-help", "", info);
+    for (const [k, ja, en] of [
+      ["legs", "脚: 急ぐ・全力で減る。ゆっくり・止まると戻る。尽きると 20% まで遅い", "Legs: drop at Hurry / Sprint, refill at Easy / Stop. When spent, slow until 20%"],
+      ["energy", "体力: 漕ぐと減る。食べる・休むと戻る", "Energy: drops as you ride. Eat or rest to refill"],
+      ["care", "自転車: 走ると傷む。自転車店で直す", "Bike: wears as you ride. Fix at a bike shop"],
+    ] as const) {
+      const line = h("div", `ride-help-line help-${k}`, "", help);
+      line.textContent = L(ja, en);
+    }
     for (const [key, label, unit] of [
       ["speed", "速度", "km/h"],
       ["watts", "出力", "W"],
@@ -187,21 +216,31 @@ export class Hud {
     const sp = h("span", "status-speed", "", this.statusEl);
     this.statusSpeed = h("span", "status-value", "0", sp);
     h("span", "status-unit", "km/h", sp);
-    this.statusEl.addEventListener("click", () => this.root.classList.toggle("show-details"));
-    info.addEventListener("click", () => this.root.classList.remove("show-details"));
+    const showDetails = (on: boolean) => {
+      this.root.classList.toggle("show-details", on);
+      (this.moreEl.firstChild as HTMLElement).textContent = on ? L("閉じる", "Close") : L("詳しく", "More");
+      (this.moreEl.lastChild as HTMLElement).textContent = on ? "▴" : "▾";
+      this.statusEl.setAttribute("aria-expanded", String(on));
+    };
+    this.statusEl.addEventListener("click", () => showDetails(!this.root.classList.contains("show-details")));
+    info.addEventListener("click", () => showDetails(false));
 
-    // 下中央: ペース（配達の草案 14.1）。脚・体力の棒（14.2）は走りの要点に
+    // 下中央: ペース（配達の草案 14.1）。脚・体力の棒（14.2）は走りの要点に。
+    // 釦の下の端に脚への効き目の印（脚▲ 戻る・脚▼ 減る・脚▼▼ 早く減る。配達の草案 44 章）
     this.paceBar = h("div", "pace-bar hidden", "", this.root);
     this.paceRow = h("div", "pace-row", "", this.paceBar);
     PACE_LABELS.forEach((label, i) => {
-      const b = h("button", "btn pace-btn", label, this.paceRow);
+      const b = h("button", "btn pace-btn", "", this.paceRow);
       b.type = "button";
+      this.paceLabels.push(h("span", "pace-label", label, b));
+      this.paceMarks.push(h("span", "pace-legs", "", b));
       this.input.bindTap(b, `pace-${i}` as Action);
     });
     const gauges = h("div", "pace-gauges", "", this.statusEl);
     for (const [key, label] of [
       ["legs", "脚"],
       ["energy", "体力"],
+      ["care", "自転車"],
     ] as const) {
       const g = h("div", `gauge gauge-${key}`, "", gauges);
       h("span", "gauge-label", label, g);
@@ -210,6 +249,11 @@ export class Hud {
       const value = h("span", "gauge-value", "", g);
       this.gauges[key] = { root: g, fill, value };
     }
+    this.moreEl = h("span", "status-more", "", this.statusEl);
+    // 横の低い画面では字を隠して ▾ だけにする（分岐の案内に重ならないように）
+    h("span", "status-more-label", "", this.moreEl).textContent = L("詳しく", "More");
+    h("span", "status-more-arrow", "", this.moreEl).textContent = "▾";
+    this.statusEl.setAttribute("aria-expanded", "false");
 
     // 上中央: 分岐の候補
     this.branch = h("div", "branch", "", this.root);
@@ -218,37 +262,67 @@ export class Hud {
     this.uturnBtn.classList.add("hidden");
     this.input.bindTap(this.uturnBtn, "u-turn");
 
-    // 左上: メニュー（配達の草案 28 章）。上の列（いつも使う物）・遊び方の欄（配達かサイクリング）・設定（畳む）・そのほか・出典の順
+    // 左上: メニュー（配達の草案 28・44 章）。押す物だけを、絵と字の四角い釦で 2 つの組に並べる:
+    // 遊び方の組（地図・マイページ・装備・配達…）と、走り・そのほか（一時停止・視点・設定・ホームへ…）。
+    // 開いても走り続ける（44 章の 99）。開いている間は「メニュー」の釦が「閉じる」になり、メニューの外の画面を押しても閉じる
     this.menuBtn = h("button", "btn menu-btn", "メニュー", this.root);
     this.menuBtn.type = "button";
     this.menuBtn.addEventListener("click", () => this.toggleMenu());
     this.menu = h("div", "menu hidden", "", this.root);
-    const topBtns = h("div", "menu-buttons menu-main", "", this.menu);
-    const modeBox = h("div", "menu-section", "", this.menu);
+    const group = (title: string) => {
+      const box = h("div", "menu-group", "", this.menu);
+      h("div", "menu-head", title, box);
+      return h("div", "menu-buttons menu-tiles", "", box);
+    };
+    this.menuGroups = { work: group(PLAY_LABELS[mode]), ride: group(L("走り・そのほか", "Ride & more")) };
+    this.buttonBoxes = { main: this.menuGroups.ride, mode: this.menuGroups.work, other: this.menuGroups.ride };
+    addEventListener(
+      "pointerdown",
+      (e) => {
+        if (!this.menuOpen) return;
+        const t = e.target as HTMLElement | null;
+        // ペース・左右・ブレーキは閉じずにそのまま効かせる
+        if (t?.closest(".menu, .menu-btn, .pace-bar, .touch")) return;
+        this.toggleMenu(false);
+      },
+      { capture: true },
+    );
+    // 選ぶ行（遊び方の欄の出力・配達の案内など）と設定の行は、設定の画面（settings-panel.ts。App Store の草案 6.2）へ移して並べる。
+    // 遊び方の行は設定の画面の「戦国デリバリー」「サイクリング」の見出しの下（44 章の 100）
+    this.settingsRows = h("div", "settings-rows");
+    const generalRows = h("div", "menu-rows", "", this.settingsRows);
+    const modeBox = h("div", "menu-section settings-mode", "", this.settingsRows);
     h("div", "menu-head", PLAY_LABELS[mode], modeBox);
-    const modeBtns = h("div", "menu-buttons", "", modeBox);
     this.modeRows = h("div", "menu-rows", "", modeBox);
-    // 設定の行は設定の画面（settings-panel.ts。App Store の草案 6.2）へ移して並べる。メニューには置かない
-    this.settingsRows = h("div", "menu-rows settings-rows");
-    const otherBox = h("div", "menu-section", "", this.menu);
-    h("div", "menu-head", "そのほか", otherBox);
-    const otherBtns = h("div", "menu-buttons", "", otherBox);
-    this.buttonBoxes = { main: topBtns, mode: modeBtns, other: otherBtns };
-    const row = (label: string, parent: HTMLElement = this.settingsRows) => {
+    this.generalRows = generalRows;
+    const mkTile = (label: string, box: HTMLElement) => {
+      const b = h("button", "btn menu-tile", "", box);
+      b.type = "button";
+      const item = MENU_ITEMS[label];
+      b.dataset.order = String(item?.order ?? 50);
+      b.insertAdjacentHTML("beforeend", menuIcon(item?.icon));
+      h("span", "menu-tile-label", label, b);
+      // 決まった順に差し込む（遊び方ごとに足す順が違っても並びを同じにする）
+      const after = [...box.children].find((c) => c !== b && Number((c as HTMLElement).dataset.order) > Number(b.dataset.order));
+      if (after) box.insertBefore(b, after);
+      return b;
+    };
+    this.mkTile = mkTile;
+    const row = (label: string, parent: HTMLElement = generalRows) => {
       const r = h("label", "menu-row", "", parent);
       h("span", "", label, r);
       return r;
     };
-    const mk = (label: string, action: Parameters<Input["push"]>[0], box: HTMLElement) => {
-      const b = h("button", "btn", label, box);
-      b.type = "button";
+    const mk = (label: string, action: Parameters<Input["push"]>[0]) => {
+      const item = MENU_ITEMS[label];
+      const b = mkTile(label, this.menuGroups[item?.group ?? "ride"]);
       b.addEventListener("click", () => this.input.push(action));
       return b;
     };
-    mk("一時停止", "pause", topBtns);
-    mk("視点", "camera", topBtns);
-    if (mode === "cycling") mk("眺める", "watch", topBtns);
-    mk("自転車と装い", "outfit", otherBtns);
+    mk("一時停止", "pause");
+    mk("視点", "camera");
+    if (mode === "cycling") mk("眺める", "watch");
+    mk("自転車と装い", "outfit");
     // 漕ぐ出力と体のぶれはサイクリングの欄に（配達はペースで漕ぐので出さない）
     const rp = row("出力", this.modeRows);
     const power = h("input", "", "", rp);
@@ -393,7 +467,7 @@ export class Hud {
 
   /** ペースの釦の字を変える（自分の車では速さの段。配達の草案 33 章） */
   setPaceLabels(labels: readonly string[]) {
-    [...this.paceRow.children].forEach((el, i) => {
+    this.paceLabels.forEach((el, i) => {
       const t = labels[i] ? tr(labels[i]) : "";
       if (t && el.textContent !== t) el.textContent = t;
     });
@@ -401,6 +475,12 @@ export class Hud {
 
   /** 走りの要点の 2 本の棒の名前（自転車は「脚」「体力」、自分の車は「燃料」「車」。配達の草案 34 章） */
   setGaugeLabels(legs: string, energy: string) {
+    const kind = legs === "脚" ? "bike" : "car";
+    if (kind !== this.gaugeKind) {
+      this.gaugeKind = kind;
+      this.trends.legs.reset();
+      this.trends.energy.reset();
+    }
     for (const [k, t] of [
       ["legs", legs],
       ["energy", energy],
@@ -426,14 +506,14 @@ export class Hud {
     }
     sel.value = value;
     sel.addEventListener("change", () => onChange(sel.value as T));
-    (place === "mode" ? this.modeRows : this.settingsRows).appendChild(r);
+    (place === "mode" ? this.modeRows : this.generalRows).appendChild(r);
     return sel;
   }
 
-  /** メニューにボタンを足す（main は上の列、mode は遊び方の欄、other はそのほか） */
+  /** メニューにボタンを足す。組と並びは MENU_ITEMS（menu-icons.ts）で決め、無い物は place で（mode は遊び方の組、main・other は走り・そのほか） */
   addButton(label: string, onClick: () => void, place: MenuPlace = "mode"): HTMLButtonElement {
-    const b = h("button", "btn", label, this.buttonBoxes[place]);
-    b.type = "button";
+    const item = MENU_ITEMS[label];
+    const b = this.mkTile(label, item ? this.menuGroups[item.group] : this.buttonBoxes[place]);
     b.addEventListener("click", onClick);
     return b;
   }
@@ -442,6 +522,8 @@ export class Hud {
     this.menuOpen = open;
     this.menu.classList.toggle("hidden", !open);
     this.menuBtn.classList.toggle("active", open);
+    const t = open ? L("閉じる", "Close") : tr("メニュー");
+    if (this.menuBtn.textContent !== t) this.menuBtn.textContent = t;
   }
 
   syncSettings(s: Partial<Settings>) {
@@ -489,22 +571,58 @@ export class Hud {
     opt("cadence", st.cadence);
     opt("heart", st.heartRate);
     opt("care", st.care == null ? null : st.care * 100);
+    // 脚・体力の棒: 右に増減の字（▼ あと 2分・▲ 戻る・尽きた…。配達の草案 44 章）
+    const bike = this.gaugeKind === "bike";
+    const now = performance.now() / 1000;
+    if (st.legs != null) {
+      if (st.legs <= 0.001) this.legsOut = true;
+      else if (st.legs >= LEGS_BACK) this.legsOut = false;
+    }
     for (const key of ["legs", "energy"] as const) {
       const v = st[key];
       const g = this.gauges[key];
       g.root.classList.toggle("hidden", v == null);
-      if (v != null) {
-        const pct = Math.max(0, Math.min(100, Math.round(v * 100)));
-        g.fill.style.width = `${pct}%`;
-        g.value.textContent = `${pct}%`;
-        g.root.classList.toggle("low", v < 0.2);
+      if (v == null) {
+        this.trends[key].reset();
+        continue;
       }
+      const pct = Math.max(0, Math.min(100, Math.round(v * 100)));
+      g.fill.style.width = `${pct}%`;
+      const trend = this.trends[key];
+      if (st.paused) trend.reset();
+      else trend.push(v, now);
+      const out = bike && (key === "legs" ? this.legsOut : v <= 0.001);
+      const t = gaugeText(bike ? key : "plain", v, trend.rate, out);
+      if (g.value.textContent !== t.text) g.value.textContent = t.text;
+      g.root.dataset.tone = t.tone;
+      g.root.classList.toggle("low", v < 0.2);
+      g.root.classList.toggle("out", out && key === "legs");
     }
+    // 自転車の傷みは 50% を下回ったら 3 本目の棒（44 章の 101）
+    const care = this.gauges.care;
+    const showCare = bike && st.care != null && st.care < CARE_SHOW && st.legs != null;
+    care.root.classList.toggle("hidden", !showCare);
+    this.root.classList.toggle("care-low", showCare);
+    if (showCare) {
+      const pct = Math.max(0, Math.min(100, Math.round(st.care! * 100)));
+      care.fill.style.width = `${pct}%`;
+      const t = L(`${pct}% 店で直す`, `${pct}% fix at shop`);
+      if (care.value.textContent !== t) care.value.textContent = t;
+      care.root.classList.toggle("low", st.care! < 0.2);
+    }
+    // 自転車で配達している時だけ、脚の印と説明を出す
+    this.root.classList.toggle("bike-gauges", bike && st.legs != null);
     this.paceBar.classList.toggle("hidden", st.pace == null);
     if (st.pace != null)
       [...this.paceRow.children].forEach((el, i) => {
         el.classList.toggle("selected", i === st.pace);
         el.classList.toggle("capped", i === st.paceCapped);
+        const m = paceLegsMark(i, st.legsMul ?? 1);
+        const mark = this.paceMarks[i];
+        if (mark.dataset.mark !== m) {
+          mark.dataset.mark = m;
+          mark.textContent = m === "up" ? L("脚▲", "Legs▲") : m === "down" ? L("脚▼", "Legs▼") : L("脚▼▼", "Legs▼▼");
+        }
       });
     this.stats.adventure.parentElement!.classList.toggle("hidden", st.adventure == null);
     if (st.adventure != null) this.stats.adventure.textContent = (st.adventure / 1000).toFixed(1);
