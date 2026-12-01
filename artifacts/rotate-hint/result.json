@@ -1,0 +1,18 @@
+{
+  "errors": [],
+  "phone-portrait": {
+    "shown": true,
+    "covers": true,
+    "text": "端末を横にする / 横画面で遊ぶ"
+  },
+  "phone-landscape": {
+    "shown": false,
+    "covers": false,
+    "text": "端末を横にする横画面で遊ぶ"
+  },
+  "desktop-tall": {
+    "shown": false,
+    "covers": false,
+    "text": "端末を横にする横画面で遊ぶ"
+  }
+}

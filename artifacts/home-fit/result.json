@@ -1,0 +1,63 @@
+{
+  "errors": [],
+  "portrait": {
+    "top": {
+      "scrollTop": 0,
+      "scrollH": 788,
+      "viewH": 680,
+      "headTop": 38,
+      "panelBottom": 772,
+      "buttons": [
+        "続きから",
+        "はじめから",
+        "はじめる",
+        "冒険ではじめる（運動の記録で広がる）",
+        "眺める"
+      ]
+    },
+    "bottom": {
+      "scrollTop": 108,
+      "scrollH": 788,
+      "viewH": 680,
+      "headTop": -70,
+      "panelBottom": 664,
+      "buttons": [
+        "続きから",
+        "はじめから",
+        "はじめる",
+        "冒険ではじめる（運動の記録で広がる）",
+        "眺める"
+      ]
+    }
+  },
+  "landscape": {
+    "top": {
+      "scrollTop": 0,
+      "scrollH": 410,
+      "viewH": 342,
+      "headTop": 28,
+      "panelBottom": 386,
+      "buttons": [
+        "続きから",
+        "はじめから",
+        "はじめる",
+        "冒険ではじめる（運動の記録で広がる）",
+        "眺める"
+      ]
+    },
+    "bottom": {
+      "scrollTop": 68,
+      "scrollH": 410,
+      "viewH": 342,
+      "headTop": -40,
+      "panelBottom": 318,
+      "buttons": [
+        "続きから",
+        "はじめから",
+        "はじめる",
+        "冒険ではじめる（運動の記録で広がる）",
+        "眺める"
+      ]
+    }
+  }
+}

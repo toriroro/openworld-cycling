@@ -39,6 +39,24 @@ if (startChoice) {
 }
 // 言語（英語の名前の草案 7 章）: 画面を作る前に決める
 await initLang(q);
+// 横画面だけで遊ぶ（2026-12-01 ユーザーの決定。アプリは Info.plist で横に固定する）。ウェブ版は向きを固定できないので、
+// 指で触る端末を縦に持った時は、横にするよう知らせる幕で覆う（CSS の .rotate-hint。机の上のブラウザの細い窓では出さない）。
+// 自動操作のブラウザ（検証のスクリプト）と ?portrait=1 では出さない
+if (!navigator.webdriver && q.get("portrait") !== "1") {
+  const hint = document.createElement("div");
+  hint.className = "rotate-hint";
+  hint.setAttribute("role", "alert");
+  const icon = document.createElement("div");
+  icon.className = "rotate-hint-icon";
+  const text = document.createElement("div");
+  text.className = "rotate-hint-text";
+  text.textContent = tr("端末を横にする");
+  const sub = document.createElement("div");
+  sub.className = "rotate-hint-sub";
+  sub.textContent = tr("横画面で遊ぶ");
+  hint.append(icon, text, sub);
+  document.body.appendChild(hint);
+}
 // オープニング（題の画面）: ホームを出す起動の時だけ、読み込みの前から出す。遊び方を選び直した後（?start=）は出さない
 const opening =
   (q.get("title") === "1" || !navigator.webdriver) && q.get("notitle") !== "1" && !q.has("x") && !q.has("z") && q.get("fresh") !== "1" && !startChoice && q.get("mode") !== "m2"

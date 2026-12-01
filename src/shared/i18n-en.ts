@@ -41,6 +41,9 @@ const CORE: Readonly<Record<string, string>> = {
   アカウント: "Account",
   "ゲスト（ログインしていない）": "Guest (not signed in)",
   閉じる: "Close",
+  // 縦に持った時の幕（src/main.ts）
+  端末を横にする: "Turn your device sideways",
+  横画面で遊ぶ: "This game is played in landscape",
   // 地図に出す物の札（src/ui/map-overlay.ts）
   地図に出す物: "Map layers",
   全部: "All",
