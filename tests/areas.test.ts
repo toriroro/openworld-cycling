@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type AreaId, areaOf, AREAS, areasAllowed, areasFromJSON, deliveryAddress, feedGapFactor, nextAreaAt, openableAreas, START_AREA } from "../src/shared/areas.ts";
+import { type AreaId, areaOf, AREAS, areasAllowed, areasFromJSON, deliveryAddress, feedGapFactor, nextAreaAt, openableAreas, ORDER_RAMP, orderRanges, RAMP_END, START_AREA } from "../src/shared/areas.ts";
+import { DROP_RANGE, orderReward } from "../src/shared/delivery.ts";
 import { parseAddressName } from "../src/shared/world/address.ts";
 import { careerSteps } from "../src/shared/career.ts";
 
@@ -71,5 +72,30 @@ describe("配達の丁目に数える住所（島の草案 15.17）", () => {
     expect(deliveryAddress(pt("大通西4丁目", 1851, 0), box, true, 150)).toBe(false);
     expect(deliveryAddress(pt("岬町5番地", 100, 100), box, false, 150)).toBe(true);
     expect(deliveryAddress(pt("岬町5番地", 100, -1900), box, false, 150)).toBe(false);
+  });
+});
+
+describe("慣れるまでの注文の距離（ORDER_RAMP）", () => {
+  it("届けた件数に合わせて段が進み、範囲は広がる一方", () => {
+    expect(orderRanges(0)[0]).toEqual({ pickupRange: ORDER_RAMP[0].pickup, dropRange: ORDER_RAMP[0].drop });
+    expect(orderRanges(3)[0].dropRange).toEqual(ORDER_RAMP[1].drop);
+    expect(orderRanges(RAMP_END)).toEqual([{}]);
+    for (let i = 1; i < ORDER_RAMP.length; i++) {
+      expect(ORDER_RAMP[i].until).toBeGreaterThan(ORDER_RAMP[i - 1].until);
+      expect(ORDER_RAMP[i].drop[1]).toBeGreaterThan(ORDER_RAMP[i - 1].drop[1]);
+      expect(ORDER_RAMP[i].pickup[1]).toBeGreaterThan(ORDER_RAMP[i - 1].pickup[1]);
+    }
+    // 最後の段もふつうの範囲より短い
+    expect(ORDER_RAMP[ORDER_RAMP.length - 1].drop[1]).toBeLessThan(DROP_RANGE[1]);
+  });
+  it("今の段で作れない時のため、後の段とふつうの範囲を後ろに並べる", () => {
+    const r = orderRanges(0);
+    expect(r.length).toBe(ORDER_RAMP.length + 1);
+    expect(r[r.length - 1]).toEqual({});
+  });
+  it("段が進むと、同じ形の注文の報酬の幅も上がる", () => {
+    const top = (i: number) => orderReward(ORDER_RAMP[i].drop[1]);
+    expect(top(0)).toBeLessThan(top(ORDER_RAMP.length - 1));
+    expect(top(ORDER_RAMP.length - 1)).toBeLessThan(orderReward(DROP_RANGE[1]));
   });
 });

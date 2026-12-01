@@ -12,7 +12,7 @@ import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSett
 import { FIXED_WEATHER, type Weather, type WeatherKind, WEATHER_LABELS, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
 import { type CareerId, careerSteps, type DayRecord, newlyDone, pushDay } from "./shared/career.ts";
 import { DAILY_BONUS, type DailyKind, dailyGoals, dailyTier, unpaidGoals } from "./shared/daily-goals.ts";
-import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, CAFE_REACH, deliveryAddress, FIRST_DROP, FIRST_ORDERS, FIRST_PICKUP, feedGapFactor, nextAreaAt, openableAreas, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
+import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, CAFE_REACH, deliveryAddress, feedGapFactor, nextAreaAt, openableAreas, orderRanges, RAMP_END, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
 import { RiddenLog } from "./sim/ridden.ts";
 import { watchChoice } from "./sim/watch.ts";
 import { CRR, DT } from "./sim/bicycle.ts";
@@ -411,6 +411,9 @@ export class Game {
   private carHits = new Map<number, number>();
   /** 「横」で押した回数（配達員ごと。相手の一言を選ぶ。配達の草案 39 章） */
   private yoseCount = new Map<number, number>();
+  /** 対向車線の側の円の手前で、向かいの車が過ぎるのを待っている（止まる）。待ち始めた時刻 */
+  private zoneHold = false;
+  private zoneWaitSince: number | null = null;
   /** 体力を戻す所（配達の草案 28 章）: 近くの物（描く・止まって買う）と、建物ごとに決めた所の覚え */
   restStops: RestStop[] = [];
   private restCache = new Map<number, RestStop | null>();
@@ -2090,9 +2093,9 @@ export class Game {
       // 開いた地区が狭くて遠い届け先が無い時は、近い届け先も使う
       return makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: moving ? TRUCK_DROP_RANGE : CAR_DROP_RANGE }) ?? makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: CAR_NEAR_DROP });
     }
-    // 車だけの大きい荷（配達の草案 36.8 の 82）: 雑貨・家電などの店から、遠い届け先へ。はじめの 3 件の後から混ぜる
+    // 車だけの大きい荷（配達の草案 36.8 の 82）: 雑貨・家電などの店から、遠い届け先へ。慣れるまでの段（RAMP_END 件）の後から混ぜる
     const share = this.driving ? CAR_ORDER_SHARE.driving : CAR_ORDER_SHARE.bike;
-    if (this.delivered >= FIRST_ORDERS && (hash(seed, no, 0xca7) % 1000) / 1000 < share) {
+    if (this.delivered >= RAMP_END && (hash(seed, no, 0xca7) % 1000) / 1000 < share) {
       const supply = this.supplyOrderAt(x, z, no, seed);
       if (supply) return supply;
       const goods = (this.streetWork?.shopPlaces(x, z, CAR_PICKUP_RANGE[1], GOODS_SIGNS) ?? []).filter((s) => this.inOpenArea(s.x, s.z));
@@ -2101,10 +2104,13 @@ export class Game {
       if (o) return o;
     }
     const open = shops.filter((s) => this.inOpenArea(s.x, s.z));
-    // はじめの 3 件は近い注文だけ（36.7 の 80）
-    const first = this.delivered < FIRST_ORDERS ? { pickupRange: FIRST_PICKUP, dropRange: FIRST_DROP } : {};
-    // 近くの店（800m 以内）が受け取りの範囲（200〜800m）に入らない時（近すぎる・縁）は作れないので、丁目・番地から（島の草案 15.14）
-    return (open.length ? makeOrder(this.openPoints(), x, z, no, seed, { pickups: open, ...first }) : null) ?? makeOrder(this.openPoints(), x, z, no, seed, first);
+    // 慣れるまでは近い注文から、届けた件数に合わせて距離を伸ばす（ORDER_RAMP。36.7 の 80 を段々にした）。今の段で作れなければ次の段で
+    for (const range of orderRanges(this.delivered)) {
+      // 近くの店（800m 以内）が受け取りの範囲に入らない時（近すぎる・縁）は作れないので、丁目・番地から（島の草案 15.14）
+      const o = (open.length ? makeOrder(this.openPoints(), x, z, no, seed, { pickups: open, ...range }) : null) ?? makeOrder(this.openPoints(), x, z, no, seed, range);
+      if (o) return o;
+    }
+    return null;
   }
 
   /** 止まった所の近くに頼み事の人・旗の家があれば、知らせを出す。離れたら消す（配達の草案 16 章） */
@@ -2758,6 +2764,7 @@ export class Game {
     const fz = pose.dz;
     const ahead = (z.zone.x - pose.x) * fx + (z.zone.z - pose.z) * fz;
     if (ahead < -z.zone.r || ahead > 40) return;
+    this.zoneHold = false;
     // 道の中心から見た円の左右位置（右が正）を、左右位置の目標にする
     const c = sampleRoad(road, ride.pos.s);
     const lat = (z.zone.x - c.x) * -fz + (z.zone.z - c.z) * fx;
@@ -2769,10 +2776,37 @@ export class Game {
    * 車に当たった時（配達の草案 26・28 章）: すり抜けずに、自転車は 1 回跳ねて車から離れる向きへずれ、車はその逆へ寄りながら減速して止まる。
    * 体力を減らす（配達だけ）。同じ車は 4 秒、続けては 1 秒あける
    */
+    // 円が対向車線の側にあって、向かいから車・配達員が来ている間は寄らずに自分の車線で待つ。
+    // 寄ると、相手は自転車の手前で止まり、自転車も相手の手前で止まって、互いに待ったまま動かなくなっていた
+    if (lat > 0 && this.oncomingBefore(pose, road.width, ahead + 15)) {
+      if (this.steeredToZone) ride.laneShift = 0;
+      // 円の近くまで来ていたら止まって待つ（通り過ぎると回り直しになる）。待つのは 8 秒まで
+      if (ahead < 12) {
+        const now = performance.now();
+        if (this.zoneWaitSince === null) this.zoneWaitSince = now;
+        this.zoneHold = now - this.zoneWaitSince < 8000;
+      }
+      return;
+    }
+    this.zoneWaitSince = null;
   private checkCarHits(ride: Ride) {
     if (this.watching || this.paused || !ride.road) return;
     const p = ride.pose();
     const now = performance.now();
+  /** 前 dist m 以内（少し後ろも含む）の、自分の右側（対向車線）を向かってくる車・配達員がいるか */
+  private oncomingBefore(p: { x: number; z: number; y: number; dx: number; dz: number }, width: number, dist: number): boolean {
+    for (const v of this.traffic.vehicles) {
+      if (v.dx * p.dx + v.dz * p.dz > -0.5 || Math.abs(v.y - p.y) > 3) continue;
+      const rx = v.x - p.x;
+      const rz = v.z - p.z;
+      const lon = rx * p.dx + rz * p.dz;
+      if (lon < -(v.length / 2 + 2) || lon > dist) continue;
+      const lat = -rx * p.dz + rz * p.dx;
+      if (lat > -1 && lat < width + 1) return true;
+    }
+    return false;
+  }
+
     const car = this.driving ? CAR_SPEC[this.driving] : null;
     for (const v of this.traffic.contacts(p, car ? { length: car.length, width: car.width } : undefined)) {
       // どちらも止まりかけなら当たったことにしない
@@ -3117,7 +3151,7 @@ export class Game {
         .filter((x) => x.st)
         .sort((x, y) => (p ? Math.hypot(x.st!.x - p.x, x.st!.z - p.z) - Math.hypot(y.st!.x - p.x, y.st!.z - p.z) : 0))[0];
       if (near) {
-        this.phone.setTip(L(`地区を開ける ${near.a.name}（${near.a.stopName}に寄る）`, `Open area ${tr(near.a.name)} (stop at ${placeName(near.a.stopName)})`), () => this.goToArea(near.a.id));
+        this.phone.setTip(L(`${near.a.stopName}に寄ると、${near.a.name}の注文も来る（押すと経路）`, `Stop at ${placeName(near.a.stopName)} to get orders from ${tr(near.a.name)} (tap for route)`), () => this.goToArea(near.a.id));
         return;
       }
     }
@@ -4401,7 +4435,7 @@ export class Game {
     if (lane && ride && !this.paused && performance.now() - this.input.laneSince > LANE_HOLD_MS) ride.shiftLane(lane * LANE_SPEED * dt);
     // 自転車店から出る間は止めておく（配達の草案 40 章）
     if (this.shopOut) this.manual.pedal = false;
-    this.manual.brake = this.shopOut || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.carAheadBrake() ? 1 : 0;
+    this.manual.brake = this.shopOut || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.zoneHold || this.carAheadBrake() ? 1 : 0;
     this.trainer.power.brake = this.manual.brake;
     this.updateTrainer();
     // 冒険の距離はトレーナー以外で走る時だけ使う（冒険の草案 0 章の 7）

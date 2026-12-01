@@ -2578,6 +2578,11 @@ html, body {
   text-overflow: ellipsis;
 }
 .phone-tip.tappable {
+  /* 何をすると何が起きるかを読み切れるよう 2 行まで */
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   background: #fff4cc;
   color: #5b4300;
   font-weight: 700;

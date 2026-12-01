@@ -136,7 +136,29 @@ export function islandAreaOf(p: AddressPoint): AreaId {
 
 export const ISLAND_AREA_RULES: AreaRules = { areas: ISLAND_AREAS, start: "center", areaOf: islandAreaOf };
 
-/** はじめの 3 件は近い注文だけ（受け取り・届け先の距離の範囲 m）【初期値】 */
-export const FIRST_ORDERS = 3;
-export const FIRST_PICKUP: [number, number] = [0, 400];
-export const FIRST_DROP: [number, number] = [300, 900];
+/**
+ * 慣れるまでの注文の距離（2026-12-01 ユーザーの指定）: はじめは近くで終わる注文で配達の流れをつかみ、
+ * 届けた件数に合わせて受け取り・届け先の距離を段々に伸ばす。報酬は距離で決まる（orderReward）ので、距離と一緒に上がる。
+ * until 件未満の間その段を使う。最後の段を過ぎたら、ふつうの範囲（PICKUP_RANGE・DROP_RANGE）【初期値】
+ */
+export const ORDER_RAMP: readonly { until: number; pickup: [number, number]; drop: [number, number] }[] = [
+  { until: 3, pickup: [0, 300], drop: [200, 600] },
+  { until: 6, pickup: [0, 450], drop: [300, 900] },
+  { until: 10, pickup: [100, 600], drop: [400, 1300] },
+];
+/** 慣れるまでの段が終わる件数（車の大きい荷などは、ここから混ぜる） */
+export const RAMP_END = ORDER_RAMP[ORDER_RAMP.length - 1].until;
+/** はじめの段（scripts/order-spot-check.mjs が、作れない所が無いかを確かめる） */
+export const FIRST_ORDERS = ORDER_RAMP[0].until;
+export const FIRST_PICKUP = ORDER_RAMP[0].pickup;
+export const FIRST_DROP = ORDER_RAMP[0].drop;
+
+/**
+ * 届けた件数 delivered の時に試す距離の範囲を、狭い順に返す。今の段で作れない所（店・丁目が範囲に無い）では、次の段で作り直せるように、
+ * 今の段から後の段を全部並べ、最後に空の範囲（ふつうの範囲）を付ける。段を過ぎていれば空の範囲だけ
+ */
+export function orderRanges(delivered: number): { pickupRange?: [number, number]; dropRange?: [number, number] }[] {
+  const i = ORDER_RAMP.findIndex((r) => delivered < r.until);
+  if (i < 0) return [{}];
+  return [...ORDER_RAMP.slice(i).map((r) => ({ pickupRange: r.pickup, dropRange: r.drop })), {}];
+}

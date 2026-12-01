@@ -1,6 +1,6 @@
 {
-  "pages": 12,
-  "samples": 5429,
+  "pages": 6,
+  "samples": 4090,
   "cases": [
     {
       "open": [
@@ -18,7 +18,7 @@
       ],
       "first": true,
       "points": 672,
-      "beforeDead": 0,
+      "beforeDead": 30,
       "afterDead": 0,
       "groups": []
     },
@@ -28,7 +28,7 @@
         "arcade"
       ],
       "first": false,
-      "points": 1536,
+      "points": 1296,
       "beforeDead": 0,
       "afterDead": 0,
       "groups": []
@@ -39,8 +39,8 @@
         "arcade"
       ],
       "first": true,
-      "points": 1536,
-      "beforeDead": 0,
+      "points": 1296,
+      "beforeDead": 33,
       "afterDead": 0,
       "groups": []
     },
@@ -50,10 +50,61 @@
         "port"
       ],
       "first": false,
-      "points": 1745,
-      "beforeDead": 10,
-      "afterDead": 0,
-      "groups": []
+      "points": 1495,
+      "beforeDead": 17,
+      "afterDead": 13,
+      "groups": [
+        {
+          "at": [
+            1000,
+            -1250
+          ],
+          "near": "南町8番地（0m）",
+          "points": 7,
+          "shopsAt": [],
+          "roads": [
+            "h343_0",
+            "h392_0",
+            "h550_0"
+          ]
+        },
+        {
+          "at": [
+            915,
+            -1250
+          ],
+          "near": "南町8番地（85m）",
+          "points": 3,
+          "shopsAt": [],
+          "roads": [
+            "h392_0"
+          ]
+        },
+        {
+          "at": [
+            1000,
+            -1170
+          ],
+          "near": "南町8番地（80m）",
+          "points": 2,
+          "shopsAt": [],
+          "roads": [
+            "h343_0"
+          ]
+        },
+        {
+          "at": [
+            1001,
+            -1406
+          ],
+          "near": "南町8番地（156m）",
+          "points": 1,
+          "shopsAt": [],
+          "roads": [
+            "h550_0"
+          ]
+        }
+      ]
     },
     {
       "open": [
@@ -61,10 +112,61 @@
         "port"
       ],
       "first": true,
-      "points": 1745,
-      "beforeDead": 166,
-      "afterDead": 0,
-      "groups": []
+      "points": 1495,
+      "beforeDead": 173,
+      "afterDead": 13,
+      "groups": [
+        {
+          "at": [
+            1000,
+            -1250
+          ],
+          "near": "南町8番地（0m）",
+          "points": 7,
+          "shopsAt": [],
+          "roads": [
+            "h343_0",
+            "h392_0",
+            "h550_0"
+          ]
+        },
+        {
+          "at": [
+            915,
+            -1250
+          ],
+          "near": "南町8番地（85m）",
+          "points": 3,
+          "shopsAt": [],
+          "roads": [
+            "h392_0"
+          ]
+        },
+        {
+          "at": [
+            1000,
+            -1170
+          ],
+          "near": "南町8番地（80m）",
+          "points": 2,
+          "shopsAt": [],
+          "roads": [
+            "h343_0"
+          ]
+        },
+        {
+          "at": [
+            1001,
+            -1406
+          ],
+          "near": "南町8番地（156m）",
+          "points": 1,
+          "shopsAt": [],
+          "roads": [
+            "h550_0"
+          ]
+        }
+      ]
     },
     {
       "open": [
@@ -73,8 +175,8 @@
         "port"
       ],
       "first": false,
-      "points": 2609,
-      "beforeDead": 10,
+      "points": 2119,
+      "beforeDead": 4,
       "afterDead": 0,
       "groups": []
     },
@@ -84,7 +186,7 @@
         "hill"
       ],
       "first": false,
-      "points": 2006,
+      "points": 1566,
       "beforeDead": 0,
       "afterDead": 0,
       "groups": []
@@ -95,8 +197,8 @@
         "hill"
       ],
       "first": true,
-      "points": 2006,
-      "beforeDead": 99,
+      "points": 1566,
+      "beforeDead": 112,
       "afterDead": 0,
       "groups": []
     },
@@ -107,7 +209,7 @@
         "hill"
       ],
       "first": false,
-      "points": 2870,
+      "points": 2190,
       "beforeDead": 0,
       "afterDead": 0,
       "groups": []
@@ -119,10 +221,61 @@
         "hill"
       ],
       "first": false,
-      "points": 3079,
-      "beforeDead": 10,
-      "afterDead": 0,
-      "groups": []
+      "points": 2389,
+      "beforeDead": 13,
+      "afterDead": 13,
+      "groups": [
+        {
+          "at": [
+            1000,
+            -1250
+          ],
+          "near": "南町8番地（0m）",
+          "points": 7,
+          "shopsAt": [],
+          "roads": [
+            "h343_0",
+            "h392_0",
+            "h550_0"
+          ]
+        },
+        {
+          "at": [
+            915,
+            -1250
+          ],
+          "near": "南町8番地（85m）",
+          "points": 3,
+          "shopsAt": [],
+          "roads": [
+            "h392_0"
+          ]
+        },
+        {
+          "at": [
+            1000,
+            -1170
+          ],
+          "near": "南町8番地（80m）",
+          "points": 2,
+          "shopsAt": [],
+          "roads": [
+            "h343_0"
+          ]
+        },
+        {
+          "at": [
+            1001,
+            -1406
+          ],
+          "near": "南町8番地（156m）",
+          "points": 1,
+          "shopsAt": [],
+          "roads": [
+            "h550_0"
+          ]
+        }
+      ]
     },
     {
       "open": [
@@ -132,8 +285,8 @@
         "hill"
       ],
       "first": false,
-      "points": 3943,
-      "beforeDead": 10,
+      "points": 3013,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -143,8 +296,8 @@
         "forest"
       ],
       "first": false,
-      "points": 1782,
-      "beforeDead": 1,
+      "points": 1441,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -154,8 +307,8 @@
         "forest"
       ],
       "first": true,
-      "points": 1782,
-      "beforeDead": 79,
+      "points": 1441,
+      "beforeDead": 58,
       "afterDead": 0,
       "groups": []
     },
@@ -166,8 +319,8 @@
         "forest"
       ],
       "first": false,
-      "points": 2646,
-      "beforeDead": 1,
+      "points": 2065,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -178,8 +331,8 @@
         "forest"
       ],
       "first": false,
-      "points": 2855,
-      "beforeDead": 11,
+      "points": 2264,
+      "beforeDead": 4,
       "afterDead": 0,
       "groups": []
     },
@@ -191,8 +344,8 @@
         "forest"
       ],
       "first": false,
-      "points": 3719,
-      "beforeDead": 11,
+      "points": 2888,
+      "beforeDead": 4,
       "afterDead": 0,
       "groups": []
     },
@@ -203,8 +356,8 @@
         "forest"
       ],
       "first": false,
-      "points": 3116,
-      "beforeDead": 1,
+      "points": 2335,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -216,8 +369,8 @@
         "forest"
       ],
       "first": false,
-      "points": 3980,
-      "beforeDead": 1,
+      "points": 2959,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -229,8 +382,8 @@
         "forest"
       ],
       "first": false,
-      "points": 4189,
-      "beforeDead": 11,
+      "points": 3158,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -243,8 +396,8 @@
         "forest"
       ],
       "first": false,
-      "points": 5053,
-      "beforeDead": 11,
+      "points": 3782,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -254,8 +407,8 @@
         "cape"
       ],
       "first": false,
-      "points": 1048,
-      "beforeDead": 12,
+      "points": 980,
+      "beforeDead": 18,
       "afterDead": 0,
       "groups": []
     },
@@ -265,8 +418,8 @@
         "cape"
       ],
       "first": true,
-      "points": 1048,
-      "beforeDead": 137,
+      "points": 980,
+      "beforeDead": 159,
       "afterDead": 0,
       "groups": []
     },
@@ -277,8 +430,8 @@
         "cape"
       ],
       "first": false,
-      "points": 1912,
-      "beforeDead": 12,
+      "points": 1604,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -289,8 +442,8 @@
         "cape"
       ],
       "first": false,
-      "points": 2121,
-      "beforeDead": 23,
+      "points": 1803,
+      "beforeDead": 21,
       "afterDead": 0,
       "groups": []
     },
@@ -302,8 +455,8 @@
         "cape"
       ],
       "first": false,
-      "points": 2985,
-      "beforeDead": 23,
+      "points": 2427,
+      "beforeDead": 4,
       "afterDead": 0,
       "groups": []
     },
@@ -314,8 +467,8 @@
         "cape"
       ],
       "first": false,
-      "points": 2382,
-      "beforeDead": 12,
+      "points": 1874,
+      "beforeDead": 18,
       "afterDead": 0,
       "groups": []
     },
@@ -327,8 +480,8 @@
         "cape"
       ],
       "first": false,
-      "points": 3246,
-      "beforeDead": 12,
+      "points": 2498,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -340,8 +493,8 @@
         "cape"
       ],
       "first": false,
-      "points": 3455,
-      "beforeDead": 23,
+      "points": 2697,
+      "beforeDead": 17,
       "afterDead": 0,
       "groups": []
     },
@@ -354,8 +507,8 @@
         "cape"
       ],
       "first": false,
-      "points": 4319,
-      "beforeDead": 23,
+      "points": 3321,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -366,8 +519,8 @@
         "cape"
       ],
       "first": false,
-      "points": 2158,
-      "beforeDead": 13,
+      "points": 1749,
+      "beforeDead": 1,
       "afterDead": 0,
       "groups": []
     },
@@ -379,8 +532,8 @@
         "cape"
       ],
       "first": false,
-      "points": 3022,
-      "beforeDead": 13,
+      "points": 2373,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -392,8 +545,8 @@
         "cape"
       ],
       "first": false,
-      "points": 3231,
-      "beforeDead": 24,
+      "points": 2572,
+      "beforeDead": 4,
       "afterDead": 0,
       "groups": []
     },
@@ -406,8 +559,8 @@
         "cape"
       ],
       "first": false,
-      "points": 4095,
-      "beforeDead": 24,
+      "points": 3196,
+      "beforeDead": 4,
       "afterDead": 0,
       "groups": []
     },
@@ -419,8 +572,8 @@
         "cape"
       ],
       "first": false,
-      "points": 3492,
-      "beforeDead": 13,
+      "points": 2643,
+      "beforeDead": 1,
       "afterDead": 0,
       "groups": []
     },
@@ -433,8 +586,8 @@
         "cape"
       ],
       "first": false,
-      "points": 4356,
-      "beforeDead": 13,
+      "points": 3267,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -447,8 +600,8 @@
         "cape"
       ],
       "first": false,
-      "points": 4565,
-      "beforeDead": 24,
+      "points": 3466,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     },
@@ -462,8 +615,8 @@
         "cape"
       ],
       "first": false,
-      "points": 5429,
-      "beforeDead": 24,
+      "points": 4090,
+      "beforeDead": 0,
       "afterDead": 0,
       "groups": []
     }

@@ -61,6 +61,8 @@ export function musicTrack(s: MusicState, current: TrackId): TrackId {
 type Layer = "pad" | "bass" | "hat" | "kick" | "snare" | "stab" | "lead" | "arp";
 const LAYERS: Layer[] = ["pad", "bass", "hat", "kick", "snare", "stab", "lead", "arp"];
 const BAR_STEPS = 16;
+/** 旋律の大きさに掛ける数（BGM を環境音くらいに引く） */
+const LEAD_SCALE = 0.55;
 
 export interface TrackDef {
   bpm: number;
@@ -353,7 +355,9 @@ class Player {
         let len = 1;
         while (s / 2 + len < 8 && row[s / 2 + len] === -2) len++;
         const soft = weatherTone(st).softLead;
-        this.pluck("lead", m, t, STEP * 2 * len, soft ? "sine" : d.lead.wave, soft ? d.lead.peak * 1.3 : d.lead.peak, d.lead.cut, true);
+        // 旋律は背景に引く（環境音くらいの大きさで良い。2026-12-01、ユーザー）
+        const leadPeak = d.lead.peak * LEAD_SCALE;
+        this.pluck("lead", m, t, STEP * 2 * len, soft ? "sine" : d.lead.wave, soft ? leadPeak * 1.3 : leadPeak, d.lead.cut, true);
       }
     }
     if (this.on("arp")) {
@@ -378,19 +382,21 @@ class Player {
       f.connect(dest);
       dest = f;
     }
-    for (const det of [-6, 6]) {
+    // 伸ばし続ける和音は弦の合奏のように聞こえて強かった（2026-12-01、ユーザー「ストリングス過ぎる」）。
+    // 柔らかい鍵盤のように、打った後に減っていく音にする（正弦波と 1 オクターブ上の弱い正弦波、波の種類は曲の定義を使わない）
+    for (const [mul, amp] of [[1, 1], [2, 0.18]] as const) {
       const o = ctx.createOscillator();
-      o.type = p.wave;
-      o.frequency.value = hz(midi);
-      o.detune.value = det;
+      o.type = "sine";
+      o.frequency.value = hz(midi) * mul;
       const g = ctx.createGain();
+      const peak = p.peak * 1.6 * amp;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(p.peak, t + 0.35);
-      g.gain.setValueAtTime(p.peak, t + len - 0.3);
-      g.gain.linearRampToValueAtTime(0.0001, t + len + 0.25);
+      g.gain.linearRampToValueAtTime(peak, t + 0.012);
+      g.gain.setTargetAtTime(peak * 0.25, t + 0.02, 0.35);
+      g.gain.setTargetAtTime(0.0001, t + Math.min(len, 2.4), 0.25);
       o.connect(g).connect(dest);
       o.start(t);
-      o.stop(t + len + 0.3);
+      o.stop(t + Math.min(len, 2.4) + 1.2);
     }
     this.count1("pad");
   }

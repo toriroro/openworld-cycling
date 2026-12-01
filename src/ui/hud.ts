@@ -511,13 +511,17 @@ export class Hud {
     const main = nm(st.address ?? st.roadName);
     if (this.whereMain.textContent !== main) this.whereMain.textContent = main;
     const hd = st.heading ?? 0;
-    const dir8 = COMPASS_8[Math.round(hd / 45) % 8];
+    const dir8 = COMPASS_8[((Math.round(hd / 45) % 8) + 8) % 8];
     const dirText = L(`${dir8}へ`, `→ ${tr(dir8)}`);
     if (this.whereDir.textContent !== dirText) this.whereDir.textContent = dirText;
     // 上が進む向きなので、北は −heading の向き（1° 以上変わった時だけ動かす）
-    if (!(Math.abs(hd - this.headingShown) < 1)) {
-      this.headingShown = hd;
-      this.needle.style.transform = `rotate(${-hd}deg)`;
+    // 角度は前の表示から近い方へ続けて足す（359° → 1° で CSS の transition が一周しないように）
+    const first = Number.isNaN(this.headingShown);
+    if (first) this.headingShown = hd;
+    const step = ((((hd - this.headingShown) % 360) + 540) % 360) - 180;
+    if (first || !(Math.abs(step) < 1)) {
+      this.headingShown += step;
+      this.needle.style.transform = `rotate(${-this.headingShown}deg)`;
     }
     // 2 行目は道の名前・持ち主の業者・行き先までと、知らせだけ（標高・時刻・天候は詳しい数字の方へ。配達の草案 27.6）
     const goal = st.goalDistance != null ? `${(st.goalDistance / 1000).toFixed(1)} km` : "";
