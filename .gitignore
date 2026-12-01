@@ -28,3 +28,6 @@ assets-source/hokkaido/plateau/
 # 歩く人の Blender の作業ファイル（scripts/build-pedestrians.py で作り直せる）
 assets-source/pedestrians/v1/*.blend
 assets-source/pedestrians/v1/*.blend1
+
+# ラジオの声の合成した WAV（scripts/radio-voice-build.mjs で作り直せる。配る m4a は public/radio/voice に入れる）
+assets-source/radio/wav/

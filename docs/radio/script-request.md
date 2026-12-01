@@ -1,6 +1,6 @@
 # ラジオの台本の依頼文（外部の LLM に貼る用）
 
-使い方: 下の「---- ここから ----」から「---- ここまで ----」までを、そのまま外部の LLM に貼る。1 回で全部が長すぎる時は、最後の「今回作る分」だけを替えて、局ごと（`shiokaze`・`machikado`・`yofuke`）に分けて頼む。受け取った JSON は `assets-src/radio/` に置き、確かめてから声にする（`docs/history/specs/2026-12-01-radio-voice-draft.md`）。
+使い方: 下の「---- ここから ----」から「---- ここまで ----」までを、そのまま外部の LLM に貼る。1 回で全部が長すぎる時は、最後の「今回作る分」だけを替えて、局ごと（`shiokaze`・`machikado`・`yofuke`）に分けて頼む。受け取った JSON は `assets-source/radio/` に置き、確かめてから声にする（`docs/history/specs/2026-12-01-radio-voice-draft.md`）。
 
 ---- ここから ----
 

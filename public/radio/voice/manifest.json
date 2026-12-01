@@ -1,0 +1,1543 @@
+{
+ "version": 3,
+ "credits": [
+  "VOICEVOX:冥鳴ひまり",
+  "VOICEVOX:ちび式じい",
+  "VOICEVOX:満別花丸",
+  "VOICEVOX:雨晴はう",
+  "VOICEVOX:雀松朱司",
+  "VOICEVOX:猫使アル"
+ ],
+ "items": {
+  "machikado.goals.all_done.1": {
+   "dur": 3.18,
+   "sig": "5dc8324f804f",
+   "wavSig": "989c745f7e20"
+  },
+  "machikado.goals.none.1": {
+   "dur": 3.41,
+   "sig": "4b1772a6e7d2",
+   "wavSig": "bc64d88ef11f"
+  },
+  "machikado.goals.some.1": {
+   "dur": 3.48,
+   "sig": "23ff1e7e2786",
+   "wavSig": "09afcf881744"
+  },
+  "machikado.ident.1": {
+   "dur": 3.57,
+   "sig": "81a27c8a4d05",
+   "wavSig": "c9b82892ed78"
+  },
+  "machikado.ident.2": {
+   "dur": 2.67,
+   "sig": "adf48edb4235",
+   "wavSig": "9b7d36c06eeb"
+  },
+  "machikado.ident.3": {
+   "dur": 2.93,
+   "sig": "24cb25d66f0e",
+   "wavSig": "cbd9d63fbfde"
+  },
+  "machikado.ride.any.1": {
+   "dur": 3.52,
+   "sig": "5d04636ac731",
+   "wavSig": "54080d0ff00b"
+  },
+  "machikado.ride.bike.1": {
+   "dur": 3.4,
+   "sig": "8d0ed866167f",
+   "wavSig": "b1c389246314"
+  },
+  "machikado.ride.car.1": {
+   "dur": 3.41,
+   "sig": "e2ada57a0ddb",
+   "wavSig": "a835d3cb74ad"
+  },
+  "machikado.song_intro.0.1": {
+   "dur": 4.16,
+   "sig": "ae27337ac4fa",
+   "wavSig": "a10fe34dbb18"
+  },
+  "machikado.song_intro.1.1": {
+   "dur": 3.13,
+   "sig": "28bf748fc35d",
+   "wavSig": "5605b86e3462"
+  },
+  "machikado.song_intro.2.1": {
+   "dur": 3.37,
+   "sig": "b1b6a3b8a6a4",
+   "wavSig": "dcb1bddbaab7"
+  },
+  "machikado.song_intro.3.1": {
+   "dur": 3.38,
+   "sig": "23065fc02624",
+   "wavSig": "5d2300ffbef1"
+  },
+  "machikado.song_intro.4.1": {
+   "dur": 3.21,
+   "sig": "b91e4889ef71",
+   "wavSig": "7e83b6668c7f"
+  },
+  "machikado.song_intro.5.1": {
+   "dur": 2.35,
+   "sig": "3033b642537f",
+   "wavSig": "452e4c629346"
+  },
+  "machikado.song_intro.6.1": {
+   "dur": 3.91,
+   "sig": "627299a3e83e",
+   "wavSig": "dead798d8770"
+  },
+  "machikado.song_intro.7.1": {
+   "dur": 3.78,
+   "sig": "f7f102d361f6",
+   "wavSig": "6225df7fdf34"
+  },
+  "machikado.talk.delivery.1.1": {
+   "dur": 5.33,
+   "sig": "b28138a9ffdd",
+   "wavSig": "a58f12db4ff6"
+  },
+  "machikado.talk.delivery.1.2": {
+   "dur": 5.47,
+   "sig": "30f990e3c890",
+   "wavSig": "44eec04489a4"
+  },
+  "machikado.talk.delivery.1.3": {
+   "dur": 4.94,
+   "sig": "26b68fd5a0f3",
+   "wavSig": "f44c1927220c"
+  },
+  "machikado.talk.delivery.1.4": {
+   "dur": 5.19,
+   "sig": "794a38b2a1da",
+   "wavSig": "726001014ffa"
+  },
+  "machikado.talk.delivery.1.5": {
+   "dur": 4.96,
+   "sig": "d7d4da8eac03",
+   "wavSig": "6b8b27564487"
+  },
+  "machikado.talk.delivery.1.6": {
+   "dur": 4.97,
+   "sig": "6e03ad424767",
+   "wavSig": "9d80a4000747"
+  },
+  "machikado.talk.delivery.2.1": {
+   "dur": 4.34,
+   "sig": "e3ef65f30016",
+   "wavSig": "1fd6337688a8"
+  },
+  "machikado.talk.delivery.2.2": {
+   "dur": 4.74,
+   "sig": "72ae835e11a2",
+   "wavSig": "3e83890b6988"
+  },
+  "machikado.talk.delivery.2.3": {
+   "dur": 4.86,
+   "sig": "756283e16c45",
+   "wavSig": "fef3f9721ac5"
+  },
+  "machikado.talk.delivery.2.4": {
+   "dur": 5.33,
+   "sig": "f7f700008455",
+   "wavSig": "bf764f49e2c6"
+  },
+  "machikado.talk.delivery.2.5": {
+   "dur": 4.42,
+   "sig": "5330f7591491",
+   "wavSig": "4fca47420efd"
+  },
+  "machikado.talk.delivery.2.6": {
+   "dur": 5.23,
+   "sig": "8346215e8ab8",
+   "wavSig": "5337f34ddf2c"
+  },
+  "machikado.talk.mail.1.1": {
+   "dur": 4.53,
+   "sig": "f5541b1154d6",
+   "wavSig": "6ffdfceba0a6"
+  },
+  "machikado.talk.mail.1.2": {
+   "dur": 4.62,
+   "sig": "4da0411de72c",
+   "wavSig": "4371051ae3b9"
+  },
+  "machikado.talk.mail.1.3": {
+   "dur": 4.12,
+   "sig": "679975ea0746",
+   "wavSig": "aee54879eea8"
+  },
+  "machikado.talk.mail.1.4": {
+   "dur": 4.96,
+   "sig": "24e10759a135",
+   "wavSig": "d149ce60144e"
+  },
+  "machikado.talk.mail.1.5": {
+   "dur": 4.72,
+   "sig": "a5373fc25b66",
+   "wavSig": "ec5abc6e49d4"
+  },
+  "machikado.talk.mail.1.6": {
+   "dur": 6,
+   "sig": "ed783086f4f8",
+   "wavSig": "3be41930a6a0"
+  },
+  "machikado.talk.mail.2.1": {
+   "dur": 4.31,
+   "sig": "0a6c540e1503",
+   "wavSig": "bafa8345e751"
+  },
+  "machikado.talk.mail.2.2": {
+   "dur": 5.19,
+   "sig": "ba046869b64a",
+   "wavSig": "131807e6bbc2"
+  },
+  "machikado.talk.mail.2.3": {
+   "dur": 4.04,
+   "sig": "eeb4fc7bc4f9",
+   "wavSig": "a77cc0633ddc"
+  },
+  "machikado.talk.mail.2.4": {
+   "dur": 4.7,
+   "sig": "fd279cdd0fba",
+   "wavSig": "50216d41e88a"
+  },
+  "machikado.talk.mail.2.5": {
+   "dur": 5.06,
+   "sig": "2a8140298442",
+   "wavSig": "af5630b8de09"
+  },
+  "machikado.talk.mail.2.6": {
+   "dur": 4.34,
+   "sig": "0d2a3027b688",
+   "wavSig": "4b71a3d67c5b"
+  },
+  "machikado.talk.mail.3.1": {
+   "dur": 4.75,
+   "sig": "e7a21a2da3ef",
+   "wavSig": "ca8f5160d7aa"
+  },
+  "machikado.talk.mail.3.2": {
+   "dur": 5.75,
+   "sig": "39ad120372c4",
+   "wavSig": "acd40a3b71da"
+  },
+  "machikado.talk.mail.3.3": {
+   "dur": 4.4,
+   "sig": "f93b3bcb7acd",
+   "wavSig": "1c642dd01653"
+  },
+  "machikado.talk.mail.3.4": {
+   "dur": 4.64,
+   "sig": "88b408abbe95",
+   "wavSig": "40d5b0cce6b9"
+  },
+  "machikado.talk.mail.3.5": {
+   "dur": 4.83,
+   "sig": "0240cfdef100",
+   "wavSig": "0ec5b19dabf6"
+  },
+  "machikado.talk.mail.3.6": {
+   "dur": 5.9,
+   "sig": "999fd11f05ac",
+   "wavSig": "aa0428df77c7"
+  },
+  "machikado.talk.song.1.1": {
+   "dur": 4.81,
+   "sig": "8c4691d745ba",
+   "wavSig": "bbc4d87a2491"
+  },
+  "machikado.talk.song.1.2": {
+   "dur": 5.1,
+   "sig": "f2af13333dc8",
+   "wavSig": "c4789d5080e1"
+  },
+  "machikado.talk.song.1.3": {
+   "dur": 4.55,
+   "sig": "5533c3133fdf",
+   "wavSig": "861cc6602eff"
+  },
+  "machikado.talk.song.1.4": {
+   "dur": 4.64,
+   "sig": "c5a69e1c60f9",
+   "wavSig": "7e38a1cc6786"
+  },
+  "machikado.talk.song.1.5": {
+   "dur": 4.38,
+   "sig": "b259c991fb31",
+   "wavSig": "d178b1ef2879"
+  },
+  "machikado.talk.song.1.6": {
+   "dur": 4.48,
+   "sig": "b87bcb44dde6",
+   "wavSig": "ab3a92c896b3"
+  },
+  "machikado.talk.song.2.1": {
+   "dur": 4.49,
+   "sig": "30d0713390a3",
+   "wavSig": "9c39d2abce0f"
+  },
+  "machikado.talk.song.2.2": {
+   "dur": 5.27,
+   "sig": "a04549d4d962",
+   "wavSig": "f43e11646efe"
+  },
+  "machikado.talk.song.2.3": {
+   "dur": 4.43,
+   "sig": "37b15fce7343",
+   "wavSig": "91f24792321e"
+  },
+  "machikado.talk.song.2.4": {
+   "dur": 5.55,
+   "sig": "a1be0aff3e89",
+   "wavSig": "805a3b2a9894"
+  },
+  "machikado.talk.song.2.5": {
+   "dur": 4.17,
+   "sig": "fbef1b63d1fd",
+   "wavSig": "0ebef501a75c"
+  },
+  "machikado.talk.song.2.6": {
+   "dur": 5.77,
+   "sig": "103d0096e373",
+   "wavSig": "0399eab8fbee"
+  },
+  "machikado.talk.town.1.1": {
+   "dur": 4.28,
+   "sig": "48c502e03689",
+   "wavSig": "c46e3406ae41"
+  },
+  "machikado.talk.town.1.2": {
+   "dur": 4.87,
+   "sig": "40551cac9448",
+   "wavSig": "bc5680b43496"
+  },
+  "machikado.talk.town.1.3": {
+   "dur": 3.64,
+   "sig": "1ab05087a5f5",
+   "wavSig": "e2fb6772c02d"
+  },
+  "machikado.talk.town.1.4": {
+   "dur": 4.94,
+   "sig": "8418ac6353e5",
+   "wavSig": "baf2ac14ea9c"
+  },
+  "machikado.talk.town.1.5": {
+   "dur": 3.54,
+   "sig": "78fd7faac474",
+   "wavSig": "fda1925c3ce8"
+  },
+  "machikado.talk.town.1.6": {
+   "dur": 5.9,
+   "sig": "ed8d786f552c",
+   "wavSig": "780a88f8d024"
+  },
+  "machikado.talk.town.2.1": {
+   "dur": 4.32,
+   "sig": "3b32edb2f6af",
+   "wavSig": "033fe16eba31"
+  },
+  "machikado.talk.town.2.2": {
+   "dur": 4.77,
+   "sig": "c91e2ad40be1",
+   "wavSig": "d37a785aeff0"
+  },
+  "machikado.talk.town.2.3": {
+   "dur": 4.17,
+   "sig": "72fb98ce1738",
+   "wavSig": "33ce5c32ba47"
+  },
+  "machikado.talk.town.2.4": {
+   "dur": 4.77,
+   "sig": "977e0db0e12d",
+   "wavSig": "1a2e3a173025"
+  },
+  "machikado.talk.town.2.5": {
+   "dur": 4.53,
+   "sig": "e5195045d760",
+   "wavSig": "83b688d6cc3f"
+  },
+  "machikado.talk.town.2.6": {
+   "dur": 4.51,
+   "sig": "00556251034a",
+   "wavSig": "17a07d305d49"
+  },
+  "machikado.talk.town.3.1": {
+   "dur": 4.21,
+   "sig": "680d9c83fc8c",
+   "wavSig": "e2727a66a5c2"
+  },
+  "machikado.talk.town.3.2": {
+   "dur": 5.2,
+   "sig": "359371c45d4b",
+   "wavSig": "c7e2004b04ca"
+  },
+  "machikado.talk.town.3.3": {
+   "dur": 4.16,
+   "sig": "b529ef576c0f",
+   "wavSig": "fbf14608fec5"
+  },
+  "machikado.talk.town.3.4": {
+   "dur": 4.5,
+   "sig": "d018a05289a7",
+   "wavSig": "f135118288a6"
+  },
+  "machikado.talk.town.3.5": {
+   "dur": 3.91,
+   "sig": "e0767a4acee1",
+   "wavSig": "472726fff1fd"
+  },
+  "machikado.talk.town.3.6": {
+   "dur": 5.07,
+   "sig": "da222b38aea4",
+   "wavSig": "ec25ec4c8368"
+  },
+  "machikado.time.evening.1": {
+   "dur": 3.6,
+   "sig": "79049fed03a2",
+   "wavSig": "d06f2b99d471"
+  },
+  "machikado.time.evening.2": {
+   "dur": 3.23,
+   "sig": "bf517ada584a",
+   "wavSig": "fbb6482b587e"
+  },
+  "machikado.time.late.1": {
+   "dur": 3.28,
+   "sig": "a890ffe65c8d",
+   "wavSig": "026ac7b6829a"
+  },
+  "machikado.time.late.2": {
+   "dur": 3.38,
+   "sig": "9c46cc2998ba",
+   "wavSig": "575875ec692c"
+  },
+  "machikado.time.morning.1": {
+   "dur": 3.6,
+   "sig": "75d27dd50a94",
+   "wavSig": "518fc86388e5"
+  },
+  "machikado.time.morning.2": {
+   "dur": 3.37,
+   "sig": "dd88c3ef3878",
+   "wavSig": "bf7ba7ed2967"
+  },
+  "machikado.time.night.1": {
+   "dur": 3.13,
+   "sig": "1a697b1a4120",
+   "wavSig": "78638095848b"
+  },
+  "machikado.time.night.2": {
+   "dur": 3.29,
+   "sig": "1e57ebb38282",
+   "wavSig": "7eab0e9dd869"
+  },
+  "machikado.time.noon.1": {
+   "dur": 3.45,
+   "sig": "de3694fd0dd9",
+   "wavSig": "13aaa37ccd87"
+  },
+  "machikado.time.noon.2": {
+   "dur": 3.63,
+   "sig": "7598827d8cb5",
+   "wavSig": "fe6c861279f0"
+  },
+  "machikado.weather_change.clear.1": {
+   "dur": 3.01,
+   "sig": "15d61e89baec",
+   "wavSig": "e23d9ba74c5c"
+  },
+  "machikado.weather_change.cloudy.1": {
+   "dur": 4.16,
+   "sig": "b9741236f8d5",
+   "wavSig": "b8cfb6675b0a"
+  },
+  "machikado.weather_change.fog.1": {
+   "dur": 3.25,
+   "sig": "357cce648a23",
+   "wavSig": "a6f7a469157b"
+  },
+  "machikado.weather_change.rain.1": {
+   "dur": 3.63,
+   "sig": "dfb5017539e7",
+   "wavSig": "7c88de3b1210"
+  },
+  "machikado.weather_change.snow.1": {
+   "dur": 3.52,
+   "sig": "91acc8bf7de8",
+   "wavSig": "d637afa61ea1"
+  },
+  "machikado.weather_now.clear.1": {
+   "dur": 3.1,
+   "sig": "352b0acbe46f",
+   "wavSig": "2242fe391b8c"
+  },
+  "machikado.weather_now.clear.2": {
+   "dur": 3,
+   "sig": "269e51b53c77",
+   "wavSig": "5533f3203e18"
+  },
+  "machikado.weather_now.cloudy.1": {
+   "dur": 3.57,
+   "sig": "0a89dd184f1e",
+   "wavSig": "9797f7294450"
+  },
+  "machikado.weather_now.cloudy.2": {
+   "dur": 3.43,
+   "sig": "483fdc2f5702",
+   "wavSig": "c9d05d6eb995"
+  },
+  "machikado.weather_now.fog.1": {
+   "dur": 3.66,
+   "sig": "149a17eb5f17",
+   "wavSig": "bbc998f0e32c"
+  },
+  "machikado.weather_now.fog.2": {
+   "dur": 3.76,
+   "sig": "99dd25d12b0e",
+   "wavSig": "7c78bd915248"
+  },
+  "machikado.weather_now.rain.1": {
+   "dur": 2.79,
+   "sig": "5a068a8cc120",
+   "wavSig": "8c5484f96147"
+  },
+  "machikado.weather_now.rain.2": {
+   "dur": 3.34,
+   "sig": "d490906b7bd1",
+   "wavSig": "d3742f535863"
+  },
+  "machikado.weather_now.snow.1": {
+   "dur": 2.91,
+   "sig": "7ab206badaba",
+   "wavSig": "506796d93483"
+  },
+  "machikado.weather_now.snow.2": {
+   "dur": 3.15,
+   "sig": "700971a8238a",
+   "wavSig": "2da04828ecff"
+  },
+  "shiokaze.goals.all_done.1": {
+   "dur": 4.28,
+   "sig": "007675ccb32c",
+   "wavSig": "1d4d87a9c674"
+  },
+  "shiokaze.goals.none.1": {
+   "dur": 3.78,
+   "sig": "02490efc2d7c",
+   "wavSig": "2b650c9c17ce"
+  },
+  "shiokaze.goals.some.1": {
+   "dur": 4.68,
+   "sig": "c0ab19066ef9",
+   "wavSig": "20a3fbb7239c"
+  },
+  "shiokaze.ident.1": {
+   "dur": 3.97,
+   "sig": "f518e58af03f",
+   "wavSig": "534a8ecc0161"
+  },
+  "shiokaze.ident.2": {
+   "dur": 3.92,
+   "sig": "8acafcb5d6bf",
+   "wavSig": "7d946934a34a"
+  },
+  "shiokaze.ident.3": {
+   "dur": 3.89,
+   "sig": "ea1859d8d7ac",
+   "wavSig": "215264321aa0"
+  },
+  "shiokaze.ride.any.1": {
+   "dur": 4.21,
+   "sig": "e1948bbd7d2b",
+   "wavSig": "e9bdcc2bca66"
+  },
+  "shiokaze.ride.bike.1": {
+   "dur": 4.38,
+   "sig": "1902a2c74f5a",
+   "wavSig": "646d3c502c9f"
+  },
+  "shiokaze.ride.car.1": {
+   "dur": 4.21,
+   "sig": "9dc804981fbe",
+   "wavSig": "004a89aebfae"
+  },
+  "shiokaze.song_intro.0.1": {
+   "dur": 4.11,
+   "sig": "1d19d5167115",
+   "wavSig": "3f339feef497"
+  },
+  "shiokaze.song_intro.1.1": {
+   "dur": 4.3,
+   "sig": "afc11ded549f",
+   "wavSig": "ecb90b5cf327"
+  },
+  "shiokaze.song_intro.2.1": {
+   "dur": 3.63,
+   "sig": "cf5c199e990f",
+   "wavSig": "de8a3b22ba88"
+  },
+  "shiokaze.song_intro.3.1": {
+   "dur": 3.91,
+   "sig": "ef595f0cef29",
+   "wavSig": "a6f57895ab39"
+  },
+  "shiokaze.song_intro.4.1": {
+   "dur": 4.24,
+   "sig": "3d61c608a7cb",
+   "wavSig": "4696bd5525cd"
+  },
+  "shiokaze.song_intro.5.1": {
+   "dur": 3.52,
+   "sig": "7ede4c992a81",
+   "wavSig": "5fd85304ed0a"
+  },
+  "shiokaze.song_intro.6.1": {
+   "dur": 3.77,
+   "sig": "d4b08dcb7aad",
+   "wavSig": "33d384e3ed80"
+  },
+  "shiokaze.song_intro.7.1": {
+   "dur": 3.86,
+   "sig": "edc4d3c5356a",
+   "wavSig": "1c80e56e5192"
+  },
+  "shiokaze.talk.delivery.1.1": {
+   "dur": 5.77,
+   "sig": "f10b1a1bedc9",
+   "wavSig": "9de723f40a4f"
+  },
+  "shiokaze.talk.delivery.1.2": {
+   "dur": 8.7,
+   "sig": "e4911263f6f5",
+   "wavSig": "92938d2a7c94"
+  },
+  "shiokaze.talk.delivery.1.3": {
+   "dur": 5.27,
+   "sig": "e791ba4a6653",
+   "wavSig": "d30a496d5c7f"
+  },
+  "shiokaze.talk.delivery.1.4": {
+   "dur": 7.6,
+   "sig": "09596d5688e3",
+   "wavSig": "7f9729e36f2d"
+  },
+  "shiokaze.talk.delivery.1.5": {
+   "dur": 5.09,
+   "sig": "f22f86a16052",
+   "wavSig": "7f064daf665f"
+  },
+  "shiokaze.talk.delivery.1.6": {
+   "dur": 7.8,
+   "sig": "271b21743e44",
+   "wavSig": "3cc2581bcae5"
+  },
+  "shiokaze.talk.delivery.2.1": {
+   "dur": 5.86,
+   "sig": "fc0b5fcd674e",
+   "wavSig": "5a1777713261"
+  },
+  "shiokaze.talk.delivery.2.2": {
+   "dur": 7.9,
+   "sig": "291bffc27c49",
+   "wavSig": "76c90881fce8"
+  },
+  "shiokaze.talk.delivery.2.3": {
+   "dur": 5.08,
+   "sig": "5413fa736628",
+   "wavSig": "08d7ff777662"
+  },
+  "shiokaze.talk.delivery.2.4": {
+   "dur": 8,
+   "sig": "637294b8a9ec",
+   "wavSig": "3b0bdb17cce6"
+  },
+  "shiokaze.talk.delivery.2.5": {
+   "dur": 5.66,
+   "sig": "241566d9a897",
+   "wavSig": "5772abff99dc"
+  },
+  "shiokaze.talk.delivery.2.6": {
+   "dur": 8.1,
+   "sig": "401bfe4f1cdc",
+   "wavSig": "30015ff975d4"
+  },
+  "shiokaze.talk.mail.1.1": {
+   "dur": 5.35,
+   "sig": "ccf092963317",
+   "wavSig": "9099bcb3fe9b"
+  },
+  "shiokaze.talk.mail.1.2": {
+   "dur": 8,
+   "sig": "d3186fc48f94",
+   "wavSig": "b5c2b5310fa6"
+  },
+  "shiokaze.talk.mail.1.3": {
+   "dur": 5.18,
+   "sig": "c38a9c673a60",
+   "wavSig": "b774b57f3120"
+  },
+  "shiokaze.talk.mail.1.4": {
+   "dur": 7.1,
+   "sig": "915d72c525a3",
+   "wavSig": "629b1539ec9c"
+  },
+  "shiokaze.talk.mail.1.5": {
+   "dur": 4.72,
+   "sig": "86eac0ef57c0",
+   "wavSig": "b8ef78131daa"
+  },
+  "shiokaze.talk.mail.1.6": {
+   "dur": 6.4,
+   "sig": "29d960c33043",
+   "wavSig": "a15974919f10"
+  },
+  "shiokaze.talk.mail.2.1": {
+   "dur": 5.85,
+   "sig": "9c24556e95b6",
+   "wavSig": "506b642bd1b9"
+  },
+  "shiokaze.talk.mail.2.2": {
+   "dur": 7.5,
+   "sig": "831b24adee04",
+   "wavSig": "ce097fd91469"
+  },
+  "shiokaze.talk.mail.2.3": {
+   "dur": 5.45,
+   "sig": "8ec873cb9fe8",
+   "wavSig": "92c2fe33aa72"
+  },
+  "shiokaze.talk.mail.2.4": {
+   "dur": 6.5,
+   "sig": "a72c2909fde9",
+   "wavSig": "e3b381ae5821"
+  },
+  "shiokaze.talk.mail.2.5": {
+   "dur": 5.49,
+   "sig": "8296deb3a6f6",
+   "wavSig": "ed8957b812ec"
+  },
+  "shiokaze.talk.mail.2.6": {
+   "dur": 7,
+   "sig": "92333b4a24c4",
+   "wavSig": "c11dbc827b76"
+  },
+  "shiokaze.talk.mail.3.1": {
+   "dur": 5.58,
+   "sig": "41c2bcc86d60",
+   "wavSig": "574ff23a8215"
+  },
+  "shiokaze.talk.mail.3.2": {
+   "dur": 8.4,
+   "sig": "4e0a04564016",
+   "wavSig": "d42bfc918b00"
+  },
+  "shiokaze.talk.mail.3.3": {
+   "dur": 4.71,
+   "sig": "0f07ab4a8ae2",
+   "wavSig": "42aa9e5df978"
+  },
+  "shiokaze.talk.mail.3.4": {
+   "dur": 7.1,
+   "sig": "71140fdcd77e",
+   "wavSig": "a2b26f5bdb18"
+  },
+  "shiokaze.talk.mail.3.5": {
+   "dur": 4.9,
+   "sig": "0bc6ef26552c",
+   "wavSig": "f453cda0d6f0"
+  },
+  "shiokaze.talk.mail.3.6": {
+   "dur": 7.7,
+   "sig": "c2e40af47334",
+   "wavSig": "f4cb218dac3f"
+  },
+  "shiokaze.talk.song.1.1": {
+   "dur": 5.86,
+   "sig": "78a3f914ab14",
+   "wavSig": "80638e5e7efc"
+  },
+  "shiokaze.talk.song.1.2": {
+   "dur": 7.4,
+   "sig": "63a152488da3",
+   "wavSig": "9d3f706e68c2"
+  },
+  "shiokaze.talk.song.1.3": {
+   "dur": 4.9,
+   "sig": "876a94c09d3c",
+   "wavSig": "e8deebf931fe"
+  },
+  "shiokaze.talk.song.1.4": {
+   "dur": 7.2,
+   "sig": "76a1f83928c8",
+   "wavSig": "9a6f7dfefcba"
+  },
+  "shiokaze.talk.song.1.5": {
+   "dur": 5.33,
+   "sig": "bf7e778ae680",
+   "wavSig": "69016d798674"
+  },
+  "shiokaze.talk.song.1.6": {
+   "dur": 8.3,
+   "sig": "00241fdec27c",
+   "wavSig": "d6bb863c4785"
+  },
+  "shiokaze.talk.song.2.1": {
+   "dur": 5.11,
+   "sig": "903bab7c33f5",
+   "wavSig": "e1684d2a292e"
+  },
+  "shiokaze.talk.song.2.2": {
+   "dur": 7,
+   "sig": "ba459949300e",
+   "wavSig": "b41035454c42"
+  },
+  "shiokaze.talk.song.2.3": {
+   "dur": 5.28,
+   "sig": "b525b7000560",
+   "wavSig": "eb8498261db2"
+  },
+  "shiokaze.talk.song.2.4": {
+   "dur": 6.9,
+   "sig": "e1cefebc0ec5",
+   "wavSig": "3d5b0147564c"
+  },
+  "shiokaze.talk.song.2.5": {
+   "dur": 4.64,
+   "sig": "b7a3b491b7d3",
+   "wavSig": "28ac119c2e14"
+  },
+  "shiokaze.talk.song.2.6": {
+   "dur": 7.8,
+   "sig": "99833edaaace",
+   "wavSig": "cca06e08f420"
+  },
+  "shiokaze.talk.town.1.1": {
+   "dur": 6.11,
+   "sig": "ec552388a5b3",
+   "wavSig": "96fdb3654ac6"
+  },
+  "shiokaze.talk.town.1.2": {
+   "dur": 8.1,
+   "sig": "d2e9f808391e",
+   "wavSig": "250d68e1f1e3"
+  },
+  "shiokaze.talk.town.1.3": {
+   "dur": 4.36,
+   "sig": "7ea664be2f58",
+   "wavSig": "b1b0a757340a"
+  },
+  "shiokaze.talk.town.1.4": {
+   "dur": 7.4,
+   "sig": "aa79d6fbc812",
+   "wavSig": "ad2464f7bbbb"
+  },
+  "shiokaze.talk.town.1.5": {
+   "dur": 4.65,
+   "sig": "583b0f59b5a7",
+   "wavSig": "ecaf63437221"
+  },
+  "shiokaze.talk.town.1.6": {
+   "dur": 7.7,
+   "sig": "9911d3f705f5",
+   "wavSig": "dff26bd313cf"
+  },
+  "shiokaze.talk.town.2.1": {
+   "dur": 5.28,
+   "sig": "6d1bc5c46d3e",
+   "wavSig": "7d7c4be8a0ff"
+  },
+  "shiokaze.talk.town.2.2": {
+   "dur": 7.3,
+   "sig": "0b4efa815e00",
+   "wavSig": "16367189d710"
+  },
+  "shiokaze.talk.town.2.3": {
+   "dur": 4.91,
+   "sig": "230f725adb1e",
+   "wavSig": "cb26a1a2524e"
+  },
+  "shiokaze.talk.town.2.4": {
+   "dur": 7.1,
+   "sig": "d333add7d5d1",
+   "wavSig": "afbb83ec6c87"
+  },
+  "shiokaze.talk.town.2.5": {
+   "dur": 4.48,
+   "sig": "ecaf3979aa8f",
+   "wavSig": "2472bf94357f"
+  },
+  "shiokaze.talk.town.2.6": {
+   "dur": 7.2,
+   "sig": "5705cc02bfca",
+   "wavSig": "acfa808b5454"
+  },
+  "shiokaze.talk.town.3.1": {
+   "dur": 6.03,
+   "sig": "aac16e757ef8",
+   "wavSig": "13d1661df42f"
+  },
+  "shiokaze.talk.town.3.2": {
+   "dur": 7.1,
+   "sig": "8d788bf33924",
+   "wavSig": "2b64714de6a6"
+  },
+  "shiokaze.talk.town.3.3": {
+   "dur": 4.55,
+   "sig": "8fa06b84f26b",
+   "wavSig": "1abdb17f3059"
+  },
+  "shiokaze.talk.town.3.4": {
+   "dur": 6.9,
+   "sig": "b52efe04d002",
+   "wavSig": "b0d011301dc2"
+  },
+  "shiokaze.talk.town.3.5": {
+   "dur": 5.55,
+   "sig": "000d1d7d47d1",
+   "wavSig": "4e2b7b9e6fda"
+  },
+  "shiokaze.talk.town.3.6": {
+   "dur": 7.7,
+   "sig": "7f7b6cf13d06",
+   "wavSig": "fa5699d2e9be"
+  },
+  "shiokaze.time.evening.1": {
+   "dur": 4.17,
+   "sig": "267e9616b09b",
+   "wavSig": "33462236e3fb"
+  },
+  "shiokaze.time.evening.2": {
+   "dur": 3.83,
+   "sig": "54fba38e3899",
+   "wavSig": "800b761b73f6"
+  },
+  "shiokaze.time.late.1": {
+   "dur": 4.77,
+   "sig": "9a72aeab5ae3",
+   "wavSig": "1144f709e6c5"
+  },
+  "shiokaze.time.late.2": {
+   "dur": 4.28,
+   "sig": "b8454374fa4a",
+   "wavSig": "89c1a0efc42e"
+  },
+  "shiokaze.time.morning.1": {
+   "dur": 4.47,
+   "sig": "ffd8b52755bc",
+   "wavSig": "dab8a44818fb"
+  },
+  "shiokaze.time.morning.2": {
+   "dur": 4.04,
+   "sig": "f6850576446f",
+   "wavSig": "e8c33c24b8af"
+  },
+  "shiokaze.time.night.1": {
+   "dur": 3.52,
+   "sig": "c5086b6250f3",
+   "wavSig": "5daa016b86a3"
+  },
+  "shiokaze.time.night.2": {
+   "dur": 4.34,
+   "sig": "976b8562f3a4",
+   "wavSig": "189af3420255"
+  },
+  "shiokaze.time.noon.1": {
+   "dur": 4.15,
+   "sig": "8c90a046afb2",
+   "wavSig": "815707565217"
+  },
+  "shiokaze.time.noon.2": {
+   "dur": 4.35,
+   "sig": "351ba050cf46",
+   "wavSig": "0bf46e5302c0"
+  },
+  "shiokaze.weather_change.clear.1": {
+   "dur": 4.15,
+   "sig": "eaf547ca9ef2",
+   "wavSig": "4e7d1ab129ef"
+  },
+  "shiokaze.weather_change.cloudy.1": {
+   "dur": 4.65,
+   "sig": "cdd65d9d4044",
+   "wavSig": "51c66ca9c446"
+  },
+  "shiokaze.weather_change.fog.1": {
+   "dur": 5.35,
+   "sig": "f241c4cb085a",
+   "wavSig": "6011e6fd1ced"
+  },
+  "shiokaze.weather_change.rain.1": {
+   "dur": 4.72,
+   "sig": "4228acd987ca",
+   "wavSig": "b2488149461d"
+  },
+  "shiokaze.weather_change.snow.1": {
+   "dur": 4.33,
+   "sig": "022de051548c",
+   "wavSig": "b4c462a09324"
+  },
+  "shiokaze.weather_now.clear.1": {
+   "dur": 4.14,
+   "sig": "f970c13e76ac",
+   "wavSig": "6809e8bee961"
+  },
+  "shiokaze.weather_now.clear.2": {
+   "dur": 4.37,
+   "sig": "ef225a2d68c8",
+   "wavSig": "edcca90aa577"
+  },
+  "shiokaze.weather_now.cloudy.1": {
+   "dur": 4.29,
+   "sig": "f687cdee36e2",
+   "wavSig": "5323421bd3a3"
+  },
+  "shiokaze.weather_now.cloudy.2": {
+   "dur": 4.7,
+   "sig": "e22256d3b153",
+   "wavSig": "c4680f8e55ea"
+  },
+  "shiokaze.weather_now.fog.1": {
+   "dur": 4.22,
+   "sig": "92f124361576",
+   "wavSig": "4c6513316255"
+  },
+  "shiokaze.weather_now.fog.2": {
+   "dur": 4.37,
+   "sig": "2cc0fcd41d0a",
+   "wavSig": "4d5eab43ee1b"
+  },
+  "shiokaze.weather_now.rain.1": {
+   "dur": 3.81,
+   "sig": "7ee2cd9afed9",
+   "wavSig": "05908cadf15a"
+  },
+  "shiokaze.weather_now.rain.2": {
+   "dur": 4.26,
+   "sig": "0f76173ee434",
+   "wavSig": "353f4d717435"
+  },
+  "shiokaze.weather_now.snow.1": {
+   "dur": 3.95,
+   "sig": "62a6e87a7c4d",
+   "wavSig": "d65b1c5656c6"
+  },
+  "shiokaze.weather_now.snow.2": {
+   "dur": 4.48,
+   "sig": "8bc99582bdb9",
+   "wavSig": "a9330513b733"
+  },
+  "yofuke.goals.all_done.1": {
+   "dur": 3.84,
+   "sig": "1c1583c0dacc",
+   "wavSig": "2954f253e8d3"
+  },
+  "yofuke.goals.none.1": {
+   "dur": 4.68,
+   "sig": "dd02d57f534f",
+   "wavSig": "5821cb5926ad"
+  },
+  "yofuke.goals.some.1": {
+   "dur": 4.68,
+   "sig": "fadc9097a220",
+   "wavSig": "f95982482bf0"
+  },
+  "yofuke.ident.1": {
+   "dur": 3.61,
+   "sig": "f70fae2d424d",
+   "wavSig": "416b15fe3f23"
+  },
+  "yofuke.ident.2": {
+   "dur": 2.67,
+   "sig": "8d3e63e846a6",
+   "wavSig": "a19ac3a96020"
+  },
+  "yofuke.ident.3": {
+   "dur": 3.65,
+   "sig": "71938472c189",
+   "wavSig": "ea3f774190b1"
+  },
+  "yofuke.ride.any.1": {
+   "dur": 4.83,
+   "sig": "84160abfd976",
+   "wavSig": "f13cc498eccd"
+  },
+  "yofuke.ride.bike.1": {
+   "dur": 3.76,
+   "sig": "6761ca043c28",
+   "wavSig": "476a83aca913"
+  },
+  "yofuke.ride.car.1": {
+   "dur": 4.64,
+   "sig": "a386f66609eb",
+   "wavSig": "16f30c37b3f5"
+  },
+  "yofuke.song_intro.0.1": {
+   "dur": 2.87,
+   "sig": "32493e80d97f",
+   "wavSig": "27f32f661f8c"
+  },
+  "yofuke.song_intro.1.1": {
+   "dur": 3.72,
+   "sig": "1f6835c79316",
+   "wavSig": "1110d1ad0c23"
+  },
+  "yofuke.song_intro.2.1": {
+   "dur": 2.72,
+   "sig": "a319c925701c",
+   "wavSig": "f2a3c43b153c"
+  },
+  "yofuke.song_intro.3.1": {
+   "dur": 3.76,
+   "sig": "945f9ae014f3",
+   "wavSig": "3495fd967c34"
+  },
+  "yofuke.song_intro.4.1": {
+   "dur": 3.21,
+   "sig": "5ae2a0f4c0ef",
+   "wavSig": "d4790ca60c7d"
+  },
+  "yofuke.song_intro.5.1": {
+   "dur": 2.89,
+   "sig": "496c2c98b902",
+   "wavSig": "883702f2fdb9"
+  },
+  "yofuke.song_intro.6.1": {
+   "dur": 3.24,
+   "sig": "d25a464f6be1",
+   "wavSig": "26ac34be9c0d"
+  },
+  "yofuke.song_intro.7.1": {
+   "dur": 3.56,
+   "sig": "e1037c71c78b",
+   "wavSig": "c5da679f5c80"
+  },
+  "yofuke.talk.delivery.1.1": {
+   "dur": 5.53,
+   "sig": "28a793786b81",
+   "wavSig": "68b26bd2208d"
+  },
+  "yofuke.talk.delivery.1.2": {
+   "dur": 5.77,
+   "sig": "3b3961417571",
+   "wavSig": "28def38d6514"
+  },
+  "yofuke.talk.delivery.1.3": {
+   "dur": 4.48,
+   "sig": "a7f7fe0107e7",
+   "wavSig": "92513d41bace"
+  },
+  "yofuke.talk.delivery.1.4": {
+   "dur": 5.43,
+   "sig": "f73a49ff5be4",
+   "wavSig": "907036618132"
+  },
+  "yofuke.talk.delivery.1.5": {
+   "dur": 5.36,
+   "sig": "36208ed9b1ac",
+   "wavSig": "0674cc6c5504"
+  },
+  "yofuke.talk.delivery.1.6": {
+   "dur": 4.55,
+   "sig": "e372fc1a1662",
+   "wavSig": "8ad73167e973"
+  },
+  "yofuke.talk.delivery.2.1": {
+   "dur": 5.1,
+   "sig": "79e5d4384470",
+   "wavSig": "07d5da02ccca"
+  },
+  "yofuke.talk.delivery.2.2": {
+   "dur": 4.82,
+   "sig": "9ca9a87e8d7f",
+   "wavSig": "ebd5cc477295"
+  },
+  "yofuke.talk.delivery.2.3": {
+   "dur": 4.95,
+   "sig": "3b684b8ecf8c",
+   "wavSig": "ced52dc067bd"
+  },
+  "yofuke.talk.delivery.2.4": {
+   "dur": 4.93,
+   "sig": "361cf2bed324",
+   "wavSig": "1471850c6230"
+  },
+  "yofuke.talk.delivery.2.5": {
+   "dur": 4.7,
+   "sig": "d736afc68680",
+   "wavSig": "755e15f09f13"
+  },
+  "yofuke.talk.delivery.2.6": {
+   "dur": 4.42,
+   "sig": "3421dd135dae",
+   "wavSig": "5436d0b35f2d"
+  },
+  "yofuke.talk.mail.1.1": {
+   "dur": 5.43,
+   "sig": "ce61f4d233b6",
+   "wavSig": "20a0ac460673"
+  },
+  "yofuke.talk.mail.1.2": {
+   "dur": 5.71,
+   "sig": "2ecea4dbd5d2",
+   "wavSig": "ff86c35f9686"
+  },
+  "yofuke.talk.mail.1.3": {
+   "dur": 4.97,
+   "sig": "ec6f12043f38",
+   "wavSig": "8304efd3138b"
+  },
+  "yofuke.talk.mail.1.4": {
+   "dur": 5.25,
+   "sig": "f5e0efd5a0f8",
+   "wavSig": "090f0c51ea06"
+  },
+  "yofuke.talk.mail.1.5": {
+   "dur": 4.74,
+   "sig": "b191d9166390",
+   "wavSig": "645db9842615"
+  },
+  "yofuke.talk.mail.1.6": {
+   "dur": 5.16,
+   "sig": "fe9babb9c18b",
+   "wavSig": "a0c4cd2ed8ce"
+  },
+  "yofuke.talk.mail.2.1": {
+   "dur": 6.2,
+   "sig": "0ee7d4dc32e5",
+   "wavSig": "87966a8f69b4"
+  },
+  "yofuke.talk.mail.2.2": {
+   "dur": 4.89,
+   "sig": "0ef0fe1f8c53",
+   "wavSig": "aced7cc50a9c"
+  },
+  "yofuke.talk.mail.2.3": {
+   "dur": 5.28,
+   "sig": "96567d8c56e9",
+   "wavSig": "f6f1d87ab051"
+  },
+  "yofuke.talk.mail.2.4": {
+   "dur": 4.39,
+   "sig": "8e03423a2bb6",
+   "wavSig": "4025249504e2"
+  },
+  "yofuke.talk.mail.2.5": {
+   "dur": 6.2,
+   "sig": "52bb8706131a",
+   "wavSig": "27b27b101b6f"
+  },
+  "yofuke.talk.mail.2.6": {
+   "dur": 5.15,
+   "sig": "4bb833386333",
+   "wavSig": "b2edc21e0e41"
+  },
+  "yofuke.talk.mail.3.1": {
+   "dur": 5.71,
+   "sig": "20484a3f8397",
+   "wavSig": "2868535a7612"
+  },
+  "yofuke.talk.mail.3.2": {
+   "dur": 5.36,
+   "sig": "4ea30875d013",
+   "wavSig": "efcd1f2f7d25"
+  },
+  "yofuke.talk.mail.3.3": {
+   "dur": 5.6,
+   "sig": "4770312a2950",
+   "wavSig": "cc0d3aaba842"
+  },
+  "yofuke.talk.mail.3.4": {
+   "dur": 5.08,
+   "sig": "9708d3b8033d",
+   "wavSig": "5ce34fa24811"
+  },
+  "yofuke.talk.mail.3.5": {
+   "dur": 6.1,
+   "sig": "fdeddf5dd534",
+   "wavSig": "371000e9c626"
+  },
+  "yofuke.talk.mail.3.6": {
+   "dur": 4.67,
+   "sig": "15430c721bd3",
+   "wavSig": "911b4598a1e6"
+  },
+  "yofuke.talk.song.1.1": {
+   "dur": 5.64,
+   "sig": "20d587aab688",
+   "wavSig": "5c955f892f83"
+  },
+  "yofuke.talk.song.1.2": {
+   "dur": 5.66,
+   "sig": "2ea713475d60",
+   "wavSig": "c7dc8814ac84"
+  },
+  "yofuke.talk.song.1.3": {
+   "dur": 4.9,
+   "sig": "39765bb040f0",
+   "wavSig": "c93bf39b3978"
+  },
+  "yofuke.talk.song.1.4": {
+   "dur": 4.64,
+   "sig": "81397fb05231",
+   "wavSig": "d8cc25f6d955"
+  },
+  "yofuke.talk.song.1.5": {
+   "dur": 4.58,
+   "sig": "fd5907d9eef9",
+   "wavSig": "91b8b41e2825"
+  },
+  "yofuke.talk.song.1.6": {
+   "dur": 4.66,
+   "sig": "427c571a06b2",
+   "wavSig": "727d959841b0"
+  },
+  "yofuke.talk.song.2.1": {
+   "dur": 5.9,
+   "sig": "f55f7bab706f",
+   "wavSig": "650199de929a"
+  },
+  "yofuke.talk.song.2.2": {
+   "dur": 4.96,
+   "sig": "1a3a9bef679a",
+   "wavSig": "3aded5941b46"
+  },
+  "yofuke.talk.song.2.3": {
+   "dur": 4.97,
+   "sig": "94acb67238a6",
+   "wavSig": "659a5e1474f9"
+  },
+  "yofuke.talk.song.2.4": {
+   "dur": 5.01,
+   "sig": "75b6d5e0034b",
+   "wavSig": "63ba09da99c1"
+  },
+  "yofuke.talk.song.2.5": {
+   "dur": 6,
+   "sig": "c235cdf4f013",
+   "wavSig": "ede042ea658b"
+  },
+  "yofuke.talk.song.2.6": {
+   "dur": 4.7,
+   "sig": "538a4b4b7554",
+   "wavSig": "d8ecef07b11c"
+  },
+  "yofuke.talk.town.1.1": {
+   "dur": 6.2,
+   "sig": "ebff0ea1fd84",
+   "wavSig": "f95c1d574207"
+  },
+  "yofuke.talk.town.1.2": {
+   "dur": 5.58,
+   "sig": "42ce4e90c1d9",
+   "wavSig": "e3b270fd4b44"
+  },
+  "yofuke.talk.town.1.3": {
+   "dur": 5.37,
+   "sig": "13fd5a375b24",
+   "wavSig": "005649f8ec0c"
+  },
+  "yofuke.talk.town.1.4": {
+   "dur": 4.84,
+   "sig": "91dc4f65e77c",
+   "wavSig": "ab26ed151a59"
+  },
+  "yofuke.talk.town.1.5": {
+   "dur": 5.6,
+   "sig": "91b93aa8877e",
+   "wavSig": "b10b2fdde72e"
+  },
+  "yofuke.talk.town.1.6": {
+   "dur": 5.28,
+   "sig": "e268c1cefef3",
+   "wavSig": "e113192271be"
+  },
+  "yofuke.talk.town.2.1": {
+   "dur": 5.23,
+   "sig": "24267516ecc2",
+   "wavSig": "d331f958fe92"
+  },
+  "yofuke.talk.town.2.2": {
+   "dur": 5.58,
+   "sig": "375cea87abcd",
+   "wavSig": "0d01cc7c7bbc"
+  },
+  "yofuke.talk.town.2.3": {
+   "dur": 5.17,
+   "sig": "3d59a8aaaed2",
+   "wavSig": "c754f903c18a"
+  },
+  "yofuke.talk.town.2.4": {
+   "dur": 4.17,
+   "sig": "875d83d3a44c",
+   "wavSig": "8ee0a4dec7f5"
+  },
+  "yofuke.talk.town.2.5": {
+   "dur": 6,
+   "sig": "8067bc5ffb13",
+   "wavSig": "d6bf70813f3a"
+  },
+  "yofuke.talk.town.2.6": {
+   "dur": 4.48,
+   "sig": "6a87e8639a18",
+   "wavSig": "e645b5b614f0"
+  },
+  "yofuke.talk.town.3.1": {
+   "dur": 4.87,
+   "sig": "a9df54d57a38",
+   "wavSig": "3269c29b7d12"
+  },
+  "yofuke.talk.town.3.2": {
+   "dur": 5.17,
+   "sig": "ec10e1078d16",
+   "wavSig": "e942d4dcb4e7"
+  },
+  "yofuke.talk.town.3.3": {
+   "dur": 5.04,
+   "sig": "760bd3de3182",
+   "wavSig": "b4ef2cf3ed12"
+  },
+  "yofuke.talk.town.3.4": {
+   "dur": 5,
+   "sig": "ad83c58a1fe2",
+   "wavSig": "0b5aca924301"
+  },
+  "yofuke.talk.town.3.5": {
+   "dur": 5.38,
+   "sig": "9d982bfbdff4",
+   "wavSig": "b455f05b1984"
+  },
+  "yofuke.talk.town.3.6": {
+   "dur": 4.12,
+   "sig": "7394a8e29fc2",
+   "wavSig": "6227b108a7a6"
+  },
+  "yofuke.time.evening.1": {
+   "dur": 4.34,
+   "sig": "da488bc93f32",
+   "wavSig": "7faf4c909a1a"
+  },
+  "yofuke.time.evening.2": {
+   "dur": 4.32,
+   "sig": "91166f7b4333",
+   "wavSig": "08c2400ec0c9"
+  },
+  "yofuke.time.late.1": {
+   "dur": 4.21,
+   "sig": "0aa10f52f85a",
+   "wavSig": "673922cd9f13"
+  },
+  "yofuke.time.late.2": {
+   "dur": 4.44,
+   "sig": "061ae3ff93d9",
+   "wavSig": "09bcb581ff53"
+  },
+  "yofuke.time.morning.1": {
+   "dur": 3.68,
+   "sig": "ddf61c297ca1",
+   "wavSig": "b55ddfd7aab7"
+  },
+  "yofuke.time.morning.2": {
+   "dur": 4.23,
+   "sig": "522ad1398fd9",
+   "wavSig": "f18f3223e1c4"
+  },
+  "yofuke.time.night.1": {
+   "dur": 3.98,
+   "sig": "1d1f8683f8d5",
+   "wavSig": "e89fec4550e6"
+  },
+  "yofuke.time.night.2": {
+   "dur": 4,
+   "sig": "e441480bc8c6",
+   "wavSig": "35e42fffaefe"
+  },
+  "yofuke.time.noon.1": {
+   "dur": 4.36,
+   "sig": "f387b72a7268",
+   "wavSig": "b27d691d13ac"
+  },
+  "yofuke.time.noon.2": {
+   "dur": 4.54,
+   "sig": "aeeefddc6f2a",
+   "wavSig": "7c76dd80b1a0"
+  },
+  "yofuke.weather_change.clear.1": {
+   "dur": 4.3,
+   "sig": "4fe3197194e6",
+   "wavSig": "67e64862f8a4"
+  },
+  "yofuke.weather_change.cloudy.1": {
+   "dur": 4.14,
+   "sig": "c6f13fdb5c46",
+   "wavSig": "340ab30ef9e2"
+  },
+  "yofuke.weather_change.fog.1": {
+   "dur": 4.36,
+   "sig": "2d4fea16a3d4",
+   "wavSig": "d1066bbbb96a"
+  },
+  "yofuke.weather_change.rain.1": {
+   "dur": 4.07,
+   "sig": "f2706f63e6e2",
+   "wavSig": "e9a847c7ab0f"
+  },
+  "yofuke.weather_change.snow.1": {
+   "dur": 5.04,
+   "sig": "ce025dd57fa7",
+   "wavSig": "62ad970247e1"
+  },
+  "yofuke.weather_now.clear.1": {
+   "dur": 3.95,
+   "sig": "fb2eabdd63c9",
+   "wavSig": "83319d3783ce"
+  },
+  "yofuke.weather_now.clear.2": {
+   "dur": 4.53,
+   "sig": "6b503aaf6041",
+   "wavSig": "ea5363a9c902"
+  },
+  "yofuke.weather_now.cloudy.1": {
+   "dur": 4.03,
+   "sig": "a3171de30203",
+   "wavSig": "aad454dbae1d"
+  },
+  "yofuke.weather_now.cloudy.2": {
+   "dur": 4.56,
+   "sig": "8b020b45e4bc",
+   "wavSig": "c28e33dfde49"
+  },
+  "yofuke.weather_now.fog.1": {
+   "dur": 4.8,
+   "sig": "285548bf63d9",
+   "wavSig": "ca72a0e13fae"
+  },
+  "yofuke.weather_now.fog.2": {
+   "dur": 4.4,
+   "sig": "a80762f90636",
+   "wavSig": "5658a3d35f2e"
+  },
+  "yofuke.weather_now.rain.1": {
+   "dur": 4.38,
+   "sig": "e0356efa9c72",
+   "wavSig": "80b3e914be49"
+  },
+  "yofuke.weather_now.rain.2": {
+   "dur": 3.84,
+   "sig": "cb06fd8bc860",
+   "wavSig": "6a8709b34310"
+  },
+  "yofuke.weather_now.snow.1": {
+   "dur": 3.63,
+   "sig": "9d24b8ce326a",
+   "wavSig": "e165685679d0"
+  },
+  "yofuke.weather_now.snow.2": {
+   "dur": 4,
+   "sig": "0957767e5dae",
+   "wavSig": "25d5e96f7f25"
+  }
+ }
+}

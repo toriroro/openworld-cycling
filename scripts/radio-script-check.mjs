@@ -5,7 +5,7 @@
 
 import { readFileSync } from "node:fs";
 
-const file = process.argv.find((a, i) => i >= 2 && !a.startsWith("--")) ?? "assets-src/radio/script.json";
+const file = process.argv.find((a, i) => i >= 2 && !a.startsWith("--")) ?? "assets-source/radio/script.json";
 const trial = process.argv.includes("--trial");
 const j = JSON.parse(readFileSync(file, "utf8").replace(/^﻿/, ""));
 
