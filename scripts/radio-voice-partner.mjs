@@ -1,9 +1,12 @@
 // しおかぜ便りの相方（岬ゲン）の声の聞き比べ（声の草案 14.2）。ユーザーの指定「聞こえづらいので変えたい。青年かおじさんの落ち着いた声」。
 // AivisSpeech（127.0.0.1:10101）と VOICEVOX（127.0.0.1:50021）を起動してから:
 //   node scripts/radio-voice-partner.mjs   → artifacts/radio/voice-samples/partner/index.html
+//   node scripts/radio-voice-partner.mjs --page   → 作った WAV から頁だけ作り直す（エンジン不要）
+// 頁は音を MP3 にして中へ埋める（アプリのファイルの窓では、横に置いた WAV を読めず鳴らなかった）。ffmpeg が要る。
 // どの候補も同じ台詞（お便りのトークの相方の発言 2 つ）を、速さ 0.93 で、漢字の文のまま読ませる。
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const AIVIS = process.env.AIVIS_URL ?? "http://127.0.0.1:10101";
 const VOICEVOX = process.env.VOICEVOX_URL ?? "http://127.0.0.1:50021";
@@ -43,9 +46,15 @@ const synth = async (base, id, text) => {
   return Buffer.from(await r.arrayBuffer());
 };
 
+const PAGE_ONLY = process.argv.includes("--page");
 const rows = [];
 for (const [i, [eng, name, style, memo]] of CANDIDATES.entries()) {
   const base = eng === "aivis" ? AIVIS : VOICEVOX;
+  if (PAGE_ONLY) {
+    const files = LINES.map((_, k) => `${String(i + 1).padStart(2, "0")}-${k + 1}.wav`);
+    if (files.every((f) => existsSync(`${OUT}/${f}`))) rows.push({ n: i + 1, eng: eng === "aivis" ? "AivisSpeech" : "VOICEVOX", name, style, memo, files });
+    continue;
+  }
   const id = await styleId(base, name, style).catch(() => undefined);
   if (id === undefined) {
     console.log(`× ${name} ${style}: エンジンに無い`);
@@ -61,6 +70,9 @@ for (const [i, [eng, name, style, memo]] of CANDIDATES.entries()) {
   console.log(`○ ${i + 1} ${name} ${style}`);
 }
 
+const mp3 = (f) =>
+  "data:audio/mpeg;base64," +
+  execFileSync(process.env.FFMPEG ?? "ffmpeg", ["-v", "error", "-i", `${OUT}/${f}`, "-ac", "1", "-b:a", "64k", "-f", "mp3", "-"], { maxBuffer: 1 << 26 }).toString("base64");
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 writeFileSync(
   `${OUT}/index.html`,
@@ -69,7 +81,7 @@ writeFileSync(
 <h1>岬ゲン（しおかぜ便りの相方）の声の聞き比べ</h1>
 <p>台詞 1「${esc(LINES[0])}」<br>台詞 2「${esc(LINES[1])}」<br><small>どれも速さ 0.93。番号で選んでください。</small></p>
 <table>${rows
-    .map((r) => `<tr><td>${r.n}</td><td>${esc(r.name)} ${esc(r.style)}<br><small>${r.eng}・${esc(r.memo)}</small></td>${r.files.map((f) => `<td><audio controls preload="none" src="${f}"></audio></td>`).join("")}</tr>`)
+    .map((r) => `<tr><td>${r.n}</td><td>${esc(r.name)} ${esc(r.style)}<br><small>${r.eng}・${esc(r.memo)}</small></td>${r.files.map((f) => `<td><audio controls preload="auto" src="${mp3(f)}"></audio></td>`).join("")}</tr>`)
     .join("\n")}</table>`,
 );
 console.log(`${OUT}/index.html`);
