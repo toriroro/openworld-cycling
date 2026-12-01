@@ -2761,6 +2761,40 @@ html, body {
 .home-head .title-place {
   margin: 4px 0 0;
 }
+.home-live {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.home-live.hidden {
+  display: none;
+}
+.home-live-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.home-live-row.update {
+  background: rgba(255, 214, 102, 0.18);
+}
+.home-live-row.required {
+  background: rgba(255, 140, 102, 0.25);
+}
+.home-live-text {
+  flex: 1;
+  min-width: 0;
+}
+.home-live-row .btn {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 13px;
+}
 .home-cards {
   display: grid;
   grid-template-columns: 1.25fr 1fr;

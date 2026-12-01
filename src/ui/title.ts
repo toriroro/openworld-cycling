@@ -46,6 +46,7 @@ export class TitleScreen {
   /** 島のチェックポイント（名所）の数。Game が名所を読んだ後に入れる */
   checkpointTotal = 0;
   private account: HTMLButtonElement;
+  private live: HTMLElement;
 
   constructor(
     world?: WorldChoice,
@@ -60,6 +61,8 @@ export class TitleScreen {
     h("h1", "title-name", island ? PLAY_LABELS.delivery : world.label, head);
     if (island) h("div", "title-place", "配達・経営シミュレーション", head);
     if (world?.delivery && world.id !== "island") h("div", "title-place", world.delivery.text, head);
+    // お知らせと新しい版（アプリ内更新の草案 1.1・3 章）。無ければ隠す
+    this.live = h("div", "home-live hidden", "", panel);
     const cards = h("div", "home-cards", "", panel);
     const card = (m: PlayMode) => {
       const c = h("section", `home-card home-card-${m}${m === mode ? " current" : ""}`, "", cards);
@@ -79,6 +82,28 @@ export class TitleScreen {
     this.account = btn("アカウント", foot, "home-account");
     this.account.addEventListener("click", () => this.onAccount());
     if (world?.attribution.length) panel.appendChild(creditLine(world, "title-credit"));
+  }
+
+  /**
+   * お知らせと新しい版の帯（アプリ内更新の草案）。newBuild があれば「新しい版がある」と読み込み直すボタン。
+   * お知らせは 1 件ずつ閉じられる
+   */
+  setLive(notices: { id: string; text: string }[], newBuild: { required: boolean; reload: () => void } | null, dismiss: (id: string) => void) {
+    this.live.replaceChildren();
+    if (newBuild) {
+      const r = h("div", `home-live-row update${newBuild.required ? " required" : ""}`, "", this.live);
+      h("span", "home-live-text", newBuild.required ? "新しい版がある。読み込み直すと続けられる" : "新しい版がある", r);
+      btn("読み込み直す", r, "home-live-btn").addEventListener("click", () => newBuild.reload());
+    }
+    for (const n of notices) {
+      const r = h("div", "home-live-row", "", this.live);
+      // 文はサーバーが日英で持つので、そのまま出す（tr を通さない）
+      h("span", "home-live-text", "", r).textContent = n.text;
+      const x = btn("×", r, "home-live-close");
+      x.setAttribute("aria-label", tr("閉じる"));
+      x.addEventListener("click", () => dismiss(n.id));
+    }
+    this.live.classList.toggle("hidden", !this.live.childElementCount);
   }
 
   /** アカウントのボタンの文言（「ゲスト」「rider_01・同期済み」など） */

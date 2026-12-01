@@ -6,6 +6,7 @@
 import { changePassword, deleteAccount, login, logout, me, register } from "./account.ts";
 import type { D1Like } from "./db.ts";
 import { errorResponse, HttpError, json } from "./http.ts";
+import { getLiveConfig } from "./live-config.ts";
 import { getRiders, putTrack } from "./riders.ts";
 import { getSave, putSave } from "./save.ts";
 import { postSupport } from "./support.ts";
@@ -94,6 +95,8 @@ export async function handleApi(req: Request, env: { DB?: D1Like; PASSWORD_PEPPE
   const path = new URL(req.url).pathname;
   const route = ROUTES[`${req.method} ${path}`];
   try {
+    // 設定とお知らせ（アプリ内更新の草案 1.1）は D1 が無くても返す
+    if (req.method === "GET" && path === "/api/config") return getLiveConfig();
     if (!route) throw new HttpError(404, "not_found", "無い窓口");
     if (!env.DB) throw new HttpError(503, "not_configured", "サーバーの設定が無い（D1）");
     return await route(req, { DB: env.DB, PASSWORD_PEPPER: env.PASSWORD_PEPPER }, now);

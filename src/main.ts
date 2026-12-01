@@ -19,6 +19,7 @@ import type { WeatherKind } from "./shared/world/weather.ts";
 import { RoadClient } from "./workers/road-client.ts";
 import { generatedWorld, hokkaidoWorld, islandWorld, PLAY_KEY, type PlayMode, type WorldChoice } from "./world-choice.ts";
 import { TITLE_CHOICES, type TitleChoice } from "./ui/title.ts";
+import { LiveUpdate } from "./online/live.ts";
 import { LicensePanel } from "./ui/license-panel.ts";
 import { Opening } from "./ui/opening.ts";
 import { initLang } from "./ui/lang.ts";
@@ -141,6 +142,21 @@ if (q.get("mode") === "m2" && devTools) {
   game.settingsPanel.addButton("アカウント", () => accountPanel.open());
   if (account.syncState() === "remote" || account.syncState() === "conflict") accountPanel.open();
   game.title.onMode = (m, c) => void switchPlay(m, c);
+  // 設定とお知らせ、新しい版（アプリ内更新の草案 1.1・3 章）。帯はホームにだけ出す（走っている途中で読み込み直させない）
+  const live = new LiveUpdate();
+  let newBuild: { required: boolean } | null = null;
+  const showLive = () =>
+    game.title.setLive(
+      live.notices().map((n) => ({ id: n.id, text: lang() === "en" && n.en ? n.en : n.ja })),
+      newBuild && { ...newBuild, reload: () => live.reload() },
+      (id) => live.dismiss(id),
+    );
+  live.onChange = showLive;
+  live.onNewBuild = (required) => {
+    newBuild = { required };
+    showLive();
+  };
+  void live.start();
   // ライセンス・サポート・プライバシー（App Store の草案 4.3・5 章）。頁はサイトのパスワードの門の外（worker/auth.ts）
   const licenses = new LicensePanel();
   game.settingsPanel.addButton("ライセンス", () => licenses.open());

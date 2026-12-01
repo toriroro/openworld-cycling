@@ -1,0 +1,47 @@
+{
+  "errors": [],
+  "portrait": {
+    "before": [
+      {
+        "text": "新しい版がある / 読み込み直す",
+        "w": 326,
+        "over": false
+      },
+      {
+        "text": "12/10 2:00〜3:00 はセーブの同期を止める / ×",
+        "w": 326,
+        "over": false
+      }
+    ],
+    "afterClose": [
+      {
+        "text": "新しい版がある / 読み込み直す",
+        "w": 326,
+        "over": false
+      }
+    ],
+    "stored": "[\"t1\"]"
+  },
+  "landscape": {
+    "before": [
+      {
+        "text": "新しい版がある / 読み込み直す",
+        "w": 692,
+        "over": false
+      },
+      {
+        "text": "12/10 2:00〜3:00 はセーブの同期を止める / ×",
+        "w": 692,
+        "over": false
+      }
+    ],
+    "afterClose": [
+      {
+        "text": "新しい版がある / 読み込み直す",
+        "w": 692,
+        "over": false
+      }
+    ],
+    "stored": "[\"t1\"]"
+  }
+}

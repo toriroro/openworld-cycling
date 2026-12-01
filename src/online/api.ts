@@ -70,5 +70,7 @@ export const api = {
   putSave: (token: string, baseRev: number, data: CloudDoc, keepalive = false) => call<SaveResponse>("PUT", "/api/save", { token, body: { baseRev, data }, keepalive, timeoutMs: 20000 }),
   // 島でほかの人と走る（影。島でほかの人と走る草案 3 章）
   putTrack: (token: string, track: TrackWire) => call<{ rid: string }>("PUT", "/api/island/track", { token, body: { track }, timeoutMs: 10000 }),
+  // 設定とお知らせ（アプリ内更新の草案 1.1）。アカウントは要らない
+  getConfig: () => call<unknown>("GET", "/api/config", { timeoutMs: 6000 }),
   getRiders: (gen: number) => call<{ now: number; riders: { rid: string; at: number; track: unknown }[] }>("GET", `/api/island/riders?gen=${gen}`, { timeoutMs: 10000 }),
 };

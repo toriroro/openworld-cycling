@@ -41,6 +41,10 @@ const CORE: Readonly<Record<string, string>> = {
   アカウント: "Account",
   "ゲスト（ログインしていない）": "Guest (not signed in)",
   閉じる: "Close",
+  // アプリ内更新（src/ui/title.ts の setLive）
+  新しい版がある: "A new version is available",
+  "新しい版がある。読み込み直すと続けられる": "A new version is required. Reload to continue",
+  読み込み直す: "Reload",
   ホームへ: "Home",
   ライセンス: "Licenses",
   サポート: "Support",
