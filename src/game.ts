@@ -407,13 +407,13 @@ export class Game {
   private carZones = new WeakMap<Place, { zone: HandoffZone; y: number; road: string; px: number; pz: number; py: number }>();
   /** 経路の案内で円へ寄せるために動かした左右位置（受け渡しの後に戻す） */
   private steeredToZone = false;
+  /** 対向車線の側の円の手前で、向かいの車が過ぎるのを待っている（止まる）。待ち始めた時刻 */
+  private zoneHold = false;
+  private zoneWaitSince: number | null = null;
   /** 車に当たった時刻（同じ車で続けて減らさない） */
   private carHits = new Map<number, number>();
   /** 「横」で押した回数（配達員ごと。相手の一言を選ぶ。配達の草案 39 章） */
   private yoseCount = new Map<number, number>();
-  /** 対向車線の側の円の手前で、向かいの車が過ぎるのを待っている（止まる）。待ち始めた時刻 */
-  private zoneHold = false;
-  private zoneWaitSince: number | null = null;
   /** 体力を戻す所（配達の草案 28 章）: 近くの物（描く・止まって買う）と、建物ごとに決めた所の覚え */
   restStops: RestStop[] = [];
   private restCache = new Map<number, RestStop | null>();
@@ -2756,6 +2756,7 @@ export class Game {
     const ride = this.ride;
     const d = this.delivery;
     const road = ride?.road;
+    this.zoneHold = false;
     if (!ride || !road || !d || this.watching) return;
     const z = this.zoneOf(d.target);
     if (!z || ride.pos.road !== z.road || ride.turn) return;
@@ -2764,18 +2765,9 @@ export class Game {
     const fz = pose.dz;
     const ahead = (z.zone.x - pose.x) * fx + (z.zone.z - pose.z) * fz;
     if (ahead < -z.zone.r || ahead > 40) return;
-    this.zoneHold = false;
     // 道の中心から見た円の左右位置（右が正）を、左右位置の目標にする
     const c = sampleRoad(road, ride.pos.s);
     const lat = (z.zone.x - c.x) * -fz + (z.zone.z - c.z) * fx;
-    ride.laneShift = lat + road.width / 4;
-    this.steeredToZone = true;
-  }
-
-  /**
-   * 車に当たった時（配達の草案 26・28 章）: すり抜けずに、自転車は 1 回跳ねて車から離れる向きへずれ、車はその逆へ寄りながら減速して止まる。
-   * 体力を減らす（配達だけ）。同じ車は 4 秒、続けては 1 秒あける
-   */
     // 円が対向車線の側にあって、向かいから車・配達員が来ている間は寄らずに自分の車線で待つ。
     // 寄ると、相手は自転車の手前で止まり、自転車も相手の手前で止まって、互いに待ったまま動かなくなっていた
     if (lat > 0 && this.oncomingBefore(pose, road.width, ahead + 15)) {
@@ -2789,10 +2781,10 @@ export class Game {
       return;
     }
     this.zoneWaitSince = null;
-  private checkCarHits(ride: Ride) {
-    if (this.watching || this.paused || !ride.road) return;
-    const p = ride.pose();
-    const now = performance.now();
+    ride.laneShift = lat + road.width / 4;
+    this.steeredToZone = true;
+  }
+
   /** 前 dist m 以内（少し後ろも含む）の、自分の右側（対向車線）を向かってくる車・配達員がいるか */
   private oncomingBefore(p: { x: number; z: number; y: number; dx: number; dz: number }, width: number, dist: number): boolean {
     for (const v of this.traffic.vehicles) {
@@ -2807,6 +2799,14 @@ export class Game {
     return false;
   }
 
+  /**
+   * 車に当たった時（配達の草案 26・28 章）: すり抜けずに、自転車は 1 回跳ねて車から離れる向きへずれ、車はその逆へ寄りながら減速して止まる。
+   * 体力を減らす（配達だけ）。同じ車は 4 秒、続けては 1 秒あける
+   */
+  private checkCarHits(ride: Ride) {
+    if (this.watching || this.paused || !ride.road) return;
+    const p = ride.pose();
+    const now = performance.now();
     const car = this.driving ? CAR_SPEC[this.driving] : null;
     for (const v of this.traffic.contacts(p, car ? { length: car.length, width: car.width } : undefined)) {
       // どちらも止まりかけなら当たったことにしない
