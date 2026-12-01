@@ -9,11 +9,14 @@
 //   系統（BGM・効果音・環境音）ごとに音量を持つ（設定で別々に変える）
 // - 2026-12-01: ゲーム内ラジオ（radio-synth.ts。App Store の草案 7.13）。点けている間は BGM を止め、ラジオを BGM の系統に流す（音量は BGM の音量）。
 //   環境音・効果音は重ねる。ほかのアプリの音楽が流れている時は、BGM の系統ごと消える
+//   曲の間には話し手の声（radio-voice.ts。前もって作った音声。声の草案）を流し、その間は曲の間の下地を小さくする
 // - 2026-11-30: 雨の音（さあっという雑音と、粒の当たるまばらな音）。降る量で大きさを変える。雪は音を足さない
 
 import { Music, type MusicState, weatherTone } from "./music.ts";
-import { RadioPlayer } from "./radio-synth.ts";
-import type { RadioSong, StationId } from "./radio.ts";
+import { type RadioBreak, RadioPlayer } from "./radio-synth.ts";
+import { RadioVoice } from "./radio-voice.ts";
+import type { RadioScript, VoiceCue } from "./radio-script.ts";
+import type { RadioInfo, RadioSong, StationId } from "./radio.ts";
 import { platform } from "../platform/index.ts";
 
 export type Surface = "paved" | "gravel";
@@ -92,11 +95,18 @@ export class SoundSystem {
   clicks = true;
   private music: Music | null = null;
   private radio: RadioPlayer | null = null;
+  private voice: RadioVoice | null = null;
+  /** ラジオの声を流す（設定。音が始まる前に決めてよい） */
+  private voiceOn = true;
   /** 点けているラジオの局（null は切。BGM を流す） */
   private station: StationId | null = null;
   /** ラジオの曲が始まった・曲の間に入った（画面の知らせに使う） */
   onRadioSong: (s: RadioSong) => void = () => {};
   onRadioBreak: (station: StationId) => void = () => {};
+  /** 曲の間の台詞を選ぶ材料（src/game.ts の世界の様子） */
+  radioInfo: () => RadioInfo | null = () => null;
+  /** 曲の間の台詞（字幕に使う。at は曲の間の始まりからの秒。声を切っていても呼ぶ） */
+  onRadioCues: (station: StationId, cues: VoiceCue[], names?: RadioScript["names"][StationId]) => void = () => {};
   /** ほかのアプリの音楽が流れている（BGM を消す。App Store の草案 3.4） */
   private otherAudio = platform.otherAudio.playing;
   private musicState: MusicState = { scene: "home", urgent: false, night: false, dim: false };
@@ -165,7 +175,13 @@ export class SoundSystem {
     this.radio = new RadioPlayer(ctx);
     this.radio.out.connect(bgm);
     this.radio.onSong = (s) => this.onRadioSong(s);
-    this.radio.onBreak = (id) => this.onRadioBreak(id);
+    this.voice = new RadioVoice(ctx);
+    this.voice.enabled = this.voiceOn;
+    this.voice.out.connect(bgm);
+    this.radio.onBreak = (id, b) => {
+      this.onRadioBreak(id);
+      this.radioBreak(id, b);
+    };
     this.radio.setTone(weatherTone(this.musicState).cut, true);
     this.applyRadio();
     this.applyBuses();
@@ -232,6 +248,35 @@ export class SoundSystem {
     this.applyRadio();
   }
 
+  /** ラジオの声の入・切 */
+  setRadioVoice(on: boolean) {
+    this.voiceOn = on;
+    this.voice?.setEnabled(on, this.station);
+    if (!on) this.radio?.duck(false);
+  }
+
+  get radioVoice(): boolean {
+    return this.voiceOn;
+  }
+
+  /** 声のクレジット（目録を読むまでは空） */
+  get radioCredits(): string[] {
+    return this.voice?.credits ?? [];
+  }
+
+  /** 曲の間: 台詞を選んで声を置き、声の間は下地を小さくする */
+  private radioBreak(id: StationId, b: RadioBreak) {
+    const info = this.radioInfo();
+    if (!this.voice || !this.radio || !info) return;
+    const cues = this.voice.onBreak(id, b, info);
+    if (cues.length && this.voiceOn) {
+      this.radio.duck(true, b.at + cues[0].at - 0.2);
+      const last = cues[cues.length - 1];
+      this.radio.duck(false, b.at + last.at + last.dur + 0.1);
+    }
+    this.onRadioCues(id, cues, this.voice.script?.names[id]);
+  }
+
   get radioStation(): StationId | null {
     return this.station;
   }
@@ -248,9 +293,11 @@ export class SoundSystem {
     const on = !!this.station;
     this.music.out.gain.cancelScheduledValues(t);
     this.music.out.gain.setTargetAtTime(on ? 0 : 1, t, on ? 0.15 : 0.3);
+    this.voice?.stop();
     if (on) {
       this.music.stop();
       this.radio.tune(this.station);
+      if (this.station) void this.voice?.prepare(this.station);
     } else {
       this.radio.tune(null);
       this.music.start();
@@ -470,7 +517,7 @@ export class SoundSystem {
       buses: { ...this.busVol },
       otherAudio: this.otherAudio,
       bgmGain: Math.round((this.buses.get("bgm")?.gain.value ?? 0) * 1000) / 1000,
-      radio: this.radio ? { station: this.station, now: summarize(this.radio.nowPlaying()), notes: { ...this.radio.notes }, cut: this.radio.cut, gain: Math.round(this.radio.out.gain.value * 1000) / 1000 } : null,
+      radio: this.radio ? { station: this.station, now: summarize(this.radio.nowPlaying()), notes: { ...this.radio.notes }, cut: this.radio.cut, gain: Math.round(this.radio.out.gain.value * 1000) / 1000, bed: this.radio.bedGain, voice: this.voice ? { on: this.voiceOn, loaded: this.voice.loaded, ...this.voice.count, script: !!this.voice.script } : null } : null,
       musicOut: this.music ? Math.round(this.music.out.gain.value * 1000) / 1000 : null,
       music: this.music ? { scene: this.music.scene, track: this.music.track, timbre: this.music.timbre, tracks: this.music.tracks, switches: this.music.switches.slice(0, 8), notes: { ...this.music.notes } } : null,
       played: this.played.slice(),

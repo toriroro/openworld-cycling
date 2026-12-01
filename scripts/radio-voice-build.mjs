@@ -91,4 +91,17 @@ for (const k of Object.keys(items)) if (!keys.has(k) && (!only || k.startsWith(`
 const credits = [...new Set(Object.values(voices).map((v) => v.credit))];
 const manifest = { version: (old.version ?? 0) + (made ? 1 : 0), credits, items: Object.fromEntries(Object.entries(items).sort(([a], [b]) => a.localeCompare(b))) };
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 1) + "\n");
+
+// アプリが読む台本（src/audio/radio-script.ts の RadioScript）: 読み（kana）・題・名前の欄を除いて小さくする
+const names = {};
+for (const [k, v] of Object.entries(voices)) {
+  const [st, who] = k.split(".");
+  (names[st] ??= {})[who] = { ja: v.name, en: v.nameEn };
+}
+const slim = script.lines.map((l) =>
+  l.kind === "talk"
+    ? { id: l.id, station: l.station, kind: l.kind, when: l.when, ...(l.fit ? { fit: l.fit } : {}), parts: l.parts.map((p) => ({ speaker: p.speaker, text: p.text, en: p.en })) }
+    : { id: l.id, station: l.station, kind: l.kind, ...(l.when !== undefined ? { when: l.when } : {}), text: l.text, en: l.en },
+);
+writeFileSync(`${OUT}/script.json`, JSON.stringify({ version: manifest.version, names, lines: slim }) + "\n");
 console.log(`作った ${made} 本・そのまま ${kept} 本（${Math.round((Date.now() - t0) / 1000)} 秒）。目録の版 ${manifest.version}`);

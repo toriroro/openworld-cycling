@@ -6,11 +6,11 @@
 // - night（よふけ）: 長く減っていく鍵盤を 1 小節に 1 回、まばらな高い鈴、伸ばす低音、ごく弱い刻み、丸い旋律
 // BGM（music.ts）と同じく、裏に回っている間は音を置かない（戻ったら実時刻から置き直す）。
 
-import { BARS, GAP_S, type RadioSong, type Section, STATIONS, type StationId, radioAt, song } from "./radio.ts";
+import { BARS, type RadioSong, gapAfter, type Section, STATIONS, type StationId, radioAt, song } from "./radio.ts";
 import { hash } from "../shared/world/hash.ts";
 
-export type RadioLayer = "keys" | "bass" | "hat" | "kick" | "clap" | "stab" | "bell" | "lead" | "jingle";
-const RADIO_LAYERS: RadioLayer[] = ["keys", "bass", "hat", "kick", "clap", "stab", "bell", "lead", "jingle"];
+export type RadioLayer = "keys" | "bass" | "hat" | "kick" | "clap" | "stab" | "bell" | "lead" | "jingle" | "bed";
+const RADIO_LAYERS: RadioLayer[] = ["keys", "bass", "hat", "kick", "clap", "stab", "bell", "lead", "jingle", "bed"];
 
 type Mix = Partial<Record<RadioLayer, number>>;
 /** 局の性格と曲の区切りごとの層の大きさ */
@@ -48,6 +48,20 @@ export interface RadioNowPlaying {
   section: Section | null;
 }
 
+/** 曲の間の始まり（radio-voice.ts が声を置くのに使う） */
+export interface RadioBreak {
+  /** 終わった曲の番号 */
+  index: number;
+  cycle: number;
+  /** 曲の間の始まり（AudioContext の秒） */
+  at: number;
+  /** 曲の間の長さ（秒） */
+  gap: number;
+}
+
+/** 曲の間の下地の和音の間隔（秒） */
+const BED_S = 4;
+
 export class RadioPlayer {
   readonly out: GainNode;
   private tone: BiquadFilterNode;
@@ -61,11 +75,15 @@ export class RadioPlayer {
   private events: { at: number; fn: () => void }[] = [];
   private timer: ReturnType<typeof setInterval> | null = null;
   /** 確認用: 置いた音の数（層ごと） */
-  readonly notes: Record<RadioLayer, number> = { keys: 0, bass: 0, hat: 0, kick: 0, clap: 0, stab: 0, bell: 0, lead: 0, jingle: 0 };
+  readonly notes: Record<RadioLayer, number> = { keys: 0, bass: 0, hat: 0, kick: 0, clap: 0, stab: 0, bell: 0, lead: 0, jingle: 0, bed: 0 };
   /** 曲が始まった（点けた時に曲の途中だった時も） */
   onSong: (s: RadioSong) => void = () => {};
-  /** 曲が終わって曲の間に入った */
-  onBreak: (station: StationId) => void = () => {};
+  /** 曲が終わって曲の間に入った（ended: 終わった曲の番号・局の何巡り目か・曲の間の始まり（AudioContext の秒）・長さ） */
+  onBreak: (station: StationId, b: RadioBreak) => void = () => {};
+  /** 曲の間の下地の次の和音の時刻 */
+  private bedAt: number | null = null;
+  /** 声を流している間は下地を小さくする（0〜1） */
+  private bedLevel = 1;
 
   constructor(private ctx: AudioContext) {
     this.out = ctx.createGain();
@@ -103,6 +121,7 @@ export class RadioPlayer {
     this.station = id;
     this.cur = null;
     this.pending = null;
+    this.bedAt = null;
     this.events = [];
     const g = this.out.gain;
     g.cancelScheduledValues(now);
@@ -127,7 +146,8 @@ export class RadioPlayer {
     this.events = [];
     if (pos.gap) {
       this.cur = null;
-      this.pending = { index: pos.song.index + 1, at: at + (pos.song.dur + GAP_S - pos.t) };
+      this.pending = { index: pos.song.index + 1, at: at + (pos.song.dur + gapAfter(pos.song.index) - pos.t) };
+      this.bedAt = at + 0.5;
       return;
     }
     const start = at - pos.t;
@@ -173,8 +193,12 @@ export class RadioPlayer {
           // 曲が終わった: 合図を鳴らし、曲の間の後に次の曲
           const end = c.start + c.song.dur;
           this.jingle(end + 0.6);
-          this.events.push({ at: end, fn: () => this.onBreak(id) });
-          this.pending = { index: c.song.index + 1, at: end + GAP_S };
+          const gap = gapAfter(c.song.index);
+          const cycle = radioAt(id, Date.now() / 1000 + (end - now) - 1).cycle;
+          const ended = c.song.index;
+          this.events.push({ at: end, fn: () => this.onBreak(id, { index: ended, cycle, at: end, gap }) });
+          this.pending = { index: c.song.index + 1, at: end + gap };
+          this.bedAt = end + 1.8;
           this.cur = null;
           continue;
         }
@@ -182,8 +206,16 @@ export class RadioPlayer {
         c.n++;
         continue;
       }
+      // 曲の間の下地（声の後ろで小さく鳴る和音。曲の間が無音にならないように）
+      if (this.pending && this.bedAt !== null && this.bedAt < horizon && this.bedAt < this.pending.at - 1) {
+        this.bed(id, this.pending.index, this.bedAt);
+        this.bedAt += BED_S;
+        continue;
+      }
       if (this.pending && this.pending.at < horizon) {
         const s = song(id, this.pending.index);
+        if (this.bedAt !== null) this.endBed(this.pending.at);
+        this.bedAt = null;
         this.cur = { song: s, start: this.pending.at, n: 0 };
         this.events.push({ at: this.pending.at, fn: () => this.onSong(s) });
         this.pending = null;
@@ -253,9 +285,9 @@ export class RadioPlayer {
   }
 
   /** 柔らかい鍵盤（正弦波と 1 オクターブ上の弱い音。打った後に減る） */
-  private keys(midi: number, t: number, len: number, peak: number, decay: number) {
+  private keys(midi: number, t: number, len: number, peak: number, decay: number, layer: RadioLayer = "keys") {
     const ctx = this.ctx;
-    const dest = this.layers.get("keys")!;
+    const dest = this.layers.get(layer)!;
     const end = t + len;
     for (const [mul, amp] of [[1, 1], [2, 0.2], [3, 0.05]] as const) {
       const o = ctx.createOscillator();
@@ -270,7 +302,7 @@ export class RadioPlayer {
       o.start(t);
       o.stop(end + 0.8);
     }
-    this.count("keys");
+    this.count(layer);
   }
 
   private bell(layer: RadioLayer, midi: number, t: number, peak: number) {
@@ -345,6 +377,34 @@ export class RadioPlayer {
     src.start(t, Math.random() * 0.2);
     src.stop(t + len + 0.02);
     this.count(layer);
+  }
+
+  /** 曲の間の下地: 次の曲の初めの和音を、ごく小さく長く鳴らす（声の後ろ） */
+  private bed(id: StationId, next: number, t: number) {
+    const sg = song(id, next);
+    const chord = sg.chords[0];
+    for (const m of chord.tones) this.keys(m, t, BED_S + 0.6, 0.011, 2.4, "bed");
+    this.pluck("bed", chord.root + 12, t, BED_S * 0.9, "sine", 0.03, undefined, true);
+  }
+
+  /** 声を流している間は下地を小さくする（at は AudioContext の秒） */
+  duck(on: boolean, at = this.ctx.currentTime) {
+    const level = on ? 0.35 : 1;
+    this.layers.get("bed")!.gain.setTargetAtTime(level, Math.max(at, this.ctx.currentTime), 0.15);
+    const ms = Math.max(0, (at - this.ctx.currentTime) * 1000);
+    setTimeout(() => (this.bedLevel = level), ms);
+  }
+
+  /** 確認用: 下地の大きさ */
+  get bedGain(): number {
+    return this.bedLevel;
+  }
+
+  /** 曲の頭が来る前に、曲の間の下地を止める */
+  private endBed(t: number) {
+    const g = this.layers.get("bed")!.gain;
+    g.setTargetAtTime(0, t - 0.6, 0.2);
+    g.setTargetAtTime(this.bedLevel, t + 0.5, 0.05);
   }
 
   /** 局の合図（曲の間に 1 回。局ごとに違う 3〜4 音） */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BARS, GAP_S, SONGS_PER_STATION, STATIONS, STATION_IDS, breakNotice, cycleSeconds, makeSong, nextStation, parseStation, radioAt, song } from "../src/audio/radio.ts";
+import { BARS, GAP_S, LONG_GAP_S, SONGS_PER_STATION, STATIONS, STATION_IDS, breakNotice, cycleSeconds, makeSong, nextStation, parseStation, radioAt, song } from "../src/audio/radio.ts";
 
 describe("ゲーム内ラジオ（App Store の草案 7.13）", () => {
   it("同じ局・番号なら同じ曲を作る。局の型の範囲に収まる", () => {
@@ -53,7 +53,8 @@ describe("ゲーム内ラジオ（App Store の草案 7.13）", () => {
         if (p.gap && !prevGap) gaps++;
         prevGap = p.gap;
         expect(p.t).toBeGreaterThanOrEqual(0);
-        expect(p.t).toBeLessThan(p.song.dur + GAP_S);
+        expect(p.t).toBeLessThan(p.song.dur + LONG_GAP_S);
+        expect(GAP_S).toBeLessThan(LONG_GAP_S);
       }
       expect(seen.size).toBe(SONGS_PER_STATION);
       expect(gaps).toBeGreaterThanOrEqual(SONGS_PER_STATION - 1);

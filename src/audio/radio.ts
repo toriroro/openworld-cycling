@@ -5,6 +5,8 @@
 import { hash, hashString } from "../shared/world/hash.ts";
 
 export type StationId = "shiokaze" | "machikado" | "yofuke";
+/** 天気（src/shared/world/weather.ts の WeatherKind と同じ値） */
+export type WeatherCode = "clear" | "cloudy" | "fog" | "rain" | "snow";
 export const STATION_IDS: readonly StationId[] = ["shiokaze", "machikado", "yofuke"];
 
 /** 局の性格。音の置き方（radio-synth.ts）がこれで変わる */
@@ -136,8 +138,18 @@ export const STATIONS: Record<StationId, StationDef> = {
 export const SONGS_PER_STATION = 8;
 /** 1 組の小節の数 */
 export const BARS = 8;
-/** 曲の間（合図と知らせ）の長さ（秒） */
-export const GAP_S = 5;
+/** 曲の間（合図・話し手の一言・次の曲の紹介）の長さ（秒）。声の草案 3 章 */
+export const GAP_S = 14;
+/** トークの入る長い曲の間（秒）。合図 1.6 秒＋トーク（いちばん長い物で約 42.4 秒）＋曲の紹介（約 5.4 秒）が収まる長さ。声の草案 13.1・13.9 */
+export const LONG_GAP_S = 52;
+/** 長い曲の間を置く曲（2・5・8 曲目の後） */
+export const TALK_AFTER: readonly number[] = [1, 4, 7];
+
+/** index 番目の曲の後の曲の間（秒）。局ごとに決め打ち（声の長さで延び縮みさせない。実時刻で並びを決めるため） */
+export function gapAfter(index: number): number {
+  const i = ((index % SONGS_PER_STATION) + SONGS_PER_STATION) % SONGS_PER_STATION;
+  return TALK_AFTER.includes(i) ? LONG_GAP_S : GAP_S;
+}
 
 export interface RadioSong {
   station: StationId;
@@ -264,7 +276,7 @@ export function song(station: StationId, index: number): RadioSong {
 /** 局の 1 巡り（全部の曲と曲の間）の長さ（秒） */
 export function cycleSeconds(station: StationId): number {
   let t = 0;
-  for (let i = 0; i < SONGS_PER_STATION; i++) t += song(station, i).dur + GAP_S;
+  for (let i = 0; i < SONGS_PER_STATION; i++) t += song(station, i).dur + gapAfter(i);
   return t;
 }
 
@@ -274,22 +286,24 @@ export interface RadioPosition {
   t: number;
   /** 曲の間（合図と知らせ）にいる */
   gap: boolean;
+  /** 局の何巡り目か（台詞を選ぶ種に使う） */
+  cycle: number;
 }
 
 /** 実時刻（秒）に、その局で流れている曲と位置。局ごとに始まりをずらす */
 export function radioAt(station: StationId, sec: number): RadioPosition {
   const cyc = cycleSeconds(station);
   const shift = hashString(`radio-shift:${station}`) % 997;
-  let t = (sec + shift) % cyc;
-  if (t < 0) t += cyc;
+  const cycle = Math.floor((sec + shift) / cyc);
+  let t = sec + shift - cycle * cyc;
   for (let i = 0; i < SONGS_PER_STATION; i++) {
     const s = song(station, i);
-    if (t < s.dur + GAP_S) return { song: s, t, gap: t >= s.dur };
-    t -= s.dur + GAP_S;
+    if (t < s.dur + gapAfter(i)) return { song: s, t, gap: t >= s.dur, cycle };
+    t -= s.dur + gapAfter(i);
   }
   // 丸めの誤差で外れた時は最後の曲の終わり
   const last = song(station, SONGS_PER_STATION - 1);
-  return { song: last, t: last.dur + GAP_S - 0.001, gap: true };
+  return { song: last, t: last.dur + gapAfter(SONGS_PER_STATION - 1) - 0.001, gap: true, cycle };
 }
 
 /** 選局の順（切 → 局 1 → 局 2 → 局 3 → 切）。dir は 1 か -1 */
@@ -306,6 +320,13 @@ export function parseStation(v: string | null | undefined): StationId | null {
 
 /** 曲の間の知らせの材料（src/game.ts が集める） */
 export interface RadioInfo {
+  /** 今の天気・1 時間後に変わる天気（台詞を選ぶのに使う。radio-script.ts） */
+  kind?: WeatherCode;
+  nextKind?: WeatherCode | null;
+  /** 雪の季節（冬） */
+  snowSeason?: boolean;
+  /** 車に乗っている */
+  car?: boolean;
   /** 世界の時刻（時、0〜24） */
   hour: number;
   /** 今の天気（「晴れ」など） */

@@ -2,11 +2,11 @@
   "_": "ラジオの声の話者（声の草案 13.8・V1。2026-12-01 のユーザーの決定「推しの 6 人で」）。speaker は VOICEVOX のスタイルの番号。speed・pitch・intonation は audio_query の speedScale・pitchScale・intonationScale。credit はライセンスの画面に出す表記",
   "engine": "0.23.0",
   "voices": {
-    "shiokaze.host": { "name": "浜田さざなみ", "speaker": 14, "style": "冥鳴ひまり ノーマル", "speed": 1.0, "pitch": 0, "intonation": 1.0, "credit": "VOICEVOX:冥鳴ひまり" },
-    "shiokaze.partner": { "name": "岬ゲン", "speaker": 42, "style": "ちび式じい ノーマル", "speed": 0.98, "pitch": 0, "intonation": 1.0, "credit": "VOICEVOX:ちび式じい" },
-    "machikado.host": { "name": "ミナト", "speaker": 70, "style": "満別花丸 元気", "speed": 1.08, "pitch": 0, "intonation": 1.1, "credit": "VOICEVOX:満別花丸" },
-    "machikado.partner": { "name": "ソラ", "speaker": 10, "style": "雨晴はう ノーマル", "speed": 1.05, "pitch": 0, "intonation": 1.0, "credit": "VOICEVOX:雨晴はう" },
-    "yofuke.host": { "name": "ヨル", "speaker": 52, "style": "雀松朱司 ノーマル", "speed": 0.92, "pitch": 0, "intonation": 0.9, "credit": "VOICEVOX:雀松朱司" },
-    "yofuke.partner": { "name": "シノ", "speaker": 56, "style": "猫使アル おちつき", "speed": 0.95, "pitch": 0, "intonation": 0.9, "credit": "VOICEVOX:猫使アル" }
+    "shiokaze.host": { "name": "浜田さざなみ", "nameEn": "Sazanami Hamada", "speaker": 14, "style": "冥鳴ひまり ノーマル", "speed": 1, "pitch": 0, "intonation": 1, "credit": "VOICEVOX:冥鳴ひまり" },
+    "shiokaze.partner": { "name": "岬ゲン", "nameEn": "Gen Misaki", "speaker": 42, "style": "ちび式じい ノーマル", "speed": 0.98, "pitch": 0, "intonation": 1, "credit": "VOICEVOX:ちび式じい" },
+    "machikado.host": { "name": "ミナト", "nameEn": "Minato", "speaker": 70, "style": "満別花丸 元気", "speed": 1.08, "pitch": 0, "intonation": 1.1, "credit": "VOICEVOX:満別花丸" },
+    "machikado.partner": { "name": "ソラ", "nameEn": "Sora", "speaker": 10, "style": "雨晴はう ノーマル", "speed": 1.05, "pitch": 0, "intonation": 1, "credit": "VOICEVOX:雨晴はう" },
+    "yofuke.host": { "name": "ヨル", "nameEn": "Yoru", "speaker": 52, "style": "雀松朱司 ノーマル", "speed": 0.92, "pitch": 0, "intonation": 0.9, "credit": "VOICEVOX:雀松朱司" },
+    "yofuke.partner": { "name": "シノ", "nameEn": "Shino", "speaker": 56, "style": "猫使アル おちつき", "speed": 0.95, "pitch": 0, "intonation": 0.9, "credit": "VOICEVOX:猫使アル" }
   }
 }

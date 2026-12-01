@@ -9,7 +9,7 @@ import { omakaseNet, omakaseSeed, runOmakase } from "./shared/omakase.ts";
 import type { MusicState } from "./audio/music.ts";
 import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
-import { FIXED_WEATHER, GAME_SPEED, type Weather, type WeatherKind, WEATHER_LABELS, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
+import { FIXED_WEATHER, GAME_SPEED, type Weather, type WeatherKind, WEATHER_LABELS, snowSeason, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
 import { type CareerId, careerSteps, type DayRecord, newlyDone, pushDay } from "./shared/career.ts";
 import { DAILY_BONUS, type DailyKind, dailyGoals, dailyTier, unpaidGoals } from "./shared/daily-goals.ts";
 import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, CAFE_REACH, deliveryAddress, feedGapFactor, nextAreaAt, openableAreas, orderRanges, RAMP_END, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
@@ -3318,6 +3318,11 @@ export class Game {
       weather: WEATHER_LABELS[this.weatherNow.kind],
       next: next && next !== this.weatherNow.kind ? WEATHER_LABELS[next] : null,
       goals: goals ? { done: goals.filter((g) => g.done).length, all: goals.length } : null,
+      // 曲の間の台詞を選ぶ材料（radio-script.ts）
+      kind: this.weatherNow.kind,
+      nextKind: next && next !== this.weatherNow.kind ? next : null,
+      snowSeason: snowSeason(ms),
+      car: !!this.driving,
     };
   }
 

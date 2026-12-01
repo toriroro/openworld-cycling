@@ -2,6 +2,7 @@
 // - スマートフォンの「ラジオ」のアプリ: 今の局と曲（題名・歌い手・進み具合）、局の一覧（切と 3 局）、曲の間の知らせ
 // - 車に乗っている間は、ペースの列の上にカーオーディオ（電源・局の表示・前後の局）を出す。どちらから替えても同じ局になる
 // - ラジオを点けている間は、スマートフォンの見出しの下に今の曲の 1 行（畳んでいても出す）
+// - 曲の間は話し手の声（radio-voice.ts）と同じ台詞を、今の 1 行に字幕で出す（「ゲン: 昔は……」）。声は局の札の並びの「声」で入・切（端末に覚える）
 // 選んだ局は端末に覚える（次に遊ぶ時も同じ局から）。曲は radio.ts・radio-synth.ts。
 
 import "./radio.css";
@@ -12,6 +13,7 @@ import { platform } from "../platform/index.ts";
 import type { OrderPhone } from "./order-phone.ts";
 
 const KEY = "radio";
+const KEY_VOICE = "radio-voice";
 /** 知らせを出しておく秒 */
 const NOTICE_S = 5;
 
@@ -35,11 +37,15 @@ export class RadioApp {
   /** 電源を入れた時の局（最後に聞いた局） */
   private last: StationId = "shiokaze";
   private notice: { text: string; until: number } | null = null;
+  private now: HTMLElement;
   private stationName: HTMLElement;
   private songTitle: HTMLElement;
   private bar: HTMLElement;
   private time: HTMLElement;
   private btns = new Map<StationId | "off", HTMLButtonElement>();
+  private voiceBtn: HTMLButtonElement;
+  /** 字幕を出す予定（局を替えたら取り消す） */
+  private timers: ReturnType<typeof setTimeout>[] = [];
   private car: HTMLElement;
   private carPower: HTMLButtonElement;
   private carName: HTMLElement;
@@ -57,7 +63,7 @@ export class RadioApp {
     // スマートフォンのラジオのアプリ
     const p = phone.radioPane;
     // 今の局と曲（横の画面では高さが 80px ほどしか無いので、2 行と細い帯に詰める）
-    const now = el("div", "radio-now", "", p);
+    const now = (this.now = el("div", "radio-now", "", p));
     const top = el("div", "radio-now-top", "", now);
     this.stationName = el("span", "radio-station", "", top);
     this.time = el("span", "radio-time", "", top);
@@ -77,6 +83,18 @@ export class RadioApp {
       b.addEventListener("click", () => this.set(id === "off" ? null : id));
       this.btns.set(id, b);
     }
+    // 話し手の声の入・切（切っても字幕は出す）
+    this.voiceBtn = el("button", "radio-pick pick-voice", "", list);
+    this.voiceBtn.type = "button";
+    this.voiceBtn.addEventListener("click", () => {
+      sound.setRadioVoice(!sound.radioVoice);
+      void platform.storage.save(KEY_VOICE, sound.radioVoice ? "on" : "off");
+      this.render();
+    });
+    void platform.storage.load(KEY_VOICE).then((v) => {
+      if (v === "off") sound.setRadioVoice(false);
+      this.render();
+    });
     // 車のオーディオ（ペースの列の上。無ければ画面に直に置く）
     this.car = el("div", "car-radio hidden");
     this.carPower = el("button", "car-radio-btn car-radio-power", "", this.car);
@@ -111,6 +129,16 @@ export class RadioApp {
       const n = breakNotice(id, this.info(), tr);
       this.say(L(n.ja, n.en));
     };
+    sound.radioInfo = () => this.info();
+    sound.onRadioCues = (id, cues, names) => {
+      this.clearTimers();
+      for (const c of cues) {
+        const who = names?.[c.speaker];
+        const line = L(c.text.ja, c.text.en);
+        const text = who ? `${L(who.ja, who.en)}: ${line}` : line;
+        this.timers.push(setTimeout(() => this.station === id && this.say(text, c.dur + 0.4), c.at * 1000));
+      }
+    };
     void platform.storage.load(KEY).then((v) => {
       const id = parseStation(v);
       if (id) this.set(id, false);
@@ -124,6 +152,7 @@ export class RadioApp {
     if (id) this.last = id;
     this.station = id;
     this.notice = null;
+    this.clearTimers();
     // ボタンを押した時は音を始める（ブラウザの自動再生の制限。音が始まる前でも局は覚える）
     if (remember) void this.sound.start();
     this.sound.setRadio(id);
@@ -139,8 +168,13 @@ export class RadioApp {
     this.set(id);
   }
 
-  private say(text: string) {
-    this.notice = { text, until: performance.now() + NOTICE_S * 1000 };
+  private clearTimers() {
+    for (const t of this.timers) clearTimeout(t);
+    this.timers = [];
+  }
+
+  private say(text: string, secs = NOTICE_S) {
+    this.notice = { text, until: performance.now() + secs * 1000 };
     this.notices.unshift(text);
     this.notices.length = Math.min(this.notices.length, 10);
     this.render();
@@ -169,8 +203,13 @@ export class RadioApp {
     set(this.time, np && !np.gap ? `${mmss(np.t)} / ${mmss(np.song.dur)}` : "");
     // 曲の間の知らせは、曲の行に出す
     this.songTitle.classList.toggle("notice", !!live && !!id && live !== song);
+    // 字幕・知らせを 2 行で出す間は、局の名前の行と進み具合の帯を隠す（横の画面は高さが無いので、局の札を隠さないため）
+    this.now.classList.toggle("talking", !!live && !!id && live !== song);
     if (live && id) set(this.songTitle, live);
     for (const [k, b] of this.btns) b.classList.toggle("selected", (k === "off" && !id) || k === id);
+    const voice = this.sound.radioVoice;
+    this.voiceBtn.classList.toggle("selected", voice);
+    set(this.voiceBtn, voice ? L("声 入", "Voice on") : L("声 切", "Voice off"));
     // 見出しの下の 1 行
     this.phone.setTicker(id ? (live ?? `${name(id)}　${song ?? L("曲の間", "Between songs")}`) : null);
     // 車のオーディオ
