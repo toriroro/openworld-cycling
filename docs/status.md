@@ -21,7 +21,7 @@
 | 業態 | B-0〜B-4 を終えた（2026-12-01 に数値を決めた）。町の配達／島内の運輸／長距離、順位のタブ。店の仕入れ（工場・倉庫 → 市街地の店） | [業態](history/specs/2026-11-30-business-lines-draft.md) |
 | 天候 | 雨・雪。見た目・音に加え、注文と報酬・ブレーキ・体力・便の遅れ・冬タイヤ | 配達 14.2・22 章ほか |
 | 画面と音 | オープニング・ホーム・設定・ライセンス。BGM 3 曲（町・急ぎ・大通り、雨・雪で音色）、効果音、お金の数の増減の見せ方 | [App Store](history/specs/2026-11-28-app-store-draft.md) 6・7 章 |
-| アイコン | 縄張りの地図＋配達の自転車（`public/assets/icon/app-icon.svg`） | App Store 7.1 |
+| アイコン | 箱を積んだ自転車の配達員と、業者の色で塗り分けた港町（2026-12-01 に外部の画像生成 AI の絵へ替えた。元は `assets-source/icon/`） | App Store 7.1 |
 | 英語 | 言語の設定。ほぼ全部の画面を英語で出せる | [英語の名前](history/specs/2026-11-30-english-names-draft.md) 7 章 |
 | オンライン（試作） | 「影」（ほかの人の走った記録）。本番の D1 で 2 人が送り合えるのを確かめた。1.0 は一人用 | [島でほかの人と走る](history/specs/2026-11-29-online-riding-draft.md) |
 | 本番に出した物 | `/legal/support`・`/legal/privacy`・`/legal/contact`（問い合わせは `POST /api/support`） | App Store 7.5・7.8 |

@@ -1,7 +1,7 @@
 // オープニング（題の画面。App Store の草案 3.4 の「題の画面」と 6.1 の「起動」）。
 // 起動するとすぐ出し、読み込みの間は「読み込み中」、読み終えたら「画面に触れてはじめる」。触れるとホームへ（短い主題が鳴る）。
 // 触れることで音を鳴らせるようになる（ブラウザ・WebView の自動再生の制限）。
-// 絵は外部の素材を使わず SVG で描いたアイコン（縄張りの地図・箱の入ったピン・配達の自転車。2026-11-30 のユーザーの指定）。前に出すのは配達の遊び方「戦国デリバリー」（2026-11-30 のユーザーの指定。
+// 絵はアプリのアイコン（2026-12-01 にユーザーが外部の画像生成 AI で作った絵に替えた。assets-source/icon/README.md）。前に出すのは配達の遊び方「戦国デリバリー」（2026-11-30 のユーザーの指定。
 // 島の名前は出さない）。ゲームの名前は未定（App Store の草案 4.2）なので、決まったら差し替える。
 
 import { tr } from "../shared/i18n.ts";
@@ -14,11 +14,11 @@ const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ""
   return e;
 };
 
-/** アイコンの絵（public/assets/icon/app-icon.svg。縄張りの地図・箱の入ったピン・配達の自転車） */
+/** アイコンの絵（public/assets/icon/app-icon-512.webp。箱を積んだ自転車の配達員と、業者の色で塗り分けた港町。scripts/icon-render.mjs で書き出す） */
 function emblem(): HTMLImageElement {
   const img = document.createElement("img");
   img.className = "opening-emblem";
-  img.src = `${import.meta.env.BASE_URL}assets/icon/app-icon.svg`;
+  img.src = `${import.meta.env.BASE_URL}assets/icon/app-icon-512.webp`;
   img.width = 180;
   img.height = 180;
   img.alt = "";
