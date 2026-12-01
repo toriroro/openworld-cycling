@@ -1,8 +1,7 @@
 {
- "version": 9,
+ "version": 10,
  "credits": [
   "AivisSpeech: まお",
-  "AivisSpeech: ろてじん（長老ボイス）",
   "AivisSpeech: 阿井田 茂",
   "AivisSpeech: にせ",
   "AivisSpeech: コハク"
@@ -754,9 +753,9 @@
    "wavSig": "f838796169a1"
   },
   "shiokaze.talk.delivery.1.2": {
-   "dur": 8.5,
-   "sig": "b60e15bae94c",
-   "wavSig": "2ecff9e94445"
+   "dur": 6.1,
+   "sig": "5034cbe6d33a",
+   "wavSig": "85fe08951bd6"
   },
   "shiokaze.talk.delivery.1.3": {
    "dur": 5.79,
@@ -764,9 +763,9 @@
    "wavSig": "bc2bac79a737"
   },
   "shiokaze.talk.delivery.1.4": {
-   "dur": 7.6,
-   "sig": "8c9846ae1c68",
-   "wavSig": "902c3f6fd01c"
+   "dur": 5.47,
+   "sig": "550293e489ab",
+   "wavSig": "37a5ab988633"
   },
   "shiokaze.talk.delivery.1.5": {
    "dur": 6,
@@ -774,9 +773,9 @@
    "wavSig": "a5150a891d75"
   },
   "shiokaze.talk.delivery.1.6": {
-   "dur": 7.7,
-   "sig": "824f6a05853c",
-   "wavSig": "af71046443b9"
+   "dur": 5.26,
+   "sig": "2c68e1dcb11e",
+   "wavSig": "d46c70d3e060"
   },
   "shiokaze.talk.delivery.2.1": {
    "dur": 6.5,
@@ -784,9 +783,9 @@
    "wavSig": "a82e61a35f52"
   },
   "shiokaze.talk.delivery.2.2": {
-   "dur": 8.1,
-   "sig": "e1bdf6ea107e",
-   "wavSig": "dc30a7512e53"
+   "dur": 5.59,
+   "sig": "64feba892b63",
+   "wavSig": "3e1c7571bae3"
   },
   "shiokaze.talk.delivery.2.3": {
    "dur": 5.73,
@@ -794,9 +793,9 @@
    "wavSig": "2567c6b75912"
   },
   "shiokaze.talk.delivery.2.4": {
-   "dur": 8.3,
-   "sig": "17b5054d4148",
-   "wavSig": "002a966be447"
+   "dur": 5.53,
+   "sig": "8ce28064fb2a",
+   "wavSig": "ea96c3cd0f50"
   },
   "shiokaze.talk.delivery.2.5": {
    "dur": 6.3,
@@ -804,9 +803,9 @@
    "wavSig": "5c8520b32ccd"
   },
   "shiokaze.talk.delivery.2.6": {
-   "dur": 7.8,
-   "sig": "136bd687f0a4",
-   "wavSig": "193fa9c080ca"
+   "dur": 5.28,
+   "sig": "2314852d78a5",
+   "wavSig": "a242740d915c"
   },
   "shiokaze.talk.mail.1.1": {
    "dur": 5.9,
@@ -814,9 +813,9 @@
    "wavSig": "ac5a9f31665e"
   },
   "shiokaze.talk.mail.1.2": {
-   "dur": 8,
-   "sig": "f5e5928970b6",
-   "wavSig": "de3e71085873"
+   "dur": 5.38,
+   "sig": "bc3439b5ca92",
+   "wavSig": "5d1e50d1b99a"
   },
   "shiokaze.talk.mail.1.3": {
    "dur": 5.63,
@@ -824,9 +823,9 @@
    "wavSig": "022afdd8183d"
   },
   "shiokaze.talk.mail.1.4": {
-   "dur": 7.6,
-   "sig": "d1083ca924f6",
-   "wavSig": "528b6367b3a5"
+   "dur": 5.27,
+   "sig": "b22021ea571c",
+   "wavSig": "097aa6c95d10"
   },
   "shiokaze.talk.mail.1.5": {
    "dur": 5.09,
@@ -834,9 +833,9 @@
    "wavSig": "0169dc1ace32"
   },
   "shiokaze.talk.mail.1.6": {
-   "dur": 6.2,
-   "sig": "bd39b1c99481",
-   "wavSig": "7838659bf8a0"
+   "dur": 4.28,
+   "sig": "3b51491628d1",
+   "wavSig": "9fd397b2085d"
   },
   "shiokaze.talk.mail.10.1": {
    "dur": 6.4,
@@ -844,9 +843,9 @@
    "wavSig": "0b9e8e0e7f1b"
   },
   "shiokaze.talk.mail.10.2": {
-   "dur": 7.4,
-   "sig": "11a026f874b7",
-   "wavSig": "3716f82cac89"
+   "dur": 5,
+   "sig": "0203d63a3733",
+   "wavSig": "4601812a6005"
   },
   "shiokaze.talk.mail.10.3": {
    "dur": 5.34,
@@ -854,9 +853,9 @@
    "wavSig": "e0959f5a4694"
   },
   "shiokaze.talk.mail.10.4": {
-   "dur": 7.3,
-   "sig": "018064ace0d4",
-   "wavSig": "e8bea1380491"
+   "dur": 5.03,
+   "sig": "05c9cadf049b",
+   "wavSig": "fd6fa48c6500"
   },
   "shiokaze.talk.mail.10.5": {
    "dur": 5.23,
@@ -864,9 +863,9 @@
    "wavSig": "1bf4f8b5a23a"
   },
   "shiokaze.talk.mail.10.6": {
-   "dur": 7.3,
-   "sig": "499d228fbc1d",
-   "wavSig": "a9bf874c5acf"
+   "dur": 4.89,
+   "sig": "09487abd4fc8",
+   "wavSig": "ec23c62f6f29"
   },
   "shiokaze.talk.mail.11.1": {
    "dur": 6.2,
@@ -874,9 +873,9 @@
    "wavSig": "756955f3edb5"
   },
   "shiokaze.talk.mail.11.2": {
-   "dur": 7.8,
-   "sig": "d3057a212bab",
-   "wavSig": "8792394d1312"
+   "dur": 5.31,
+   "sig": "617fd151b7e4",
+   "wavSig": "1a324de1923e"
   },
   "shiokaze.talk.mail.11.3": {
    "dur": 5.21,
@@ -884,9 +883,9 @@
    "wavSig": "b0046420dd9a"
   },
   "shiokaze.talk.mail.11.4": {
-   "dur": 6.6,
-   "sig": "04bbf3c5dd1a",
-   "wavSig": "0b1330c5c235"
+   "dur": 4.76,
+   "sig": "cc05a7f30ff3",
+   "wavSig": "3a7399ec5468"
   },
   "shiokaze.talk.mail.11.5": {
    "dur": 6.5,
@@ -894,9 +893,9 @@
    "wavSig": "23ca2befa6cc"
   },
   "shiokaze.talk.mail.11.6": {
-   "dur": 6.5,
-   "sig": "dbbc5c464d20",
-   "wavSig": "e9b9abe3cff0"
+   "dur": 4.6,
+   "sig": "b331b6c98b8c",
+   "wavSig": "4337fbb0b696"
   },
   "shiokaze.talk.mail.12.1": {
    "dur": 6,
@@ -904,9 +903,9 @@
    "wavSig": "7c8fd6600078"
   },
   "shiokaze.talk.mail.12.2": {
-   "dur": 7.6,
-   "sig": "33d7486bec39",
-   "wavSig": "fe8a10c81f2a"
+   "dur": 5.11,
+   "sig": "0298a0e99036",
+   "wavSig": "7aecb8d60cc6"
   },
   "shiokaze.talk.mail.12.3": {
    "dur": 5.61,
@@ -914,9 +913,9 @@
    "wavSig": "a8dae3450a30"
   },
   "shiokaze.talk.mail.12.4": {
-   "dur": 6.96,
-   "sig": "85aae3b7aa65",
-   "wavSig": "d62c6b4c9c87"
+   "dur": 4.86,
+   "sig": "df8b79cdaed1",
+   "wavSig": "8f43263b23b7"
   },
   "shiokaze.talk.mail.12.5": {
    "dur": 4.88,
@@ -924,9 +923,9 @@
    "wavSig": "6339a46be35e"
   },
   "shiokaze.talk.mail.12.6": {
-   "dur": 7.2,
-   "sig": "f0598771de8b",
-   "wavSig": "7c65390a40fe"
+   "dur": 5.18,
+   "sig": "54ecaa742683",
+   "wavSig": "7a180486fa61"
   },
   "shiokaze.talk.mail.13.1": {
    "dur": 6,
@@ -934,9 +933,9 @@
    "wavSig": "d8bf0b4f2860"
   },
   "shiokaze.talk.mail.13.2": {
-   "dur": 7.5,
-   "sig": "dbe3e5e31ae6",
-   "wavSig": "6170ca05c33e"
+   "dur": 5.04,
+   "sig": "1809bfda5aad",
+   "wavSig": "bff47de69ca8"
   },
   "shiokaze.talk.mail.13.3": {
    "dur": 7.1,
@@ -944,9 +943,9 @@
    "wavSig": "2544c06db5a5"
   },
   "shiokaze.talk.mail.13.4": {
-   "dur": 6.3,
-   "sig": "802c2fa298c8",
-   "wavSig": "d98b62c4ea99"
+   "dur": 4.18,
+   "sig": "03db0e2bb702",
+   "wavSig": "d53266683501"
   },
   "shiokaze.talk.mail.13.5": {
    "dur": 5.25,
@@ -954,9 +953,9 @@
    "wavSig": "03ba0fc58018"
   },
   "shiokaze.talk.mail.13.6": {
-   "dur": 7.2,
-   "sig": "94284b1d2b7a",
-   "wavSig": "cd076cf2235a"
+   "dur": 5.24,
+   "sig": "864fe7d82885",
+   "wavSig": "171cd61e9824"
   },
   "shiokaze.talk.mail.14.1": {
    "dur": 5.9,
@@ -964,9 +963,9 @@
    "wavSig": "c9d7285ef272"
   },
   "shiokaze.talk.mail.14.2": {
-   "dur": 6.7,
-   "sig": "07daad9ad006",
-   "wavSig": "36d72580ae7e"
+   "dur": 4.48,
+   "sig": "08e3b13261c6",
+   "wavSig": "1e0370e3860e"
   },
   "shiokaze.talk.mail.14.3": {
    "dur": 5.44,
@@ -974,9 +973,9 @@
    "wavSig": "736a94eb57a8"
   },
   "shiokaze.talk.mail.14.4": {
-   "dur": 7.3,
-   "sig": "e4c2caebb246",
-   "wavSig": "cc865340da30"
+   "dur": 5.05,
+   "sig": "a652ad7c3f24",
+   "wavSig": "a9a740f90598"
   },
   "shiokaze.talk.mail.14.5": {
    "dur": 6,
@@ -984,9 +983,9 @@
    "wavSig": "65e6dad01ec5"
   },
   "shiokaze.talk.mail.14.6": {
-   "dur": 7.7,
-   "sig": "6f0dcd5363dd",
-   "wavSig": "04265e9fe343"
+   "dur": 5.24,
+   "sig": "29cdc2a33974",
+   "wavSig": "62d05fe32cf3"
   },
   "shiokaze.talk.mail.15.1": {
    "dur": 5.16,
@@ -994,9 +993,9 @@
    "wavSig": "7bb5950ce9a7"
   },
   "shiokaze.talk.mail.15.2": {
-   "dur": 7.2,
-   "sig": "e40ed4108f5d",
-   "wavSig": "b2d5785d98a6"
+   "dur": 4.82,
+   "sig": "15f4fdb67993",
+   "wavSig": "cd7f2752ad17"
   },
   "shiokaze.talk.mail.15.3": {
    "dur": 5.28,
@@ -1004,9 +1003,9 @@
    "wavSig": "daf61f1350d9"
   },
   "shiokaze.talk.mail.15.4": {
-   "dur": 7.5,
-   "sig": "af928ea8839b",
-   "wavSig": "60f726c9bf52"
+   "dur": 4.88,
+   "sig": "e3cc1deaff87",
+   "wavSig": "7ee0d807c79e"
   },
   "shiokaze.talk.mail.15.5": {
    "dur": 5.54,
@@ -1014,9 +1013,9 @@
    "wavSig": "0b0a77fc7094"
   },
   "shiokaze.talk.mail.15.6": {
-   "dur": 6.2,
-   "sig": "97b828e92769",
-   "wavSig": "273976806898"
+   "dur": 4.48,
+   "sig": "8ea465d12b1e",
+   "wavSig": "8e4281be6e7e"
   },
   "shiokaze.talk.mail.2.1": {
    "dur": 6.5,
@@ -1024,9 +1023,9 @@
    "wavSig": "b9243437cceb"
   },
   "shiokaze.talk.mail.2.2": {
-   "dur": 7.7,
-   "sig": "f2b121a2f657",
-   "wavSig": "a9b00ba4154e"
+   "dur": 5.28,
+   "sig": "be37c38d1183",
+   "wavSig": "8cd34dac8019"
   },
   "shiokaze.talk.mail.2.3": {
    "dur": 6,
@@ -1034,9 +1033,9 @@
    "wavSig": "24bffbfd312b"
   },
   "shiokaze.talk.mail.2.4": {
-   "dur": 6.8,
-   "sig": "6f8d08f5ba67",
-   "wavSig": "b523bf01fdbf"
+   "dur": 4.65,
+   "sig": "7303f0156436",
+   "wavSig": "2720b0866e70"
   },
   "shiokaze.talk.mail.2.5": {
    "dur": 6.05,
@@ -1044,9 +1043,9 @@
    "wavSig": "5fab8d6755e1"
   },
   "shiokaze.talk.mail.2.6": {
-   "dur": 7,
-   "sig": "6c506c81481b",
-   "wavSig": "731fee3fa847"
+   "dur": 4.96,
+   "sig": "6a16d7d75283",
+   "wavSig": "575d4a95d8a9"
   },
   "shiokaze.talk.mail.3.1": {
    "dur": 6.2,
@@ -1054,9 +1053,9 @@
    "wavSig": "8c69574c1d14"
   },
   "shiokaze.talk.mail.3.2": {
-   "dur": 8.5,
-   "sig": "3baaa9e9e511",
-   "wavSig": "0cadeb6d1883"
+   "dur": 6,
+   "sig": "b2b24099bebb",
+   "wavSig": "7f3aeb34a018"
   },
   "shiokaze.talk.mail.3.3": {
    "dur": 5.24,
@@ -1064,9 +1063,9 @@
    "wavSig": "994e7a7f0834"
   },
   "shiokaze.talk.mail.3.4": {
-   "dur": 7,
-   "sig": "cb7814dabd62",
-   "wavSig": "632319f701a2"
+   "dur": 5.01,
+   "sig": "2c841cb595cd",
+   "wavSig": "bc7fac03928c"
   },
   "shiokaze.talk.mail.3.5": {
    "dur": 5.44,
@@ -1074,9 +1073,9 @@
    "wavSig": "c360827763cc"
   },
   "shiokaze.talk.mail.3.6": {
-   "dur": 7.6,
-   "sig": "58c9789fa645",
-   "wavSig": "dc47a2e79d08"
+   "dur": 5.32,
+   "sig": "572a4218c5eb",
+   "wavSig": "2290016abf8b"
   },
   "shiokaze.talk.mail.4.1": {
    "dur": 5.43,
@@ -1084,9 +1083,9 @@
    "wavSig": "218700648a0d"
   },
   "shiokaze.talk.mail.4.2": {
-   "dur": 7.5,
-   "sig": "5158216e3205",
-   "wavSig": "a9bf627573aa"
+   "dur": 5.26,
+   "sig": "1595d508c614",
+   "wavSig": "329889e4e58b"
   },
   "shiokaze.talk.mail.4.3": {
    "dur": 6,
@@ -1094,9 +1093,9 @@
    "wavSig": "17c00a23b1a6"
   },
   "shiokaze.talk.mail.4.4": {
-   "dur": 6.5,
-   "sig": "f97a1ceeedb2",
-   "wavSig": "8598da0d3e1a"
+   "dur": 4.53,
+   "sig": "8d5e53670bd4",
+   "wavSig": "fe25e45d0cef"
   },
   "shiokaze.talk.mail.4.5": {
    "dur": 5.13,
@@ -1104,9 +1103,9 @@
    "wavSig": "5f438be95e26"
   },
   "shiokaze.talk.mail.4.6": {
-   "dur": 7.7,
-   "sig": "fbc045f5d67b",
-   "wavSig": "cf01e8de2101"
+   "dur": 5.06,
+   "sig": "afaeb5391db2",
+   "wavSig": "0b917413d0e9"
   },
   "shiokaze.talk.mail.5.1": {
    "dur": 5.9,
@@ -1114,9 +1113,9 @@
    "wavSig": "e5b3ed048b6e"
   },
   "shiokaze.talk.mail.5.2": {
-   "dur": 7.8,
-   "sig": "dd7977be3e48",
-   "wavSig": "e51d8c90b9ee"
+   "dur": 5.28,
+   "sig": "b26a07cc8028",
+   "wavSig": "e30d3acb2947"
   },
   "shiokaze.talk.mail.5.3": {
    "dur": 6,
@@ -1124,9 +1123,9 @@
    "wavSig": "160e4c784cfa"
   },
   "shiokaze.talk.mail.5.4": {
-   "dur": 7.5,
-   "sig": "6b92d295f61f",
-   "wavSig": "8cc919fc7636"
+   "dur": 5.18,
+   "sig": "310b8987cb1a",
+   "wavSig": "bfdc50a63738"
   },
   "shiokaze.talk.mail.5.5": {
    "dur": 5.16,
@@ -1134,9 +1133,9 @@
    "wavSig": "65bb7d121afc"
   },
   "shiokaze.talk.mail.5.6": {
-   "dur": 6.9,
-   "sig": "60c857bf0abb",
-   "wavSig": "430315b442ef"
+   "dur": 4.81,
+   "sig": "a209463c5082",
+   "wavSig": "bdb92cd0e0ed"
   },
   "shiokaze.talk.mail.6.1": {
    "dur": 6.4,
@@ -1144,9 +1143,9 @@
    "wavSig": "bcad326738ff"
   },
   "shiokaze.talk.mail.6.2": {
-   "dur": 7.4,
-   "sig": "7c9ed936cbd8",
-   "wavSig": "7bea7726f118"
+   "dur": 5.02,
+   "sig": "d6b501fd17d7",
+   "wavSig": "4b591ee8b29e"
   },
   "shiokaze.talk.mail.6.3": {
    "dur": 5.05,
@@ -1154,9 +1153,9 @@
    "wavSig": "a2701de7677e"
   },
   "shiokaze.talk.mail.6.4": {
-   "dur": 7.2,
-   "sig": "f9e3686e0a46",
-   "wavSig": "cb4658f387e6"
+   "dur": 4.79,
+   "sig": "4e767bbd5322",
+   "wavSig": "c7b6ab614e8b"
   },
   "shiokaze.talk.mail.6.5": {
    "dur": 4.95,
@@ -1164,9 +1163,9 @@
    "wavSig": "40144a6e12cc"
   },
   "shiokaze.talk.mail.6.6": {
-   "dur": 7,
-   "sig": "5a1fceb5496c",
-   "wavSig": "d56536a5ff72"
+   "dur": 4.68,
+   "sig": "5b19bb9c17cb",
+   "wavSig": "a8c7e0bd257f"
   },
   "shiokaze.talk.mail.7.1": {
    "dur": 6.2,
@@ -1174,9 +1173,9 @@
    "wavSig": "6fcc2ba01e0c"
   },
   "shiokaze.talk.mail.7.2": {
-   "dur": 6.5,
-   "sig": "9754eddf4735",
-   "wavSig": "0f726ce2b7f8"
+   "dur": 4.39,
+   "sig": "6e8b5afb3af2",
+   "wavSig": "f1179276a835"
   },
   "shiokaze.talk.mail.7.3": {
    "dur": 5.74,
@@ -1184,9 +1183,9 @@
    "wavSig": "ad7c1fe57191"
   },
   "shiokaze.talk.mail.7.4": {
-   "dur": 7,
-   "sig": "39dbdc3bc02b",
-   "wavSig": "ecce0be8cbc6"
+   "dur": 4.99,
+   "sig": "964ffc07ac58",
+   "wavSig": "ab82b14f5433"
   },
   "shiokaze.talk.mail.7.5": {
    "dur": 5.55,
@@ -1194,9 +1193,9 @@
    "wavSig": "9aceb70aa101"
   },
   "shiokaze.talk.mail.7.6": {
-   "dur": 7.4,
-   "sig": "9f16b4e32ca8",
-   "wavSig": "1733119b764d"
+   "dur": 5.1,
+   "sig": "3d566d276f9b",
+   "wavSig": "825ab1673db2"
   },
   "shiokaze.talk.mail.8.1": {
    "dur": 6.4,
@@ -1204,9 +1203,9 @@
    "wavSig": "741f7509e3d6"
   },
   "shiokaze.talk.mail.8.2": {
-   "dur": 7.3,
-   "sig": "749a374a1a42",
-   "wavSig": "5e37abf2e121"
+   "dur": 4.79,
+   "sig": "a272ded1e829",
+   "wavSig": "77922b8b2fa8"
   },
   "shiokaze.talk.mail.8.3": {
    "dur": 4.95,
@@ -1214,9 +1213,9 @@
    "wavSig": "ea6dd027f321"
   },
   "shiokaze.talk.mail.8.4": {
-   "dur": 7.5,
-   "sig": "2f4bee4e4383",
-   "wavSig": "5462f4ce5079"
+   "dur": 5.17,
+   "sig": "d1d3e8a3d228",
+   "wavSig": "0c2d58970008"
   },
   "shiokaze.talk.mail.8.5": {
    "dur": 5.45,
@@ -1224,9 +1223,9 @@
    "wavSig": "6549fa1f1445"
   },
   "shiokaze.talk.mail.8.6": {
-   "dur": 7.2,
-   "sig": "9613542d6150",
-   "wavSig": "8924ca20be81"
+   "dur": 4.97,
+   "sig": "3e6d5c2b2240",
+   "wavSig": "6331414c67a7"
   },
   "shiokaze.talk.mail.9.1": {
    "dur": 5.18,
@@ -1234,9 +1233,9 @@
    "wavSig": "c7680e938841"
   },
   "shiokaze.talk.mail.9.2": {
-   "dur": 7.3,
-   "sig": "175b39676d40",
-   "wavSig": "b5194cd6796f"
+   "dur": 4.96,
+   "sig": "418c54b05553",
+   "wavSig": "a12d2bd5873e"
   },
   "shiokaze.talk.mail.9.3": {
    "dur": 5.37,
@@ -1244,9 +1243,9 @@
    "wavSig": "cbf36bf0bbcf"
   },
   "shiokaze.talk.mail.9.4": {
-   "dur": 7.6,
-   "sig": "4a65fed73f67",
-   "wavSig": "444da8750eeb"
+   "dur": 5.26,
+   "sig": "944928793b99",
+   "wavSig": "584042b1cc8c"
   },
   "shiokaze.talk.mail.9.5": {
    "dur": 6,
@@ -1254,9 +1253,9 @@
    "wavSig": "7ef2bd1bd0e6"
   },
   "shiokaze.talk.mail.9.6": {
-   "dur": 7.1,
-   "sig": "408ead650fb7",
-   "wavSig": "2fad68dfff27"
+   "dur": 5.07,
+   "sig": "c70c31d170e5",
+   "wavSig": "007d9ae9466a"
   },
   "shiokaze.talk.song.1.1": {
    "dur": 6.2,
@@ -1264,9 +1263,9 @@
    "wavSig": "5d9800bb47f2"
   },
   "shiokaze.talk.song.1.2": {
-   "dur": 7.9,
-   "sig": "0c5da22086d8",
-   "wavSig": "a4ccec079734"
+   "dur": 5.61,
+   "sig": "a22b3568bf51",
+   "wavSig": "57c69bd5a826"
   },
   "shiokaze.talk.song.1.3": {
    "dur": 5.52,
@@ -1274,9 +1273,9 @@
    "wavSig": "ae93b65563fc"
   },
   "shiokaze.talk.song.1.4": {
-   "dur": 7.8,
-   "sig": "18082ab86e61",
-   "wavSig": "1ece2ca3fd72"
+   "dur": 5.21,
+   "sig": "ef2f935ab1b0",
+   "wavSig": "fb09416c6749"
   },
   "shiokaze.talk.song.1.5": {
    "dur": 5.78,
@@ -1284,9 +1283,9 @@
    "wavSig": "21b38fe8c89c"
   },
   "shiokaze.talk.song.1.6": {
-   "dur": 8.8,
-   "sig": "7e368273969a",
-   "wavSig": "12e9ce3bfa40"
+   "dur": 6.3,
+   "sig": "dfacd868c2f1",
+   "wavSig": "f3398042fb0a"
   },
   "shiokaze.talk.song.2.1": {
    "dur": 5.22,
@@ -1294,9 +1293,9 @@
    "wavSig": "8a28ae703cd6"
   },
   "shiokaze.talk.song.2.2": {
-   "dur": 6.9,
-   "sig": "6669ff1c4a6a",
-   "wavSig": "66f3c8f91bdc"
+   "dur": 4.68,
+   "sig": "3f6c5c74f42c",
+   "wavSig": "0d090a773419"
   },
   "shiokaze.talk.song.2.3": {
    "dur": 5.9,
@@ -1304,9 +1303,9 @@
    "wavSig": "d010b8f4293f"
   },
   "shiokaze.talk.song.2.4": {
-   "dur": 7.4,
-   "sig": "53ce34614fa8",
-   "wavSig": "f5be3d10afb5"
+   "dur": 4.83,
+   "sig": "19da45bf4897",
+   "wavSig": "85ea4df070ff"
   },
   "shiokaze.talk.song.2.5": {
    "dur": 4.98,
@@ -1314,9 +1313,9 @@
    "wavSig": "21e8ec2720b0"
   },
   "shiokaze.talk.song.2.6": {
-   "dur": 8.1,
-   "sig": "309d12c0377f",
-   "wavSig": "142e93175ea7"
+   "dur": 5.53,
+   "sig": "99e6cd70e2d5",
+   "wavSig": "567864fcb1d4"
   },
   "shiokaze.talk.town.1.1": {
    "dur": 6.9,
@@ -1324,9 +1323,9 @@
    "wavSig": "d000dacd3f38"
   },
   "shiokaze.talk.town.1.2": {
-   "dur": 7.8,
-   "sig": "f70ec0c6a784",
-   "wavSig": "0b6d99c82c67"
+   "dur": 5.53,
+   "sig": "8d1850fc9d19",
+   "wavSig": "8bac3a2c41c2"
   },
   "shiokaze.talk.town.1.3": {
    "dur": 4.72,
@@ -1334,9 +1333,9 @@
    "wavSig": "d08a5f1b8cd8"
   },
   "shiokaze.talk.town.1.4": {
-   "dur": 7.8,
-   "sig": "aaf72b9492a8",
-   "wavSig": "c8d1e3f71d13"
+   "dur": 5.05,
+   "sig": "c86b93219e3c",
+   "wavSig": "434f4aca7622"
   },
   "shiokaze.talk.town.1.5": {
    "dur": 5.1,
@@ -1344,9 +1343,9 @@
    "wavSig": "37b9667e242e"
   },
   "shiokaze.talk.town.1.6": {
-   "dur": 7.4,
-   "sig": "ca203941158a",
-   "wavSig": "55a6966e5060"
+   "dur": 5.23,
+   "sig": "d41fd8c3a4a4",
+   "wavSig": "05be078d2c83"
   },
   "shiokaze.talk.town.2.1": {
    "dur": 5.8,
@@ -1354,9 +1353,9 @@
    "wavSig": "342e03e623dc"
   },
   "shiokaze.talk.town.2.2": {
-   "dur": 7.1,
-   "sig": "cd3e20198277",
-   "wavSig": "a2c27b87258b"
+   "dur": 5.04,
+   "sig": "6140acbe9c06",
+   "wavSig": "c58aa66dc025"
   },
   "shiokaze.talk.town.2.3": {
    "dur": 5.26,
@@ -1364,9 +1363,9 @@
    "wavSig": "01cb70423b79"
   },
   "shiokaze.talk.town.2.4": {
-   "dur": 7.5,
-   "sig": "5668623888fb",
-   "wavSig": "50b1fd99671d"
+   "dur": 5.01,
+   "sig": "33fb7dbdb0f2",
+   "wavSig": "3abaf3f4a009"
   },
   "shiokaze.talk.town.2.5": {
    "dur": 5.27,
@@ -1374,9 +1373,9 @@
    "wavSig": "c874ec762cc8"
   },
   "shiokaze.talk.town.2.6": {
-   "dur": 7.4,
-   "sig": "ca87c63a97fc",
-   "wavSig": "e331f51828e0"
+   "dur": 5.32,
+   "sig": "ee1b5ea3980e",
+   "wavSig": "8adb3ac2ecd7"
   },
   "shiokaze.talk.town.3.1": {
    "dur": 6.7,
@@ -1384,9 +1383,9 @@
    "wavSig": "30dfe53d4f29"
   },
   "shiokaze.talk.town.3.2": {
-   "dur": 7.4,
-   "sig": "99f9ec23419b",
-   "wavSig": "30136aec62c6"
+   "dur": 5.04,
+   "sig": "53db02203436",
+   "wavSig": "a2419730010a"
   },
   "shiokaze.talk.town.3.3": {
    "dur": 5.12,
@@ -1394,9 +1393,9 @@
    "wavSig": "57f6c87178e6"
   },
   "shiokaze.talk.town.3.4": {
-   "dur": 7.1,
-   "sig": "2544a284df24",
-   "wavSig": "8ce7ae2d2dcc"
+   "dur": 4.79,
+   "sig": "7f62d7ed7c39",
+   "wavSig": "e8245eae200f"
   },
   "shiokaze.talk.town.3.5": {
    "dur": 6.3,
@@ -1404,9 +1403,9 @@
    "wavSig": "bd4e9b28ad83"
   },
   "shiokaze.talk.town.3.6": {
-   "dur": 7.7,
-   "sig": "25f3600f315e",
-   "wavSig": "769835d0cc2f"
+   "dur": 5.27,
+   "sig": "bdc668e62c8f",
+   "wavSig": "ef914651f325"
   },
   "shiokaze.time.evening.1": {
    "dur": 4.92,

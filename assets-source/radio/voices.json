@@ -3,7 +3,7 @@
   "engine": "0.23.0",
   "voices": {
     "shiokaze.host": { "name": "浜田さざなみ", "nameEn": "Sazanami Hamada", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "まお", "modelStyle": "おちつき", "style": "AivisSpeech まお おちつき（ACML 1.0）", "speed": 0.95, "credit": "AivisSpeech: まお" },
-    "shiokaze.partner": { "name": "岬ゲン", "nameEn": "Gen Misaki", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "ろてじん（長老ボイス）", "modelStyle": "ノーマル", "style": "AivisSpeech ろてじん（長老ボイス） ノーマル（ACML 1.0）", "speed": 0.93, "credit": "AivisSpeech: ろてじん（長老ボイス）" },
+    "shiokaze.partner": { "name": "岬ゲン", "nameEn": "Gen Misaki", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "阿井田 茂", "modelStyle": "Mid", "style": "AivisSpeech 阿井田 茂 Mid（ACML 1.0）", "speed": 0.93, "credit": "AivisSpeech: 阿井田 茂" },
     "news.host": { "name": "ミナト", "nameEn": "Minato", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "阿井田 茂", "modelStyle": "Calm", "style": "AivisSpeech 阿井田 茂 Calm（ACML 1.0）", "speed": 0.97, "credit": "AivisSpeech: 阿井田 茂" },
     "news.partner": { "name": "ソラ", "nameEn": "Sora", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "にせ", "modelStyle": "ノーマル", "style": "AivisSpeech にせ ノーマル（ACML 1.0）", "speed": 0.97, "credit": "AivisSpeech: にせ" },
     "chill.host": { "name": "シノ", "nameEn": "Shino", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "コハク", "modelStyle": "ねむたい", "style": "AivisSpeech コハク ねむたい（ACML 1.0）", "speed": 0.92, "credit": "AivisSpeech: コハク" }
