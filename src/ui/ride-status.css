@@ -217,6 +217,30 @@
   width: 44px;
   height: 44px;
 }
+/* 配達アプリの帯（見出し）と右のホーム画面の印: 見出しは高さ 44px 以上、印は見た目 26px のまま押せる所を 44×44 に */
+.hud-root .phone .phone-head {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.hud-root .phone .phone-apps-btn {
+  top: 17px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  box-sizing: border-box;
+  background-clip: content-box;
+}
+.hud-root .phone .phone-head {
+  padding-right: 46px;
+}
+.hud-root .phone.folded .phone-apps-btn {
+  top: 0;
+  right: -2px;
+}
+.hud-root .phone.folded .phone-head {
+  padding-right: 44px;
+}
 .hud-root .menu {
   background: #12161c;
 }
