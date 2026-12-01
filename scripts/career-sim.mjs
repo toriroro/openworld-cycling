@@ -45,6 +45,8 @@ const TUNE_ISLE = JSON.parse(process.env.TUNE_ISLE || "{}");
 // 得意ごとの決め事の上書き（JSON、例 TUNE_LINE='{"island":{"staffMax":6}}'）と、便の数値の上書き（FREIGHT_TUNE。例 '{"ratePerMin":160}'）
 const TUNE_LINE = JSON.parse(process.env.TUNE_LINE || "{}");
 const TUNE_FREIGHT = JSON.parse(process.env.TUNE_FREIGHT || "{}");
+// プレイヤーの手の数値（HANDS）の上書き。例 TUNE_HANDS='{"homeFactor":1}'（地元の強みを無くして比べる。経営と縄張り争いの草案 19.2）
+const TUNE_HANDS = JSON.parse(process.env.TUNE_HANDS || "{}");
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const page = await (await browser.newContext({ viewport: { width: 1000, height: 700 } })).newPage();
@@ -55,7 +57,7 @@ await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notit
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.game.market && window.__dev.game.roads?.world?.local, null, { timeout: 240000, polling: 250 });
 
 const runs = await page.evaluate(
-  async ({ PLACES: PLACES0, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN, FIGHT, RESPOND, BID, TUNE_HAUL, ISLE_VANS, TUNE_ISLE, FREIGHT, TUNE_LINE, TUNE_FREIGHT }) => {
+  async ({ PLACES: PLACES0, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN, FIGHT, RESPOND, BID, TUNE_HAUL, ISLE_VANS, TUNE_ISLE, FREIGHT, TUNE_LINE, TUNE_FREIGHT, TUNE_HANDS }) => {
     const E = await import("/src/shared/economy.ts");
     const F = await import("/src/shared/freight.ts");
     const W = await import("/src/shared/world/weather.ts");
@@ -71,6 +73,8 @@ const runs = await page.evaluate(
     for (const [k, v] of Object.entries(TUNE_LINE)) Object.assign(E.LINE_RULES[k], v);
     const fdef = { ...E.FREIGHT_RATE };
     Object.assign(E.FREIGHT_RATE, TUNE_FREIGHT);
+    const handsDef = { ...E.HANDS };
+    Object.assign(E.HANDS, TUNE_HANDS);
     const prices = Object.fromEntries(Object.keys(TUNE_VEH).map((k) => [k, E.VEHICLES[k].price]));
     for (const [k, p] of Object.entries(TUNE_VEH)) E.VEHICLES[k].price = p;
     const arena = m.arena;
@@ -287,12 +291,13 @@ const runs = await page.evaluate(
     Object.assign(E.ISLE, idef);
     for (const [k, v] of Object.entries(ldef)) Object.assign(E.LINE_RULES[k], v);
     Object.assign(E.FREIGHT_RATE, fdef);
+    Object.assign(E.HANDS, handsDef);
     Object.assign(E.RIVAL, rdef);
     for (const [k, v] of Object.entries(tdef)) Object.assign(E.TEMPER_RULES[k], v);
     for (const [k, p] of Object.entries(prices)) E.VEHICLES[k].price = p;
     return out;
   },
-  { PLACES, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN, FIGHT, RESPOND, BID, TUNE_HAUL, ISLE_VANS, TUNE_ISLE, FREIGHT, TUNE_LINE, TUNE_FREIGHT },
+  { PLACES, WEEKS, RIDE_H, RIDE_YEN, TRUCK_BUFFER, TUNE, TUNE_VEH, OPEN, FIGHT, RESPOND, BID, TUNE_HAUL, ISLE_VANS, TUNE_ISLE, FREIGHT, TUNE_LINE, TUNE_FREIGHT, TUNE_HANDS },
 );
 writeFileSync(`${out}/result-${LABEL}.json`, JSON.stringify({ errors, weeks: WEEKS, rideH: RIDE_H, rideYen: RIDE_YEN, fight: FIGHT, respond: RESPOND, runs }, null, 2));
 for (const r of runs) {

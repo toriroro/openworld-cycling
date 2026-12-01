@@ -1,14 +1,14 @@
 {
   "errors": [],
   "portrait": {
-    "depot": "北2条東1丁目",
-    "second": "南6条西7丁目",
-    "chomes": 21,
-    "area": 327200,
+    "depot": "北2条東3丁目",
+    "second": "北2条西8丁目",
+    "chomes": 13,
+    "area": 199600,
     "tabSelected": "商圏",
-    "picked": "南2条西3丁目\n接戦\n持ち主 はまなす便 32 件\n2 番手 ななかまど急便 31 件\n件数は直近 28 日。注文 約 3.8 件/日（平日）",
-    "shown": "北4条西1丁目\n2 番手接戦\n持ち主 ハスカップ便 42 件\n2 番手 流氷急便 42 件\n件数は直近 28 日。注文 約 5.1 件/日（平日）",
-    "text": "資金\n1,970,000 円\n信頼 1.50\n今日（木）の見込み\n+18,945 円\n売上 85,150 円\n配達員\n7 人\n中堅\n商圏\n21 丁目\n32.7 ha\n21 丁目・32.7 ha（昨日から +21・+32.7 ha）　商圏面積 7 位／9 社　接戦 10 丁目\n丁目ごとに、直近 28 日の配達の件数が 1 位の業者が持つ。接戦は 1 位と 2 位の差が 10% 以内\n＋\n－\n点線: 営業所の届く範囲（400 m）　緑: チラシ　縞: 接戦　＋・−: 取った・取られた（2 日）\n北4条西1丁目\n2 番手接戦\n持ち主 ハスカップ便 42 件\n2 番手 流氷急便 42 件\n件数は直近 28 日。注文 約 5.1 件/日（平日）\n接戦の丁目\n北4条西1丁目\n差 0 件\n2 番手\n自分 42 件・ハスカップ便 42 件（28 日）\n地図で見る\n北3条東4丁目\n差 0 件\n持っている\n自分 42 件・はまなす便 42 件（28 日）\n地図で見る\n南2条西2丁目\n差 1 件\n持っている\n自分 42 件・はまなす便 41 件（28 日）\n地図で見る\n北3条西1丁目\n差 1 件\n2 番手\n自分 42 件・ハスカップ便 43 件（28 日）\n地図で見る\n南1条西1丁目\n差 1 件\n持っている\n自分 42 件・はまなす便 41 件（28 日）\n地図で見る\n南2条西1丁目\n差 1 件\n持っている\n自分 42 件・はまなす便 41 件（28 日）\n地図で見る\n南1条西2丁目\n差 3 件\n持っている\n自分 42 件・ハスカップ便 39 件（28 日）\n地図で見る\n北4条東2丁目\n差 3 件\n2 番手\n自分 42 件・えぞまつ運輸 45 件（28 日）\n地図で見る\n取った・取られた（7 日）\nこの 7 日は無い\n広げる手\n営業所を開く\n20,000 円\n今いる丁目に開く。営業所に近い丁目ほど取りやすい（400 m の内が地元）\n営業所のタブ\n値段を下げる\n460 円 まで\n20 円ずつ。安いほど取りやすく、1 件の売上は減る\n営業所のタブ\nチラシ\n10,000 円\n営業所の 600 m の内で取りやすさ 1.3 倍、3 日\n営業所のタブ\n自分で届ける\n期限内に届けた丁目は 1 件ごとに取りやすさ +10%（+50% まで、14 日）。届けた件数も入る\n配達員を足す\n運べる件数が増える。運びきれないと、営業所から遠い丁目から取りこぼす\n配達員のタブ",
+    "picked": "北2条西3丁目\n持ち主 ハスカップ便 39 件\n2 番手 ななかまど急便 21 件\n件数は直近 28 日。注文 約 3.4 件/日（平日）",
+    "shown": "南1条西1丁目\n2 番手接戦\n持ち主 はまなす便 43 件\n2 番手 オオワシ便 42 件\n件数は直近 28 日。注文 約 4.2 件/日（平日）",
+    "text": "資金\n1,970,000 円\n信頼 1.50\n今日（金）の見込み\n+19,320 円\n売上 87,261 円\n配達員\n7 人\n中堅\n商圏\n13 丁目\n20.0 ha\n13 丁目・20.0 ha（昨日から +13・+20.0 ha）　商圏面積 7 位／9 社　接戦 10 丁目\n丁目ごとに、直近 28 日の配達の件数が 1 位の業者が持つ。持っている丁目は次の日から取りやすさ +10%（ほかの業者も同じ）。接戦は 1 位と 2 位の差が 10% 以内\n＋\n－\n点線: 営業所の届く範囲（400 m）　緑: チラシ　縞: 接戦　＋・−: 取った・取られた（2 日）\n南1条西1丁目\n2 番手接戦\n持ち主 はまなす便 43 件\n2 番手 オオワシ便 42 件\n件数は直近 28 日。注文 約 4.2 件/日（平日）\n接戦の丁目\n南1条西1丁目\n差 1 件\n2 番手\n自分 42 件・はまなす便 43 件（28 日）\n地図で見る\n北3条東4丁目\n差 2 件\n2 番手\n自分 42 件・はまなす便 44 件（28 日）\n地図で見る\n北1条東4丁目\n差 2 件\n持っている\n自分 42 件・はまなす便 40 件（28 日）\n地図で見る\n北1条東6丁目\n差 2 件\n2 番手\n自分 42 件・はまなす便 44 件（28 日）\n地図で見る\n北5条東4丁目\n差 3 件\n2 番手\n自分 42 件・はまなす便 45 件（28 日）\n地図で見る\n北1条東5丁目\n差 3 件\n持っている\n自分 42 件・はまなす便 39 件（28 日）\n地図で見る\n北2条東5丁目\n差 3 件\n2 番手\n自分 42 件・はまなす便 45 件（28 日）\n地図で見る\n北3条西1丁目\n差 3 件\n2 番手\n自分 42 件・ハスカップ便 45 件（28 日）\n地図で見る\n取った・取られた（7 日）\nこの 7 日は無い\n広げる手\n営業所を開く\n20,000 円\n今いる丁目に開く。営業所に近い丁目ほど取りやすい（400 m の内が地元）\n営業所のタブ\n値段を下げる\n460 円 まで\n20 円ずつ。安いほど取りやすく、1 件の売上は減る\n営業所のタブ\nチラシ\n10,000 円\n営業所の 600 m の内で取りやすさ 1.3 倍、3 日\n営業所のタブ\n自分で届ける\n期限内に届けた丁目は 1 件ごとに取りやすさ +10%（+50% まで、14 日）。届けた件数も入る\n配達員を足す\n運べる件数が増える。運びきれないと、営業所から遠い丁目から取りこぼす\n配達員のタブ",
     "fits": {
       "panel": [
         10,
@@ -25,7 +25,7 @@
       "vh": 680,
       "panelInside": true
     },
-    "en": "Funds\n¥1,970,000\nTrust 1.50\nToday (Thu) estimate\n+¥18,945\nSales ¥85,150\nCouriers\n7\nMid-size\nTerritory\n21 blocks\n32.7 ha\n21 blocks, 32.7 ha (+21, +32.7 ha since yesterday) · Area rank #7 of 9 · Close 10\nEach block goes to the company with the most deliveries there in the last 28 days. Close: 1st and 2nd within 10%\n＋\n－\nDotted: depot reach (400 m) Green: flyers Stripes: close +/−: won/lost (2 days)\nN4 W1\n2ndClose\nOwner Haskap Courier 42\n2nd Drift Ice Express 42\nCounts over the last 28 days. ~5.1 orders/day (weekday)\nClose blocks\nN4 W1\nGap 0\n2nd\nYou 42, Haskap Courier 42 (28 days)\nShow on map\nN3 E4\nGap 0\nYours\nYou 42, Beach Rose Courier 42 (28 days)\nShow on map\nS2 W2\nGap 1\nYours\nYou 42, Beach Rose Courier 41 (28 days)\nShow on map\nN3 W1\nGap 1\n2nd\nYou 42, Haskap Courier 43 (28 days)\nShow on map\nS1 W1\nGap 1\nYours\nYou 42, Beach Rose Courier 41 (28 days)\nShow on map\nS2 W1\nGap 1\nYours\nYou 42, Beach Rose Courier 41 (28 days)\nShow on map\nS1 W2\nGap 3\nYours\nYou 42, Haskap Courier 39 (28 days)\nShow on map\nN4 E2\nGap 3\n2nd\nYou 42, Spruce Transport 45 (28 days)\nShow on map\nWon and lost (7 days)\nNone in the last 7 days\nWays to grow\nOpen a depot\n¥20,000\nOpens at your current block. Blocks near a depot are easier to win (home area 400 m)\nDepots tab\nLower the price\nMin ¥460\n¥20 at a time. Cheaper wins more orders but earns less each\nDepots tab\nFlyers\n¥10,000\n×1.3 pull within 600 m of a depot, 3 days\nDepots tab\nDeliver yourself\nEach on-time delivery adds +10% pull in that block (up to +50%, 14 days) and counts toward it\nHire couriers\nCarry more orders. Overflow drops the blocks farthest from depots first\nCouriers tab",
+    "en": "Funds\n¥1,970,000\nTrust 1.50\nToday (Fri) estimate\n+¥19,320\nSales ¥87,261\nCouriers\n7\nMid-size\nTerritory\n13 blocks\n20.0 ha\n13 blocks, 20.0 ha (+13, +20.0 ha since yesterday) · Area rank #7 of 9 · Close 10\nEach block goes to the company with the most deliveries there in the last 28 days. Owned blocks get +10% pull from the next day (same for rivals). Close: 1st and 2nd within 10%\n＋\n－\nDotted: depot reach (400 m) Green: flyers Stripes: close +/−: won/lost (2 days)\nS1 W1\n2ndClose\nOwner Beach Rose Courier 43\n2nd Sea Eagle Courier 42\nCounts over the last 28 days. ~4.2 orders/day (weekday)\nClose blocks\nS1 W1\nGap 1\n2nd\nYou 42, Beach Rose Courier 43 (28 days)\nShow on map\nN3 E4\nGap 2\n2nd\nYou 42, Beach Rose Courier 44 (28 days)\nShow on map\nN1 E4\nGap 2\nYours\nYou 42, Beach Rose Courier 40 (28 days)\nShow on map\nN1 E6\nGap 2\n2nd\nYou 42, Beach Rose Courier 44 (28 days)\nShow on map\nN5 E4\nGap 3\n2nd\nYou 42, Beach Rose Courier 45 (28 days)\nShow on map\nN1 E5\nGap 3\nYours\nYou 42, Beach Rose Courier 39 (28 days)\nShow on map\nN2 E5\nGap 3\n2nd\nYou 42, Beach Rose Courier 45 (28 days)\nShow on map\nN3 W1\nGap 3\n2nd\nYou 42, Haskap Courier 45 (28 days)\nShow on map\nWon and lost (7 days)\nNone in the last 7 days\nWays to grow\nOpen a depot\n¥20,000\nOpens at your current block. Blocks near a depot are easier to win (home area 400 m)\nDepots tab\nLower the price\nMin ¥460\n¥20 at a time. Cheaper wins more orders but earns less each\nDepots tab\nFlyers\n¥10,000\n×1.3 pull within 600 m of a depot, 3 days\nDepots tab\nDeliver yourself\nEach on-time delivery adds +10% pull in that block (up to +50%, 14 days) and counts toward it\nHire couriers\nCarry more orders. Overflow drops the blocks farthest from depots first\nCouriers tab",
     "mapChips": [
       "全部:off",
       "住所:on",
@@ -39,14 +39,14 @@
     "storedLayers": null
   },
   "landscape": {
-    "depot": "北2条東1丁目",
-    "second": "南6条西7丁目",
-    "chomes": 21,
-    "area": 327200,
+    "depot": "北2条東3丁目",
+    "second": "北2条西8丁目",
+    "chomes": 13,
+    "area": 199600,
     "tabSelected": "商圏",
-    "picked": "南2条西3丁目\n接戦\n持ち主 はまなす便 32 件\n2 番手 ななかまど急便 31 件\n件数は直近 28 日。注文 約 3.8 件/日（平日）",
-    "shown": "北4条西1丁目\n2 番手接戦\n持ち主 ハスカップ便 42 件\n2 番手 流氷急便 42 件\n件数は直近 28 日。注文 約 5.1 件/日（平日）",
-    "text": "資金\n1,970,000 円\n信頼 1.50\n今日（木）の見込み\n+18,945 円\n売上 85,150 円\n配達員\n7 人\n中堅\n商圏\n21 丁目\n32.7 ha\n21 丁目・32.7 ha（昨日から +21・+32.7 ha）　商圏面積 7 位／9 社　接戦 10 丁目\n丁目ごとに、直近 28 日の配達の件数が 1 位の業者が持つ。接戦は 1 位と 2 位の差が 10% 以内\n＋\n－\n点線: 営業所の届く範囲（400 m）　緑: チラシ　縞: 接戦　＋・−: 取った・取られた（2 日）\n北4条西1丁目\n2 番手接戦\n持ち主 ハスカップ便 42 件\n2 番手 流氷急便 42 件\n件数は直近 28 日。注文 約 5.1 件/日（平日）\n接戦の丁目\n北4条西1丁目\n差 0 件\n2 番手\n自分 42 件・ハスカップ便 42 件（28 日）\n地図で見る\n北3条東4丁目\n差 0 件\n持っている\n自分 42 件・はまなす便 42 件（28 日）\n地図で見る\n南2条西2丁目\n差 1 件\n持っている\n自分 42 件・はまなす便 41 件（28 日）\n地図で見る\n北3条西1丁目\n差 1 件\n2 番手\n自分 42 件・ハスカップ便 43 件（28 日）\n地図で見る\n南1条西1丁目\n差 1 件\n持っている\n自分 42 件・はまなす便 41 件（28 日）\n地図で見る\n南2条西1丁目\n差 1 件\n持っている\n自分 42 件・はまなす便 41 件（28 日）\n地図で見る\n南1条西2丁目\n差 3 件\n持っている\n自分 42 件・ハスカップ便 39 件（28 日）\n地図で見る\n北4条東2丁目\n差 3 件\n2 番手\n自分 42 件・えぞまつ運輸 45 件（28 日）\n地図で見る\n取った・取られた（7 日）\nこの 7 日は無い\n広げる手\n営業所を開く\n20,000 円\n今いる丁目に開く。営業所に近い丁目ほど取りやすい（400 m の内が地元）\n営業所のタブ\n値段を下げる\n460 円 まで\n20 円ずつ。安いほど取りやすく、1 件の売上は減る\n営業所のタブ\nチラシ\n10,000 円\n営業所の 600 m の内で取りやすさ 1.3 倍、3 日\n営業所のタブ\n自分で届ける\n期限内に届けた丁目は 1 件ごとに取りやすさ +10%（+50% まで、14 日）。届けた件数も入る\n配達員を足す\n運べる件数が増える。運びきれないと、営業所から遠い丁目から取りこぼす\n配達員のタブ",
+    "picked": "北2条西3丁目\n持ち主 ハスカップ便 39 件\n2 番手 ななかまど急便 21 件\n件数は直近 28 日。注文 約 3.4 件/日（平日）",
+    "shown": "南1条西1丁目\n2 番手接戦\n持ち主 はまなす便 43 件\n2 番手 オオワシ便 42 件\n件数は直近 28 日。注文 約 4.2 件/日（平日）",
+    "text": "資金\n1,970,000 円\n信頼 1.50\n今日（金）の見込み\n+19,320 円\n売上 87,261 円\n配達員\n7 人\n中堅\n商圏\n13 丁目\n20.0 ha\n13 丁目・20.0 ha（昨日から +13・+20.0 ha）　商圏面積 7 位／9 社　接戦 10 丁目\n丁目ごとに、直近 28 日の配達の件数が 1 位の業者が持つ。持っている丁目は次の日から取りやすさ +10%（ほかの業者も同じ）。接戦は 1 位と 2 位の差が 10% 以内\n＋\n－\n点線: 営業所の届く範囲（400 m）　緑: チラシ　縞: 接戦　＋・−: 取った・取られた（2 日）\n南1条西1丁目\n2 番手接戦\n持ち主 はまなす便 43 件\n2 番手 オオワシ便 42 件\n件数は直近 28 日。注文 約 4.2 件/日（平日）\n接戦の丁目\n南1条西1丁目\n差 1 件\n2 番手\n自分 42 件・はまなす便 43 件（28 日）\n地図で見る\n北3条東4丁目\n差 2 件\n2 番手\n自分 42 件・はまなす便 44 件（28 日）\n地図で見る\n北1条東4丁目\n差 2 件\n持っている\n自分 42 件・はまなす便 40 件（28 日）\n地図で見る\n北1条東6丁目\n差 2 件\n2 番手\n自分 42 件・はまなす便 44 件（28 日）\n地図で見る\n北5条東4丁目\n差 3 件\n2 番手\n自分 42 件・はまなす便 45 件（28 日）\n地図で見る\n北1条東5丁目\n差 3 件\n持っている\n自分 42 件・はまなす便 39 件（28 日）\n地図で見る\n北2条東5丁目\n差 3 件\n2 番手\n自分 42 件・はまなす便 45 件（28 日）\n地図で見る\n北3条西1丁目\n差 3 件\n2 番手\n自分 42 件・ハスカップ便 45 件（28 日）\n地図で見る\n取った・取られた（7 日）\nこの 7 日は無い\n広げる手\n営業所を開く\n20,000 円\n今いる丁目に開く。営業所に近い丁目ほど取りやすい（400 m の内が地元）\n営業所のタブ\n値段を下げる\n460 円 まで\n20 円ずつ。安いほど取りやすく、1 件の売上は減る\n営業所のタブ\nチラシ\n10,000 円\n営業所の 600 m の内で取りやすさ 1.3 倍、3 日\n営業所のタブ\n自分で届ける\n期限内に届けた丁目は 1 件ごとに取りやすさ +10%（+50% まで、14 日）。届けた件数も入る\n配達員を足す\n運べる件数が増える。運びきれないと、営業所から遠い丁目から取りこぼす\n配達員のタブ",
     "fits": {
       "panel": [
         197,

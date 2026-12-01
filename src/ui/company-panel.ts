@@ -38,6 +38,9 @@ import {
   hire,
   KIND_LABELS,
   kindOf,
+  cleanName,
+  NAME_MAX,
+  nameCheck,
   nameChoices,
   OPEN_DELIVERED,
   OPEN_MONEY,
@@ -206,6 +209,8 @@ export class CompanyPanel {
     this.confirmCancel = null;
     this.render();
     this.root.classList.remove("hidden");
+    // 開くたびに上から見せる（前に送った位置を残さない。隠れている間は送れないので、出してから）
+    this.list.scrollTop = 0;
   }
 
   close() {
@@ -262,10 +267,14 @@ export class CompanyPanel {
     const ctx = this.ctx?.();
     if (!ctx) return;
     const c = ctx.market.own();
+    // 名前を入れている間に日が変わって描き直しても、入れる欄から外さない
+    const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.classList.contains("company-name-input");
     this.list.replaceChildren();
     this.tabs.classList.toggle("hidden", !c);
-    if (!c) this.renderOpen(ctx);
-    else this.renderOwn(ctx, c);
+    if (!c) {
+      this.renderOpen(ctx);
+      if (typing) this.list.querySelector<HTMLInputElement>(".company-name-input")?.focus();
+    } else this.renderOwn(ctx, c);
   }
 
   // ---- 開業の前 ----
@@ -274,33 +283,77 @@ export class CompanyPanel {
     const m = ctx.market;
     const s = m.state;
     const joined = s.player.company ? s.companies.find((x) => x.id === s.player.company) : null;
+    const ready = ctx.money >= OPEN_MONEY && ctx.delivered >= OPEN_DELIVERED;
     this.title.textContent = tr("開業");
     this.note.textContent = [this.closedNote, L(`段 ${joined ? `アルバイト（所属 ${joined.name}）` : "個人"}`, `Stage ${joined ? `Part-time (${nm(joined.name)})` : "Solo"}`)].filter(Boolean).join("\n");
-    const names = nameChoices(s, ctx.today);
-    if (!this.pickedName || !names.includes(this.pickedName)) this.pickedName = names[0] ?? null;
-    const cond = section(this.list, tr("開業の条件"), tr("今いる丁目に営業所を 1 か所開く（開業の時は費用なし）"));
+    const cond = section(this.list, tr("開業の条件"), ready ? L("満たした", "Met") : L("両方を満たすと開業できる", "Meet both to start"));
     progress(cond, tr("所持金"), ctx.money, OPEN_MONEY, (n) => yen(n));
     progress(cond, tr("届けた件数"), ctx.delivered, OPEN_DELIVERED, (n) => cnt(Math.round(n)));
-    h("div", "w-note", "開業すると、所持金がすべて業者の資金になる", cond);
+    h("div", "w-note", L("開業すると、今いる丁目に営業所を 1 か所開き（費用なし）、所持金がすべて業者の資金になる", "Starting opens a depot in your current block (free) and moves all your money into the company"), cond);
+    if (!ready) {
+      this.renderPerks();
+      return;
+    }
     const info = ctx.here ? chomeInfo(m.arena, s, ctx.here, null) : null;
-    this.item(this.hereTitle(ctx.here), info ? [info.nearest ? this.nearestLine(info.nearest) : "近いほかの営業所 無し"] : [], undefined, info ? { right: L(`注文 約 ${info.base.toFixed(1)} 件/日`, `~${info.base.toFixed(1)} orders/day`), chips: [["平日の見込み"]] } : {});
-    this.sub("名前");
+    this.item(this.hereTitle(ctx.here), info ? [info.nearest ? this.nearestLine(info.nearest) : L("近いほかの営業所 無し", "No other depot nearby")] : [], undefined, info ? { right: L(`注文 約 ${info.base.toFixed(1)} 件/日`, `~${info.base.toFixed(1)} orders/day`), chips: [["平日の見込み"]] } : {});
+    // 名前: 自分で入れる。候補の造語を押すと欄に入る（配達の草案 36 の決め直し）
+    const names = nameChoices(s, ctx.today);
+    if (this.pickedName === null) this.pickedName = names[0] ?? "";
+    this.sub(L(`名前（${NAME_MAX} 文字まで）`, `Name (up to ${NAME_MAX} characters)`));
+    const input = h("input", "company-name-input", "", this.list) as HTMLInputElement;
+    input.type = "text";
+    input.value = this.pickedName;
+    input.maxLength = NAME_MAX * 2;
+    input.autocomplete = "off";
+    input.enterKeyHint = "done";
+    input.setAttribute("aria-label", L("業者の名前", "Company name"));
     const row = h("div", "company-names", "", this.list);
+    h("span", "company-names-label", L("候補", "Ideas"), row);
     for (const n of names) {
       const b = this.button(row, n, () => {
         this.pickedName = n;
-        this.render();
+        input.value = n;
+        update();
       });
-      b.classList.add("ranking-tab");
-      b.classList.toggle("selected", n === this.pickedName);
+      b.classList.add("ranking-tab", "company-name-idea");
     }
-    const why = openCheck(m.arena, s, ctx.here, ctx.money, ctx.delivered);
     const act = h("div", "company-open", "", this.list);
-    this.button(act, ctx.here ? L(`${ctx.here}で開業する`, `Start at ${nm(ctx.here)}`) : "開業する", () => {
-      if (this.pickedName && ctx.here) this.onOpen(this.pickedName, ctx.here);
-    }, !!why || !this.pickedName);
-    if (why) h("div", "stamp-meta", why, act);
+    const go = this.button(act, ctx.here ? L(`${ctx.here}で開業する`, `Start at ${nm(ctx.here)}`) : L("開業する", "Start"), () => {
+      if (ctx.here && !nameCheck(s, this.pickedName ?? "")) this.onOpen(cleanName(this.pickedName ?? ""), ctx.here);
+    });
+    const why = h("div", "stamp-meta", "", act);
     if (joined) h("div", "stamp-meta", L(`開業すると ${joined.name}をやめる`, `Starting a company leaves ${nm(joined.name)}`), act);
+    const update = () => {
+      const bad = openCheck(m.arena, s, ctx.here, ctx.money, ctx.delivered) ?? nameCheck(s, this.pickedName ?? "");
+      go.disabled = !!bad;
+      why.textContent = bad ?? "";
+      for (const b of row.querySelectorAll<HTMLButtonElement>(".company-name-idea")) b.classList.toggle("selected", b.textContent === cleanName(this.pickedName ?? ""));
+    };
+    input.addEventListener("input", () => {
+      this.pickedName = input.value;
+      update();
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") input.blur();
+    });
+    update();
+  }
+
+  /** 開業の前: 開業するとできること（事実と数値。配達の草案 38.6 の文言の規則） */
+  private renderPerks() {
+    const box = section(this.list, L("開業するとできること", "After you start"));
+    const [mid, large] = BALANCE.kindStaff;
+    const rows: [string, string][] = [
+      [L("配達員を雇う", "Hire couriers"), L("営業所の周りの注文を配達員が運ぶ。売上は業者の資金に入る（走っていない間も締める）", "Couriers deliver orders around your depots. Sales go to the company, even while you're not riding")],
+      [L("営業所を増やす", "Open more depots"), L(`1 か所 ${yen(DEPOT_OPEN)}。近い丁目ほど注文が取りやすい`, `${yen(DEPOT_OPEN)} each. Nearby blocks are easier to win`)],
+      [L("値段・チラシ", "Price and flyers"), L(`値段は ${PRICE_MIN}〜${PRICE_MAX} 円。チラシは ${yen(HANDS.flyerPrice)} で ${HANDS.flyerDays} 日、取りやすさ ${HANDS.flyerFactor} 倍`, `Price ¥${PRICE_MIN}–${PRICE_MAX}. Flyers ${yen(HANDS.flyerPrice)} for ${HANDS.flyerDays} days, ×${HANDS.flyerFactor} pull`)],
+      [L("乗り物を買う", "Buy vehicles"), L("配達員に渡すと、1 日に運べる件数と届く距離が増える", "Give them to couriers to carry more and reach farther")],
+      [L("商圏", "Territory"), L(`配達の件数が 1 位の丁目を持つ。持っている丁目は取りやすさ +${Math.round((HANDS.homeFactor - 1) * 100)}%`, `Own the blocks where you deliver the most. Owned blocks get +${Math.round((HANDS.homeFactor - 1) * 100)}% pull`)],
+      [L(`中堅（配達員 ${mid} 人）`, `Mid-size (${mid} couriers)`), L("長距離の便・島内の運輸・営業所ごとの値段・営業所を買う", "Long-haul runs, island transport, per-depot prices, buying depots")],
+      [L(`大手（配達員 ${large} 人）`, `Large (${large} couriers)`), L("10 トントラック", "10-ton trucks")],
+    ];
+    for (const [title, text] of rows) this.item(title, [text], undefined, { parent: box });
+    h("div", "w-note", L("開業の後も、自分で走って届けられる。期限内に届けた丁目は取りやすくなる", "You can still ride and deliver yourself. On-time deliveries make that block easier to win"), box);
   }
 
   /** 「今いる丁目 …」 */
@@ -729,7 +782,16 @@ export class CompanyPanel {
       ),
       head,
     );
-    h("div", "w-note", L(`丁目ごとに、直近 ${MONTH} 日の配達の件数が 1 位の業者が持つ。接戦は 1 位と 2 位の差が ${gapPct}% 以内`, `Each block goes to the company with the most deliveries there in the last ${MONTH} days. Close: 1st and 2nd within ${gapPct}%`), head);
+    const homePct = Math.round((HANDS.homeFactor - 1) * 100);
+    h(
+      "div",
+      "w-note",
+      L(
+        `丁目ごとに、直近 ${MONTH} 日の配達の件数が 1 位の業者が持つ。持っている丁目は次の日から取りやすさ +${homePct}%（ほかの業者も同じ）。接戦は 1 位と 2 位の差が ${gapPct}% 以内`,
+        `Each block goes to the company with the most deliveries there in the last ${MONTH} days. Owned blocks get +${homePct}% pull from the next day (same for rivals). Close: 1st and 2nd within ${gapPct}%`,
+      ),
+      head,
+    );
     // 商圏のタブに入った時は、上の 2 行が一覧の上に来るまで送る。それで地図の下が隠れる時（横の低い画面）は、地図が全部見えるまで送る
     const enter = this.turfEnter;
     this.turfEnter = false;
@@ -780,7 +842,7 @@ export class CompanyPanel {
       const r = t.runner[i];
       const line = (e: number, n: number) => (e >= 0 ? L(`${t.entities[e].name} ${Math.round(n)} 件`, `${nm(t.entities[e].name)} ${Math.round(n)}`) : "—");
       const chips: [string, Tone?][] = [];
-      if (o === me && me >= 0) chips.push([L("持っている", "Yours"), "good"]);
+      if (o === me && me >= 0) chips.push([L(`持っている（+${homePct}%）`, `Yours (+${homePct}%)`), "good"]);
       else if (r === me && me >= 0) chips.push([L("2 番手", "2nd"), "warn"]);
       if (o >= 0 && r >= 0 && t.lead[i] - t.second[i] <= CLOSE_GAP * t.lead[i]) chips.push([L("接戦", "Close"), "warn"]);
       this.item(

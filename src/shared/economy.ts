@@ -288,6 +288,16 @@ export interface Snap {
   fame?: Record<string, number>;
 }
 
+/**
+ * 履歴の 1 日: 業者の形と、地元の強みの持ち主（草案 19.2、R11 a）。home は丁目の並び（Arena.chomes）の 1 文字ずつで、
+ * 前の日に締めた縄張りの持ち主の snaps の番号（"a" が 0）。持ち主が無ければ "."。丁目の数が場と合わなければ使わない
+ */
+export interface HistoryDay {
+  day: number;
+  snaps: Snap[];
+  home?: string;
+}
+
 /** プレイヤーの 1 日の配達: 件数（"所属の業者の id|丁目の名前" → 件数。個人は "self"）と売上（業者の id → 円） */
 export interface PlayerDay {
   day: number;
@@ -309,7 +319,7 @@ export interface EconomyState {
   lastOpen: number;
   companies: Company[];
   /** 直近 1 か月の日ごとの業者の形（縄張り・順位を計算し直すため） */
-  history: { day: number; snaps: Snap[] }[];
+  history: HistoryDay[];
   player: { company: string | null; days: PlayerDay[] };
   /** 速報（直近 28 日。経営と縄張り争いの草案 4.2。news.ts） */
   news?: News[];
@@ -418,8 +428,10 @@ const weekdayFactor = (day: number) => {
 /** 方針ごとの届く距離 (m)。乗り物の倍率を掛ける前 */
 export const reachOf = (p: Policy) => (p === "wide" ? 600 : 400);
 
-export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number): DayAlloc {
+/** home は地元の強みの持ち主（HistoryDay.home の形。無ければ地元の強み無し） */
+export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number, home?: string): DayAlloc {
   const C = arena.chomes.length;
+  const useHome = !!home && home.length === C && HANDS.homeFactor !== 1;
   const K = snaps.length;
   const served = new Float64Array(C * K);
   const revenue = new Array<number>(K).fill(0);
@@ -443,6 +455,7 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number)
     const D = ch.base * wk * (0.8 + 0.4 * hashUnit(seed ^ 0xde3, c, day));
     demand += D;
     let sum = 0;
+    const hk = useHome ? home!.charCodeAt(c) - 97 : -1;
     for (let k = 0; k < K; k++) {
       const s = snaps[k];
       let best = Infinity;
@@ -461,6 +474,8 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number)
       for (const b of boostPts[k]) if ((b.x - ch.x) * (b.x - ch.x) + (b.z - ch.z) * (b.z - ch.z) <= fm2) push = HANDS.flyerFactor;
       const fame = s.fame?.[ch.name];
       if (fame) push *= 1 + fame;
+      // 地元の強み（前の日の持ち主。草案 19.2）
+      if (hk === k) push *= HANDS.homeFactor;
       const dist = Math.sqrt(best);
       distKm[c * K + k] = dist / 1000;
       const r = dist / (reachOf(s.policy) * (s.reach ?? 1));
@@ -509,6 +524,67 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number)
 }
 
 // ---- 1 日進める ----
+
+/** 割り振りの覚え（履歴の 1 日ごと。同じ日の形なら同じ割り振り）。前の日の縄張りを毎日作るため */
+const allocMemo = new WeakMap<HistoryDay, DayAlloc>();
+
+/** 履歴の 1 日の割り振り（覚えがあればそれを使う） */
+function allocOf(arena: Arena, s: EconomyState, h: HistoryDay): DayAlloc {
+  let a = allocMemo.get(h);
+  if (!a) {
+    a = allocate(arena, h.snaps, h.day, s.seed, h.home);
+    allocMemo.set(h, a);
+  }
+  return a;
+}
+
+/** end の日に締めた縄張りの、丁目ごとの持ち主の業者の id（無し・個人は null。地元の強み。草案 19.2、R11 a） */
+function ownersAt(arena: Arena, s: EconomyState, end: number): (string | null)[] | null {
+  if (HANDS.homeFactor === 1 || !s.history.some((h) => h.day <= end && h.day > end - MONTH)) return null;
+  // 同じ形（日・履歴の終わり・業者・自分の配達の件数）なら前の答えを使う（見込みの計算で何度も呼ぶため）
+  let n = 0;
+  for (const d of s.player.days) if (d.day <= end) for (const v of Object.values(d.counts)) n += v;
+  const key = `${end}|${active(s).map((c) => c.id).join(",")}|${n}`;
+  const last = s.history.at(-1);
+  const memo = ownersMemo.get(s);
+  if (memo && memo.key === key && memo.last === last) return memo.out;
+  const cache = new Map<number, DayAlloc>();
+  for (const h of s.history) if (h.day <= end && h.day > end - MONTH) cache.set(h.day, allocOf(arena, s, h));
+  const t = territory(arena, s, end, cache);
+  const out = Array.from(t.owner, (e) => (e < 0 || t.entities[e].id === SELF ? null : t.entities[e].id));
+  ownersMemo.set(s, { key, last, out });
+  return out;
+}
+const ownersMemo = new WeakMap<EconomyState, { key: string; last: HistoryDay | undefined; out: (string | null)[] }>();
+
+/** end の日に締めた縄張りで、業者ごとに持っていた丁目の名前（地元の強み） */
+export function homesAt(arena: Arena, s: EconomyState, end: number): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  ownersAt(arena, s, end)?.forEach((id, c) => {
+    if (!id) return;
+    const l = out.get(id);
+    if (l) l.push(arena.chomes[c].name);
+    else out.set(id, [arena.chomes[c].name]);
+  });
+  return out;
+}
+
+/** 地元の強みの持ち主を、その日の業者の並び ids に合わせて HistoryDay.home の形にする（持ち主が無ければ undefined） */
+export function homeCode(arena: Arena, s: EconomyState, end: number, ids: string[]): string | undefined {
+  const own = ownersAt(arena, s, end);
+  if (!own) return undefined;
+  const at = new Map(ids.map((id, k) => [id, k]));
+  let any = false;
+  const code = own
+    .map((id) => {
+      const k = id === null ? undefined : at.get(id);
+      if (k === undefined || k >= 26) return ".";
+      any = true;
+      return String.fromCharCode(97 + k);
+    })
+    .join("");
+  return any ? code : undefined;
+}
 
 function snapOf(st: EconomyState, c: Company, day: number): Snap {
   const s: Snap = { id: c.id, depots: [...c.depots], staff: c.staff, trust: c.trust, price: c.price, policy: c.policy };
@@ -717,8 +793,12 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
   const hctx = haulCtx();
   if (!frozen) awardDay(s, day, hctx);
   const list = active(s);
+  // 地元の強み: 前の日に締めた縄張りの持ち主（草案 19.2、R11 a）
   const snaps = list.map((c) => snapOf(s, c, day));
-  const a = allocate(arena, snaps, day, s.seed);
+  const home = homeCode(arena, s, day - 1, snaps.map((x) => x.id));
+  const today: HistoryDay = home ? { day, snaps, home } : { day, snaps };
+  const a = allocate(arena, snaps, day, s.seed, home);
+  allocMemo.set(today, a);
   // 島内の運輸（業態の草案 B-2）: 業者の形は締めの前のまま。プレイヤーの車と運転手の費用は収支の費用に入っている
   const isle = isleDay(arena, s, day, isleCtx(), frozen);
   const pd = s.player.days.find((x) => x.day === day);
@@ -816,8 +896,8 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
   if (!frozen) {
     const h7 = s.history.find((x) => x.day === day - WEEK);
     const hl = RIVAL.pressLong > 0 ? s.history.find((x) => x.day === day - RIVAL.longDays) : undefined;
-    rivalStep(arena, s, a, h7 ? allocate(arena, h7.snaps, h7.day, s.seed) : null, day, {
-      pastLong: hl ? allocate(arena, hl.snaps, hl.day, s.seed) : null,
+    rivalStep(arena, s, a, h7 ? allocOf(arena, s, h7) : null, day, {
+      pastLong: hl ? allocOf(arena, s, hl) : null,
       depotOk: (c, n) => depotFree(arena, s, c.depots, n),
       depotMax: npcDepotMax,
       closeDays: BALANCE.closeDays,
@@ -836,7 +916,7 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
       pushNews(s, { day, kind: "opened", co: c.id, chomes: [...c.depots], text: `${c.name}が開業（${c.depots.join("・")}、配達員 ${c.staff} 人）` });
     }
   }
-  s.history.push({ day, snaps });
+  s.history.push(today);
   while (s.history.length > MONTH) s.history.shift();
   // 廃業して 2 か月たった業者は記録から外す
   s.companies = s.companies.filter((c) => c.closed === null || day - c.closed < 2 * MONTH);
@@ -981,7 +1061,7 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
     if (h.day > end || h.day <= end - MONTH) continue;
     let a = cache.get(h.day);
     if (!a) {
-      a = allocate(arena, h.snaps, h.day, s.seed);
+      a = allocate(arena, h.snaps, h.day, s.seed, h.home);
       cache.set(h.day, a);
     }
     a.ids.forEach((id, k) => {
@@ -1227,9 +1307,27 @@ export function nameChoices(s: EconomyState, day: number): string[] {
   return out;
 }
 
+/** 業者の名前の長さの上限（文字。順位の行・地図の札に収まる長さ） */
+export const NAME_MAX = 10;
+
+/** 自分で決めた業者の名前を整える（前後の空白を除き、続く空白は 1 つに） */
+export const cleanName = (name: string) => name.normalize("NFC").replace(/\s+/g, " ").trim();
+
+/** 業者の名前に使えるか（使えなければ理由）。候補の造語でも、自分で決めた名前でもよい（配達の草案 36 の決め直し） */
+export function nameCheck(s: EconomyState, name: string): string | null {
+  const n = cleanName(name);
+  if (!n) return L("名前を入れる", "Enter a name");
+  if ([...n].length > NAME_MAX) return L(`名前は ${NAME_MAX} 文字まで`, `Up to ${NAME_MAX} characters`);
+  // 制御文字・書式の文字（見えない文字）は使わない
+  if (/[\p{Cc}\p{Cf}]/u.test(n)) return L("使えない文字がある", "Contains characters that can't be used");
+  if (n === "あなた（個人）" || active(s).some((c) => c.name === n)) return L("ほかの業者と同じ名前", "Another company has this name");
+  return null;
+}
+
 /** 開業する: 今いる丁目に営業所を開き、所持金を業者の資金にする（21.1 の 32・33）。開業の時の営業所は費用を取らない（25.3 の 63） */
 export function openCompany(arena: Arena, s: EconomyState, day: number, chome: string, name: string, money: number): Company | null {
-  if (depotCheck(arena, s, chome, null) || !nameChoices(s, day).includes(name)) return null;
+  name = cleanName(name);
+  if (depotCheck(arena, s, chome, null) || nameCheck(s, name)) return null;
   const usedColors = new Set(active(s).map((c) => c.color));
   const color = COMPANY_COLORS.find((x) => !usedColors.has(x));
   if (!color) return null;
@@ -1473,6 +1571,7 @@ export function estimate(arena: Arena, s: EconomyState, c: Company, day: number,
     list.map((x) => snapOf(s, x === c && alt ? alt : x, day)),
     day,
     s.seed,
+    homeCode(arena, s, day - 1, list.map((x) => x.id)),
   );
   return { served: a.total[k] ?? 0, lost: a.lost[k] ?? 0, revenue: a.revenue[k] ?? 0, cost: a.cost[k] ?? 0, demand: a.demand };
 }
@@ -1716,9 +1815,9 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
   const history = (Array.isArray(o.history) ? o.history : [])
     .map((h) => {
       const x = obj(h);
-      return typeof x.day === "number" && Array.isArray(x.snaps) ? { day: x.day, snaps: x.snaps.map(sanitizeSnap).filter((y): y is Snap => !!y) } : null;
+      return typeof x.day === "number" && Array.isArray(x.snaps) ? { day: x.day, snaps: x.snaps.map(sanitizeSnap).filter((y): y is Snap => !!y), ...(typeof x.home === "string" && x.home.length <= 20000 && /^[a-z.]*$/.test(x.home) ? { home: x.home } : {}) } : null;
     })
-    .filter((h): h is { day: number; snaps: Snap[] } => !!h)
+    .filter((h): h is HistoryDay => !!h)
     .slice(-MONTH);
   const p = obj(o.player);
   const days = (Array.isArray(p.days) ? p.days : [])

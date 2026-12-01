@@ -1258,6 +1258,24 @@ html, body {
   gap: 4px;
   padding-bottom: 8px;
 }
+/* 業者の名前を入れる欄（16px は iOS で入れる時に拡大されない大きさ）と候補 */
+.company-name-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0 0 6px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  font-size: 16px;
+}
+.company-names-label {
+  align-self: center;
+  font-size: 12px;
+  opacity: 0.7;
+}
 .company-open {
   display: flex;
   flex-direction: column;

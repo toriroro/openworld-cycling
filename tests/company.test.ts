@@ -15,6 +15,8 @@ import {
   hire,
   hireDelta,
   MONTH,
+  NAME_MAX,
+  nameCheck,
   nameChoices,
   OPEN_DELIVERED,
   OPEN_MONEY,
@@ -72,11 +74,25 @@ describe("開業と経営（配達の草案 21 章、D4）", () => {
     expect(openCheck(arena, s, "どこでもない", OPEN_MONEY, OPEN_DELIVERED)).toBe("配達の範囲の外");
     const other = s.companies.find((c) => c.closed === null)!;
     expect(openCheck(arena, s, other.depots[0], OPEN_MONEY, OPEN_DELIVERED)).toContain(other.name);
-    // 名前は使われていない候補から
+    // 名前の候補は使われていない造語から 3 つ
     const names = nameChoices(s, TODAY);
     expect(names).toHaveLength(3);
     for (const n of names) expect(s.companies.some((c) => c.closed === null && c.name === n)).toBe(false);
-    expect(openCompany(arena, s, TODAY, chome, "自由な名前", 50_000)).toBeNull();
+  });
+
+  it("名前は自分で決められる（配達の草案 36 の決め直し）。空・長すぎ・見えない文字・ほかの業者と同じは使えない", () => {
+    const s = createEconomy(arena, 7, TODAY);
+    const other = s.companies.find((c) => c.closed === null)!;
+    expect(nameCheck(s, "  ")).toMatch(/名前を入れる/);
+    expect(nameCheck(s, "あ".repeat(NAME_MAX))).toBeNull();
+    expect(nameCheck(s, "あ".repeat(NAME_MAX + 1))).toMatch(/文字まで/);
+    expect(nameCheck(s, "見え​ない")).toMatch(/使えない文字/);
+    expect(nameCheck(s, other.name)).toMatch(/同じ名前/);
+    expect(nameCheck(s, "あなた（個人）")).toMatch(/同じ名前/);
+    // 前後の空白は除き、続く空白は 1 つにして開業する
+    const c = openCompany(arena, s, TODAY, freeChome(s), "  ぺろ   配送 ", 50_000)!;
+    expect(c.name).toBe("ぺろ 配送");
+    expect(openCompany(arena, s, TODAY, freeChome(s), other.name, 50_000)).toBeNull();
   });
 
   it("開業すると所持金が資金になり、営業所が 1 つ。経営中は「あなた（個人）」を並べない", () => {
