@@ -9,7 +9,7 @@ import type { Action, Input } from "./input.ts";
 import { LEGS_BACK, PACE_LABELS } from "../shared/stamina.ts";
 import { PLAY_LABELS, type PlayMode } from "../world-choice.ts";
 import { L, nm, tr } from "../shared/i18n.ts";
-import { GaugeTrend, gaugeText, paceLegsMark } from "./gauge-trend.ts";
+import { GaugeTrend, gaugeText } from "./gauge-trend.ts";
 import { MENU_ITEMS, menuIcon } from "./menu-icons.ts";
 import "./ride-status.css";
 
@@ -65,8 +65,6 @@ export interface HudState {
   energy?: number | null;
   /** 自転車のいちばん傷んだ所 (0〜1)。null なら隠す（配達の草案 29 章） */
   care?: number | null;
-  /** 脚に数える漕いだ出力の倍率（雪の路面で 1.2）。ペースの釦の印に使う（配達の草案 44 章） */
-  legsMul?: number;
 }
 
 /** 自転車の傷みを札に出す境（配達の草案 44 章の 101）【初期値】 */
@@ -136,7 +134,6 @@ export class Hud {
   /** 脚が尽きて 20% に戻るまで（Stamina.exhausted と同じ決まり） */
   private legsOut = false;
   private moreEl!: HTMLElement;
-  private paceMarks: HTMLElement[] = [];
   private paceLabels: HTMLElement[] = [];
   private menuGroups!: Record<"work" | "ride", HTMLElement>;
   private settingsEls: {
@@ -226,14 +223,12 @@ export class Hud {
     info.addEventListener("click", () => showDetails(false));
 
     // 下中央: ペース（配達の草案 14.1）。脚・体力の棒（14.2）は走りの要点に。
-    // 釦の下の端に脚への効き目の印（脚▲ 戻る・脚▼ 減る・脚▼▼ 早く減る。配達の草案 44 章）
     this.paceBar = h("div", "pace-bar hidden", "", this.root);
     this.paceRow = h("div", "pace-row", "", this.paceBar);
     PACE_LABELS.forEach((label, i) => {
       const b = h("button", "btn pace-btn", "", this.paceRow);
       b.type = "button";
       this.paceLabels.push(h("span", "pace-label", label, b));
-      this.paceMarks.push(h("span", "pace-legs", "", b));
       this.input.bindTap(b, `pace-${i}` as Action);
     });
     const gauges = h("div", "pace-gauges", "", this.statusEl);
@@ -571,7 +566,7 @@ export class Hud {
     opt("cadence", st.cadence);
     opt("heart", st.heartRate);
     opt("care", st.care == null ? null : st.care * 100);
-    // 脚・体力の棒: 右に増減の字（▼ あと 2分・▲ 戻る・尽きた…。配達の草案 44 章）
+    // 脚・体力の棒: 右に増減の印（▼ 減る・▲ 戻る、激しさは色の濃さ。尽きた時は字。配達の草案 44.6）
     const bike = this.gaugeKind === "bike";
     const now = performance.now() / 1000;
     if (st.legs != null) {
@@ -595,6 +590,7 @@ export class Hud {
       const t = gaugeText(bike ? key : "plain", v, trend.rate, out);
       if (g.value.textContent !== t.text) g.value.textContent = t.text;
       g.root.dataset.tone = t.tone;
+      g.root.dataset.level = String(t.level);
       g.root.classList.toggle("low", v < 0.2);
       g.root.classList.toggle("out", out && key === "legs");
     }
@@ -610,19 +606,13 @@ export class Hud {
       if (care.value.textContent !== t) care.value.textContent = t;
       care.root.classList.toggle("low", st.care! < 0.2);
     }
-    // 自転車で配達している時だけ、脚の印と説明を出す
+    // 自転車で配達している時だけ、詳しい数字の上の説明を出す
     this.root.classList.toggle("bike-gauges", bike && st.legs != null);
     this.paceBar.classList.toggle("hidden", st.pace == null);
     if (st.pace != null)
       [...this.paceRow.children].forEach((el, i) => {
         el.classList.toggle("selected", i === st.pace);
         el.classList.toggle("capped", i === st.paceCapped);
-        const m = paceLegsMark(i, st.legsMul ?? 1);
-        const mark = this.paceMarks[i];
-        if (mark.dataset.mark !== m) {
-          mark.dataset.mark = m;
-          mark.textContent = m === "up" ? L("脚▲", "Legs▲") : m === "down" ? L("脚▼", "Legs▼") : L("脚▼▼", "Legs▼▼");
-        }
       });
     this.stats.adventure.parentElement!.classList.toggle("hidden", st.adventure == null);
     if (st.adventure != null) this.stats.adventure.textContent = (st.adventure / 1000).toFixed(1);

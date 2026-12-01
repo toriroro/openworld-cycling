@@ -4884,7 +4884,6 @@ export class Game {
       legs: this.watching || this.mode === "cycling" ? null : this.driving ? this.carNow(this.driving).fuel / TANK[this.driving] : this.stamina.legsShare,
       energy: this.watching || this.mode === "cycling" ? null : this.driving ? worstCarPart(this.carNow(this.driving)).share : this.stamina.energyShare,
       care: this.mode === "delivery" ? worstPart(this.care).share : null,
-      legsMul: snowBikeEffects(this.snowBike).legs,
       hour: this.view.env.hour,
       weekday: this.forceSky?.hour !== undefined || this.settings.clock === "fixed" ? null : weekdayText(worldDay(Date.now() + this.clockOffset).weekday),
       weather: WEATHER_LABELS[this.weatherNow.kind],

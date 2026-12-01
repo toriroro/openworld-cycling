@@ -29,22 +29,39 @@
   height: 6px;
 }
 .hud-root .ride-status .gauge-value {
-  min-width: 5.6em;
+  min-width: 1.2em;
   text-align: left;
   white-space: nowrap;
 }
 .gauge-care .gauge-fill {
   background: #8fb8ff;
 }
-/* 増減の字の色: 減る（橙）・戻る（緑）・尽きた（赤） */
-.gauge[data-tone="down"] .gauge-value {
-  color: #ffc58a;
-}
+/* 増減の印: ▼ 減る（橙）・▲ 戻る（緑）。激しさ（data-level 1〜3）は色の濃さで見せる（配達の草案 44.6）。尽きた時の字は赤 */
+.gauge[data-tone="down"] .gauge-value,
 .gauge[data-tone="up"] .gauge-value {
-  color: #9be39a;
+  font-size: 12px;
+  line-height: 1;
+}
+.gauge[data-tone="down"][data-level="1"] .gauge-value {
+  color: #b9a48c;
+}
+.gauge[data-tone="down"][data-level="2"] .gauge-value {
+  color: #ffa04d;
+}
+.gauge[data-tone="down"][data-level="3"] .gauge-value {
+  color: #ff4a2e;
+}
+.gauge[data-tone="up"][data-level="1"] .gauge-value {
+  color: #9cb59b;
+}
+.gauge[data-tone="up"][data-level="2"] .gauge-value {
+  color: #6fd86b;
+}
+.gauge[data-tone="up"][data-level="3"] .gauge-value {
+  color: #2bff4a;
 }
 .gauge[data-tone="out"] .gauge-value,
-.hud-root .gauge.low .gauge-value {
+.hud-root .gauge.low:not([data-tone="down"]):not([data-tone="up"]) .gauge-value {
   color: #ff8a7a;
 }
 /* 脚が尽きた間: 戻るまでの 20% の所に印 */
@@ -98,44 +115,6 @@
 }
 .hud-root.bike-gauges .ride-help {
   display: block;
-}
-
-/* ---- ペースの釦の脚の印 ---- */
-.pace-btn {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  line-height: 1.15;
-}
-.pace-legs {
-  display: none;
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.hud-root.bike-gauges .pace-legs {
-  display: block;
-}
-.pace-legs[data-mark="up"] {
-  color: #8fdc8c;
-}
-.pace-legs[data-mark="down"] {
-  color: #ffb36b;
-}
-.pace-legs[data-mark="down2"] {
-  color: #ff7d6b;
-}
-/* 選んだ釦（黄の地）では濃い色にする */
-.pace-btn.selected .pace-legs[data-mark="up"] {
-  color: #1f6b25;
-}
-.pace-btn.selected .pace-legs[data-mark="down"] {
-  color: #8a4300;
-}
-.pace-btn.selected .pace-legs[data-mark="down2"] {
-  color: #a3170b;
 }
 
 /* ---- メニュー: 押す物だけを絵と字の四角い釦で 2 つの組に並べる。開いても走り続けるので、
@@ -226,6 +205,17 @@
 /* ---- 撮って直した所 ---- */
 .status-more {
   gap: 3px;
+}
+
+/* ---- 押す所を 44px 以上に（44.6）: 分岐の候補と小地図の ＋－ ---- */
+.hud-root .branch .choice {
+  min-height: 44px;
+  min-width: 56px;
+  align-content: center;
+}
+.hud-root .btn.minimap-zoom-btn {
+  width: 44px;
+  height: 44px;
 }
 .hud-root .menu {
   background: #12161c;

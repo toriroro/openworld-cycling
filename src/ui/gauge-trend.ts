@@ -2,7 +2,6 @@
 // 棒の値の変わり方を画面の側でならして求める（sim には触れない）。DOM に依存しない。
 
 import { L } from "../shared/i18n.ts";
-import { PACE_SHARE } from "../shared/stamina.ts";
 
 /** これより小さい変わり方（1 秒あたりの割合）は「変わらない」とする。体力は「ゆっくり」で約 1e-4/s 減る */
 const STILL = 2e-5;
@@ -58,34 +57,34 @@ export class GaugeTrend {
 
 export type GaugeTone = "down" | "up" | "out" | "";
 
-/** 残りの時間の字。1 分未満は秒、それより上は分（あと 118分 のように、分だけで比べやすくする） */
-export function fmtLeft(s: number): string {
-  if (s < 60) return L(`${Math.max(1, Math.ceil(s))}秒`, `${Math.max(1, Math.ceil(s))} s`);
-  return L(`${Math.ceil(s / 60)}分`, `${Math.ceil(s / 60)} min`);
+/**
+ * 減り・戻りの激しさ（1〜3）を決める境。満タンから空まで（空から満タンまで）にかかる秒がこれより短ければ一段上。
+ * 脚: 全力で約 125 秒・急ぐで約 500 秒に減る。止まると約 150 秒・ゆっくりで約 375 秒・ふつうで約 1000 秒で戻る。
+ * 体力: 全力で約 60 分・急ぐで約 85 分・ふつうで約 118 分で減る
+ */
+const LEVEL_S = {
+  legs: { down: [200, 700], up: [200, 500] },
+  energy: { down: [4500, 6500], up: [4500, 6500] },
+} as const;
+
+/** 変わり方 rate（1 秒あたりの割合）の激しさ 1〜3 */
+export function trendLevel(kind: "legs" | "energy", rate: number): 1 | 2 | 3 {
+  const full = 1 / Math.abs(rate);
+  const [a, b] = LEVEL_S[kind][rate < 0 ? "down" : "up"];
+  return full < a ? 3 : full < b ? 2 : 1;
 }
 
 /**
- * 棒の右に出す字。kind: legs（脚）・energy（体力）・plain（燃料など。尽きた時の字を出さない）。
+ * 棒の右に出す字。kind: legs（脚）・energy（体力）・plain（燃料など。割合だけ）。
+ * 脚・体力は、減っている時は ▼、戻っている時は ▲ だけを出し、激しさ（level 1〜3）は色の濃さで見せる（配達の草案 44.6）。
  * out は尽きて遅くなっている間（脚は 20% に戻るまで、体力は 0 の間）
  */
-export function gaugeText(kind: "legs" | "energy" | "plain", v: number, rate: number, out: boolean): { text: string; tone: GaugeTone } {
+export function gaugeText(kind: "legs" | "energy" | "plain", v: number, rate: number, out: boolean): { text: string; tone: GaugeTone; level: number } {
   const pct = Math.max(0, Math.min(100, Math.round(v * 100)));
-  if (out && kind === "legs") return { text: L("尽きた 20%まで遅い", "Spent: slow to 20%"), tone: "out" };
-  if (out && kind === "energy") return { text: L("尽きた 食べると戻る", "Empty: eat to refill"), tone: "out" };
-  if (rate < -STILL && v > 0) {
-    const left = v / -rate;
-    // 10 時間より長く持つ時は残りを出さない
-    if (left < 36000) return { text: L(`▼ あと ${fmtLeft(left)}`, `▼ ${fmtLeft(left)} left`), tone: "down" };
-    return { text: `▼ ${pct}%`, tone: "down" };
-  }
-  if (rate > STILL && pct < 100) return { text: L("▲ 戻る", "▲ refilling"), tone: "up" };
-  return { text: `${pct}%`, tone: "" };
-}
-
-/** ペースの脚への効き目: up は戻る、down は減る、down2 は早く減る。legsMul は脚に数える倍率（雪の路面） */
-export function paceLegsMark(pace: number, legsMul = 1): "up" | "down" | "down2" {
-  const share = (PACE_SHARE[pace] ?? 0) * legsMul;
-  if (share > 1.3) return "down2";
-  if (share > 1) return "down";
-  return "up";
+  if (kind === "plain") return { text: `${pct}%`, tone: "", level: 0 };
+  if (out && kind === "legs") return { text: L("尽きた 20%まで遅い", "Spent: slow to 20%"), tone: "out", level: 0 };
+  if (out && kind === "energy") return { text: L("尽きた 食べると戻る", "Empty: eat to refill"), tone: "out", level: 0 };
+  if (rate < -STILL && v > 0) return { text: "▼", tone: "down", level: trendLevel(kind, rate) };
+  if (rate > STILL && pct < 100) return { text: "▲", tone: "up", level: trendLevel(kind, rate) };
+  return { text: "", tone: "", level: 0 };
 }

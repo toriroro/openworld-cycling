@@ -41,6 +41,10 @@ for (const [name, vp, safe] of [
     });
   };
   await shot("1-ride");
+  // 全力で漕いでいる所（脚・体力の ▼ が濃い。44.6）
+  await g(() => window.__dev.game.setPace(4));
+  await page.waitForTimeout(2500);
+  await shot("1b-hard");
   // 全力で脚を使い切った所（脚が尽きた・体力が少ない）
   await g(() => {
     const gm = window.__dev.game;
