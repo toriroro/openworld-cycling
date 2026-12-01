@@ -6,7 +6,7 @@
 // - night（よふけ）: 長く減っていく鍵盤を 1 小節に 1 回、まばらな高い鈴、伸ばす低音、ごく弱い刻み、丸い旋律
 // BGM（music.ts）と同じく、裏に回っている間は音を置かない（戻ったら実時刻から置き直す）。
 
-import { BARS, type RadioSong, gapAfter, type Section, STATIONS, type StationId, radioAt, song } from "./radio.ts";
+import { BARS, type RadioSong, gapAfter, radioClock, type Section, STATIONS, type StationId, radioAt, song } from "./radio.ts";
 import { hash } from "../shared/world/hash.ts";
 
 export type RadioLayer = "keys" | "bass" | "hat" | "kick" | "clap" | "stab" | "bell" | "lead" | "jingle" | "bed";
@@ -137,11 +137,23 @@ export class RadioPlayer {
     if (!this.timer) this.timer = setInterval(() => this.pump(), 50);
   }
 
+  /** ラジオの時計を替えた後に、今の局を置き直す（選局の雑音を挟む） */
+  resync() {
+    if (!this.station) return;
+    const now = this.ctx.currentTime;
+    this.cur = null;
+    this.pending = null;
+    this.bedAt = null;
+    this.events = [];
+    this.static(now);
+    this.sync(now + TUNE_S, true);
+  }
+
   /** 実時刻から今の曲と位置を求め、at（AudioContext の秒）から鳴らす */
   private sync(at: number, announce: boolean) {
     const id = this.station;
     if (!id) return;
-    const real = Date.now() / 1000 + (at - this.ctx.currentTime);
+    const real = radioClock() + (at - this.ctx.currentTime);
     const pos = radioAt(id, real);
     this.events = [];
     if (pos.gap) {
@@ -169,7 +181,7 @@ export class RadioPlayer {
       const sec = Math.floor(Math.max(0, t) / (this.cur.song.step * 16 * BARS));
       return { station: id, song: this.cur.song, t, gap: false, section: this.cur.song.sections[Math.min(sec, this.cur.song.sections.length - 1)] };
     }
-    const p = radioAt(id, Date.now() / 1000);
+    const p = radioAt(id, radioClock());
     return { station: id, song: p.song, t: p.t, gap: true, section: null };
   }
 
@@ -194,7 +206,7 @@ export class RadioPlayer {
           const end = c.start + c.song.dur;
           this.jingle(end + 0.6);
           const gap = gapAfter(c.song.index);
-          const cycle = radioAt(id, Date.now() / 1000 + (end - now) - 1).cycle;
+          const cycle = radioAt(id, radioClock() + (end - now) - 1).cycle;
           const ended = c.song.index;
           this.events.push({ at: end, fn: () => this.onBreak(id, { index: ended, cycle, at: end, gap }) });
           this.pending = { index: c.song.index + 1, at: end + gap };

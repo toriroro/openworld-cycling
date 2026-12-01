@@ -306,6 +306,32 @@ export function radioAt(station: StationId, sec: number): RadioPosition {
   return { song: last, t: last.dur + gapAfter(SONGS_PER_STATION - 1) - 0.001, gap: true, cycle };
 }
 
+/** ラジオの時計のずれ（秒）。確認用に曲の間の手前へ飛ぶ時だけ使う（radioJumpTo） */
+let clockShift = 0;
+
+/** ラジオの時計（実時刻の秒。曲の並びはこれで決める） */
+export function radioClock(): number {
+  return Date.now() / 1000 + clockShift;
+}
+
+/**
+ * 確認用: ラジオの時計を進め、局の次の曲の間（long なら長い曲の間）の lead 秒前にする。進めた秒を返す。
+ * 耳で聞いて確かめる時に使う（ラジオのアプリの J・K のキー。URL に radiojump を付けた時だけ）
+ */
+export function radioJumpTo(station: StationId, long: boolean, lead = 5): number {
+  const now = radioClock();
+  const cyc = cycleSeconds(station);
+  for (let s = 0.25; s < cyc * 2; s += 0.25) {
+    const p = radioAt(station, now + s);
+    const left = p.song.dur - p.t;
+    if (!p.gap && left <= lead && left > lead - 0.25 && (!long || gapAfter(p.song.index) === LONG_GAP_S)) {
+      clockShift += s;
+      return s;
+    }
+  }
+  return 0;
+}
+
 /** 選局の順（切 → 局 1 → 局 2 → 局 3 → 切）。dir は 1 か -1 */
 export function nextStation(cur: StationId | null, dir: 1 | -1 = 1): StationId | null {
   const all: (StationId | null)[] = [null, ...STATION_IDS];

@@ -16,7 +16,7 @@ import { Music, type MusicState, weatherTone } from "./music.ts";
 import { type RadioBreak, RadioPlayer } from "./radio-synth.ts";
 import { RadioVoice } from "./radio-voice.ts";
 import type { RadioScript, VoiceCue } from "./radio-script.ts";
-import type { RadioInfo, RadioSong, StationId } from "./radio.ts";
+import { type RadioInfo, type RadioSong, type StationId, radioJumpTo } from "./radio.ts";
 import { platform } from "../platform/index.ts";
 
 export type Surface = "paved" | "gravel";
@@ -246,6 +246,15 @@ export class SoundSystem {
     if (id === this.station) return;
     this.station = id;
     this.applyRadio();
+  }
+
+  /** 確認用: 今の局の次の曲の間（long なら長い曲の間）の 5 秒前へ飛ぶ。飛んだ秒を返す */
+  radioJump(long: boolean): number {
+    if (!this.station || !this.radio) return 0;
+    const s = radioJumpTo(this.station, long);
+    this.voice?.stop();
+    this.radio.resync();
+    return s;
   }
 
   /** ラジオの声の入・切 */

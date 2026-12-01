@@ -130,6 +130,14 @@ export class RadioApp {
       this.say(L(n.ja, n.en));
     };
     sound.radioInfo = () => this.info();
+    // 確認用（URL に radiojump を付けた時だけ）: J で次の曲の間、K で次のトークの 5 秒前へ飛ぶ。耳で聞いて確かめるため
+    if (new URLSearchParams(location.search).has("radiojump")) {
+      addEventListener("keydown", (e) => {
+        if (e.repeat || !this.station || (e.code !== "KeyJ" && e.code !== "KeyK")) return;
+        const s = sound.radioJump(e.code === "KeyK");
+        this.say(L(`${Math.round(s)} 秒先へ（${e.code === "KeyK" ? "トーク" : "曲の間"}の 5 秒前）`, `Skipped ${Math.round(s)} s`), 3);
+      });
+    }
     sound.onRadioCues = (id, cues, names) => {
       this.clearTimers();
       for (const c of cues) {
