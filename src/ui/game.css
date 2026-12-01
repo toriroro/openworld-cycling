@@ -579,6 +579,42 @@ html, body {
 .map-bar > * {
   pointer-events: auto;
 }
+/* 地図に出す物の札（上の帯。狭い画面では横に送る） */
+.map-layers {
+  position: absolute;
+  top: calc(var(--safe-t) + 8px);
+  left: calc(var(--safe-l) + 8px);
+  right: calc(var(--safe-r) + 8px);
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.map-layers::-webkit-scrollbar {
+  display: none;
+}
+.map-chip {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 22px;
+  background: rgba(14, 18, 24, 0.78);
+  color: rgba(242, 242, 242, 0.6);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.map-chip.on {
+  border-color: #ffd34d;
+  background: rgba(255, 211, 77, 0.92);
+  color: #1b1b1b;
+  font-weight: 700;
+}
 .map-info {
   margin-right: auto;
   padding: 8px 12px;

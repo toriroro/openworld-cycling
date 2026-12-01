@@ -41,6 +41,12 @@ const CORE: Readonly<Record<string, string>> = {
   アカウント: "Account",
   "ゲスト（ログインしていない）": "Guest (not signed in)",
   閉じる: "Close",
+  // 地図に出す物の札（src/ui/map-overlay.ts）
+  地図に出す物: "Map layers",
+  全部: "All",
+  店: "Shops",
+  "工場・倉庫": "Plants",
+  住所: "Addresses",
   // アプリ内更新（src/ui/title.ts の setLive）
   新しい版がある: "A new version is available",
   "新しい版がある。読み込み直すと続けられる": "A new version is required. Reload to continue",

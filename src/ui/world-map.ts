@@ -87,6 +87,34 @@ export interface GameMapLayer {
   freight?: () => { path: number[]; color: string; town: string; trucks: { x: number; z: number; back: boolean }[] }[];
 }
 
+/**
+ * 地図に出す物の絞り込み（2026-12-01 ユーザーの指定: 全部出すと見づらいので、住所だけ・頼み事だけ・店や名所だけ、のように選べるように）。
+ * 道路・受け取り・届け先の印・経路・現在地はいつも出す
+ */
+export const MAP_LAYERS = [
+  { key: "address", label: "住所" },
+  { key: "work", label: "頼み事" },
+  { key: "shop", label: "店" },
+  { key: "vending", label: "自販機" },
+  { key: "spot", label: "名所" },
+  { key: "plant", label: "工場・倉庫" },
+  { key: "turf", label: "縄張り" },
+] as const;
+export type MapLayerKey = (typeof MAP_LAYERS)[number]["key"];
+export const ALL_MAP_LAYERS: ReadonlySet<MapLayerKey> = new Set(MAP_LAYERS.map((l) => l.key));
+
+/** 保存した文字列から、出す物の組を読む。読めなければ全部 */
+export function parseMapLayers(text: string | null): Set<MapLayerKey> {
+  if (text === null) return new Set(ALL_MAP_LAYERS);
+  try {
+    const v = JSON.parse(text);
+    if (Array.isArray(v)) return new Set(v.filter((k): k is MapLayerKey => ALL_MAP_LAYERS.has(k)));
+  } catch {
+    /* 壊れた保存は全部に戻す */
+  }
+  return new Set(ALL_MAP_LAYERS);
+}
+
 /** 体力を戻す所の色（小地図と世界地図。配達の草案 28 章） */
 export const REST_COLORS = { vending: "#4cc3ff", shop: "#e2771e", bike: "#2a9d5a", car: "#5c6670" };
 /** 世界地図の丸の中の字（自販機は字なし） */
@@ -185,6 +213,14 @@ export class WorldMap {
   private blockQueue: string[] = [];
   private blockInFlight: string | null = null;
   private paths: { cls: number; bucket: number; path: Path2D }[] = [];
+  /** 地図に出す物（MAP_LAYERS） */
+  private layers: Set<MapLayerKey> = new Set(ALL_MAP_LAYERS);
+  setLayers(layers: ReadonlySet<MapLayerKey>) {
+    this.layers = new Set(layers);
+    this.dirty = true;
+  }
+  /** 道の種類ごとの道幅の平均 (m)。拡大した時は画面の太さより実際の道幅で描く（細い線のままで道に見えなかった。2026-12-01） */
+  private clsWidth: number[] = [];
   private bridgePath = new Path2D();
   /** トンネル（北海道の世界の道路だけ） */
   private tunnelPath = new Path2D();
@@ -536,6 +572,8 @@ export class WorldMap {
   private rebuildPaths() {
     this.riddenPath = null;
     const groups = new Map<number, Path2D>();
+    const wsum: number[] = [];
+    const wn: number[] = [];
     const bridge = new Path2D();
     const tunnel = new Path2D();
     const ax = this.anchorX;
@@ -544,6 +582,8 @@ export class WorldMap {
       const P = road.points;
       const n = P.length / 3;
       const ds = road.length / (n - 1);
+      wsum[road.cls] = (wsum[road.cls] ?? 0) + road.width;
+      wn[road.cls] = (wn[road.cls] ?? 0) + 1;
       const CH = 10; // 20m ごとに色を決める
       for (let i = 0; i < n - 1; i += CH) {
         const j = Math.min(n - 1, i + CH);
@@ -567,6 +607,7 @@ export class WorldMap {
     this.paths = [...groups.entries()]
       .map(([k, path]) => ({ cls: Math.floor(k / 10), bucket: k % 10, path }))
       .sort((a, b) => b.cls - a.cls);
+    this.clsWidth = wsum.map((w, c) => (wn[c] ? w / wn[c] : 0));
     this.bridgePath = bridge;
     this.tunnelPath = tunnel;
     this.pathsDirty = false;
@@ -641,7 +682,8 @@ export class WorldMap {
     this.evictTiles();
 
     // 縄張り（業者の色で丁目を塗る。配達の草案 18 章）
-    const terr = this.mpp <= TERRITORY_MPP ? this.opts.game?.territory?.() : null;
+    const on = (k: MapLayerKey) => this.layers.has(k);
+    const terr = on("turf") && this.mpp <= TERRITORY_MPP ? this.opts.game?.territory?.() : null;
     if (terr) {
       const [ax, ay] = [(terr.x0 - v.x0) / this.mpp, (terr.z0 - v.z0) / this.mpp];
       ctx.save();
@@ -674,6 +716,8 @@ export class WorldMap {
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       const zoomK = Math.max(0.6, Math.min(2.2, 6 / Math.sqrt(this.mpp)));
+      // 描く太さ（世界の m）: 画面で px の太さと、実際の道幅（の k 倍）の太い方
+      const lw = (cls: number, px: number, k = 1) => Math.max(px * this.mpp, (this.clsWidth[cls] ?? 0) * k);
       if (this.selected) {
         const r = this.selected;
         const path = new Path2D();
@@ -693,12 +737,12 @@ export class WorldMap {
         const unridden = (c: CanvasRenderingContext2D) => {
           c.strokeStyle = "rgba(20,20,20,0.6)";
           for (const p of this.paths) {
-            c.lineWidth = (CLASS_PX[p.cls] * zoomK * 0.55 + 1.2) * this.mpp;
+            c.lineWidth = lw(p.cls, CLASS_PX[p.cls] * zoomK * 0.55) + 1.2 * this.mpp;
             c.stroke(p.path);
           }
           c.strokeStyle = "rgba(250,250,245,0.95)";
           for (const p of this.paths) {
-            c.lineWidth = CLASS_PX[p.cls] * zoomK * 0.55 * this.mpp;
+            c.lineWidth = lw(p.cls, CLASS_PX[p.cls] * zoomK * 0.55);
             c.stroke(p.path);
           }
         };
@@ -707,20 +751,22 @@ export class WorldMap {
         if (reveal === null) unridden(ctx);
         else this.drawRevealed(ctx, unridden, reveal, game.player());
         ctx.strokeStyle = "rgba(30,14,0,0.8)";
-        ctx.lineWidth = (5.5 * zoomK + 2) * this.mpp;
+        // 走った道は道幅の半分ほどの筋（拡大しても道の白が両脇に見えるように）
+        const rw = Math.max(5.5 * zoomK * this.mpp, (this.clsWidth[2] ?? 0) * 0.45);
+        ctx.lineWidth = rw + 2 * this.mpp;
         ctx.stroke(this.riddenPath!);
         ctx.strokeStyle = "#ff8a1f";
-        ctx.lineWidth = 5.5 * zoomK * this.mpp;
+        ctx.lineWidth = rw;
         ctx.stroke(this.riddenPath!);
       } else {
         // 縁取り（自転車道は緑）
         for (const p of this.paths) {
           ctx.strokeStyle = p.cls === 4 ? "rgba(0,120,60,0.95)" : "rgba(20,20,20,0.75)";
-          ctx.lineWidth = (CLASS_PX[p.cls] * zoomK + (p.cls === 4 ? 2.4 : 1.6)) * this.mpp;
+          ctx.lineWidth = lw(p.cls, CLASS_PX[p.cls] * zoomK) + (p.cls === 4 ? 2.4 : 1.6) * this.mpp;
           ctx.stroke(p.path);
         }
         for (const p of this.paths) {
-          ctx.lineWidth = CLASS_PX[p.cls] * zoomK * this.mpp;
+          ctx.lineWidth = lw(p.cls, CLASS_PX[p.cls] * zoomK);
           ctx.strokeStyle = GRADE_COLORS[p.bucket];
           ctx.stroke(p.path);
         }
@@ -848,6 +894,7 @@ export class WorldMap {
 
     // 立ち寄る所（店は「食」、自転車店は「自」、燃料店は「車」の丸。自販機は水色の点）
     for (const r of this.opts.game?.rests?.() ?? []) {
+      if (!on(r.kind === "vending" ? "vending" : "shop")) continue;
       if (r.x < v.x0 || r.x > v.x1 || r.z < v.z0 || r.z > v.z1) continue;
       // 引いた縮尺では出さない（多くて地図が見えなくなる）。自販機はさらに寄った時だけ
       if (this.mpp > (r.kind === "vending" ? 3 : 7)) continue;
@@ -870,7 +917,7 @@ export class WorldMap {
     }
 
     // 工場・倉庫（店の仕入れの受け取り）。立ち寄る所と同じく、引いた縮尺では出さない。重なる印は間引く（工業地帯に 150 ほどある）
-    if (this.mpp <= 7) {
+    if (on("plant") && this.mpp <= 7) {
       const drawn: number[] = [];
       for (const p of this.opts.game?.plants?.() ?? []) {
         if (p.x < v.x0 || p.x > v.x1 || p.z < v.z0 || p.z > v.z1) continue;
@@ -883,6 +930,8 @@ export class WorldMap {
 
     // 名所（どの縮尺でも出す。行った名所は塗る）
     for (const lm of this.opts.game?.landmarks?.() ?? []) {
+      // 行き先にした名所は絞り込みで消さない
+      if (!on("spot") && !lm.goal) continue;
       if (lm.x < v.x0 || lm.x > v.x1 || lm.z < v.z0 || lm.z > v.z1) continue;
       const [sx, sy] = toScreen(lm.x, lm.z);
       drawLandmark(ctx, sx, sy, lm.visited, lm.goal, 1);
@@ -907,7 +956,7 @@ export class WorldMap {
 
     // 丁目の名前（拡大時。配達の草案 13 章）
     const book = this.opts.game?.addresses;
-    if (book && this.mpp <= ADDRESS_SHORT_MPP) {
+    if (book && on("address") && this.mpp <= ADDRESS_SHORT_MPP) {
       const full = this.mpp <= ADDRESS_FULL_MPP;
       // 行き先の印を付けた丁目は印の横に名前を出すので、ここでは描かない
       const marked = new Set((this.opts.game?.marks?.() ?? []).map((m) => m.name));
@@ -1019,6 +1068,7 @@ export class WorldMap {
     for (const m of [...all].sort((a, b) => Number(!!a.active) - Number(!!b.active))) {
       const [sx, sy] = toScreen(m.x, m.z);
       if (!m.kind) {
+        if (!on("work")) continue;
         if (m.x < v.x0 || m.x > v.x1 || m.z < v.z0 || m.z > v.z1) continue;
         ctx.beginPath();
         ctx.arc(sx, sy, 11, 0, Math.PI * 2);
