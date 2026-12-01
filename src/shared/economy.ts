@@ -415,7 +415,8 @@ const weekdayFactor = (day: number) => {
   const w = day - Math.floor(day / 7) * 7;
   return w >= 5 ? 1.25 : 1;
 };
-const reachOf = (p: Policy) => (p === "wide" ? 600 : 400);
+/** 方針ごとの届く距離 (m)。乗り物の倍率を掛ける前 */
+export const reachOf = (p: Policy) => (p === "wide" ? 600 : 400);
 
 export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number): DayAlloc {
   const C = arena.chomes.length;

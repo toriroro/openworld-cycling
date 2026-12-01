@@ -18,6 +18,8 @@ import {
   setDepotPrice,
   vacantList,
   CARRIER_FACTOR,
+  MONTH,
+  reachOf,
   CARRIER_PRICE,
   chomeInfo,
   closeDepot,
@@ -79,10 +81,11 @@ import {
 import { awardOf, BID_RATIOS, offerBase } from "../shared/hauls.ts";
 import { L, nm, tr, yen as yenOf } from "../shared/i18n.ts";
 import { ISLE, ISLE_CARS, isleAllocate, isleCap, isleCarsOf, isleShippers, shipperLabel, tiesOf } from "../shared/isle.ts";
-import { newsLines, rivalLine } from "../shared/news.ts";
+import { CLOSE_GAP, closeFights, newsAgo, newsLines, newsText, rivalLine } from "../shared/news.ts";
 import { DAY_MS, WEEKDAYS, worldDay } from "../shared/world/weather.ts";
 import type { Market } from "../sim/market.ts";
 import { bars, chip, kpi, kpis, meter, progress, section, type Tone } from "./widgets.ts";
+import { TurfMap, type TurfView } from "./turf-map.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -120,13 +123,14 @@ export interface CompanyContext {
   dests: FreightDest[] | null;
 }
 
-export type CompanyTab = "ledger" | "crew" | "vehicles" | "depots" | "isle" | "freight";
+export type CompanyTab = "ledger" | "crew" | "vehicles" | "depots" | "turf" | "isle" | "freight";
 type Tab = CompanyTab;
 const TABS: [Tab, string, string][] = [
   ["ledger", "収支", "Ledger"],
   ["crew", "配達員", "Couriers"],
   ["vehicles", "乗り物", "Vehicles"],
   ["depots", "営業所", "Depots"],
+  ["turf", "商圏", "Territory"],
   ["isle", "運輸", "Transport"],
   ["freight", "便", "Freight"],
 ];
@@ -162,6 +166,12 @@ export class CompanyPanel {
   /** 今乗っている車で同時に持てる注文の数（荷室の棚の分も。D7c） */
   carryNow: () => number = () => 0;
   private driveNote = "";
+  /** 商圏のタブの地図の見え方と選んだ丁目（描き直しても同じ所を出す） */
+  private turfView: TurfView | null = null;
+  private turfSel: number | null = null;
+  /** 商圏のタブに入った（最初の描画で地図の上まで送る） */
+  private turfEnter = false;
+  private shownTab: Tab | null = null;
 
   constructor() {
     this.root = h("div", "stamp-book ranking company hidden");
@@ -200,6 +210,7 @@ export class CompanyPanel {
 
   close() {
     this.root.classList.add("hidden");
+    this.shownTab = null;
     this.confirmWindUp = false;
     this.away = null;
   }
@@ -320,13 +331,29 @@ export class CompanyPanel {
     const est = e.revenue + isleSales - e.cost;
     kpi(k, this.todayEst(ctx.today), signed(est), L(`売上 ${yen(e.revenue + isleSales)}${isleSales ? `（運輸 ${yen(isleSales)}）` : ""}`, `Sales ${yen(e.revenue + isleSales)}${isleSales ? ` (transport ${yen(isleSales)})` : ""}`), est >= 0 ? "good" : "bad");
     kpi(k, L("配達員", "Couriers"), L(`${c.staff} 人`, `${c.staff}`), tr(KIND_LABELS[kindOf(c.staff)]));
-    kpi(k, tr("商圏"), L(`${ent?.chomes ?? 0} 丁目`, `${ent?.chomes ?? 0} blocks`), ha(ent?.area ?? 0));
+    // 商圏の札を押すと商圏のタブ（経営と縄張り争いの草案 19.3）
+    const turf = kpi(k, tr("商圏"), L(`${ent?.chomes ?? 0} 丁目`, `${ent?.chomes ?? 0} blocks`), ha(ent?.area ?? 0));
+    turf.classList.add("w-kpi-link");
+    turf.setAttribute("role", "button");
+    turf.tabIndex = 0;
+    const toTurf = () => {
+      this.tab = "turf";
+      this.render();
+    };
+    turf.addEventListener("click", toTurf);
+    turf.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") toTurf();
+    });
     for (const b of this.tabs.children) (b as HTMLElement).classList.toggle("selected", (b as HTMLElement).dataset.key === this.tab);
+    const was = this.shownTab;
+    this.shownTab = this.tab;
+    if (this.tab === "turf") this.turfEnter ||= was !== "turf";
     if (this.tab === "ledger") this.renderLedger(ctx, c);
     else if (this.tab === "crew") this.renderCrew(ctx, c);
     else if (this.tab === "vehicles") this.renderVehicles(ctx, c);
     else if (this.tab === "freight") this.renderFreight(ctx, c);
     else if (this.tab === "isle") this.renderIsle(ctx, c);
+    else if (this.tab === "turf") this.renderTurf(ctx, c);
     else this.renderDepots(ctx, c);
   }
 
@@ -674,6 +701,137 @@ export class CompanyPanel {
       this.sub("締めた日の運輸");
       for (const r of rows7) h("div", "stamp-meta", L(`${weekday(r.day)}曜  ${r.loads} 件  ${yen(r.sales)}${r.late ? `  遅れ ${r.late} 件` : ""}`, `${wdEn(r.day)}  ${r.loads} loads  ${yen(r.sales)}${r.late ? `  late ${r.late}` : ""}`), this.list);
     }
+  }
+
+  // ---- 商圏（経営と縄張り争いの草案 19.3） ----
+
+  private renderTurf(ctx: CompanyContext, c: Company) {
+    const m = ctx.market;
+    const t = m.now;
+    const me = t.entities.findIndex((e) => e.id === c.id);
+    const ent = me >= 0 ? t.entities[me] : null;
+    const prev = m.yesterday.entities.find((e) => e.id === c.id);
+    const fights = closeFights(m.arena, t, c.id);
+    // 上: 丁目・広さ（昨日から）・商圏面積の順位・接戦と、決まり方（上の数字の札と重ならないよう、2 行に詰める）
+    const dCh = (ent?.chomes ?? 0) - (prev?.chomes ?? 0);
+    const dArea = (ent?.area ?? 0) - (prev?.area ?? 0);
+    const order = t.entities.map((e, i) => ({ a: e.area, i })).sort((p, q) => q.a - p.a || (t.entities[p.i].id < t.entities[q.i].id ? -1 : 1));
+    const rank = order.findIndex((o) => o.i === me) + 1;
+    const gapPct = Math.round(CLOSE_GAP * 100);
+    const dA = `${dArea >= 0 ? "+" : "−"}${ha(Math.abs(dArea))}`;
+    const head = h("div", "turf-head", "", this.list);
+    h(
+      "div",
+      "turf-head-main",
+      L(
+        `${ent?.chomes ?? 0} 丁目・${ha(ent?.area ?? 0)}（昨日から ${signedN(dCh)}・${dA}）　商圏面積 ${rank} 位／${t.entities.length} 社　接戦 ${fights.length} 丁目`,
+        `${ent?.chomes ?? 0} blocks, ${ha(ent?.area ?? 0)} (${signedN(dCh)}, ${dA} since yesterday) · Area rank #${rank} of ${t.entities.length} · Close ${fights.length}`,
+      ),
+      head,
+    );
+    h("div", "w-note", L(`丁目ごとに、直近 ${MONTH} 日の配達の件数が 1 位の業者が持つ。接戦は 1 位と 2 位の差が ${gapPct}% 以内`, `Each block goes to the company with the most deliveries there in the last ${MONTH} days. Close: 1st and 2nd within ${gapPct}%`), head);
+    // 商圏のタブに入った時は、上の 2 行が一覧の上に来るまで送る。それで地図の下が隠れる時（横の低い画面）は、地図が全部見えるまで送る
+    const enter = this.turfEnter;
+    this.turfEnter = false;
+    // 地図
+    const reach = reachOf(c.policy) * crewPlan(c, ctx.today).reach;
+    const at = (n: string) => m.arena.chomes[m.arena.index.get(n) ?? -1];
+    const map = new TurfMap(
+      this.list,
+      {
+        arena: m.arena,
+        now: t,
+        version: m.version,
+        mine: c.id,
+        depots: m.state.companies
+          .filter((x) => x.closed === null)
+          .flatMap((x) => x.depots.flatMap((d) => {
+            const p = at(d);
+            return p ? [{ x: p.x, z: p.z, color: x.color, mine: x.id === c.id }] : [];
+          })),
+        rings: c.depots.flatMap((d) => {
+          const p = at(d);
+          return p ? [{ x: p.x, z: p.z, reach, flyer: flyerOn(c, d, ctx.today) ? HANDS.flyerM : 0 }] : [];
+        }),
+        marks: m.marks(),
+      },
+      this.turfView,
+    );
+    map.selected = this.turfSel;
+    map.onView = (v) => (this.turfView = v);
+    if (enter)
+      requestAnimationFrame(() => {
+        const top = this.list.getBoundingClientRect().top;
+        const y = (e: Element) => this.list.scrollTop + e.getBoundingClientRect().top - top;
+        const mb = map.root.getBoundingClientRect();
+        const mapTop = y(map.root);
+        this.list.scrollTop = Math.max(y(head), Math.min(mapTop - 4, mapTop + mb.height + 4 - this.list.clientHeight));
+      });
+    h("div", "w-note turf-legend", L(`点線: 営業所の届く範囲（${Math.round(reach)} m）　緑: チラシ　縞: 接戦　＋・−: 取った・取られた（2 日）`, `Dotted: depot reach (${Math.round(reach)} m)  Green: flyers  Stripes: close  +/−: won/lost (2 days)`), this.list);
+    const info = h("div", "turf-info", "", this.list);
+    const showInfo = (i: number | null) => {
+      info.replaceChildren();
+      if (i === null) {
+        h("div", "w-note", L("丁目を押すと、持ち主と件数を出す", "Tap a block to see its owner and counts"), info);
+        return;
+      }
+      const ch = m.arena.chomes[i];
+      const o = t.owner[i];
+      const r = t.runner[i];
+      const line = (e: number, n: number) => (e >= 0 ? L(`${t.entities[e].name} ${Math.round(n)} 件`, `${nm(t.entities[e].name)} ${Math.round(n)}`) : "—");
+      const chips: [string, Tone?][] = [];
+      if (o === me && me >= 0) chips.push([L("持っている", "Yours"), "good"]);
+      else if (r === me && me >= 0) chips.push([L("2 番手", "2nd"), "warn"]);
+      if (o >= 0 && r >= 0 && t.lead[i] - t.second[i] <= CLOSE_GAP * t.lead[i]) chips.push([L("接戦", "Close"), "warn"]);
+      this.item(
+        nm(ch.name),
+        [L(`持ち主 ${line(o, t.lead[i])}`, `Owner ${line(o, t.lead[i])}`), L(`2 番手 ${line(r, t.second[i])}`, `2nd ${line(r, t.second[i])}`), L(`件数は直近 ${MONTH} 日。注文 約 ${ch.base.toFixed(1)} 件/日（平日）`, `Counts over the last ${MONTH} days. ~${ch.base.toFixed(1)} orders/day (weekday)`)],
+        o >= 0 ? t.entities[o].color : undefined,
+        { chips, parent: info },
+      );
+    };
+    map.onPick = (i) => {
+      this.turfSel = i;
+      showInfo(i);
+    };
+    showInfo(this.turfSel);
+    // 接戦の丁目（差の小さい順）
+    this.sub(L("接戦の丁目", "Close blocks"));
+    if (!fights.length) h("div", "stamp-empty", L(`接戦の丁目は無い（1 位と 2 位の差が ${gapPct}% 以内の丁目）`, `No close blocks (1st and 2nd within ${gapPct}%)`), this.list);
+    const list = [...fights].sort((p, q) => Math.abs(p.mine - p.other) - Math.abs(q.mine - q.other) || (p.chome < q.chome ? -1 : 1)).slice(0, 8);
+    for (const f of list) {
+      const gap = Math.round(Math.abs(f.mine - f.other));
+      const act = this.item(nm(f.chome), [L(`自分 ${Math.round(f.mine)} 件・${f.otherName} ${Math.round(f.other)} 件（${MONTH} 日）`, `You ${Math.round(f.mine)}, ${nm(f.otherName)} ${Math.round(f.other)} (${MONTH} days)`)], undefined, {
+        right: L(`差 ${gap} 件`, `Gap ${gap}`),
+        tone: f.leading ? "good" : "warn",
+        chips: [[f.leading ? L("持っている", "Yours") : L("2 番手", "2nd"), f.leading ? "good" : "warn"]],
+      });
+      this.button(act, L("地図で見る", "Show on map"), () => {
+        const i = m.arena.index.get(f.chome);
+        if (i === undefined) return;
+        this.turfSel = i;
+        map.focus(i);
+        showInfo(i);
+        map.root.scrollIntoView({ block: "nearest" });
+      });
+    }
+    // 直近 7 日の取った・取られた
+    this.sub(L("取った・取られた（7 日）", "Won and lost (7 days)"));
+    const recent = (m.state.news ?? []).filter((n) => (n.kind === "took" || n.kind === "lost") && n.day > ctx.today - 8).sort((a, b) => b.day - a.day).slice(0, 8);
+    if (!recent.length) h("div", "stamp-empty", L("この 7 日は無い", "None in the last 7 days"), this.list);
+    for (const n of recent) this.item(newsText(n.text), [], undefined, { chips: [[newsAgo(n.day, ctx.today)]], tone: n.kind === "took" ? "good" : "bad" });
+    // 広げる手
+    this.sub(L("広げる手", "Ways to grow"));
+    const toTab = (tab: Tab) => () => {
+      this.tab = tab;
+      this.render();
+    };
+    const depotsBtn = (act: HTMLElement) => this.button(act, L("営業所のタブ", "Depots tab"), toTab("depots"));
+    depotsBtn(this.item(L("営業所を開く", "Open a depot"), [L(`今いる丁目に開く。営業所に近い丁目ほど取りやすい（${Math.round(reach)} m の内が地元）`, `Opens at your current block. Blocks near a depot are easier to win (home area ${Math.round(reach)} m)`)], undefined, { right: yen(DEPOT_OPEN) }));
+    depotsBtn(this.item(L("値段を下げる", "Lower the price"), [L(`${PRICE_STEP} 円ずつ。安いほど取りやすく、1 件の売上は減る`, `¥${PRICE_STEP} at a time. Cheaper wins more orders but earns less each`)], undefined, { right: L(`${yen(PRICE_MIN)} まで`, `Min ${yen(PRICE_MIN)}`) }));
+    depotsBtn(this.item(L("チラシ", "Flyers"), [L(`営業所の ${HANDS.flyerM} m の内で取りやすさ ${HANDS.flyerFactor} 倍、${HANDS.flyerDays} 日`, `×${HANDS.flyerFactor} pull within ${HANDS.flyerM} m of a depot, ${HANDS.flyerDays} days`)], undefined, { right: yen(HANDS.flyerPrice) }));
+    this.item(L("自分で届ける", "Deliver yourself"), [L(`期限内に届けた丁目は 1 件ごとに取りやすさ +${Math.round(HANDS.famePer * 100)}%（+${Math.round(HANDS.fameMax * 100)}% まで、${HANDS.fameDays} 日）。届けた件数も入る`, `Each on-time delivery adds +${Math.round(HANDS.famePer * 100)}% pull in that block (up to +${Math.round(HANDS.fameMax * 100)}%, ${HANDS.fameDays} days) and counts toward it`)]);
+    this.button(this.item(L("配達員を足す", "Hire couriers"), [L("運べる件数が増える。運びきれないと、営業所から遠い丁目から取りこぼす", "Carry more orders. Overflow drops the blocks farthest from depots first")]), L("配達員のタブ", "Couriers tab"), toTab("crew"));
   }
 
   private renderDepots(ctx: CompanyContext, c: Company) {

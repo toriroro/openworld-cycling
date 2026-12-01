@@ -102,17 +102,30 @@ export const MAP_LAYERS = [
 ] as const;
 export type MapLayerKey = (typeof MAP_LAYERS)[number]["key"];
 export const ALL_MAP_LAYERS: ReadonlySet<MapLayerKey> = new Set(MAP_LAYERS.map((l) => l.key));
+/** 始めに出す物: 縄張りの色は外す（経営の画面の商圏のタブで見る。経営と縄張り争いの草案 19.3） */
+export const DEFAULT_MAP_LAYERS: ReadonlySet<MapLayerKey> = new Set([...ALL_MAP_LAYERS].filter((k) => k !== "turf"));
 
-/** 保存した文字列から、出す物の組を読む。読めなければ全部 */
+/** 保存した文字列から、出す物の組を読む。読めなければ始めの組 */
 export function parseMapLayers(text: string | null): Set<MapLayerKey> {
-  if (text === null) return new Set(ALL_MAP_LAYERS);
+  if (text === null) return new Set(DEFAULT_MAP_LAYERS);
   try {
     const v = JSON.parse(text);
     if (Array.isArray(v)) return new Set(v.filter((k): k is MapLayerKey => ALL_MAP_LAYERS.has(k)));
   } catch {
-    /* 壊れた保存は全部に戻す */
+    /* 壊れた保存は始めの組に戻す */
   }
-  return new Set(ALL_MAP_LAYERS);
+  return new Set(DEFAULT_MAP_LAYERS);
+}
+
+/**
+ * 前の形（`map-layers`）で覚えた組を、今の形に移す。縄張りは一度だけ外す（草案 19.3、R12）。
+ * 前の形の保存が無ければ null
+ */
+export function migrateMapLayers(old: string | null): Set<MapLayerKey> | null {
+  if (old === null) return null;
+  const s = parseMapLayers(old);
+  s.delete("turf");
+  return s;
 }
 
 /** 体力を戻す所の色（小地図と世界地図。配達の草案 28 章） */
@@ -214,7 +227,7 @@ export class WorldMap {
   private blockInFlight: string | null = null;
   private paths: { cls: number; bucket: number; path: Path2D }[] = [];
   /** 地図に出す物（MAP_LAYERS） */
-  private layers: Set<MapLayerKey> = new Set(ALL_MAP_LAYERS);
+  private layers: Set<MapLayerKey> = new Set(DEFAULT_MAP_LAYERS);
   setLayers(layers: ReadonlySet<MapLayerKey>) {
     this.layers = new Set(layers);
     this.dirty = true;

@@ -38,9 +38,12 @@ for (const [name, vp] of [
   await setMpp(1.2);
   await shot("1-zoom-roads");
   await setMpp(3);
-  await shot("2-all");
+  await shot("2-default");
+  // 始めは縄張りだけ外れている（経営と縄張り争いの草案 19.3）
+  r.initial = await chips();
+  // 全部を出してから全部を消して、住所だけ
+  await page.locator(".map-chip", { hasText: "全部" }).click();
   r.all = await chips();
-  // 全部を消して、住所だけ
   await page.locator(".map-chip", { hasText: "全部" }).click();
   await page.locator(".map-chip", { hasText: "住所" }).click();
   r.addressOnly = await chips();
@@ -58,7 +61,7 @@ for (const [name, vp] of [
   await page.keyboard.press("KeyM");
   await page.waitForSelector(".map-overlay:not(.hidden)");
   r.reopened = await chips();
-  r.stored = await page.evaluate(() => localStorage.getItem("owc:map-layers"));
+  r.stored = await page.evaluate(() => localStorage.getItem("owc:map-layers2"));
   // 戻しておく
   await page.locator(".map-chip", { hasText: "全部" }).click();
   await page.close();

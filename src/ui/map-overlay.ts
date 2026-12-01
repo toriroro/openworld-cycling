@@ -5,7 +5,7 @@ import type { WorldChoice } from "../world-choice.ts";
 import { platform } from "../platform/index.ts";
 import { creditLine } from "./credit.ts";
 import { lang, tr } from "../shared/i18n.ts";
-import { ALL_MAP_LAYERS, type GameMapLayer, MAP_LAYERS, type MapLayerKey, parseMapLayers, WorldMap } from "./world-map.ts";
+import { ALL_MAP_LAYERS, DEFAULT_MAP_LAYERS, type GameMapLayer, MAP_LAYERS, type MapLayerKey, migrateMapLayers, parseMapLayers, WorldMap } from "./world-map.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -17,7 +17,9 @@ const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ""
 
 const MPP_KEY = "map-mpp";
 /** 地図に出す物の絞り込み（MAP_LAYERS の key の並び）。端末に覚えておく */
-const LAYERS_KEY = "map-layers";
+const LAYERS_KEY = "map-layers2";
+/** 縄張りを既定で出していた頃の保存（2026-12-01 まで） */
+const OLD_LAYERS_KEY = "map-layers";
 
 /** 地図の下の案内（Game が日本語で組んだ文）を今の言語にする。形の分かる物だけ組み直し、ほかは tr */
 function infoText(text: string): string {
@@ -41,7 +43,7 @@ export class MapOverlay {
   /** 最後に見ていた縮尺 (m/px)。開き直しても同じ縮尺で出す（配達の草案 26 章）。端末に覚えておく */
   private mpp = 10;
   /** 地図に出す物（上の札で選ぶ） */
-  private layers: Set<MapLayerKey> = new Set(ALL_MAP_LAYERS);
+  private layers: Set<MapLayerKey> = new Set(DEFAULT_MAP_LAYERS);
   private chips = new Map<MapLayerKey | "all", HTMLButtonElement>();
   onClose: () => void = () => {};
   onClearGoal: () => void = () => {};
@@ -58,10 +60,17 @@ export class MapOverlay {
     document.body.appendChild(this.root);
     this.canvas = h("canvas", "map-canvas", "", this.root);
     // 出す物の札（上の帯。押すたびに出す・出さないを切り替える。「全部」は全部出す／全部消す）
-    void platform.storage.load(LAYERS_KEY).then((t) => {
-      this.layers = parseMapLayers(t);
+    void (async () => {
+      const t = await platform.storage.load(LAYERS_KEY);
+      if (t !== null) this.layers = parseMapLayers(t);
+      else {
+        // 前の形で覚えた組は、縄張りを一度だけ外して移す（経営と縄張り争いの草案 19.3、R12）
+        const moved = migrateMapLayers(await platform.storage.load(OLD_LAYERS_KEY));
+        this.layers = moved ?? new Set(DEFAULT_MAP_LAYERS);
+        if (moved) void platform.storage.save(LAYERS_KEY, JSON.stringify([...moved]));
+      }
       this.applyLayers();
-    });
+    })();
     const chips = h("div", "map-layers", "", this.root);
     chips.setAttribute("role", "group");
     chips.setAttribute("aria-label", tr("地図に出す物"));
