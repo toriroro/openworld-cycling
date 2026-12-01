@@ -3,87 +3,29 @@
     {
       "run": 0,
       "openingReady": 2.2,
-      "homeShown": 5.5,
+      "homeShown": 5,
       "homeButton": "はじめる",
-      "rideReady": 7.1,
+      "rideReady": 6.7,
       "rideReadyFromHome": 0,
       "firstOrderShown": 3.2,
       "firstOrder": {
         "no": 1,
-        "reward": 340,
-        "pickupM": 63,
+        "reward": 330,
+        "pickupM": 128,
         "km": 0.4
       },
       "accepted": 4.2,
-      "pickedUp": 16.7,
-      "firstDelivered": 96.9,
-      "firstDeliveredFromLaunch": 104,
+      "pickedUp": 39.3,
+      "firstDelivered": 97.8,
+      "firstDeliveredFromLaunch": 104.5,
       "bubbles": [
         {
-          "at": 5,
+          "at": 5.3,
           "text": "受け取り・届け先の円に入ると、減速して受け渡しをします。小地図の印が行き先です。"
         },
         {
-          "at": 16.7,
+          "at": 39.3,
           "text": "次の分岐の向きです。経路と違う向きを押すと、そちらへ曲がって経路を引き直します。"
-        }
-      ]
-    },
-    {
-      "run": 1,
-      "openingReady": 1.6,
-      "homeShown": 3.1,
-      "homeButton": "はじめる",
-      "rideReady": 4.7,
-      "rideReadyFromHome": 0,
-      "firstOrderShown": 3.2,
-      "firstOrder": {
-        "no": 1,
-        "reward": 410,
-        "pickupM": 308,
-        "km": 0.8
-      },
-      "accepted": 4.2,
-      "pickedUp": 46.4,
-      "firstDelivered": 172.5,
-      "firstDeliveredFromLaunch": 177.2,
-      "bubbles": [
-        {
-          "at": 5.2,
-          "text": "次の分岐の向きです。経路と違う向きを押すと、そちらへ曲がって経路を引き直します。"
-        },
-        {
-          "at": 25.8,
-          "text": "受け取り・届け先の円に入ると、減速して受け渡しをします。小地図の印が行き先です。"
-        }
-      ]
-    },
-    {
-      "run": 2,
-      "openingReady": 1.4,
-      "homeShown": 2.7,
-      "homeButton": "はじめる",
-      "rideReady": 4.3,
-      "rideReadyFromHome": 0,
-      "firstOrderShown": 3.2,
-      "firstOrder": {
-        "no": 1,
-        "reward": 380,
-        "pickupM": 376,
-        "km": 0.6
-      },
-      "accepted": 4.2,
-      "pickedUp": 119.5,
-      "firstDelivered": 198.5,
-      "firstDeliveredFromLaunch": 202.8,
-      "bubbles": [
-        {
-          "at": 5.2,
-          "text": "次の分岐の向きです。経路と違う向きを押すと、そちらへ曲がって経路を引き直します。"
-        },
-        {
-          "at": 84,
-          "text": "受け取り・届け先の円に入ると、減速して受け渡しをします。小地図の印が行き先です。"
         }
       ]
     }
