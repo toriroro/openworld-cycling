@@ -27,6 +27,7 @@ if (!speakers) throw new Error(`AivisSpeech のエンジンに繋がらない: $
 console.log("入っている話者:", speakers.map((s) => `${s.name}（${s.styles.map((x) => x.name).join("・")}）`).join(" / "));
 const styleId = (name, style) => {
   const sp = speakers.find((s) => s.name === name) ?? speakers.find((s) => s.name.includes(name) || name.includes(s.name));
+  if (sp && !sp.styles.some((x) => x.name === style)) return null;
   const st = sp?.styles.find((x) => x.name === style) ?? sp?.styles[0];
   return st ? { id: st.id, label: `${sp.name} ${st.name}` } : null;
 };
@@ -44,7 +45,12 @@ function join(wavs) {
 let html = `<!doctype html><meta charset="utf-8"><title>ラジオの声 AivisSpeech</title><style>body{font:15px system-ui,sans-serif;max-width:820px;margin:16px auto;padding:0 16px}h2{font-size:15px;margin:20px 0 4px}.t{color:#666;font-size:12px;margin:0 0 6px}.c{display:flex;gap:10px;align-items:center;margin:3px 0}.n{width:260px}audio{height:30px}</style><h1 style="font-size:18px">ラジオの声: VOICEVOX（C）と AivisSpeech</h1>`;
 for (const set of SETS) {
   const want = voices[set.who];
-  const st = styleId(want.speaker, want.style);
+  // 候補の型が入っていなければ、代わりの型（fallback）で読ませる（聞き比べのためだけ）
+  let st = styleId(want.speaker, want.style);
+  if (!st && want.fallback) {
+    st = styleId(want.fallback.speaker, want.fallback.style);
+    if (st) st.label += `（${want.speaker} が無いので代わり）`;
+  }
   html += `<h2>${vv[set.who].name}</h2><p class="t">${set.parts.map((p) => p.text).join(" ／ ")}</p>`;
   html += `<div class="c"><span class="n">VOICEVOX ${vv[set.who].style}（C）</span><audio controls preload="none" src="../intonation/${set.who}.C.wav"></audio></div>`;
   if (!st) {

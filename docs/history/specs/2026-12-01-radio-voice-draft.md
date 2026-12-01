@@ -451,4 +451,9 @@
 
   - まお・コハクは作者がキャラクターの著作権を持つ（©Oz Chat）。別の名前で使ってよいかは、使うと決めたら作者に確かめる。
 - 聞き比べ: AivisSpeech と型を入れた後、`node scripts/radio-voice-aivis.mjs` → `artifacts/radio/voice-samples/aivis/index.html`（VOICEVOX の C と並べる）。
+- 試した結果（2026-12-01、AivisSpeech 1.1.0-dev、ユーザーの手元。入っていた型はまお・コハクの 2 つ）:
+  - 入っていない型は代わりの型（`voices-aivis.json` の `fallback`）で読ませた。ミナト＝コハク（ノーマル）、ヨル＝まお（せつなめ）、ソラ＝まお（ノーマル）。ゲンは代わりが無く、作っていない。
+  - 漢字の文を渡した時の読みは、名前・曲名ともほぼ正しい。ただし「灯（あかり）」を「ひ」と読む。使うならユーザー辞書か、その語だけ仮名で渡す。
+  - 合成の速さは 40 字で約 2 秒（CPU）。全 306 本で約 10 分の見込み。
+  - 聞こえ方はユーザーが聞いて決める（`artifacts/radio/voice-samples/aivis/index.html`）。
 
