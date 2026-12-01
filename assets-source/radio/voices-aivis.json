@@ -1,0 +1,11 @@
+{
+  "_": "AivisSpeech で試す時の話者の候補（声の草案 13.12）。speaker は AivisSpeech の話者の名前、style はスタイルの名前（番号は /speakers から引く）。どれも AivisHub の ACML 1.0 の型（ソラだけ未定）。試しの声は node scripts/radio-voice-aivis.mjs",
+  "voices": {
+    "shiokaze.host": { "speaker": "まお", "style": "おちつき" },
+    "shiokaze.partner": { "speaker": "ろてじん（長老ボイス）", "style": "ノーマル" },
+    "machikado.host": { "speaker": "澤原 玄二郎", "style": "ノーマル" },
+    "machikado.partner": { "speaker": "まお", "style": "ノーマル" },
+    "yofuke.host": { "speaker": "阿井田 茂", "style": "Calm" },
+    "yofuke.partner": { "speaker": "コハク", "style": "ねむたい" }
+  }
+}
