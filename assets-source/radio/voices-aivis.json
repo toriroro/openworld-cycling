@@ -1,23 +1,11 @@
 {
-  "_": "AivisSpeech で試す時の話者の候補（声の草案 13.12）。speaker は AivisSpeech の話者の名前、style はスタイルの名前（番号は /speakers から引く）。どれも AivisHub の ACML 1.0 の型（ソラだけ未定）。試しの声は node scripts/radio-voice-aivis.mjs。fallback は、その型が入っていない時に代わりに読ませる型（聞き比べのためだけ）",
+  "_": "AivisSpeech の話者の候補（声の草案 13.12・13.13）。役ごとに聞き比べる型（speaker は話者の名前、style はスタイルの名前）。どれも AivisHub の ACML 1.0 で、実在の人の声の型は外した。聞き比べは node scripts/radio-voice-aivis.mjs",
   "voices": {
-    "shiokaze.host": { "speaker": "まお", "style": "おちつき" },
-    "shiokaze.partner": { "speaker": "ろてじん（長老ボイス）", "style": "ノーマル" },
-    "machikado.host": {
-      "speaker": "澤原 玄二郎",
-      "style": "ノーマル",
-      "fallback": { "speaker": "コハク", "style": "ノーマル" }
-    },
-    "machikado.partner": {
-      "speaker": "まお",
-      "style": "ノーマル",
-      "fallback": { "speaker": "まお", "style": "ふつー" }
-    },
-    "yofuke.host": {
-      "speaker": "阿井田 茂",
-      "style": "Calm",
-      "fallback": { "speaker": "まお", "style": "せつなめ" }
-    },
-    "yofuke.partner": { "speaker": "コハク", "style": "ねむたい" }
+    "shiokaze.host": [{ "speaker": "まお", "style": "おちつき" }, { "speaker": "まお", "style": "ふつー" }],
+    "shiokaze.partner": [{ "speaker": "ろてじん（長老ボイス）", "style": "ノーマル" }, { "speaker": "TANAKA", "style": "ノーマル" }, { "speaker": "TANAKA", "style": "Happy" }],
+    "machikado.host": [{ "speaker": "澤原 玄二郎", "style": "ノーマル" }, { "speaker": "澤原 玄二郎", "style": "close" }],
+    "machikado.partner": [{ "speaker": "にせ", "style": "ノーマル" }, { "speaker": "Lux", "style": "ノーマル" }],
+    "yofuke.host": [{ "speaker": "阿井田 茂", "style": "Calm" }, { "speaker": "阿井田 茂", "style": "ノーマル" }],
+    "yofuke.partner": [{ "speaker": "コハク", "style": "ねむたい" }]
   }
 }

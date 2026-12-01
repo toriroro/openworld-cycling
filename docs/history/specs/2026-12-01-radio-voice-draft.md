@@ -457,3 +457,22 @@
   - 合成の速さは 40 字で約 2 秒（CPU）。全 306 本で約 10 分の見込み。
   - 聞こえ方はユーザーが聞いて決める（`artifacts/radio/voice-samples/aivis/index.html`）。
 
+### 13.13 AivisSpeech で進める（2026-12-01）
+
+ユーザーの決定:「Aivis で進める」「ちび式じい（ノーマル）は不快なので使いたくない」「足りない声はダウンロードして用意して」。
+
+- 声を作る道具（`radio-voice-build.mjs`）が両方のエンジンを使えるようにした。`voices.json` で `engine: "aivis"` の人は、AivisSpeech の `model`・`modelStyle` で読ませる。
+  - 渡すのは漢字の文。「灯（あかり）」だけ仮名にしてから渡す（街灯・灯台・灯りは替えない）。
+  - VOICEVOX の人は、13.11 の C（抑揚＋文の下がり・間）で読ませる。
+- 型を入れた（AivisHub の API から、手元の AivisSpeech の `/aivm_models/install` で）。どれも ACML 1.0、1 つ約 250 MB。実在の人の声の型（LivingPerson）は外した。
+
+| 役 | 入れた候補 |
+|---|---|
+| ゲン | ろてじん（長老ボイス）、TANAKA（年配の男性。ノーマル・Happy など） |
+| ヨル | 阿井田 茂（Calm・ノーマル） |
+| ミナト | 澤原 玄二郎（ノーマル・close） |
+| ソラ | にせ、Lux（どちらも若い男性） |
+
+  - さざなみは、まお（おちつき・ふつー）。シノは、コハク（ねむたい）。
+  - 聞き比べ: `node scripts/radio-voice-aivis.mjs` → `artifacts/radio/voice-samples/aivis/index.html`（役ごとに VOICEVOX の C と候補を並べる）。ユーザーが聞いて役ごとに決めたら `voices.json` に書き、全部の声を作り直す。
+

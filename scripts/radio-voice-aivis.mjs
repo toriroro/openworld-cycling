@@ -44,29 +44,27 @@ function join(wavs) {
 
 let html = `<!doctype html><meta charset="utf-8"><title>ラジオの声 AivisSpeech</title><style>body{font:15px system-ui,sans-serif;max-width:820px;margin:16px auto;padding:0 16px}h2{font-size:15px;margin:20px 0 4px}.t{color:#666;font-size:12px;margin:0 0 6px}.c{display:flex;gap:10px;align-items:center;margin:3px 0}.n{width:260px}audio{height:30px}</style><h1 style="font-size:18px">ラジオの声: VOICEVOX（C）と AivisSpeech</h1>`;
 for (const set of SETS) {
-  const want = voices[set.who];
-  // 候補の型が入っていなければ、代わりの型（fallback）で読ませる（聞き比べのためだけ）
-  let st = styleId(want.speaker, want.style);
-  if (!st && want.fallback) {
-    st = styleId(want.fallback.speaker, want.fallback.style);
-    if (st) st.label += `（${want.speaker} が無いので代わり）`;
-  }
   html += `<h2>${vv[set.who].name}</h2><p class="t">${set.parts.map((p) => p.text).join(" ／ ")}</p>`;
   html += `<div class="c"><span class="n">VOICEVOX ${vv[set.who].style}（C）</span><audio controls preload="none" src="../intonation/${set.who}.C.wav"></audio></div>`;
-  if (!st) {
-    html += `<p class="t">AivisSpeech: 「${want.speaker}」が入っていない</p>`;
-    console.log(`${set.who}: ${want.speaker} が入っていない`);
-    continue;
+  // 役ごとの候補を順に読ませる
+  for (const [ci, want] of voices[set.who].entries()) {
+    const st = styleId(want.speaker, want.style);
+    if (!st) {
+      html += `<p class="t">AivisSpeech: 「${want.speaker}」の「${want.style}」が入っていない</p>`;
+      console.log(`${set.who}: ${want.speaker} ${want.style} が入っていない`);
+      continue;
+    }
+    const wavs = [];
+    for (const p of set.parts) {
+      const q = await (await fetch(`${ENGINE}/audio_query?speaker=${st.id}&text=${encodeURIComponent(p.text.replace(/(?<![一-鿿])灯(?![一-鿿り])/g, "あかり"))}`, { method: "POST" })).json();
+      Object.assign(q, { speedScale: vv[set.who].speed, prePhonemeLength: 0.1, postPhonemeLength: 0.3, outputSamplingRate: 48000 });
+      const r = await fetch(`${ENGINE}/synthesis?speaker=${st.id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) });
+      wavs.push(Buffer.from(await r.arrayBuffer()));
+    }
+    const f = `${set.who}.${ci + 1}.wav`;
+    writeFileSync(`${OUT}/${f}`, join(wavs));
+    html += `<div class="c"><span class="n">AivisSpeech ${st.label}</span><audio controls preload="none" src="${f}"></audio></div>`;
+    console.log(`${set.who}: ${st.label}`);
   }
-  const wavs = [];
-  for (const p of set.parts) {
-    const q = await (await fetch(`${ENGINE}/audio_query?speaker=${st.id}&text=${encodeURIComponent(p.text)}`, { method: "POST" })).json();
-    Object.assign(q, { speedScale: vv[set.who].speed, prePhonemeLength: 0.1, postPhonemeLength: 0.3, outputSamplingRate: 48000 });
-    const r = await fetch(`${ENGINE}/synthesis?speaker=${st.id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) });
-    wavs.push(Buffer.from(await r.arrayBuffer()));
-  }
-  writeFileSync(`${OUT}/${set.who}.wav`, join(wavs));
-  html += `<div class="c"><span class="n">AivisSpeech ${st.label}</span><audio controls preload="none" src="${set.who}.wav"></audio></div>`;
-  console.log(`${set.who}: ${st.label}`);
 }
 writeFileSync(`${OUT}/index.html`, html);
