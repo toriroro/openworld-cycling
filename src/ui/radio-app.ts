@@ -14,6 +14,7 @@ import type { OrderPhone } from "./order-phone.ts";
 
 const KEY = "radio";
 const KEY_VOICE = "radio-voice";
+const KEY_VOLUME = "radio-volume";
 /** 知らせを出しておく秒 */
 const NOTICE_S = 5;
 
@@ -70,6 +71,8 @@ export class RadioApp {
     this.songTitle = el("div", "radio-song", "", now);
     const track = el("div", "radio-track", "", now);
     this.bar = el("div", "radio-bar", "", track);
+    // 音量: 今の曲の札の右上の「音量」を押すと、札の上に音量の帯を出す（字幕の間も押せる）
+    this.volume(now, "radio-vol");
     // 局は横 1 列の札（収まらなければ横に送る）
     const list = el("div", "radio-list", "", p);
     for (const id of [...STATION_IDS, "off"] as const) {
@@ -112,6 +115,13 @@ export class RadioApp {
     next.type = "button";
     next.setAttribute("aria-label", L("次の局", "Next station"));
     next.addEventListener("click", () => this.step(1));
+    // 車の音量（押すとオーディオの上に音量の帯）
+    this.volume(this.car, "car-radio-vol");
+    void platform.storage.load(KEY_VOLUME).then((v) => {
+      const n = Number(v);
+      if (v !== null && v !== undefined && Number.isFinite(n)) sound.setRadioVolume(n);
+      this.syncVolume();
+    });
     // 横はペースの列の上、縦は分岐の案内の下（縦でペースの列の上に置くと、ブレーキ・小地図と重なる）
     const pace = hudRoot.querySelector(".pace-bar");
     const portrait = matchMedia("(orientation: portrait)");
@@ -174,6 +184,47 @@ export class RadioApp {
     // 車の ◀ ▶ は局の間だけを回る（切は電源で）
     if (!id) id = nextStation(id, dir);
     this.set(id);
+  }
+
+  private sliders: HTMLInputElement[] = [];
+
+  /** 音量の札と帯（押すと帯を出し、4 秒触らなければ閉じる） */
+  private volume(parent: HTMLElement, cls: string) {
+    const wrap = el("div", `radio-vol-wrap ${cls}`, "", parent);
+    const btn = el("button", "radio-vol-btn", L("音量", "Vol"), wrap);
+    btn.type = "button";
+    btn.setAttribute("aria-label", L("ラジオの音量", "Radio volume"));
+    const pop = el("div", "radio-vol-pop hidden", "", wrap);
+    el("span", "radio-vol-label", L("小", "Low"), pop);
+    const s = el("input", "radio-vol-range", "", pop);
+    s.type = "range";
+    s.min = "0";
+    s.max = "10";
+    s.step = "1";
+    s.setAttribute("aria-label", L("ラジオの音量", "Radio volume"));
+    el("span", "radio-vol-label", L("大", "High"), pop);
+    this.sliders.push(s);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const keep = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => pop.classList.add("hidden"), 4000);
+    };
+    btn.addEventListener("click", () => {
+      pop.classList.toggle("hidden");
+      this.syncVolume();
+      keep();
+    });
+    s.addEventListener("input", () => {
+      this.sound.setRadioVolume(Number(s.value) / 10);
+      this.syncVolume();
+      keep();
+    });
+    s.addEventListener("change", () => void platform.storage.save(KEY_VOLUME, String(this.sound.radioVolume)));
+  }
+
+  private syncVolume() {
+    const v = String(Math.round(this.sound.radioVolume * 10));
+    for (const s of this.sliders) if (s.value !== v) s.value = v;
   }
 
   private clearTimers() {

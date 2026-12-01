@@ -21,6 +21,9 @@ import { platform } from "../platform/index.ts";
 
 export type Surface = "paved" | "gravel";
 
+/** ラジオの音量の既定（小さめ。ユーザー 2026-12-01「基本は小さ目でよい」） */
+export const RADIO_VOLUME = 0.5;
+
 export type SoundName = "yose" | "order" | "pickup" | "deliver" | "deliver-fast" | "deliver-late" | "coin" | "stage" | "checkpoint" | "hit" | "tap" | "theme";
 
 /** 系統ごとの音量（0〜1） */
@@ -98,6 +101,9 @@ export class SoundSystem {
   private voice: RadioVoice | null = null;
   /** ラジオの声を流す（設定。音が始まる前に決めてよい） */
   private voiceOn = true;
+  /** ラジオの音量（BGM の音量に掛ける。0〜1。既定は小さめ） */
+  private radioVol = RADIO_VOLUME;
+  private radioBus: GainNode | null = null;
   /** 点けているラジオの局（null は切。BGM を流す） */
   private station: StationId | null = null;
   /** ラジオの曲が始まった・曲の間に入った（画面の知らせに使う） */
@@ -173,11 +179,15 @@ export class SoundSystem {
     this.music.out.connect(bgm);
     this.music.set(this.musicState);
     this.radio = new RadioPlayer(ctx);
-    this.radio.out.connect(bgm);
+    // ラジオ（曲と声）は自分の音量を通してから BGM の系統へ
+    this.radioBus = ctx.createGain();
+    this.radioBus.gain.value = this.radioVol;
+    this.radioBus.connect(bgm);
+    this.radio.out.connect(this.radioBus);
     this.radio.onSong = (s) => this.onRadioSong(s);
     this.voice = new RadioVoice(ctx);
     this.voice.enabled = this.voiceOn;
-    this.voice.out.connect(bgm);
+    this.voice.out.connect(this.radioBus);
     this.radio.onBreak = (id, b) => {
       this.onRadioBreak(id);
       this.radioBreak(id, b);
@@ -255,6 +265,16 @@ export class SoundSystem {
     this.voice?.stop();
     this.radio.resync();
     return s;
+  }
+
+  /** ラジオの音量（0〜1。BGM の音量に掛ける） */
+  setRadioVolume(v: number) {
+    this.radioVol = clamp01(v);
+    if (this.ctx && this.radioBus) this.radioBus.gain.setTargetAtTime(this.radioVol, this.ctx.currentTime, 0.05);
+  }
+
+  get radioVolume(): number {
+    return this.radioVol;
   }
 
   /** ラジオの声の入・切 */
@@ -526,7 +546,7 @@ export class SoundSystem {
       buses: { ...this.busVol },
       otherAudio: this.otherAudio,
       bgmGain: Math.round((this.buses.get("bgm")?.gain.value ?? 0) * 1000) / 1000,
-      radio: this.radio ? { station: this.station, now: summarize(this.radio.nowPlaying()), notes: { ...this.radio.notes }, cut: this.radio.cut, gain: Math.round(this.radio.out.gain.value * 1000) / 1000, bed: this.radio.bedGain, voice: this.voice ? { on: this.voiceOn, loaded: this.voice.loaded, ...this.voice.count, script: !!this.voice.script } : null } : null,
+      radio: this.radio ? { station: this.station, now: summarize(this.radio.nowPlaying()), notes: { ...this.radio.notes }, cut: this.radio.cut, gain: Math.round(this.radio.out.gain.value * 1000) / 1000, bed: this.radio.bedGain, vol: this.radioVol, voice: this.voice ? { on: this.voiceOn, loaded: this.voice.loaded, ...this.voice.count, script: !!this.voice.script } : null } : null,
       musicOut: this.music ? Math.round(this.music.out.gain.value * 1000) / 1000 : null,
       music: this.music ? { scene: this.music.scene, track: this.music.track, timbre: this.music.timbre, tracks: this.music.tracks, switches: this.music.switches.slice(0, 8), notes: { ...this.music.notes } } : null,
       played: this.played.slice(),
