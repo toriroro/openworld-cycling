@@ -200,6 +200,17 @@ export function omakaseRuns(r: OmakaseResult, seed: number, max = 3): OmakaseRun
   return [...ride, ...rest].slice(0, max).sort((a, b) => a.from - b.from);
 }
 
+/** 戻った時にいる所の種類（配達の草案 45 章）: 最後の枠でしていた事。food 店で食べていた、slack 自販機の前で休んでいた、ride 島を走っていた、work 配達の途中 */
+export type OmakaseEnd = "food" | "slack" | "ride" | "work";
+
+/** 最後の枠からいる所の種類と、候補から 1 つ選ぶための数（0 以上の整数。同じ結果なら同じ数）。枠が無ければ null */
+export function omakaseEnd(r: OmakaseResult, seed: number): { kind: OmakaseEnd; pick: number } | null {
+  const last = r.slots[r.slots.length - 1] as OmakaseSlot | undefined;
+  if (!last) return null;
+  const kind: OmakaseEnd = last === "e" ? "food" : last === "s" ? "slack" : last === "r" ? "ride" : "work";
+  return { kind, pick: hash(seed, Math.floor(r.from / SLOT_MS) + r.slots.length, 0x3e0) >>> 0 };
+}
+
 /** 時間の帯（42.5）: 枠を size 個ずつまとめ、まとまりごとにいちばん多い種類（同じなら配達 → サイクリング → サボり）を返す */
 export function omakaseBand(r: OmakaseResult, maxCells = 48): OmakaseSlot[] {
   const size = Math.max(1, Math.ceil(r.slots.length / maxCells));

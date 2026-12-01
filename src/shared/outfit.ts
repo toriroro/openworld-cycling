@@ -31,6 +31,8 @@ export interface BikeOutfit {
   tireWall: TireWall;
   tapeColor: string;
   saddleColor: string;
+  /** リアキャリアの籠の色。"company" なら業者の色（入っていなければ橙） */
+  basketColor: string;
 }
 
 export interface RiderOutfit {
@@ -92,6 +94,24 @@ export const PART_COLORS: readonly Swatch[] = [
   { hex: "#2b4f8e", name: "青" },
 ];
 
+/** 籠の色の「業者の色」 */
+export const BASKET_COMPANY = "company";
+
+/** 籠の色（はじめの 1 つは業者の色。画面では業者の色を塗って見せる） */
+export const BASKET_COLORS: readonly Swatch[] = [
+  { hex: BASKET_COMPANY, name: "業者の色" },
+  { hex: "#16191c", name: "黒" },
+  { hex: "#e9e7e0", name: "白" },
+  { hex: "#8e989c", name: "銀" },
+  { hex: "#7a5a3a", name: "茶" },
+  { hex: "#c8323f", name: "赤" },
+  { hex: "#e0b13a", name: "黄" },
+  { hex: "#2e6b4c", name: "緑" },
+  { hex: "#5d9fd2", name: "空色" },
+  { hex: "#2b4f8e", name: "青" },
+  { hex: "#d98ea6", name: "桃" },
+];
+
 export const LENS_COLORS: readonly Swatch[] = [
   { hex: "#1a2a30", name: "スモーク" },
   { hex: "#5b3a24", name: "ブラウン" },
@@ -128,6 +148,7 @@ export const DEFAULT_OUTFIT: Outfit = {
     tireWall: "tan",
     tapeColor: "#16191c",
     saddleColor: "#16191c",
+    basketColor: BASKET_COMPANY,
   },
   rider: {
     body: "man",
@@ -183,6 +204,7 @@ export function sanitizeOutfit(value: unknown): Outfit {
       tireWall: pick(b.tireWall, TIRE_WALLS, db.tireWall),
       tapeColor: color(b.tapeColor, db.tapeColor),
       saddleColor: color(b.saddleColor, db.saddleColor),
+      basketColor: b.basketColor === BASKET_COMPANY ? BASKET_COMPANY : color(b.basketColor, db.basketColor),
     },
     rider: {
       body: pick(r.body, BODY_TYPES, dr.body),

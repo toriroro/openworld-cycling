@@ -1,0 +1,75 @@
+{
+  "errors": [],
+  "basketRow": {
+    "swatches": 11,
+    "company": true
+  },
+  "basketCompany": "company",
+  "noCompany": {
+    "text": "拠点へ",
+    "disabled": true
+  },
+  "joined": {
+    "name": "はまなす便",
+    "depots": [
+      {
+        "x": 187.5,
+        "z": 312.5,
+        "name": "南3条東2丁目"
+      },
+      {
+        "x": 687.5,
+        "z": -437.5,
+        "name": "北4条東6丁目"
+      },
+      {
+        "x": -937.5,
+        "z": 62.5,
+        "name": "南1条西8丁目"
+      },
+      {
+        "x": -312.5,
+        "z": -812.5,
+        "name": "北7条西3丁目"
+      },
+      {
+        "x": 1310.4,
+        "z": 529.9,
+        "name": "東町39番地"
+      }
+    ]
+  },
+  "withCompany": {
+    "text": "拠点へ",
+    "disabled": false
+  },
+  "hint": "地図を押すと、近い営業所へワープ（5 か所）",
+  "afterWarp": {
+    "pos": {
+      "x": 127,
+      "z": 310
+    },
+    "nearestDepot": 61
+  },
+  "beforeReload": {
+    "x": 40,
+    "z": -3
+  },
+  "reloadCompany": {
+    "pos": {
+      "x": 127,
+      "z": 310
+    },
+    "toHomeDepot": 61
+  },
+  "reloadOmakase": {
+    "pos": {
+      "x": 877,
+      "z": 435
+    },
+    "moved": 760,
+    "report": true,
+    "note": true,
+    "noteText": "おまかせの続き: 南4条東8丁目へ配達していた"
+  }
+}

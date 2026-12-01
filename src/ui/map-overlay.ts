@@ -47,6 +47,13 @@ export class MapOverlay {
   private chips = new Map<MapLayerKey | "all", HTMLButtonElement>();
   onClose: () => void = () => {};
   onClearGoal: () => void = () => {};
+  /**
+   * ワープの釦を押した時（配達では自分の業者の営業所へだけ。配達の草案 45 章）。true を返したらワープの間にしない。
+   * null なら押した所へ自由にワープ（サイクリング）
+   */
+  onWarpButton: (() => boolean) | null = null;
+  /** ワープの間の案内（null なら「その近くの走る道へ」） */
+  private warpHint: string | null = null;
 
   constructor(
     private seed: number,
@@ -93,7 +100,10 @@ export class MapOverlay {
     this.warpBtn = h("button", "btn", "ワープ", bar);
     this.warpBtn.type = "button";
     this.warpBtn.setAttribute("aria-pressed", "false");
-    this.warpBtn.addEventListener("click", () => this.setWarping(!this.warping));
+    this.warpBtn.addEventListener("click", () => {
+      if (!this.warping && this.onWarpButton?.()) return;
+      this.setWarping(!this.warping);
+    });
     const zin = h("button", "btn", "＋", bar);
     zin.type = "button";
     zin.setAttribute("aria-label", tr("拡大"));
@@ -157,10 +167,18 @@ export class MapOverlay {
     this.warpBtn.setAttribute("aria-pressed", String(on));
   }
 
+  /** ワープの釦の文字と、押せるか、ワープの間の案内（開くたびに遊び方に合わせる） */
+  setWarpButton(label: string, enabled: boolean, hint: string | null) {
+    const t = tr(label);
+    if (this.warpBtn.textContent !== t) this.warpBtn.textContent = t;
+    this.warpBtn.disabled = !enabled;
+    this.warpHint = hint;
+  }
+
   /** 行き先までの直線距離と、行き先があるか（ワープの間はワープの操作を出す） */
   setInfo(text: string, hasGoal: boolean, note = "") {
     if (note) text = note;
-    else if (this.warping) text = "地図を押すと、その近くの走る道へワープ";
+    else if (this.warping) text = this.warpHint ?? "地図を押すと、その近くの走る道へワープ";
     text = infoText(text);
     if (this.info.textContent !== text) this.info.textContent = text;
     this.clearBtn.disabled = !hasGoal;

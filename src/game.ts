@@ -5,7 +5,7 @@
 import { SoundSystem } from "./audio/sound.ts";
 import { MoneyToast } from "./ui/money-toast.ts";
 import { OmakaseReport } from "./ui/omakase-report.ts";
-import { omakaseNet, omakaseSeed, runOmakase } from "./shared/omakase.ts";
+import { OMAKASE_MIN_MS, type OmakaseEnd, omakaseEnd, omakaseNet, omakaseSeed, runOmakase } from "./shared/omakase.ts";
 import type { MusicState } from "./audio/music.ts";
 import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
@@ -24,7 +24,7 @@ import { CAMERA_MODES, type CameraMode, cameraPose } from "./render/camera-rig.t
 import type { Quality } from "./render/world-view.ts";
 import { PlayerModel } from "./render/player.ts";
 import { showcaseView } from "./render/cyclist/showcase.ts";
-import { DEFAULT_OUTFIT, type Outfit } from "./shared/outfit.ts";
+import { BASKET_COMPANY, DEFAULT_OUTFIT, type Outfit } from "./shared/outfit.ts";
 import { OutfitPanel } from "./ui/outfit-panel.ts";
 import { OrbitDrag, orbitView } from "./ui/orbit-drag.ts";
 import type { WorldView } from "./render/world-view.ts";
@@ -127,6 +127,20 @@ const JOURNEY_FRAME_MS = 12;
 
 /** 冒険の地図で、走った道と現在地の周りに未走行の道を描く距離 (m)【初期値】 */
 const ADVENTURE_REVEAL = 300;
+/** list のうち (x, z) にいちばん近い物 */
+function nearestOf<T extends { x: number; z: number }>(list: T[], x: number, z: number): T | null {
+  let best: T | null = null;
+  let bd = Infinity;
+  for (const p of list) {
+    const d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
+    if (d < bd) {
+      bd = d;
+      best = p;
+    }
+  }
+  return best;
+}
+
 /** 冒険のワープで、走った道・立ち寄った所からこの距離 (m) までを許す【初期値】 */
 const ADVENTURE_WARP = 200;
 /** 眺めている間の立ち寄りを見せる時間 (ms)【初期値】 */
@@ -342,6 +356,14 @@ export class Game {
   /** おまかせの間の報告と、タブを隠した時刻（配達の草案 42 章） */
   private omakaseReport = new OmakaseReport();
   private hiddenAt = 0;
+  /**
+   * 戻った時に走り始める所（配達の草案 45 章）。業者にいれば営業所、おまかせならおまかせの自分が最後にいた所。
+   * 決まるまで（住所・経済の場を読み込むまで）place() は待つ。until を過ぎたら諦めて保存した所から
+   */
+  private startAt: { kind: "depot" } | { kind: OmakaseEnd; pick: number } | null = null;
+  private startAtUntil = 0;
+  /** 画面に出せるようになったら出す知らせ（走り始めた所） */
+  private startNote = "";
   /** 所持金。経営している間は業者の資金（配達の草案 21.1 の 32） */
   get money(): number {
     const c = this.market ? ownCompany(this.market.state) : null;
@@ -756,10 +778,12 @@ export class Game {
     // 自転車と装いの設定画面。開いている間は一時停止し、自転車を横から見る
     this.orbit = new OrbitDrag(view.renderer.domElement);
     this.outfitPanel = new OutfitPanel(document.body, this.outfit);
+    this.outfitPanel.companyColor = () => this.companyColor();
     this.outfitPanel.onChange = (o) => {
       this.outfit = o;
       void this.save();
       this.player.setOutfit(o);
+      this.updateCargo();
     };
     this.outfitPanel.onClose = () => {
       this.paused = this.pausedBeforeOutfit;
@@ -774,7 +798,7 @@ export class Game {
         this.hiddenAt = Date.now();
         void this.save();
         void this.saveRecord();
-      } else if (this.loaded && this.hiddenAt) this.takeOmakase(this.hiddenAt);
+      } else if (this.loaded && this.hiddenAt) this.takeAway(this.hiddenAt, false);
     });
     addEventListener("pagehide", () => {
       void this.save();
@@ -793,7 +817,7 @@ export class Game {
     });
     // 閉じていた間のおまかせ配達（配達の草案 42 章）
     void this.ready.then((d) => {
-      if (d) this.takeOmakase(Date.parse(d.savedAt));
+      if (d) this.takeAway(Date.parse(d.savedAt), true);
     });
     // 起動画面（止めた状態で後ろに世界を出しておく）
     this.title.onChoose = (c) => this.leaveTitle(c);
@@ -1001,6 +1025,7 @@ export class Game {
   /** 起点の近くの道路に乗せる（起点の町から出る道を選ぶ） */
   private place(): boolean {
     if (!this.loaded) return false;
+    if (this.startAt && !this.resolveStartAt()) return false;
     const a = this.anchor;
     if (!this.roads.ready({ x0: a.x - 600, z0: a.z - 600, x1: a.x + 600, z1: a.z + 600 })) return false;
     // 続きから: 保存した道路がそのままあれば、その位置と向きに乗せる
@@ -1152,12 +1177,20 @@ export class Game {
       return;
     }
     const p = this.ride?.road ? this.ride.pose() : null;
+    this.setupWarpButton();
     this.mapOverlay.open(p?.x ?? this.anchor.x, p?.z ?? this.anchor.z, {
       ridden: this.ridden,
       player: () => (this.ride?.road ? this.ride.pose() : null),
       goal: () => this.ride?.goal ?? null,
       stamped: () => this.stampSet,
       onTap: (x, z) => {
+        if (this.mapOverlay.warping && this.mode === "delivery") {
+          // 配達では、押した所にいちばん近い自分の業者の営業所へ（配達の草案 45 章）
+          const d = nearestOf(this.market?.myDepots() ?? [], x, z);
+          this.mapOverlay.close();
+          if (d) this.warpToDepot(d);
+          return;
+        }
         if (this.mapOverlay.warping) {
           // 冒険では、走った道か立ち寄った所の近くへだけ（冒険の草案 2.1）
           if (this.adventure?.active && !this.canWarpTo(x, z)) {
@@ -1292,6 +1325,38 @@ export class Game {
     this.adventurePanel.showPreview([]);
     this.adventurePanel.update(this.adventureView());
     return total;
+  }
+
+  /**
+   * 地図のワープの釦を遊び方に合わせる（配達の草案 45 章）。サイクリングは押した所へ自由に。
+   * 配達は自分の業者（経営している・入っている）の営業所へだけ: 1 か所ならすぐ、2 か所以上なら地図で選ぶ。業者に無ければ押せない
+   */
+  private setupWarpButton() {
+    const o = this.mapOverlay;
+    if (this.mode !== "delivery") {
+      o.setWarpButton("ワープ", true, null);
+      o.onWarpButton = null;
+      return;
+    }
+    const list = this.market?.myDepots() ?? [];
+    o.setWarpButton("拠点へ", list.length > 0, L(`地図を押すと、近い営業所へワープ（${list.length} か所）`, `Tap the map to warp to the nearest depot (${list.length})`));
+    o.onWarpButton = () => {
+      const now = this.market?.myDepots() ?? [];
+      if (!now.length) {
+        this.mapNote = { text: L("業者に入るか開業すると、営業所へワープできる", "Join or start a company to warp to its depots"), until: performance.now() + 4000 };
+        return true;
+      }
+      if (now.length > 1) return false;
+      o.close();
+      this.warpToDepot(now[0]);
+      return true;
+    };
+  }
+
+  /** 自分の業者の営業所の前の道へ移る */
+  private warpToDepot(d: { x: number; z: number; name: string }) {
+    this.teleport(d.x, d.z);
+    this.hud.flash(L(`${d.name}の営業所へ移った`, `Moved to the ${placeName(d.name)} depot`), "ok");
   }
 
   /** 冒険のワープ: 走った道か、立ち寄った店・名所の近くか */
@@ -1562,6 +1627,7 @@ export class Game {
     // 冒険は最初に 20km を持って始める（冒険の草案 2 章）
     this.adventure = mode === "adventure" ? new AdventureLedger(Math.floor(Date.now() / 1000)) : null;
     this.pendingImports = [];
+    this.startAt = null;
     this.ridden = new RiddenLog();
     this.stamps = [];
     this.stampSet = new Set();
@@ -1578,6 +1644,7 @@ export class Game {
 
   /** 配達をはじめから: 仕事の記録（所持金・届けた件数・業者・持っている注文）を消し、起点から始める。走った記録・スタンプは残す */
   startNewWork() {
+    this.startAt = null;
     this.deliveries = [];
     this.offer = null;
     this.feed.clear(this.ride?.time ?? 0);
@@ -1860,13 +1927,13 @@ export class Game {
    * 閉じていた間のおまかせ配達（配達の草案 42 章）: from（閉じた時刻）から今までをまとめて計算し、所持金・件数・体力・自転車の傷みに入れて報告を出す。
    * 開業した後は、おまかせの自分は休むだけ（42.8 の 96）
    */
-  private takeOmakase(from: number) {
+  private takeOmakase(from: number): { kind: OmakaseEnd; pick: number } | null {
     this.hiddenAt = 0;
-    if (this.mode !== "delivery" || !this.settings.omakase || !Number.isFinite(from) || this.omakaseReport.isOpen) return;
-    if ((this.market?.state ?? this.economySaved)?.player.company) return;
+    if (this.mode !== "delivery" || !this.settings.omakase || !Number.isFinite(from) || this.omakaseReport.isOpen) return null;
+    if ((this.market?.state ?? this.economySaved)?.player.company) return null;
     const seed = omakaseSeed(this.view.world.saveKey);
     const r = runOmakase({ seed, from, to: Date.now(), gear: this.gear, energy: this.stamina.energyShare * 100 });
-    if (!r.slots) return;
+    if (!r.slots) return null;
     this.wallet += omakaseNet(r);
     this.delivered += r.delivered;
     this.onTime += r.delivered;
@@ -1880,6 +1947,86 @@ export class Game {
     this.care = wear(this.care, r.workM + r.rideM);
     this.omakaseReport.show(r, seed);
     void this.save();
+    return omakaseEnd(r, seed);
+  }
+
+  /**
+   * 戻った時（配達の草案 45 章）: おまかせの分を入れ、走り始める所を決める。業者にいれば営業所から（読み込んだ時はいつも、
+   * タブを隠して戻った時は 10 分以上の留守だけ）、おまかせで動いていたらおまかせの自分が最後にいた所から。
+   * タブから戻った時に注文を持っていれば、その場のまま
+   */
+  private takeAway(from: number, onLoad: boolean) {
+    const end = this.takeOmakase(from);
+    if (this.mode !== "delivery") return;
+    if (!onLoad && (this.deliveries.length || !(Date.now() - from >= OMAKASE_MIN_MS))) return;
+    const company = !!(this.market?.state ?? this.economySaved)?.player.company;
+    const at = company ? ({ kind: "depot" } as const) : end;
+    if (!at) return;
+    this.startAt = at;
+    this.startAtUntil = performance.now() + 15000;
+    if (onLoad || !this.ride) return;
+    // 走っている途中から: 今の所を離れて、決まった所から走り直す（記録は引き継ぐ）
+    const r = this.ride;
+    this.depart();
+    this.resume = { pos: null, odometer: r.odometer, climb: r.climb, time: r.time, generator: this.view.world.generator };
+    this.carryGoal = null;
+    this.ride = null;
+    this.smoothEye = null;
+    this.skySnap = true;
+    this.traffic.reset();
+  }
+
+  /**
+   * startAt から走り始める所を決めて anchor・resume に入れる。まだ決められない（読み込み中）なら false。
+   * 決められないまま時間が過ぎたら、保存した所から始める
+   */
+  private resolveStartAt(): boolean {
+    const at = this.startAt;
+    if (!at) return true;
+    const give = performance.now() > this.startAtUntil;
+    const set = (x: number, z: number, note: string, pos: SaveData["pos"] = null) => {
+      this.anchor = { x, z };
+      if (this.resume) this.resume.pos = pos;
+      else this.resume = { pos, odometer: 0, climb: 0, time: 0, generator: this.view.world.generator };
+      this.startNote = note;
+      this.startAt = null;
+      return true;
+    };
+    if (at.kind === "depot") {
+      if (!this.market) return give ? ((this.startAt = null), true) : false;
+      const list = this.market.myDepots();
+      const d = list[0];
+      if (!d) return (this.startAt = null), true;
+      return set(d.x, d.z, L(`${d.name}の営業所から`, `Starting from the ${placeName(d.name)} depot`));
+    }
+    const area = this.deliveryArea;
+    if (!area?.points.length) return give ? ((this.startAt = null), true) : false;
+    const pts = area.points;
+    const chome = pts[at.pick % pts.length];
+    if (at.kind === "ride") {
+      const lms = (this.view.landmarks?.list ?? []).filter((l) => this.inDeliveryArea(l.x, l.z));
+      if (!lms.length && !give && !this.view.landmarks) return false;
+      const lm = lms.length ? lms[at.pick % lms.length] : null;
+      if (lm) return set(lm.x, lm.z, L(`おまかせの続き: ${lm.name}のそばを走っていた`, `Autopilot: was riding near ${tr(lm.name)}`));
+      return set(chome.x, chome.z, L(`おまかせの続き: ${chome.name}を走っていた`, `Autopilot: was riding around ${placeName(chome.name)}`));
+    }
+    if (at.kind === "food" || at.kind === "slack") {
+      const b = this.view.world.local?.buildings;
+      const local = this.view.world.local;
+      if (b && local) {
+        const R = 700;
+        const roads = new Map(local.roadsInRect({ x0: chome.x - R, z0: chome.z - R, x1: chome.x + R, z1: chome.z + R }).map((r) => [r.id, r] as const));
+        const want = (k: string) => (at.kind === "food" ? k === "gyudon" || k === "teishoku" : k === "vending");
+        const near = restStopsNear(b, roads, chome.x, chome.z, R - 100, (x, z) => this.inDeliveryArea(x, z)).filter((r) => want(r.kind));
+        const st = near.length ? near[(at.pick >>> 3) % near.length] : null;
+        if (st) {
+          const note = at.kind === "food" ? L(`おまかせの続き: ${st.name}で食べていた`, `Autopilot: was eating at ${tr(st.name)}`) : L(`おまかせの続き: ${st.name}の前で休んでいた`, `Autopilot: was taking a break at the ${tr(st.name)}`);
+          return set(st.roadX, st.roadZ, note, { road: st.road, s: st.s, dir: 1, x: st.roadX, z: st.roadZ });
+        }
+      }
+      return set(chome.x, chome.z, L(`おまかせの続き: ${chome.name}で休んでいた`, `Autopilot: was taking a break in ${placeName(chome.name)}`));
+    }
+    return set(chome.x, chome.z, L(`おまかせの続き: ${chome.name}へ配達していた`, `Autopilot: was delivering to ${placeName(chome.name)}`));
   }
 
   /** 保存データの仕事の記録を戻す（無ければ始めの状態） */
@@ -3867,19 +4014,26 @@ export class Game {
     ride.careBrake = e.brake * rainBikeEffects(raining).brake;
   }
 
+  /** 鞄と籠の「業者の色」: 経営している業者、入っている業者、どちらも無ければ橙 */
+  private companyColor(): string {
+    const m = this.market;
+    const id = m?.own()?.id ?? m?.state.player.company ?? null;
+    return (id && m?.now.entities.find((e) => e.id === id)?.color) || "#d8642a";
+  }
+
   /**
-   * 配達鞄とリアキャリアの見た目（配達の草案 29 章）。配達だけ。鞄と箱の色は、経営している業者、入っている業者、
-   * どちらも無ければ橙
+   * 配達鞄とリアキャリアの見た目（配達の草案 29 章）。配達だけ。鞄は業者の色、籠は自転車と装いで選んだ色（既定は業者の色）。受け取った荷は籠に入る（45.4）
    */
   private updateCargo() {
-    let look: { bag: string; rack: boolean } | null = null;
+    let look: { bag: string; rack: boolean; basket: string; load: string[] } | null = null;
     if (this.mode === "delivery") {
-      const m = this.market;
-      const id = m?.own()?.id ?? m?.state.player.company ?? null;
-      const color = (id && m?.now.entities.find((e) => e.id === id)?.color) || "#d8642a";
-      look = { bag: color, rack: this.gear === "carrier" };
+      const color = this.companyColor();
+      const b = this.outfit.bike.basketColor;
+      // 受け取った荷は籠に入れる（受け取る前の注文は入れない）
+      const load = this.deliveries.filter((d) => d.phase === "dropoff").map((d) => d.order.kind);
+      look = { bag: color, rack: this.gear === "carrier", basket: b === BASKET_COMPANY ? color : b, load };
     }
-    const key = look ? `${look.bag}|${look.rack}` : "";
+    const key = look ? `${look.bag}|${look.rack}|${look.basket}|${look.load.join()}` : "";
     if (key === this.cargoKey) return;
     this.cargoKey = key;
     this.player.setCargo(look);
@@ -4664,6 +4818,10 @@ export class Game {
       this.warnLowEnergy(pose);
       this.warnCare(pose);
       this.updateCargo();
+      if (this.startNote && !this.hud.root.classList.contains("hidden") && !this.omakaseReport.isOpen) {
+        this.hud.flash(this.startNote, "ok");
+        this.startNote = "";
+      }
     }
     if (this.mapOverlay.isOpen)
       this.mapOverlay.setInfo(

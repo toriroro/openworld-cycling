@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OMAKASE_MAX_MS, SELF_HOURLY, SLOT_MS, omakaseBand, omakaseNet, omakaseRuns, omakaseTimes, runOmakase } from "../src/shared/omakase.ts";
+import { OMAKASE_MAX_MS, SELF_HOURLY, SLOT_MS, omakaseBand, omakaseEnd, omakaseNet, omakaseRuns, omakaseTimes, runOmakase } from "../src/shared/omakase.ts";
 
 const H = 3600_000;
 const T0 = Date.UTC(2026, 11, 1, 3, 0, 0); // 日本時間の昼
@@ -90,5 +90,19 @@ describe("おまかせ配達（配達の草案 42 章）", () => {
     for (let i = 1; i < runs.length; i++) expect(runs[i].from).toBeGreaterThan(runs[i - 1].from);
     const rides = omakaseRuns(r, 9, 99).filter((x) => x.kind === "r");
     for (const x of rides) expect(x.rideM).toBeGreaterThanOrEqual(2500 * ((x.to - x.from) / SLOT_MS));
+  });
+
+  it("戻った時にいる所は最後の枠で決まる（配達の草案 45 章）", () => {
+    expect(omakaseEnd(runOmakase({ seed: 1, from: T0, to: T0 + 5 * 60_000, gear: "bag", energy: 50 }), 1)).toBeNull();
+    const r = runOmakase({ seed: 5, from: T0, to: T0 + 6 * H, gear: "bag", energy: 70 });
+    const e = omakaseEnd(r, 5)!;
+    const last = r.slots[r.slots.length - 1];
+    expect(e.kind).toBe({ e: "food", s: "slack", r: "ride", w: "work" }[last]);
+    expect(Number.isInteger(e.pick) && e.pick >= 0).toBe(true);
+    expect(omakaseEnd(r, 5)).toEqual(e);
+    // 種と時刻で、4 種類とも出る
+    const kinds = new Set<string>();
+    for (let seed = 0; seed < 200; seed++) kinds.add(omakaseEnd(runOmakase({ seed, from: T0, to: T0 + 3 * H, gear: "bag", energy: 40 }), seed)!.kind);
+    expect([...kinds].sort()).toEqual(["food", "ride", "slack", "work"]);
   });
 });

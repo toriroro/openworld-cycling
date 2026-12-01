@@ -97,6 +97,10 @@ const CORE: Readonly<Record<string, string>> = {
   自分の車: "Your own vehicle",
   "開業して軽自動車・軽バンを買い、経営の「乗り物」で乗る。ペースの段が速さ（30〜60km/h）になり、受け取り・渡す円の中で止まって歩いて渡す":
     "Start a company, buy a kei car or kei van, and drive it from “Vehicles” in Business. Pace sets the speed (30–60 km/h). Stop in the circle and walk to hand over",
+  営業所へ移る: "Go to a depot",
+  "業者に入るか開業すると、地図の「拠点へ」で自分の業者の営業所へワープ。続きから始める時も営業所から":
+    "After you join or start a company, “Depot” on the map warps you to one of its depots. Continuing also starts there",
+  拠点へ: "Depot",
   "名所のそばを通る。メニューの「チェックポイント」で一覧と行き先": "Pass close to a landmark. “Checkpoints” in the menu lists them and sets a destination",
   ワープ: "Warp",
   "地図の「ワープ」を押してから地図を押す ／ チェックポイントの一覧の「ワープ」（取った所だけ）": "Tap “Warp” on the map, then tap the map / “Warp” in the checkpoint list (taken ones only)",

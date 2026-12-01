@@ -3,6 +3,8 @@
 
 import "./outfit-panel.css";
 import {
+  BASKET_COLORS,
+  BASKET_COMPANY,
   type BikeOutfit,
   BODY_NAMES,
   BODY_TYPES,
@@ -42,6 +44,7 @@ const BIKE_ROWS: Row<keyof BikeOutfit>[] = [
   { key: "tireWall", label: "タイヤの側面", choices: [{ value: "black", label: "黒" }, { value: "tan", label: "飴色" }] },
   { key: "tapeColor", label: "バーテープ", swatches: PART_COLORS },
   { key: "saddleColor", label: "サドル", swatches: PART_COLORS },
+  { key: "basketColor", label: "キャリアの籠", swatches: BASKET_COLORS },
 ];
 
 const RIDER_ROWS: Row<keyof RiderOutfit>[] = [
@@ -76,6 +79,8 @@ export class OutfitPanel {
   private outfit: Outfit;
   onChange: (o: Outfit) => void = () => {};
   onClose: () => void = () => {};
+  /** 籠の「業者の色」の見本に塗る色（業者に入っていなければ橙） */
+  companyColor: () => string = () => "#d8642a";
 
   constructor(parent: HTMLElement, outfit: Outfit) {
     this.outfit = outfit;
@@ -166,7 +171,8 @@ export class OutfitPanel {
       for (const s of r.swatches) {
         const b = el("button", "of-swatch", "", box);
         b.type = "button";
-        b.style.setProperty("--swatch", s.hex);
+        b.style.setProperty("--swatch", s.hex === BASKET_COMPANY ? this.companyColor() : s.hex);
+        if (s.hex === BASKET_COMPANY) b.classList.add("of-swatch-company");
         b.setAttribute("role", "radio");
         b.setAttribute("aria-label", tr(s.name));
         b.title = tr(s.name);

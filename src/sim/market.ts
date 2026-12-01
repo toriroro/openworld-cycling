@@ -167,6 +167,27 @@ export class Market {
     return out;
   }
 
+  /** 自分が経営している業者か、入っている業者（どちらも無ければ null） */
+  myCompany(): { id: string; name: string; color: string; depots: string[] } | null {
+    const id = this.own()?.id ?? this.state.player.company;
+    const c = id ? this.state.companies.find((x) => x.id === id && x.closed === null) : null;
+    return c ? { id: c.id, name: c.name, color: c.color, depots: c.depots } : null;
+  }
+
+  /** 自分の業者の営業所（世界座標。並びは業者の営業所の順で、はじめが本店） */
+  myDepots(): { x: number; z: number; name: string }[] {
+    const c = this.myCompany();
+    if (!c) return [];
+    const out: { x: number; z: number; name: string }[] = [];
+    for (const d of c.depots) {
+      const i = this.arena.index.get(d);
+      if (i === undefined) continue;
+      const ch = this.arena.chomes[i];
+      out.push({ x: ch.x, z: ch.z, name: d });
+    }
+    return out;
+  }
+
   /** 昨日から持ち主が変わった丁目の数 */
   changedSinceYesterday(): number {
     let n = 0;

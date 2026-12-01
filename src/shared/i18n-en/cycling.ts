@@ -71,6 +71,7 @@ export const EN_CYCLING: Readonly<Record<string, string>> = {
   飴色: "Tan",
   バーテープ: "Bar tape",
   サドル: "Saddle",
+  キャリアの籠: "Rack basket",
   体: "Body",
   ジャージの柄: "Jersey pattern",
   無地: "Plain",

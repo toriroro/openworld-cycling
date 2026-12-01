@@ -97,7 +97,7 @@ export class NpcRiderView {
         s.id = v.id;
         s.distance = 0;
         s.model.setOutfit(outfitFor(v));
-        s.model.setCargo({ bag: v.color, rack: false });
+        s.model.setCargo({ bag: v.color, rack: false, basket: v.color });
       }
       s.distance += v.speed * dt;
       s.model.group.visible = true;

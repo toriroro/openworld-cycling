@@ -98,7 +98,7 @@ export class RemoteRiderView {
         s.start = g.track.start;
         s.distance = 0;
         s.model.setOutfit(g.track.outfit);
-        s.model.setCargo(g.track.mode === "delivery" ? { bag: g.track.company?.color ?? "#e58e3c", rack: false } : null);
+        s.model.setCargo(g.track.mode === "delivery" ? { bag: g.track.company?.color ?? "#e58e3c", rack: false, basket: g.track.company?.color ?? "#e58e3c" } : null);
       }
       const p = g.pose;
       s.distance += p.v * dt;
