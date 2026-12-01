@@ -4,13 +4,16 @@
 
 import { hash, hashString } from "../shared/world/hash.ts";
 
-export type StationId = "shiokaze" | "machikado" | "yofuke";
+// 局は 3 つ（2026-12-01 のユーザーの決定。声の草案 14 章）: お便りの局・ニュースの局・チルの曲の局
+export type StationId = "shiokaze" | "news" | "chill";
 /** 天気（src/shared/world/weather.ts の WeatherKind と同じ値） */
 export type WeatherCode = "clear" | "cloudy" | "fog" | "rain" | "snow";
-export const STATION_IDS: readonly StationId[] = ["shiokaze", "machikado", "yofuke"];
+export const STATION_IDS: readonly StationId[] = ["shiokaze", "news", "chill"];
 
-/** 局の性格。音の置き方（radio-synth.ts）がこれで変わる */
-export type RadioStyle = "mellow" | "pop" | "night";
+/** 局の性格。音の置き方（radio-synth.ts）がこれで変わる。news は読み上げの後ろの静かな下地の音だけ */
+export type RadioStyle = "mellow" | "pop" | "night" | "news";
+/** 局の番組の形（話し手の声の置き方。radio-script.ts）: お便り（曲＋一言＋お便り）・ニュース（下地の音の上で読み続ける）・チル（曲だけ、たまに名乗り） */
+export type Program = "letters" | "news" | "chill";
 
 /** 曲の区切り（8 小節の組ごと）: 前奏（和音だけ）・A（＋低音・刻み・拍）・B（＋旋律）・後奏（和音だけで減る） */
 export type Section = "intro" | "a" | "b" | "outro";
@@ -22,6 +25,12 @@ export interface StationDef {
   id: StationId;
   name: { ja: string; en: string };
   style: RadioStyle;
+  program: Program;
+  /** 曲の間の長さ（秒） */
+  gap: number;
+  /** トークの入る長い曲の間の長さ（秒）と、それを置く曲（その曲の後） */
+  talkGap?: number;
+  talkAfter?: readonly number[];
   /** 速さの幅（拍/分） */
   bpm: [number, number];
   /** 調の主音（MIDI 番号。旋律の高さの基準） */
@@ -41,8 +50,13 @@ export interface StationDef {
 export const STATIONS: Record<StationId, StationDef> = {
   shiokaze: {
     id: "shiokaze",
-    name: { ja: "しおかぜ FM", en: "Shiokaze FM" },
+    name: { ja: "しおかぜ便り", en: "Shiokaze Letters" },
     style: "mellow",
+    program: "letters",
+    // 曲の間（14 秒）: 合図・一言・曲の紹介。2 曲に 1 回の長い曲の間（64 秒）: お便りのトーク（発言の間を 1 秒あけて、約 50 秒まで）・曲の紹介
+    gap: 14,
+    talkGap: 64,
+    talkAfter: [1, 3, 5, 7],
     bpm: [70, 84],
     keys: [62, 65, 67, 60],
     progs: [
@@ -70,41 +84,44 @@ export const STATIONS: Record<StationId, StationDef> = {
       ["小森ナギ", "Nagi Komori"],
     ],
   },
-  machikado: {
-    id: "machikado",
-    name: { ja: "まちかど POP", en: "Machikado Pop" },
-    style: "pop",
-    bpm: [108, 124],
-    keys: [64, 62, 65, 67],
+  news: {
+    id: "news",
+    name: { ja: "はまなす島ニュース", en: "Hamanasu Island News" },
+    style: "news",
+    program: "news",
+    // 「曲」は読み上げの後ろで鳴る静かな下地の音（約 85 秒）。題名はその間に読む中身（コーナー）。
+    // 曲の間（5 秒）に合図を鳴らし、次のコーナーの読み上げを曲の間から下地の終わりまで並べる（radio-script.ts）
+    gap: 5,
+    bpm: [64, 70],
+    keys: [60, 62, 57, 65],
     progs: [
-      [[5, "M7"], [7, "M"], [4, "m7"], [9, "m"]],
-      [[0, "M"], [7, "M"], [9, "m"], [5, "M"]],
-      [[9, "m"], [5, "M"], [0, "M"], [7, "M"]],
-      [[0, "M"], [9, "m"], [5, "M"], [7, "M"]],
+      [[0, "M7"], [5, "M7"], [9, "m7"], [5, "M7"]],
+      [[2, "m7"], [5, "M7"], [0, "M7"], [7, "sus"]],
+      [[5, "M7"], [0, "M7"], [5, "M7"], [7, "sus"]],
+      [[9, "m7"], [5, "M7"], [2, "m7"], [7, "sus"]],
     ],
-    sections: ["intro", "a", "b", "a", "b", "b", "outro"],
-    density: 0.62,
-    jingle: [0, 7, 12, 16],
+    sections: ["a", "a", "b"],
+    density: 0,
+    jingle: [0, 7, 12],
     titles: [
-      ["信号が青になったら", "When the Light Turns Green"],
-      ["駅前ダッシュ", "Station Dash"],
-      ["サイダーの泡", "Soda Bubbles"],
-      ["週末パレード", "Weekend Parade"],
-      ["角を曲がれば", "Round the Corner"],
-      ["晴れのち晴れ", "Sunny Then Sunny"],
-      ["速達ハート", "Express Heart"],
-      ["商店街スカイ", "Arcade Sky"],
+      ["島の話題", "Island news"],
+      ["天気と道", "Weather and roads"],
+      ["島の話題", "Island news"],
+      ["景況", "Business"],
+      ["島の話題", "Island news"],
+      ["天気と道", "Weather and roads"],
+      ["島の話題", "Island news"],
+      ["景況", "Business"],
     ],
-    artists: [
-      ["早瀬リコ", "Riko Hayase"],
-      ["サンデー・ベル", "Sunday Bell"],
-      ["三丁目ボーイズ", "Sanchome Boys"],
-    ],
+    artists: [["はまなす島ニュース", "Hamanasu Island News"]],
   },
-  yofuke: {
-    id: "yofuke",
-    name: { ja: "よふけ", en: "Yofuke Night" },
+  chill: {
+    id: "chill",
+    name: { ja: "まどろみ", en: "Madoromi" },
     style: "night",
+    program: "chill",
+    // 曲の間（7 秒）は合図だけ。3 回に 1 回、話し手が小声で名乗る
+    gap: 7,
     bpm: [60, 72],
     keys: [57, 60, 62, 55],
     progs: [
@@ -138,17 +155,17 @@ export const STATIONS: Record<StationId, StationDef> = {
 export const SONGS_PER_STATION = 8;
 /** 1 組の小節の数 */
 export const BARS = 8;
-/** 曲の間（合図・話し手の一言・次の曲の紹介）の長さ（秒）。声の草案 3 章 */
-export const GAP_S = 14;
-/** トークの入る長い曲の間（秒）。合図 1.6 秒＋トーク（いちばん長い物で約 42.4 秒）＋曲の紹介（約 5.4 秒）が収まる長さ。声の草案 13.1・13.9 */
-export const LONG_GAP_S = 52;
-/** 長い曲の間を置く曲（2・5・8 曲目の後） */
-export const TALK_AFTER: readonly number[] = [1, 4, 7];
 
-/** index 番目の曲の後の曲の間（秒）。局ごとに決め打ち（声の長さで延び縮みさせない。実時刻で並びを決めるため） */
-export function gapAfter(index: number): number {
+/** index 番目の曲の後が、トークの入る長い曲の間か */
+export function isTalkGap(station: StationId, index: number): boolean {
   const i = ((index % SONGS_PER_STATION) + SONGS_PER_STATION) % SONGS_PER_STATION;
-  return TALK_AFTER.includes(i) ? LONG_GAP_S : GAP_S;
+  return !!STATIONS[station].talkAfter?.includes(i);
+}
+
+/** index 番目の曲の後の曲の間（秒）。局ごとに決め打ち（声の長さで延び縮みさせない。実時刻で並びを決めるため）。声の草案 3 章・13.1・14 章 */
+export function gapAfter(station: StationId, index: number): number {
+  const st = STATIONS[station];
+  return isTalkGap(station, index) ? (st.talkGap ?? st.gap) : st.gap;
 }
 
 export interface RadioSong {
@@ -276,7 +293,7 @@ export function song(station: StationId, index: number): RadioSong {
 /** 局の 1 巡り（全部の曲と曲の間）の長さ（秒） */
 export function cycleSeconds(station: StationId): number {
   let t = 0;
-  for (let i = 0; i < SONGS_PER_STATION; i++) t += song(station, i).dur + gapAfter(i);
+  for (let i = 0; i < SONGS_PER_STATION; i++) t += song(station, i).dur + gapAfter(station, i);
   return t;
 }
 
@@ -298,12 +315,12 @@ export function radioAt(station: StationId, sec: number): RadioPosition {
   let t = sec + shift - cycle * cyc;
   for (let i = 0; i < SONGS_PER_STATION; i++) {
     const s = song(station, i);
-    if (t < s.dur + gapAfter(i)) return { song: s, t, gap: t >= s.dur, cycle };
-    t -= s.dur + gapAfter(i);
+    if (t < s.dur + gapAfter(station, i)) return { song: s, t, gap: t >= s.dur, cycle };
+    t -= s.dur + gapAfter(station, i);
   }
   // 丸めの誤差で外れた時は最後の曲の終わり
   const last = song(station, SONGS_PER_STATION - 1);
-  return { song: last, t: last.dur + gapAfter(SONGS_PER_STATION - 1) - 0.001, gap: true, cycle };
+  return { song: last, t: last.dur + gapAfter(station, SONGS_PER_STATION - 1) - 0.001, gap: true, cycle };
 }
 
 /** ラジオの時計のずれ（秒）。確認用に曲の間の手前へ飛ぶ時だけ使う（radioJumpTo） */
@@ -315,7 +332,7 @@ export function radioClock(): number {
 }
 
 /**
- * 確認用: ラジオの時計を進め、局の次の曲の間（long なら長い曲の間）の lead 秒前にする。進めた秒を返す。
+ * 確認用: ラジオの時計を進め、局の次の曲の間（long ならトークの入る長い曲の間。無い局はふつうの曲の間）の lead 秒前にする。進めた秒を返す。
  * 耳で聞いて確かめる時に使う（ラジオのアプリの J・K のキー。URL に radiojump を付けた時だけ）
  */
 export function radioJumpTo(station: StationId, long: boolean, lead = 5): number {
@@ -324,7 +341,7 @@ export function radioJumpTo(station: StationId, long: boolean, lead = 5): number
   for (let s = 0.25; s < cyc * 2; s += 0.25) {
     const p = radioAt(station, now + s);
     const left = p.song.dur - p.t;
-    if (!p.gap && left <= lead && left > lead - 0.25 && (!long || gapAfter(p.song.index) === LONG_GAP_S)) {
+    if (!p.gap && left <= lead && left > lead - 0.25 && (!long || !STATIONS[station].talkAfter || isTalkGap(station, p.song.index))) {
       clockShift += s;
       return s;
     }
@@ -353,6 +370,8 @@ export interface RadioInfo {
   snowSeason?: boolean;
   /** 車に乗っている */
   car?: boolean;
+  /** 業者の動き（直近の日の速報。種類と、画面に出す 1 行）。配達の遊び方でなければ null（ニュースの局の景況。radio-script.ts） */
+  econ?: { kind: import("../shared/news.ts").NewsKind; text: string }[] | null;
   /** 世界の時刻（時、0〜24） */
   hour: number;
   /** 今の天気（「晴れ」など） */

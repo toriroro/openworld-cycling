@@ -1,12 +1,13 @@
 // ゲーム内ラジオの音を置く係（App Store の草案 7.13）。WebAudio で合成する（外部の音素材は使わない）。
-// 局を点けると、実時刻で今流れている曲の途中（次の拍の頭）から鳴らす。曲が終わると局の合図を鳴らし、GAP_S 秒後に次の曲。
+// 局を点けると、実時刻で今流れている曲の途中（次の拍の頭）から鳴らす。曲が終わると局の合図を鳴らし、曲の間（radio.ts の gapAfter）の後に次の曲。
 // 局の性格（radio.ts の style）で音の置き方を替える:
 // - mellow（しおかぜ FM）: 柔らかい鍵盤を 1 小節に 2 回、弦をはじく低音、ブラシのような刻み、弱い拍、三角波の旋律
 // - pop（まちかど POP）: 裏の和音の刻み、8 分の低音、4 つ打ち、手拍子、8 分の刻み、角のある旋律
-// - night（よふけ）: 長く減っていく鍵盤を 1 小節に 1 回、まばらな高い鈴、伸ばす低音、ごく弱い刻み、丸い旋律
+// - night（まどろみ）: 長く減っていく鍵盤を 1 小節に 1 回、まばらな高い鈴、伸ばす低音、ごく弱い刻み、丸い旋律
+// - news（はまなす島ニュース）: 読み上げの後ろの下地。小さな鍵盤を 1 小節に 1 回と伸ばす低音だけ（旋律・刻みは無し）
 // BGM（music.ts）と同じく、裏に回っている間は音を置かない（戻ったら実時刻から置き直す）。
 
-import { BARS, type RadioSong, gapAfter, radioClock, type Section, STATIONS, type StationId, radioAt, song } from "./radio.ts";
+import { BARS, type RadioSong, type RadioStyle, gapAfter, radioClock, type Section, STATIONS, type StationId, radioAt, song } from "./radio.ts";
 import { hash } from "../shared/world/hash.ts";
 
 export type RadioLayer = "keys" | "bass" | "hat" | "kick" | "clap" | "stab" | "bell" | "lead" | "jingle" | "bed";
@@ -14,7 +15,7 @@ const RADIO_LAYERS: RadioLayer[] = ["keys", "bass", "hat", "kick", "clap", "stab
 
 type Mix = Partial<Record<RadioLayer, number>>;
 /** 局の性格と曲の区切りごとの層の大きさ */
-const MIX: Record<"mellow" | "pop" | "night", Record<Section, Mix>> = {
+const MIX: Record<RadioStyle, Record<Section, Mix>> = {
   mellow: {
     intro: { keys: 1 },
     a: { keys: 1, bass: 0.9, hat: 0.6, kick: 0.5 },
@@ -32,6 +33,12 @@ const MIX: Record<"mellow" | "pop" | "night", Record<Section, Mix>> = {
     a: { keys: 1, bell: 0.8, bass: 0.7 },
     b: { keys: 0.9, bell: 0.6, bass: 0.8, hat: 0.4, lead: 0.8 },
     outro: { keys: 1, bell: 0.5 },
+  },
+  news: {
+    intro: { keys: 1 },
+    a: { keys: 1, bass: 0.7 },
+    b: { keys: 0.9, bass: 0.8 },
+    outro: { keys: 1 },
   },
 };
 
@@ -158,7 +165,7 @@ export class RadioPlayer {
     this.events = [];
     if (pos.gap) {
       this.cur = null;
-      this.pending = { index: pos.song.index + 1, at: at + (pos.song.dur + gapAfter(pos.song.index) - pos.t) };
+      this.pending = { index: pos.song.index + 1, at: at + (pos.song.dur + gapAfter(id, pos.song.index) - pos.t) };
       this.bedAt = at + 0.5;
       return;
     }
@@ -205,7 +212,7 @@ export class RadioPlayer {
           // 曲が終わった: 合図を鳴らし、曲の間の後に次の曲
           const end = c.start + c.song.dur;
           this.jingle(end + 0.6);
-          const gap = gapAfter(c.song.index);
+          const gap = gapAfter(id, c.song.index);
           const cycle = radioAt(id, radioClock() + (end - now) - 1).cycle;
           const ended = c.song.index;
           this.events.push({ at: end, fn: () => this.onBreak(id, { index: ended, cycle, at: end, gap }) });
@@ -269,6 +276,10 @@ export class RadioPlayer {
       if ((s === 4 || s === 12) && v("clap")) this.burst("clap", t, "bandpass", 1500, 0.9, 0.09 * v("clap"), 0.11);
       if (s % 2 === 0 && v("hat")) this.burst("hat", t, "highpass", 7500, 0.7, (s % 4 === 2 ? 0.032 : 0.02) * v("hat"), 0.04);
       if (s % 2 === 0 && v("lead")) this.lead(sg, bar, s, t, "square", 0.032 * v("lead"), 2600);
+    } else if (st.style === "news") {
+      // 声の後ろで邪魔にならないよう、小さく丸く
+      if (s === 0 && v("keys")) for (const m of chord.tones) this.keys(m, t, STEP * 16, 0.014 * v("keys"), 2.6);
+      if (s === 0 && v("bass")) this.pluck("bass", chord.root, t, STEP * 15, "sine", 0.08 * v("bass"), undefined, true);
     } else {
       if (s === 0 && v("keys")) for (const m of chord.tones) this.keys(m, t, STEP * 16, 0.028 * v("keys"), 2.2);
       // 鈴は決まった手順で、まばらに（同じ曲なら同じ所）

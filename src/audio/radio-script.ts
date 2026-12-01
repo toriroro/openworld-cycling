@@ -1,39 +1,56 @@
-// ラジオの曲の間に話す台詞を、台本から選んで並べる（声の草案 3 章・13.1）。WebAudio・DOM に依存しない純粋な関数。
+// ラジオの話し手の台詞を、台本から選んで並べる（声の草案 3 章・13.1・14 章）。WebAudio・DOM に依存しない純粋な関数。
 // 声を流すのは radio-voice.ts。台本は scripts/radio-voice-build.mjs が public/radio/voice/script.json に書き出す。
-// - ふつうの曲の間: 合図 → 声 1（その時の話題）→ … → 次の曲の紹介（曲の頭の少し前に終わるように置く）
-// - 長い曲の間（radio.ts の gapAfter）: 合図 → トーク（話し手と相方）→ … → 次の曲の紹介
+// 局の番組の形（radio.ts の program）で置き方が違う:
+// - letters（しおかぜ便り）: ふつうの曲の間は 合図 → 一言 → 次の曲の紹介。2 曲に 1 回の長い曲の間は 合図 → トーク（お便りが主）→ 次の曲の紹介
+// - news（はまなす島ニュース）: 曲の間の合図の後、次の「曲」（読み上げの後ろの下地の音）が終わるまで、そのコーナーの記事を読み続ける
+// - chill（まどろみ）: 3 回に 1 回、合図の後に名乗るだけ
 // 選ぶ乱数は局・何巡り目・曲の番号から決める（同じ条件なら、ほかの人とも同じ台詞）。最近使った物は避ける。
 
+import { type News, type NewsKind, newsText } from "../shared/news.ts";
 import { hashString } from "../shared/world/hash.ts";
-import { type RadioInfo, SONGS_PER_STATION, type StationId, type WeatherCode, GAP_S } from "./radio.ts";
+import { type RadioInfo, SONGS_PER_STATION, STATIONS, type StationId, type WeatherCode, isTalkGap, song } from "./radio.ts";
 
 export type Speaker = "host" | "partner";
 export type TimeBand = "morning" | "noon" | "evening" | "night" | "late";
+/** ニュースのコーナー（radio.ts の news 局の曲の題名と同じ並び） */
+export type Corner = "town" | "weather" | "econ";
+/** ゲームの業者の動き（速報の種類をまとめた物。景況のコーナーで読む前置きを選ぶ） */
+export type EconTopic = "territory" | "rank" | "open" | "close" | "price" | "freight" | "quiet";
 
 export interface ScriptLine {
   id: string;
   station: StationId;
-  kind: "ident" | "time" | "weather_now" | "weather_change" | "goals" | "ride" | "song_intro";
+  kind: "ident" | "time" | "weather_now" | "weather_change" | "goals" | "ride" | "song_intro" | "corner" | "news" | "game_econ" | "outro";
   when?: string;
+  /** 話す人（無ければ話し手）。ニュースの局の天気と道は相方（気象の読み手） */
+  speaker?: Speaker;
+  /** その時だけ読む条件（ニュースの記事の季節の話など。トークと同じ） */
+  fit?: Fit;
   text: string;
   en: string;
+}
+/** 台詞を流す条件（時間帯・天気・季節。無い欄は問わない） */
+export interface Fit {
+  time?: TimeBand[];
+  weather?: WeatherCode[];
+  season?: ("snow" | "green")[];
 }
 export interface ScriptTalk {
   id: string;
   station: StationId;
   kind: "talk";
   when: "mail" | "town" | "song" | "delivery";
-  fit?: { time?: TimeBand[]; weather?: WeatherCode[]; season?: ("snow" | "green")[] };
+  fit?: Fit;
   parts: { speaker: Speaker; text: string; en: string }[];
 }
 export interface RadioScript {
   version: number;
-  /** 局ごとの話し手と相方の名前 */
-  names: Record<StationId, Record<Speaker, { ja: string; en: string }>>;
+  /** 局ごとの話し手と相方の名前（相方のいない局は host だけ） */
+  names: Partial<Record<StationId, Partial<Record<Speaker, { ja: string; en: string }>>>>;
   lines: (ScriptLine | ScriptTalk)[];
 }
 
-/** 曲の間に置く声 1 つ */
+/** 曲の間に置く声 1 つ。key が空の物は声が無く、字幕だけ出す（景況のコーナーで読む業者の動きの 1 行） */
 export interface VoiceCue {
   /** 声のファイルの名前（public/radio/voice/{局}/{key}.m4a） */
   key: string;
@@ -60,13 +77,60 @@ export const newMemo = (): BreakMemo => ({ band: null, next: null, allDone: fals
 /** 合図が鳴り終わって声を始める時（曲の間の始まりからの秒。合図は 0.6 秒から 3〜4 音） */
 export const VOICE_FROM_S = 2.0;
 /** 声と声の間（秒） */
-export const VOICE_SPACE_S = 0.4;
-/** トークの発言の間（秒） */
-export const PART_SPACE_S = 0.3;
+export const VOICE_SPACE_S = 0.6;
+/** トークの発言の間（秒）。掛け合いが詰まって聞こえないよう、相手の言葉の後に少し間を置く（2026-12-01 のユーザーの指定） */
+export const PART_SPACE_S = 1.0;
+/** ニュースの記事と記事の間（秒） */
+export const NEWS_SPACE_S = 1.4;
+/** ニュースの読み上げを終えてから、次の合図までの秒 */
+export const NEWS_TAIL_S = 2.5;
+/** 景況のコーナーで、業者の動きの 1 行（字幕だけ）を出しておく秒 */
+export const ECON_LINE_S = 4.5;
 /** 曲の紹介を終えてから曲の頭までの秒 */
 export const INTRO_LEAD_S = 0.6;
-/** 避ける最近の台詞の数 */
+/** 避ける最近の台詞の数（ニュースは 1 回に多く読むので多めに） */
 const RECENT = 10;
+const RECENT_NEWS = 30;
+/** ニュースの局のコーナーの並び（曲の番号ごと。radio.ts の題名と同じ） */
+export const NEWS_CORNERS: readonly Corner[] = ["town", "weather", "town", "econ", "town", "weather", "town", "econ"];
+
+/** 速報の種類 → 景況で読む前置きの種類 */
+export const ECON_TOPIC: Record<NewsKind, EconTopic> = {
+  took: "territory",
+  lost: "territory",
+  invade: "territory",
+  retreat: "territory",
+  raid: "territory",
+  rank: "rank",
+  top: "rank",
+  opened: "open",
+  depot: "open",
+  kind: "open",
+  hire: "open",
+  closed: "close",
+  depotClose: "close",
+  sold: "close",
+  buy: "close",
+  price: "price",
+  flyer: "price",
+  haul: "freight",
+  bid: "freight",
+};
+
+/** 景況で読む業者の動き: 直近の日の速報から、種類の違う物を新しい順に n 件（RadioInfo.econ） */
+export function latestEcon(news: readonly News[], n = 2): { kind: NewsKind; text: string }[] {
+  if (!news.length) return [];
+  const day = Math.max(...news.map((x) => x.day));
+  const out: { kind: NewsKind; text: string }[] = [];
+  const seen = new Set<EconTopic>();
+  for (let i = news.length - 1; i >= 0 && out.length < n; i--) {
+    const x = news[i];
+    if (x.day !== day || seen.has(ECON_TOPIC[x.kind])) continue;
+    seen.add(ECON_TOPIC[x.kind]);
+    out.push({ kind: x.kind, text: newsText(x.text) });
+  }
+  return out;
+}
 
 export function timeBand(hour: number): TimeBand {
   const h = ((Math.floor(hour) % 24) + 24) % 24;
@@ -105,21 +169,54 @@ export interface PlanInput {
 
 /** 曲の間に話す声を選んで並べる。memo は書き換えずに次の物を返す */
 export function planBreak(p: PlanInput): { cues: VoiceCue[]; memo: BreakMemo } {
-  const { script, station, info } = p;
+  const prog = STATIONS[p.station].program;
+  const r = prog === "news" ? planNews(p) : prog === "chill" ? planChill(p) : planLetters(p);
+  const band = timeBand(p.info.hour);
+  const allDone = !!p.info.goals && p.info.goals.all > 0 && p.info.goals.done >= p.info.goals.all;
+  return {
+    cues: r.cues,
+    memo: {
+      band,
+      next: p.info.nextKind ?? null,
+      allDone,
+      count: p.memo.count + 1,
+      recent: [...r.used.reverse(), ...p.memo.recent].slice(0, prog === "news" ? RECENT_NEWS : RECENT),
+    },
+  };
+}
+
+/** 台本から局の台詞を引く道具（planBreak の中で使う） */
+function tools(p: PlanInput) {
+  const { script, station } = p;
   const seed = `${station}:${p.cycle}:${p.index}`;
-  const recent = p.memo.recent;
   const mine = script.lines.filter((l) => l.station === station);
   const lines = mine.filter((l): l is ScriptLine => l.kind !== "talk");
-  const pick = (kind: ScriptLine["kind"], when?: string) =>
+  const used: string[] = [];
+  const ok = (l: ScriptLine) => !l.fit || fits(l.fit, p.info);
+  const pick = (kind: ScriptLine["kind"], when?: string, salt = "") =>
     choose(
-      lines.filter((l) => l.kind === kind && (when === undefined || l.when === when)),
-      `${seed}:${kind}:${when ?? ""}`,
-      recent,
+      lines.filter((l) => l.kind === kind && (when === undefined || l.when === when) && ok(l)),
+      `${seed}:${kind}:${when ?? ""}${salt}`,
+      [...used, ...p.memo.recent],
     );
   const len = (key: string, text: string) => p.dur(key) ?? estimateDur(text);
+  const cue = (l: ScriptLine, at: number): VoiceCue => ({ key: `${station}/${l.id}`, at, dur: len(l.id, l.text), speaker: l.speaker ?? "host", text: { ja: l.text, en: l.en } });
+  return { seed, mine, used, pick, len, cue };
+}
+
+/** 条件が今に合うか */
+function fits(f: Fit, info: RadioInfo): boolean {
+  const season = info.snowSeason ? "snow" : "green";
+  return (!f.time || f.time.includes(timeBand(info.hour))) && (!f.weather || (!!info.kind && f.weather.includes(info.kind))) && (!f.season || f.season.includes(season));
+}
+
+/** お便りの局（声の草案 3 章・13 章） */
+function planLetters(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
+  const { station, info } = p;
+  const { seed, mine, used, pick, len, cue } = tools(p);
+  const recent = p.memo.recent;
   const band = timeBand(info.hour);
   const allDone = !!info.goals && info.goals.all > 0 && info.goals.done >= info.goals.all;
-  const used: string[] = [];
 
   // 次の曲の紹介（曲の頭の少し前に終わるように置く）
   const next = (p.index + 1) % SONGS_PER_STATION;
@@ -129,14 +226,11 @@ export function planBreak(p: PlanInput): { cues: VoiceCue[]; memo: BreakMemo } {
   const cues: VoiceCue[] = [];
   let t = VOICE_FROM_S;
 
-  if (p.gap > GAP_S) {
+  if (isTalkGap(station, p.index)) {
     // 長い曲の間: トーク。条件（fit）が今に合う物か、条件の無い物から選ぶ。入りきらない物は外す
-    const season = info.snowSeason ? "snow" : "green";
     const talks = mine.filter((l): l is ScriptTalk => l.kind === "talk");
-    const fits = (k: ScriptTalk) =>
-      (!k.fit?.time || k.fit.time.includes(band)) && (!k.fit?.weather || (!!info.kind && k.fit.weather.includes(info.kind))) && (!k.fit?.season || k.fit.season.includes(season));
     const talkLen = (k: ScriptTalk) => k.parts.reduce((a, q, i) => a + len(`${k.id}.${i + 1}`, q.text) + (i ? PART_SPACE_S : 0), 0);
-    const ok = talks.filter((k) => fits(k) && VOICE_FROM_S + talkLen(k) + VOICE_SPACE_S <= introAt);
+    const ok = talks.filter((k) => (!k.fit || fits(k.fit, info)) && VOICE_FROM_S + talkLen(k) + VOICE_SPACE_S <= introAt);
     // 条件の付いた物（今だけ合う話）を先に
     const fitted = ok.filter((k) => k.fit && !recent.includes(k.id));
     const talk = choose(fitted.length ? fitted : ok, `${seed}:talk`, recent);
@@ -168,27 +262,81 @@ export function planBreak(p: PlanInput): { cues: VoiceCue[]; memo: BreakMemo } {
       for (let k = 0; k < opts.length && !line; k++) line = opts[(turn + k) % opts.length]();
     }
     if (line) {
-      const d = len(line.id, line.text);
+      const c = cue(line, t);
       // 曲の紹介と重なるなら声 1 を落とす
-      if (!intro || t + d + VOICE_SPACE_S <= introAt) {
-        cues.push({ key: `${station}/${line.id}`, at: t, dur: d, speaker: "host", text: { ja: line.text, en: line.en } });
+      if (!intro || t + c.dur + VOICE_SPACE_S <= introAt) {
+        cues.push(c);
         used.push(line.id);
-        t += d + VOICE_SPACE_S;
+        t += c.dur + VOICE_SPACE_S;
       }
     }
   }
   if (intro && introAt >= t - VOICE_SPACE_S + PART_SPACE_S) {
-    cues.push({ key: `${station}/${intro.id}`, at: introAt, dur: introDur, speaker: "host", text: { ja: intro.text, en: intro.en } });
+    cues.push(cue(intro, introAt));
     used.push(intro.id);
   }
-  return {
-    cues,
-    memo: {
-      band,
-      next: info.nextKind ?? null,
-      allDone,
-      count: p.memo.count + 1,
-      recent: [...used.reverse(), ...recent].slice(0, RECENT),
-    },
+  return { cues, used };
+}
+
+/** チルの曲の局: 3 回に 1 回、名乗るだけ */
+function planChill(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
+  const { used, pick, cue } = tools(p);
+  if (p.memo.count % 3 !== 0) return { cues: [], used };
+  const line = pick("ident");
+  if (!line) return { cues: [], used };
+  const c = cue(line, VOICE_FROM_S);
+  if (c.at + c.dur > p.gap) return { cues: [], used };
+  used.push(line.id);
+  return { cues: [c], used };
+}
+
+/** ニュースの局: 次のコーナーの記事を、下地の音が終わるまで読み続ける */
+function planNews(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
+  const { station, info } = p;
+  const { used, pick, cue } = tools(p);
+  const next = (p.index + 1) % SONGS_PER_STATION;
+  const corner = NEWS_CORNERS[next];
+  // 読み終える時（曲の間の始まりからの秒）: 曲の間＋次の下地の長さから、終わりの余白を引いた所
+  const end = p.gap + song(station, next).dur - NEWS_TAIL_S;
+  const cues: VoiceCue[] = [];
+  let t = VOICE_FROM_S;
+  /** 入るなら置いて進める */
+  const put = (l: ScriptLine | null): boolean => {
+    if (!l) return false;
+    const c = cue(l, t);
+    if (t + c.dur > end) return false;
+    cues.push(c);
+    used.push(l.id);
+    t += c.dur + NEWS_SPACE_S;
+    return true;
   };
+  /** 声の無い 1 行（業者の動き。字幕だけ） */
+  const caption = (text: string): boolean => {
+    if (t + ECON_LINE_S > end) return false;
+    cues.push({ key: "", at: t, dur: ECON_LINE_S, speaker: "host", text: { ja: text, en: text } });
+    t += ECON_LINE_S + NEWS_SPACE_S * 0.5;
+    return true;
+  };
+  // 1 巡りの初めのコーナーは局の名乗りから
+  if (next === 0) put(pick("ident"));
+  put(pick("corner", corner));
+  if (corner === "weather") {
+    // 天気と道（相方）: 今の天気 → この先の天気（変わる時）→ 道の一言
+    if (info.kind) put(pick("weather_now", info.kind));
+    if (info.nextKind) put(pick("weather_change", info.nextKind));
+    put(pick("ride", info.car ? "car" : "bike"));
+    put(pick("ride", "any"));
+  } else if (corner === "econ") {
+    // 景況: ゲームの業者の動き（配達の遊び方の時だけ。前置きを読み、中身の 1 行は字幕に出す）→ 島の景況の記事
+    if (info.econ) {
+      const items = info.econ.slice(0, 2);
+      if (!items.length) put(pick("game_econ", "quiet"));
+      for (const [i, n] of items.entries()) if (put(pick("game_econ", ECON_TOPIC[n.kind] ?? "quiet", `:${i}`))) caption(n.text);
+    }
+    for (let k = 0; k < 6; k++) if (!put(pick("news", "econ", `:${k}`))) break;
+  }
+  // 残りの時間は島の話題（入らなくなるまで）
+  for (let k = 0; k < 12; k++) if (!put(pick("news", "town", `:${k}`))) break;
+  put(pick("outro", corner));
+  return { cues, used };
 }

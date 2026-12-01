@@ -13,7 +13,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const result = { errors: [], steps: [], shots: [] };
 const VIEWS = { landscape: { width: 874, height: 342 }, portrait: { width: 402, height: 680 } };
-const IDS = ["shiokaze", "machikado", "yofuke"];
+const IDS = ["shiokaze", "news", "chill"];
 
 const open = async (query, view = "landscape") => {
   const page = await (await browser.newContext({ viewport: VIEWS[view], hasTouch: true })).newPage();
@@ -149,7 +149,7 @@ const drive = async (page) => {
   await page.waitForTimeout(400);
   await shot(page, "portrait-1-home");
   await page.locator(".phone-app-tile.app-radio").click();
-  await page.locator(".radio-pick.pick-machikado").click();
+  await page.locator(".radio-pick.pick-news").click();
   await page.waitForTimeout(1500);
   await shot(page, "portrait-2-radio");
   await drive(page);

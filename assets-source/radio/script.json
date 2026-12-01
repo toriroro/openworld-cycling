@@ -5,25 +5,25 @@
       "id": "shiokaze.ident.1",
       "station": "shiokaze",
       "kind": "ident",
-      "text": "お聞きの局は、しおかぜ FM。浜田さざなみです。",
-      "kana": "おききのきょくは、しおかぜエフエム。はまださざなみです。",
-      "en": "You're listening to Shiokaze FM. I'm Sazanami Hamada."
+      "text": "お聞きの局は、しおかぜ便り。浜田さざなみです。",
+      "kana": "おききのきょくは、しおかぜだより。はまださざなみです。",
+      "en": "You're listening to Shiokaze Letters. I'm Sazanami Hamada."
     },
     {
       "id": "shiokaze.ident.2",
       "station": "shiokaze",
       "kind": "ident",
-      "text": "浜田さざなみがお届けしています、しおかぜ FMです。",
-      "kana": "はまださざなみがおとどけしています、しおかぜエフエムです。",
-      "en": "This is Shiokaze FM, with Sazanami Hamada."
+      "text": "浜田さざなみがお届けしています、しおかぜ便りです。",
+      "kana": "はまださざなみがおとどけしています、しおかぜだよりです。",
+      "en": "This is Shiokaze Letters, with Sazanami Hamada."
     },
     {
       "id": "shiokaze.ident.3",
       "station": "shiokaze",
       "kind": "ident",
-      "text": "しおかぜ FMから、浜田さざなみがお相手をしています。",
-      "kana": "しおかぜエフエムから、はまださざなみがおあいてをしています。",
-      "en": "Sazanami Hamada here, keeping you company on Shiokaze FM."
+      "text": "しおかぜ便りから、浜田さざなみがお相手をしています。",
+      "kana": "しおかぜだよりから、はまださざなみがおあいてをしています。",
+      "en": "Sazanami Hamada here, keeping you company on Shiokaze Letters."
     },
     {
       "id": "shiokaze.time.morning.1",

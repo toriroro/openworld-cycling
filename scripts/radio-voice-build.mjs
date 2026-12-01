@@ -12,7 +12,7 @@
 
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { shape } from "./radio-voice-shape.mjs";
 
@@ -54,12 +54,18 @@ for (const e of new Set(Object.values(voices).map(engineOf))) {
   }
 }
 
-// 作る物の一覧: [出す名前, 局, 話す人（host / partner）, kana, 文字]
+// 局は voices.json に話し手のいる物だけ（台本に残っている前の局の行は飛ばす。声の草案 14 章）
+const stations = new Set(Object.keys(voices).map((k) => k.split(".")[0]));
+const lines = script.lines.filter((l) => stations.has(l.station));
+const dropped = script.lines.length - lines.length;
+if (dropped) console.warn(`話し手のいない局の行を ${dropped} 本飛ばした（${[...new Set(script.lines.filter((l) => !stations.has(l.station)).map((l) => l.station))].join("・")}）`);
+
+// 作る物の一覧: [出す名前, 局, 話す人（host / partner。短い台詞は speaker が無ければ話し手）, kana, 文字]
 const jobs = [];
-for (const l of script.lines) {
+for (const l of lines) {
   if (only && l.station !== only) continue;
   if (l.kind === "talk") l.parts.forEach((p, i) => jobs.push({ key: `${l.id}.${i + 1}`, station: l.station, who: p.speaker, kana: p.kana, text: p.text }));
-  else jobs.push({ key: l.id, station: l.station, who: "host", kana: l.kana, text: l.text });
+  else jobs.push({ key: l.id, station: l.station, who: l.speaker ?? "host", kana: l.kana, text: l.text });
 }
 
 /** エンジンに渡す文（VOICEVOX は読み、AivisSpeech は読み違いを直した漢字の文） */
@@ -73,6 +79,8 @@ async function synth(job, v, wavPath) {
   const text = input(job, v);
   const q = await (await fetch(`${E}/audio_query?speaker=${v.speaker}&text=${encodeURIComponent(text)}`, { method: "POST" })).json();
   Object.assign(q, { speedScale: v.speed, prePhonemeLength: 0.05, postPhonemeLength: 0.05, outputSamplingRate: 48000 });
+  // AivisSpeech の intonationScale はスタイルの感情の強さ（1 が既定。小さいほど落ち着く）
+  if (engineOf(v) === "aivis" && v.emotion !== undefined) q.intonationScale = v.emotion;
   if (engineOf(v) === "voicevox") {
     Object.assign(q, { pitchScale: v.pitch, intonationScale: v.intonation });
     // 抑揚を足す（声の草案 13.11 の C）
@@ -98,7 +106,7 @@ const t0 = Date.now();
 for (const job of jobs) {
   const v = voices[`${job.station}.${job.who}`];
   const wavSig = createHash("sha1")
-    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed]))
+    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : [])]))
     .digest("hex")
     .slice(0, 12);
   const sig = createHash("sha1").update(JSON.stringify([wavSig, FILTER])).digest("hex").slice(0, 12);
@@ -123,7 +131,13 @@ for (const job of jobs) {
 
 // 台本に無くなった物は目録から外す（--only の時は他の局を残す）
 const keys = new Set(jobs.map((j) => j.key));
-for (const k of Object.keys(items)) if (!keys.has(k) && (!only || k.startsWith(`${only}.`))) delete items[k];
+for (const k of Object.keys(items)) {
+  if (keys.has(k) || (only && !k.startsWith(`${only}.`))) continue;
+  delete items[k];
+  // 配信する所からも消す（--only でない時は、局ごと無くなった物も）
+  rmSync(`${OUT}/${k.split(".")[0]}/${k}.m4a`, { force: true });
+}
+if (!only) for (const d of readdirSync(OUT, { withFileTypes: true })) if (d.isDirectory() && !stations.has(d.name)) rmSync(`${OUT}/${d.name}`, { recursive: true, force: true });
 
 const credits = [...new Set(Object.values(voices).map((v) => v.credit))];
 const manifest = { version: (old.version ?? 0) + (made ? 1 : 0), credits, items: Object.fromEntries(Object.entries(items).sort(([a], [b]) => a.localeCompare(b))) };
@@ -135,10 +149,10 @@ for (const [k, v] of Object.entries(voices)) {
   const [st, who] = k.split(".");
   (names[st] ??= {})[who] = { ja: v.name, en: v.nameEn };
 }
-const slim = script.lines.map((l) =>
+const slim = lines.map((l) =>
   l.kind === "talk"
     ? { id: l.id, station: l.station, kind: l.kind, when: l.when, ...(l.fit ? { fit: l.fit } : {}), parts: l.parts.map((p) => ({ speaker: p.speaker, text: p.text, en: p.en })) }
-    : { id: l.id, station: l.station, kind: l.kind, ...(l.when !== undefined ? { when: l.when } : {}), text: l.text, en: l.en },
+    : { id: l.id, station: l.station, kind: l.kind, ...(l.when !== undefined ? { when: l.when } : {}), ...(l.speaker ? { speaker: l.speaker } : {}), ...(l.fit ? { fit: l.fit } : {}), text: l.text, en: l.en },
 );
 writeFileSync(`${OUT}/script.json`, JSON.stringify({ version: manifest.version, names, lines: slim }) + "\n");
 console.log(`作った ${made} 本・そのまま ${kept} 本（${Math.round((Date.now() - t0) / 1000)} 秒）。目録の版 ${manifest.version}`);

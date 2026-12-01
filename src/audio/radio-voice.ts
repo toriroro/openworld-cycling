@@ -115,6 +115,8 @@ export class RadioVoice {
     this.memo.set(station, r.memo);
     if (this.enabled) {
       for (const c of r.cues) {
+        // 字幕だけの行（声が無い）
+        if (!c.key) continue;
         const buf = this.buffers.get(c.key);
         const at = b.at + c.at;
         if (!buf || at < this.ctx.currentTime) {

@@ -96,10 +96,10 @@ async function runCase(name, station, index, wait, { voice = true, app = false }
 
 if (!process.env.ONLY_APP) {
   await runCase("long-shiokaze", "shiokaze", 1, 60);
-  await runCase("normal-machikado", "machikado", 2, 22);
-  await runCase("off-yofuke", "yofuke", 0, 22, { voice: false });
+  await runCase("normal-shiokaze", "shiokaze", 2, 22);
+  await runCase("off-chill", "chill", 0, 14, { voice: false });
 }
-await runCase("app-car-machikado", "machikado", 3, 14, { app: true });
+await runCase("app-car-shiokaze", "shiokaze", 2, 22, { app: true });
 console.log(`頁の誤り ${result.errors.length}`);
 for (const e of result.errors.slice(0, 5)) console.log("  " + e);
 writeFileSync(`${out}/voice-result.json`, JSON.stringify(result, null, 1));

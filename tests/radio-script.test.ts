@@ -1,72 +1,108 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { GAP_S, LONG_GAP_S, STATION_IDS, gapAfter, radioAt, cycleSeconds } from "../src/audio/radio.ts";
-import { type BreakMemo, type RadioScript, INTRO_LEAD_S, VOICE_FROM_S, newMemo, planBreak, timeBand } from "../src/audio/radio-script.ts";
+import { STATIONS, gapAfter, isTalkGap, radioAt, cycleSeconds, song } from "../src/audio/radio.ts";
+import {
+  type BreakMemo,
+  type RadioScript,
+  type ScriptLine,
+  ECON_LINE_S,
+  INTRO_LEAD_S,
+  NEWS_CORNERS,
+  NEWS_TAIL_S,
+  PART_SPACE_S,
+  VOICE_FROM_S,
+  latestEcon,
+  newMemo,
+  planBreak,
+  timeBand,
+} from "../src/audio/radio-script.ts";
 
 const script = JSON.parse(readFileSync("public/radio/voice/script.json", "utf8")) as RadioScript;
 const manifest = JSON.parse(readFileSync("public/radio/voice/manifest.json", "utf8")) as { items: Record<string, { dur: number }> };
 const dur = (k: string) => manifest.items[k]?.dur;
 const info = { hour: 15.5, weather: "晴れ", next: null, goals: { done: 1, all: 3 }, kind: "clear" as const, nextKind: null, snowSeason: false, car: false };
+const station = "shiokaze" as const;
+const { gap: GAP, talkGap: TALK_GAP } = STATIONS.shiokaze as { gap: number; talkGap: number };
 
-describe("ラジオの台詞の並べ方（声の草案 3 章・13.1）", () => {
-  it("2・5・8 曲目の後だけ長い曲の間。1 巡りの長さは決まっていて、実時刻から何巡り目かが出る", () => {
-    expect([0, 1, 2, 3, 4, 5, 6, 7].map(gapAfter)).toEqual([GAP_S, LONG_GAP_S, GAP_S, GAP_S, LONG_GAP_S, GAP_S, GAP_S, LONG_GAP_S]);
+/** 試しの台本（ニュースとチルの局。声の長さは字数から見込む） */
+function fake(): RadioScript {
+  const lines: ScriptLine[] = [];
+  const add = (st: "news" | "chill", kind: ScriptLine["kind"], when: string | undefined, n: number, text: string, speaker?: "partner") => {
+    for (let i = 1; i <= n; i++) lines.push({ id: `${st}.${kind}${when ? `.${when}` : ""}.${i}`, station: st, kind, ...(when ? { when } : {}), ...(speaker ? { speaker } : {}), text: `${text}${i}`, en: `${text}${i}` });
+  };
+  add("news", "ident", undefined, 3, "はまなす島ニュースです。");
+  for (const c of ["town", "weather", "econ"]) {
+    add("news", "corner", c, 3, `${c} のコーナーです。`);
+    add("news", "outro", c, 2, `以上、${c} でした。`);
+  }
+  add("news", "news", "town", 36, "港の朝市に、今朝は早い時間から人が集まりました。ことしは魚の値が落ち着いています。");
+  add("news", "news", "econ", 16, "商店街の売れ行きは、先週より少し増えたということです。");
+  for (const w of ["clear", "cloudy", "fog", "rain", "snow"]) {
+    add("news", "weather_now", w, 3, `いまの天気は ${w} です。`, "partner");
+    add("news", "weather_change", w, 2, `このあと ${w} になりそうです。`, "partner");
+  }
+  for (const r of ["bike", "car", "any"]) add("news", "ride", r, 2, `道の様子です ${r}。`, "partner");
+  for (const e of ["territory", "rank", "open", "close", "price", "freight", "quiet"]) add("news", "game_econ", e, 2, `配達の業者の動きです ${e}。`);
+  add("chill", "ident", undefined, 8, "まどろみ。");
+  return { version: 1, names: {}, lines };
+}
+
+describe("ラジオの台詞の並べ方（声の草案 3 章・13.1・14 章）", () => {
+  it("お便りの局は 2 曲に 1 回トークの長い曲の間。ほかの局はトークの曲の間を持たない。1 巡りの長さは決まっている", () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map((i) => gapAfter("shiokaze", i))).toEqual([GAP, TALK_GAP, GAP, TALK_GAP, GAP, TALK_GAP, GAP, TALK_GAP]);
+    for (const id of ["news", "chill"] as const) for (let i = 0; i < 8; i++) expect(isTalkGap(id, i)).toBe(false);
     const cyc = cycleSeconds("shiokaze");
     const a = radioAt("shiokaze", 1_800_000_000);
     expect(radioAt("shiokaze", 1_800_000_000 + cyc).cycle).toBe(a.cycle + 1);
   });
 
-  it("ふつうの曲の間: 声 1 と曲の紹介。紹介は曲の頭の 0.6 秒前に終わり、声は重ならず合図の後から", () => {
-    for (const station of STATION_IDS) {
-      let memo: BreakMemo = newMemo();
-      for (let i = 0; i < 8; i++) {
-        if (gapAfter(i) !== GAP_S) continue;
-        const r = planBreak({ script, station, index: i, cycle: 5, gap: GAP_S, info, memo, dur });
-        memo = r.memo;
-        expect(r.cues.length).toBeGreaterThanOrEqual(1);
-        const last = r.cues.at(-1)!;
-        expect(last.key).toBe(`${station}/${station}.song_intro.${(i + 1) % 8}.1`);
-        expect(last.at + last.dur).toBeCloseTo(GAP_S - INTRO_LEAD_S, 5);
-        expect(r.cues[0].at).toBeGreaterThanOrEqual(VOICE_FROM_S);
-        for (let k = 1; k < r.cues.length; k++) expect(r.cues[k].at).toBeGreaterThanOrEqual(r.cues[k - 1].at + r.cues[k - 1].dur);
-        // 声のファイルが目録にある
-        for (const c of r.cues) expect(dur(c.key.split("/")[1])).toBeGreaterThan(0);
-      }
+  it("お便りの局のふつうの曲の間: 声 1 と曲の紹介。紹介は曲の頭の 0.6 秒前に終わり、声は重ならず合図の後から", () => {
+    let memo: BreakMemo = newMemo();
+    for (let i = 0; i < 8; i++) {
+      if (isTalkGap(station, i)) continue;
+      const r = planBreak({ script, station, index: i, cycle: 5, gap: GAP, info, memo, dur });
+      memo = r.memo;
+      expect(r.cues.length).toBeGreaterThanOrEqual(1);
+      const last = r.cues.at(-1)!;
+      expect(last.key).toBe(`${station}/${station}.song_intro.${(i + 1) % 8}.1`);
+      expect(last.at + last.dur).toBeCloseTo(GAP - INTRO_LEAD_S, 5);
+      expect(r.cues[0].at).toBeGreaterThanOrEqual(VOICE_FROM_S);
+      for (let k = 1; k < r.cues.length; k++) expect(r.cues[k].at).toBeGreaterThanOrEqual(r.cues[k - 1].at + r.cues[k - 1].dur);
+      // 声のファイルが目録にある
+      for (const c of r.cues) expect(dur(c.key.split("/")[1])).toBeGreaterThan(0);
     }
   });
 
-  it("長い曲の間: トーク 1 本（話し手と相方）と曲の紹介が収まる。条件の合わない話は選ばない", () => {
-    for (const station of STATION_IDS) {
-      const seen = new Set<string>();
-      let memo = newMemo();
-      for (let cycle = 0; cycle < 12; cycle++) {
-        for (const i of [1, 4, 7]) {
-          const r = planBreak({ script, station, index: i, cycle, gap: LONG_GAP_S, info, memo, dur });
-          memo = r.memo;
-          const talk = r.cues.filter((c) => c.key.includes(".talk."));
-          expect(talk.length).toBeGreaterThanOrEqual(3);
-          expect(new Set(talk.map((c) => c.speaker))).toEqual(new Set(["host", "partner"]));
-          const id = talk[0].key.split("/")[1].replace(/\.\d+$/, "");
-          seen.add(id);
-          const t = script.lines.find((l) => l.id === id)!;
-          // 夏の昼・晴れなので、雪の季節・夜だけの話は出ない
-          if (t.kind === "talk") {
-            expect(t.fit?.season?.includes("snow") ?? false).toBe(false);
-            expect(t.fit?.time?.includes("night") ?? false).toBe(false);
-          }
-          const last = r.cues.at(-1)!;
-          expect(last.key).toContain(".song_intro.");
-          expect(last.at + last.dur).toBeLessThanOrEqual(LONG_GAP_S - INTRO_LEAD_S + 1e-6);
-          for (let k = 1; k < r.cues.length; k++) expect(r.cues[k].at).toBeGreaterThanOrEqual(r.cues[k - 1].at + r.cues[k - 1].dur);
+  it("お便りの局の長い曲の間: トーク 1 本（発言の間を 1 秒あける）と曲の紹介が収まる。条件の合わない話は選ばない", () => {
+    const seen = new Set<string>();
+    let memo = newMemo();
+    for (let cycle = 0; cycle < 12; cycle++) {
+      for (const i of [1, 3, 5, 7]) {
+        const r = planBreak({ script, station, index: i, cycle, gap: TALK_GAP, info, memo, dur });
+        memo = r.memo;
+        const talk = r.cues.filter((c) => c.key.includes(".talk."));
+        expect(talk.length).toBeGreaterThanOrEqual(3);
+        expect(new Set(talk.map((c) => c.speaker))).toEqual(new Set(["host", "partner"]));
+        for (let k = 1; k < talk.length; k++) expect(talk[k].at - (talk[k - 1].at + talk[k - 1].dur)).toBeCloseTo(PART_SPACE_S, 5);
+        const id = talk[0].key.split("/")[1].replace(/\.\d+$/, "");
+        seen.add(id);
+        const t = script.lines.find((l) => l.id === id)!;
+        // 夏の昼・晴れなので、雪の季節・夜だけの話は出ない
+        if (t.kind === "talk") {
+          expect(t.fit?.season?.includes("snow") ?? false).toBe(false);
+          expect(t.fit?.time?.includes("night") ?? false).toBe(false);
         }
+        const last = r.cues.at(-1)!;
+        expect(last.key).toContain(".song_intro.");
+        expect(last.at + last.dur).toBeLessThanOrEqual(TALK_GAP - INTRO_LEAD_S + 1e-6);
       }
-      // 最近 10 本を避けるので、続けて聞くと色々な話が出る
-      expect(seen.size).toBeGreaterThanOrEqual(6);
     }
+    // 最近 10 本を避けるので、続けて聞くと色々な話が出る
+    expect(seen.size).toBeGreaterThanOrEqual(6);
   });
 
   it("話題の順: 天気が変わる → 目当てが全部済んだ → 時間帯が変わった → 3 回に 1 回は名乗り", () => {
-    const base = { script, station: "machikado" as const, index: 2, cycle: 3, gap: GAP_S, dur };
+    const base = { script, station, index: 2, cycle: 3, gap: GAP, dur };
     const memo: BreakMemo = { ...newMemo(), band: "noon", count: 1 };
     const first = (r: ReturnType<typeof planBreak>) => r.cues[0].key.split("/")[1];
     expect(first(planBreak({ ...base, info: { ...info, nextKind: "rain" }, memo }))).toMatch(/weather_change\.rain/);
@@ -79,6 +115,80 @@ describe("ラジオの台詞の並べ方（声の草案 3 章・13.1）", () => 
     const a = planBreak({ ...base, info, memo });
     const b = planBreak({ ...base, info, memo });
     expect(a.cues.map((c) => c.key)).toEqual(b.cues.map((c) => c.key));
+  });
+
+  it("ニュースの局: コーナーの見出しから、下地の音が終わる手前まで読み続ける。声は重ならない", () => {
+    const sc = fake();
+    const gap = STATIONS.news.gap;
+    const fdur = () => undefined;
+    let memo = newMemo();
+    for (let i = 0; i < 8; i++) {
+      const next = (i + 1) % 8;
+      const r = planBreak({ script: sc, station: "news", index: i, cycle: 2, gap, info: { ...info, nextKind: "rain", econ: [{ kind: "took", text: "A社が駅前を取った" }] }, memo, dur: fdur });
+      memo = r.memo;
+      const keys = r.cues.map((c) => c.key);
+      const corner = NEWS_CORNERS[next];
+      // 1 巡りの初めは名乗りから
+      expect(keys[0]).toMatch(next === 0 ? /news\.ident/ : new RegExp(`news\\.corner\\.${corner}`));
+      const end = gap + song("news", next).dur - NEWS_TAIL_S;
+      const last = r.cues.at(-1)!;
+      expect(last.at + last.dur).toBeLessThanOrEqual(end + 1e-6);
+      // 下地の終わりの近くまで埋まる（記事 1 本ぶん以上の空きを残さない）
+      expect(end - (last.at + last.dur)).toBeLessThan(20);
+      for (let k = 1; k < r.cues.length; k++) expect(r.cues[k].at).toBeGreaterThanOrEqual(r.cues[k - 1].at + r.cues[k - 1].dur);
+      // 1 回の中で同じ記事を読まない
+      const voiced = keys.filter(Boolean);
+      expect(new Set(voiced).size).toBe(voiced.length);
+      if (corner === "weather") {
+        // 天気と道は相方が読む。この先の天気が変わる時はそれも
+        expect(keys.some((k) => /weather_now\.clear/.test(k))).toBe(true);
+        expect(keys.some((k) => /weather_change\.rain/.test(k))).toBe(true);
+        expect(r.cues.filter((c) => /weather_|ride/.test(c.key)).every((c) => c.speaker === "partner")).toBe(true);
+      }
+      if (corner === "econ") {
+        // 業者の動き: 前置きを読み、中身は字幕だけの 1 行で出す
+        const k = keys.findIndex((x) => /game_econ\.territory/.test(x));
+        expect(k).toBeGreaterThan(0);
+        expect(keys[k + 1]).toBe("");
+        expect(r.cues[k + 1].text.ja).toBe("A社が駅前を取った");
+        expect(r.cues[k + 1].dur).toBe(ECON_LINE_S);
+        expect(keys.some((x) => /news\.news\.econ/.test(x))).toBe(true);
+      }
+    }
+    // 配達をしていない時（econ が null）は業者の動きを読まない
+    const r = planBreak({ script: sc, station: "news", index: 2, cycle: 2, gap, info: { ...info, econ: null }, memo: newMemo(), dur: fdur });
+    expect(r.cues.some((c) => /game_econ/.test(c.key) || !c.key)).toBe(false);
+  });
+
+  it("チルの局: 3 回に 1 回だけ名乗る", () => {
+    const sc = fake();
+    let memo = newMemo();
+    const said: number[] = [];
+    for (let i = 0; i < 9; i++) {
+      const r = planBreak({ script: sc, station: "chill", index: i % 8, cycle: 1, gap: STATIONS.chill.gap, info, memo, dur: () => undefined });
+      memo = r.memo;
+      if (r.cues.length) {
+        said.push(i);
+        expect(r.cues).toHaveLength(1);
+        expect(r.cues[0].key).toMatch(/^chill\/chill\.ident\./);
+        expect(r.cues[0].at + r.cues[0].dur).toBeLessThanOrEqual(STATIONS.chill.gap);
+      }
+    }
+    expect(said).toEqual([0, 3, 6]);
+  });
+
+  it("景況の業者の動きは、直近の日の物を種類が重ならないよう新しい順に", () => {
+    const news = [
+      { day: 4, kind: "took" as const, text: "古い" },
+      { day: 5, kind: "took" as const, text: "a" },
+      { day: 5, kind: "lost" as const, text: "b" },
+      { day: 5, kind: "price" as const, text: "c" },
+    ];
+    expect(latestEcon(news)).toEqual([
+      { kind: "price", text: "c" },
+      { kind: "lost", text: "b" },
+    ]);
+    expect(latestEcon([])).toEqual([]);
   });
 
   it("時間帯の区切り", () => {

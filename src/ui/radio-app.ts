@@ -26,7 +26,9 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "
   return e;
 };
 const name = (id: StationId) => L(STATIONS[id].name.ja, STATIONS[id].name.en);
-const songLine = (s: RadioSong) => L(`♪ ${s.title.ja} — ${s.artist.ja}`, `♪ ${s.title.en} — ${s.artist.en}`);
+// ニュースの局の「曲」は読み上げの後ろの下地なので、コーナーの名前だけ出す
+const songLine = (s: RadioSong) =>
+  STATIONS[s.station].program === "news" ? L(s.title.ja, s.title.en) : L(`♪ ${s.title.ja} — ${s.artist.ja}`, `♪ ${s.title.en} — ${s.artist.en}`);
 const mmss = (t: number) => {
   const s = Math.max(0, Math.floor(t));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -81,7 +83,7 @@ export class RadioApp {
       if (id === "off") el("span", "radio-pick-name", L("切る", "Off"), b);
       else {
         el("span", "radio-pick-name", name(id), b);
-        b.title = L(STYLE_JA[STATIONS[id].style], STYLE_EN[STATIONS[id].style]);
+        b.title = L(PROGRAM_JA[STATIONS[id].program], PROGRAM_EN[STATIONS[id].program]);
       }
       b.addEventListener("click", () => this.set(id === "off" ? null : id));
       this.btns.set(id, b);
@@ -279,8 +281,8 @@ export class RadioApp {
   }
 }
 
-const STYLE_JA = { mellow: "ゆったり", pop: "街のポップ", night: "夜の静かな局" } as const;
-const STYLE_EN = { mellow: "Mellow", pop: "City pop", night: "Quiet nights" } as const;
+const PROGRAM_JA = { letters: "曲とお便り", news: "島のニュース・天気・景況", chill: "落ち着いた曲だけ" } as const;
+const PROGRAM_EN = { letters: "Music and letters", news: "Island news, weather, business", chill: "Calm music only" } as const;
 
 function set(e: HTMLElement, text: string) {
   if (e.textContent !== text) e.textContent = text;

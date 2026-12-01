@@ -76,6 +76,7 @@ import { L, nm, tr, yen } from "./shared/i18n.ts";
 import { OrderPhone } from "./ui/order-phone.ts";
 import { RadioApp } from "./ui/radio-app.ts";
 import type { RadioInfo } from "./audio/radio.ts";
+import { latestEcon } from "./audio/radio-script.ts";
 import { OrderFeed } from "./sim/order-feed.ts";
 import { CAR_HIT, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, rainBikeEffects, REST_S, snowBikeEffects, Stamina } from "./shared/stamina.ts";
 import { planPath, ROUTE_STYLE_LABELS, type RouteStyle } from "./sim/route-plan.ts";
@@ -3323,6 +3324,8 @@ export class Game {
       nextKind: next && next !== this.weatherNow.kind ? next : null,
       snowSeason: snowSeason(ms),
       car: !!this.driving,
+      // ニュースの局の景況で読む業者の動き（声の草案 14 章）
+      econ: this.market ? latestEcon(this.market.state.news ?? []) : null,
     };
   }
 
