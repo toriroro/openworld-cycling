@@ -1,12 +1,12 @@
 {
-  "_": "ラジオの声の話者（声の草案 13.8・V1。2026-12-01 のユーザーの決定「推しの 6 人で」）。speaker は VOICEVOX のスタイルの番号。speed・pitch・intonation は audio_query の speedScale・pitchScale・intonationScale。credit はライセンスの画面に出す表記",
+  "_": "ラジオの声の話者（声の草案 13.13）。2026-12-01 のユーザーの決定「Aivis で進める」「各役の 1 番目で」により、6 人とも AivisSpeech の型（AivisHub、ACML 1.0）で読ませる。model・modelStyle は AivisSpeech の話者とスタイルの名前、speed は速さ。credit はライセンスの画面に出す表記（ACML 1.0 はクレジット任意だが出す）。VOICEVOX に戻す時は engine を外し、speaker（スタイルの番号）・pitch・intonation・shape を書く",
   "engine": "0.23.0",
   "voices": {
-    "shiokaze.host": { "name": "浜田さざなみ", "nameEn": "Sazanami Hamada", "speaker": 14, "style": "冥鳴ひまり ノーマル", "speed": 1, "pitch": 0, "intonation": 1, "credit": "VOICEVOX:冥鳴ひまり" },
-    "shiokaze.partner": { "name": "岬ゲン", "nameEn": "Gen Misaki", "speaker": 42, "style": "ちび式じい ノーマル", "speed": 0.98, "pitch": 0, "intonation": 1, "credit": "VOICEVOX:ちび式じい" },
-    "machikado.host": { "name": "ミナト", "nameEn": "Minato", "speaker": 70, "style": "満別花丸 元気", "speed": 1.08, "pitch": 0, "intonation": 1.1, "credit": "VOICEVOX:満別花丸" },
-    "machikado.partner": { "name": "ソラ", "nameEn": "Sora", "speaker": 10, "style": "雨晴はう ノーマル", "speed": 1.05, "pitch": 0, "intonation": 1, "credit": "VOICEVOX:雨晴はう" },
-    "yofuke.host": { "name": "ヨル", "nameEn": "Yoru", "speaker": 52, "style": "雀松朱司 ノーマル", "speed": 0.92, "pitch": 0, "intonation": 0.9, "credit": "VOICEVOX:雀松朱司" },
-    "yofuke.partner": { "name": "シノ", "nameEn": "Shino", "speaker": 56, "style": "猫使アル おちつき", "speed": 0.95, "pitch": 0, "intonation": 0.9, "credit": "VOICEVOX:猫使アル" }
+    "shiokaze.host": { "name": "浜田さざなみ", "nameEn": "Sazanami Hamada", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "まお", "modelStyle": "おちつき", "style": "AivisSpeech まお おちつき（ACML 1.0）", "speed": 1.0, "credit": "AivisSpeech: まお" },
+    "shiokaze.partner": { "name": "岬ゲン", "nameEn": "Gen Misaki", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "ろてじん（長老ボイス）", "modelStyle": "ノーマル", "style": "AivisSpeech ろてじん（長老ボイス） ノーマル（ACML 1.0）", "speed": 0.98, "credit": "AivisSpeech: ろてじん（長老ボイス）" },
+    "machikado.host": { "name": "ミナト", "nameEn": "Minato", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "澤原 玄二郎", "modelStyle": "ノーマル", "style": "AivisSpeech 澤原 玄二郎 ノーマル（ACML 1.0）", "speed": 1.08, "credit": "AivisSpeech: 澤原 玄二郎" },
+    "machikado.partner": { "name": "ソラ", "nameEn": "Sora", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "にせ", "modelStyle": "ノーマル", "style": "AivisSpeech にせ ノーマル（ACML 1.0）", "speed": 1.05, "credit": "AivisSpeech: にせ" },
+    "yofuke.host": { "name": "ヨル", "nameEn": "Yoru", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "阿井田 茂", "modelStyle": "Calm", "style": "AivisSpeech 阿井田 茂 Calm（ACML 1.0）", "speed": 0.92, "credit": "AivisSpeech: 阿井田 茂" },
+    "yofuke.partner": { "name": "シノ", "nameEn": "Shino", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "コハク", "modelStyle": "ねむたい", "style": "AivisSpeech コハク ねむたい（ACML 1.0）", "speed": 0.95, "credit": "AivisSpeech: コハク" }
   }
 }
