@@ -24,6 +24,8 @@ const WHEN = {
     goals: ["none", "some", "all_done"],
     ride: ["bike", "car", "any"],
     song_intro: ["0", "1", "2", "3", "4", "5", "6", "7"],
+    // トークの前置き（when はトークの when と同じ）
+    lead: ["mail", "town", "song", "delivery"],
     talk: ["mail", "town", "song", "delivery"],
   },
   news: {
@@ -44,7 +46,7 @@ const NEWS_COUNT = { ident: 3, corner: 3, outro: 2, news: { town: 40, econ: 16 }
 const COUNTS = {
   round3: { shiokaze: { talk: { mail: 12 } }, news: NEWS_COUNT, chill: { ident: 8 } },
   full: {
-    shiokaze: { ident: 3, time: 2, weather_now: 2, weather_change: 1, goals: 1, ride: 1, song_intro: 1, talk: { mail: 15, town: 3, song: 2, delivery: 2 } },
+    shiokaze: { ident: 3, time: 2, weather_now: 2, weather_change: 1, goals: 1, ride: 1, song_intro: 1, lead: { mail: 3, town: 2, song: 2, delivery: 2 }, talk: { mail: 15, town: 3, song: 2, delivery: 2 } },
     news: NEWS_COUNT,
     chill: { ident: 8 },
   },

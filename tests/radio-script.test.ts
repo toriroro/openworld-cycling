@@ -73,7 +73,7 @@ describe("ラジオの台詞の並べ方（声の草案 3 章・13.1・14 章）
     }
   });
 
-  it("お便りの局の長い曲の間: トーク 1 本（発言の間を 1 秒あける）と曲の紹介が収まる。条件の合わない話は選ばない", () => {
+  it("お便りの局の長い曲の間: 前置き・トーク 1 本（発言の間を 1 秒あける）と曲の紹介が収まる。条件の合わない話は選ばない", () => {
     const seen = new Set<string>();
     let memo = newMemo();
     for (let cycle = 0; cycle < 12; cycle++) {
@@ -87,6 +87,9 @@ describe("ラジオの台詞の並べ方（声の草案 3 章・13.1・14 章）
         const id = talk[0].key.split("/")[1].replace(/\.\d+$/, "");
         seen.add(id);
         const t = script.lines.find((l) => l.id === id)!;
+        // 話の前に、話の種類に合う前置きを一言（1 秒あけて話に入る）
+        expect(r.cues[0].key.startsWith(`shiokaze/shiokaze.lead.${(t as { when?: string }).when}.`)).toBe(true);
+        expect(talk[0].at - (r.cues[0].at + r.cues[0].dur)).toBeCloseTo(PART_SPACE_S, 5);
         // 夏の昼・晴れなので、雪の季節・夜だけの話は出ない
         if (t.kind === "talk") {
           expect(t.fit?.season?.includes("snow") ?? false).toBe(false);

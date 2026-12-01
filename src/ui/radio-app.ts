@@ -26,6 +26,12 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "
   return e;
 };
 const name = (id: StationId) => L(STATIONS[id].name.ja, STATIONS[id].name.en);
+// 局の札は短い名前（スマートフォンの幅に 3 局と「切る」「声」を 1 列で収める）。正式な名前は今の曲の札に出す
+const SHORT: Record<StationId, { ja: string; en: string }> = {
+  shiokaze: { ja: "しおかぜ", en: "Shiokaze" },
+  news: { ja: "ニュース", en: "News" },
+  chill: { ja: "まどろみ", en: "Madoromi" },
+};
 // ニュースの局の「曲」は読み上げの後ろの下地なので、コーナーの名前だけ出す
 const songLine = (s: RadioSong) =>
   STATIONS[s.station].program === "news" ? L(s.title.ja, s.title.en) : L(`♪ ${s.title.ja} — ${s.artist.ja}`, `♪ ${s.title.en} — ${s.artist.en}`);
@@ -75,20 +81,20 @@ export class RadioApp {
     this.bar = el("div", "radio-bar", "", track);
     // 音量: 今の曲の札の右上の「音量」を押すと、札の上に音量の帯を出す（字幕の間も押せる）
     this.volume(now, "radio-vol");
-    // 局は横 1 列の札（収まらなければ横に送る）
+    // 局は横 1 列の札（収まらなければ折り返す。横に送ると机の上のブラウザでは右の札を選べない）
     const list = el("div", "radio-list", "", p);
     for (const id of [...STATION_IDS, "off"] as const) {
       const b = el("button", `radio-pick pick-${id}`, "", list);
       b.type = "button";
       if (id === "off") el("span", "radio-pick-name", L("切る", "Off"), b);
       else {
-        el("span", "radio-pick-name", name(id), b);
-        b.title = L(PROGRAM_JA[STATIONS[id].program], PROGRAM_EN[STATIONS[id].program]);
+        el("span", "radio-pick-name", L(SHORT[id].ja, SHORT[id].en), b);
+        b.title = `${name(id)}: ${L(PROGRAM_JA[STATIONS[id].program], PROGRAM_EN[STATIONS[id].program])}`;
       }
       b.addEventListener("click", () => this.set(id === "off" ? null : id));
       this.btns.set(id, b);
     }
-    // 話し手の声の入・切（切っても字幕は出す）
+    // 話し手の声の入・切（切った時は、読むはずだった台詞を字幕で出す）
     this.voiceBtn = el("button", "radio-pick pick-voice", "", list);
     this.voiceBtn.type = "button";
     this.voiceBtn.addEventListener("click", () => {
@@ -155,8 +161,10 @@ export class RadioApp {
       for (const c of cues) {
         const who = names?.[c.speaker];
         const line = L(c.text.ja, c.text.en);
-        const text = who ? `${L(who.ja, who.en)}: ${line}` : line;
-        this.timers.push(setTimeout(() => this.station === id && this.say(text, c.dur + 0.4), c.at * 1000));
+        // 声の無い行（景況の業者の動き）は読む人の名前を付けない
+        const text = who && c.key ? `${L(who.ja, who.en)}: ${line}` : line;
+        // 声で読んだ台詞は字幕に出さない（ユーザーの指定）。出すのは声の無い行（景況の業者の動き）と、声を切っている時だけ
+        this.timers.push(setTimeout(() => this.station === id && (!c.key || !this.sound.radioVoice) && this.say(text, c.dur + 0.4), c.at * 1000));
       }
     };
     void platform.storage.load(KEY).then((v) => {

@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "credits": [
   "AivisSpeech: まお",
   "AivisSpeech: ろてじん（長老ボイス）",
@@ -647,6 +647,51 @@
    "dur": 4.15,
    "sig": "5fd8d838bdf3",
    "wavSig": "5273db20260c"
+  },
+  "shiokaze.lead.delivery.1": {
+   "dur": 4.42,
+   "sig": "b5bcc40f775f",
+   "wavSig": "088da7cac5b2"
+  },
+  "shiokaze.lead.delivery.2": {
+   "dur": 3.23,
+   "sig": "2fceb186db64",
+   "wavSig": "16c614464db7"
+  },
+  "shiokaze.lead.mail.1": {
+   "dur": 3.43,
+   "sig": "81be036a1877",
+   "wavSig": "28680c3b8fd8"
+  },
+  "shiokaze.lead.mail.2": {
+   "dur": 3.83,
+   "sig": "458f28140c41",
+   "wavSig": "75a2d0db412b"
+  },
+  "shiokaze.lead.mail.3": {
+   "dur": 4.64,
+   "sig": "5f7d0be03ed3",
+   "wavSig": "3ade52f4b22f"
+  },
+  "shiokaze.lead.song.1": {
+   "dur": 4.4,
+   "sig": "2fc700aae006",
+   "wavSig": "b8257f12afd5"
+  },
+  "shiokaze.lead.song.2": {
+   "dur": 3.6,
+   "sig": "34430ca37b45",
+   "wavSig": "b4bfa5cc01e4"
+  },
+  "shiokaze.lead.town.1": {
+   "dur": 3.39,
+   "sig": "214e3760a250",
+   "wavSig": "bf88ba6c1338"
+  },
+  "shiokaze.lead.town.2": {
+   "dur": 3.82,
+   "sig": "a75e27cf6c98",
+   "wavSig": "4ba0da3dab6b"
   },
   "shiokaze.ride.any.1": {
    "dur": 4.81,

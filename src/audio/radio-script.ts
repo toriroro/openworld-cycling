@@ -20,7 +20,7 @@ export type EconTopic = "territory" | "rank" | "open" | "close" | "price" | "fre
 export interface ScriptLine {
   id: string;
   station: StationId;
-  kind: "ident" | "time" | "weather_now" | "weather_change" | "goals" | "ride" | "song_intro" | "corner" | "news" | "game_econ" | "outro";
+  kind: "ident" | "time" | "weather_now" | "weather_change" | "goals" | "ride" | "song_intro" | "lead" | "corner" | "news" | "game_econ" | "outro";
   when?: string;
   /** 話す人（無ければ話し手）。ニュースの局の天気と道は相方（気象の読み手） */
   speaker?: Speaker;
@@ -230,11 +230,24 @@ function planLetters(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
     // 長い曲の間: トーク。条件（fit）が今に合う物か、条件の無い物から選ぶ。入りきらない物は外す
     const talks = mine.filter((l): l is ScriptTalk => l.kind === "talk");
     const talkLen = (k: ScriptTalk) => k.parts.reduce((a, q, i) => a + len(`${k.id}.${i + 1}`, q.text) + (i ? PART_SPACE_S : 0), 0);
-    const ok = talks.filter((k) => (!k.fit || fits(k.fit, info)) && VOICE_FROM_S + talkLen(k) + VOICE_SPACE_S <= introAt);
+    // 曲からいきなり話に入らないよう、話の種類に合う前置きを一言（「さて、いただいたお便りを紹介していきます」。ユーザーの指定）
+    const leadOf = (k: ScriptTalk) => pick("lead", k.when);
+    const leadLen = (k: ScriptTalk) => {
+      const l = leadOf(k);
+      return l ? len(l.id, l.text) + PART_SPACE_S : 0;
+    };
+    const ok = talks.filter((k) => (!k.fit || fits(k.fit, info)) && VOICE_FROM_S + leadLen(k) + talkLen(k) + VOICE_SPACE_S <= introAt);
     // 条件の付いた物（今だけ合う話）を先に
     const fitted = ok.filter((k) => k.fit && !recent.includes(k.id));
     const talk = choose(fitted.length ? fitted : ok, `${seed}:talk`, recent);
     if (talk) {
+      const lead = leadOf(talk);
+      if (lead) {
+        const c = cue(lead, t);
+        cues.push(c);
+        used.push(lead.id);
+        t += c.dur + PART_SPACE_S;
+      }
       talk.parts.forEach((q, i) => {
         const key = `${talk.id}.${i + 1}`;
         const d = len(key, q.text);

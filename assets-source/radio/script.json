@@ -377,6 +377,78 @@
       "en": "And now for some music: Pier Trio, “Tide Pool.”"
     },
     {
+      "id": "shiokaze.lead.mail.1",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "mail",
+      "text": "さて、いただいたお便りを紹介していきます。",
+      "en": "Now, let's read some of the letters you've sent in."
+    },
+    {
+      "id": "shiokaze.lead.mail.2",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "mail",
+      "text": "ここで、届いたお便りを一通読ませてください。",
+      "en": "Let me read one of the letters we've received."
+    },
+    {
+      "id": "shiokaze.lead.mail.3",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "mail",
+      "text": "さて、お便りの時間です。今日も一通ご紹介します。",
+      "en": "Now it's time for a letter. Here's one for today."
+    },
+    {
+      "id": "shiokaze.lead.town.1",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "town",
+      "text": "さて、ここで町で聞いたお話を少し。",
+      "en": "Now, a little story I heard around town."
+    },
+    {
+      "id": "shiokaze.lead.town.2",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "town",
+      "text": "曲の合間に、町の話題をひとつお届けします。",
+      "en": "Between songs, here's a bit of news from town."
+    },
+    {
+      "id": "shiokaze.lead.song.1",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "song",
+      "text": "さて、ここで少し、音楽のお話をさせてください。",
+      "en": "Now, let me talk about music for a moment."
+    },
+    {
+      "id": "shiokaze.lead.song.2",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "song",
+      "text": "さて、今日は曲にまつわるお話を少し。",
+      "en": "Now, a little story about songs."
+    },
+    {
+      "id": "shiokaze.lead.delivery.1",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "delivery",
+      "text": "さて、配達をしている皆さんに、ちょっとしたお話を。",
+      "en": "Now, a little story for everyone out on deliveries."
+    },
+    {
+      "id": "shiokaze.lead.delivery.2",
+      "station": "shiokaze",
+      "kind": "lead",
+      "when": "delivery",
+      "text": "ここで、配達にまつわるお話をひとつ。",
+      "en": "Here's a story about deliveries."
+    },
+    {
       "id": "shiokaze.talk.mail.1",
       "station": "shiokaze",
       "kind": "talk",
