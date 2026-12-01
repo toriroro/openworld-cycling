@@ -246,6 +246,14 @@ export class HokkaidoTerrain {
     return ((h[k] * (1 - u) + h[k + 1] * u) * (1 - v) + (h[k + W] * (1 - u) + h[k + W + 1] * u) * v) * 0.1;
   }
 
+  /** 描く地面の高さ: 範囲の外は、いちばん近い縁の点の高さ（島の外は海底のまま続く。TerrainLike.drawHeight） */
+  drawHeight(x: number, z: number): number {
+    const g = this.g;
+    const x1 = g.x0 + (g.nx - 1) * g.step;
+    const z1 = g.z0 + (g.nz - 1) * g.step;
+    return this.height(x < g.x0 ? g.x0 : x > x1 ? x1 : x, z < g.z0 ? g.z0 : z > z1 ? z1 : z);
+  }
+
   private overviewHeight(x: number, z: number): number {
     const g = this.og;
     const fx = Math.max(0, Math.min(g.nx - 1.000001, (x - g.x0) / g.step));

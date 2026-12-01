@@ -209,7 +209,7 @@ export function buildTile(terrain: TerrainLike, inp: TileInput): TileOutput {
       const lx = (i - 1) * step;
       const lz = (j - 1) * step;
       const smp = terrain.sample(x0 + lx, z0 + lz, true);
-      let h = smp.height;
+      let h = terrain.drawHeight ? terrain.drawHeight(x0 + lx, z0 + lz) : smp.height;
       if (smp.water || smp.floodplain) wet[j * G + i] = 1;
       if (lakeOrRiver && (smp.water === 2 || smp.water === 3)) lakeOrRiver[j * G + i] = 1;
       if (q) {

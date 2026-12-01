@@ -71,6 +71,11 @@ export interface TerrainLike {
   routeHeight(x: number, z: number): number;
   /** 森を切れ目なく込ませる（島の変換データの forest: "dense"。島の草案 15.6・15.9） */
   readonly denseForest?: boolean;
+  /**
+   * 描く地面の高さ（データの範囲のある世界だけ）。範囲の外は height() が 0 を返すが、
+   * そのまま描くと y=0 の海面と重なって遠くでちらつくので、外は縁の高さを続ける。範囲の内は height() と同じ
+   */
+  drawHeight?(x: number, z: number): number;
 }
 
 export class Terrain {
