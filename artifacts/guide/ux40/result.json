@@ -1,0 +1,92 @@
+{
+  "portrait": {
+    "errors": [],
+    "steps": [
+      {
+        "step": "1-pace",
+        "id": "pace",
+        "text": "ペースのボタンを押すと、その速さで漕ぎ続けます。「止まる」で止まります。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "2-order",
+        "id": "order",
+        "text": "注文を押して受けます。受けると、受け取りの店まで経路を自動で引きます。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "3-handoff",
+        "id": null,
+        "text": null,
+        "bubbleInView": false,
+        "ringInView": false,
+        "overlap": false
+      },
+      {
+        "step": "4-area",
+        "id": null,
+        "text": null,
+        "bubbleInView": false,
+        "ringInView": false,
+        "overlap": false
+      },
+      {
+        "step": "5-carrier-menu",
+        "id": null,
+        "text": null,
+        "bubbleInView": false,
+        "ringInView": false,
+        "overlap": false
+      },
+      {
+        "step": "6-carrier-gear",
+        "id": null,
+        "text": null,
+        "bubbleInView": false,
+        "ringInView": false,
+        "overlap": false
+      }
+    ],
+    "paceShown": true,
+    "paceClosed": true,
+    "orderShown": true,
+    "orderClosed": true,
+    "handoffShown": false,
+    "handoffClosed": true,
+    "areaShown": false,
+    "tipAtArea": "phone-tip tappable 喫茶店（南2条西11丁目）に寄ると、西 11 丁目の辺りの注文も来る（押すと経路）",
+    "carrierShown": false,
+    "carrierInMenu": false,
+    "guideSelect": false,
+    "carrierClosed": true,
+    "saved": "{\"seen\":[\"pace\",\"order\",\"branch\"],\"off\":false}"
+  },
+  "landscape": {
+    "errors": [],
+    "steps": [
+      {
+        "step": "1-pace",
+        "id": "pace",
+        "text": "ペースのボタンを押すと、その速さで漕ぎ続けます。「止まる」で止まります。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      },
+      {
+        "step": "2-order",
+        "id": "order",
+        "text": "注文を押して受けます。受けると、受け取りの店まで経路を自動で引きます。",
+        "bubbleInView": true,
+        "ringInView": true,
+        "overlap": false
+      }
+    ],
+    "paceShown": true,
+    "paceClosed": true,
+    "orderShown": true
+  }
+}

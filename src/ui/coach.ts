@@ -2,7 +2,7 @@
 // 走りは止めない。出した案内は端末に覚える（はじめからにしても出さない）。メニューから出し直す・出さないにできる。
 
 import { platform } from "../platform/index.ts";
-import { GUIDE_MASCOT_SVG } from "./guide-mascot.ts";
+import { guideFaceImg, guideFaceOf, preloadGuideFaces } from "./guide-mascot.ts";
 import { tr } from "../shared/i18n.ts";
 
 export interface CoachStep {
@@ -35,6 +35,7 @@ export class Coach {
 
   constructor(private readonly parent: HTMLElement) {
     document.addEventListener("pointerdown", this.onPress, true);
+    preloadGuideFaces();
   }
 
   async load() {
@@ -90,7 +91,8 @@ export class Coach {
     bubble.setAttribute("role", "dialog");
     const face = document.createElement("span");
     face.className = "coach-face";
-    face.innerHTML = GUIDE_MASCOT_SVG;
+    face.dataset.face = guideFaceOf(step.id);
+    face.append(guideFaceImg(guideFaceOf(step.id)));
     const text = document.createElement("span");
     text.className = "coach-text";
     text.textContent = tr(step.text);
@@ -154,6 +156,8 @@ export class Coach {
     left = Math.min(vw - EDGE - b.width, Math.max(EDGE, left));
     c.bubble.style.left = `${left}px`;
     c.bubble.style.top = `${top}px`;
+    // 指さしの絵は右を指す。光らせる所が吹き出しの真ん中より左なら左右を返す
+    c.bubble.querySelector(".coach-face")?.classList.toggle("flip", r.left + r.width / 2 < left + b.width / 2);
   }
 }
 

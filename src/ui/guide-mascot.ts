@@ -1,7 +1,61 @@
-// 説明役のキャラクター（配達アプリのサポートの係。配達の草案 38.4）。外部の素材を使わず SVG で描く。
-// 形は 3 つの案から選んだ A「緑のまる」（配達帽。2026-11-27 ユーザー、配達の草案 38.6）。
+// 説明役のキャラクター（配達アプリのサポートの係。配達の草案 38.4）。緑のまる・赤い配達帽。
+// 2026-12-01 に、ユーザーが外部の画像生成 AI で作った絵（表情と姿勢の差分 7 つ）に替えた（説明役の草案）。
+// 絵は scripts/guide-render.mjs が assets-source/guide/sheet-source.webp から public/assets/guide/<id>.webp に書き出す。
+// 読めなかった時は、前の SVG（2026-11-27 に 3 案から選んだ A）を出す。
 
-/** 顔（案内の吹き出しの左に出す）。width・height は CSS で決める */
+/** 差分の id（説明役の草案 4 章） */
+export type GuideFace = "normal" | "point" | "explain" | "worry" | "happy" | "surprise" | "think";
+
+/** 案内ごとの差分（説明役の草案 4 章。案内の id は src/game.ts の updateGuide） */
+const FACE_OF_STEP: Record<string, GuideFace> = {
+  pace: "point",
+  order: "point",
+  handoff: "explain",
+  legs: "worry",
+  energy: "worry",
+  area: "point",
+  branch: "explain",
+  carrier: "point",
+  car: "point",
+  open: "happy",
+};
+
+export function guideFaceOf(stepId: string): GuideFace {
+  return FACE_OF_STEP[stepId] ?? "normal";
+}
+
+const url = (face: GuideFace) => `${import.meta.env.BASE_URL}assets/guide/${face}.webp`;
+
+/** 案内で使う差分を先に読んでおく（最初の吹き出しで絵が遅れて出ないように） */
+export function preloadGuideFaces() {
+  for (const f of new Set(Object.values(FACE_OF_STEP))) {
+    const img = new Image();
+    img.src = url(f);
+  }
+}
+
+/** 説明役の絵。`point` は右を指す絵なので、左を指す時は CSS の .flip で左右を返す */
+export function guideFaceImg(face: GuideFace): HTMLImageElement {
+  const img = document.createElement("img");
+  img.className = "guide-face";
+  img.src = url(face);
+  img.alt = "";
+  img.decoding = "async";
+  img.draggable = false;
+  img.addEventListener(
+    "error",
+    () => {
+      const span = document.createElement("span");
+      span.className = "guide-face";
+      span.innerHTML = GUIDE_MASCOT_SVG;
+      img.replaceWith(span);
+    },
+    { once: true },
+  );
+  return img;
+}
+
+/** 前の顔（SVG。絵が読めなかった時の代わり） */
 export const GUIDE_MASCOT_SVG = `<svg viewBox="50 74 160 166" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <path d="M62 160C62 105 95 80 130 80C165 80 198 105 198 160C198 205 168 230 130 230C92 230 62 205 62 160Z" fill="#2fbf71"/>
 <ellipse cx="130" cy="185" rx="42" ry="30" fill="#5fd896"/>

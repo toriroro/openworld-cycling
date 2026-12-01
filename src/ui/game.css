@@ -2748,12 +2748,22 @@ html, body {
 }
 .coach-face {
   flex: none;
-  width: 48px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
 }
 .coach-face svg {
   width: 100%;
   height: 100%;
+}
+.coach-face .guide-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* 指さしの絵（右を指す）を、光らせる所が左にある時に返す */
+.coach-face[data-face="point"].flip .guide-face {
+  transform: scaleX(-1);
 }
 .coach-text {
   flex: 1;
