@@ -1,12 +1,17 @@
 // マイページ（配達の草案 32 章）: 今の自分の様子を一通り見る画面。メニューの上の列の「マイページ」から開く。
 // 段（アルバイト・個人・経営）、お金と今日の稼ぎ、届けた件数、体の具合、自転車、装備、持っている注文、段の道筋（36 章）、直近の稼ぎ。
 // 数字は src/game.ts が集めて渡す。この画面は表示だけ。文言は操作・状態・事実情報だけ。
+// 上の 4 つの数字の札のほかは畳める欄にし、見出しに要点を出す。開いた欄は覚える（配達の草案 46 章）。
 
+import { platform } from "../platform/index.ts";
 import type { Achievement } from "../shared/achievements.ts";
 import type { CareerStep, DayRecord } from "../shared/career.ts";
 import { DAILY_BONUS, type DailyGoal } from "../shared/daily-goals.ts";
-import { L } from "../shared/i18n.ts";
-import { bars, chip, el, kpi, kpis, meter, progress, section, yen } from "./widgets.ts";
+import { L, tr } from "../shared/i18n.ts";
+import { bars, chip, el, foldSection, kpi, kpis, meter, progress, yen } from "./widgets.ts";
+
+/** 開いている欄を覚える所（この端末だけの使い勝手） */
+const OPEN_KEY = "mypage-open";
 
 export interface MyPageInfo {
   /** 段の札（「アルバイト」「経営 ○○便（中堅）」など）と、その色 */
@@ -59,6 +64,8 @@ export class MyPage {
   private body: HTMLElement;
   private info: (() => MyPageInfo | null) | null = null;
   private timer = 0;
+  /** 開いている欄（daily・body・vehicle・orders・days・career・achievements） */
+  private opened = new Set<string>();
 
   constructor() {
     this.root = el("div", "stamp-book my-page hidden");
@@ -69,6 +76,16 @@ export class MyPage {
     close.type = "button";
     close.addEventListener("click", () => this.close());
     this.body = el("div", "stamp-list my-page-body", "", this.root);
+    void platform.storage
+      .load(OPEN_KEY)
+      .then((text) => {
+        const saved = JSON.parse(text ?? "[]");
+        if (Array.isArray(saved)) for (const k of saved) if (typeof k === "string") this.opened.add(k);
+        if (this.isOpen) this.render();
+      })
+      .catch(() => {
+        // 読めない時は全部畳む
+      });
   }
 
   get isOpen() {
@@ -89,6 +106,20 @@ export class MyPage {
     clearInterval(this.timer);
   }
 
+  /** 欄を開く・畳む（開いた欄は覚える。配達の草案 46 章） */
+  private toggle(key: string) {
+    if (this.opened.has(key)) this.opened.delete(key);
+    else this.opened.add(key);
+    // 覚えられない時は、この間だけ覚える
+    void platform.storage.save(OPEN_KEY, JSON.stringify([...this.opened])).catch(() => {});
+    this.render();
+  }
+
+  /** 畳める欄。開いている時だけ中身の箱を返す */
+  private fold(key: string, title: string, right: string): HTMLElement | null {
+    return foldSection(this.body, title, right, this.opened.has(key), () => this.toggle(key));
+  }
+
   private render() {
     const i = this.info?.();
     if (!i) return;
@@ -101,6 +132,7 @@ export class MyPage {
       b.style.color = "#fff";
     }
 
+    // 上の 4 つの数字の札はいつも出す。下の欄は畳んでおき、見出しの右に要点を出す
     const k = kpis(this.body);
     kpi(k, "所持金", yen(i.money), i.companyCash !== null ? L(`業者の資金 ${yen(i.companyCash)}`, `Company funds ${yen(i.companyCash)}`) : "", "accent");
     kpi(k, L(`今日（${i.today.weekday}）の稼ぎ`, `Today (${wd(i.today.weekday)})`), yen(i.today.earned), jobs(i.today.delivered), i.today.earned > 0 ? "good" : "plain");
@@ -109,74 +141,89 @@ export class MyPage {
 
     if (i.daily?.length) {
       const got = i.daily.filter((g) => g.done).length;
-      const dg = section(this.body, "今日の目当て", L(`${got} / ${i.daily.length}・1 つ ${yen(DAILY_BONUS)}`, `${got} / ${i.daily.length} · ${yen(DAILY_BONUS)} each`));
-      for (const g of i.daily) {
-        const card = el("div", `w-card daily-goal ${g.done ? "career-done" : "career-now"}`, "", dg);
-        const head = el("div", "w-card-head", "", card);
-        chip(head, g.done ? "済み" : "まだ", g.done ? "good" : "accent");
-        el("span", "w-card-title", g.title, head);
-        if (!g.done) progress(card, "進み具合", g.now, g.goal, g.unit === "yen" ? yen : (n) => `${Math.round(n)}`);
-      }
+      const dg = this.fold("daily", "今日の目当て", L(`${got} / ${i.daily.length}・1 つ ${yen(DAILY_BONUS)}`, `${got} / ${i.daily.length} · ${yen(DAILY_BONUS)} each`));
+      if (dg)
+        for (const g of i.daily) {
+          const card = el("div", `w-card daily-goal ${g.done ? "career-done" : "career-now"}`, "", dg);
+          const head = el("div", "w-card-head", "", card);
+          chip(head, g.done ? "済み" : "まだ", g.done ? "good" : "accent");
+          el("span", "w-card-title", g.title, head);
+          if (!g.done) progress(card, "進み具合", g.now, g.goal, g.unit === "yen" ? yen : (n) => `${Math.round(n)}`);
+        }
     }
 
-    const body = section(this.body, "体の具合", i.exhausted ? "脚が尽きた（20% まで抑える）" : "");
-    meter(body, "体力", i.energy, `${Math.round(i.energy * 100)}%`);
-    meter(body, "脚", i.legs, `${Math.round(i.legs * 100)}%`);
+    const pct = (s: number) => `${Math.round(s * 100)}%`;
+    const body = this.fold("body", "体の具合", i.exhausted ? L(`脚が尽きた・体力 ${pct(i.energy)}`, `Legs spent · Energy ${pct(i.energy)}`) : L(`体力 ${pct(i.energy)}・脚 ${pct(i.legs)}`, `Energy ${pct(i.energy)} · Legs ${pct(i.legs)}`));
+    if (body) {
+      if (i.exhausted) el("div", "w-note", "脚が尽きた（20% まで抑える）", body);
+      meter(body, "体力", i.energy, pct(i.energy));
+      meter(body, "脚", i.legs, pct(i.legs));
+    }
 
-    const bike = section(this.body, i.vehicleTitle, i.vehicleNote);
-    for (const c of i.care) meter(bike, c.label, c.share, `${Math.round(c.share * 100)}%`);
-    const gear = el("div", "my-chips", "", bike);
-    chip(gear, i.gear, "accent");
-    chip(gear, L(`同時に ${i.carry} 件まで`, `Up to ${i.carry} at once`));
+    // 乗り物: 見出しの右はいちばん傷んだ所
+    const worst = i.care.reduce<{ label: string; share: number } | null>((a, c) => (!a || c.share < a.share ? c : a), null);
+    const bike = this.fold("vehicle", i.vehicleTitle, worst ? `${tr(worst.label)} ${pct(worst.share)}` : "");
+    if (bike) {
+      if (i.vehicleNote) el("div", "w-note", i.vehicleNote, bike);
+      for (const c of i.care) meter(bike, c.label, c.share, pct(c.share));
+      const gear = el("div", "my-chips", "", bike);
+      chip(gear, i.gear, "accent");
+      chip(gear, L(`同時に ${i.carry} 件まで`, `Up to ${i.carry} at once`));
+    }
 
-    const dl = section(this.body, "持っている注文", L(`${i.deliveries.length} / ${i.carry} 件`, `${i.deliveries.length} / ${i.carry}`));
-    if (!i.deliveries.length) el("div", "w-note", "無い（配達アプリで受ける）", dl);
-    for (const d of i.deliveries) {
-      const card = el("div", "w-card", "", dl);
-      const head = el("div", "w-card-head", "", card);
-      chip(head, d.phase === "pickup" ? "受け取り" : "届け先", d.phase === "pickup" ? "warn" : "good");
-      el("span", "w-card-title", d.target, head);
-      el("span", "w-card-right", yen(d.reward), head);
-      el("div", "w-note", L(`残り ${mmss(d.remaining)}`, `${mmss(d.remaining)} left`), card).classList.toggle("my-late", d.remaining < 60);
+    const dl = this.fold("orders", "持っている注文", L(`${i.deliveries.length} / ${i.carry} 件`, `${i.deliveries.length} / ${i.carry}`));
+    if (dl) {
+      if (!i.deliveries.length) el("div", "w-note", "無い（配達アプリで受ける）", dl);
+      for (const d of i.deliveries) {
+        const card = el("div", "w-card", "", dl);
+        const head = el("div", "w-card-head", "", card);
+        chip(head, d.phase === "pickup" ? "受け取り" : "届け先", d.phase === "pickup" ? "warn" : "good");
+        el("span", "w-card-title", d.target, head);
+        el("span", "w-card-right", yen(d.reward), head);
+        el("div", "w-note", L(`残り ${mmss(d.remaining)}`, `${mmss(d.remaining)} left`), card).classList.toggle("my-late", d.remaining < 60);
+      }
     }
 
     if (i.days.length) {
       const sum = i.days.reduce((a, d) => a + d.earned, 0);
       const n = i.days.reduce((a, d) => a + d.delivered, 0);
-      const s = section(this.body, L(`直近 ${i.days.length} 日の稼ぎ`, `Earnings, last ${i.days.length} days`), L(`${yen(sum)}・${n} 件`, `${yen(sum)} · ${jobs(n)}`));
+      const s = this.fold("days", L(`直近 ${i.days.length} 日の稼ぎ`, `Earnings, last ${i.days.length} days`), L(`${yen(sum)}・${n} 件`, `${yen(sum)} · ${jobs(n)}`));
       const last = i.days.length - 1;
-      bars(
-        s,
-        i.days.map((d) => d.earned),
-        i.days.map((d, k) => (k === last ? "今日" : wd(i.weekdayOf(d.day)))),
-        (v) => (v >= 10_000 ? `${Math.round(v / 1000)}k` : v ? `${Math.round(v / 100) / 10}k` : ""),
-      );
+      if (s)
+        bars(
+          s,
+          i.days.map((d) => d.earned),
+          i.days.map((d, k) => (k === last ? "今日" : wd(i.weekdayOf(d.day)))),
+          (v) => (v >= 10_000 ? `${Math.round(v / 1000)}k` : v ? `${Math.round(v / 100) / 10}k` : ""),
+        );
     }
 
     const now = i.career.find((c) => !c.done) ?? null;
     const done = i.career.filter((c) => c.done).length;
-    const road = section(this.body, "段の道筋", `${done} / ${i.career.length}`);
-    for (const c of i.career) {
-      const state = c.done ? "done" : c === now ? "now" : "later";
-      const card = el("div", `w-card career-step career-${state}`, "", road);
-      const head = el("div", "w-card-head", "", card);
-      chip(head, c.done ? "済み" : c === now ? L("次", "Next") : L("先", "Later"), c.done ? "good" : c === now ? "accent" : "plain");
-      el("span", "w-card-title", c.title, head);
-      el("div", "w-note", c.unlocks, card);
-      if (c === now) for (const r of c.rows) progress(card, r.label, r.now, r.goal, fmtUnit(r.unit));
-    }
+    const road = this.fold("career", "段の道筋", now ? L(`${done} / ${i.career.length}・次 ${now.title}`, `${done} / ${i.career.length} · Next: ${tr(now.title)}`) : `${done} / ${i.career.length}`);
+    if (road)
+      for (const c of i.career) {
+        const state = c.done ? "done" : c === now ? "now" : "later";
+        const card = el("div", `w-card career-step career-${state}`, "", road);
+        const head = el("div", "w-card-head", "", card);
+        chip(head, c.done ? "済み" : c === now ? L("次", "Next") : L("先", "Later"), c.done ? "good" : c === now ? "accent" : "plain");
+        el("span", "w-card-title", c.title, head);
+        el("div", "w-note", c.unlocks, card);
+        if (c === now) for (const r of c.rows) progress(card, r.label, r.now, r.goal, fmtUnit(r.unit));
+      }
 
     // 実績: 取った物を先に、取っていない物は進み具合
     const got = i.achievements.filter((a) => a.done);
-    const ach = section(this.body, "実績", `${got.length} / ${i.achievements.length}`);
-    for (const a of [...got, ...i.achievements.filter((x) => !x.done)]) {
-      const card = el("div", `w-card achievement ${a.done ? "career-done" : "career-later"}`, "", ach);
-      const head = el("div", "w-card-head", "", card);
-      chip(head, a.done ? "済み" : "まだ", a.done ? "good" : "plain");
-      el("span", "w-card-title", a.title, head);
-      el("div", "w-note", a.detail, card);
-      if (!a.done && a.goal) progress(card, "進み具合", a.now ?? 0, a.goal, (n) => `${Math.round(n)}`);
-    }
+    const ach = this.fold("achievements", "実績", `${got.length} / ${i.achievements.length}`);
+    if (ach)
+      for (const a of [...got, ...i.achievements.filter((x) => !x.done)]) {
+        const card = el("div", `w-card achievement ${a.done ? "career-done" : "career-later"}`, "", ach);
+        const head = el("div", "w-card-head", "", card);
+        chip(head, a.done ? "済み" : "まだ", a.done ? "good" : "plain");
+        el("span", "w-card-title", a.title, head);
+        el("div", "w-note", a.detail, card);
+        if (!a.done && a.goal) progress(card, "進み具合", a.now ?? 0, a.goal, (n) => `${Math.round(n)}`);
+      }
     this.body.scrollTop = top;
   }
 }

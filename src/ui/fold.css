@@ -1,0 +1,158 @@
+/* 畳める欄と、順位の畳んだ行（配達の草案 46 章）。game.css の後に読む */
+
+/* ---- 畳める欄（マイページ） ---- */
+.w-fold {
+  margin: 6px 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.w-section-head.w-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.w-fold-head:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+.w-fold-head .w-section-title {
+  flex: none;
+  font-size: 14px;
+}
+.w-fold-head .w-section-right {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  text-align: right;
+}
+.w-fold-chev {
+  flex: none;
+  width: 1em;
+  color: #aab2bc;
+  text-align: center;
+}
+.w-fold-body {
+  padding: 0 10px 10px;
+}
+.w-fold-body > .w-note:first-child {
+  margin-bottom: 4px;
+}
+
+/* ---- 順位: 畳んだ行（順位・色・名前・今の物差しの値）と開いた中身 ---- */
+.ranking-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ranking-item.open {
+  background: rgba(255, 255, 255, 0.04);
+}
+.ranking-item.mine,
+.ranking-item.mine.open {
+  background: rgba(255, 207, 74, 0.12);
+}
+.ranking-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 6px 4px 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ranking-row:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+.ranking-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ranking-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ranking-name .ranking-line,
+.ranking-name .w-chip {
+  flex: none;
+  margin-left: 0;
+}
+.ranking-value {
+  flex: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #e9edf2;
+}
+.ranking-chev {
+  flex: none;
+  width: 1em;
+  color: #aab2bc;
+  text-align: center;
+}
+.ranking-detail {
+  padding: 0 10px 10px 42px;
+}
+.ranking-sub {
+  margin: 8px 2px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #aab2bc;
+}
+.ranking-detail .w-meter {
+  margin: 3px 0;
+}
+.btn.ranking-join {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+}
+/* 物差しのタブも 44px にする */
+.ranking .ranking-tab {
+  min-height: 44px;
+}
+
+/* 順位とマイページは後ろが透けない濃さにする（走っている画面や、ほかの画面の字が透けて読みにくい） */
+.stamp-book.ranking,
+.stamp-book.my-page {
+  background: #12161c;
+}
+/* 横画面は低いので、順位は見出しの下の説明・タブごと送る（見出しと「閉じる」は上に残す） */
+@media (orientation: landscape) {
+  .stamp-book.ranking {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .stamp-book.ranking .stamp-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-radius: 14px 14px 0 0;
+    background: #12161c;
+  }
+  .stamp-book.ranking .ranking-list {
+    flex: none;
+    overflow: visible;
+  }
+}

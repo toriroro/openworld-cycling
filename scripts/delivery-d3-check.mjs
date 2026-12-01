@@ -72,6 +72,8 @@ const joined = await g(() => {
   const e = [...m.now.entities].filter((x) => x.kind !== "player").sort((a, b) => b.salesWeek - a.salesWeek)[1];
   return { id: e.id, name: e.name };
 });
+// 行は畳んであるので、開いてから「入る」（配達の草案 46 章）
+await page.locator(".ranking-item", { hasText: joined.name }).locator(".ranking-row").click();
 await page.locator(".ranking-item", { hasText: joined.name }).getByRole("button", { name: "入る" }).click();
 await page.waitForTimeout(300);
 result.join = { ...joined, company: await g(() => window.__dev.game.market.state.player.company), note: await page.evaluate(() => document.querySelector(".ranking-note").textContent) };

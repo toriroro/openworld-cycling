@@ -17,7 +17,12 @@ page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 const g = (fn, arg) => page.evaluate(fn, arg);
 const snap = (name) => page.screenshot({ path: `${out}/${name}.png` });
 const result = { errors };
-const road = () => g(() => [...document.querySelectorAll(".my-page .career-step")].map((c) => `${c.querySelector(".w-chip, .chip")?.textContent ?? ""} ${c.querySelector(".w-card-title").textContent}`));
+// 段の道筋の欄は畳んであるので、閉じていれば開く（配達の草案 46 章）
+const road = () => g(() => {
+  const head = [...document.querySelectorAll(".my-page .w-fold-head")].find((e) => e.querySelector(".w-section-title")?.textContent === "段の道筋");
+  if (head && head.getAttribute("aria-expanded") !== "true") head.click();
+  return [...document.querySelectorAll(".my-page .career-step")].map((c) => `${c.querySelector(".w-chip, .chip")?.textContent ?? ""} ${c.querySelector(".w-card-title").textContent}`);
+});
 
 await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });

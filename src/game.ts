@@ -65,6 +65,7 @@ import { Arena, type EconomyState, FOCUS_LABELS, focusOf, OPEN_DELIVERED, OPEN_M
 import { Market } from "./sim/market.ts";
 import { type FreightDest, truckState } from "./shared/freight.ts";
 import { RankingPanel } from "./ui/ranking-panel.ts";
+import { soloRiders } from "./shared/solo-riders.ts";
 import { SettingsPanel } from "./ui/settings-panel.ts";
 import { RiderLink, type TrackHead } from "./online/riders.ts";
 import { RemoteRiderView } from "./render/remote-riders.ts";
@@ -2662,6 +2663,7 @@ export class Game {
     this.rankingPanel.open({
       entities: m.now.entities,
       yesterday: m.yesterday.entities,
+      solos: soloRiders(m.state.seed, m.now.day),
       info,
       company: m.state.player.company,
       owns: !!m.own(),

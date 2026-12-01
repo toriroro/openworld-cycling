@@ -3,6 +3,7 @@
 // 字は el で tr を通す（決まった文言は英語の表で引く。英語の時に英語を渡されても、そのまま出る）。
 
 import { L, tr, yen as yenText } from "../shared/i18n.ts";
+import "./fold.css";
 
 export const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -28,6 +29,22 @@ export function section(parent: HTMLElement, title: string, right = ""): HTMLEle
   el("span", "w-section-title", title, head);
   if (right) el("span", "w-section-right", right, head);
   return box;
+}
+
+/**
+ * 畳める欄（配達の草案 46 章）: 見出しは押せる行（44px 以上）で、右に要点と ▾。open の時だけ中身の箱を返す（畳んでいる時は null）。
+ * onToggle は見出しを押した時に呼ぶ（開いている欄を覚えるのは呼ぶ側）
+ */
+export function foldSection(parent: HTMLElement, title: string, right: string, open: boolean, onToggle: () => void): HTMLElement | null {
+  const box = el("section", `w-section w-fold${open ? " open" : ""}`, "", parent);
+  const head = el("button", "w-section-head w-fold-head", "", box);
+  head.type = "button";
+  head.setAttribute("aria-expanded", String(open));
+  head.addEventListener("click", onToggle);
+  el("span", "w-section-title", title, head);
+  el("span", "w-section-right", right, head);
+  el("span", "w-fold-chev", open ? "▴" : "▾", head);
+  return open ? el("div", "w-fold-body", "", box) : null;
 }
 
 /** 数字の札を並べる枠（2〜4 列） */

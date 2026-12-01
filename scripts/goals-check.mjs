@@ -42,6 +42,11 @@ for (const lang of ["ja", "en"]) {
   r.saved = await page.evaluate(() => window.__dev.game.saveData?.()?.work?.day ?? null).catch(() => null);
   await page.evaluate(() => window.__dev.game.myPage.open(() => window.__dev.game.myPageInfo()));
   await page.waitForTimeout(600);
+  // 今日の目当てと段の道筋の欄は畳んであるので開く（配達の草案 46 章）
+  await page.evaluate(() => {
+    for (const head of document.querySelectorAll(".my-page .w-fold-head"))
+      if (["今日の目当て", "段の道筋", "Today's goals", "Career path"].includes(head.querySelector(".w-section-title")?.textContent ?? "") && head.getAttribute("aria-expanded") !== "true") head.click();
+  });
   r.myPage = await page.evaluate(() => {
     const secs = [...document.querySelectorAll(".my-page-body .w-section, .my-page-body section")].map((s) => s.textContent.slice(0, 60));
     const career = [...document.querySelectorAll(".career-step .w-card-title")].map((e) => e.textContent);
