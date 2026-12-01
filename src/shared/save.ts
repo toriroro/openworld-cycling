@@ -63,6 +63,8 @@ export interface SaveSettings {
   trainerRoute: "manual" | "follow" | "unridden";
   /** ほかの人（影）を表示する（島でほかの人と走る草案 3.4） */
   others: boolean;
+  /** 閉じている間はおまかせで配達する（配達の草案 42 章の 90） */
+  omakase: boolean;
 }
 
 /** 仕事（配達）の記録（配達の草案 14 章、D1）。受けている注文は保存しない */
@@ -220,6 +222,7 @@ export const DEFAULT_SETTINGS: SaveSettings = {
   trainerEffect: 0.5,
   trainerRoute: "manual",
   others: true,
+  omakase: true,
 };
 
 /** 体重・機材の重さの範囲（草案 3.2【初期値】） */
@@ -255,6 +258,7 @@ export function sanitizeSettings(value: unknown): SaveSettings {
     trainerEffect: Math.round(num(s.trainerEffect, d.trainerEffect, 0, 1) * 10) / 10,
     trainerRoute: s.trainerRoute === "follow" || s.trainerRoute === "unridden" ? s.trainerRoute : "manual",
     others: typeof s.others === "boolean" ? s.others : d.others,
+    omakase: typeof s.omakase === "boolean" ? s.omakase : d.omakase,
   };
 }
 

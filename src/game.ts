@@ -4,6 +4,8 @@
 
 import { SoundSystem } from "./audio/sound.ts";
 import { MoneyToast } from "./ui/money-toast.ts";
+import { OmakaseReport } from "./ui/omakase-report.ts";
+import { omakaseNet, omakaseSeed, runOmakase } from "./shared/omakase.ts";
 import type { MusicState } from "./audio/music.ts";
 import { platform } from "./platform/index.ts";
 import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSettings, type Stamp, START_MONEY, type WorkSave } from "./shared/save.ts";
@@ -334,6 +336,9 @@ export class Game {
   private wallet = START_MONEY;
   /** 払った時の見せ方（src/ui/money-toast.ts） */
   readonly moneyToast = new MoneyToast();
+  /** おまかせの間の報告と、タブを隠した時刻（配達の草案 42 章） */
+  private omakaseReport = new OmakaseReport();
+  private hiddenAt = 0;
   /** 所持金。経営している間は業者の資金（配達の草案 21.1 の 32） */
   get money(): number {
     const c = this.market ? ownCompany(this.market.state) : null;
@@ -757,9 +762,10 @@ export class Game {
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         this.paused = true;
+        this.hiddenAt = Date.now();
         void this.save();
         void this.saveRecord();
-      }
+      } else if (this.loaded && this.hiddenAt) this.takeOmakase(this.hiddenAt);
     });
     addEventListener("pagehide", () => {
       void this.save();
@@ -775,6 +781,10 @@ export class Game {
           });
     void this.ready.then(() => {
       this.loaded = true;
+    });
+    // 閉じていた間のおまかせ配達（配達の草案 42 章）
+    void this.ready.then((d) => {
+      if (d) this.takeOmakase(Date.parse(d.savedAt));
     });
     // 起動画面（止めた状態で後ろに世界を出しておく）
     this.title.onChoose = (c) => this.leaveTitle(c);
@@ -1820,8 +1830,47 @@ export class Game {
         this.appOn = v === "on";
         if (!this.appOn) this.feed.clear(this.ride?.time ?? 0);
         void this.save();
+      },
+      "mode",
+    );
+    this.hud.addSelect(
+      "閉じている間",
+      [
+        ["on", "おまかせで配達"],
+        ["off", "何もしない"],
+      ],
+      this.settings.omakase ? "on" : "off",
+      (v) => {
+        this.settings.omakase = v === "on";
+        void this.save();
       },      "mode",
     );
+  }
+
+  /**
+   * 閉じていた間のおまかせ配達（配達の草案 42 章）: from（閉じた時刻）から今までをまとめて計算し、所持金・件数・体力・自転車の傷みに入れて報告を出す。
+   * 開業した後は、おまかせの自分は休むだけ（42.8 の 96）
+   */
+  private takeOmakase(from: number) {
+    this.hiddenAt = 0;
+    if (this.mode !== "delivery" || !this.settings.omakase || !Number.isFinite(from) || this.omakaseReport.isOpen) return;
+    if ((this.market?.state ?? this.economySaved)?.player.company) return;
+    const seed = omakaseSeed(this.view.world.saveKey);
+    const r = runOmakase({ seed, from, to: Date.now(), gear: this.gear, energy: this.stamina.energyShare * 100 });
+    if (!r.slots) return;
+    this.wallet += omakaseNet(r);
+    this.delivered += r.delivered;
+    this.onTime += r.delivered;
+    const day = this.todayStats();
+    day.delivered += r.delivered;
+    day.onTime += r.delivered;
+    day.earned += r.earned;
+    this.stamina.energy = (r.energy / 100) * this.stamina.p.energy;
+    this.stamina.legs = this.stamina.p.wPrime;
+    this.stamina.exhausted = false;
+    this.care = wear(this.care, r.workM + r.rideM);
+    this.omakaseReport.show(r, seed);
+    void this.save();
   }
 
   /** 保存データの仕事の記録を戻す（無ければ始めの状態） */

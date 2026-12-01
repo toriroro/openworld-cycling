@@ -195,6 +195,9 @@ const CORE: Readonly<Record<string, string>> = {
   配達アプリ: "Delivery app",
   知らせを受ける: "Get alerts",
   受けない: "No alerts",
+  閉じている間: "While closed",
+  おまかせで配達: "Auto-deliver",
+  何もしない: "Do nothing",
 
   // メニューのボタン
   スタンプ帳: "Stamp book",
