@@ -1,0 +1,275 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.sky.01",
+      "genre": "sky",
+      "title": "雪の結晶が六角形になるわけ",
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "雪の結晶は雲の中で小さな氷に水蒸気が加わって成長する。",
+        "氷の中の水分子の並び方には六角形を基本とする規則性がある。",
+        "雪の結晶には板状、柱状、針状、枝のある形などがあり、温度と水蒸気量で成長の仕方が変わる。",
+        "一つの結晶の各方向はおおむね同じ環境で育つが、形は完全に対称とは限らず、成長中の環境の変化で細部も変わる。",
+        "降る雪には複数の結晶が付着した雪片もあり、結晶の形が崩れることもある。"
+      ],
+      "parts": [
+        {
+          "text": "雪の日に手袋の上へ舞い降りた小さな雪をよく見ると、絵に描いたような六角形の模様が見えることがありますが、同じ空から降ってきた雪なのに、細長い形や丸みを帯びたものも混じっているのはどうしてでしょう。",
+          "en": "On a snowy day, a little flake landing on a glove sometimes reveals a perfect-looking hexagonal pattern. But why does snow from the same sky also include slender shapes and rounded clumps?"
+        },
+        {
+          "text": "雪の結晶が育つ場所は、空の上の冷たい雲の中です。ごく小さな氷の粒ができると、周りにある水蒸気がその表面に加わります。水蒸気は目に見えませんが、氷の一部になることで、少しずつ結晶を大きくしていきます。",
+          "en": "Snow crystals grow inside cold clouds high above us. Once a tiny piece of ice forms, water vapor from the surrounding air joins its surface. The invisible vapor becomes part of the ice, gradually enlarging the crystal."
+        },
+        {
+          "text": "六角形の秘密は、水そのものにあります。水を作っている小さな分子は、氷になると一定の規則に従って並びます。その並び方に六角形を基本とする構造があるため、結晶の外側の形にも、その規則が現れるのです。",
+          "en": "The secret of the hexagon lies in water itself. When water freezes, its tiny molecules arrange themselves in an orderly pattern. That structure has hexagonal symmetry, which is reflected in the outer shape of the crystal."
+        },
+        {
+          "text": "ただし、六角形という基本があるからといって、いつも平たい星のような形になるわけではありません。六角形の薄い板もあれば、六角柱のような結晶もあります。細い針のような姿になるものまであるんですよ。",
+          "en": "A hexagonal foundation does not mean every crystal looks like a flat star. Some are thin six-sided plates, while others resemble hexagonal columns. There are even crystals that grow into slender needles."
+        },
+        {
+          "text": "その違いを生むのは、結晶が育つ場所の温度や水蒸気の量です。雲の中でも、場所によって条件は異なります。氷のどの面が速く成長するかが変わるので、同じ水からできていても、厚みや広がり方に違いが生まれます。",
+          "en": "The differences come from the temperature and the amount of water vapor where the crystal grows. Conditions vary even within a cloud. Different faces of the ice grow at different rates, producing different thicknesses and shapes from the same water."
+        },
+        {
+          "text": "水蒸気が豊富な条件では、六つの角から枝が伸び、さらに細い枝が分かれることもあります。結晶の大きさに比べれば、六つの角はすぐ近くにありますから、おおむね同じような環境で育つことになります。",
+          "en": "When water vapor is plentiful under suitable conditions, branches can grow from the six corners, with finer branches spreading from them. The corners are close together on such a tiny crystal, so they experience broadly similar surroundings."
+        },
+        {
+          "text": "それでも、枝の一本一本まで完全に同じ形になるとは限りません。成長する間に雲の中の条件が変わることもあり、細かな模様には違いが生まれます。六方向に似た形が並んでいても、よく見ると少しずつ違うわけです。",
+          "en": "Even so, the individual branches need not be perfectly identical. Conditions may change as the crystal grows, and small details vary. Six broadly similar arms can reveal subtle differences on closer inspection."
+        },
+        {
+          "text": "空から落ちてくる途中で、いくつもの結晶がくっつくこともあります。そうしてできた雪のひとかたまりを雪片と呼びます。枝が欠けたり、結晶同士が重なったりすると、もとの六角形が見分けにくくなることもあります。",
+          "en": "Several crystals can stick together on their way down. A cluster like this is called a snowflake. Broken branches or overlapping crystals can make the original hexagonal shapes difficult to recognize."
+        },
+        {
+          "text": "冬の町に降り積もる雪は、遠くから見ると一面同じ白ですが、その小さな粒には水の分子の並び方と、空の上で育ったときの条件が、それぞれ違った形になって現れているんですね。",
+          "en": "Snow covering a winter town looks uniformly white from a distance. Yet in its tiny grains, the arrangement of water molecules and the conditions high in the clouds are expressed in a variety of shapes."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sky.02",
+      "genre": "sky",
+      "title": "虹の外側にもう一つの虹",
+      "names": [],
+      "facts": [
+        "虹は太陽を背にした側の水滴による光の屈折と内部反射で見え、色は波長による屈折の差で分かれる。",
+        "主虹は水滴内で一回反射した光で、外側が赤、内側が紫になる。",
+        "副虹は水滴内で二回反射した光で、主虹より外側にでき、色の順が逆になる。",
+        "副虹は通常主虹より暗く、両者の間は相対的に暗く見えることがある。",
+        "虹は太陽と反対の方向を中心とする円の一部であり、観察者の位置によって光を届ける水滴が異なる。"
+      ],
+      "parts": [
+        {
+          "text": "雨上がりの空に虹がかかっているとき、その少し外側にも、もう一つの淡い弧が見えることがありますが、二つをよく見比べてみると、同じ色が同じ順番に並んでいるわけではないことに気がつきます。",
+          "en": "After a rain shower, a second, fainter arc sometimes appears outside the familiar rainbow. Compare the two closely and you will notice that their colors do not run in the same order."
+        },
+        {
+          "text": "まず、虹が見える場所には、太陽の光と空気中の水滴が関わっています。太陽を背にした側に水滴があると、その一部から目に届く光が虹を作ります。雨粒そのものに、赤や青の色がついているわけではありません。",
+          "en": "A rainbow needs sunlight and droplets of water in the air. When droplets lie in the direction opposite the Sun, some send light toward our eyes, creating a rainbow. The raindrops themselves are not colored red or blue."
+        },
+        {
+          "text": "光は空気から水へ入るときに進む向きを変えます。この曲がり方は、光の色によって少しずつ違います。いろいろな色を含む太陽の光が水滴に入り、内側で反射して再び空気へ出ると、色によって違う方向へ進みます。",
+          "en": "Light changes direction as it enters water from the air. Different colors bend by slightly different amounts. Sunlight contains a range of colors, and as it enters a droplet, reflects inside, and emerges again, the colors travel in different directions."
+        },
+        {
+          "text": "ふだん見かける明るい方の虹を、主虹と呼びます。主虹を作る光は、水滴の内側で一度反射しています。外側には赤い光が見え、内側へ向かうにつれて色が変わり、いちばん内側に近いところは紫になります。",
+          "en": "The brighter rainbow we usually see is called the primary rainbow. Its light reflects once inside the droplets. Red appears on the outer edge, and the colors gradually change toward violet on the inner edge."
+        },
+        {
+          "text": "ところが、水滴の中で二度反射した光も、別の方向へ出てくることがあります。それが作るのが、副虹です。主虹よりも大きな弧になり、しかも外側が紫、内側が赤という、主虹とは反対の色の並び方をしています。",
+          "en": "Light that reflects twice inside a droplet can emerge in another direction, creating a secondary rainbow. Its arc is larger than the primary one, and its colors are reversed, with violet outside and red inside."
+        },
+        {
+          "text": "副虹の方は、ふつう主虹よりも淡く見えます。二度反射する経路を通ってこちらに届く光が少ないためです。二本がそろったときには、それぞれの虹だけでなく、その間にある空が少し暗く見えることもあります。",
+          "en": "The secondary rainbow is usually fainter because less light reaches us along the path involving two reflections. When both appear, the stretch of sky between them may also look a little darker."
+        },
+        {
+          "text": "地面から見上げる虹は弧の形をしていますが、本来は太陽と反対の方向を中心にした円の一部です。地面に隠れる方向まで見通せる条件なら、虹の丸い全体が見えることもあります。半円だけの現象ではないのです。",
+          "en": "A rainbow viewed from the ground looks like an arc, but it is part of a circle centered on the direction opposite the Sun. If the view extends into directions normally blocked by the ground, a full circular rainbow can sometimes be seen."
+        },
+        {
+          "text": "虹には、地図の上で決められるような端の場所があるわけでもありません。見る人が移動すると、その人の目に光を届ける水滴も変わります。隣に立っている人にも似た虹が見えていて、光を送る水滴は少し違うのです。",
+          "en": "A rainbow does not have a fixed endpoint that can be marked on a map. As an observer moves, different droplets send light into their eyes. Someone standing nearby sees a similar rainbow, but the droplets supplying its light are slightly different."
+        },
+        {
+          "text": "雨が通り過ぎた町の上に二本の虹が並ぶとしたら、その二つは別々の種類の雨粒が作ったものではなく、水滴の中を通る光の道筋の違いが、空に描き出した二種類の弧ということになります。",
+          "en": "If two rainbows appear above a town after a shower, they are not made by two different kinds of raindrop. They are two arcs drawn across the sky by the different paths light takes through droplets."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sky.03",
+      "genre": "sky",
+      "title": "月の形はどうして変わる",
+      "names": [],
+      "facts": [
+        "月は太陽の光を反射して見え、月食などを除けば太陽に向く半球が照らされる。",
+        "月が地球の周囲を回ることで、地球から見える明るい面の割合が変わる。",
+        "新月は太陽とほぼ同じ方向、満月はほぼ反対方向にあり、上弦と下弦は明るい半面が見える。",
+        "満ち欠けの周期は平均約二十九日半で、昼間に見える月もある。",
+        "月食は地球の影に月が入る現象で、通常の満ち欠けとは異なり、月の軌道の傾きにより満月のたびには起こらない。"
+      ],
+      "parts": [
+        {
+          "text": "細い三日月を見かけた数日後に、半分ほど明るい月を見つけることがありますし、やがて丸い満月へと姿を変えるこの天体は、形が変わっているように見えても、実はいつもほぼ同じ丸い姿をしています。",
+          "en": "A few days after seeing a slender crescent, you might notice a half moon. It will eventually become full. Although the Moon seems to change shape, it remains nearly the same round body throughout."
+        },
+        {
+          "text": "月を明るくしているのは、太陽の光です。月の表面に当たった光の一部が反射し、地球にいる私たちの目に届きます。ふだん月の半分には光が当たり、もう半分には当たっていません。どちら側を見ているかが大切です。",
+          "en": "The Moon is illuminated by sunlight. Some of the light that strikes its surface is reflected toward our eyes on Earth. Normally, one half of the Moon is sunlit and the other half is dark. What matters is which part we can see."
+        },
+        {
+          "text": "丸いボールの片側だけを明かりで照らしたところを想像してみてください。明かりの側から眺めると、丸く明るく見えます。横から眺めると、明るいところは半分になります。見る方向によって、光っている部分が違います。",
+          "en": "Imagine a ball lit from one side. Viewed from the direction of the light, it looks bright and round. From the side, only half appears illuminated. The visible bright portion depends on the direction from which you look."
+        },
+        {
+          "text": "月は地球の周りを回っていますから、太陽と月と地球の位置関係は少しずつ変わります。月が太陽とほぼ同じ方向にあるとき、地球からは光の当たらない側が主に見えます。月の明るい部分がほとんど見えない新月です。",
+          "en": "The Moon travels around Earth, gradually changing its position relative to Earth and the Sun. When it is nearly in the same direction as the Sun, we mostly face its unlit side. This is the new moon, when almost none of the bright portion is visible."
+        },
+        {
+          "text": "そこから月が移動すると、明るい部分が細く見え始め、やがて半円ほどになります。満ちていく途中の半月は、上弦の月です。さらに進んで、月が太陽とはほぼ反対の方向に来ると、明るい面のほぼ全体がこちらを向きます。",
+          "en": "As the Moon moves on, a thin bright crescent appears and gradually grows to a semicircle. This waxing half moon is called the first quarter. When the Moon reaches nearly the opposite direction from the Sun, almost its entire illuminated face is turned toward us."
+        },
+        {
+          "text": "それが満月です。その後は明るく見える部分が減り、下弦の月を経て、また新月へと戻っていきます。一度の新月から次の新月までには、平均でおよそ二十九日半かかります。月の形には、このような繰り返しがあるんです。",
+          "en": "That is the full moon. Afterwards, the visible bright portion shrinks, passing through the last quarter before returning to the new moon. From one new moon to the next takes about twenty-nine and a half days on average. This is the repeating cycle of the lunar phases."
+        },
+        {
+          "text": "月は夜だけに出るものと思われがちですが、太陽との位置関係によっては昼間の空にも見えます。たとえば上弦の頃には、昼の空に月が浮かんでいることがあります。夜になるのを待って月が現れる仕組みではありません。",
+          "en": "We tend to associate the Moon with nighttime, but its position relative to the Sun can make it visible during daylight. Around the first quarter, for instance, it can be seen in the daytime sky. The Moon does not wait for nightfall to appear."
+        },
+        {
+          "text": "ところで、地球の影が月にかかる現象は、月食といいます。月の通り道は少し傾いているので、満月のたびに地球の影へ入るわけではありません。毎月の満ち欠けは、地球の影が月にかかったり離れたりする現象とは別です。",
+          "en": "When Earth's shadow falls across the Moon, we call it a lunar eclipse. The Moon's orbit is slightly tilted, so it does not enter the shadow at every full moon. Ordinary lunar phases are a different phenomenon from the shadow of Earth passing over the Moon."
+        },
+        {
+          "text": "満月も細い月も、太陽に照らされた同じ天体の姿ですから、日を変えて月を見るというのは、宇宙にある三つの天体の位置関係が少しずつ変わっていく様子を、町の地上から眺めていることでもあるんですね。",
+          "en": "The full moon and the slender crescent are views of the same sunlit body. Watching the Moon on different days is a way of seeing the changing positions of three celestial bodies, all from the ground beneath our feet."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sky.04",
+      "genre": "sky",
+      "title": "雲はなぜ空に浮かんでいる",
+      "fit": {
+        "season": [
+          "green"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "雲は水蒸気そのものではなく、小さな水滴や氷の粒の集まりである。",
+        "湿った空気が上昇して膨張し冷えると、空気中の微粒子などを核に水滴が生じることがある。",
+        "微小な水滴は空気抵抗のため落下が遅く、上昇気流によって運ばれることもある。",
+        "雲の中では水滴が新たにできたり、乾いた空気に触れて蒸発したりする。",
+        "水滴同士の衝突と合体などで粒が大きくなると、雨として地面に届くことがある。"
+      ],
+      "parts": [
+        {
+          "text": "夏の空にぽっかりと浮かぶ白い雲は、とても大きなかたまりに見えますが、水を含んでいるはずなのに、どうしてそのまま地面へ落ちてこないのでしょうか。雲を作る小さな粒に、その答えがあります。",
+          "en": "White clouds floating in a summer sky can look like enormous masses. If they contain water, why do they not simply tumble to the ground? The answer lies in the tiny particles that make up a cloud."
+        },
+        {
+          "text": "よく晴れた空にも水蒸気は含まれていますが、水蒸気そのものには色がなく、目では見えません。雲として見えているのは、その水蒸気が姿を変えてできた、ごく小さな水滴や氷の粒が集まったものです。",
+          "en": "Even a clear sky contains water vapor, but the vapor itself is colorless and invisible. What we see as a cloud is a collection of tiny droplets or ice particles formed from that vapor."
+        },
+        {
+          "text": "たとえば、水蒸気を含んだ空気が上へ昇っていく場合を考えてみます。高いところほど周りの気圧が低くなるので、昇った空気は膨らんで温度が下がります。こうして空気の中に水滴ができやすい条件が整います。",
+          "en": "Consider air containing water vapor as it rises. Atmospheric pressure decreases with height, allowing the rising air to expand and cool. This can create the conditions needed for droplets to form."
+        },
+        {
+          "text": "空気の中に漂っている細かな粒が、水滴のできるきっかけになることがあります。その周りに水蒸気から生まれた水が集まり、小さな水滴ができるのです。こうした粒がたくさん集まったところが、雲として見えてきます。",
+          "en": "Tiny particles drifting in the air can serve as starting points for droplets. Water from the vapor gathers around them, forming minute drops. Where many such droplets collect, a visible cloud appears."
+        },
+        {
+          "text": "雲の中の水滴にも、もちろん重力は働いています。けれども、粒がとても小さいので、空気の抵抗を受けてゆっくりとしか落ちません。上へ向かう空気の流れがあれば、水滴がその流れとともに持ち上がることもあります。",
+          "en": "Gravity acts on cloud droplets, of course. But because they are so small, air resistance makes them fall very slowly. If air is flowing upward, the droplets may be carried upward with it."
+        },
+        {
+          "text": "雲が浮かんで見えるときも、一つ一つの水滴が空の同じ場所に留まっているわけではありません。条件がそろった場所では新しい水滴ができ、乾いた空気と混ざる場所では、水滴が再び水蒸気に戻ることもあります。",
+          "en": "Even when a cloud appears to hang in the sky, its individual droplets are not all staying in one place. New droplets form where conditions allow, while others may evaporate into water vapor again as they mix with drier air."
+        },
+        {
+          "text": "では、雨になる水滴とは何が違うのでしょう。雲の中では、水滴が別の水滴とぶつかって一つになり、大きくなることがあります。粒が大きくなるにつれて落ちる速さも増し、地面まで届く雨粒になることがあるのです。",
+          "en": "What makes a raindrop different, then? Inside a cloud, droplets can collide, merge, and grow. As they become larger, they fall faster, and some eventually reach the ground as rain."
+        },
+        {
+          "text": "こうして考えると、雲と雨の間には、大きさの異なる水滴と空気の流れというつながりがあります。空に見える白いかたまりの中では、小さな粒ができたり、大きくなったり、消えたりする変化が続いているんですね。",
+          "en": "Seen this way, clouds and rain are connected by the sizes of water droplets and the motion of the air. Within that white mass in the sky, tiny particles are continually forming, growing, and disappearing."
+        },
+        {
+          "text": "夏の町の上で、雲の輪郭がゆっくり変わっていくとき、その白い形は一つの固いものではなく、空気の流れと水滴の変化が作り続けているものだと考えることができます。",
+          "en": "When the outline of a cloud above a summer town slowly changes, it is worth remembering that the white shape is not a solid object. It is continually formed by moving air and changing water droplets."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sky.05",
+      "genre": "sky",
+      "title": "星が瞬いて見える理由",
+      "fit": {
+        "time": [
+          "night",
+          "late"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "遠くの恒星は肉眼ではほぼ点の光として見え、短い時間の瞬きは主に地球の大気の影響で起こる。",
+        "大気中の温度や密度が異なる空気の動きにより、屈折が変化して恒星から届く光の強さや見かけの位置が変わる。",
+        "地平線に近い天体の光は大気を長く通るため、瞬きが目立ちやすい。",
+        "惑星は見かけ上小さな面を持つので、各部分の光の変動が平均化され、恒星より瞬きが目立ちにくい。",
+        "大気の状態によっては惑星も瞬き、瞬きの有無だけでは恒星か惑星かを断定できない。"
+      ],
+      "parts": [
+        {
+          "text": "夜空に小さな光が並んでいると、細かく明るさが変わる星のそばで、比較的落ち着いた光を放つ天体を見かけることがありますが、その違いには、宇宙にある星だけでなく、私たちの周りの空気も関わっています。",
+          "en": "Among the little lights in the night sky, you may notice a relatively steady light near a star whose brightness flickers. The difference has to do not only with the objects in space, but also with the air around us."
+        },
+        {
+          "text": "太陽のように自ら光を放つ恒星は、私たちからたいへん遠いところにあります。夜空の恒星は、実際には広がりのある天体なのですが、肉眼で見るとほとんど一つの点のようです。その小さな光が地球まで届きます。",
+          "en": "Stars that shine by their own light, like the Sun, are extremely far away from us. Although the stars in the night sky are objects with a real physical size, to the unaided eye they appear almost as points. Their tiny points of light reach Earth."
+        },
+        {
+          "text": "地上にいる私たちの目に届くまでに、星の光は地球を取り巻く大気を通ります。大気の中には温かい空気も冷たい空気もあり、密度が場所によって違います。空気は動いているので、その分布も絶えず変わっています。",
+          "en": "Before reaching our eyes on the ground, starlight passes through Earth's atmosphere. The atmosphere contains warmer and cooler air, with different densities in different places. As the air moves, these patterns continually change."
+        },
+        {
+          "text": "光は密度の異なる空気を通るとき、進む向きをわずかに変えることがあります。これを屈折といいます。空気の状態が次々と変わると、目に届く光の強さや、星の見かけの位置にも細かな変化が生じるのです。",
+          "en": "When light travels through air of different densities, its direction can change slightly. This is called refraction. As the air changes, the intensity of the light reaching our eyes and the apparent position of the star can fluctuate."
+        },
+        {
+          "text": "それが星の瞬きとして見えます。短い時間に明るくなったり暗くなったりして見えるからといって、遠くの恒星そのものがその速さで明滅しているとは限りません。夜空で見える細かな瞬きは、主に大気が作る変化です。",
+          "en": "We see those fluctuations as twinkling. A distant star that seems to brighten and dim in quick succession is not necessarily changing that quickly itself. The rapid twinkling we see in the sky is mainly caused by the atmosphere."
+        },
+        {
+          "text": "地平線に近い星ほど、瞬きが目立つことがあります。真上に近い方向と比べて、低い空の星の光は大気の中を斜めに、長い距離にわたって通ってくるからです。その分、途中にある空気の変化の影響を受けやすくなります。",
+          "en": "Stars near the horizon often twinkle more noticeably. Compared with light arriving from nearly overhead, light from low in the sky takes a longer, slanted path through the atmosphere. It is therefore more affected by changes in the air along the way."
+        },
+        {
+          "text": "一方、夜空で比較的安定した明るさに見える天体の中には、太陽系の惑星があります。肉眼では点のように見えても、惑星は多くの恒星より見かけの大きさがあり、望遠鏡では小さな円盤として見えるものがあります。",
+          "en": "Some of the relatively steady lights in the night sky are planets in our solar system. Although they may look like points to the naked eye, planets have a larger apparent size than many stars, and some appear as tiny disks through a telescope."
+        },
+        {
+          "text": "惑星の円盤のあちこちから届く光は、それぞれ大気の影響を受けています。けれども、一部が暗く見える間に別の部分が明るく見えることがあり、全体で見ると明るさの変化がならされます。瞬きが目立ちにくい理由です。",
+          "en": "Light arriving from different parts of a planet's disk is affected by the atmosphere too. But while one part appears dimmer, another may appear brighter. Taken together, those fluctuations tend to average out, making the twinkling less noticeable."
+        },
+        {
+          "text": "もちろん、空気の状態によっては惑星も瞬いて見えるため、それだけで天体の種類が分かるわけではありませんが、夜空に見える光の揺らぎには、星からずっと離れた地球の大気の様子も表れているのです。",
+          "en": "Planets can twinkle too, depending on atmospheric conditions, so twinkling alone cannot identify a celestial object. Yet those flickering lights in the night sky also reveal something about Earth's atmosphere, far from the stars themselves."
+        }
+      ]
+    }
+  ]
+}

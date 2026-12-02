@@ -1,0 +1,286 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.sky.06",
+      "genre": "sky",
+      "title": "霜が降りる朝の仕組み",
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "霜は冷えた地面や物の表面に水蒸気が直接氷となって付着することで生じる。",
+        "晴れた風の弱い夜には放射冷却で地表が冷えやすく、雲や風は冷え方に影響する。",
+        "地表付近と少し高い場所の気温には差があり、気温が零度を上回っていても表面に霜ができる場合がある。",
+        "霜と露は水蒸気から生じる氷と液体の水であり、露が凍る場合もある。",
+        "日が当たって表面が暖まると霜は融けたり昇華したりする。"
+      ],
+      "parts": [
+        {
+          "text": "冬の朝、草の先や木の柵に、白い砂糖をまぶしたような模様がついていることがあります。雪が降っていないのに白くなるその小さな氷の粒は、いったいどこから来たのでしょうか。",
+          "en": "On a winter morning, the tips of grass and wooden fences sometimes look as though they have been dusted with sugar. Where do those tiny white crystals come from when it hasn't snowed?"
+        },
+        {
+          "text": "霜と呼ばれるこの氷は、空気の中にある水蒸気からできます。水蒸気は目に見えませんが、空気にはふだんから含まれています。十分に冷えた物の表面に触れると、液体の水を経ずに、直接氷になることがあるんです。",
+          "en": "These ice crystals are called frost, and they form from water vapor in the air. Although we cannot see water vapor, it is normally present in the atmosphere. When it encounters a sufficiently cold surface, it can turn directly into ice without first becoming liquid water."
+        },
+        {
+          "text": "霜ができる条件を考えるときには、昼よりも夜の地面に注目すると分かりやすいです。地面は日が沈んだあとも、目に見えない赤外線という形で熱を放っています。太陽から受け取る熱がなくなった分、表面の温度が下がっていきます。",
+          "en": "To understand how frost forms, it helps to think about the ground at night. Even after sunset, the ground continues to release energy as invisible infrared radiation. Without the warmth it receives from the Sun during the day, its surface temperature falls."
+        },
+        {
+          "text": "この冷え方を放射冷却といいます。雲があると、雲から地面へ向かう赤外線も多くなりますが、よく晴れている夜は地面から出ていく熱が戻りにくくなります。風が弱ければ、地面の近くに冷たい空気がたまりやすくなります。",
+          "en": "This is known as radiational cooling. Clouds send more infrared radiation back toward the ground. On clear nights, less of the energy lost by the ground is returned. Light winds also allow cold air to collect close to the surface."
+        },
+        {
+          "text": "空気の温度を測る場所と、霜がつく場所は、少し違います。草の葉の表面は、その上の空気よりも冷たくなることがあります。少し高いところで測った気温が零度より上でも、草の上に霜が見つかるのは、そのためです。",
+          "en": "The place where air temperature is measured is not quite the same as the place where frost forms. A blade of grass can become colder than the air above it. That is why frost can appear on grass even when the air temperature measured higher up is above freezing."
+        },
+        {
+          "text": "似たような仕組みでできるものに、朝露があります。表面が冷えて空気中の水蒸気が液体の水になると、小さな水滴ができます。霜は氷として付着したものですから、初めから透明な水滴になっている必要はありません。",
+          "en": "Morning dew forms through a related process. When a surface cools enough for water vapor to condense into liquid, tiny droplets appear. Frost deposited as ice does not need to begin as clear droplets of water."
+        },
+        {
+          "text": "ただし、先にできた露が、あとから冷えて凍ることもあります。白く見える朝の草をひと目見ただけでは、その氷がどちらの道筋でできたのか、必ずしも分かりません。水は温度や周囲の条件によって、姿を変えているんですね。",
+          "en": "Dew that has already formed can also freeze as the surface cools further. A glance at white grass in the morning will not always tell you which process produced the ice. Water changes its form according to temperature and the conditions around it."
+        },
+        {
+          "text": "日が差して表面の温度が上がると、霜は水に戻っていきます。液体にならず、氷から直接水蒸気に変わっていくこともあります。これは昇華と呼ばれる変化で、霜ができるときとは反対向きの、水の姿の変わり方です。",
+          "en": "As sunlight warms the surface, frost can melt into water. It can also turn straight from ice into water vapor, without becoming liquid. This process is called sublimation, and it is the reverse of the change that deposits frost."
+        },
+        {
+          "text": "雪が空の高いところからやってくるのに対して、霜は地面のすぐそばで生まれることがある小さな氷です。冬の朝、柵や草の上に残っている白い模様は、夜のあいだにその場所で空気と地面が冷えていった跡なんですね。",
+          "en": "While snow comes from high in the sky, frost is tiny ice that can form right beside the ground. The white patterns left on fences and grass on a winter morning are traces of the cooling that took place there overnight."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sky.07",
+      "genre": "sky",
+      "title": "海から吹く風と陸から吹く風",
+      "fit": {
+        "season": [
+          "green"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "晴れた日中は一般に陸の表面が海より早く暖まりやすく、水は熱を蓄えたり混ぜたりする。",
+        "陸海の温度差による気圧差で海から陸へ吹く風を海風と呼ぶ。",
+        "海風の循環では陸側の上昇気流と上空の戻りの流れが生じることがある。",
+        "夜は陸が海より冷えやすく、反対向きの陸風が吹く場合がある。",
+        "海陸風は広域の風、雲、地形などに左右され、必ず毎日吹くわけではない。"
+      ],
+      "parts": [
+        {
+          "text": "夏の海辺を歩いていると、町の方からではなく、海の上から風が吹いてくることがあります。実は風向きが変わるきっかけの一つは、遠くの空ではなく、すぐそこの地面と海の暖まり方にあるんです。",
+          "en": "Walking along the coast in summer, you may feel a breeze coming off the water rather than from town. One reason the wind changes direction lies not in the distant sky, but in how the ground and sea nearby warm up."
+        },
+        {
+          "text": "晴れた昼には、陸も海も太陽の光を受け取ります。ただ、同じように光が当たっていても、表面の温度の変わり方は同じではありません。地面の方が早く暖まりやすく、海の表面は比較的ゆっくりと温度が変わっていきます。",
+          "en": "On a sunny day, both land and sea receive sunlight. Yet their surface temperatures do not respond in quite the same way. The ground generally warms more quickly, while the temperature at the sea surface changes more slowly."
+        },
+        {
+          "text": "海水は温度を上げるのに多くの熱を必要としますし、表面で受け取った熱は、水の動きによって下の方にも運ばれます。陸と海に同じように太陽が照りつけていても、その上にある空気には、だんだん温度の差ができていくのです。",
+          "en": "Seawater requires a great deal of heat to raise its temperature, and moving water carries some of the heat from the surface down into deeper layers. Even under the same sunshine, a temperature difference gradually develops between the air over land and over the sea."
+        },
+        {
+          "text": "暖かくなった陸の上の空気は膨らんで軽くなり、上昇しやすくなります。陸と海の間に気圧の差が生まれ、海の上の比較的冷たい空気が陸の方へと流れ込んできます。この地表近くの風を、海風と呼んでいます。",
+          "en": "The air over the warming land expands, becomes less dense, and tends to rise. A pressure difference develops between land and sea, drawing relatively cool marine air inland. We call this wind near the surface a sea breeze."
+        },
+        {
+          "text": "地面のそばだけでなく、空の少し高いところにも流れがあります。陸で上昇した空気が、上空を通って海の方へ戻り、そこで下降する場合があります。海と陸をまたぐ大きな輪を描くような、空気の循環ができるんですね。",
+          "en": "The air moves not only near the ground but also higher up. Air that rises over land can return toward the sea aloft and descend there. The result is a circulation resembling a large loop extending across the shoreline."
+        },
+        {
+          "text": "では、日が沈んだあとはどうでしょう。地面は海より早く冷える傾向があるので、今度は海の方が暖かくなることがあります。条件がそろえば風の向きは逆になり、陸から海へ向かって吹くようになります。これが陸風です。",
+          "en": "What happens after sunset? The land tends to cool faster than the sea, so the water may become the warmer of the two. Given the right conditions, the wind reverses and blows from land toward the sea. This is called a land breeze."
+        },
+        {
+          "text": "海風と陸風を合わせて、海陸風と呼びます。ただし海岸なら必ず毎日同じような風が吹く、というわけではありません。もっと広い範囲を吹いている風が強いときには、この小さな循環による風がはっきり現れないこともあります。",
+          "en": "Sea breezes and land breezes together make up what is known as the land and sea breeze system. They do not follow the same pattern every day along every coast. Stronger winds blowing over a wider area can obscure this local circulation."
+        },
+        {
+          "text": "空の雲が日差しを遮れば、地面の暖まり方も違ってきますし、海岸のそばに山や谷があれば、風の通り道も変わります。海から届く風には、海水の温度だけでなく、その町の地形や空の様子も関わっているわけです。",
+          "en": "Clouds blocking the sunshine can change how the ground warms, and nearby hills and valleys can alter the paths the wind takes. The breeze arriving from the sea reflects not just the water temperature, but also the landscape and the conditions overhead."
+        },
+        {
+          "text": "海沿いの町で吹く風には、昼と夜を通じた陸と海の温度の違いが表れることがあります。同じ港でも、昼には海から、夜には町からと、風の向きが変わることがあるのは、こうした身近な空気の循環のためでもあるんです。",
+          "en": "The wind in a coastal town can reflect the changing temperatures of land and sea through the day and night. Even at the same harbor, a breeze may arrive from the water by day and from the town by night, in part because of this local circulation."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sky.08",
+      "genre": "sky",
+      "title": "流れ星は何が光っているのか",
+      "fit": {
+        "time": [
+          "night",
+          "late"
+        ]
+      },
+      "names": [
+        "地球",
+        "太陽"
+      ],
+      "facts": [
+        "流星は宇宙の小さな塵や岩石などが地球の大気に高速で入り、周囲の気体や物質が発光する現象である。",
+        "大気との衝突や圧縮などで高温になり、物質が失われ、多くの小さな流星体は地表に達しない。",
+        "宇宙空間の物体、光の現象、地表に届いた残片はそれぞれ流星体、流星、隕石と呼ばれる。",
+        "地球が彗星などの残した粒子の流れを通過すると流星群が生じ、同じ時期に見られることがある。",
+        "流星群の流星はほぼ平行に大気に入るが、遠近法により一点から広がるように見える。"
+      ],
+      "parts": [
+        {
+          "text": "夜の空に、細い光の線がすっと伸びて消えることがあります。流れ星という名前から想像するように、本当に遠くの星が空から落ちてきているのでしょうか。それとももっと近くで起きている出来事なのでしょうか。",
+          "en": "A thin streak of light sometimes appears in the night sky and vanishes almost at once. Is a distant star really falling from the sky, as the name shooting star suggests, or is something happening much closer to us?"
+        },
+        {
+          "text": "流れ星の正体は、地球のまわりの大気に、宇宙からやってきた小さな物体が飛び込むときに生じる光です。その物体は大きな岩とは限りません。砂粒ほどの小さな塵でも、条件によっては地上から見える光を生むことができます。",
+          "en": "A shooting star is the light produced when a small object from space enters Earth's atmosphere. It need not be a large rock. Under the right conditions, even a speck the size of a grain of sand can produce light visible from the ground."
+        },
+        {
+          "text": "宇宙から飛んでくる粒は、大気の中をとても速く進みます。空気の分子に激しくぶつかり、前方の空気も圧縮されて、周囲は高い温度になります。粒から出た物質やまわりの気体が光を放つため、明るい筋となって見えるのです。",
+          "en": "These particles travel extremely fast through the atmosphere. They collide with air molecules, compressing the air ahead and creating very high temperatures. Material released from the particle and gases around it emit light, producing the bright streak we see."
+        },
+        {
+          "text": "そのあいだに、宇宙から来た物体の表面は少しずつ失われていきます。多くの小さな粒は地面に到達する前にほとんど失われます。遠い星が燃え尽きるのではなく、手のひらにも載るような小さな物体が起こした現象なんですね。",
+          "en": "As this happens, the incoming object loses material from its surface. Many small particles are almost entirely destroyed before reaching the ground. Rather than a distant star burning out, it is a phenomenon caused by something small enough to fit in your palm."
+        },
+        {
+          "text": "同じような名前ですが、場所や状態で呼び方が違います。宇宙を飛んでいる粒は流星体、空で光が見える現象は流星です。そして、もとの物体の一部が大気を通り抜けて地面まで届いた場合、その残ったかけらは隕石と呼ばれます。",
+          "en": "There are different names for the object depending on where it is and what is happening. In space it is a meteoroid, and the luminous event in the sky is a meteor. If a piece of the original object survives the journey to the ground, it is called a meteorite."
+        },
+        {
+          "text": "一年のうちには、流れ星がふだんよりたくさん見られる時期があります。彗星などが宇宙を通ったあとには、小さな塵が軌道に沿って残ることがあります。地球が太陽のまわりを巡る途中で、その粒の集まった場所を通るのです。",
+          "en": "At certain times of year, more shooting stars can be seen than usual. Comets and other objects can leave small particles scattered along their orbits. As Earth travels around the Sun, it sometimes passes through these concentrations of debris."
+        },
+        {
+          "text": "すると、たくさんの粒が次々に大気へ入り、流星群と呼ばれる現象が起こります。地球が毎年似た場所を通ることで、同じ流星群をおおむね同じ季節に見ることができます。ふだんの流れ星とは、粒の集まり方が違うんです。",
+          "en": "Many particles then enter the atmosphere one after another, creating a meteor shower. Because Earth travels through similar regions of space each year, the same shower can often be seen in roughly the same season. The difference is the concentration of particles."
+        },
+        {
+          "text": "流星群の光の筋を後ろへ延ばして考えると、空の一点から広がっているように見えます。実際には粒はほぼ平行に進んでいます。遠くへ続く平行な線路が、一つの点に集まるように見えるのと同じ、遠近法による見え方です。",
+          "en": "If you trace the streaks in a meteor shower backward, they appear to fan out from a single point in the sky. In reality, the particles travel along nearly parallel paths. It is a matter of perspective, like parallel railway tracks that appear to meet in the distance."
+        },
+        {
+          "text": "流れ星はほんの短い時間だけ見える光ですが、そのもとになった粒は、光る前から宇宙を旅してきたものです。夜空に残る一瞬の細い線は、宇宙を進む小さな物質が、地球の空気と出会ったところに生まれるんですね。",
+          "en": "A shooting star is visible only briefly, but the particle behind it has already traveled through space before it lights up. That fleeting line in the night sky marks the moment a tiny piece of space material meets Earth's atmosphere."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sky.09",
+      "genre": "sky",
+      "title": "夕焼けが赤く染まる理由",
+      "names": [
+        "太陽"
+      ],
+      "facts": [
+        "太陽光には波長の異なるさまざまな色の可視光が含まれる。",
+        "空気の分子は赤い光よりも青い光を強く散乱させ、昼の空が青く見える主な原因となる。",
+        "太陽が低い位置にあると光が大気中を長く通るため、直達光から青い光がより多く散乱し、赤や橙の光が目立つ。",
+        "夕焼けの光が雲を照らすと雲も赤く見え、高い雲には地上の日没後にも日光が当たることがある。",
+        "大気中の粒子や雲の状態により夕焼けの色や明るさは異なり、朝焼けにも同じ基本的な仕組みが働く。"
+      ],
+      "parts": [
+        {
+          "text": "晴れた日の青い空と、夕方の赤い空は、同じ太陽の光で照らされています。それなのに空の色がこんなに変わって見えるのは、太陽そのものの色が変わるからではなく、光がわたしたちのところに届くまでの道のりが違うからなんです。",
+          "en": "A clear blue sky and a red evening sky are both lit by the same Sun. The dramatic change in color does not come from the Sun changing color, but from the different journeys its light takes before reaching us."
+        },
+        {
+          "text": "太陽の光は白っぽく見えますが、その中にはいろいろな色の光が含まれています。光には波としての性質があり、波の山から次の山までの間隔を波長といいます。青い光は波長が短く、赤い光はそれより長い波長を持っています。",
+          "en": "Sunlight looks whitish, but it contains light of many different colors. Light has wave properties, and the distance between successive wave peaks is called its wavelength. Blue light has a shorter wavelength than red light."
+        },
+        {
+          "text": "宇宙から地上に向かう太陽の光は、空気の分子に出会います。そのとき、光の一部は進む方向を変えて、あちこちへ広がります。この現象を散乱と呼びます。空気の分子による散乱では、赤い光より青い光の方が強く散らばります。",
+          "en": "As sunlight travels from space toward the ground, it encounters molecules in the air. Some of the light changes direction and spreads out. This is called scattering. Air molecules scatter blue light more strongly than red light."
+        },
+        {
+          "text": "昼間、太陽から離れた方角の空も明るく見えるのは、こうして散らばった光が、さまざまな方向から目に届くためです。とりわけ青い光が多く散らばっているので、晴れた日の空は全体として青く見えています。",
+          "en": "During the day, even parts of the sky far from the Sun look bright because scattered light reaches our eyes from many directions. Blue light is scattered particularly strongly, giving the clear daytime sky its overall blue appearance."
+        },
+        {
+          "text": "夕方になると、太陽の光は地面に対して斜めに入ってきます。昼間の高い位置にある太陽からの光と比べると、地上へ届くまでに通り抜ける大気の道のりが長くなります。その分、空気の分子によって散乱する光も増えるのです。",
+          "en": "In the evening, sunlight enters at a shallow angle to the ground. Compared with light from the Sun high overhead during the day, it travels a longer path through the atmosphere before reaching us. Along that journey, more of the light is scattered by air molecules."
+        },
+        {
+          "text": "長い道のりを進んでくる光からは、青い光が多く取り除かれていきます。一方で、赤やオレンジ色の光は比較的残りやすい性質があります。こうして夕方の太陽の方角には、暖かみのある色の光が目立つようになります。",
+          "en": "Much of the blue light is scattered out of the beam along that long journey. Red and orange light are more likely to remain. This makes the light coming from the direction of the setting Sun appear warmer in color."
+        },
+        {
+          "text": "夕方の雲が赤く染まるのも、その赤い光で雲が照らされるためです。地面ではもう太陽が見えなくなっていても、高いところにある雲には、まだ日光が届くことがあります。雲の高さによって、光が残る時間も違ってくるんですね。",
+          "en": "Evening clouds turn red when they are illuminated by this reddish light. Sunlight can still reach high clouds after the Sun has disappeared from view at ground level. How long the light lingers depends in part on the height of the clouds."
+        },
+        {
+          "text": "空気に含まれる細かな粒や雲の広がり方が違えば、夕焼けの色合いも変わります。また、太陽が低いところにあるのは夕方だけではありません。東の空が赤くなる朝焼けにも、光が大気の中を長く通る同じ仕組みが働いています。",
+          "en": "The colors of a sunset also vary with the tiny particles in the air and the distribution of clouds. And evening is not the only time when the Sun is low. The same long passage through the atmosphere explains the red skies that can appear in the east at sunrise."
+        },
+        {
+          "text": "青い昼の空と赤い夕焼けは、別々の仕組みに見えて、どちらも空気と光の関係から生まれています。日の光がどちらの方向から届くかによって、目の前に広がる空の色が少しずつ変わっていくわけですね。",
+          "en": "The blue daytime sky and the red evening sky may seem like quite different phenomena, yet both arise from the interaction of air and light. As the direction of sunlight changes, so do the colors of the sky before us."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sky.10",
+      "genre": "sky",
+      "title": "夏と冬で昼の長さが違うわけ",
+      "names": [
+        "地球",
+        "太陽",
+        "北極",
+        "南極"
+      ],
+      "facts": [
+        "地球は自転しながら太陽の周りを公転し、自転軸は公転面に垂直な方向から約二十三度傾いている。",
+        "地球の自転軸は一年を通しておおむね同じ方向を向くため、北半球と南半球で日光の当たり方が半年ほどで入れ替わる。",
+        "太陽側に傾く半球では太陽の南中高度が高く昼が長くなり、反対側では低く短くなる。",
+        "春分・秋分のころは昼夜の長さがほぼ等しく、夏至・冬至のころは各半球で昼の長さが極大・極小になる。",
+        "赤道に近い場所では昼の長さの季節差が小さく、極に近い場所では大きい。",
+        "地球の季節の主な原因は地軸の傾きであり、太陽からの距離ではない。"
+      ],
+      "parts": [
+        {
+          "text": "夏には夕食のころまで明るかった町が、冬にはずっと早く暗くなることがあります。一日の長さはほとんど変わらないのに、明るい時間と暗い時間の割合が季節によって違うのは、どうしてなのでしょうか。",
+          "en": "In summer, a town may stay bright until dinnertime, while in winter darkness arrives much earlier. Yet the length of a whole day hardly changes. Why does the balance between daylight and darkness vary with the seasons?"
+        },
+        {
+          "text": "まず、地球を回るこまとして思い浮かべてみてください。地球は北極と南極を結ぶ見えない軸を中心に回っています。この軸を地軸と呼びます。地球が自転しているので、太陽に向いた側と背を向けた側が交代し、昼と夜が訪れます。",
+          "en": "Imagine Earth as a spinning top. It turns around an invisible line connecting the North and South Poles, called its axis. As Earth rotates, places take turns facing toward and away from the Sun, giving us day and night."
+        },
+        {
+          "text": "地球はその場で回っているだけでなく、太陽のまわりも巡っています。その通り道の面に対して、地軸はまっすぐ立っていません。垂直な方向からおよそ二十三度、傾いています。ここが季節の違いを考えるときの大切なところです。",
+          "en": "Earth does not merely spin in place. It also travels around the Sun. Its axis is not upright relative to the plane of its orbit, but tilted about twenty-three degrees away from the perpendicular. This is the key to understanding the changing seasons."
+        },
+        {
+          "text": "地球が太陽のまわりを巡っても、地軸は一年のうちではおおむね同じ方向を向いています。そのため、地球の北側が太陽の方に傾いている時期と、反対に南側が太陽の方に傾いている時期が、半年ほどを隔てて訪れます。",
+          "en": "As Earth travels around the Sun, its axis points in roughly the same direction throughout the year. As a result, there is a time when the northern half of Earth tilts toward the Sun, and another about half a year later when the southern half tilts toward it instead."
+        },
+        {
+          "text": "北半球が太陽の方に傾くと、北側の町では太陽が空の高いところを通り、地平線より上にいる時間も長くなります。反対に、北半球が太陽とは反対の方に傾いている時期は、太陽の通り道が低くなり、昼の時間も短くなります。",
+          "en": "When the Northern Hemisphere tilts toward the Sun, the Sun takes a higher path across the sky and stays above the horizon longer. When the Northern Hemisphere tilts away, the Sun follows a lower path and daylight lasts for less time."
+        },
+        {
+          "text": "北半球で夏至を迎えるころは、昼が一年で最も長くなります。冬至のころはその反対です。南半球では季節が入れ替わるので、北で昼が長い時期には南で昼が短くなります。地球の両側で同時に夏が来るわけではないんですね。",
+          "en": "Around the summer solstice, the Northern Hemisphere has its longest daylight of the year. Around the winter solstice, it has its shortest. The seasons are reversed in the Southern Hemisphere: when days are long in the north, they are short in the south."
+        },
+        {
+          "text": "春分や秋分のころには、地軸が太陽の方にもその反対側にも傾いていない位置関係になります。昼と夜の長さはほぼ同じです。そこから夏や冬に近づくにつれて、太陽が地平線の上にいる時間は少しずつ変わっていきます。",
+          "en": "Around the spring and autumn equinoxes, Earth's axis is tilted neither toward nor away from the Sun. Day and night are nearly equal in length. As summer or winter approaches, the amount of time the Sun spends above the horizon gradually changes."
+        },
+        {
+          "text": "ただし、昼の長さの変化は、どの町でも同じではありません。赤道に近いところでは季節が変わっても昼の長さはあまり変わらず、北極や南極に近づくほどその差は大きくなります。住んでいる場所によっても違いがあるのです。",
+          "en": "The change in daylight is not the same everywhere, though. Near the equator, daylight varies relatively little with the seasons. Closer to the North or South Pole, the seasonal difference grows much larger. Where you live makes a difference."
+        },
+        {
+          "text": "太陽との距離よりも、地球の傾きが季節の主な理由です。同じ道を通っても夏と冬で日差しが違い、町に明かりがともるころの空も違って見えるのは、地球が傾いたまま太陽のまわりを巡っていることとつながっています。",
+          "en": "The tilt of Earth, rather than its distance from the Sun, is the main reason for the seasons. The different sunlight along familiar roads in summer and winter, and the changing sky as a town's lights come on, are connected to Earth's tilted journey around the Sun."
+        }
+      ]
+    }
+  ]
+}

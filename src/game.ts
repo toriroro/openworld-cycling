@@ -100,6 +100,8 @@ import { applyMod, type CarMods, type ModId, modBlock, modCost, NO_MODS, PAINT, 
 import { CAR_PART_LABELS, CAR_PARTS, type CarCare, carEffects, type CarService, carServiceBlock, carServicePrice, CAR_SERVICES, driveWear, freshCar, RESCUE, rescueCar, serviceCar, SNOW_CAR, snowCarEffects, TANK, worstCarPart } from "./shared/car-care.ts";
 import { PACE_LABELS } from "./shared/stamina.ts";
 
+/** 起点から始めた時に、押して出る自転車店を探す範囲 (m)【初期値】 */
+const START_SHOP_REACH = 400;
 /** 自分の車（D7a。配達の草案 33 章）: ペースの段ごとの速さ (km/h)、加速・ブレーキ (m/s²)、大きさ (m)、受け渡しで歩く時間 (s)【初期値】 */
 const CAR_PACE_KMH = [0, 30, 40, 50, 60] as const;
 const CAR_PACE_LABELS = ["止まる", "30km/h", "40km/h", "50km/h", "60km/h"] as const;
@@ -455,6 +457,8 @@ export class Game {
   /** 体力を戻す所（配達の草案 28 章）: 近くの物（描く・止まって買う）と、建物ごとに決めた所の覚え */
   restStops: RestStop[] = [];
   private restCache = new Map<number, RestStop | null>();
+  /** 起点から始めた: はじめの所の自転車店から、自転車を押して道へ出る（配達の草案 40.2）。店の段の前でも出す */
+  private startFromShop = false;
   private restT = 0;
   private restMap: { t: number; list: RestStop[] } | null = null;
   private restCard!: RestCard;
@@ -1071,6 +1075,9 @@ export class Game {
       }
     }
     if (!best) return false;
+    // 起点（島では自転車店の前）から始めた時は、店から道へ出る流れから
+    const o = this.view.world.origin;
+    this.startFromShop = this.mode === "delivery" && a.x === o.x && a.z === o.z;
     const r = this.roads.net.roads.get(best.road)!;
     // 端に近ければ道の内側へ向く
     const dir: 1 | -1 = best.s > r.length / 2 ? -1 : 1;
@@ -1672,9 +1679,21 @@ export class Game {
     void this.save();
   }
 
-  /** 配達をはじめから: 仕事の記録（所持金・届けた件数・業者・持っている注文）を消し、起点から始める。走った記録・スタンプは残す */
+  /**
+   * 配達をはじめから: 仕事の記録（所持金・届けた件数・業者・持っている注文）と走った区間を消し、はじめの案内を出し直して、
+   * 起点（自転車店の前）から止まった状態で始める。サイクリングのスタンプは残す（2026-12-02 ユーザーの指定）
+   */
   startNewWork() {
     this.startAt = null;
+    this.ridden = new RiddenLog();
+    this.coach?.reset();
+    this.setPace(0);
+    this.restGoal = null;
+    this.restDismissed = null;
+    this.shopOut = null;
+    this.restCard.hide();
+    this.restStops = [];
+    this.restT = -Infinity;
     this.deliveries = [];
     this.offer = null;
     this.feed.clear(this.ride?.time ?? 0);
@@ -3057,7 +3076,32 @@ export class Game {
     // 店は困りごとの段から（開放の草案）
     if (this.mode !== "delivery" || !b || !pose || !this.inDeliveryArea(pose.x, pose.z) || !this.feat.shops) this.restStops = [];
     else this.restStops = restStopsNear(b, this.roads.net.roads, pose.x, pose.z, 450, (x, z) => this.inDeliveryArea(x, z), this.restCache);
+    // 起点から始めた時: 起点に一番近い自転車店の前から、自転車を押して道へ出る（配達の草案 40.2）。前は起点の前の建物が自転車店だったが、
+    // 看板の決め方を変えて（2026-11-30）燃料店になっていた。店の段の前は札を出さずにすぐ歩き、店の段からは札（配達に戻る）を出す
+    if (this.startFromShop && b && pose && this.ride?.road && !this.ride.turn) {
+      this.startFromShop = false;
+      const ride = this.ride;
+      if (this.mode === "delivery" && !this.driving) {
+        const d = (s: RestStop) => Math.hypot(s.roadX - pose.x, s.roadZ - pose.z);
+        const st = restStopsNear(b, this.roads.net.roads, pose.x, pose.z, START_SHOP_REACH, (x, z) => this.inDeliveryArea(x, z) && this.inOpenArea(x, z), this.restCache)
+          .filter((s) => s.kind === "bike" && this.roads.net.roads.has(s.road))
+          .sort((p, q) => d(p) - d(q))[0];
+        if (st) {
+          // 店の前の道へ移す（視点は店先を見るので、移るのは見えない）
+          if (ride.pos.road !== st.road || d(st) > REST_STOP_RANGE.bike) {
+            ride.upcoming = null;
+            ride.setGoal(null);
+            ride.pos = { road: st.road, s: st.s, dir: 1 };
+          }
+          ride.speed = 0;
+          if (this.feat.shops) this.showRest(st, "");
+          else this.shopOut = { st, phase: "wait", t: 0, path: null, walked: 0, eye: null };
+        }
+      }
+    }
     const near = pose ? this.restStops.filter((s) => Math.hypot(s.x - pose.x, s.z - pose.z) < 260) : [];
+    const so = this.shopOut?.st;
+    if (so && !near.some((s) => s.id === so.id)) near.push(so);
     this.view.restStops.update(near, this.view.originX, this.view.originZ);
   }
 
@@ -3482,7 +3526,7 @@ export class Game {
     if (!coach || !ride || this.watching || !this.deliveryArea) return;
     coach.tick();
     const now = performance.now();
-    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.joinCard?.isOpen) return;
+    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.shopOut || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.joinCard?.isOpen) return;
     this.guideCheckAt = now;
     const root = this.hud.root;
     const own = this.market?.own() ?? null;
