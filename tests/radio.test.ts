@@ -1,5 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { BARS, SONGS_PER_STATION, gapAfter, STATIONS, STATION_IDS, breakNotice, cycleSeconds, makeSong, nextStation, parseStation, radioAt, song } from "../src/audio/radio.ts";
+import {
+  BARS,
+  SONGS_PER_STATION,
+  gapAfter,
+  STATIONS,
+  STATION_IDS,
+  TRIVIA_ORDER,
+  breakNotice,
+  cycleSeconds,
+  makeSong,
+  nextStation,
+  parseStation,
+  radioAt,
+  slotsOf,
+  song,
+  triviaAt,
+  triviaGap,
+} from "../src/audio/radio.ts";
 
 describe("ゲーム内ラジオ（App Store の草案 7.13）", () => {
   it("同じ局・番号なら同じ曲を作る。局の型の範囲に収まる", () => {
@@ -57,8 +74,8 @@ describe("ゲーム内ラジオ（App Store の草案 7.13）", () => {
         expect(p.t).toBeGreaterThanOrEqual(0);
         expect(p.t).toBeLessThan(p.song.dur + gapAfter(id, p.song.index));
       }
-      expect(seen.size).toBe(SONGS_PER_STATION);
-      expect(gaps).toBeGreaterThanOrEqual(SONGS_PER_STATION - 1);
+      expect(seen.size).toBe(slotsOf(id));
+      expect(gaps).toBeGreaterThanOrEqual(slotsOf(id) - 1);
     }
     // 局ごとに始まりがずれる（同じ時刻に別の曲・別の所）
     const t = 1_800_000_123;
@@ -66,16 +83,37 @@ describe("ゲーム内ラジオ（App Store の草案 7.13）", () => {
     expect(new Set(pos.map((p) => `${p.song.station}:${p.song.index}:${Math.round(p.t)}`)).size).toBe(3);
   });
 
-  it("選局の順は 切 → しおかぜ便り → はまなす島ニュース → まどろみ → 切。保存の値を読む（前の局の値は切）", () => {
-    expect(nextStation(null)).toBe("shiokaze");
-    expect(nextStation("shiokaze")).toBe("news");
+  it("選局の順は 切 → はまなす雑学室 → はまなす島ニュース → まどろみ → 切。保存の値を読む（前の局の値は切。隠したしおかぜ便りは雑学の局）", () => {
+    expect(nextStation(null)).toBe("trivia");
+    expect(nextStation("trivia")).toBe("news");
     expect(nextStation("chill")).toBe(null);
     expect(nextStation(null, -1)).toBe("chill");
-    expect(nextStation("shiokaze", -1)).toBe(null);
+    expect(nextStation("trivia", -1)).toBe(null);
+    expect(parseStation("shiokaze")).toBe("trivia");
     expect(parseStation("news")).toBe("news");
     expect(parseStation("machikado")).toBe(null);
     expect(parseStation("off")).toBe(null);
     expect(parseStation(null)).toBe(null);
+  });
+
+  it("雑学の局: 曲の間は後に語る本の長さで決まり、1 巡りに全部の本が 8 回ずつ（曲を替えて）入る（声の草案 17 章）", () => {
+    const n = TRIVIA_ORDER.length;
+    expect(n).toBeGreaterThan(0);
+    expect(slotsOf("trivia")).toBe(SONGS_PER_STATION * n);
+    for (let i = 0; i < slotsOf("trivia"); i++) {
+      const p = triviaAt(i)!;
+      expect(gapAfter("trivia", i)).toBeCloseTo(triviaGap(p.parts), 6);
+      // 曲は 8 曲を回す（同じ曲の題）
+      expect(song("trivia", i).title.ja).toBe(song("trivia", i % SONGS_PER_STATION).title.ja);
+      expect(song("trivia", i).index).toBe(i);
+    }
+    const ids = new Set(Array.from({ length: n }, (_, i) => triviaAt(i)!.id));
+    expect(ids.size).toBe(n);
+    // 1 本の曲の間は 2〜3 分ほど
+    for (const p of TRIVIA_ORDER) {
+      expect(triviaGap(p.parts)).toBeGreaterThan(90);
+      expect(triviaGap(p.parts)).toBeLessThan(240);
+    }
   });
 
   it("曲の間の知らせは時刻・天気・この先の天気・今日の目当てを 1 行に並べる", () => {

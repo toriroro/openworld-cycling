@@ -187,6 +187,7 @@ export class SoundSystem {
     this.radio.onSong = (s) => this.onRadioSong(s);
     this.voice = new RadioVoice(ctx);
     this.voice.enabled = this.voiceOn;
+    this.voice.info = () => this.radioInfo();
     this.voice.out.connect(this.radioBus);
     this.radio.onBreak = (id, b) => {
       this.onRadioBreak(id);
@@ -264,6 +265,8 @@ export class SoundSystem {
     const s = radioJumpTo(this.station, long);
     this.voice?.stop();
     this.radio.resync();
+    // 雑学の局は飛んだ先の本を読み直す
+    void this.voice?.prepare(this.station);
     return s;
   }
 
@@ -546,7 +549,7 @@ export class SoundSystem {
       buses: { ...this.busVol },
       otherAudio: this.otherAudio,
       bgmGain: Math.round((this.buses.get("bgm")?.gain.value ?? 0) * 1000) / 1000,
-      radio: this.radio ? { station: this.station, now: summarize(this.radio.nowPlaying()), notes: { ...this.radio.notes }, cut: this.radio.cut, gain: Math.round(this.radio.out.gain.value * 1000) / 1000, bed: this.radio.bedGain, vol: this.radioVol, voice: this.voice ? { on: this.voiceOn, loaded: this.voice.loaded, ...this.voice.count, script: !!this.voice.script } : null } : null,
+      radio: this.radio ? { station: this.station, now: summarize(this.radio.nowPlaying()), notes: { ...this.radio.notes }, cut: this.radio.cut, gain: Math.round(this.radio.out.gain.value * 1000) / 1000, bed: this.radio.bedGain, vol: this.radioVol, voice: this.voice ? { on: this.voiceOn, loaded: this.voice.loaded, trivia: this.voice.triviaLoaded, ...this.voice.count, script: !!this.voice.script } : null } : null,
       musicOut: this.music ? Math.round(this.music.out.gain.value * 1000) / 1000 : null,
       music: this.music ? { scene: this.music.scene, track: this.music.track, timbre: this.music.timbre, tracks: this.music.tracks, switches: this.music.switches.slice(0, 8), notes: { ...this.music.notes } } : null,
       played: this.played.slice(),

@@ -1,0 +1,262 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.words.06",
+      "genre": "words",
+      "title": "ひらがなとカタカナの生まれ方",
+      "names": [],
+      "facts": [
+        "万葉仮名は漢字を主に音のために使って日本語を書き表す方法である",
+        "ひらがなは漢字を崩した形から生まれ、あは安、かは加に由来する",
+        "カタカナは主に漢字の一部を取った形から生まれ、アは阿、カは加に由来する",
+        "カタカナの成立には漢文の脇に読みなどを書き添える工夫が関わった",
+        "かつて同じ音を表す仮名には複数の形があり、現在は標準的な字体が定まっている",
+        "現代ではひらがなは助詞や送り仮名などに、カタカナは外来語などに用いられる"
+      ],
+      "parts": [
+        {
+          "text": "手紙や荷物の宛名には、漢字の間にひらがなが並んでいますし、町の看板にはカタカナも見かけますが、この二種類の仮名が、もともと同じ漢字という文字から生まれたことをご存じでしょうか。",
+          "en": "On letters and parcels, hiragana appear alongside kanji, while shop signs often feature katakana. Did you know that these two kinds of kana originally developed from the same source, Chinese characters?"
+        },
+        {
+          "text": "昔の人は、日本語の言葉を書き表すために漢字を使いました。その際、漢字が表す意味とは別に、文字の音を借りて言葉を記すこともありました。このような文字の使い方を、万葉仮名と呼んでいます。",
+          "en": "People long ago used Chinese characters to write Japanese words. They sometimes borrowed the sound of a character rather than its meaning. This way of using characters is known as man’yogana."
+        },
+        {
+          "text": "音を表すための漢字を、筆で崩して書くうちに、ひらがなのもとになる形が生まれました。曲線の多い、なじみ深い文字です。たとえば、ひらがなの最初のあという文字は、安心という言葉の安の字から来ています。",
+          "en": "As people wrote phonetic characters in flowing brushstrokes, shapes that would become hiragana emerged. Their curved forms are familiar today. The hiragana character a, for instance, comes from the character for peace or ease, as used in the word anshin."
+        },
+        {
+          "text": "それに対してカタカナでは、漢字の一部分を取り出して使うという工夫がなされました。カタカナのアは、阿吽という言葉の阿の字の一部に由来します。ひらがなとはもとの漢字も異なり、出来上がった文字の形も違います。",
+          "en": "Katakana developed through a different approach: taking parts of Chinese characters. The katakana a comes from part of the character pronounced a in the word aun, written 阿. Its source character and resulting shape differ from those of hiragana a."
+        },
+        {
+          "text": "昔、漢文を日本語で読むときには、本文の脇に読み方などを書き添えることがありました。狭い場所に書き込むのですから、漢字を丸ごと書くよりも、短い線で表せるほうが都合がよかったわけです。",
+          "en": "When people read classical Chinese texts in Japanese, they sometimes added reading notes beside the original text. Space was limited, so a character made with a few short strokes was more convenient than writing a whole kanji."
+        },
+        {
+          "text": "中には、ひらがなもカタカナも、もとの漢字が同じものがあります。かという音の文字は、その一例です。加えるという意味の加の字を崩したものがひらがなのかで、その一部を取ったものがカタカナのカです。",
+          "en": "Some hiragana and katakana share the same source character. Take ka, for example. The hiragana ka developed from a cursive form of the kanji meaning to add, while katakana ka came from part of that same character."
+        },
+        {
+          "text": "また、昔は同じ音を表すための仮名が、今よりもいろいろありました。漢字を音のために使っていた頃には、同じ音に当てられる漢字がいくつもあったからです。現在使う標準的な仮名の形は、後に定まったものなのです。",
+          "en": "In the past, there were more alternative kana forms for the same sound. This was because several different Chinese characters could represent a single sound. The standard kana shapes we use today were established later."
+        },
+        {
+          "text": "現代の文章では、助詞や漢字の後に添える送り仮名などに、ひらがなが用いられます。カタカナは外国から入った言葉を書くときなどに使われます。同じ音を表す二種類の文字が、一つの文章の中で役割を分けています。",
+          "en": "In modern writing, hiragana are used for grammatical particles and endings attached to kanji, among other things. Katakana are often used for words borrowed from other languages. The two scripts represent the same sounds but serve different roles within a text."
+        },
+        {
+          "text": "こうして考えてみると、普段は何気なく書き分けている仮名にも、筆で文字を書いていた時代の工夫が残っているのですね。丸みのある文字と短い線の文字、どちらにも漢字から続いてきた長い歴史があります。",
+          "en": "Seen this way, the kana we use without much thought still carry traces of the ingenuity of the brush-writing age. Both the rounded characters and those made of short strokes have a long history that stretches back to Chinese characters."
+        }
+      ]
+    },
+    {
+      "id": "trivia.words.07",
+      "genre": "words",
+      "title": "音で様子を伝える言葉",
+      "names": [],
+      "facts": [
+        "オノマトペには物音や鳴き声を表す擬音語と、動きや状態を表す擬態語などがある",
+        "ざあざあ、ぽつぽつは雨の降り方や音を異なる形で表す",
+        "つるつる、ざらざらは表面の感触を表せる",
+        "ころころとごろごろのように濁音の有無で語感が変わる例がある",
+        "くるりとくるくるのように繰り返しの有無で動きの表し方が変わる",
+        "一つのオノマトペが音と状態の両方に使われる場合がある"
+      ],
+      "parts": [
+        {
+          "text": "雨がざあざあと降るというのと、ぽつぽつと降るというのとでは、同じ雨の話でも、ずいぶん違った情景を表すことができますが、今日は、こうした短い音の並びで物事の様子を伝える言葉についてお話しします。",
+          "en": "Rain falling zaa-zaa, in a steady downpour, paints quite a different picture from rain falling potsu-potsu, in scattered drops. Today, let us look at words that convey a scene through short patterns of sound."
+        },
+        {
+          "text": "こうした言葉は、まとめてオノマトペと呼ばれています。物がぶつかる音や動物の鳴き声など、実際に耳に聞こえるものをまねた言葉があります。言葉の音を使って、もとの音がどんなものだったかを表そうとするのですね。",
+          "en": "These expressions are collectively called onomatopoeia. Some imitate sounds we can actually hear, such as objects colliding or animals calling. The sounds of the words themselves help convey what the original noises were like."
+        },
+        {
+          "text": "ところが、音を立てないものについても、似たような言葉が使えます。たとえば、磨かれた板の表面はつるつる、粗い紙の表面はざらざらと表現できます。どちらも、音ではなく、手で触れたときの感触を伝える言葉です。",
+          "en": "Yet similar expressions can describe things that make no sound. A polished board might be tsuru-tsuru, smooth and slippery, while coarse paper is zara-zara, rough to the touch. These words describe textures rather than noises."
+        },
+        {
+          "text": "実際の音を表すものを擬音語、物の状態や動きなどを表すものを擬態語と呼ぶことがあります。雨の音を表す言葉も、板の手触りを表す言葉も、こうした言葉の仲間です。耳だけでも、違った感覚を表現できるのです。",
+          "en": "Words that represent actual sounds are often called sound-imitating words, while those describing states or movements are called mimetic words. Both the sound of rain and the feel of a board belong to this family. Spoken language can evoke more than one sense."
+        },
+        {
+          "text": "よく似た音の言葉でも、濁った音になると、表す様子が変わることがあります。小さな玉が転がるなら、ころころ。大きく重い物が転がるなら、ごろごろ。同じ転がるという動きでも、言葉を替えると重さの感じが違ってきます。",
+          "en": "Even very similar sound patterns can suggest different things when a consonant becomes voiced. A little ball might roll koro-koro, while something heavier rolls goro-goro. Both express rolling, but the change in sound suggests a different sense of weight."
+        },
+        {
+          "text": "繰り返す音にも特徴があります。くるりと回る、と言えば、一度向きを変えるような動きを表せます。くるくると回る、と言えば、回転が続く様子を表すことができます。動きの回数や続き方も、音の並びで伝えられるわけです。",
+          "en": "Repeated sounds have their own qualities. Kururi can describe a single turn, while kuru-kuru can suggest continuous spinning. The pattern of a word can help convey whether an action happens once or keeps going."
+        },
+        {
+          "text": "もっとも、どの言葉が音を表し、どの言葉が様子を表すのかは、いつもきっちり分かれているわけではありません。ごろごろという言葉は、重い物が転がる様子にも使えますし、雷が鳴る音を表すときにも使えます。",
+          "en": "Of course, the boundary between sound words and mimetic words is not always clear. Goro-goro can describe a heavy object rolling, but it can also represent the rumble of thunder."
+        },
+        {
+          "text": "雨が降っています、とだけ言う場合と、雨がぽつぽつと降っています、と言う場合を比べてみると、違いが分かります。降っているという出来事そのものは同じでも、後の言い方には、雨の細かな降り方まで含まれているのです。",
+          "en": "Compare simply saying that it is raining with saying that rain is falling potsu-potsu. Both describe the same kind of event, but the latter also conveys the particular way the drops are falling."
+        },
+        {
+          "text": "町の道の様子を言葉にするときにも、たとえば旗がぱたぱた、車輪がくるくるといった具合に、動きや音を短く添えることができます。普段の会話には、こんな小さな音の表現がいくつも紛れ込んでいるのですね。",
+          "en": "The same applies to descriptions of a town street: a flag flaps pata-pata, and a wheel spins kuru-kuru. These little sound patterns are tucked into everyday conversation, adding a sense of movement or noise."
+        }
+      ]
+    },
+    {
+      "id": "trivia.words.08",
+      "genre": "words",
+      "title": "前からも後ろからも読める言葉",
+      "names": [],
+      "facts": [
+        "回文は前後どちらから文字を読んでも同じになる語句や文である",
+        "日本語では仮名に直して回文かどうかを考えることがあり、トマト、新聞紙、まさか逆さまが例となる",
+        "回文では中央を挟んだ対応する位置の文字が等しく、いいのように偶数文字でも成立する",
+        "回文は助詞を含む文でも成立し、私負けましたわ、留守に何するが例となる",
+        "英語にも回文があり、レベルやマダムが例となる。文では空白や句読点を無視することがある"
+      ],
+      "parts": [
+        {
+          "text": "新聞紙という言葉を、仮名にして後ろから一文字ずつ読んでみると、やはり新聞紙になりますが、世の中には、このように文字の並びを逆さにしても変わらない、ちょっと変わった言葉の仲間があります。",
+          "en": "If you write the Japanese word for newspaper, shinbunshi, in kana and read the characters backward, you get the very same word. It belongs to an unusual group of expressions that remain unchanged when reversed."
+        },
+        {
+          "text": "このような言葉や文章を、回文と呼びます。短い例ならトマトがあります。最初がトで、真ん中がマ、最後がトです。順番を反対にしても、ト、マ、トになりますから、これも立派な回文というわけです。",
+          "en": "Such words and sentences are called palindromes. A short Japanese example is tomato. The first kana is to, the middle one ma, and the last one to. Reverse their order and you still have to, ma, to, so it is a proper palindrome."
+        },
+        {
+          "text": "回文には、中央を境にして、両側の同じ位置に同じ文字が並ぶという特徴があります。五文字なら、最初と最後、二番目と四番目の文字がそれぞれ同じになります。真ん中の文字は一つだけで、相手を必要としません。",
+          "en": "In a palindrome, matching positions on either side of the center contain the same characters. With five characters, the first matches the last, and the second matches the fourth. The middle character stands alone and needs no partner."
+        },
+        {
+          "text": "もちろん、文字の数が偶数でも回文は成立します。よいという意味の、いい、という言葉なら二文字で成立します。四文字の並びを作るときには、外側の二文字を同じにし、内側の二文字も同じにすれば、左右対称になります。",
+          "en": "Of course, a palindrome can have an even number of characters. The Japanese word ii, meaning good, works with just two kana. To make a four-character pattern, match the outer pair and then the inner pair, and the result is symmetrical."
+        },
+        {
+          "text": "単語だけでなく、いくつかの言葉をつないでも回文になります。まさか逆さま、と口に出してみると、ま、さ、か、さ、か、さ、まという並びです。漢字のままでは違った形ですが、仮名に直すと前後がそろうのですね。",
+          "en": "Palindromes can be made from several words, not just single ones. The Japanese phrase masaka sakasama, meaning roughly “surely not upside down,” has a symmetrical sequence of kana. The kanji may look different, but the kana match in both directions."
+        },
+        {
+          "text": "文章にした例では、私負けましたわ、というものもあります。仮名に直すと前後が同じです。留守に何する、という言い方も回文になります。言葉と言葉の間に入る助詞まで含めて、全体の並びをそろえているのです。",
+          "en": "There are whole-sentence examples too. Watashi makemashita wa, or “I lost,” is a palindrome in kana. So is rusu ni nani suru, roughly “What will you do while someone is away?” Even the grammatical particles form part of the matching pattern."
+        },
+        {
+          "text": "日本語だけにある言葉遊びではありません。英語でも、レベルやマダムという単語は、アルファベットを逆からたどっても元のつづりと同じになります。日本語の仮名ではなく、英語の文字の並びを逆にする遊びです。",
+          "en": "This word game is not unique to Japanese. In English, words such as level and madam have the same spelling when read backward. The principle is the same, but it is the sequence of alphabetic letters that is reversed."
+        },
+        {
+          "text": "英語の文章で回文を作るときには、単語の間の空白や句読点を数えないことがあります。日本語でも、漢字の見た目ではなく、仮名に直した並びをもとにする例があります。何を一つの文字として扱うかが、少しずつ違うわけです。",
+          "en": "English sentence palindromes often ignore spaces and punctuation. Japanese examples may be based on their kana readings rather than the appearance of their kanji. The conventions about what counts as a character can therefore differ."
+        },
+        {
+          "text": "同じ言葉を前から後ろへ、そして後ろから前へとたどっても、そこにあるのは同じ文字の列です。意味を読む普段の文章とは少し違って、文字の順番そのものが遊びの材料になっているのが、回文というものなのです。",
+          "en": "Trace the word forward and then backward, and the sequence remains the same. Unlike ordinary reading, where we concentrate on meaning, palindromes turn the very order of the characters into the material of a word game."
+        }
+      ]
+    },
+    {
+      "id": "trivia.words.09",
+      "genre": "words",
+      "title": "風の名前はどちら向き",
+      "names": [],
+      "facts": [
+        "気象で風向は風が吹いてくる方角を表し、北風は北から南へ吹く",
+        "風向には東西南北、北東などの八方位や北北東などの十六方位が使われる",
+        "十六方位は一周を等しく十六に分けた方向で、北北東は北と北東の間にある",
+        "旗や吹き流しは風下に伸び、一般的な矢羽根形の風向計は矢印の先が風上を向く",
+        "風上と風下は風の方向を基準とする相対的な呼び方である"
+      ],
+      "parts": [
+        {
+          "text": "北風が吹くと聞いたとき、北へ向かって吹いている風だと思うでしょうか、それとも北からやって来る風だと思うでしょうか。風の名前に使う方角には、普段の行き先の言い方とは少し違う決まりがあるのです。",
+          "en": "When you hear of a north wind, do you picture it traveling toward the north or coming from the north? The directions in wind names follow a convention a little different from how we usually describe a destination."
+        },
+        {
+          "text": "気象の言葉でいう風向は、風が吹いてくる方向を指します。ですから、北風は北から来て、南へ向かう風です。東風なら東から来て、西へ向かいます。行き着く先ではなく、風がやって来た側を名前にしているのですね。",
+          "en": "In meteorology, wind direction refers to where the wind comes from. A north wind comes from the north and travels south. An east wind comes from the east and travels west. Its name describes the direction of origin, not the destination."
+        },
+        {
+          "text": "自転車で北へ向かうと言えば、普通は目的地の方角が北であるという意味になります。それに対して、北の風が吹くと言えば、風は反対の方へ進みます。北という同じ言葉でも、何について話しているかで意味が変わるわけです。",
+          "en": "If you say you are cycling north, you normally mean that north is your direction of travel. A north wind, however, moves the opposite way. The very same direction word is interpreted differently depending on what it describes."
+        },
+        {
+          "text": "方角の名前は、東、西、南、北の四つだけではありません。北と東の間に北東があり、南と東の間には南東があります。このように間の方向を加えた八方位なら、斜めから吹いてくる風のことも、もう少し詳しく表せます。",
+          "en": "Direction names are not limited to north, south, east and west. Northeast lies between north and east, and southeast between south and east. Adding these intermediate directions gives us eight points of the compass and lets us describe diagonal winds more precisely."
+        },
+        {
+          "text": "さらに細かい呼び方が、十六方位です。たとえば、北北東は北と北東との間にある方角です。北東と東との間なら東北東になります。最初に北や東のどちらが来るかによって、元の方角のどちら側に近いかが分かります。",
+          "en": "A finer system uses sixteen compass points. North-northeast lies between north and northeast, while east-northeast lies between northeast and east. The first part of each name tells you which of the main directions it is closer to."
+        },
+        {
+          "text": "この十六方位では、一周を十六の等しい幅に分けています。北から順に名前をつければ、隣の方角との間隔はどこでも同じです。北北東などの長い名前にも、方角を細かく区切って表すための仕組みがあるのです。",
+          "en": "The sixteen-point compass divides a full circle into sixteen equal intervals. As you go around from north, the gap between each neighboring direction stays the same. Those longer names, such as north-northeast, follow a regular system for describing finer directions."
+        },
+        {
+          "text": "港などにある吹き流しは、風が進む側に伸びます。旗も同じようになびきますね。北から風が吹けば、南へ伸びるということです。吹き流しの先が向く方向と、気象の風向の名前とでは、反対側を指していることになります。",
+          "en": "A windsock at a harbor extends in the direction the wind travels, much as a flag streams in the wind. If the wind comes from the north, the sock extends south. The direction its tail points is therefore opposite to the meteorological name for the wind."
+        },
+        {
+          "text": "一方、矢羽根のついた一般的な風向計では、矢印の先が風の来る方を向きます。風が来る側を風上、風が進む側を風下と呼びますが、風が逆向きになれば、先ほどの風上は風下に変わります。場所に固定された名前ではありません。",
+          "en": "A typical arrow-shaped weather vane, on the other hand, points into the wind. The side the wind comes from is upwind, and the side it travels toward is downwind. If the wind reverses, the former upwind side becomes downwind. These names are relative, not fixed to a place."
+        },
+        {
+          "text": "港の旗がどちらへなびいているかという話と、天気予報で聞く風の方角の話は、同じ風を違う側から表したものです。風の名前を耳にしたら、その風がどこへ行くかではなく、どちらから来るかを表しているのですね。",
+          "en": "The direction a harbor flag streams and the wind direction given in a forecast describe the same wind from opposite sides. In a wind name, it is the direction the wind comes from, rather than where it is going, that matters."
+        }
+      ]
+    },
+    {
+      "id": "trivia.words.10",
+      "genre": "words",
+      "title": "英語に似ている日本語",
+      "names": [],
+      "facts": [
+        "和製英語には英語の語や要素を用いて日本語の中で独自の形や意味を持つようになった言葉がある",
+        "日本語のマンションに対して英語のマンションは通常大きく立派な邸宅を意味する。集合住宅の個々の住戸はアパートメントなどと呼ばれる",
+        "日本語のコンセントは英語でアウトレットやソケットなどと呼ぶ",
+        "日本語のベビーカーは英語でストローラーやプッシュチェアなどと呼ぶ",
+        "日本語のガソリンスタンドは英語でガスステーションやペトロールステーションなどと呼ぶ",
+        "英語の地域によって同じ物を表す言葉が異なる場合がある"
+      ],
+      "parts": [
+        {
+          "text": "町でよく耳にするマンションという言葉ですが、英語でも同じような音の言葉があり、そちらでは普通、集合住宅ではなく、大きく立派な邸宅を意味します。音がよく似ていても、指しているものが違う場合があるのですね。",
+          "en": "The Japanese word manshon is a familiar part of town life. English has a very similar-sounding word, mansion, but it usually means a large, impressive private home rather than an apartment building. Similar sounds do not always refer to the same thing."
+        },
+        {
+          "text": "英語の言葉やその一部分を取り入れ、日本語の中で独自の形や意味を持つようになった言葉を、和製英語と呼ぶことがあります。英語から借りた言葉がすべて和製英語なのではなく、元の言い方との違いがあるものを指す呼び名です。",
+          "en": "Words built from English elements that have developed a distinct form or meaning in Japanese are often called wasei-eigo, or Japanese-made English. The term does not cover every borrowing from English; it refers to expressions that differ from ordinary English usage."
+        },
+        {
+          "text": "たとえば日本語でマンションと言えば、いくつもの住まいが一つの建物に入っている住宅を指すことがあります。英語でそうした住まいを指す言い方には、アパートメントなどがあります。同じ建物でも、使う言葉が違うのです。",
+          "en": "In Japanese, manshon can refer to a residential building containing several separate homes. In English, an individual home of this kind might be called an apartment. The vocabulary used for the same type of housing differs."
+        },
+        {
+          "text": "台所や部屋の壁にある電気の差し込み口は、日本語ではコンセントと呼びますね。英語でその場所を指すなら、アウトレットやソケットという言葉などが使われます。英語らしい音の日本語でも、そのまま置き換えられるとは限りません。",
+          "en": "The electrical receptacle in a kitchen or living room wall is called a konsento in Japanese. In English, it is commonly called an outlet or a socket. A Japanese expression that sounds English cannot necessarily be used unchanged in English conversation."
+        },
+        {
+          "text": "小さな子どもを乗せて押す車は、日本語ではベビーカーという名前です。赤ちゃんという意味のベビーと、車という意味のカーを組み合わせています。日本語では、その二つの音を聞くだけで、どんな道具の話かが伝わります。",
+          "en": "A wheeled seat pushed along with a young child inside is called a baby car in Japanese. It combines the English words baby and car. In Japanese, those two elements together are enough to identify the object being discussed."
+        },
+        {
+          "text": "同じ道具は英語ではストローラーやプッシュチェアなどと呼ばれます。英語の中でも地域によって使う言葉が異なる例です。日本語の名前と英語の名前を一対一で結びつけるよりも、いくつかの呼び方があると考える方が実際に近いのです。",
+          "en": "In English, the same object is called a stroller or a pushchair, among other names. Usage varies between English-speaking regions. Rather than matching one Japanese word to just one English word, it is more accurate to recognize that several names may exist."
+        },
+        {
+          "text": "道路沿いのガソリンスタンドも、英語の要素を組み合わせた日本語です。英語では、ガスステーションやペトロールステーションなどという呼び名が使われます。燃料を表す言葉自体にも、英語の地域による違いがあります。",
+          "en": "The roadside gasoline stand is another Japanese expression made from English elements. English speakers use names such as gas station and petrol station. Even the words used for the fuel itself vary between regions."
+        },
+        {
+          "text": "こうした言葉は、日本語の中で使われているときには、それぞれの意味を持つ普通の言葉です。もとの英語と違っているからといって、日本語として誤りであるわけではありません。英語で同じ物を指す言い方が別にある、ということです。",
+          "en": "These expressions are perfectly ordinary words with established meanings in Japanese. Being different from the original English does not make them incorrect Japanese. It simply means that English has other ways of referring to the same things."
+        },
+        {
+          "text": "いつも通る道の看板や、家の中で使う言葉にも、こうした日本語と英語の違いが見つかります。外国の言葉を取り入れながら、日本語の中で独自の意味や組み合わせが生まれた、身近な例と言えそうですね。",
+          "en": "Even the signs along familiar streets and the words used at home reveal these differences between Japanese and English. They are everyday examples of how a language can borrow foreign vocabulary while developing meanings and combinations of its own."
+        }
+      ]
+    }
+  ]
+}

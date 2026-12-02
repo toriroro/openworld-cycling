@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 14,
  "credits": [
   "AivisSpeech: まお",
   "AivisSpeech: 阿井田 茂",
@@ -1873,6 +1873,2706 @@
    "dur": 4.99,
    "sig": "ba7aae58eab1",
    "wavSig": "0ae0b17d0e57"
+  },
+  "trivia.animal.01.1": {
+   "dur": 13.33,
+   "sig": "f8579dbf703b",
+   "wavSig": "674fad85a30a"
+  },
+  "trivia.animal.01.2": {
+   "dur": 16.19,
+   "sig": "46d53b3d65b5",
+   "wavSig": "3ab67d38541c"
+  },
+  "trivia.animal.01.3": {
+   "dur": 17.26,
+   "sig": "adbf40bb4712",
+   "wavSig": "d4500110c314"
+  },
+  "trivia.animal.01.4": {
+   "dur": 16.9,
+   "sig": "19878527f04d",
+   "wavSig": "96abc6ac3a44"
+  },
+  "trivia.animal.01.5": {
+   "dur": 18.4,
+   "sig": "115cac2da1af",
+   "wavSig": "71999d49f4b2"
+  },
+  "trivia.animal.01.6": {
+   "dur": 15.48,
+   "sig": "cce174639cda",
+   "wavSig": "77be8f03d565"
+  },
+  "trivia.animal.01.7": {
+   "dur": 16.4,
+   "sig": "6bd6e4f42aa8",
+   "wavSig": "2c5c5f872e48"
+  },
+  "trivia.animal.01.8": {
+   "dur": 16,
+   "sig": "05d88eecb66c",
+   "wavSig": "76406abf7cbb"
+  },
+  "trivia.animal.01.9": {
+   "dur": 14.7,
+   "sig": "681387ca0c62",
+   "wavSig": "9b41daf4c4d3"
+  },
+  "trivia.animal.02.1": {
+   "dur": 15.8,
+   "sig": "8f493af5590a",
+   "wavSig": "4cd12e5c2718"
+  },
+  "trivia.animal.02.2": {
+   "dur": 15.6,
+   "sig": "b176e1973e93",
+   "wavSig": "7eda4fd1103f"
+  },
+  "trivia.animal.02.3": {
+   "dur": 18.5,
+   "sig": "7e4aab556fd4",
+   "wavSig": "c8cb58f207d2"
+  },
+  "trivia.animal.02.4": {
+   "dur": 16.1,
+   "sig": "750c4fd14dfb",
+   "wavSig": "13ad326a11e1"
+  },
+  "trivia.animal.02.5": {
+   "dur": 18,
+   "sig": "9f2c0da2d89d",
+   "wavSig": "421519aaa227"
+  },
+  "trivia.animal.02.6": {
+   "dur": 18.11,
+   "sig": "536a8b4526f7",
+   "wavSig": "3b605b0518c9"
+  },
+  "trivia.animal.02.7": {
+   "dur": 16.16,
+   "sig": "3e5a46678040",
+   "wavSig": "25bace0591db"
+  },
+  "trivia.animal.02.8": {
+   "dur": 16.9,
+   "sig": "25945ac8136f",
+   "wavSig": "93a93363d446"
+  },
+  "trivia.animal.02.9": {
+   "dur": 13.2,
+   "sig": "6d1bdb242000",
+   "wavSig": "56e63cb39a40"
+  },
+  "trivia.animal.03.1": {
+   "dur": 15.22,
+   "sig": "c736ae3dd433",
+   "wavSig": "48cce0052cc0"
+  },
+  "trivia.animal.03.2": {
+   "dur": 16.01,
+   "sig": "d625adbc2d83",
+   "wavSig": "6c1af4494c68"
+  },
+  "trivia.animal.03.3": {
+   "dur": 17.38,
+   "sig": "2aab5ee025d7",
+   "wavSig": "b5c5ed817a74"
+  },
+  "trivia.animal.03.4": {
+   "dur": 16.8,
+   "sig": "713d8ba61dfb",
+   "wavSig": "2decd8334545"
+  },
+  "trivia.animal.03.5": {
+   "dur": 17.07,
+   "sig": "72fd4c21774e",
+   "wavSig": "036dc444ba1a"
+  },
+  "trivia.animal.03.6": {
+   "dur": 17,
+   "sig": "c6f7439defa8",
+   "wavSig": "b2334fb0369a"
+  },
+  "trivia.animal.03.7": {
+   "dur": 17.04,
+   "sig": "ca3b844347da",
+   "wavSig": "57ffe1c18b8c"
+  },
+  "trivia.animal.03.8": {
+   "dur": 16.2,
+   "sig": "3bf666330406",
+   "wavSig": "d4494f4e2d07"
+  },
+  "trivia.animal.03.9": {
+   "dur": 16.03,
+   "sig": "e6a3efc2c25d",
+   "wavSig": "851f5952a1ee"
+  },
+  "trivia.animal.04.1": {
+   "dur": 14.15,
+   "sig": "41bfb6d24302",
+   "wavSig": "9aa67089f553"
+  },
+  "trivia.animal.04.2": {
+   "dur": 17.8,
+   "sig": "b93cdd7ec270",
+   "wavSig": "6b97200a612a"
+  },
+  "trivia.animal.04.3": {
+   "dur": 16.69,
+   "sig": "d02a8f74d56d",
+   "wavSig": "714b4069f196"
+  },
+  "trivia.animal.04.4": {
+   "dur": 16,
+   "sig": "ec58e04e5166",
+   "wavSig": "93c4b3abd835"
+  },
+  "trivia.animal.04.5": {
+   "dur": 18.3,
+   "sig": "b2facc379b60",
+   "wavSig": "ea8f6c2cb3bd"
+  },
+  "trivia.animal.04.6": {
+   "dur": 17.64,
+   "sig": "0601d6fc6b11",
+   "wavSig": "b5d929389846"
+  },
+  "trivia.animal.04.7": {
+   "dur": 16.62,
+   "sig": "2df6d80ea915",
+   "wavSig": "eb5136d2172f"
+  },
+  "trivia.animal.04.8": {
+   "dur": 17.42,
+   "sig": "d54ec7f02df1",
+   "wavSig": "d88341290265"
+  },
+  "trivia.animal.04.9": {
+   "dur": 15.87,
+   "sig": "b63824cde5ab",
+   "wavSig": "d60f9aa9ca86"
+  },
+  "trivia.animal.05.1": {
+   "dur": 15.04,
+   "sig": "4fe0c8a041df",
+   "wavSig": "da7f8022c833"
+  },
+  "trivia.animal.05.2": {
+   "dur": 18.36,
+   "sig": "c9f4abb72873",
+   "wavSig": "1a7d6d9b1b8e"
+  },
+  "trivia.animal.05.3": {
+   "dur": 18.1,
+   "sig": "51cc004415cc",
+   "wavSig": "f4e9397d6c14"
+  },
+  "trivia.animal.05.4": {
+   "dur": 18.3,
+   "sig": "c70dfa0163d5",
+   "wavSig": "e290581cd3df"
+  },
+  "trivia.animal.05.5": {
+   "dur": 17.88,
+   "sig": "92b753cb650b",
+   "wavSig": "aeb1ac52a7a6"
+  },
+  "trivia.animal.05.6": {
+   "dur": 17.5,
+   "sig": "660c9e9a6651",
+   "wavSig": "a8d33f76cfbf"
+  },
+  "trivia.animal.05.7": {
+   "dur": 17.2,
+   "sig": "f5e4aa70de44",
+   "wavSig": "bc3378946e33"
+  },
+  "trivia.animal.05.8": {
+   "dur": 17.8,
+   "sig": "599e70171232",
+   "wavSig": "fb34429c7b62"
+  },
+  "trivia.animal.05.9": {
+   "dur": 15.6,
+   "sig": "76c2807b0fc1",
+   "wavSig": "2ba5e4a29b76"
+  },
+  "trivia.animal.06.1": {
+   "dur": 18.1,
+   "sig": "ca3381d5038f",
+   "wavSig": "a7617edfdd13"
+  },
+  "trivia.animal.06.2": {
+   "dur": 16.35,
+   "sig": "85a0875462e7",
+   "wavSig": "b043dcbc622a"
+  },
+  "trivia.animal.06.3": {
+   "dur": 18.5,
+   "sig": "3800b3ce7e17",
+   "wavSig": "f0a8fbc378ba"
+  },
+  "trivia.animal.06.4": {
+   "dur": 17.7,
+   "sig": "c7ca7c55deb7",
+   "wavSig": "64c2954e6d69"
+  },
+  "trivia.animal.06.5": {
+   "dur": 17.5,
+   "sig": "665c33c8db48",
+   "wavSig": "12c7ca342d6d"
+  },
+  "trivia.animal.06.6": {
+   "dur": 16.39,
+   "sig": "5f4cbb05dcfa",
+   "wavSig": "f4f0814e5f4c"
+  },
+  "trivia.animal.06.7": {
+   "dur": 18.65,
+   "sig": "96bce8633c0d",
+   "wavSig": "5d7ddd622105"
+  },
+  "trivia.animal.06.8": {
+   "dur": 16.04,
+   "sig": "331d3b396dce",
+   "wavSig": "e11fe34ab2eb"
+  },
+  "trivia.animal.06.9": {
+   "dur": 18.1,
+   "sig": "2ff2e63bbaa0",
+   "wavSig": "81e21fde58c3"
+  },
+  "trivia.animal.07.1": {
+   "dur": 16.62,
+   "sig": "dff693c75962",
+   "wavSig": "96001523f91c"
+  },
+  "trivia.animal.07.2": {
+   "dur": 16.2,
+   "sig": "b4d5f1ee32d0",
+   "wavSig": "f907d0f31ac7"
+  },
+  "trivia.animal.07.3": {
+   "dur": 18.7,
+   "sig": "fea8cb5e0c90",
+   "wavSig": "a4a2d5e9ba79"
+  },
+  "trivia.animal.07.4": {
+   "dur": 17.29,
+   "sig": "a5b78a332ef6",
+   "wavSig": "ef449a504b22"
+  },
+  "trivia.animal.07.5": {
+   "dur": 17.5,
+   "sig": "c25086685d16",
+   "wavSig": "61c74a03b34d"
+  },
+  "trivia.animal.07.6": {
+   "dur": 16.3,
+   "sig": "dc0ba33db9ed",
+   "wavSig": "c9896ec7b641"
+  },
+  "trivia.animal.07.7": {
+   "dur": 16.1,
+   "sig": "cc8c335e28c3",
+   "wavSig": "ea9d91e21374"
+  },
+  "trivia.animal.07.8": {
+   "dur": 17.56,
+   "sig": "1ecf732f1a19",
+   "wavSig": "d1d15795c62d"
+  },
+  "trivia.animal.07.9": {
+   "dur": 17.1,
+   "sig": "53980a0c27be",
+   "wavSig": "d5eea08c43de"
+  },
+  "trivia.animal.08.1": {
+   "dur": 16.9,
+   "sig": "1acececa35c2",
+   "wavSig": "985793ca3212"
+  },
+  "trivia.animal.08.2": {
+   "dur": 17.5,
+   "sig": "44f41c3e3e24",
+   "wavSig": "c565bb94757c"
+  },
+  "trivia.animal.08.3": {
+   "dur": 18.4,
+   "sig": "0fa6cf50e1d0",
+   "wavSig": "4b0041d6fa85"
+  },
+  "trivia.animal.08.4": {
+   "dur": 17.68,
+   "sig": "c0c04e10e426",
+   "wavSig": "53dd4806d99e"
+  },
+  "trivia.animal.08.5": {
+   "dur": 17.82,
+   "sig": "c57ddae142a9",
+   "wavSig": "34ce4a7dbcae"
+  },
+  "trivia.animal.08.6": {
+   "dur": 17.82,
+   "sig": "46606e9a64e6",
+   "wavSig": "717f29198bac"
+  },
+  "trivia.animal.08.7": {
+   "dur": 19.11,
+   "sig": "3c1e8be961c7",
+   "wavSig": "6302b4ecb1bc"
+  },
+  "trivia.animal.08.8": {
+   "dur": 17.9,
+   "sig": "15edbe357ec7",
+   "wavSig": "7abc11d59362"
+  },
+  "trivia.animal.08.9": {
+   "dur": 17.4,
+   "sig": "423a18b78197",
+   "wavSig": "00815077d5fe"
+  },
+  "trivia.animal.09.1": {
+   "dur": 18.91,
+   "sig": "7d512b945035",
+   "wavSig": "87425db5e873"
+  },
+  "trivia.animal.09.2": {
+   "dur": 20,
+   "sig": "430c55c2cd84",
+   "wavSig": "421d777e0251"
+  },
+  "trivia.animal.09.3": {
+   "dur": 17.2,
+   "sig": "6df1dfd5390e",
+   "wavSig": "72182f69337b"
+  },
+  "trivia.animal.09.4": {
+   "dur": 18,
+   "sig": "989952c5906a",
+   "wavSig": "4c0e7d3e16ec"
+  },
+  "trivia.animal.09.5": {
+   "dur": 17.75,
+   "sig": "340e3d63ebe2",
+   "wavSig": "cf5b2206fbc1"
+  },
+  "trivia.animal.09.6": {
+   "dur": 18.36,
+   "sig": "d61145f02212",
+   "wavSig": "8ab2dac3c9d4"
+  },
+  "trivia.animal.09.7": {
+   "dur": 18.6,
+   "sig": "3bdd1f3bfbcb",
+   "wavSig": "5ae6347acf31"
+  },
+  "trivia.animal.09.8": {
+   "dur": 17.45,
+   "sig": "eae379697731",
+   "wavSig": "dbfecf06a980"
+  },
+  "trivia.animal.09.9": {
+   "dur": 17.95,
+   "sig": "227fef951d4b",
+   "wavSig": "c9117d62a3bf"
+  },
+  "trivia.animal.10.1": {
+   "dur": 17.9,
+   "sig": "c5fbce1e71cf",
+   "wavSig": "3f8c646e272d"
+  },
+  "trivia.animal.10.2": {
+   "dur": 17.19,
+   "sig": "1a6558539ea5",
+   "wavSig": "a30b10fdc80d"
+  },
+  "trivia.animal.10.3": {
+   "dur": 17.98,
+   "sig": "d901511c40eb",
+   "wavSig": "5353cabc68a5"
+  },
+  "trivia.animal.10.4": {
+   "dur": 17.8,
+   "sig": "bb409bd21b81",
+   "wavSig": "52eb20e6136d"
+  },
+  "trivia.animal.10.5": {
+   "dur": 18.98,
+   "sig": "eff9e9a0b759",
+   "wavSig": "0dc3672b642a"
+  },
+  "trivia.animal.10.6": {
+   "dur": 17.6,
+   "sig": "88dbd27556ea",
+   "wavSig": "3fe2f69db5b2"
+  },
+  "trivia.animal.10.7": {
+   "dur": 18.97,
+   "sig": "dbac30515a5f",
+   "wavSig": "997cfbe65bfa"
+  },
+  "trivia.animal.10.8": {
+   "dur": 18.6,
+   "sig": "6ec468e1d9c6",
+   "wavSig": "1974b4cb70a6"
+  },
+  "trivia.animal.10.9": {
+   "dur": 17.49,
+   "sig": "788b8000dad0",
+   "wavSig": "21dfad9640c8"
+  },
+  "trivia.food.01.1": {
+   "dur": 15.08,
+   "sig": "5e495f064bfd",
+   "wavSig": "eb9a8503a850"
+  },
+  "trivia.food.01.2": {
+   "dur": 14.96,
+   "sig": "b5f5cdd3c5ed",
+   "wavSig": "54e369194071"
+  },
+  "trivia.food.01.3": {
+   "dur": 16,
+   "sig": "153e0e5a81be",
+   "wavSig": "8a24f2e445b6"
+  },
+  "trivia.food.01.4": {
+   "dur": 16.8,
+   "sig": "c7c5aec2b095",
+   "wavSig": "2179b1e062b2"
+  },
+  "trivia.food.01.5": {
+   "dur": 16.5,
+   "sig": "fadfb400f467",
+   "wavSig": "0d4a8b2e18cc"
+  },
+  "trivia.food.01.6": {
+   "dur": 17.3,
+   "sig": "ca91a9ba67b6",
+   "wavSig": "4cdf938b8286"
+  },
+  "trivia.food.01.7": {
+   "dur": 16.32,
+   "sig": "92ee45a572f8",
+   "wavSig": "fb66a0515947"
+  },
+  "trivia.food.01.8": {
+   "dur": 16.26,
+   "sig": "7a6084c0aa41",
+   "wavSig": "5beef23c7f89"
+  },
+  "trivia.food.01.9": {
+   "dur": 14.4,
+   "sig": "aa0d39208e28",
+   "wavSig": "0547210afedd"
+  },
+  "trivia.food.02.1": {
+   "dur": 15.2,
+   "sig": "1c942a47f8e9",
+   "wavSig": "4136272eb53e"
+  },
+  "trivia.food.02.2": {
+   "dur": 18.5,
+   "sig": "93bca40a9812",
+   "wavSig": "56219d17a296"
+  },
+  "trivia.food.02.3": {
+   "dur": 17.18,
+   "sig": "6b1b6ebc44f5",
+   "wavSig": "c6d62666d950"
+  },
+  "trivia.food.02.4": {
+   "dur": 16.8,
+   "sig": "6d50c7c66334",
+   "wavSig": "5c7bdabb3cf3"
+  },
+  "trivia.food.02.5": {
+   "dur": 17.25,
+   "sig": "631cd9b45cd5",
+   "wavSig": "7771b6ca0c79"
+  },
+  "trivia.food.02.6": {
+   "dur": 17.3,
+   "sig": "49bb93ce99ce",
+   "wavSig": "ef7e5d28a00a"
+  },
+  "trivia.food.02.7": {
+   "dur": 16,
+   "sig": "8893c4abd824",
+   "wavSig": "20e5c2d3d71c"
+  },
+  "trivia.food.02.8": {
+   "dur": 17.05,
+   "sig": "9afab6a0f54d",
+   "wavSig": "6efb55a866c7"
+  },
+  "trivia.food.02.9": {
+   "dur": 14.7,
+   "sig": "4d2bb1bf2b2b",
+   "wavSig": "7c4bc4e63f08"
+  },
+  "trivia.food.03.1": {
+   "dur": 14.86,
+   "sig": "5fcd064fb844",
+   "wavSig": "8ba8e5aefcef"
+  },
+  "trivia.food.03.2": {
+   "dur": 16.99,
+   "sig": "a8fad0225fb9",
+   "wavSig": "18395bcc4942"
+  },
+  "trivia.food.03.3": {
+   "dur": 17.7,
+   "sig": "499da41f54d5",
+   "wavSig": "8371908bfe33"
+  },
+  "trivia.food.03.4": {
+   "dur": 17.1,
+   "sig": "91e31bb23b4a",
+   "wavSig": "24639063f7ae"
+  },
+  "trivia.food.03.5": {
+   "dur": 16.5,
+   "sig": "ec19a6116204",
+   "wavSig": "783cb59ef1bf"
+  },
+  "trivia.food.03.6": {
+   "dur": 17.57,
+   "sig": "894f5c4d52d2",
+   "wavSig": "d1c15aad83ce"
+  },
+  "trivia.food.03.7": {
+   "dur": 16.84,
+   "sig": "a621f5158129",
+   "wavSig": "f3103f967e36"
+  },
+  "trivia.food.03.8": {
+   "dur": 15.1,
+   "sig": "a268c4385dfc",
+   "wavSig": "d52572ffb5ce"
+  },
+  "trivia.food.03.9": {
+   "dur": 14.18,
+   "sig": "a3494327ce33",
+   "wavSig": "b14183dc8155"
+  },
+  "trivia.food.04.1": {
+   "dur": 13.6,
+   "sig": "cb20f79e0f44",
+   "wavSig": "d3d5b3060217"
+  },
+  "trivia.food.04.2": {
+   "dur": 17.1,
+   "sig": "6bb87b906420",
+   "wavSig": "77c46f11c130"
+  },
+  "trivia.food.04.3": {
+   "dur": 19.24,
+   "sig": "e570a95c2d4b",
+   "wavSig": "aec9d6751f77"
+  },
+  "trivia.food.04.4": {
+   "dur": 17,
+   "sig": "111114d2375c",
+   "wavSig": "5ab144a2e1d8"
+  },
+  "trivia.food.04.5": {
+   "dur": 17.2,
+   "sig": "1c6161f86d89",
+   "wavSig": "354ab65032f5"
+  },
+  "trivia.food.04.6": {
+   "dur": 18.2,
+   "sig": "088752cd2f96",
+   "wavSig": "edc1b5563126"
+  },
+  "trivia.food.04.7": {
+   "dur": 16.9,
+   "sig": "7368f05b3b7b",
+   "wavSig": "655d8e87e000"
+  },
+  "trivia.food.04.8": {
+   "dur": 18.8,
+   "sig": "81c15c8d986f",
+   "wavSig": "47ea0b6972fc"
+  },
+  "trivia.food.04.9": {
+   "dur": 15.43,
+   "sig": "82c3679d16c2",
+   "wavSig": "ff0676399e30"
+  },
+  "trivia.food.05.1": {
+   "dur": 13.4,
+   "sig": "f6efa7b52837",
+   "wavSig": "41a561c57871"
+  },
+  "trivia.food.05.2": {
+   "dur": 16.4,
+   "sig": "d46678a7c96b",
+   "wavSig": "d3f025999ec3"
+  },
+  "trivia.food.05.3": {
+   "dur": 17.55,
+   "sig": "afa20cabd266",
+   "wavSig": "27c10d5c131f"
+  },
+  "trivia.food.05.4": {
+   "dur": 18,
+   "sig": "e17b44cfe99b",
+   "wavSig": "ccd1a95cf785"
+  },
+  "trivia.food.05.5": {
+   "dur": 17.7,
+   "sig": "1a91c0d44b88",
+   "wavSig": "dd8b673a208e"
+  },
+  "trivia.food.05.6": {
+   "dur": 17,
+   "sig": "ed47515a34f5",
+   "wavSig": "658061992dfa"
+  },
+  "trivia.food.05.7": {
+   "dur": 14.2,
+   "sig": "54fb57550cd9",
+   "wavSig": "8407f4267736"
+  },
+  "trivia.food.05.8": {
+   "dur": 15.17,
+   "sig": "6bcf1dc408b3",
+   "wavSig": "6a313c4d508a"
+  },
+  "trivia.food.05.9": {
+   "dur": 16.4,
+   "sig": "9eaba8bac440",
+   "wavSig": "02c2b4cec790"
+  },
+  "trivia.food.06.1": {
+   "dur": 15.47,
+   "sig": "a5024cf0e33b",
+   "wavSig": "6d16cde5e85b"
+  },
+  "trivia.food.06.2": {
+   "dur": 17,
+   "sig": "5787f17aaee1",
+   "wavSig": "a5b781faf1d8"
+  },
+  "trivia.food.06.3": {
+   "dur": 17.2,
+   "sig": "eb7a9a1a8a66",
+   "wavSig": "9ce6215ccc49"
+  },
+  "trivia.food.06.4": {
+   "dur": 18.33,
+   "sig": "b593004985c4",
+   "wavSig": "942ccb68c7f4"
+  },
+  "trivia.food.06.5": {
+   "dur": 16.8,
+   "sig": "209a76d2ec6f",
+   "wavSig": "385e62d1daed"
+  },
+  "trivia.food.06.6": {
+   "dur": 16,
+   "sig": "51a872b72d51",
+   "wavSig": "b8511237d8c9"
+  },
+  "trivia.food.06.7": {
+   "dur": 16.7,
+   "sig": "e85d8bbe777f",
+   "wavSig": "7f9ac6893858"
+  },
+  "trivia.food.06.8": {
+   "dur": 15.9,
+   "sig": "ff38857f9279",
+   "wavSig": "2738599d96f6"
+  },
+  "trivia.food.06.9": {
+   "dur": 14.8,
+   "sig": "1da8d63d2289",
+   "wavSig": "2123dc3a5472"
+  },
+  "trivia.food.07.1": {
+   "dur": 15.7,
+   "sig": "09a30355e20d",
+   "wavSig": "1d978d32fcf9"
+  },
+  "trivia.food.07.2": {
+   "dur": 16.89,
+   "sig": "dfee510bfe38",
+   "wavSig": "7b931bc9d505"
+  },
+  "trivia.food.07.3": {
+   "dur": 18.3,
+   "sig": "7fb12dec029a",
+   "wavSig": "44d53ff7ac54"
+  },
+  "trivia.food.07.4": {
+   "dur": 16.48,
+   "sig": "5b70b2b2953f",
+   "wavSig": "610c0f9d64e7"
+  },
+  "trivia.food.07.5": {
+   "dur": 16.05,
+   "sig": "64b5fe478c31",
+   "wavSig": "12077ba05597"
+  },
+  "trivia.food.07.6": {
+   "dur": 17.5,
+   "sig": "dccde0b6255b",
+   "wavSig": "bf1b6b29916f"
+  },
+  "trivia.food.07.7": {
+   "dur": 16.8,
+   "sig": "84d54be32199",
+   "wavSig": "3762b1040afe"
+  },
+  "trivia.food.07.8": {
+   "dur": 15.41,
+   "sig": "9f8a812e8514",
+   "wavSig": "2c648c70da59"
+  },
+  "trivia.food.07.9": {
+   "dur": 16.37,
+   "sig": "0211ecb93a3f",
+   "wavSig": "ba85aef0fbb3"
+  },
+  "trivia.food.08.1": {
+   "dur": 14.5,
+   "sig": "e56a43f9164b",
+   "wavSig": "d8d8235e4369"
+  },
+  "trivia.food.08.2": {
+   "dur": 17.14,
+   "sig": "c7deb007ecd0",
+   "wavSig": "7fa6286a01c8"
+  },
+  "trivia.food.08.3": {
+   "dur": 17.11,
+   "sig": "3ff526c616c9",
+   "wavSig": "a559fa0b4cda"
+  },
+  "trivia.food.08.4": {
+   "dur": 16.99,
+   "sig": "8ada802938a2",
+   "wavSig": "ec907045f828"
+  },
+  "trivia.food.08.5": {
+   "dur": 16.82,
+   "sig": "64a4d477e93e",
+   "wavSig": "cde45eca3ea1"
+  },
+  "trivia.food.08.6": {
+   "dur": 17.44,
+   "sig": "aab18b5d7b4c",
+   "wavSig": "794a44df41fa"
+  },
+  "trivia.food.08.7": {
+   "dur": 17.1,
+   "sig": "73dbd0002758",
+   "wavSig": "89ae57aa4805"
+  },
+  "trivia.food.08.8": {
+   "dur": 16.5,
+   "sig": "07e978d40c1c",
+   "wavSig": "c56f8f1ed11c"
+  },
+  "trivia.food.08.9": {
+   "dur": 15.7,
+   "sig": "f6540a3b0367",
+   "wavSig": "3e797031522a"
+  },
+  "trivia.food.09.1": {
+   "dur": 17.6,
+   "sig": "30f111eef332",
+   "wavSig": "ed71a053c7e5"
+  },
+  "trivia.food.09.2": {
+   "dur": 17.6,
+   "sig": "ef0df84e3cb1",
+   "wavSig": "ff51752de314"
+  },
+  "trivia.food.09.3": {
+   "dur": 15.8,
+   "sig": "169bed061f1c",
+   "wavSig": "7ee68e2301ee"
+  },
+  "trivia.food.09.4": {
+   "dur": 18,
+   "sig": "70ee412389bf",
+   "wavSig": "2d2f8a48dcf1"
+  },
+  "trivia.food.09.5": {
+   "dur": 17.5,
+   "sig": "11e3bc4ae75a",
+   "wavSig": "fb90e01cc4b3"
+  },
+  "trivia.food.09.6": {
+   "dur": 18.81,
+   "sig": "76ce31c7760c",
+   "wavSig": "6170de2f875e"
+  },
+  "trivia.food.09.7": {
+   "dur": 16.33,
+   "sig": "7244770964e7",
+   "wavSig": "4c453ac7740b"
+  },
+  "trivia.food.09.8": {
+   "dur": 16.4,
+   "sig": "ebacdb450617",
+   "wavSig": "9306727e1fa4"
+  },
+  "trivia.food.09.9": {
+   "dur": 16.21,
+   "sig": "bb5b56e76393",
+   "wavSig": "03bbdb09356b"
+  },
+  "trivia.food.10.1": {
+   "dur": 16.7,
+   "sig": "bdbf1920ccf7",
+   "wavSig": "99c2897b0c2b"
+  },
+  "trivia.food.10.2": {
+   "dur": 16.7,
+   "sig": "3079c1e1b267",
+   "wavSig": "7eb6d87edbc1"
+  },
+  "trivia.food.10.3": {
+   "dur": 15.98,
+   "sig": "16c0fd37e547",
+   "wavSig": "9abd9ecca205"
+  },
+  "trivia.food.10.4": {
+   "dur": 16.74,
+   "sig": "507cbe549375",
+   "wavSig": "7e7b9fd5b4df"
+  },
+  "trivia.food.10.5": {
+   "dur": 16.38,
+   "sig": "6f0e61ca79df",
+   "wavSig": "fef7d4a1ba92"
+  },
+  "trivia.food.10.6": {
+   "dur": 17.8,
+   "sig": "a5a10a31b5a9",
+   "wavSig": "e5b058f39d9a"
+  },
+  "trivia.food.10.7": {
+   "dur": 17.27,
+   "sig": "72f528498362",
+   "wavSig": "8aae4fd4d603"
+  },
+  "trivia.food.10.8": {
+   "dur": 17.8,
+   "sig": "06a900c83331",
+   "wavSig": "0c7ed61f291b"
+  },
+  "trivia.food.10.9": {
+   "dur": 17.79,
+   "sig": "1e16d95f3377",
+   "wavSig": "23ab7711c8d8"
+  },
+  "trivia.plant.01.1": {
+   "dur": 13.6,
+   "sig": "e622a7765ec0",
+   "wavSig": "33b9293296a5"
+  },
+  "trivia.plant.01.2": {
+   "dur": 14.8,
+   "sig": "e7eb1b52c376",
+   "wavSig": "a80dba1bbdb9"
+  },
+  "trivia.plant.01.3": {
+   "dur": 15.72,
+   "sig": "0b0881e793fc",
+   "wavSig": "cfb74d48c151"
+  },
+  "trivia.plant.01.4": {
+   "dur": 15.29,
+   "sig": "90d45520ff75",
+   "wavSig": "1ce82b5c93b8"
+  },
+  "trivia.plant.01.5": {
+   "dur": 15.7,
+   "sig": "c2876bf67ad6",
+   "wavSig": "09f67ea7a84d"
+  },
+  "trivia.plant.01.6": {
+   "dur": 15.8,
+   "sig": "c046611c5227",
+   "wavSig": "3d537c525518"
+  },
+  "trivia.plant.01.7": {
+   "dur": 16.8,
+   "sig": "104dc6065ad4",
+   "wavSig": "d9c534cac333"
+  },
+  "trivia.plant.01.8": {
+   "dur": 15,
+   "sig": "40fd44adf618",
+   "wavSig": "7409ba0d5ae0"
+  },
+  "trivia.plant.01.9": {
+   "dur": 15.14,
+   "sig": "ca9cfdda4ce5",
+   "wavSig": "cf0e4d49bec5"
+  },
+  "trivia.plant.02.1": {
+   "dur": 14,
+   "sig": "7cfc1d5ece9e",
+   "wavSig": "b935adbbe808"
+  },
+  "trivia.plant.02.2": {
+   "dur": 16.45,
+   "sig": "6fa008e4358f",
+   "wavSig": "d520df8db8d2"
+  },
+  "trivia.plant.02.3": {
+   "dur": 17.08,
+   "sig": "12e1a7b0c612",
+   "wavSig": "8c30c8fc1699"
+  },
+  "trivia.plant.02.4": {
+   "dur": 16.3,
+   "sig": "2b70978e08eb",
+   "wavSig": "ddd94df940f7"
+  },
+  "trivia.plant.02.5": {
+   "dur": 16.4,
+   "sig": "c32281f9a897",
+   "wavSig": "77bfd96e1aed"
+  },
+  "trivia.plant.02.6": {
+   "dur": 15.9,
+   "sig": "204d47103e5f",
+   "wavSig": "44b76220abe4"
+  },
+  "trivia.plant.02.7": {
+   "dur": 15.44,
+   "sig": "99630e8db7a5",
+   "wavSig": "dfc4ab664011"
+  },
+  "trivia.plant.02.8": {
+   "dur": 15.73,
+   "sig": "8f261dd180dd",
+   "wavSig": "537454a14908"
+  },
+  "trivia.plant.02.9": {
+   "dur": 14.11,
+   "sig": "0595ef58057f",
+   "wavSig": "30cc132d4a87"
+  },
+  "trivia.plant.03.1": {
+   "dur": 14.8,
+   "sig": "51640c7c9a1a",
+   "wavSig": "1f2e4d4a1243"
+  },
+  "trivia.plant.03.2": {
+   "dur": 14.54,
+   "sig": "26c25a903695",
+   "wavSig": "d0058dd61a67"
+  },
+  "trivia.plant.03.3": {
+   "dur": 15.87,
+   "sig": "15f2974cf896",
+   "wavSig": "f7bb03578dbf"
+  },
+  "trivia.plant.03.4": {
+   "dur": 15.3,
+   "sig": "166189ca5141",
+   "wavSig": "7da5d36044c6"
+  },
+  "trivia.plant.03.5": {
+   "dur": 15.54,
+   "sig": "0c51df2f5e05",
+   "wavSig": "32d3b71dcb6b"
+  },
+  "trivia.plant.03.6": {
+   "dur": 16.1,
+   "sig": "0514ac23c979",
+   "wavSig": "98bce5b7616f"
+  },
+  "trivia.plant.03.7": {
+   "dur": 14.41,
+   "sig": "1a6ebb52b1b1",
+   "wavSig": "729e7cf8466b"
+  },
+  "trivia.plant.03.8": {
+   "dur": 15.8,
+   "sig": "7083bfb6bee2",
+   "wavSig": "38c4d979f51c"
+  },
+  "trivia.plant.03.9": {
+   "dur": 15.3,
+   "sig": "b6fb7035d0a6",
+   "wavSig": "47c07ac735e9"
+  },
+  "trivia.plant.04.1": {
+   "dur": 15.78,
+   "sig": "8f56fbe11f36",
+   "wavSig": "4693bc1d0dea"
+  },
+  "trivia.plant.04.2": {
+   "dur": 17.5,
+   "sig": "a12eb3b104ce",
+   "wavSig": "8e6682ced608"
+  },
+  "trivia.plant.04.3": {
+   "dur": 16.2,
+   "sig": "9fce5011a886",
+   "wavSig": "1e023532d312"
+  },
+  "trivia.plant.04.4": {
+   "dur": 15.5,
+   "sig": "a440cb8257d0",
+   "wavSig": "8a821c37e154"
+  },
+  "trivia.plant.04.5": {
+   "dur": 16.89,
+   "sig": "8a41e2928379",
+   "wavSig": "d2afb4fa0374"
+  },
+  "trivia.plant.04.6": {
+   "dur": 16.3,
+   "sig": "172c3801ad6a",
+   "wavSig": "a14f543435e2"
+  },
+  "trivia.plant.04.7": {
+   "dur": 14.29,
+   "sig": "0062aaaa874e",
+   "wavSig": "5878936e0686"
+  },
+  "trivia.plant.04.8": {
+   "dur": 15.75,
+   "sig": "7aa29c688765",
+   "wavSig": "3fafe80f2833"
+  },
+  "trivia.plant.04.9": {
+   "dur": 15.3,
+   "sig": "f2c26560748a",
+   "wavSig": "9ad6f2f4e38f"
+  },
+  "trivia.plant.05.1": {
+   "dur": 14.8,
+   "sig": "a6ca94375a44",
+   "wavSig": "842fc04ac71f"
+  },
+  "trivia.plant.05.2": {
+   "dur": 16.1,
+   "sig": "69fefd09b9ba",
+   "wavSig": "f5d0ea549471"
+  },
+  "trivia.plant.05.3": {
+   "dur": 14.8,
+   "sig": "1c5c3a59af62",
+   "wavSig": "5677413aa256"
+  },
+  "trivia.plant.05.4": {
+   "dur": 15.92,
+   "sig": "ec1df61e414a",
+   "wavSig": "acb565281fb8"
+  },
+  "trivia.plant.05.5": {
+   "dur": 15.7,
+   "sig": "6c5288aa6a49",
+   "wavSig": "e14f055422c7"
+  },
+  "trivia.plant.05.6": {
+   "dur": 16.1,
+   "sig": "8441640b4dc6",
+   "wavSig": "69f543a43a3e"
+  },
+  "trivia.plant.05.7": {
+   "dur": 16,
+   "sig": "da309a0d9233",
+   "wavSig": "3b4ad1bbbe93"
+  },
+  "trivia.plant.05.8": {
+   "dur": 14.88,
+   "sig": "250972bc33ed",
+   "wavSig": "ec2e2302127f"
+  },
+  "trivia.plant.05.9": {
+   "dur": 15.05,
+   "sig": "b2db04137cfe",
+   "wavSig": "4c49693ed341"
+  },
+  "trivia.plant.06.1": {
+   "dur": 13.12,
+   "sig": "b35248520dd8",
+   "wavSig": "573ccd6758e3"
+  },
+  "trivia.plant.06.2": {
+   "dur": 16.43,
+   "sig": "0720ad2fb182",
+   "wavSig": "cebd9bd578f6"
+  },
+  "trivia.plant.06.3": {
+   "dur": 14.78,
+   "sig": "8c355dc9cdcf",
+   "wavSig": "ec6e215e0f29"
+  },
+  "trivia.plant.06.4": {
+   "dur": 14.9,
+   "sig": "1325b954d303",
+   "wavSig": "d51319137175"
+  },
+  "trivia.plant.06.5": {
+   "dur": 18.5,
+   "sig": "90bfac432c2f",
+   "wavSig": "0ddd5d973bd9"
+  },
+  "trivia.plant.06.6": {
+   "dur": 16.05,
+   "sig": "f9cfdfb8569e",
+   "wavSig": "b74b64156fa0"
+  },
+  "trivia.plant.06.7": {
+   "dur": 16.5,
+   "sig": "60b603566323",
+   "wavSig": "b6e6a44743b7"
+  },
+  "trivia.plant.06.8": {
+   "dur": 16.6,
+   "sig": "05c0e4f303ee",
+   "wavSig": "bd9e249889fc"
+  },
+  "trivia.plant.06.9": {
+   "dur": 15.88,
+   "sig": "c5989ba6d1fc",
+   "wavSig": "0d28d742c4f9"
+  },
+  "trivia.plant.07.1": {
+   "dur": 12.6,
+   "sig": "527d19e2695e",
+   "wavSig": "c762fd1fb52b"
+  },
+  "trivia.plant.07.2": {
+   "dur": 16.3,
+   "sig": "093bc3f67005",
+   "wavSig": "943101ea0d64"
+  },
+  "trivia.plant.07.3": {
+   "dur": 15.7,
+   "sig": "7bb2e54d73b0",
+   "wavSig": "ee9f2207be39"
+  },
+  "trivia.plant.07.4": {
+   "dur": 16.8,
+   "sig": "492e8cdb5923",
+   "wavSig": "a14cb440ed29"
+  },
+  "trivia.plant.07.5": {
+   "dur": 19.2,
+   "sig": "efc2b6548a98",
+   "wavSig": "399a0415eec5"
+  },
+  "trivia.plant.07.6": {
+   "dur": 18.17,
+   "sig": "5fb6b70ab6c8",
+   "wavSig": "0259dbe9a8bf"
+  },
+  "trivia.plant.07.7": {
+   "dur": 17.98,
+   "sig": "45ec8f45bd15",
+   "wavSig": "7b29328dc94c"
+  },
+  "trivia.plant.07.8": {
+   "dur": 15.6,
+   "sig": "429d7391c629",
+   "wavSig": "c58d4d9471b7"
+  },
+  "trivia.plant.07.9": {
+   "dur": 17.17,
+   "sig": "a681b31fb13f",
+   "wavSig": "e0cb98a1fc85"
+  },
+  "trivia.plant.08.1": {
+   "dur": 16.17,
+   "sig": "9b4ec7d965f1",
+   "wavSig": "4f4577e8249f"
+  },
+  "trivia.plant.08.2": {
+   "dur": 16.22,
+   "sig": "de95b6386605",
+   "wavSig": "9ab0f5a76946"
+  },
+  "trivia.plant.08.3": {
+   "dur": 17.31,
+   "sig": "273b52fd780f",
+   "wavSig": "d776512ec5aa"
+  },
+  "trivia.plant.08.4": {
+   "dur": 15.59,
+   "sig": "a3cd03611279",
+   "wavSig": "cc48aa719bfa"
+  },
+  "trivia.plant.08.5": {
+   "dur": 19.39,
+   "sig": "685c7b63c882",
+   "wavSig": "7198885198fd"
+  },
+  "trivia.plant.08.6": {
+   "dur": 16.74,
+   "sig": "ba313e6e6bbe",
+   "wavSig": "a9525625877a"
+  },
+  "trivia.plant.08.7": {
+   "dur": 15.32,
+   "sig": "56663a2732ac",
+   "wavSig": "97db9e8f2a4b"
+  },
+  "trivia.plant.08.8": {
+   "dur": 17.3,
+   "sig": "d55b71497579",
+   "wavSig": "24df2e0c4c8e"
+  },
+  "trivia.plant.08.9": {
+   "dur": 15.1,
+   "sig": "f6f25a106c2e",
+   "wavSig": "930ec184644e"
+  },
+  "trivia.plant.09.1": {
+   "dur": 15.1,
+   "sig": "6d7a7b6e126d",
+   "wavSig": "99ea1b0a035d"
+  },
+  "trivia.plant.09.2": {
+   "dur": 15.7,
+   "sig": "004cead42929",
+   "wavSig": "7c7914cbb02c"
+  },
+  "trivia.plant.09.3": {
+   "dur": 15.74,
+   "sig": "1af0664a6860",
+   "wavSig": "7d24090c3d4d"
+  },
+  "trivia.plant.09.4": {
+   "dur": 15.9,
+   "sig": "411c8d1941bb",
+   "wavSig": "2ca6281ff1c8"
+  },
+  "trivia.plant.09.5": {
+   "dur": 18.2,
+   "sig": "b2fc4ea1ed95",
+   "wavSig": "0c23e8bcb699"
+  },
+  "trivia.plant.09.6": {
+   "dur": 17.08,
+   "sig": "396312af342a",
+   "wavSig": "6dd7443f7859"
+  },
+  "trivia.plant.09.7": {
+   "dur": 18.32,
+   "sig": "b0d7762b2d21",
+   "wavSig": "02c07ac998d8"
+  },
+  "trivia.plant.09.8": {
+   "dur": 16.7,
+   "sig": "803793ae3566",
+   "wavSig": "0ab23acc21ba"
+  },
+  "trivia.plant.09.9": {
+   "dur": 17.7,
+   "sig": "24358ca11719",
+   "wavSig": "c98556fa6883"
+  },
+  "trivia.plant.10.1": {
+   "dur": 16.2,
+   "sig": "18d7cc9f7c24",
+   "wavSig": "637138517e66"
+  },
+  "trivia.plant.10.2": {
+   "dur": 16.7,
+   "sig": "75f6408a78b4",
+   "wavSig": "0571feab97ab"
+  },
+  "trivia.plant.10.3": {
+   "dur": 16.28,
+   "sig": "05549f4f7c10",
+   "wavSig": "5ea443a2bee0"
+  },
+  "trivia.plant.10.4": {
+   "dur": 17.4,
+   "sig": "f6b702b15fcf",
+   "wavSig": "a015b8f86fe9"
+  },
+  "trivia.plant.10.5": {
+   "dur": 17.5,
+   "sig": "da0f4baf3d8a",
+   "wavSig": "68e61a7a6455"
+  },
+  "trivia.plant.10.6": {
+   "dur": 18.13,
+   "sig": "ca7111111ab2",
+   "wavSig": "6f8e3d5563e8"
+  },
+  "trivia.plant.10.7": {
+   "dur": 16.34,
+   "sig": "8b0bc914ec67",
+   "wavSig": "53a9073e51bc"
+  },
+  "trivia.plant.10.8": {
+   "dur": 19.2,
+   "sig": "0e7b61f87dbf",
+   "wavSig": "49f686badb5b"
+  },
+  "trivia.plant.10.9": {
+   "dur": 16.6,
+   "sig": "84d97473eb40",
+   "wavSig": "046316998768"
+  },
+  "trivia.sea.01.1": {
+   "dur": 12.01,
+   "sig": "ae8c7e91c88f",
+   "wavSig": "153ff609a007"
+  },
+  "trivia.sea.01.2": {
+   "dur": 16.3,
+   "sig": "b6b6c9fc3bd1",
+   "wavSig": "1e8c43b04580"
+  },
+  "trivia.sea.01.3": {
+   "dur": 15.82,
+   "sig": "7406c53b61b2",
+   "wavSig": "e8ed453c7f6f"
+  },
+  "trivia.sea.01.4": {
+   "dur": 16.6,
+   "sig": "9c1d66d565d5",
+   "wavSig": "074ffbeaa4a6"
+  },
+  "trivia.sea.01.5": {
+   "dur": 16.37,
+   "sig": "6975682e547f",
+   "wavSig": "40a5aa8e2fcb"
+  },
+  "trivia.sea.01.6": {
+   "dur": 17.3,
+   "sig": "849f2a13f781",
+   "wavSig": "5dede2a3c1bf"
+  },
+  "trivia.sea.01.7": {
+   "dur": 16.9,
+   "sig": "321b5653b087",
+   "wavSig": "3c6188f8b1e5"
+  },
+  "trivia.sea.01.8": {
+   "dur": 16.89,
+   "sig": "207f1db7f5e3",
+   "wavSig": "4ab0c9e39eb9"
+  },
+  "trivia.sea.01.9": {
+   "dur": 16.1,
+   "sig": "2af218f75c93",
+   "wavSig": "39a1c47882d0"
+  },
+  "trivia.sea.02.1": {
+   "dur": 12.6,
+   "sig": "5eccce2b5a0a",
+   "wavSig": "adc5662c9a82"
+  },
+  "trivia.sea.02.2": {
+   "dur": 16.04,
+   "sig": "eec88817a9e5",
+   "wavSig": "ca4d85a1e398"
+  },
+  "trivia.sea.02.3": {
+   "dur": 17.6,
+   "sig": "c97192c61907",
+   "wavSig": "d1e454b24d48"
+  },
+  "trivia.sea.02.4": {
+   "dur": 16.76,
+   "sig": "4061c23460fa",
+   "wavSig": "9ac32282e0b7"
+  },
+  "trivia.sea.02.5": {
+   "dur": 17.6,
+   "sig": "a8e40d0ec6dd",
+   "wavSig": "a9715075a570"
+  },
+  "trivia.sea.02.6": {
+   "dur": 17.7,
+   "sig": "62d9c9bc887c",
+   "wavSig": "3fed02f17c2e"
+  },
+  "trivia.sea.02.7": {
+   "dur": 15.8,
+   "sig": "2a2091003359",
+   "wavSig": "101324b89f2c"
+  },
+  "trivia.sea.02.8": {
+   "dur": 16.54,
+   "sig": "505d35be3183",
+   "wavSig": "cbc940393cbd"
+  },
+  "trivia.sea.02.9": {
+   "dur": 16.1,
+   "sig": "da104cea91fc",
+   "wavSig": "2b0c04e85d6d"
+  },
+  "trivia.sea.03.1": {
+   "dur": 13.04,
+   "sig": "5db546ecb35a",
+   "wavSig": "ec41dfd3aa9c"
+  },
+  "trivia.sea.03.2": {
+   "dur": 15.96,
+   "sig": "7466e37fadc6",
+   "wavSig": "49e8a77ca90b"
+  },
+  "trivia.sea.03.3": {
+   "dur": 15.93,
+   "sig": "08a641ead61c",
+   "wavSig": "97fee8bab8f7"
+  },
+  "trivia.sea.03.4": {
+   "dur": 16.78,
+   "sig": "ce7e75125117",
+   "wavSig": "ddc0a39b8293"
+  },
+  "trivia.sea.03.5": {
+   "dur": 17,
+   "sig": "c9a9d52b7af2",
+   "wavSig": "05f24ba8667a"
+  },
+  "trivia.sea.03.6": {
+   "dur": 16.92,
+   "sig": "9c1f641beb0e",
+   "wavSig": "9b19337ddfd9"
+  },
+  "trivia.sea.03.7": {
+   "dur": 16.67,
+   "sig": "7798faf1b2b6",
+   "wavSig": "2455d220105d"
+  },
+  "trivia.sea.03.8": {
+   "dur": 16.4,
+   "sig": "c6e1aded945e",
+   "wavSig": "b9ef1078979c"
+  },
+  "trivia.sea.03.9": {
+   "dur": 17.1,
+   "sig": "eecfc0a73e24",
+   "wavSig": "d057f53a72cf"
+  },
+  "trivia.sea.04.1": {
+   "dur": 12.37,
+   "sig": "85d90afdd9fd",
+   "wavSig": "83339b4ba289"
+  },
+  "trivia.sea.04.2": {
+   "dur": 16.5,
+   "sig": "82baef74cd93",
+   "wavSig": "5fd44fd2b7a4"
+  },
+  "trivia.sea.04.3": {
+   "dur": 14.99,
+   "sig": "d18e0f8c7e39",
+   "wavSig": "3d3a4b6a5fcd"
+  },
+  "trivia.sea.04.4": {
+   "dur": 17.31,
+   "sig": "f11fb951c5e3",
+   "wavSig": "1b68133a73fc"
+  },
+  "trivia.sea.04.5": {
+   "dur": 17.66,
+   "sig": "5cad357e6018",
+   "wavSig": "5b36bae02bfc"
+  },
+  "trivia.sea.04.6": {
+   "dur": 16.74,
+   "sig": "6eae318dfd6c",
+   "wavSig": "71d251dff313"
+  },
+  "trivia.sea.04.7": {
+   "dur": 17.3,
+   "sig": "6c61cf96fc9d",
+   "wavSig": "08774cb5b8dc"
+  },
+  "trivia.sea.04.8": {
+   "dur": 17.11,
+   "sig": "41b8b4d54064",
+   "wavSig": "36c0607406f6"
+  },
+  "trivia.sea.04.9": {
+   "dur": 13.46,
+   "sig": "acab35d2ac61",
+   "wavSig": "b5e6370a19db"
+  },
+  "trivia.sea.05.1": {
+   "dur": 12.68,
+   "sig": "444b7ea42845",
+   "wavSig": "3a33c4eac6f8"
+  },
+  "trivia.sea.05.2": {
+   "dur": 16.5,
+   "sig": "8b05c97cb17f",
+   "wavSig": "3229be98a98d"
+  },
+  "trivia.sea.05.3": {
+   "dur": 16.25,
+   "sig": "978bba0d7cf7",
+   "wavSig": "e0fe15cf16cc"
+  },
+  "trivia.sea.05.4": {
+   "dur": 18.78,
+   "sig": "f21c9d5834c5",
+   "wavSig": "0bf4aa160a86"
+  },
+  "trivia.sea.05.5": {
+   "dur": 16.61,
+   "sig": "7cc28ca2c119",
+   "wavSig": "2bb79ff98041"
+  },
+  "trivia.sea.05.6": {
+   "dur": 15.13,
+   "sig": "626ca79d2191",
+   "wavSig": "5a17deb54767"
+  },
+  "trivia.sea.05.7": {
+   "dur": 16.38,
+   "sig": "46c37fa24123",
+   "wavSig": "67eba2dc2b81"
+  },
+  "trivia.sea.05.8": {
+   "dur": 17.47,
+   "sig": "496218c9fa2f",
+   "wavSig": "3ff1d3f90b6b"
+  },
+  "trivia.sea.05.9": {
+   "dur": 15.63,
+   "sig": "bf65ccb96d9d",
+   "wavSig": "190613eb7297"
+  },
+  "trivia.sea.06.1": {
+   "dur": 14.52,
+   "sig": "3c0ccd78f4e0",
+   "wavSig": "02de64749c76"
+  },
+  "trivia.sea.06.2": {
+   "dur": 17.34,
+   "sig": "29a9da8665b8",
+   "wavSig": "30197eef6a7b"
+  },
+  "trivia.sea.06.3": {
+   "dur": 17,
+   "sig": "d3d112fbae57",
+   "wavSig": "dce023b22697"
+  },
+  "trivia.sea.06.4": {
+   "dur": 17.82,
+   "sig": "7bf82ddca8a2",
+   "wavSig": "25b3f283e76a"
+  },
+  "trivia.sea.06.5": {
+   "dur": 17.3,
+   "sig": "06505535dadf",
+   "wavSig": "c3245701d104"
+  },
+  "trivia.sea.06.6": {
+   "dur": 17.02,
+   "sig": "aa7da0da7ba1",
+   "wavSig": "5bdedc3c9d10"
+  },
+  "trivia.sea.06.7": {
+   "dur": 16.15,
+   "sig": "a92d0fe58f26",
+   "wavSig": "e03bcf23bd82"
+  },
+  "trivia.sea.06.8": {
+   "dur": 17.09,
+   "sig": "5a66b2bb3d51",
+   "wavSig": "26557be49c09"
+  },
+  "trivia.sea.06.9": {
+   "dur": 14.95,
+   "sig": "71bb610757ea",
+   "wavSig": "73f13fe448a8"
+  },
+  "trivia.sea.07.1": {
+   "dur": 15.1,
+   "sig": "e7a5fbf91dde",
+   "wavSig": "88b29e5883a3"
+  },
+  "trivia.sea.07.2": {
+   "dur": 17.7,
+   "sig": "895fd32612ff",
+   "wavSig": "a03607b8f420"
+  },
+  "trivia.sea.07.3": {
+   "dur": 17.1,
+   "sig": "a1d3c17326ff",
+   "wavSig": "83f841b91928"
+  },
+  "trivia.sea.07.4": {
+   "dur": 15.56,
+   "sig": "53dcac5d54f4",
+   "wavSig": "1de095f8d7e9"
+  },
+  "trivia.sea.07.5": {
+   "dur": 17.12,
+   "sig": "ada6fc9db082",
+   "wavSig": "dc087a9107c1"
+  },
+  "trivia.sea.07.6": {
+   "dur": 17.11,
+   "sig": "b425db34bfa8",
+   "wavSig": "caa3eab86ad7"
+  },
+  "trivia.sea.07.7": {
+   "dur": 17.26,
+   "sig": "9e74c52b31fb",
+   "wavSig": "b83e94d7f68d"
+  },
+  "trivia.sea.07.8": {
+   "dur": 15.37,
+   "sig": "982a6c4a7472",
+   "wavSig": "02a2d66e122e"
+  },
+  "trivia.sea.07.9": {
+   "dur": 14.3,
+   "sig": "7532404063dd",
+   "wavSig": "5a305d88ad0b"
+  },
+  "trivia.sea.08.1": {
+   "dur": 17.1,
+   "sig": "d781689f6783",
+   "wavSig": "cee412660eab"
+  },
+  "trivia.sea.08.2": {
+   "dur": 17.47,
+   "sig": "70f5b00a903b",
+   "wavSig": "b90e2322896a"
+  },
+  "trivia.sea.08.3": {
+   "dur": 15.3,
+   "sig": "91a05efeee13",
+   "wavSig": "2bde36a2e66b"
+  },
+  "trivia.sea.08.4": {
+   "dur": 18.11,
+   "sig": "8f55993c4df7",
+   "wavSig": "f01b0ffd86f1"
+  },
+  "trivia.sea.08.5": {
+   "dur": 18.4,
+   "sig": "70e611a5a2a7",
+   "wavSig": "98644d588d03"
+  },
+  "trivia.sea.08.6": {
+   "dur": 17.77,
+   "sig": "5553b1247766",
+   "wavSig": "057d5294d187"
+  },
+  "trivia.sea.08.7": {
+   "dur": 16.33,
+   "sig": "7b3f2dc2756b",
+   "wavSig": "f64318a6df27"
+  },
+  "trivia.sea.08.8": {
+   "dur": 18.19,
+   "sig": "da4888936494",
+   "wavSig": "b88d7b837084"
+  },
+  "trivia.sea.08.9": {
+   "dur": 14.55,
+   "sig": "d78f439c4780",
+   "wavSig": "deb6f77fb5ef"
+  },
+  "trivia.sea.09.1": {
+   "dur": 14.55,
+   "sig": "a46797650c08",
+   "wavSig": "97028a2da7e6"
+  },
+  "trivia.sea.09.2": {
+   "dur": 17.9,
+   "sig": "9d8995fe6038",
+   "wavSig": "1211251117ae"
+  },
+  "trivia.sea.09.3": {
+   "dur": 19.09,
+   "sig": "b613a27ffa98",
+   "wavSig": "20b81d699e16"
+  },
+  "trivia.sea.09.4": {
+   "dur": 16.97,
+   "sig": "f151b8c2bdfd",
+   "wavSig": "c50f36ed0051"
+  },
+  "trivia.sea.09.5": {
+   "dur": 16.2,
+   "sig": "789cb035fac3",
+   "wavSig": "26d553a508e3"
+  },
+  "trivia.sea.09.6": {
+   "dur": 15.71,
+   "sig": "d3d42c5363dd",
+   "wavSig": "ee0233f310b6"
+  },
+  "trivia.sea.09.7": {
+   "dur": 15.7,
+   "sig": "fa78a6f5b653",
+   "wavSig": "972d03265649"
+  },
+  "trivia.sea.09.8": {
+   "dur": 14.74,
+   "sig": "53d2f4f07f69",
+   "wavSig": "5feb917b0741"
+  },
+  "trivia.sea.09.9": {
+   "dur": 14.67,
+   "sig": "2d4aef8b5f09",
+   "wavSig": "ebcaeeb282f8"
+  },
+  "trivia.sea.10.1": {
+   "dur": 14.26,
+   "sig": "8d0a34ea5e00",
+   "wavSig": "56c3cc20e40f"
+  },
+  "trivia.sea.10.2": {
+   "dur": 16.92,
+   "sig": "c6fd122b1b0b",
+   "wavSig": "865f351937f3"
+  },
+  "trivia.sea.10.3": {
+   "dur": 16.34,
+   "sig": "f4cf4f6d1705",
+   "wavSig": "babcf2dce2b6"
+  },
+  "trivia.sea.10.4": {
+   "dur": 15.64,
+   "sig": "cb755cc7cb7a",
+   "wavSig": "7309305eb1a7"
+  },
+  "trivia.sea.10.5": {
+   "dur": 18.4,
+   "sig": "825ff994ba67",
+   "wavSig": "193342ded8b5"
+  },
+  "trivia.sea.10.6": {
+   "dur": 18.53,
+   "sig": "374c28b3412d",
+   "wavSig": "8614006caccf"
+  },
+  "trivia.sea.10.7": {
+   "dur": 17.66,
+   "sig": "ffc75f55f792",
+   "wavSig": "920e226761a4"
+  },
+  "trivia.sea.10.8": {
+   "dur": 17.44,
+   "sig": "25d8e4dfa900",
+   "wavSig": "72b5e1008d32"
+  },
+  "trivia.sea.10.9": {
+   "dur": 15.64,
+   "sig": "fcc01dadc387",
+   "wavSig": "9f761c5a73af"
+  },
+  "trivia.sky.01.1": {
+   "dur": 15.19,
+   "sig": "37fad2769440",
+   "wavSig": "462bc9ca49e4"
+  },
+  "trivia.sky.01.2": {
+   "dur": 18.2,
+   "sig": "b584cc4cae58",
+   "wavSig": "93094fe01d47"
+  },
+  "trivia.sky.01.3": {
+   "dur": 18.17,
+   "sig": "7aaf4124c1fa",
+   "wavSig": "69c2f3fb4150"
+  },
+  "trivia.sky.01.4": {
+   "dur": 16.11,
+   "sig": "3cc7d5ee2ad2",
+   "wavSig": "14af9e7e0e43"
+  },
+  "trivia.sky.01.5": {
+   "dur": 17.55,
+   "sig": "1643dd351347",
+   "wavSig": "f79b2c926a8a"
+  },
+  "trivia.sky.01.6": {
+   "dur": 15.67,
+   "sig": "19194562786b",
+   "wavSig": "2dc33c3e1132"
+  },
+  "trivia.sky.01.7": {
+   "dur": 17.5,
+   "sig": "56b75a4a4452",
+   "wavSig": "b866b04d1276"
+  },
+  "trivia.sky.01.8": {
+   "dur": 16.1,
+   "sig": "357746e59d4f",
+   "wavSig": "c8775189afaf"
+  },
+  "trivia.sky.01.9": {
+   "dur": 14.63,
+   "sig": "e341780f9216",
+   "wavSig": "8757ed07953f"
+  },
+  "trivia.sky.02.1": {
+   "dur": 14.65,
+   "sig": "d6fa13945a4a",
+   "wavSig": "2aacb02de7ab"
+  },
+  "trivia.sky.02.2": {
+   "dur": 17.93,
+   "sig": "541196b0f94a",
+   "wavSig": "615a7306441e"
+  },
+  "trivia.sky.02.3": {
+   "dur": 18.08,
+   "sig": "3b2b1aed91bc",
+   "wavSig": "c6a162e72e71"
+  },
+  "trivia.sky.02.4": {
+   "dur": 17.4,
+   "sig": "3e6ee64e532b",
+   "wavSig": "1538a6845d23"
+  },
+  "trivia.sky.02.5": {
+   "dur": 18.6,
+   "sig": "9c58cf5558c6",
+   "wavSig": "2f21c51c2472"
+  },
+  "trivia.sky.02.6": {
+   "dur": 16,
+   "sig": "9ea8dfcf8cd1",
+   "wavSig": "a6c8f008c3eb"
+  },
+  "trivia.sky.02.7": {
+   "dur": 16.9,
+   "sig": "138f15a12ef9",
+   "wavSig": "0c87192c4fca"
+  },
+  "trivia.sky.02.8": {
+   "dur": 16.8,
+   "sig": "72871605e6c9",
+   "wavSig": "64b2357f628c"
+  },
+  "trivia.sky.02.9": {
+   "dur": 14.9,
+   "sig": "76b23ce601c2",
+   "wavSig": "4ae965d5ad4c"
+  },
+  "trivia.sky.03.1": {
+   "dur": 15.6,
+   "sig": "ea913ea32764",
+   "wavSig": "423f1566f294"
+  },
+  "trivia.sky.03.2": {
+   "dur": 17.72,
+   "sig": "7a1dc2947cb6",
+   "wavSig": "6ad1ca2fd067"
+  },
+  "trivia.sky.03.3": {
+   "dur": 17.48,
+   "sig": "27aeff267242",
+   "wavSig": "caa00349fc70"
+  },
+  "trivia.sky.03.4": {
+   "dur": 16.79,
+   "sig": "bad46d671b02",
+   "wavSig": "7036f65e566e"
+  },
+  "trivia.sky.03.5": {
+   "dur": 18.44,
+   "sig": "c85749afa647",
+   "wavSig": "8c211b823bb2"
+  },
+  "trivia.sky.03.6": {
+   "dur": 18.35,
+   "sig": "d6acc66a4be9",
+   "wavSig": "a311af22e62e"
+  },
+  "trivia.sky.03.7": {
+   "dur": 16.4,
+   "sig": "90b159d3c8d8",
+   "wavSig": "01700d5bd9c3"
+  },
+  "trivia.sky.03.8": {
+   "dur": 18,
+   "sig": "f8f1c6fc5d17",
+   "wavSig": "2498f4c235ea"
+  },
+  "trivia.sky.03.9": {
+   "dur": 15.48,
+   "sig": "5b7bcbc0f000",
+   "wavSig": "d34a4d7bfc86"
+  },
+  "trivia.sky.04.1": {
+   "dur": 14.41,
+   "sig": "cb087f1ec852",
+   "wavSig": "39e44ffffcac"
+  },
+  "trivia.sky.04.2": {
+   "dur": 15.5,
+   "sig": "b7a8e750817c",
+   "wavSig": "a06193c402f0"
+  },
+  "trivia.sky.04.3": {
+   "dur": 16.1,
+   "sig": "bbd0ff671dff",
+   "wavSig": "84b5991c27fd"
+  },
+  "trivia.sky.04.4": {
+   "dur": 16.59,
+   "sig": "d38a4adcc644",
+   "wavSig": "8fdae9e5f9e9"
+  },
+  "trivia.sky.04.5": {
+   "dur": 16.5,
+   "sig": "985e51f14822",
+   "wavSig": "4bfadc5bd5e5"
+  },
+  "trivia.sky.04.6": {
+   "dur": 16.5,
+   "sig": "8505034ab08e",
+   "wavSig": "8629e1e66849"
+  },
+  "trivia.sky.04.7": {
+   "dur": 17.3,
+   "sig": "7e81e2be661b",
+   "wavSig": "95f8319f7000"
+  },
+  "trivia.sky.04.8": {
+   "dur": 16.9,
+   "sig": "05bf68ef7785",
+   "wavSig": "d791acb1044e"
+  },
+  "trivia.sky.04.9": {
+   "dur": 13.2,
+   "sig": "eaec4f0ac65e",
+   "wavSig": "de9227af35a6"
+  },
+  "trivia.sky.05.1": {
+   "dur": 17,
+   "sig": "c697752426e7",
+   "wavSig": "3a95866d43f9"
+  },
+  "trivia.sky.05.2": {
+   "dur": 17.7,
+   "sig": "c00d10adc869",
+   "wavSig": "520a6b8fea5e"
+  },
+  "trivia.sky.05.3": {
+   "dur": 16.65,
+   "sig": "4b2df07ee83a",
+   "wavSig": "e0ce72c2152c"
+  },
+  "trivia.sky.05.4": {
+   "dur": 16.35,
+   "sig": "7e7f0ca821e6",
+   "wavSig": "e73999a6f964"
+  },
+  "trivia.sky.05.5": {
+   "dur": 16.4,
+   "sig": "1a4fc0e404a8",
+   "wavSig": "404724bd3e19"
+  },
+  "trivia.sky.05.6": {
+   "dur": 18.21,
+   "sig": "a8525e152232",
+   "wavSig": "100fc42e460a"
+  },
+  "trivia.sky.05.7": {
+   "dur": 17.6,
+   "sig": "19cb30c2acf2",
+   "wavSig": "290efea9b14e"
+  },
+  "trivia.sky.05.8": {
+   "dur": 17.2,
+   "sig": "15ec095b615c",
+   "wavSig": "24fb8c91bd10"
+  },
+  "trivia.sky.05.9": {
+   "dur": 15.12,
+   "sig": "2a42cb4c3495",
+   "wavSig": "45d8dc2a14e4"
+  },
+  "trivia.sky.06.1": {
+   "dur": 13.7,
+   "sig": "8b3fc8c0f37b",
+   "wavSig": "9dd216e54e8b"
+  },
+  "trivia.sky.06.2": {
+   "dur": 17.35,
+   "sig": "72d9687b6a34",
+   "wavSig": "6842ff5b3895"
+  },
+  "trivia.sky.06.3": {
+   "dur": 18.3,
+   "sig": "9fd697c7d4a5",
+   "wavSig": "95473f5bdfcd"
+  },
+  "trivia.sky.06.4": {
+   "dur": 17.1,
+   "sig": "12fedb00894b",
+   "wavSig": "ddd4e7608717"
+  },
+  "trivia.sky.06.5": {
+   "dur": 17.4,
+   "sig": "5172f7f64ac7",
+   "wavSig": "c9ac111ca2c7"
+  },
+  "trivia.sky.06.6": {
+   "dur": 17.25,
+   "sig": "2e3a6cf09c32",
+   "wavSig": "fa7eef1363e1"
+  },
+  "trivia.sky.06.7": {
+   "dur": 17.9,
+   "sig": "10fdded130b3",
+   "wavSig": "e1edf32a0827"
+  },
+  "trivia.sky.06.8": {
+   "dur": 17.35,
+   "sig": "80e6a379a5e9",
+   "wavSig": "0792175ecd7f"
+  },
+  "trivia.sky.06.9": {
+   "dur": 16.6,
+   "sig": "13bd94ba2e7c",
+   "wavSig": "917e499ab119"
+  },
+  "trivia.sky.07.1": {
+   "dur": 15.61,
+   "sig": "23c373daacb8",
+   "wavSig": "41872afd0c24"
+  },
+  "trivia.sky.07.2": {
+   "dur": 17.7,
+   "sig": "6b9e8ddcb19f",
+   "wavSig": "bf9481b21a23"
+  },
+  "trivia.sky.07.3": {
+   "dur": 17.5,
+   "sig": "77d21b303e6c",
+   "wavSig": "7acc6ce70959"
+  },
+  "trivia.sky.07.4": {
+   "dur": 16.87,
+   "sig": "440b993d7e66",
+   "wavSig": "a2036805aa90"
+  },
+  "trivia.sky.07.5": {
+   "dur": 17.7,
+   "sig": "e2afe17c8503",
+   "wavSig": "844d9ff819a4"
+  },
+  "trivia.sky.07.6": {
+   "dur": 17.1,
+   "sig": "a9ab8ed8bc5b",
+   "wavSig": "17c032065ec9"
+  },
+  "trivia.sky.07.7": {
+   "dur": 17.7,
+   "sig": "fbe6f3a9245e",
+   "wavSig": "55578c9aad16"
+  },
+  "trivia.sky.07.8": {
+   "dur": 18,
+   "sig": "a0956e5a0bfc",
+   "wavSig": "83691ce546a7"
+  },
+  "trivia.sky.07.9": {
+   "dur": 17.64,
+   "sig": "e0ead4564915",
+   "wavSig": "afbb4084847b"
+  },
+  "trivia.sky.08.1": {
+   "dur": 15.5,
+   "sig": "4ef1eb87d670",
+   "wavSig": "fe4a2ab76f47"
+  },
+  "trivia.sky.08.2": {
+   "dur": 17.8,
+   "sig": "3861d6ed6de3",
+   "wavSig": "cf42fedfbfcd"
+  },
+  "trivia.sky.08.3": {
+   "dur": 17.96,
+   "sig": "01c5110f7aa4",
+   "wavSig": "b8a87825c2d4"
+  },
+  "trivia.sky.08.4": {
+   "dur": 17.28,
+   "sig": "c7cfcf4b1d74",
+   "wavSig": "377faf5d1f3a"
+  },
+  "trivia.sky.08.5": {
+   "dur": 18.9,
+   "sig": "1bc25b1bcb6c",
+   "wavSig": "bcc85c325dc3"
+  },
+  "trivia.sky.08.6": {
+   "dur": 17.1,
+   "sig": "14bb81d450d4",
+   "wavSig": "dfbfca808dab"
+  },
+  "trivia.sky.08.7": {
+   "dur": 18,
+   "sig": "91eadbbe992a",
+   "wavSig": "3bcad8a756f9"
+  },
+  "trivia.sky.08.8": {
+   "dur": 18.25,
+   "sig": "d9aec14a568f",
+   "wavSig": "9a39c7c53f91"
+  },
+  "trivia.sky.08.9": {
+   "dur": 17.2,
+   "sig": "8e840ad44776",
+   "wavSig": "1cb342f42dc2"
+  },
+  "trivia.sky.09.1": {
+   "dur": 17.72,
+   "sig": "a7e7265f58a1",
+   "wavSig": "7d3b41632e0b"
+  },
+  "trivia.sky.09.2": {
+   "dur": 18.88,
+   "sig": "a02db92fe1ca",
+   "wavSig": "9f3f4e6caba9"
+  },
+  "trivia.sky.09.3": {
+   "dur": 19.38,
+   "sig": "0a67e04bf9d8",
+   "wavSig": "0472a0711414"
+  },
+  "trivia.sky.09.4": {
+   "dur": 16,
+   "sig": "5c861806e59c",
+   "wavSig": "6adca50397d7"
+  },
+  "trivia.sky.09.5": {
+   "dur": 18.45,
+   "sig": "a7629c536824",
+   "wavSig": "b980241f14b7"
+  },
+  "trivia.sky.09.6": {
+   "dur": 18.04,
+   "sig": "a196e18b9579",
+   "wavSig": "7c43137868e0"
+  },
+  "trivia.sky.09.7": {
+   "dur": 18,
+   "sig": "548879a335f4",
+   "wavSig": "7ac479b5b240"
+  },
+  "trivia.sky.09.8": {
+   "dur": 18.2,
+   "sig": "e7f6a67b454a",
+   "wavSig": "ab6cba9ceff3"
+  },
+  "trivia.sky.09.9": {
+   "dur": 15.8,
+   "sig": "0398a39c2900",
+   "wavSig": "e53149b33081"
+  },
+  "trivia.sky.10.1": {
+   "dur": 15.5,
+   "sig": "1ff7406e7dbe",
+   "wavSig": "03c03e7f0b87"
+  },
+  "trivia.sky.10.2": {
+   "dur": 18.9,
+   "sig": "f587cabcc954",
+   "wavSig": "b0779c1c652c"
+  },
+  "trivia.sky.10.3": {
+   "dur": 18.22,
+   "sig": "ad017f06375d",
+   "wavSig": "480239c7bc98"
+  },
+  "trivia.sky.10.4": {
+   "dur": 18.08,
+   "sig": "c446e354cc90",
+   "wavSig": "aa6fd43fd0a8"
+  },
+  "trivia.sky.10.5": {
+   "dur": 19.88,
+   "sig": "ffae551dde70",
+   "wavSig": "13f370abae41"
+  },
+  "trivia.sky.10.6": {
+   "dur": 18.74,
+   "sig": "154f245ca970",
+   "wavSig": "024779f4bd1f"
+  },
+  "trivia.sky.10.7": {
+   "dur": 17.54,
+   "sig": "c86a509d2467",
+   "wavSig": "8034293c37b8"
+  },
+  "trivia.sky.10.8": {
+   "dur": 17.19,
+   "sig": "07f5e0779630",
+   "wavSig": "0b3660c05c68"
+  },
+  "trivia.sky.10.9": {
+   "dur": 16.7,
+   "sig": "c9992bc1d336",
+   "wavSig": "8762438917b0"
+  },
+  "trivia.words.01.1": {
+   "dur": 13.2,
+   "sig": "13f0ef096781",
+   "wavSig": "295b7816acee"
+  },
+  "trivia.words.01.2": {
+   "dur": 13,
+   "sig": "5be46e7831bc",
+   "wavSig": "76059f2c1cd4"
+  },
+  "trivia.words.01.3": {
+   "dur": 13.5,
+   "sig": "532b304143c8",
+   "wavSig": "32cabf8bd681"
+  },
+  "trivia.words.01.4": {
+   "dur": 13,
+   "sig": "5b575510bcb3",
+   "wavSig": "f7e8f8fa3fc2"
+  },
+  "trivia.words.01.5": {
+   "dur": 11.6,
+   "sig": "fb75c9911923",
+   "wavSig": "60e3ecbf2ddf"
+  },
+  "trivia.words.01.6": {
+   "dur": 14.2,
+   "sig": "75b2689816ab",
+   "wavSig": "ffd28fe3f7d2"
+  },
+  "trivia.words.01.7": {
+   "dur": 13.3,
+   "sig": "a201301b6cd7",
+   "wavSig": "21ef078c5098"
+  },
+  "trivia.words.01.8": {
+   "dur": 14.3,
+   "sig": "4ba54c4e41da",
+   "wavSig": "d0e18b14148e"
+  },
+  "trivia.words.01.9": {
+   "dur": 14,
+   "sig": "53890a26ed23",
+   "wavSig": "416cff7206d7"
+  },
+  "trivia.words.02.1": {
+   "dur": 11.7,
+   "sig": "695b6906c86c",
+   "wavSig": "cdf5848c6136"
+  },
+  "trivia.words.02.2": {
+   "dur": 14.7,
+   "sig": "b747601e788b",
+   "wavSig": "44577d429180"
+  },
+  "trivia.words.02.3": {
+   "dur": 14.2,
+   "sig": "ec4df98e50f3",
+   "wavSig": "e54169e380d0"
+  },
+  "trivia.words.02.4": {
+   "dur": 13.7,
+   "sig": "70d81f13a4e7",
+   "wavSig": "307b2d3d8d85"
+  },
+  "trivia.words.02.5": {
+   "dur": 12.8,
+   "sig": "db3861fc0d03",
+   "wavSig": "2d6f14264cb7"
+  },
+  "trivia.words.02.6": {
+   "dur": 12.2,
+   "sig": "3ce55d92e318",
+   "wavSig": "f798a7edf8a1"
+  },
+  "trivia.words.02.7": {
+   "dur": 12.9,
+   "sig": "520b1c9875a5",
+   "wavSig": "c9569ea02089"
+  },
+  "trivia.words.02.8": {
+   "dur": 13.6,
+   "sig": "b54bcebdeeb9",
+   "wavSig": "01418ac651b9"
+  },
+  "trivia.words.02.9": {
+   "dur": 13.1,
+   "sig": "fc52a8c4760b",
+   "wavSig": "6e68f0ee0232"
+  },
+  "trivia.words.03.1": {
+   "dur": 12.5,
+   "sig": "fa80852d5e8a",
+   "wavSig": "27ffdba130d9"
+  },
+  "trivia.words.03.2": {
+   "dur": 13.2,
+   "sig": "8a37685e1b8b",
+   "wavSig": "7003cdc116ba"
+  },
+  "trivia.words.03.3": {
+   "dur": 12.7,
+   "sig": "486600c314ef",
+   "wavSig": "99cec9ed722b"
+  },
+  "trivia.words.03.4": {
+   "dur": 13.4,
+   "sig": "aabd9348c09e",
+   "wavSig": "a8fff333c160"
+  },
+  "trivia.words.03.5": {
+   "dur": 12.4,
+   "sig": "4372dd5238ba",
+   "wavSig": "f1cce8f2309d"
+  },
+  "trivia.words.03.6": {
+   "dur": 14,
+   "sig": "08754e8a9454",
+   "wavSig": "3f51d7f5e13d"
+  },
+  "trivia.words.03.7": {
+   "dur": 13.6,
+   "sig": "dbcc5b7c488c",
+   "wavSig": "0cf6c329e505"
+  },
+  "trivia.words.03.8": {
+   "dur": 12.8,
+   "sig": "219e762d2e4f",
+   "wavSig": "0dc58693c712"
+  },
+  "trivia.words.03.9": {
+   "dur": 13.4,
+   "sig": "a8bdeeedd1ab",
+   "wavSig": "e4d1bd26ee7b"
+  },
+  "trivia.words.04.1": {
+   "dur": 13.4,
+   "sig": "0ead542a640c",
+   "wavSig": "2ef0c1e0c20f"
+  },
+  "trivia.words.04.2": {
+   "dur": 13.2,
+   "sig": "94d50c68be7e",
+   "wavSig": "55568ee3c982"
+  },
+  "trivia.words.04.3": {
+   "dur": 12.6,
+   "sig": "9007774c79fd",
+   "wavSig": "8caaff4f05d0"
+  },
+  "trivia.words.04.4": {
+   "dur": 11.6,
+   "sig": "e99de336fbbf",
+   "wavSig": "60facf7bbb25"
+  },
+  "trivia.words.04.5": {
+   "dur": 12.9,
+   "sig": "a3680d8399f4",
+   "wavSig": "cccbc93e5b2f"
+  },
+  "trivia.words.04.6": {
+   "dur": 13.1,
+   "sig": "a273fe5768e2",
+   "wavSig": "01c42938fe31"
+  },
+  "trivia.words.04.7": {
+   "dur": 13.2,
+   "sig": "867c4f9482e0",
+   "wavSig": "4e6a0ba238d8"
+  },
+  "trivia.words.04.8": {
+   "dur": 14.1,
+   "sig": "99ad1fac3a78",
+   "wavSig": "114d850336cb"
+  },
+  "trivia.words.04.9": {
+   "dur": 11.7,
+   "sig": "b5dbcfd20eac",
+   "wavSig": "5246ac0b7720"
+  },
+  "trivia.words.05.1": {
+   "dur": 13.7,
+   "sig": "6cf39fb12ae3",
+   "wavSig": "9518674eb772"
+  },
+  "trivia.words.05.2": {
+   "dur": 13.6,
+   "sig": "c9a49610ec9c",
+   "wavSig": "5ed8bae6a0dd"
+  },
+  "trivia.words.05.3": {
+   "dur": 13.8,
+   "sig": "556738f0f1a3",
+   "wavSig": "d609f1a21653"
+  },
+  "trivia.words.05.4": {
+   "dur": 12.6,
+   "sig": "64f461f0dd67",
+   "wavSig": "ba5f3c3bb02e"
+  },
+  "trivia.words.05.5": {
+   "dur": 13,
+   "sig": "a85c0d6f234d",
+   "wavSig": "34cd3a812e81"
+  },
+  "trivia.words.05.6": {
+   "dur": 13.6,
+   "sig": "eb3eabda2dbe",
+   "wavSig": "8c22aa8f2d64"
+  },
+  "trivia.words.05.7": {
+   "dur": 12.9,
+   "sig": "92b8ba4b0f8c",
+   "wavSig": "1f9f7d24120e"
+  },
+  "trivia.words.05.8": {
+   "dur": 13.7,
+   "sig": "0c787391efa3",
+   "wavSig": "3d0280d47794"
+  },
+  "trivia.words.05.9": {
+   "dur": 13.3,
+   "sig": "dc6c2b5166e0",
+   "wavSig": "df69e52bec6d"
+  },
+  "trivia.words.06.1": {
+   "dur": 11.6,
+   "sig": "052202d15d8e",
+   "wavSig": "d3e5fe7bd701"
+  },
+  "trivia.words.06.2": {
+   "dur": 12.7,
+   "sig": "c1a7d800d27c",
+   "wavSig": "cb93964168b0"
+  },
+  "trivia.words.06.3": {
+   "dur": 13,
+   "sig": "e4e7ffecd3b5",
+   "wavSig": "a0cbec6f8d9c"
+  },
+  "trivia.words.06.4": {
+   "dur": 13.2,
+   "sig": "46f6424477e5",
+   "wavSig": "96efc0725a2d"
+  },
+  "trivia.words.06.5": {
+   "dur": 12,
+   "sig": "27f1ba680588",
+   "wavSig": "97bc05f40bc9"
+  },
+  "trivia.words.06.6": {
+   "dur": 12.2,
+   "sig": "7417dda4de3c",
+   "wavSig": "ecf83003d52a"
+  },
+  "trivia.words.06.7": {
+   "dur": 14,
+   "sig": "2550803abb98",
+   "wavSig": "6ff78bf4d607"
+  },
+  "trivia.words.06.8": {
+   "dur": 13.6,
+   "sig": "1c638e4975ef",
+   "wavSig": "b28e730dcb69"
+  },
+  "trivia.words.06.9": {
+   "dur": 12.6,
+   "sig": "80228fc3bc3c",
+   "wavSig": "a95b416fc9f9"
+  },
+  "trivia.words.07.1": {
+   "dur": 12.6,
+   "sig": "4ad9934be3c2",
+   "wavSig": "8e7ef0caa453"
+  },
+  "trivia.words.07.2": {
+   "dur": 13,
+   "sig": "8a854a3555de",
+   "wavSig": "9084199fe611"
+  },
+  "trivia.words.07.3": {
+   "dur": 13.6,
+   "sig": "b6dfdcc926c0",
+   "wavSig": "fb555bd132ab"
+  },
+  "trivia.words.07.4": {
+   "dur": 14.4,
+   "sig": "54e0ee485ef5",
+   "wavSig": "9290363627d5"
+  },
+  "trivia.words.07.5": {
+   "dur": 14.4,
+   "sig": "4146b20fc286",
+   "wavSig": "b5134408204d"
+  },
+  "trivia.words.07.6": {
+   "dur": 14.6,
+   "sig": "17ea7098345c",
+   "wavSig": "55ee74ce8cd9"
+  },
+  "trivia.words.07.7": {
+   "dur": 13.2,
+   "sig": "92cb30cf11fa",
+   "wavSig": "0886bc9c12fa"
+  },
+  "trivia.words.07.8": {
+   "dur": 12.8,
+   "sig": "09564dc0e5ee",
+   "wavSig": "ec9ce6904b7f"
+  },
+  "trivia.words.07.9": {
+   "dur": 13.1,
+   "sig": "30456281520a",
+   "wavSig": "c0d58817d8f8"
+  },
+  "trivia.words.08.1": {
+   "dur": 11.6,
+   "sig": "db3ab7b9fcc9",
+   "wavSig": "2d191e3606d2"
+  },
+  "trivia.words.08.2": {
+   "dur": 12.5,
+   "sig": "a562758814e7",
+   "wavSig": "4dea5b358f04"
+  },
+  "trivia.words.08.3": {
+   "dur": 13.6,
+   "sig": "bc8c8883c82e",
+   "wavSig": "57c2126c3e57"
+  },
+  "trivia.words.08.4": {
+   "dur": 14.2,
+   "sig": "161907603680",
+   "wavSig": "6bba7302a60e"
+  },
+  "trivia.words.08.5": {
+   "dur": 14,
+   "sig": "9bfabcb22cde",
+   "wavSig": "d6f9ac37af38"
+  },
+  "trivia.words.08.6": {
+   "dur": 13.7,
+   "sig": "a5b5f6e8a0ff",
+   "wavSig": "ab960ebccf1a"
+  },
+  "trivia.words.08.7": {
+   "dur": 12.7,
+   "sig": "02cc670db818",
+   "wavSig": "072276a7b895"
+  },
+  "trivia.words.08.8": {
+   "dur": 14.2,
+   "sig": "95d94793b0fb",
+   "wavSig": "a409942e073f"
+  },
+  "trivia.words.08.9": {
+   "dur": 12.9,
+   "sig": "e01f07ee1b60",
+   "wavSig": "08460ebf882f"
+  },
+  "trivia.words.09.1": {
+   "dur": 11.9,
+   "sig": "0afc509cbefb",
+   "wavSig": "bab6535bee75"
+  },
+  "trivia.words.09.2": {
+   "dur": 13.6,
+   "sig": "e85d9edd9d3a",
+   "wavSig": "68a3d59aca9a"
+  },
+  "trivia.words.09.3": {
+   "dur": 13.7,
+   "sig": "92fa65e63856",
+   "wavSig": "d89c9e9b94db"
+  },
+  "trivia.words.09.4": {
+   "dur": 15.4,
+   "sig": "10a3b3cf044f",
+   "wavSig": "5683b728c09c"
+  },
+  "trivia.words.09.5": {
+   "dur": 14.8,
+   "sig": "97c9be64bb6c",
+   "wavSig": "8bf1f7964e00"
+  },
+  "trivia.words.09.6": {
+   "dur": 13.6,
+   "sig": "7a99f6922cfc",
+   "wavSig": "ce91729e9eea"
+  },
+  "trivia.words.09.7": {
+   "dur": 14,
+   "sig": "aa493642ecc5",
+   "wavSig": "70f1f5a1331a"
+  },
+  "trivia.words.09.8": {
+   "dur": 15.6,
+   "sig": "b8ebac62315b",
+   "wavSig": "ddde5c49b195"
+  },
+  "trivia.words.09.9": {
+   "dur": 13.7,
+   "sig": "8a55bef660f0",
+   "wavSig": "355581508548"
+  },
+  "trivia.words.10.1": {
+   "dur": 12.8,
+   "sig": "e626d0680024",
+   "wavSig": "5788511e09d8"
+  },
+  "trivia.words.10.2": {
+   "dur": 13.2,
+   "sig": "dc9dd9d03064",
+   "wavSig": "209a6eef4c85"
+  },
+  "trivia.words.10.3": {
+   "dur": 12.8,
+   "sig": "00a498185e2b",
+   "wavSig": "491dc2ba9ef7"
+  },
+  "trivia.words.10.4": {
+   "dur": 13.5,
+   "sig": "a1ae6bd359e0",
+   "wavSig": "44b3e3b7d3d9"
+  },
+  "trivia.words.10.5": {
+   "dur": 12.9,
+   "sig": "472129d681b5",
+   "wavSig": "aad0ede21353"
+  },
+  "trivia.words.10.6": {
+   "dur": 13.7,
+   "sig": "489ebb8d48c9",
+   "wavSig": "27dacc489b61"
+  },
+  "trivia.words.10.7": {
+   "dur": 12,
+   "sig": "488519135b6e",
+   "wavSig": "809e4c0b0123"
+  },
+  "trivia.words.10.8": {
+   "dur": 13.5,
+   "sig": "e1d30335b10f",
+   "wavSig": "c249d1e0852c"
+  },
+  "trivia.words.10.9": {
+   "dur": 12.4,
+   "sig": "cd2c25e40b94",
+   "wavSig": "4c8ef294707e"
   }
  }
 }

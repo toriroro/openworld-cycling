@@ -5,8 +5,9 @@
 //   --count none: 数を見ない
 // 出す物: 誤り（直さないと声にしない）と、気になる所（人が読んで決める）。最後に件数。終了コードは誤りがあれば 1。
 // 局は 3 つ（2026-12-01）: shiokaze（しおかぜ便り）・news（はまなす島ニュース）・chill（まどろみ）。前の局（machikado・yofuke）の行は飛ばす。
+// 雑学の局（2026-12-02。声の草案 15 章）の本（assets-source/radio/trivia/*.json）も、形・字数・段落・数字や英字・語り手の受け持ちを見る（--trivia-dir で替える）。
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const file = process.argv.find((a, i) => i >= 2 && !a.startsWith("--") && process.argv[i - 1] !== "--count") ?? "assets-source/radio/script.json";
 const countMode = process.argv.includes("--count") ? process.argv[process.argv.indexOf("--count") + 1] : "full";
@@ -228,11 +229,51 @@ if (want) {
   }
 }
 
+// ---- 雑学の本（依頼文 docs/radio/trivia-request.md の決め事） ----
+const triviaDir = process.argv.includes("--trivia-dir") ? process.argv[process.argv.indexOf("--trivia-dir") + 1] : "assets-source/radio/trivia";
+const voicesJson = JSON.parse(readFileSync("assets-source/radio/voices.json", "utf8")).voices;
+const GENRES = Object.values(voicesJson).flatMap((v) => v.genres ?? []);
+const triviaIds = new Set();
+const triviaTitles = new Map();
+const triviaChars = [];
+for (const f of readdirSync(triviaDir).filter((x) => x.endsWith(".json"))) {
+  const t0 = JSON.parse(readFileSync(`${triviaDir}/${f}`, "utf8").replace(/^﻿/, ""));
+  for (const t of t0.trivia ?? []) {
+    const id = t.id ?? `${f}:?`;
+    if (!/^trivia\.[a-z]+\.\d\d$/.test(id)) E(id, "id の形が trivia.{ジャンル}.{2 桁} でない");
+    if (triviaIds.has(id)) E(id, "id が重なっている");
+    triviaIds.add(id);
+    if (!GENRES.includes(t.genre)) E(id, `ジャンル ${t.genre} を受け持つ語り手が voices.json に無い`);
+    else if (!id.startsWith(`trivia.${t.genre}.`)) E(id, `id とジャンル ${t.genre} が合わない`);
+    if (!t.title) E(id, "題が無い");
+    else if (triviaTitles.has(t.title)) E(id, `題が ${triviaTitles.get(t.title)} と重なっている`);
+    else triviaTitles.set(t.title, id);
+    if (!Array.isArray(t.facts) || !t.facts.length) E(id, "facts が無い");
+    if (!Array.isArray(t.names)) E(id, "names が無い");
+    else if (t.names.length) W(id, `実在の名前: ${t.names.join("・")}（今生きている人・会社・商品・店・作品でないか確かめる）`);
+    if (t.fit && !Object.keys(t.fit).every((k) => k === "season" || k === "time")) E(id, `fit に知らない欄: ${Object.keys(t.fit)}`);
+    const parts = t.parts ?? [];
+    if (parts.length < 7 || parts.length > 12) E(id, `段落が ${parts.length}（7〜12）`);
+    let total = 0;
+    parts.forEach((q, i) => {
+      const n = len(q.text);
+      total += n;
+      if (n < 60 || n > 140) W(`${id}.${i + 1}`, `段落の字数 ${n}（60〜140）`);
+      if (/[0-9０-９A-Za-zＡ-Ｚａ-ｚ]/.test(q.text ?? "")) E(`${id}.${i + 1}`, "数字か英字が混じっている（ことばで書く）");
+      if (/[！!]/.test(q.text ?? "")) E(`${id}.${i + 1}`, "「！」がある");
+      if (!q.en) E(`${id}.${i + 1}`, "英訳（en）が無い");
+    });
+    triviaChars.push(total);
+    if (total < 800 || total > 1000) W(id, `本の字数 ${total}（800〜1000）`);
+  }
+}
+
 const shortCount = lines.filter((l) => l.kind !== "talk").length;
 const talks = lines.filter((l) => l.kind === "talk");
 console.log(`台本: ${file}（数: ${countMode}）`);
 console.log(`短い台詞 ${shortCount} 行・トーク ${talks.length} 本（発言 ${talks.reduce((a, t) => a + (t.parts?.length ?? 0), 0)}）`);
 if (talkChars.length) console.log(`トークの字数: 最小 ${Math.min(...talkChars)}・最大 ${Math.max(...talkChars)}・平均 ${Math.round(talkChars.reduce((a, b) => a + b, 0) / talkChars.length)}`);
+if (triviaChars.length) console.log(`雑学の本 ${triviaChars.length} 本: 字数 最小 ${Math.min(...triviaChars)}・最大 ${Math.max(...triviaChars)}`);
 if (newsChars.length) console.log(`ニュースの記事の字数: 最小 ${Math.min(...newsChars)}・最大 ${Math.max(...newsChars)}・平均 ${Math.round(newsChars.reduce((a, b) => a + b, 0) / newsChars.length)}`);
 console.log(`\n誤り ${errs.length}`);
 for (const e of errs) console.log("  ✗ " + e);

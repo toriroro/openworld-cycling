@@ -8,9 +8,10 @@
 
 import { type News, type NewsKind, newsText } from "../shared/news.ts";
 import { hashString } from "../shared/world/hash.ts";
-import { type RadioInfo, SONGS_PER_STATION, STATIONS, type StationId, type WeatherCode, isTalkGap, song } from "./radio.ts";
+import { type RadioInfo, SONGS_PER_STATION, STATIONS, type StationId, TRIVIA_HEAD_S, TRIVIA_PARA_S, TRIVIA_TAIL_S, type WeatherCode, isTalkGap, song, triviaAt } from "./radio.ts";
 
-export type Speaker = "host" | "partner";
+/** 話す人: 局の話し手・相方と、雑学の局の語り手（ジャンルで分ける。声の草案 15.2） */
+export type Speaker = "host" | "partner" | "kotoha" | "bungo";
 export type TimeBand = "morning" | "noon" | "evening" | "night" | "late";
 /** ニュースのコーナー（radio.ts の news 局の曲の題名と同じ並び） */
 export type Corner = "town" | "weather" | "econ";
@@ -45,11 +46,23 @@ export interface ScriptTalk {
   fit?: Fit;
   parts: { speaker: Speaker; text: string; en: string }[];
 }
+/** 雑学の本 1 本（声の草案 15 章。段落ごとに声がある: trivia/{id}.{段落の番号 1〜}） */
+export interface ScriptTrivia {
+  id: string;
+  genre: string;
+  speaker: Speaker;
+  /** 題（日本語だけ） */
+  title: string;
+  fit?: Fit;
+  parts: { text: string; en: string }[];
+}
 export interface RadioScript {
   version: number;
-  /** 局ごとの話し手と相方の名前（相方のいない局は host だけ） */
+  /** 局ごとの話し手と相方の名前（相方のいない局は host だけ。雑学の局は語り手ごと） */
   names: Partial<Record<StationId, Partial<Record<Speaker, { ja: string; en: string }>>>>;
   lines: (ScriptLine | ScriptTalk)[];
+  /** 雑学の局の本 */
+  trivia?: ScriptTrivia[];
 }
 
 /** 曲の間に置く声 1 つ。key が空の物は声が無く、字幕だけ出す（景況のコーナーで読む業者の動きの 1 行） */
@@ -62,6 +75,8 @@ export interface VoiceCue {
   dur: number;
   speaker: Speaker;
   text: { ja: string; en: string };
+  /** 雑学の本の題（雑学の局の段落だけ。ラジオのアプリに出す） */
+  topic?: string;
 }
 
 /** 前の曲の間の様子（話題の変わり目を知るため。聞いている人ごと） */
@@ -177,7 +192,7 @@ export interface PlanInput {
 /** 曲の間に話す声を選んで並べる。memo は書き換えずに次の物を返す */
 export function planBreak(p: PlanInput): { cues: VoiceCue[]; memo: BreakMemo } {
   const prog = STATIONS[p.station].program;
-  const r = prog === "news" ? planNews(p) : prog === "chill" ? planChill(p) : planLetters(p);
+  const r = prog === "news" ? planNews(p) : prog === "chill" ? planChill(p) : prog === "trivia" ? planTrivia(p) : planLetters(p);
   const band = timeBand(p.info.hour);
   const allDone = !!p.info.goals && p.info.goals.all > 0 && p.info.goals.done >= p.info.goals.all;
   return {
@@ -307,6 +322,51 @@ function planLetters(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
     used.push(intro.id);
   }
   return { cues, used };
+}
+
+/** 雑学の本の声の長さ（段落ごと。目録に無ければ字数からの見込み） */
+function triviaParts(t: ScriptTrivia, dur: (key: string) => number | undefined): number[] {
+  return t.parts.map((q, i) => dur(`${t.id}.${i + 1}`) ?? estimateDur(q.text));
+}
+
+/**
+ * index 番目の曲の後に語る雑学の本（声の草案 17 章）。並びの上の本（radio.ts の triviaAt）が今の季節・時間帯に合わない時は、
+ * 合う本のうち曲の間に収まるいちばん長い物に替える（曲の間の長さは並びで決まっているので、短い分は下地の音だけになる）。
+ * 声を読み込む係（radio-voice.ts）も、先に読む本をこれで決める
+ */
+export function pickTrivia(script: RadioScript, index: number, gap: number, info: RadioInfo, dur: (key: string) => number | undefined): ScriptTrivia | null {
+  const all = script.trivia ?? [];
+  const slot = triviaAt(index);
+  const planned = slot ? all.find((t) => t.id === slot.id) : undefined;
+  const ok = (t: ScriptTrivia) => !t.fit || fits(t.fit, info);
+  if (planned && ok(planned)) return planned;
+  const room = gap - TRIVIA_HEAD_S - TRIVIA_TAIL_S;
+  const len = (t: ScriptTrivia) => {
+    const d = triviaParts(t, dur);
+    return d.reduce((a, x) => a + x, 0) + TRIVIA_PARA_S * (d.length - 1);
+  };
+  const fit = all.filter((t) => ok(t) && len(t) <= room);
+  if (!fit.length) return null;
+  const best = Math.max(...fit.map(len));
+  // 長さの近い物（1 秒以内）から、曲の番号で決まった手順で選ぶ
+  const near = fit.filter((t) => len(t) >= best - 1);
+  return near[hashString(`trivia-swap:${index}`) % near.length];
+}
+
+/** 雑学の局: 曲の間ごとに雑学を 1 本、段落ごとに間を置いて語る */
+function planTrivia(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
+  const t = pickTrivia(p.script, p.index, p.gap, p.info, p.dur);
+  if (!t) return { cues: [], used: [] };
+  const d = triviaParts(t, p.dur);
+  const cues: VoiceCue[] = [];
+  let at = TRIVIA_HEAD_S;
+  t.parts.forEach((q, i) => {
+    // 曲の間からはみ出す段落は置かない（見込みの長さが外れた時）
+    if (at + d[i] > p.gap - 0.5) return;
+    cues.push({ key: `${p.station}/${t.id}.${i + 1}`, at, dur: d[i], speaker: t.speaker, text: { ja: q.text, en: q.en }, topic: t.title });
+    at += d[i] + TRIVIA_PARA_S;
+  });
+  return { cues, used: [t.id] };
 }
 
 /** チルの曲の局: 3 回に 1 回、名乗るだけ */

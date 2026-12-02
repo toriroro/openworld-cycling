@@ -13,7 +13,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const result = { errors: [], steps: [], shots: [] };
 const VIEWS = { landscape: { width: 874, height: 342 }, portrait: { width: 402, height: 680 } };
-const IDS = ["shiokaze", "news", "chill"];
+const IDS = ["trivia", "news", "chill"];
 
 const open = async (query, view = "landscape") => {
   const page = await (await browser.newContext({ viewport: VIEWS[view], hasTouch: true })).newPage();
@@ -168,7 +168,7 @@ const drive = async (page) => {
     deliveryTile: !document.querySelector(".phone-app-tile.app-delivery")?.classList.contains("hidden"),
   }));
   await page.evaluate(() => window.__dev.game.phone.setOpen(true, false));
-  await page.locator(".radio-pick.pick-shiokaze").click();
+  await page.locator(".radio-pick.pick-trivia").click();
   await page.waitForTimeout(1500);
   await shot(page, "landscape-8-cycling-radio");
   await page.evaluate(() => window.__dev.game.radioApp.set(null));
@@ -177,7 +177,7 @@ const drive = async (page) => {
 // ---- 雪の日: ラジオにも BGM と同じ音色 ----
 {
   const page = await open("play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=snow&touch=1");
-  await page.evaluate(() => window.__dev.game.radioApp.set("shiokaze"));
+  await page.evaluate(() => window.__dev.game.radioApp.set("trivia"));
   await page.waitForTimeout(6000);
   result.snow = await page.evaluate(() => {
     const s = window.__dev.soundInfo();

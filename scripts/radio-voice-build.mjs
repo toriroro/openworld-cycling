@@ -8,6 +8,9 @@
 //   - 合成した WAV は assets-source/radio/wav/ に残す（git に入れない）。読み・話者・設定が同じなら作り直さない
 //   - 整え: 前後の無音を詰めて 0.1 秒の間を付け、大きさを約 −16 LUFS にそろえ、AAC（.m4a）モノラル 48 kbps にする
 //   - 短い台詞は {station}/{id}.m4a、トークは発言ごとに {station}/{id}.{発言の番号 1〜}.m4a
+//   - 雑学の局（声の草案 15 章・17 章）: assets-source/radio/trivia/*.json の本を、ジャンルを受け持つ語り手（voices.json の genres）で
+//     段落ごとに trivia/{本の id}.{段落の番号 1〜}.m4a にする。読みは渡さず漢字の文で読ませる。長いので 24 kHz・32 kbps に下げる。
+//     本ごとの段落の長さを src/audio/radio-trivia-plan.json に書く（アプリは曲の並びを、この長さから声を読む前に決める）
 // 環境変数: VOICEVOX_URL（既定 http://127.0.0.1:50021）、AIVIS_URL（既定 http://127.0.0.1:10101）、FFMPEG・FFPROBE（既定は PATH の ffmpeg・ffprobe）
 
 import { createHash } from "node:crypto";
@@ -30,6 +33,19 @@ const force = process.argv.includes("--force");
 const script = JSON.parse(readFileSync("assets-source/radio/script.json", "utf8"));
 const { voices, engine: engineWant } = JSON.parse(readFileSync("assets-source/radio/voices.json", "utf8"));
 const engineOf = (v) => v.engine ?? "voicevox";
+// 雑学の本（ジャンルを受け持つ語り手を引く）
+const TRIVIA_DIR = "assets-source/radio/trivia";
+const triviaVoice = Object.fromEntries(Object.entries(voices).filter(([k]) => k.startsWith("trivia.")).flatMap(([k, v]) => (v.genres ?? []).map((g) => [g, k.split(".")[1]])));
+const trivia = readdirSync(TRIVIA_DIR)
+  .filter((f) => f.endsWith(".json"))
+  .sort()
+  .flatMap((f) => JSON.parse(readFileSync(`${TRIVIA_DIR}/${f}`, "utf8")).trivia)
+  .map((t) => {
+    const speaker = triviaVoice[t.genre];
+    if (!speaker) throw new Error(`${t.id}: ジャンル ${t.genre} を受け持つ語り手が voices.json に無い`);
+    return { ...t, speaker };
+  });
+if (new Set(trivia.map((t) => t.id)).size !== trivia.length) throw new Error("雑学の本の id が重なっている");
 const WAV = "assets-source/radio/wav";
 const OUT = "public/radio/voice";
 // 前後の無音を詰めて 0.1 秒の間を付ける。大きさは 2 回通す（1 回目で測り、2 回目は測った値で一律に上げ下げする。
@@ -67,10 +83,14 @@ for (const l of lines) {
   if (l.kind === "talk") l.parts.forEach((p, i) => jobs.push({ key: `${l.id}.${i + 1}`, station: l.station, who: p.speaker, kana: p.kana, text: p.text }));
   else jobs.push({ key: l.id, station: l.station, who: l.speaker ?? "host", kana: l.kana, text: l.text });
 }
+if (!only || only === "trivia") for (const t of trivia) t.parts.forEach((p, i) => jobs.push({ key: `${t.id}.${i + 1}`, station: "trivia", who: t.speaker, text: p.text }));
+/** 書き出しの音（雑学は長いので下げる。声の草案 17 章）【初期値】 */
+const encOf = (job) => (job.station === "trivia" ? ["-ar", "24000", "-b:a", "32k"] : ["-ar", "48000", "-b:a", "48k"]);
 
 /** エンジンに渡す文（VOICEVOX は読み、AivisSpeech は読み違いを直した漢字の文） */
 function input(job, v) {
-  if (engineOf(v) === "voicevox") return job.kana;
+  // 雑学の本には読みが無いので、VOICEVOX にも漢字の文を渡す（エンジンが読みを付ける。声の草案 15.2）
+  if (engineOf(v) === "voicevox") return job.kana ?? job.text;
   return READING.reduce((t, [re, to]) => t.replace(re, to), job.text);
 }
 
@@ -106,10 +126,14 @@ const t0 = Date.now();
 for (const job of jobs) {
   const v = voices[`${job.station}.${job.who}`];
   const wavSig = createHash("sha1")
-    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : [])]))
+    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana ?? job.text, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : [])]))
     .digest("hex")
     .slice(0, 12);
-  const sig = createHash("sha1").update(JSON.stringify([wavSig, FILTER])).digest("hex").slice(0, 12);
+  const enc = encOf(job);
+  const sig = createHash("sha1")
+    .update(JSON.stringify(job.station === "trivia" ? [wavSig, FILTER, enc] : [wavSig, FILTER]))
+    .digest("hex")
+    .slice(0, 12);
   const wavPath = `${WAV}/${job.station}/${job.key}.wav`;
   const outPath = `${OUT}/${job.station}/${job.key}.m4a`;
   if (!force && items[job.key]?.sig === sig && existsSync(outPath)) {
@@ -122,7 +146,7 @@ for (const job of jobs) {
   if (force || items[job.key]?.wavSig !== wavSig || !existsSync(wavPath)) await synth(job, v, wavPath);
   const m = measure(wavPath);
   const second = `${TRIM},${LOUD}:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}`;
-  execFileSync(FFMPEG, ["-y", "-loglevel", "error", "-i", wavPath, "-af", second, "-ac", "1", "-ar", "48000", "-c:a", "aac", "-b:a", "48k", outPath]);
+  execFileSync(FFMPEG, ["-y", "-loglevel", "error", "-i", wavPath, "-af", second, "-ac", "1", "-c:a", "aac", ...enc, outPath]);
   const dur = Number(execFileSync(FFPROBE, ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", outPath]).toString().trim());
   items[job.key] = { dur: Math.round(dur * 100) / 100, sig, wavSig };
   made++;
@@ -154,5 +178,11 @@ const slim = lines.map((l) =>
     ? { id: l.id, station: l.station, kind: l.kind, when: l.when, ...(l.fit ? { fit: l.fit } : {}), parts: l.parts.map((p) => ({ speaker: p.speaker, text: p.text, en: p.en })) }
     : { id: l.id, station: l.station, kind: l.kind, ...(l.when !== undefined ? { when: l.when } : {}), ...(l.for ? { for: l.for } : {}), ...(l.speaker ? { speaker: l.speaker } : {}), ...(l.fit ? { fit: l.fit } : {}), text: l.text, en: l.en },
 );
-writeFileSync(`${OUT}/script.json`, JSON.stringify({ version: manifest.version, names, lines: slim }) + "\n");
+// 雑学の本（題は日本語だけ。英語の題は依頼文に無い）
+const triviaSlim = trivia.map((t) => ({ id: t.id, genre: t.genre, speaker: t.speaker, title: t.title, ...(t.fit ? { fit: t.fit } : {}), parts: t.parts.map((p) => ({ text: p.text, en: p.en })) }));
+writeFileSync(`${OUT}/script.json`, JSON.stringify({ version: manifest.version, names, lines: slim, trivia: triviaSlim }) + "\n");
+// 雑学の局の並びを決める長さ（アプリに入れる。src/audio/radio.ts）。声の無い段落は字数からの見込み
+const est = (text) => Math.round(Math.max(1.5, [...text].length * 0.17 + 0.4) * 100) / 100;
+const plan = trivia.map((t) => ({ id: t.id, ...(t.fit ? { fit: t.fit } : {}), parts: t.parts.map((p, i) => items[`${t.id}.${i + 1}`]?.dur ?? est(p.text)) }));
+writeFileSync("src/audio/radio-trivia-plan.json", JSON.stringify({ version: manifest.version, pieces: plan }) + "\n");
 console.log(`作った ${made} 本・そのまま ${kept} 本（${Math.round((Date.now() - t0) / 1000)} 秒）。目録の版 ${manifest.version}`);

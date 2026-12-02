@@ -3,6 +3,7 @@
 // - 車に乗っている間は、ペースの列の上にカーオーディオ（電源・局の表示・前後の局）を出す。どちらから替えても同じ局になる
 // - ラジオを点けている間は、スマートフォンの見出しの下に今の曲の 1 行（畳んでいても出す）
 // - 曲の間は話し手の声（radio-voice.ts）と同じ台詞を、今の 1 行に字幕で出す（「ゲン: 昔は……」）。声は局の札の並びの「声」で入・切（端末に覚える）
+// - 雑学の局は、語っている間ずっと語り手と本の題を今の 1 行に出す（声を切っている時は段落を字幕で出す）
 // 選んだ局は端末に覚える（次に遊ぶ時も同じ局から）。曲は radio.ts・radio-synth.ts。
 
 import "./radio.css";
@@ -29,6 +30,7 @@ const name = (id: StationId) => L(STATIONS[id].name.ja, STATIONS[id].name.en);
 // 局の札は短い名前（スマートフォンの幅に 3 局と「切る」「声」を 1 列で収める）。正式な名前は今の曲の札に出す
 const SHORT: Record<StationId, { ja: string; en: string }> = {
   shiokaze: { ja: "しおかぜ", en: "Shiokaze" },
+  trivia: { ja: "雑学", en: "Trivia" },
   news: { ja: "ニュース", en: "News" },
   chill: { ja: "まどろみ", en: "Madoromi" },
 };
@@ -44,7 +46,7 @@ export class RadioApp {
   /** 点けている局（null は切） */
   station: StationId | null = null;
   /** 電源を入れた時の局（最後に聞いた局） */
-  private last: StationId = "shiokaze";
+  private last: StationId = "trivia";
   private notice: { text: string; until: number } | null = null;
   private now: HTMLElement;
   private stationName: HTMLElement;
@@ -158,6 +160,14 @@ export class RadioApp {
     }
     sound.onRadioCues = (id, cues, names) => {
       this.clearTimers();
+      // 雑学の本: 語り始めから語り終えるまで、語り手と題を出しておく（題は日本語だけなので、英語の画面は語り手の名前だけ）
+      const first = cues[0];
+      if (first?.topic) {
+        const last = cues[cues.length - 1];
+        const who = names?.[first.speaker];
+        const text = who ? L(`${who.ja}「${first.topic}」`, `${who.en} — Trivia`) : L(`雑学「${first.topic}」`, "Trivia");
+        this.timers.push(setTimeout(() => this.station === id && this.say(text, last.at + last.dur - first.at + 0.4), first.at * 1000));
+      }
       for (const c of cues) {
         const who = names?.[c.speaker];
         const line = L(c.text.ja, c.text.en);
@@ -290,8 +300,8 @@ export class RadioApp {
   }
 }
 
-const PROGRAM_JA = { letters: "曲とお便り", news: "島のニュース・天気・景況", chill: "落ち着いた曲だけ" } as const;
-const PROGRAM_EN = { letters: "Music and letters", news: "Island news, weather, business", chill: "Calm music only" } as const;
+const PROGRAM_JA = { letters: "曲とお便り", news: "島のニュース・天気・景況", chill: "落ち着いた曲だけ", trivia: "曲と雑学" } as const;
+const PROGRAM_EN = { letters: "Music and letters", news: "Island news, weather, business", chill: "Calm music only", trivia: "Music and trivia" } as const;
 
 function set(e: HTMLElement, text: string) {
   if (e.textContent !== text) e.textContent = text;

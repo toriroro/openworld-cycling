@@ -3,17 +3,19 @@
 // 今流れている曲は実時刻（Date.now）から決める。後で共有世界にした時、同じ局を点けた人は同じ曲の同じ所を聞ける。
 
 import { hash, hashString } from "../shared/world/hash.ts";
+import TRIVIA_PLAN from "./radio-trivia-plan.json";
 
-// 局は 3 つ（2026-12-01 のユーザーの決定。声の草案 14 章）: お便りの局・ニュースの局・チルの曲の局
-export type StationId = "shiokaze" | "news" | "chill";
+// 局は 3 つ（2026-12-01 のユーザーの決定。声の草案 14 章）: 雑学の局・ニュースの局・チルの曲の局。
+// お便りの局（しおかぜ便り）は 2026-12-02 に隠して雑学の局（はまなす雑学室）に替えた（声の草案 15 章・17 章）。定義と台本は残す
+export type StationId = "shiokaze" | "trivia" | "news" | "chill";
 /** 天気（src/shared/world/weather.ts の WeatherKind と同じ値） */
 export type WeatherCode = "clear" | "cloudy" | "fog" | "rain" | "snow";
-export const STATION_IDS: readonly StationId[] = ["shiokaze", "news", "chill"];
+export const STATION_IDS: readonly StationId[] = ["trivia", "news", "chill"];
 
 /** 局の性格。音の置き方（radio-synth.ts）がこれで変わる。news は読み上げの後ろの静かな下地の音だけ */
 export type RadioStyle = "mellow" | "pop" | "night" | "news";
-/** 局の番組の形（話し手の声の置き方。radio-script.ts）: お便り（曲＋一言＋お便り）・ニュース（下地の音の上で読み続ける）・チル（曲だけ、たまに名乗り） */
-export type Program = "letters" | "news" | "chill";
+/** 局の番組の形（話し手の声の置き方。radio-script.ts）: お便り（曲＋一言＋お便り）・ニュース（下地の音の上で読み続ける）・チル（曲だけ、たまに名乗り）・雑学（曲の間ごとに 1 本語る） */
+export type Program = "letters" | "news" | "chill" | "trivia";
 
 /** 曲の区切り（8 小節の組ごと）: 前奏（和音だけ）・A（＋低音・刻み・拍）・B（＋旋律）・後奏（和音だけで減る） */
 export type Section = "intro" | "a" | "b" | "outro";
@@ -68,6 +70,40 @@ export const STATIONS: Record<StationId, StationDef> = {
     sections: ["intro", "a", "b", "b", "outro"],
     density: 0.42,
     jingle: [0, 4, 7, 12],
+    titles: [
+      ["朝の港", "Morning Harbor"],
+      ["坂の上の喫茶", "Café up the Slope"],
+      ["夕凪", "Evening Calm"],
+      ["洗濯日和", "Laundry Weather"],
+      ["灯台まで", "To the Lighthouse"],
+      ["午後の窓", "Afternoon Window"],
+      ["青い自転車", "Blue Bicycle"],
+      ["潮だまり", "Tide Pool"],
+    ],
+    artists: [
+      ["潮見ハル", "Haru Shiomi"],
+      ["波止場トリオ", "Pier Trio"],
+      ["小森ナギ", "Nagi Komori"],
+    ],
+  },
+  trivia: {
+    id: "trivia",
+    name: { ja: "はまなす雑学室", en: "Hamanasu Trivia Room" },
+    style: "mellow",
+    program: "trivia",
+    // 曲の間に雑学を 1 本（2〜3 分）。曲の間の長さは本の長さで決まる（gapAfter）。gap は台本の無い時だけ
+    gap: 14,
+    bpm: [70, 84],
+    keys: [62, 65, 67, 60],
+    progs: [
+      [[0, "M7"], [5, "M7"], [0, "M7"], [5, "M7"]],
+      [[2, "m7"], [7, "M"], [0, "M7"], [9, "m7"]],
+      [[5, "M7"], [4, "m7"], [2, "m7"], [7, "sus"]],
+      [[0, "M7"], [9, "m7"], [2, "m7"], [7, "M"]],
+    ],
+    sections: ["intro", "a", "b", "b", "outro"],
+    density: 0.42,
+    jingle: [0, 7, 4, 12],
     titles: [
       ["朝の港", "Morning Harbor"],
       ["坂の上の喫茶", "Café up the Slope"],
@@ -156,15 +192,68 @@ export const SONGS_PER_STATION = 8;
 /** 1 組の小節の数 */
 export const BARS = 8;
 
-/** index 番目の曲の後が、トークの入る長い曲の間か */
-export function isTalkGap(station: StationId, index: number): boolean {
-  const i = ((index % SONGS_PER_STATION) + SONGS_PER_STATION) % SONGS_PER_STATION;
-  return !!STATIONS[station].talkAfter?.includes(i);
+// ---- 雑学の局の並び（声の草案 17 章） ----
+// 曲の間ごとに雑学を 1 本語る。曲の間の長さは、その本の声の長さで決める（ほかの局のように決め打ちにしない）。
+// 声を読む前に並びを決められるよう、本ごとの段落の長さはアプリに入れておく（radio-trivia-plan.json。scripts/radio-voice-build.mjs が書く）。
+// 並び: 本を決まった手順で混ぜた順に回す。1 巡り = 曲 8 × 本 N の組（曲の番号は 0〜8N-1。曲は番号 % 8、本は番号 % N）。
+// 1 巡りの長さは決まっているので、実時刻から今の位置を決められる（同じ局を点けた人は同じ本の同じ所を聞く）
+
+/** 合図の後、語り始めるまで（秒）。radio-script.ts の VOICE_FROM_S と同じ */
+export const TRIVIA_HEAD_S = 2.0;
+/** 段落と段落の間（秒）【初期値】 */
+export const TRIVIA_PARA_S = 0.8;
+/** 語り終えてから次の曲まで（秒）【初期値】 */
+export const TRIVIA_TAIL_S = 2.5;
+
+export interface TriviaFit {
+  time?: string[];
+  season?: string[];
+}
+/** 雑学の本の並びに使う物（段落ごとの声の長さ） */
+export interface TriviaPlanPiece {
+  id: string;
+  fit?: TriviaFit;
+  parts: number[];
 }
 
-/** index 番目の曲の後の曲の間（秒）。局ごとに決め打ち（声の長さで延び縮みさせない。実時刻で並びを決めるため）。声の草案 3 章・13.1・14 章 */
+/** 段落の長さの並びから、曲の間の長さ（秒） */
+export function triviaGap(parts: readonly number[]): number {
+  return TRIVIA_HEAD_S + parts.reduce((a, d) => a + d, 0) + TRIVIA_PARA_S * Math.max(0, parts.length - 1) + TRIVIA_TAIL_S;
+}
+
+/** 雑学の本の順（決まった手順で混ぜる。本が増えると順も替わる） */
+export const TRIVIA_ORDER: readonly TriviaPlanPiece[] = [...(TRIVIA_PLAN.pieces as TriviaPlanPiece[])].sort(
+  (a, b) => hashString(`trivia-order:${a.id}`) - hashString(`trivia-order:${b.id}`) || (a.id < b.id ? -1 : 1),
+);
+
+const mod = (i: number, n: number) => ((i % n) + n) % n;
+
+/** index 番目の曲の後に語る雑学の本（並びの上の本。季節に合わない時の差し替えは radio-script.ts） */
+export function triviaAt(index: number): TriviaPlanPiece | null {
+  const n = TRIVIA_ORDER.length;
+  return n ? TRIVIA_ORDER[mod(index, n)] : null;
+}
+
+/** 局の 1 巡りの曲の数（雑学の局は 曲 8 × 本の数） */
+export function slotsOf(station: StationId): number {
+  return STATIONS[station].program === "trivia" && TRIVIA_ORDER.length ? SONGS_PER_STATION * TRIVIA_ORDER.length : SONGS_PER_STATION;
+}
+
+/** index 番目の曲の後が、トークの入る長い曲の間か */
+export function isTalkGap(station: StationId, index: number): boolean {
+  return !!STATIONS[station].talkAfter?.includes(mod(index, SONGS_PER_STATION));
+}
+
+/**
+ * index 番目の曲の後の曲の間（秒）。局ごとに決め打ち（声の長さで延び縮みさせない。実時刻で並びを決めるため）。声の草案 3 章・13.1・14 章。
+ * 雑学の局は、その曲の後に語る本の長さ（声の草案 17 章）
+ */
 export function gapAfter(station: StationId, index: number): number {
   const st = STATIONS[station];
+  if (st.program === "trivia") {
+    const p = triviaAt(index);
+    if (p) return triviaGap(p.parts);
+  }
   return isTalkGap(station, index) ? (st.talkGap ?? st.gap) : st.gap;
 }
 
@@ -198,8 +287,10 @@ const PENTA = [0, 2, 4, 7, 9];
 /** 局の n 番目の曲を作る（同じ局・番号なら同じ曲） */
 export function makeSong(station: StationId, index: number): RadioSong {
   const st = STATIONS[station];
-  const i = ((index % SONGS_PER_STATION) + SONGS_PER_STATION) % SONGS_PER_STATION;
-  const r = rng(hashString(`radio:${station}:${i}`));
+  const i = mod(index, slotsOf(station));
+  // 曲そのもの（題・音）は 8 曲を回す。雑学の局の番号は 8 曲 × 本の数まであるので、曲は番号 % 8 で作る
+  const m = i % SONGS_PER_STATION;
+  const r = rng(hashString(`radio:${station}:${m}`));
   const pick = <T>(a: readonly T[]) => a[Math.floor(r() * a.length)];
   const bpm = st.bpm[0] + Math.round(r() * (st.bpm[1] - st.bpm[0]));
   const key = pick(st.keys);
@@ -266,7 +357,7 @@ export function makeSong(station: StationId, index: number): RadioSong {
   return {
     station,
     index: i,
-    title: { ja: st.titles[i % st.titles.length][0], en: st.titles[i % st.titles.length][1] },
+    title: { ja: st.titles[m % st.titles.length][0], en: st.titles[m % st.titles.length][1] },
     artist: { ja: artist[0], en: artist[1] },
     bpm,
     key,
@@ -281,6 +372,7 @@ export function makeSong(station: StationId, index: number): RadioSong {
 /** 曲を作る（覚えておく。同じ曲を何度も作らない） */
 const cache = new Map<string, RadioSong>();
 export function song(station: StationId, index: number): RadioSong {
+  index = mod(index, slotsOf(station));
   const k = `${station}:${index}`;
   let s = cache.get(k);
   if (!s) {
@@ -290,11 +382,22 @@ export function song(station: StationId, index: number): RadioSong {
   return s;
 }
 
+/** 局の 1 巡りの、曲ごとの頭の時刻（巡りの頭からの秒。最後に 1 巡りの長さ）。覚えておく */
+const startsCache = new Map<StationId, number[]>();
+function starts(station: StationId): number[] {
+  let a = startsCache.get(station);
+  if (!a) {
+    a = [0];
+    for (let i = 0; i < slotsOf(station); i++) a.push(a[i] + song(station, i).dur + gapAfter(station, i));
+    startsCache.set(station, a);
+  }
+  return a;
+}
+
 /** 局の 1 巡り（全部の曲と曲の間）の長さ（秒） */
 export function cycleSeconds(station: StationId): number {
-  let t = 0;
-  for (let i = 0; i < SONGS_PER_STATION; i++) t += song(station, i).dur + gapAfter(station, i);
-  return t;
+  const a = starts(station);
+  return a[a.length - 1];
 }
 
 export interface RadioPosition {
@@ -312,15 +415,23 @@ export function radioAt(station: StationId, sec: number): RadioPosition {
   const cyc = cycleSeconds(station);
   const shift = hashString(`radio-shift:${station}`) % 997;
   const cycle = Math.floor((sec + shift) / cyc);
-  let t = sec + shift - cycle * cyc;
-  for (let i = 0; i < SONGS_PER_STATION; i++) {
-    const s = song(station, i);
-    if (t < s.dur + gapAfter(station, i)) return { song: s, t, gap: t >= s.dur, cycle };
-    t -= s.dur + gapAfter(station, i);
+  const t = sec + shift - cycle * cyc;
+  // 頭の時刻の並びから二分探しで曲を引く（雑学の局は 1 巡りに曲が数百ある）
+  const a = starts(station);
+  let lo = 0;
+  let hi = a.length - 2;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (a[mid] <= t) lo = mid;
+    else hi = mid - 1;
   }
+  const s = song(station, lo);
+  const into = t - a[lo];
+  if (into < s.dur + gapAfter(station, lo)) return { song: s, t: into, gap: into >= s.dur, cycle };
   // 丸めの誤差で外れた時は最後の曲の終わり
-  const last = song(station, SONGS_PER_STATION - 1);
-  return { song: last, t: last.dur + gapAfter(station, SONGS_PER_STATION - 1) - 0.001, gap: true, cycle };
+  const n = slotsOf(station) - 1;
+  const last = song(station, n);
+  return { song: last, t: last.dur + gapAfter(station, n) - 0.001, gap: true, cycle };
 }
 
 /** ラジオの時計のずれ（秒）。確認用に曲の間の手前へ飛ぶ時だけ使う（radioJumpTo） */
@@ -358,6 +469,8 @@ export function nextStation(cur: StationId | null, dir: 1 | -1 = 1): StationId |
 
 /** 保存の文字から局を読む（知らない値は切） */
 export function parseStation(v: string | null | undefined): StationId | null {
+  // 隠したお便りの局を覚えていた端末は、同じ所に置いた雑学の局にする
+  if (v === "shiokaze") return "trivia";
   return STATION_IDS.includes(v as StationId) ? (v as StationId) : null;
 }
 

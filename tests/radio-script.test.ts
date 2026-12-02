@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { STATIONS, gapAfter, isTalkGap, radioAt, cycleSeconds, song } from "../src/audio/radio.ts";
+import { STATIONS, TRIVIA_HEAD_S, TRIVIA_ORDER, TRIVIA_PARA_S, TRIVIA_TAIL_S, gapAfter, isTalkGap, radioAt, cycleSeconds, song, triviaAt } from "../src/audio/radio.ts";
 import {
   type BreakMemo,
   type RadioScript,
@@ -16,6 +16,7 @@ import {
   VOICE_FROM_S,
   latestEcon,
   newMemo,
+  pickTrivia,
   planBreak,
   timeBand,
 } from "../src/audio/radio-script.ts";
@@ -256,5 +257,52 @@ describe("ラジオの台詞の並べ方（声の草案 3 章・13.1・14 章）
 
   it("時間帯の区切り", () => {
     expect([0, 4.9, 5, 9.9, 10, 15.9, 16, 18.9, 19, 23.9].map(timeBand)).toEqual(["late", "late", "morning", "morning", "noon", "noon", "evening", "evening", "night", "night"]);
+  });
+});
+
+describe("雑学の局（声の草案 17 章）", () => {
+  // 台本は受け取った本から作る（声を作る前でも確かめられるように）。声の長さは並びの長さ（radio-trivia-plan.json）
+  const voices = JSON.parse(readFileSync("assets-source/radio/voices.json", "utf8")).voices as Record<string, { genres?: string[] }>;
+  const who = (g: string) => Object.keys(voices).find((k) => voices[k].genres?.includes(g))!.split(".")[1] as "kotoha" | "bungo";
+  const files = readdirSync("assets-source/radio/trivia").filter((f) => f.endsWith(".json"));
+  const trivia = files.flatMap((f) => JSON.parse(readFileSync(`assets-source/radio/trivia/${f}`, "utf8")).trivia) as { id: string; genre: string; title: string; fit?: { season?: ("snow" | "green")[] }; parts: { text: string; en: string }[] }[];
+  const tscript: RadioScript = { version: 1, names: {}, lines: [], trivia: trivia.map((t) => ({ id: t.id, genre: t.genre, speaker: who(t.genre), title: t.title, ...(t.fit ? { fit: t.fit } : {}), parts: t.parts })) };
+  const plan = new Map<string, number>(TRIVIA_ORDER.flatMap((p) => p.parts.map((d, i) => [`${p.id}.${i + 1}`, d] as [string, number])));
+  const tdur = (k: string) => plan.get(k);
+  const plan1 = (index: number, inf = info) => planBreak({ script: tscript, station: "trivia", index, cycle: 0, gap: gapAfter("trivia", index), info: inf, memo: newMemo(), dur: tdur });
+
+  it("曲の間ごとに並びの本を 1 本、合図の後から段落の間を置いて語り、曲の間に収まる", () => {
+    for (let i = 0; i < TRIVIA_ORDER.length; i++) {
+      const slot = triviaAt(i)!;
+      const piece = tscript.trivia!.find((t) => t.id === slot.id)!;
+      if (piece.fit) continue;
+      const r = plan1(i);
+      expect(r.cues.length).toBe(piece.parts.length);
+      expect(r.cues[0].at).toBe(TRIVIA_HEAD_S);
+      expect(r.cues[0].key).toBe(`trivia/${piece.id}.1`);
+      expect(r.cues.every((c) => c.speaker === piece.speaker && c.topic === piece.title)).toBe(true);
+      for (let k = 1; k < r.cues.length; k++) expect(r.cues[k].at).toBeCloseTo(r.cues[k - 1].at + r.cues[k - 1].dur + TRIVIA_PARA_S, 6);
+      const last = r.cues[r.cues.length - 1];
+      expect(last.at + last.dur + TRIVIA_TAIL_S).toBeCloseTo(gapAfter("trivia", i), 6);
+    }
+  });
+
+  it("ジャンルで語り手が分かれる（ことは: 生き物・自然・食べ物、文吾: 言葉など）", () => {
+    expect(tscript.trivia!.filter((t) => t.genre === "animal").every((t) => t.speaker === "kotoha")).toBe(true);
+    expect(tscript.trivia!.filter((t) => t.genre === "words").every((t) => t.speaker === "bungo")).toBe(true);
+  });
+
+  it("冬の本は雪の無い季節に流さず、収まる長さの別の本に替える", () => {
+    const snowIdx = Array.from({ length: TRIVIA_ORDER.length }, (_, i) => i).find((i) => triviaAt(i)!.fit?.season?.includes("snow"));
+    expect(snowIdx).toBeDefined();
+    const i = snowIdx!;
+    const green = pickTrivia(tscript, i, gapAfter("trivia", i), { ...info, snowSeason: false }, tdur)!;
+    expect(green.id).not.toBe(triviaAt(i)!.id);
+    expect(green.fit?.season?.includes("snow")).toBeFalsy();
+    const r = plan1(i, { ...info, snowSeason: false });
+    const last = r.cues[r.cues.length - 1];
+    expect(last.at + last.dur).toBeLessThanOrEqual(gapAfter("trivia", i) - TRIVIA_TAIL_S + 1e-6);
+    // 雪の季節ならそのまま
+    expect(pickTrivia(tscript, i, gapAfter("trivia", i), { ...info, snowSeason: true }, tdur)!.id).toBe(triviaAt(i)!.id);
   });
 });

@@ -1,0 +1,265 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.words.01",
+      "genre": "words",
+      "title": "物によって変わる数え方",
+      "names": [],
+      "facts": [
+        "日本語には数の後に付ける助数詞があり、細長いものは本、薄く平たいものは枚、本や雑誌は冊などで数える",
+        "本は電話や映画など形が細長いとは限らないものにも使う",
+        "本は一本、二本、三本、六本、十本など数によって発音が変わる",
+        "水は杯や本など容器に応じた単位で数えることができる",
+        "物の捉え方によって助数詞は変わり、紙は枚、束ねた紙は束、冊子は冊で数えることができる"
+      ],
+      "parts": [
+        {
+          "text": "鉛筆が一本、紙が一枚、ノートが一冊と、どれも同じ一つの品物なのに、数の後に付く言葉が違うのはどうしてでしょうか。今日は、品物を数えるときに私たちが使っている、助数詞という言葉のお話です。",
+          "en": "One pencil, one sheet of paper, and one notebook: each is a single item, yet Japanese uses a different counting word for each. Today, let us look at these little words, known as counters."
+        },
+        {
+          "text": "助数詞とは、数に添えて、何を数えているのかを表す言葉です。鉛筆や棒のように細長いものには、本という言葉を使います。紙や布のように薄くて平たいものには枚、本や雑誌のようなものには冊を使います。",
+          "en": "A counter accompanies a number and indicates the kind of thing being counted. Long, narrow objects such as pencils and sticks take hon. Flat, thin things such as paper and cloth take mai, while books and magazines take satsu."
+        },
+        {
+          "text": "ただし、本という数え方は、必ずしも細長い形のものだけに使うわけではありません。電話を一本かけると言ったり、映画を二本見ると言ったりします。形のないものや、細長い形とは限らないものにも使われるのです。",
+          "en": "But hon is not reserved exclusively for things with a long, narrow shape. In Japanese, you can make one phone call or watch two films using that same counter. It also counts things that have no physical shape or are not necessarily elongated."
+        },
+        {
+          "text": "この本という助数詞には、もう一つ面白いところがあります。一本、二本、三本と、順に声に出してみると、いっぽん、にほん、さんぼんとなります。同じ漢字を使っていても、前に来る数によって音が変わるのですね。",
+          "en": "There is another interesting thing about hon. Say the first three numbers with it in order, and you get ippon, nihon, and sanbon. The written character stays the same, but the sound changes with the number before it."
+        },
+        {
+          "text": "さらに数えていくと、六本はろっぽん、十本はじゅっぽんとも読みます。いつも本をほんと読んでいるわけではないのです。普段の会話では、こうした音の違いをあまり意識せずに使い分けているものですね。",
+          "en": "Continuing the count, six can be roppon, and ten can be juppon. The counter is not always pronounced hon. In everyday conversation, we tend to make these sound changes without paying much attention to them."
+        },
+        {
+          "text": "さて、同じ品物でも、何に注目して数えるかで助数詞が変わることがあります。たとえば水です。コップに入った水なら一杯、瓶に入った水なら一本と言えます。水そのものというより、容器に入った一まとまりを数えています。",
+          "en": "Even the same substance may take different counters depending on what you are counting. Water in a glass can be ippai, a glassful, while bottled water can be ippon, one bottle. It is the portion in its container that is being counted, rather than the water itself."
+        },
+        {
+          "text": "紙の場合も考えてみましょう。一枚ずつの紙を集めて束にすれば、一束と呼ぶことができます。その紙が綴じられて冊子になっていれば、一冊と数えることもできます。材料が同じでも、まとまり方が変わるわけです。",
+          "en": "Consider paper as well. Gather individual sheets into a bundle, and you can count it as one bundle. Bind the sheets into a booklet, and you can count it as one volume. The material has not changed, but the way it is grouped has."
+        },
+        {
+          "text": "数だけを取り出せば、一枚も一冊も一という同じ数です。しかし、後ろの言葉まで聞けば、薄い紙を指しているのか、綴じられた本を指しているのか、その違いを知る手がかりが増えます。短い言葉ですが、働きはなかなか細やかです。",
+          "en": "Taken alone, one sheet and one volume both have the same number: one. But hearing the counter gives us another clue, telling us whether the speaker means a thin sheet or something bound into a volume. It is a small word with a rather subtle function."
+        },
+        {
+          "text": "配達する品物を表すときにも、瓶なら何本、冊子なら何冊と、数字の後ろに小さな情報が付いてきます。普段は数ばかりに気を取られがちですが、数に寄り添っている言葉にも、品物の姿が少し映っているのです。",
+          "en": "When talking about things to deliver, the counters for bottles and booklets add a little information after the number. We tend to focus on the quantity, but the word beside it also offers a small glimpse of what is being counted."
+        }
+      ]
+    },
+    {
+      "id": "trivia.words.02",
+      "genre": "words",
+      "title": "万とミリオンの区切り方",
+      "names": [],
+      "facts": [
+        "日本語の十進法の位は一、十、百、千と進み、一万は千の十倍である",
+        "日本語の大きな数の単位は万、億、兆と一万倍ごとに変わる",
+        "現代英語の大きな数の単位はサウザンド、ミリオン、ビリオン、トリリオンと千倍ごとに変わる",
+        "百万はワンミリオン、十億はワンビリオン、一兆はワントリリオンに相当する",
+        "数字表記の三桁ごとの区切りと日本語の四桁ごとの大きな数の呼び方は一致しないことがある"
+      ],
+      "parts": [
+        {
+          "text": "大きな数を耳にしたとき、日本語では百万と言うところを、英語ではワンミリオンと言いますね。どちらも同じ数を指しているのですが、数をまとめるときの区切り方には、ちょっとした違いがあるのです。",
+          "en": "A large number called hyakuman in Japanese is called one million in English. Both refer to exactly the same quantity, but there is a small difference in how the two languages group their numbers."
+        },
+        {
+          "text": "まず日本語では、一から始めて、十、百、千と数の位が上がっていきます。十が十個で百、百が十個で千です。そして千が十個集まると、今度は一万という名前が現れます。千の次に来る大きな数の区切りです。",
+          "en": "In Japanese, the place values progress from ones to tens, hundreds, and thousands. Ten tens make a hundred, and ten hundreds make a thousand. Gather ten groups of a thousand together, and a new unit appears: man, or ten thousand."
+        },
+        {
+          "text": "一万をさらに十倍すると十万、百倍すると百万、千倍すると千万です。その次に一万が一万個集まるところで、一億という名前に変わります。万から億までは、同じように十、百、千と位が上がっていくのです。",
+          "en": "Multiply ten thousand by ten, a hundred, or a thousand, and Japanese keeps using the unit man. When you reach ten thousand groups of ten thousand, a new unit appears: oku, meaning one hundred million. The same pattern of tens, hundreds, and thousands repeats."
+        },
+        {
+          "text": "その先も、一億が一万個集まると一兆になります。万、億、兆という名前は、一万倍ずつ大きくなっているわけですね。四つの桁をひとまとまりとして考えると、日本語の大きな数の呼び方が整理しやすくなります。",
+          "en": "Further along, ten thousand oku make one chō, or one trillion. The units man, oku, and chō grow by a factor of ten thousand each time. Grouping digits in sets of four helps make sense of how Japanese names large numbers."
+        },
+        {
+          "text": "一方、現代の英語では、まず千をサウザンドと呼びます。その千が千個になるとミリオンです。さらに千倍でビリオン、もう千倍でトリリオンとなります。こちらは三つの桁をひとまとまりにする数え方です。",
+          "en": "In modern English, a thousand is the first of these large units. A thousand thousands make a million, a thousand millions make a billion, and another thousandfold increase gives us a trillion. The grouping here is in sets of three digits."
+        },
+        {
+          "text": "日本語の一万には、英語ではテンサウザンドという言い方が対応します。百万になって、ようやくワンミリオンです。十億がワンビリオンになりますから、単位の名前を一つずつ置き換えるだけでは、数が合いません。",
+          "en": "The Japanese unit man corresponds to ten thousand in English. One million is hyakuman, while one billion is jūoku, or ten oku. Simply replacing one unit name with the next will not give you an accurate translation."
+        },
+        {
+          "text": "ただし、日本語と英語の区切りがぴったり重なるところもあります。一兆がワントリリオンです。四桁ずつ進む日本語と、三桁ずつ進む英語は、そこでは同じ大きさの数に、それぞれの新しい単位を付けるのです。",
+          "en": "There are also points where the Japanese and English groupings line up exactly. One chō is one trillion. At that point, the two systems, one progressing in groups of four digits and the other in groups of three, introduce a new unit at the same value."
+        },
+        {
+          "text": "数字で書かれた大きな数には、三桁ごとに区切りが入っていることがあります。これは英語の単位の区切りと相性がよい書き方です。日本語で万や億を使って読むときには、文字の区切りと読む言葉の区切りがずれることがあります。",
+          "en": "Large written numbers often have separators every three digits. That works neatly with the grouping of English number names. When reading the same figure aloud in Japanese using man and oku, the written groups may not match the spoken ones."
+        },
+        {
+          "text": "百万とワンミリオンの違いは、数そのものの違いではなく、どこでひとまとめにして名前を付けるかの違いです。同じ大きさを表す言葉が、違うところで節目を迎えるというのは、数の呼び方ならではの面白さですね。",
+          "en": "The difference between hyakuman and one million is not a difference in quantity, but in where a language groups numbers and gives them a name. The very same values can have their milestones in different places. That is an interesting feature of number words."
+        }
+      ]
+    },
+    {
+      "id": "trivia.words.03",
+      "genre": "words",
+      "title": "これとそれとあれの違い",
+      "names": [],
+      "facts": [
+        "これ、それ、あれ、どれなどは頭の音からこそあど言葉と呼ばれる指示語である",
+        "話し手と聞き手が向かい合う場面では、これ、ここは話し手の側、それ、そこは聞き手の側、あれ、あそこは両者から離れたものや場所を指すのが基本である",
+        "どれ、どこは特定されていないものや場所を尋ねるために使える",
+        "この、その、あの、どのは名詞に添えて対象を指し示す",
+        "指示語は会話に出た内容や共有している記憶にも使われ、物理的な距離だけでは決まらない"
+      ],
+      "parts": [
+        {
+          "text": "誰かに道を教えるとき、ここを曲がって、あそこの橋を渡って、と話すことがあります。場所の名前を一つずつ言わなくても話が通じるのは、こうした短い言葉が、場所を指し示す働きを持っているからです。",
+          "en": "When giving directions in Japanese, you might say, turn here and cross the bridge over there. Even without naming each place, the listener can understand, because these short words point to locations."
+        },
+        {
+          "text": "これ、それ、あれ、どれという言葉を並べてみましょう。最初の音を取って、こそあど言葉とも呼ばれています。物や場所などを指し示す言葉で、指示語という名前もあります。まずは、目の前に物がある場面で考えてみます。",
+          "en": "Consider kore, sore, are, and dore: this, that, that over there, and which. Their initial sounds give this family of Japanese words its name, kosoado. These are demonstratives. Let us start with a situation where the objects are in front of us."
+        },
+        {
+          "text": "二人が机を挟んで向かい合い、それぞれの手元に本があるとします。自分の手元の本なら、これはわたしの本です、と言えます。相手の手元にある本について話すなら、それは何の本ですか、という言い方が自然です。",
+          "en": "Imagine two people facing each other across a desk, each with a book nearby. You might say kore, this is my book, for the one on your side. To ask about the book on the other person's side, sore, that, is a natural choice."
+        },
+        {
+          "text": "二人から離れた棚にある本を指すのであれば、あれは何の本でしょう、と言うことができます。話し手の側か、聞き手の側か、そのどちらからも離れたところか。これとそれとあれの使い分けには、二人の位置関係が関わっています。",
+          "en": "If the book is on a shelf away from both people, you can ask what kind of book are, that one over there, is. Whether the object is on the speaker's side, the listener's side, or away from both helps determine which word is used."
+        },
+        {
+          "text": "場所についても同じような区別があり、自分のいるところをここ、相手のいるところをそこ、離れたところをあそこと呼ぶことができます。場所が分からなくて尋ねるときにはどこ、物を尋ねるときにはどれという言葉があります。",
+          "en": "Locations have a similar distinction. You can say koko for here, soko for there near the listener, and asoko for somewhere farther away. When asking about an unknown location, you can use doko, where, or dore, which one, for an object."
+        },
+        {
+          "text": "ほかにも、この道、その道、あの道、どの道という言い方がありますね。これやそれが物を指すのに対し、このやそのは、道や本といった物の名前に添えて使います。同じ四種類の音が、いくつもの言葉の組に現れます。",
+          "en": "There are also kono, sono, ano, and dono, which can be placed before a noun such as road. Unlike kore and sore, which stand in for an object, kono and sono accompany the name of the object. The same four initial sounds recur across several sets of words."
+        },
+        {
+          "text": "さて、指示語は、目の前に物がなくても使えます。誰かから面白い本を読んだと聞いて、それはどんな本ですかと尋ねる場面です。本がどこに置かれているかに関係なく、それという言葉で、先ほどの話題を指すことができます。",
+          "en": "Demonstratives also work when the object is not present. If someone says they have read an interesting book, you might ask what kind of book that was, using sore. Regardless of where the book is, the word refers to the subject just mentioned."
+        },
+        {
+          "text": "また、以前に二人で出かけた場所を思い出して、あの橋は長かったですね、と話すこともあります。ここでのあのという言葉は、実際の橋が見えていることを必要としません。二人が共有している記憶を指しているのです。",
+          "en": "Two people remembering a place they visited together might say that bridge was long, using ano. The bridge does not need to be visible. In this case, the word points to a memory that the two people share."
+        },
+        {
+          "text": "ほんの短い言葉ですが、目の前の品物から、話に出てきた事柄や遠い日の思い出まで指すことができます。これやそれという言葉を聞いたとき、その先に何があるのかは、話している二人の間の事情によっても変わるのですね。",
+          "en": "These short words can point to objects in front of us, something mentioned in conversation, or memories from long ago. What lies behind a word like kore or sore can depend on the circumstances shared by the people speaking."
+        }
+      ]
+    },
+    {
+      "id": "trivia.words.04",
+      "genre": "words",
+      "title": "漢字をまとめて読む言葉",
+      "names": [],
+      "facts": [
+        "漢字には音読みと訓読みがあり、訓読みには日本語の意味に対応する読み方がある",
+        "熟字訓は複数の漢字のまとまりに一つの訓読みを対応させる読み方である",
+        "今日をきょう、明日をあす、今朝をけさと読むのは熟字訓の例である",
+        "大人をおとな、眼鏡をめがねと読むのも熟字訓の例である",
+        "同じ漢字の組み合わせでも今日をきょうやこんにちと読むように複数の読みがある",
+        "常用漢字表には二字以上のまとまりで特別な読み方をする語を載せた付表がある"
+      ],
+      "parts": [
+        {
+          "text": "きょうや、あすといった言葉は、声に出せば何気ない日常の言葉です。ところが紙に書いてみると、きょうは今と日の二文字、あすは明るいという字と日の二文字になります。今日は、こうした漢字の読み方についてお話しします。",
+          "en": "Words such as kyō, today, and asu, tomorrow, sound perfectly ordinary. Yet in writing, kyō uses the characters for now and day, while asu uses the characters for bright and day. Today, let us talk about this way of reading kanji."
+        },
+        {
+          "text": "漢字の読み方には、音読みや訓読みと呼ばれるものがあります。たとえば山という漢字は、さんと音読みすることも、やまと訓読みすることもできます。訓読みとは、漢字が表す意味に対応した日本語を当てて読むものです。",
+          "en": "Kanji have readings known as on readings and kun readings. The character for mountain, for example, can be read san in an on reading or yama in a kun reading. A kun reading associates the meaning of the character with a Japanese word."
+        },
+        {
+          "text": "漢字一文字に読み方を当てるだけでなく、二文字以上のまとまりに対して、日本語の一つの読み方を当てていることもあります。このような読み方は熟字訓と呼ばれます。文字を一つずつ区切って読む場合とは違うのです。",
+          "en": "Sometimes, instead of assigning a reading to a single character, one Japanese reading belongs to a group of two or more characters. This is called jukujikun. The characters are read together rather than being pronounced individually."
+        },
+        {
+          "text": "たとえば今日という言葉を、きょうと読むときのことです。今という字をきょ、日という字をうと読んでいるのではありません。今と日という二つの字のまとまりに対して、きょうという一つの言葉が対応しています。",
+          "en": "Take the word for today, read kyō. It does not mean that the character for now is read kyo and the character for day is read u. Instead, the whole combination of two characters corresponds to the single word kyō."
+        },
+        {
+          "text": "明日をあすと読む場合や、今朝をけさと読む場合も、この仲間です。今という字と朝という字を使って、けさという言葉を表します。文字の意味はそれぞれ言葉に関わっていますが、読み方は二文字でひとまとまりです。",
+          "en": "The readings asu for tomorrow and kesa for this morning belong to the same group. Kesa is written with the characters for now and morning. Each character contributes to the meaning, but the pronunciation belongs to the whole combination."
+        },
+        {
+          "text": "大と人の二文字でおとなを表すのも、熟字訓の例です。めがねは、目を表す眼という字と、鏡という字の組み合わせで書かれます。どちらも、使われている漢字の意味と、言葉全体の意味とのつながりが見えてきます。",
+          "en": "The word otona, adult, written with the characters for large and person, is another example. Megane, eyeglasses, uses the characters for eye and mirror. In both cases, you can see a connection between the characters' meanings and the meaning of the complete word."
+        },
+        {
+          "text": "なお、同じ漢字の組み合わせに、別の読み方があることも珍しくありません。今と日を組み合わせた今日という言葉には、きょうのほかに、こんにちという読み方もあります。話の内容によって、自然な読み方が変わるのです。",
+          "en": "It is also common for the same combination of characters to have more than one reading. The characters for today can be pronounced kyō or konnichi. Which reading sounds natural depends on what is being said."
+        },
+        {
+          "text": "一般的な漢字の使い方の目安となっている常用漢字表には、付表という部分があります。そこには、複数の漢字で特別な読み方をする言葉も載っています。一文字ずつの読みを並べた一覧だけでは表しきれない読み方があるのですね。",
+          "en": "The official list of commonly used kanji, a guide to general character usage, includes a supplementary table. It lists words whose special readings belong to combinations of characters. Not every reading can be represented by a list of individual character pronunciations."
+        },
+        {
+          "text": "声で聞いているときには、何文字の漢字で書かれているかは分からないものです。きょうという短い言葉にも、文字の意味を借りながら、ひとまとまりの日本語として読む、そんな漢字の使い方が隠れています。",
+          "en": "When listening to a word, we cannot tell how many kanji it is written with. Even the short word kyō contains an example of how Japanese draws on the meanings of characters while reading them together as a single word."
+        }
+      ]
+    },
+    {
+      "id": "trivia.words.05",
+      "genre": "words",
+      "title": "雪を表すさまざまな言葉",
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "粉雪は粉のように細かい雪を指し、ぼたん雪は雪片が大きくなった雪を指す",
+        "ぼたん雪は複数の雪の結晶が付着して大きな雪片になるもので、牡丹の花に見立てた呼び名である",
+        "みぞれは雨と雪が混じって降る現象を指す",
+        "根雪は冬の間長く消えずに残る積雪を指す",
+        "初雪はその季節に初めて降る雪を指し、積雪することは必須ではない"
+      ],
+      "parts": [
+        {
+          "text": "冬の町で雪が降る様子を話すとき、ただ雪と言うだけでなく、粉雪やぼたん雪といった言葉を使うことがありますね。どれも雪を表す言葉ですが、名前から思い浮かぶ姿や、指している雪の状態は少しずつ違います。",
+          "en": "When talking about snow in a winter town, Japanese has words such as konayuki and botanyuki, rather than simply yuki, snow. They all describe snow, but they suggest slightly different appearances and conditions."
+        },
+        {
+          "text": "粉雪とは、粉のように細かい雪のことです。粉という言葉を雪の前に付けることで、ひと粒ひと粒が小さい雪の様子を表しています。細かい粉を思い浮かべると、どのような雪を指す名前なのかが伝わりやすくなります。",
+          "en": "Konayuki means powder-like, fine snow. The word for powder is placed before snow to describe its tiny particles. Thinking of a fine powder gives a good indication of the kind of snow the name refers to."
+        },
+        {
+          "text": "対して、ぼたん雪と呼ばれる雪は、大きな雪片になって降ってきます。ぼたんとは、花の牡丹のことです。大きな雪片を花に見立てた呼び方ですね。粉と花という、身近にあるものの名前が、雪の違いを伝えています。",
+          "en": "Botanyuki, on the other hand, falls in large flakes. Botan refers to the peony flower. The name likens the large flakes to flowers. Powder and flowers, two familiar things, provide ways to describe different kinds of snow."
+        },
+        {
+          "text": "この大きな雪片は、一つの結晶がそのまま大きくなったものとは限りません。いくつもの雪の結晶がくっついて、大きなひとかたまりになったものです。ひとひらのぼたん雪の中にも、いくつもの結晶が含まれています。",
+          "en": "A large flake is not necessarily one crystal that has grown to a great size. Several snow crystals can stick together, forming one large cluster. A single flake of botanyuki can therefore contain many crystals."
+        },
+        {
+          "text": "また、みぞれという言葉もあります。これは雨と雪が混じって降る現象のことです。粉雪やぼたん雪が雪の見た目を表すのに対し、みぞれは雨と雪が一緒に降るという状態を表す言葉として使われています。",
+          "en": "There is also the word mizore, meaning rain and snow falling together. While konayuki and botanyuki describe the appearance of snow, mizore refers to a condition in which both rain and snow are falling."
+        },
+        {
+          "text": "空から降るときの姿ではなく、地面に積もってからの様子に名前が付くこともあります。根雪という言葉です。冬の間、積もった雪が長く消えずに残る状態を指します。降ってきた一片の雪の形を表しているわけではありません。",
+          "en": "Some snow names refer not to its appearance as it falls, but to what happens after it settles. Neyuki describes snow cover that remains for a long time during winter. The term does not refer to the shape of an individual falling snowflake."
+        },
+        {
+          "text": "根雪の根という字からは、地面に根を張ったように残っている雪の姿を思い浮かべることができます。粉雪やぼたん雪と違い、この言葉が表しているのは、積もった雪がすぐには消えず、長い期間残っているということです。",
+          "en": "The character for root in neyuki suggests the image of snow that stays as though rooted to the ground. Unlike konayuki or botanyuki, the word describes snow that remains for a long period instead of quickly disappearing."
+        },
+        {
+          "text": "もう一つ、初雪という言葉は、その季節に初めて降る雪を表します。地面に積もるほど降らなければならない、というわけではありません。粉雪などの言葉が雪の姿を表すのに対し、初雪は降った時期に注目した呼び名です。",
+          "en": "Another term, hatsuyuki, refers to the first snowfall of the season. The snow does not have to settle on the ground. Whereas a word like konayuki describes its appearance, hatsuyuki focuses on when the snow falls."
+        },
+        {
+          "text": "雪という一つの言葉に、粒の大きさや、降り方、地面に残る期間といった違いを添えていくと、冬の町の様子を伝える言葉が増えていきます。雪の話をするにも、眺めているものが何なのかで、選ぶ言葉が変わるわけです。",
+          "en": "Add details about flake size, how snow falls, or how long it remains on the ground, and one word for snow becomes many ways of describing a winter town. The word we choose depends on which aspect of the snow we are talking about."
+        }
+      ]
+    }
+  ]
+}
