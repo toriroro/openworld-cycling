@@ -34,7 +34,7 @@ export class LicensePanel {
     h("pre", "license-text", threeLicense.trim(), body);
     h("h3", "license-name", "素材", body);
     this.assets = h("pre", "license-text", "読み込み中", body);
-    // ホームの BGM（外部の曲。出典は public/audio/README.md。App Store の草案 6.6）
+    // ホームの BGM（外部の曲。出典は assets-source/audio/README.md。App Store の草案 6.6）
     const mh = h("h3", "license-name", "", body);
     mh.textContent = L("ホームの BGM", "Home screen music");
     h("pre", "license-text", "", body).textContent = L(

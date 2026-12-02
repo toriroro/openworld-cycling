@@ -31,3 +31,7 @@ assets-source/pedestrians/v1/*.blend1
 
 # ラジオの声の合成した WAV（scripts/radio-voice-build.mjs で作り直せる。配る m4a は public/radio/voice に入れる）
 assets-source/radio/wav/
+
+# ホームの BGM（外部の曲。リポジトリは公開なので入れない。元は assets-source/audio/、作り方とデプロイの時の写し方は assets-source/audio/README.md。App Store の草案 6.6）
+assets-source/audio/*.mp3
+public/audio/*.m4a
