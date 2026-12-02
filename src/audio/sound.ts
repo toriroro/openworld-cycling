@@ -510,15 +510,16 @@ export class SoundSystem {
     const now = ctx.currentTime;
     const v = s.riding ? s.speed : 0;
     const tc = s.riding ? 0.2 : 0.05;
-    // 風: 速いほど大きく高く
-    this.wind.gain.gain.setTargetAtTime(Math.min(0.035, v * 0.0012), now, tc);
-    this.wind.filter.frequency.setTargetAtTime(180 + v * 12, now, 0.3);
-    // 路面
+    // 風: 速いほど大きく高く。走っている間ずっと鳴るので小さめに（2026-12-03 ユーザーの指定「風切り音か走行音のノイズが大きくて不快」。
+    // 大きさを前の 約 4 割（上限 0.035 → 0.014、速さあたり 0.0012 → 0.0005）にし、高い方へ開くのも半分にしてざらつきを減らした）
+    this.wind.gain.gain.setTargetAtTime(Math.min(0.014, v * 0.0005), now, tc);
+    this.wind.filter.frequency.setTargetAtTime(160 + v * 6, now, 0.3);
+    // 路面（同じ指定で前の 約 4〜5 割に）
     const roll = Math.min(1, v / 12);
     const onPaved = s.surface === "paved";
-    this.paved.gain.gain.setTargetAtTime(onPaved ? 0.025 * roll : 0, now, tc);
+    this.paved.gain.gain.setTargetAtTime(onPaved ? 0.011 * roll : 0, now, tc);
     this.paved.filter.frequency.setTargetAtTime(80 + v * 4, now, 0.3);
-    this.gravel.gain.gain.setTargetAtTime(onPaved ? 0 : 0.03 * Math.min(1, v / 6), now, tc);
+    this.gravel.gain.gain.setTargetAtTime(onPaved ? 0 : 0.013 * Math.min(1, v / 6), now, tc);
     this.gravel.filter.frequency.setTargetAtTime(1000 + v * 30, now, 0.3);
     if (this.cars) {
       const k = Math.max(0, Math.min(1, s.traffic ?? 0));
