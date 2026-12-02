@@ -266,7 +266,8 @@ export class RadioApp {
     const song = np && !np.gap ? songLine(np.song) : null;
     // スマートフォンのアプリ
     set(this.stationName, id ? name(id) : L("ラジオは切っている", "Radio off"));
-    set(this.songTitle, id ? (song ?? L("曲の間", "Between songs")) : L("局を選ぶと流れる。点けている間は BGM を止める", "Pick a station. BGM stops while it plays."));
+    // 切っている時は局の名前の行だけにする（説明の文は見切れて要らなかった。2026-12-02 ユーザーの指定）
+    set(this.songTitle, id ? (song ?? L("曲の間", "Between songs")) : "");
     const share = np && !np.gap ? Math.min(1, np.t / np.song.dur) : 0;
     this.bar.style.transform = `scaleX(${share})`;
     set(this.time, np && !np.gap ? `${mmss(np.t)} / ${mmss(np.song.dur)}` : "");

@@ -410,3 +410,7 @@
   transform: translateX(-50%);
   z-index: 4;
 }
+/* 切っている時の空の行は出さない */
+.radio-song:empty {
+  display: none;
+}
