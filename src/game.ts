@@ -558,6 +558,7 @@ export class Game {
     this.minimap = new Minimap(this.hud.root, () => this.toggleMap());
     this.mapOverlay = new MapOverlay(roads.seed, view.world);
     this.mapOverlay.onClearGoal = () => {
+    this.hud.onRest = (k) => this.restNearest(k);
       this.goalLandmark = null;
       this.ride?.setGoal(null);
     };
@@ -911,7 +912,8 @@ export class Game {
         void this.save();
       });
     this.soundSels = {
-      bgm: bus("BGM", "bgm"),
+      // BGM はやめた（2026-12-02）。この系統はラジオの音量になる（保存の名前は bgm のまま）
+      bgm: bus("ラジオ", "bgm"),
       sfx: bus("効果音", "sfx"),
       env: bus("環境音", "env"),
       clicks: this.hud.addSelect(
@@ -2404,11 +2406,31 @@ export class Game {
     const sw = this.streetWork;
     if (!pose || !sw || !this.inDeliveryArea(pose.x, pose.z)) {
       pv.update([], [], [], this.view.originX, this.view.originZ, 0);
+  /** 近くを歩く人の多さ 0〜1（雑踏の音。drawPeople で求める） */
+  private crowdNear = 0;
+
+  /**
+   * 足した環境音の材料（2026-12-02 ユーザーの指定）: 雑踏、歩行者信号の誘導音（6〜21 時。向きの組 0 はカッコー、1 はピヨ）、
+   * 小鳥（5〜17 時、降っていない、車・人の少ない所）。車に乗っている間は雑踏と誘導音を小さく・鳴らさない
+   */
+  private ambience(quiet: boolean): { crowd: number; pedSignal: { kind: "piyo" | "kakko"; dist: number } | null; birds: number } {
+    if (quiet) return { crowd: 0, pedSignal: null, birds: 0 };
+    const hour = this.view.env.hour;
+    const p = this.anchor;
+    const car = !!this.driving;
+    const sig = !car && hour >= 6 && hour < 21 ? (this.view.realSigns?.nearestPedGreen(p.x, p.z, Date.now() / 1000, 40) ?? null) : null;
+    const wet = Math.max(this.view.env.rain, this.view.env.snow);
+    const day = hour >= 5 && hour < 17 ? 1 : 0;
+    const birds = car ? 0 : day * Math.max(0, 1 - wet * 3) * Math.max(0, 1 - this.trafficLoudness() * 2) * Math.max(0, 1 - this.crowdNear * 1.5);
+    return { crowd: this.crowdNear * (car ? 0.3 : 1), pedSignal: sig && { kind: sig.axis === 0 ? "kakko" : "piyo", dist: sig.dist }, birds };
+  }
+
       return;
     }
     const t = this.worldUnix();
     const hour = this.view.env.hour;
     const density = hour >= 7 && hour < 20 ? 0.65 : hour >= 5 && hour < 23 ? 0.35 : 0.1;
+      this.crowdNear = 0;
     const light = this.view.quality === "light";
     // 頼み事の人・待っている人を先に入れる（描く数の上限で落とさない）
     const people: Walker[] = [];
@@ -2441,6 +2463,10 @@ export class Game {
 
   /**
    * 荷を届けに止まっている業者の車の運転手（配達の草案 28 章）: 業者の色の上着で、車の左（歩道の側）から箱を持って建物の前まで歩き、
+    // 雑踏の大きさ（近くを歩く人。15m で 1 人分の半分）
+    let crowd = 0;
+    for (const w of people) crowd += 1 / (1 + (Math.hypot(w.x - pose.x, w.z - pose.z) / 15) ** 2);
+    this.crowdNear = Math.min(1, crowd / 6);
    * 渡して手ぶらで戻る。止まっている時間の割合で位置が決まる
    */
   private parcelDrivers(pose: { x: number; z: number }): Walker[] {
@@ -3984,6 +4010,26 @@ export class Game {
     const ride = this.ride;
     if (!ride?.road || !isFood(st.kind)) return;
     const it = autoItem(st.kind as FoodKind, this.money, this.stamina.energyShare, this.stamina.legsShare);
+  /**
+   * ペースの列の「休む」で選んだ（2026-12-02 ユーザーの指定）: 今いる所からいちばん近い自販機、または飲食店（牛丼・定食）へ向かい、
+   * 着いたら止まって自動で頼む（goToRest）。1km 以内に無ければ知らせる
+   */
+  private restNearest(kind: "vending" | "food") {
+    const ride = this.ride;
+    if (!ride?.road || this.watching || this.restAction || this.shopOut || this.driving) return;
+    const p = ride.pose();
+    const want = (s: RestStop) => (kind === "vending" ? s.kind === "vending" : s.kind === "gyudon" || s.kind === "teishoku");
+    const d = (s: RestStop) => Math.hypot(s.roadX - p.x, s.roadZ - p.z);
+    const st = this.restsForMap()
+      .filter((s) => want(s) && this.roads.net.roads.has(s.road))
+      .sort((a, b) => d(a) - d(b))[0];
+    if (!st) {
+      this.hud.flash(kind === "vending" ? L("1km 以内に自販機が無い", "No vending machine within 1 km") : L("1km 以内に飲食店が無い", "No place to eat within 1 km"), "hit");
+      return;
+    }
+    this.goToRest(st);
+  }
+
     if (!it) {
       this.setPace(0);
       this.showRest(st, "");
@@ -4071,7 +4117,8 @@ export class Game {
     }
     // 止まりきれずに通り過ぎ、経路の行き先も外れていたら、もう一度そこへ経路を引く（すぐそばの所を押した時に、行き先なしで走り続けていた。配達の草案 36.12）
     if (p && rg && !ride.goal && Math.hypot(rg.roadX - p.x, rg.roadZ - p.z) > REST_STOP_RANGE[rg.kind] + 20) ride.setGoal(rg.roadX, rg.roadZ);
-    if (!p || card.isOpen || ride.speed > 0.5 || this.watching || this.stop || this.joinCard?.isOpen || this.stageGuide?.isOpen) return;
+    // 向かう所を決めている間（円を押した・「休む」で選んだ）は、途中の店の札を出さない（走り出す前に今いる店の札が出ていた。2026-12-02）
+    if (!p || rg || card.isOpen || ride.speed > 0.5 || this.watching || this.stop || this.joinCard?.isOpen || this.stageGuide?.isOpen) return;
     const at = restStopAt(this.restStops, p.x, p.z);
     if (!at || at.id === this.restDismissed) return;
     this.showRest(at, "");
@@ -4983,6 +5030,7 @@ export class Game {
     this.updateRecord();
     if (ride) {
       this.updateArrival(ride);
+      ...this.ambience(this.paused || document.hidden),
       this.checkCarHits(ride);
       this.steerToZone();
       this.checkRest(ride);
@@ -5221,3 +5269,5 @@ export class Game {
     });
   }
 }
+      // 「休む」（自転車で配達している時。店の段から）
+      rest: this.mode === "delivery" && !this.driving && !!this.feat.shops && !this.watching && !this.shopOut && !this.restAction,

@@ -9,6 +9,126 @@
   "AivisSpeech: コハク"
  ],
  "items": {
+  "chill.hour.0.1": {
+   "dur": 3.91,
+   "sig": "3b8a06c6b945",
+   "wavSig": "32fff3a4ce24"
+  },
+  "chill.hour.1.1": {
+   "dur": 3.94,
+   "sig": "aa7db4cb11e3",
+   "wavSig": "f59d7e2a8676"
+  },
+  "chill.hour.10.1": {
+   "dur": 3.9,
+   "sig": "f2b42422b559",
+   "wavSig": "d39a5afd48c2"
+  },
+  "chill.hour.11.1": {
+   "dur": 4.24,
+   "sig": "19d7de0a8092",
+   "wavSig": "fc2a92769f35"
+  },
+  "chill.hour.12.1": {
+   "dur": 3.53,
+   "sig": "22c6cad55c97",
+   "wavSig": "49bd80a71f6d"
+  },
+  "chill.hour.13.1": {
+   "dur": 3.88,
+   "sig": "d9e6e7fde726",
+   "wavSig": "3ea27f0ecba6"
+  },
+  "chill.hour.14.1": {
+   "dur": 3.78,
+   "sig": "13f91eab9865",
+   "wavSig": "83787f01c280"
+  },
+  "chill.hour.15.1": {
+   "dur": 3.87,
+   "sig": "015b945d08fd",
+   "wavSig": "7046ee819010"
+  },
+  "chill.hour.16.1": {
+   "dur": 3.68,
+   "sig": "54fe58f5e5d6",
+   "wavSig": "382940da290a"
+  },
+  "chill.hour.17.1": {
+   "dur": 3.75,
+   "sig": "351c627a3e4a",
+   "wavSig": "f62c1b0abae2"
+  },
+  "chill.hour.18.1": {
+   "dur": 3.87,
+   "sig": "05e218914e52",
+   "wavSig": "07f8ac35b3a9"
+  },
+  "chill.hour.19.1": {
+   "dur": 3.93,
+   "sig": "21c91d2b4ffb",
+   "wavSig": "cf5cf20ff6d0"
+  },
+  "chill.hour.2.1": {
+   "dur": 3.76,
+   "sig": "0ad4dc6575d3",
+   "wavSig": "2747a155f650"
+  },
+  "chill.hour.20.1": {
+   "dur": 3.78,
+   "sig": "0ce26925d75d",
+   "wavSig": "2d9618939633"
+  },
+  "chill.hour.21.1": {
+   "dur": 3.72,
+   "sig": "6c380faa992a",
+   "wavSig": "e723703593e8"
+  },
+  "chill.hour.22.1": {
+   "dur": 3.85,
+   "sig": "7910f7129e37",
+   "wavSig": "63ad6318acc1"
+  },
+  "chill.hour.23.1": {
+   "dur": 4.17,
+   "sig": "ced0b843ad7b",
+   "wavSig": "7388195a381f"
+  },
+  "chill.hour.3.1": {
+   "dur": 3.95,
+   "sig": "6a811fafd986",
+   "wavSig": "8fada3559ae3"
+  },
+  "chill.hour.4.1": {
+   "dur": 3.83,
+   "sig": "7075de2b54b9",
+   "wavSig": "8ec377c22a08"
+  },
+  "chill.hour.5.1": {
+   "dur": 3.78,
+   "sig": "a1ca35818966",
+   "wavSig": "ec4525297a43"
+  },
+  "chill.hour.6.1": {
+   "dur": 3.98,
+   "sig": "0619643c5696",
+   "wavSig": "973d9ab291d7"
+  },
+  "chill.hour.7.1": {
+   "dur": 3.95,
+   "sig": "9da92a50d526",
+   "wavSig": "a8d30aec9b6f"
+  },
+  "chill.hour.8.1": {
+   "dur": 3.91,
+   "sig": "8abcbf73c06f",
+   "wavSig": "a586f87ce4ab"
+  },
+  "chill.hour.9.1": {
+   "dur": 3.76,
+   "sig": "5c28e6e434d8",
+   "wavSig": "748ef4e946f2"
+  },
   "chill.ident.1": {
    "dur": 2.68,
    "sig": "a73c764261a9",

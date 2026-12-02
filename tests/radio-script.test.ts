@@ -306,3 +306,27 @@ describe("雑学の局（声の草案 17 章）", () => {
     expect(pickTrivia(tscript, i, gapAfter("trivia", i), { ...info, snowSeason: true }, tdur)!.id).toBe(triviaAt(i)!.id);
   });
 });
+
+describe("まどろみの時報（2026-12-02）", () => {
+  const chillGap = STATIONS.chill.gap;
+  const at = (hour: number, memo: BreakMemo, index = 0) => planBreak({ script, station: "chill", index, cycle: 1, gap: chillGap, info: { ...info, hour }, memo, dur });
+  it("時が変わって最初の曲の間に「まどろみチャンネルです。〜時になりました。」。点けて最初の曲の間と、同じ時の間は言わない", () => {
+    const first = at(13.2, newMemo());
+    expect(first.cues.some((c) => c.key.includes("chill.hour"))).toBe(false);
+    const same = at(13.6, first.memo, 1);
+    expect(same.cues.some((c) => c.key.includes("chill.hour"))).toBe(false);
+    const next = at(14.1, same.memo, 2);
+    expect(next.cues.map((c) => c.key)).toEqual(["chill/chill.hour.14.1"]);
+    expect(next.cues[0].text.ja).toBe("まどろみチャンネルです。午後二時になりました。");
+    expect(next.cues[0].at + next.cues[0].dur).toBeLessThanOrEqual(chillGap);
+    // 日をまたぐ
+    expect(at(0.1, at(23.9, newMemo()).memo).cues.map((c) => c.key)).toEqual(["chill/chill.hour.0.1"]);
+  });
+  it("24 時間分の声が目録にあり、曲の間に収まる", () => {
+    for (let h = 0; h < 24; h++) {
+      const d = dur(`chill.hour.${h}.1`);
+      expect(d).toBeGreaterThan(0);
+      expect(VOICE_FROM_S + d!).toBeLessThanOrEqual(chillGap);
+    }
+  });
+});

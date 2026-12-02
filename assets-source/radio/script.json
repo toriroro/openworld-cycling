@@ -2618,6 +2618,198 @@
       "en": "Time for music. Madoromi."
     },
     {
+      "id": "chill.hour.0.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "0",
+      "text": "まどろみチャンネルです。午前零時になりました。",
+      "en": "This is Madoromi Channel. It's midnight."
+    },
+    {
+      "id": "chill.hour.1.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "1",
+      "text": "まどろみチャンネルです。午前一時になりました。",
+      "en": "This is Madoromi Channel. It's 1 a.m.."
+    },
+    {
+      "id": "chill.hour.2.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "2",
+      "text": "まどろみチャンネルです。午前二時になりました。",
+      "en": "This is Madoromi Channel. It's 2 a.m.."
+    },
+    {
+      "id": "chill.hour.3.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "3",
+      "text": "まどろみチャンネルです。午前三時になりました。",
+      "en": "This is Madoromi Channel. It's 3 a.m.."
+    },
+    {
+      "id": "chill.hour.4.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "4",
+      "text": "まどろみチャンネルです。午前四時になりました。",
+      "en": "This is Madoromi Channel. It's 4 a.m.."
+    },
+    {
+      "id": "chill.hour.5.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "5",
+      "text": "まどろみチャンネルです。午前五時になりました。",
+      "en": "This is Madoromi Channel. It's 5 a.m.."
+    },
+    {
+      "id": "chill.hour.6.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "6",
+      "text": "まどろみチャンネルです。午前六時になりました。",
+      "en": "This is Madoromi Channel. It's 6 a.m.."
+    },
+    {
+      "id": "chill.hour.7.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "7",
+      "text": "まどろみチャンネルです。午前七時になりました。",
+      "en": "This is Madoromi Channel. It's 7 a.m.."
+    },
+    {
+      "id": "chill.hour.8.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "8",
+      "text": "まどろみチャンネルです。午前八時になりました。",
+      "en": "This is Madoromi Channel. It's 8 a.m.."
+    },
+    {
+      "id": "chill.hour.9.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "9",
+      "text": "まどろみチャンネルです。午前九時になりました。",
+      "en": "This is Madoromi Channel. It's 9 a.m.."
+    },
+    {
+      "id": "chill.hour.10.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "10",
+      "text": "まどろみチャンネルです。午前十時になりました。",
+      "en": "This is Madoromi Channel. It's 10 a.m.."
+    },
+    {
+      "id": "chill.hour.11.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "11",
+      "text": "まどろみチャンネルです。午前十一時になりました。",
+      "en": "This is Madoromi Channel. It's 11 a.m.."
+    },
+    {
+      "id": "chill.hour.12.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "12",
+      "text": "まどろみチャンネルです。正午になりました。",
+      "en": "This is Madoromi Channel. It's noon."
+    },
+    {
+      "id": "chill.hour.13.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "13",
+      "text": "まどろみチャンネルです。午後一時になりました。",
+      "en": "This is Madoromi Channel. It's 1 p.m.."
+    },
+    {
+      "id": "chill.hour.14.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "14",
+      "text": "まどろみチャンネルです。午後二時になりました。",
+      "en": "This is Madoromi Channel. It's 2 p.m.."
+    },
+    {
+      "id": "chill.hour.15.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "15",
+      "text": "まどろみチャンネルです。午後三時になりました。",
+      "en": "This is Madoromi Channel. It's 3 p.m.."
+    },
+    {
+      "id": "chill.hour.16.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "16",
+      "text": "まどろみチャンネルです。午後四時になりました。",
+      "en": "This is Madoromi Channel. It's 4 p.m.."
+    },
+    {
+      "id": "chill.hour.17.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "17",
+      "text": "まどろみチャンネルです。午後五時になりました。",
+      "en": "This is Madoromi Channel. It's 5 p.m.."
+    },
+    {
+      "id": "chill.hour.18.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "18",
+      "text": "まどろみチャンネルです。午後六時になりました。",
+      "en": "This is Madoromi Channel. It's 6 p.m.."
+    },
+    {
+      "id": "chill.hour.19.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "19",
+      "text": "まどろみチャンネルです。午後七時になりました。",
+      "en": "This is Madoromi Channel. It's 7 p.m.."
+    },
+    {
+      "id": "chill.hour.20.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "20",
+      "text": "まどろみチャンネルです。午後八時になりました。",
+      "en": "This is Madoromi Channel. It's 8 p.m.."
+    },
+    {
+      "id": "chill.hour.21.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "21",
+      "text": "まどろみチャンネルです。午後九時になりました。",
+      "en": "This is Madoromi Channel. It's 9 p.m.."
+    },
+    {
+      "id": "chill.hour.22.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "22",
+      "text": "まどろみチャンネルです。午後十時になりました。",
+      "en": "This is Madoromi Channel. It's 10 p.m.."
+    },
+    {
+      "id": "chill.hour.23.1",
+      "station": "chill",
+      "kind": "hour",
+      "when": "23",
+      "text": "まどろみチャンネルです。午後十一時になりました。",
+      "en": "This is Madoromi Channel. It's 11 p.m.."
+    },
+    {
       "id": "news.bridge.town.1",
       "station": "news",
       "kind": "bridge",

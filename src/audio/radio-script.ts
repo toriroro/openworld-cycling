@@ -3,7 +3,7 @@
 // 局の番組の形（radio.ts の program）で置き方が違う:
 // - letters（しおかぜ便り）: ふつうの曲の間は 合図 → 一言 → 次の曲の紹介。2 曲に 1 回の長い曲の間は 合図 → トーク（お便りが主）→ 次の曲の紹介
 // - news（はまなす島ニュース）: 曲の間の合図の後、次の「曲」（読み上げの後ろの下地の音）が終わるまで、そのコーナーの記事を読み続ける
-// - chill（まどろみ）: 3 回に 1 回、合図の後に名乗るだけ
+// - chill（まどろみ）: 3 回に 1 回、合図の後に名乗るだけ。世界の時刻の「時」が変わってから最初の曲の間は、名乗りの代わりに時報（2026-12-02 ユーザーの指定）
 // 選ぶ乱数は局・何巡り目・曲の番号から決める（同じ条件なら、ほかの人とも同じ台詞）。最近使った物は避ける。
 
 import { type News, type NewsKind, newsText } from "../shared/news.ts";
@@ -21,7 +21,7 @@ export type EconTopic = "territory" | "rank" | "open" | "close" | "price" | "fre
 export interface ScriptLine {
   id: string;
   station: StationId;
-  kind: "ident" | "time" | "weather_now" | "weather_change" | "goals" | "ride" | "song_intro" | "lead" | "close" | "corner" | "news" | "bridge" | "game_econ" | "outro";
+  kind: "ident" | "hour" | "time" | "weather_now" | "weather_change" | "goals" | "ride" | "song_intro" | "lead" | "close" | "corner" | "news" | "bridge" | "game_econ" | "outro";
   when?: string;
   /** つなぎ（bridge）がつなぐ記事の id */
   for?: string;
@@ -88,8 +88,10 @@ export interface BreakMemo {
   count: number;
   /** 最近使った台詞（新しい順） */
   recent: string[];
+  /** 前の曲の間の世界の時刻の「時」（まどろみの時報。無ければまだ聞いていない） */
+  hour?: number | null;
 }
-export const newMemo = (): BreakMemo => ({ band: null, next: null, allDone: false, count: 0, recent: [] });
+export const newMemo = (): BreakMemo => ({ band: null, next: null, allDone: false, count: 0, recent: [], hour: null });
 
 /** 合図が鳴り終わって声を始める時（曲の間の始まりからの秒。合図は 0.6 秒から 3〜4 音） */
 export const VOICE_FROM_S = 2.0;
@@ -154,6 +156,9 @@ export function latestEcon(news: readonly News[], n = 2): { kind: NewsKind; text
   return out;
 }
 
+/** 世界の時刻（0〜24 の小数）の「時」 */
+export const hourOf = (hour: number): number => ((Math.floor(hour) % 24) + 24) % 24;
+
 export function timeBand(hour: number): TimeBand {
   const h = ((Math.floor(hour) % 24) + 24) % 24;
   if (h < 5) return "late";
@@ -202,6 +207,7 @@ export function planBreak(p: PlanInput): { cues: VoiceCue[]; memo: BreakMemo } {
       next: p.info.nextKind ?? null,
       allDone,
       count: p.memo.count + 1,
+      hour: hourOf(p.info.hour),
       recent: [...r.used.reverse(), ...p.memo.recent].slice(0, prog === "news" ? RECENT_NEWS : RECENT),
     },
   };
@@ -372,6 +378,15 @@ function planTrivia(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
 /** チルの曲の局: 3 回に 1 回、名乗るだけ */
 function planChill(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
   const { used, pick, cue } = tools(p);
+  // 時報: 前の曲の間から「時」が変わった（点けて最初の曲の間は言わない）。台詞は chill.hour.{時}.1
+  const hour = hourOf(p.info.hour);
+  if (p.memo.hour != null && p.memo.hour !== hour) {
+    const line = p.script.lines.find((l): l is ScriptLine => l.id === `chill.hour.${hour}.1`);
+    if (line) {
+      const c = cue(line, VOICE_FROM_S);
+      if (c.at + c.dur <= p.gap) return { cues: [c], used };
+    }
+  }
   if (p.memo.count % 3 !== 0) return { cues: [], used };
   const line = pick("ident");
   if (!line) return { cues: [], used };

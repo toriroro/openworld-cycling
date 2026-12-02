@@ -699,6 +699,24 @@ export class RealSigns {
     this.rebuild(cells, gcells, fcells, cx, cz, Math.round(cx / 256) * 256, Math.round(cz / 256) * 256);
   }
 
+  /**
+   * 歩行者の灯が青（点滅は除く）の、いちばん近い信号機（誘導音。2026-12-02）。axis は向きの組。無ければ null。
+   * 範囲の中の信号機だけ見る
+   */
+  nearestPedGreen(x: number, z: number, t: number, within: number): { dist: number; axis: 0 | 1 } | null {
+    const S = this.signals;
+    let best: { dist: number; axis: 0 | 1 } | null = null;
+    for (let i = 0; i < S.length; i += 7) {
+      const d = Math.hypot(S[i] - x, S[i + 2] - z);
+      if (d > within || (best && d >= best.dist)) continue;
+      const code = S[i + 5];
+      // 点滅の間（PED.off を挟む）は鳴らさない: 0.5 秒前も青なら点滅していない
+      if (pedLight(t, code) !== PED.green || pedLight(t - 0.5, code) !== PED.green || pedLight(t + 0.5, code) !== PED.green) continue;
+      best = { dist: d, axis: (code % 2) as 0 | 1 };
+    }
+    return best;
+  }
+
   /** 点いている灯を、色が変わった時だけ並べ直す（t は世界共通の時刻、秒） */
   updateLamps(t: number) {
     const S = this.signals;

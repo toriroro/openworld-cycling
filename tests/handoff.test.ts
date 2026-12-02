@@ -51,7 +51,8 @@ describe("受け渡しの円", () => {
     if (r === "picked") return;
     expect(r.elapsed).toBe(100 + HANDOVER_S * 2);
     expect(r.late).toBe(false);
-    expect(r.reward).toBe(400);
+    expect(r.bonus).toBe(120); // 早く届けたので 3 割の上乗せ
+    expect(r.reward).toBe(400 + r.bonus);
     expect(r.ridden).toBe(400);
   });
 });

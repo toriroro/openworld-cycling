@@ -60,6 +60,8 @@ export interface HudState {
   pace?: number | null;
   /** 脚・体力が尽きて実際に走れているペース（選んだペースより遅い時だけ。配達の草案 30 章） */
   paceCapped?: number | null;
+  /** ペースの列の「休む」を出す（自転車で配達している時。2026-12-02 ユーザーの指定） */
+  rest?: boolean;
   /** 脚・体力 (0〜1)。null なら隠す（草案 14.2） */
   legs?: number | null;
   energy?: number | null;
@@ -154,6 +156,10 @@ export class Hud {
   private generalRows!: HTMLElement;
   private mkTile!: (label: string, box: HTMLElement) => HTMLButtonElement;
   onSettings: (s: Partial<Settings>) => void = () => {};
+  /** 「休む」で選んだ: 自販機か、はらごしらえ（飲食店）。いちばん近い所へ寄って止まる */
+  onRest: (kind: "vending" | "food") => void = () => {};
+  private restBtn!: HTMLButtonElement;
+  private restPick!: HTMLElement;
 
   constructor(
     private input: Input,
@@ -231,6 +237,23 @@ export class Hud {
       this.paceLabels.push(h("span", "pace-label", label, b));
       this.input.bindTap(b, `pace-${i}` as Action);
     });
+    // 「休む」: 押すとペースの釦を隠して、同じ列に自販機・はらごしらえを出す。「休む」は「戻る」になる（2026-12-02 ユーザーの指定）
+    this.restPick = h("div", "rest-pick hidden", "", this.paceRow);
+    for (const [kind, label] of [
+      ["vending", "自販機"],
+      ["food", "はらごしらえ"],
+    ] as const) {
+      const b = h("button", "btn rest-pick-btn", label, this.restPick);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        this.openRestPick(false);
+        this.onRest(kind);
+      });
+    }
+    this.restBtn = h("button", "btn pace-btn rest-btn hidden", "", this.paceRow);
+    this.restBtn.type = "button";
+    h("span", "pace-label", "休む", this.restBtn);
+    this.restBtn.addEventListener("click", () => this.openRestPick(this.restPick.classList.contains("hidden")));
     const gauges = h("div", "pace-gauges", "", this.statusEl);
     for (const [key, label] of [
       ["legs", "脚"],
@@ -460,6 +483,15 @@ export class Hud {
     addEventListener("touchstart", () => showTouch(true), { once: true, passive: true });
   }
 
+  /** 「休む」の選ぶ列を開く・閉じる */
+  private openRestPick(open: boolean) {
+    this.restPick.classList.toggle("hidden", !open);
+    this.paceBar.classList.toggle("picking", open);
+    this.restBtn.classList.toggle("selected", open);
+    const label = this.restBtn.firstElementChild as HTMLElement;
+    label.textContent = tr(open ? "戻る" : "休む");
+  }
+
   /** ペースの釦の字を変える（自分の車では速さの段。配達の草案 33 章） */
   setPaceLabels(labels: readonly string[]) {
     this.paceLabels.forEach((el, i) => {
@@ -609,8 +641,13 @@ export class Hud {
     // 自転車で配達している時だけ、詳しい数字の上の説明を出す
     this.root.classList.toggle("bike-gauges", bike && st.legs != null);
     this.paceBar.classList.toggle("hidden", st.pace == null);
+    const rest = st.pace != null && !!st.rest;
+    if (this.restBtn.classList.contains("hidden") === rest) {
+      this.restBtn.classList.toggle("hidden", !rest);
+      if (!rest) this.openRestPick(false);
+    }
     if (st.pace != null)
-      [...this.paceRow.children].forEach((el, i) => {
+      [...this.paceRow.querySelectorAll(".pace-btn:not(.rest-btn)")].forEach((el, i) => {
         el.classList.toggle("selected", i === st.pace);
         el.classList.toggle("capped", i === st.paceCapped);
       });

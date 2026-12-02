@@ -2190,6 +2190,34 @@ html, body {
   }
 }
 
+/* 「休む」（2026-12-02 ユーザーの指定）。休むはペースの釦と字の色を変えて分ける。
+   押すとペースの釦を隠し、同じ列に自販機・はらごしらえを出す（休むは「戻る」になる） */
+.pace-btn.rest-btn {
+  margin-left: 6px;
+  color: #ffd98a;
+}
+.pace-btn.rest-btn.selected {
+  color: var(--ink);
+}
+.pace-bar.picking .pace-btn:not(.rest-btn) {
+  display: none;
+}
+.rest-pick {
+  display: flex;
+  gap: 4px;
+}
+.rest-pick-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  background: #ffcf4a;
+  color: #111;
+}
+.hud-root.has-touch .rest-pick-btn {
+  min-height: 54px;
+}
+
 /* 脚・体力が尽きて実際に走れているペース（選んだペースより遅い時。配達の草案 30 章） */
 .pace-btn.capped {
   box-shadow: inset 0 0 0 2px #ff8a4e;

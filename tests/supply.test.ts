@@ -132,7 +132,7 @@ describe("店の仕入れ（業態の草案 16 章）", () => {
     expect(r).not.toBe("picked");
     if (r !== "picked") {
       expect(r.late).toBe(false);
-      expect(r.reward).toBe(o.reward);
+      expect(r.reward).toBe(o.reward + r.bonus);
     }
   });
 

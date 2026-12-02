@@ -1,0 +1,66 @@
+{
+ "errors": [],
+ "bar": {
+  "shown": true,
+  "rect": [
+   548,
+   278,
+   50,
+   54
+  ],
+  "vw": 874
+ },
+ "pick": {
+  "open": true,
+  "buttons": [
+   [
+    "自販機",
+    321,
+    278,
+    395
+   ],
+   [
+    "はらごしらえ",
+    399,
+    278,
+    494
+   ]
+  ]
+ },
+ "goal": {
+  "kind": "vending",
+  "name": "自販機",
+  "dist": 79,
+  "flash": "自販機へ向かう"
+ },
+ "arrive": {
+  "action": true,
+  "goal": false,
+  "speed": 0,
+  "amb": {
+   "crowd": 0.9636834181518282,
+   "pedSignal": null,
+   "birds": 0
+  },
+  "music": 0
+ },
+ "seconds": 11,
+ "ambience": {
+  "crowdMax": 0.9636834181518282,
+  "signalSeen": [],
+  "birdsMax": 0,
+  "musicOut": [
+   0
+  ]
+ },
+ "signals": {
+  "signs": 247,
+  "guides": 0,
+  "signals": 23,
+  "lamps": 44
+ },
+ "radioOff": {
+  "musicOut": 0,
+  "musicScene": "wait"
+ }
+}

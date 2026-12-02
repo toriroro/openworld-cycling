@@ -18,6 +18,20 @@ const LIMIT_SLACK = 120;
 export const HANDOVER_S = 20;
 /** 期限に遅れたら報酬に掛ける倍率【初期値】 */
 const LATE_FACTOR = 0.7;
+/**
+ * 早く届けた時の上乗せ【初期値】（2026-12-02 ユーザーの指定「早く届くほどボーナス」）: かかった時間が期限の share 以下なら、報酬の rate 倍を足す（10 円単位）。
+ * 上から順に見て最初に当てはまった段
+ */
+export const SPEED_BONUS: readonly { share: number; rate: number }[] = [
+  { share: 0.5, rate: 0.3 },
+  { share: 0.65, rate: 0.2 },
+  { share: 0.8, rate: 0.1 },
+];
+/** 早く届けた上乗せ (円)。期限に遅れたら 0 */
+export function speedBonus(reward: number, elapsed: number, limit: number): number {
+  for (const b of SPEED_BONUS) if (elapsed <= limit * b.share) return Math.round((reward * b.rate) / 10) * 10;
+  return 0;
+}
 /** 止まったとみなす速さ (m/s) と、止まった所から住所を調べる左右の距離 (m) */
 const STOP_SPEED = 0.5;
 const SIDE_REACH = [3, 9, 18];
@@ -54,17 +68,18 @@ export const ORDER_SOURCE_LABELS: Record<OrderSource, string> = { app: "配達�
  * 種類ごとの期限と報酬【初期値】: 期限 = 見込みの走る時間 × limit + 余裕、報酬 = base + perKm × 直線 km（受け取りまでの分も数えるなら withApproach）
  */
 const KIND_TERMS: Record<OrderKind, { limit: number; base: number; perKm: number; withApproach: boolean }> = {
-  meal: { limit: 1, base: 250, perKm: 200, withApproach: false },
-  forgot: { limit: 1, base: 200, perKm: 200, withApproach: false },
-  shopping: { limit: 1.1, base: 300, perKm: 200, withApproach: true },
-  papers: { limit: 0.8, base: 350, perKm: 300, withApproach: false },
-  parcel: { limit: 1.6, base: 300, perKm: 150, withApproach: false },
+  // 距離で大きく変わるように、1km あたりを前の約 2 倍にし、基本を少し下げた（2026-12-02 ユーザーの指定「距離に応じて大きく」）
+  meal: { limit: 1, base: 200, perKm: 450, withApproach: false },
+  forgot: { limit: 1, base: 150, perKm: 450, withApproach: false },
+  shopping: { limit: 1.1, base: 250, perKm: 450, withApproach: true },
+  papers: { limit: 0.8, base: 300, perKm: 600, withApproach: false },
+  parcel: { limit: 1.6, base: 250, perKm: 350, withApproach: false },
   // 車だけが受けられる大きい荷（家具・家電の小さめの物。配達の草案 36.8 の 82）。出前の 2〜3 倍
-  cargo: { limit: 1.3, base: 900, perKm: 300, withApproach: false },
+  cargo: { limit: 1.3, base: 1000, perKm: 900, withApproach: false },
   // 2 トンで運ぶ家具・家電（配達の草案 36.8 の 75）。積み下ろしに時間がかかる分、期限は長い
-  moving: { limit: 1.6, base: 1800, perKm: 350, withApproach: false },
+  moving: { limit: 1.6, base: 2000, perKm: 1000, withApproach: false },
   // 工場・倉庫から店への仕入れ（業態の草案 16 章）。島内の運輸の荷なので、大きい荷と同じ決め方
-  supply: { limit: 1.3, base: 900, perKm: 300, withApproach: false },
+  supply: { limit: 1.3, base: 1000, perKm: 900, withApproach: false },
 };
 
 /** 道端の頼み事・家からの発送で、届け先までの直線距離の範囲 (m)【初期値】 */
@@ -138,7 +153,10 @@ export interface DeliveryResult {
   /** 受けてから渡すまで (s、受け渡しの時間を含む) */
   elapsed: number;
   late: boolean;
+  /** 受け取る額（早く届けた上乗せを含む） */
   reward: number;
+  /** 早く届けた上乗せ (円。reward に含む) */
+  bonus: number;
   /** 受けてから走った道のり (m) */
   ridden: number;
 }
@@ -387,7 +405,8 @@ export class Delivery {
     }
     const elapsed = this.elapsed(time);
     const late = elapsed > this.order.limit;
-    return { order: this.order, elapsed, late, reward: late ? Math.round((this.order.reward * LATE_FACTOR) / 10) * 10 : this.order.reward, ridden: odometer - this.startOdometer };
+    const bonus = late ? 0 : speedBonus(this.order.reward, elapsed, this.order.limit);
+    return { order: this.order, elapsed, late, reward: late ? Math.round((this.order.reward * LATE_FACTOR) / 10) * 10 : this.order.reward + bonus, bonus, ridden: odometer - this.startOdometer };
   }
 }
 

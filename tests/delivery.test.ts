@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AddressBook, type AddressPoint, gridIndex, parseAddressName } from "../src/shared/world/address.ts";
-import { Delivery, DROP_RANGE, HANDOVER_S, makeOrder, orderLimit, PICKUP_RANGE, stoppedAt } from "../src/shared/delivery.ts";
+import { Delivery, DROP_RANGE, HANDOVER_S, makeOrder, orderLimit, orderReward, PICKUP_RANGE, stoppedAt } from "../src/shared/delivery.ts";
 
 /** 札幌の碁盤に似せた丁目の点: 1 丁目 120m・1 条 140m、傾きなし。北が −z、東が +x */
 function grid(): AddressPoint[] {
@@ -80,12 +80,34 @@ describe("注文", () => {
     };
     const ok = run(100 + 60);
     expect(ok.late).toBe(false);
-    expect(ok.reward).toBe(o.reward);
+    // 期限の半分より早いので 3 割の上乗せ
     expect(ok.elapsed).toBe(60 + 2 * HANDOVER_S);
+    expect(ok.bonus).toBe(Math.round((o.reward * 0.3) / 10) * 10);
+    expect(ok.reward).toBe(o.reward + ok.bonus);
     expect(ok.ridden).toBe(2000);
     const late = run(100 + o.limit + 1);
     expect(late.late).toBe(true);
     expect(late.reward).toBeLessThan(o.reward);
+    expect(late.bonus).toBe(0);
+    // 期限ぎりぎりなら上乗せ無し
+    const just = run(100 + o.limit - 2 * HANDOVER_S);
+    expect(just.late).toBe(false);
+    expect(just.bonus).toBe(0);
+    expect(just.reward).toBe(o.reward);
+  });
+
+  it("早く届けるほど上乗せが大きい（2026-12-02）", async () => {
+    const { speedBonus } = await import("../src/shared/delivery.ts");
+    expect(speedBonus(1000, 300, 600)).toBe(300);
+    expect(speedBonus(1000, 390, 600)).toBe(200);
+    expect(speedBonus(1000, 480, 600)).toBe(100);
+    expect(speedBonus(1000, 481, 600)).toBe(0);
+  });
+
+  it("報酬は距離で大きく伸びる（2026-12-02）", () => {
+    expect(orderReward(500)).toBe(430);
+    expect(orderReward(1800)).toBe(1010);
+    expect(orderReward(3000) / orderReward(500)).toBeGreaterThan(3);
   });
 });
 

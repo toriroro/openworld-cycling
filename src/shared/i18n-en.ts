@@ -187,6 +187,7 @@ const CORE: Readonly<Record<string, string>> = {
   切: "Off",
   入: "On",
   BGM: "Music",
+  ラジオ: "Radio",
   効果音: "Sound effects",
   環境音: "Ambient sound",
   ボタンの音: "Button sounds",

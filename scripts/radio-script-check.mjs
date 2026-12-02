@@ -43,7 +43,8 @@ const WHEN = {
     // 話題の替わり目のつなぎ（2026-12-02）: 記事ごと（for が記事の id）と、天気と道のコーナーの中（相方）
     bridge: ["town", "econ", "weather_change", "ride"],
   },
-  chill: { ident: [undefined] },
+  // 時報（2026-12-02）: when は世界の時刻の「時」
+  chill: { ident: [undefined], hour: Array.from({ length: 24 }, (_, i) => String(i)) },
 };
 const OLD = ["machikado", "yofuke"];
 /** when ごとの数。関数なら (station, kind, when) → 数。talk は when ごと */
@@ -53,7 +54,7 @@ const COUNTS = {
   full: {
     shiokaze: { ident: 3, time: 2, weather_now: 2, weather_change: 1, goals: 1, ride: 1, song_intro: 1, lead: { mail: 3, town: 2, song: 2, delivery: 2 }, talk: { mail: 15, town: 3, song: 2, delivery: 2 }, close: { mail: 2, town: 2, song: 2, delivery: 2 } },
     news: NEWS_COUNT,
-    chill: { ident: 8 },
+    chill: { ident: 8, hour: Object.fromEntries(Array.from({ length: 24 }, (_, i) => [String(i), 1])) },
   },
 };
 /** text の字数の上限（局・kind ごと。無ければ 40） */
@@ -185,7 +186,8 @@ for (const l of lines) {
   }
   if (l.parts || l.title) W(id, "短い台詞に talk の欄がある");
   const isArticle = l.station === "news" && l.kind === "news";
-  checkText(id, l, { maxText: MAX_TEXT[`${l.station}.${l.kind}`] ?? 40, free: isArticle });
+  // 時報（まどろみ）は時刻を言うので数を許す（2026-12-02）
+  checkText(id, l, { maxText: MAX_TEXT[`${l.station}.${l.kind}`] ?? 40, free: isArticle || (l.station === "chill" && l.kind === "hour") });
   if (isArticle) {
     newsChars.push(len(l.text));
     if (len(l.text) < 45) W(id, `記事が ${len(l.text)} 字（50〜90 字のはず。短い）`);

@@ -5,6 +5,7 @@
     { "name": "preview", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "preview", "--port", "5181", "--strictPort"], "port": 5181 },
     { "name": "worker", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler", "dev", "--port", "8791"], "port": 8791 },
     { "name": "dev-hokkaido", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5183", "--strictPort"], "port": 5183 },
+    { "name": "dev-rest", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5186", "--strictPort"], "port": 5186 },
     { "name": "rider", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5182", "--strictPort"], "port": 5182 },
     { "name": "voice-samples", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5190", "--bind", "127.0.0.1", "--directory", "artifacts/radio/voice-samples"], "port": 5190 }
   ]

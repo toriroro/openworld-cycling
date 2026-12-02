@@ -160,7 +160,7 @@ export class DeliveryPanel {
       ["報酬", yen(0)],
       ["所持金", yen(money - r.reward)],
       ["かかった時間", fmtDuration(r.elapsed)],
-      ["期限", `${fmtDuration(r.order.limit)}${r.late ? L("（遅れ）", " (late)") : ""}`],
+      ["期限", `${fmtDuration(r.order.limit)}${r.late ? L("（遅れ）", " (late)") : r.bonus > 0 ? L(`（早く届けた +${r.bonus.toLocaleString("ja-JP")} 円）`, ` (early +¥${r.bonus.toLocaleString("en-US")})`) : ""}`],
       ["走った距離", km(r.ridden)],
       ["届けた数", L(`${count} 件（期限内 ${onTime} 件）`, `${count} (${onTime} on time)`)],
       ["内容", L(`${ORDER_KIND_LABELS[r.order.kind]}（${ORDER_SOURCE_LABELS[r.order.source]}）`, `${tr(ORDER_KIND_LABELS[r.order.kind])} (${tr(ORDER_SOURCE_LABELS[r.order.source])})`)],
@@ -169,7 +169,7 @@ export class DeliveryPanel {
     ]);
     this.root.classList.add("result");
     this.title.classList.toggle("late", r.late);
-    h("span", "result-badge", r.late ? "遅れ" : "期限内", this.title);
+    h("span", "result-badge", r.late ? "遅れ" : r.bonus > 0 ? "早着" : "期限内", this.title);
     const dts = [...this.rows.querySelectorAll("dt")];
     dts.forEach((dt, i) => {
       const dd = dt.nextElementSibling as HTMLElement;
