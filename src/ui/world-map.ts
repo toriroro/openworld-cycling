@@ -1080,6 +1080,7 @@ export class WorldMap {
     const pulse = (performance.now() % 1400) / 1400;
     const all = this.opts.game?.marks?.() ?? [];
     this.markHits = [];
+    const pins: { m: (typeof all)[number]; kind: "pickup" | "dropoff"; sx: number; sy: number; hgt: number; rad: number; color: string }[] = [];
     for (const m of [...all].sort((a, b) => Number(!!a.active) - Number(!!b.active))) {
       const [sx, sy] = toScreen(m.x, m.z);
       if (!m.kind) {
@@ -1147,26 +1148,65 @@ export class WorldMap {
       ctx.arc(sx, sy - hgt + rad, rad * 0.42, 0, Math.PI * 2);
       ctx.fillStyle = m.preview ? color : "#ffffff";
       ctx.fill();
-      // 名前の札
-      const pre = m.preview ? L("（受ける前）", " (not accepted)") : "";
-      const text = L(`${TARGET_LABELS[m.kind]}　${m.name}${pre}`, `${tr(TARGET_LABELS[m.kind])}  ${tr(m.name)}${pre}`);
-      ctx.font = "bold 13px sans-serif";
-      const tw = ctx.measureText(text).width;
-      // 右に入らなければ針の左に出す
-      const bx = sx + rad + 6 + tw + 14 <= W - 4 ? sx + rad + 6 : sx - rad - 6 - tw - 14;
-      const by = sy - hgt + rad - 11;
-      ctx.fillStyle = "rgba(14,18,24,0.88)";
-      ctx.beginPath();
-      ctx.roundRect(bx, by, tw + 14, 22, 6);
-      ctx.fill();
-      ctx.fillStyle = color;
-      ctx.fillRect(bx, by, 4, 22);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(text, bx + 9, by + 16);
       if (m.id !== undefined) {
-        // 針と札（指で押しやすいよう少し広く）
+        // 針（指で押しやすいよう少し広く）
         this.markHits.push({ id: m.id, x0: sx - rad - 10, y0: sy - hgt - 10, x1: sx + rad + 10, y1: sy + 8 });
-        this.markHits.push({ id: m.id, x0: bx - 4, y0: by - 6, x1: bx + tw + 18, y1: by + 28 });
+      }
+      pins.push({ m, kind: m.kind, sx, sy, hgt, rad, color });
+    }
+    // 名前の札は針を全部描いてから置く（2026-12-02 ユーザーの指定: 近い印の札が重なっていた）。
+    // いま向かっている印から順に、針の右・左、だめなら上下へずらして、ほかの札と針に重ならない所を探す。ずらした時は針の頭から細い線を引く
+    {
+      const W = this.cssW;
+      const H = this.cssH;
+      const taken: { x0: number; y0: number; x1: number; y1: number }[] = pins.map((p) => ({ x0: p.sx - p.rad, y0: p.sy - p.hgt, x1: p.sx + p.rad, y1: p.sy }));
+      const hit = (a: { x0: number; y0: number; x1: number; y1: number }) => taken.some((b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1);
+      ctx.font = "bold 13px sans-serif";
+      const order = [...pins].sort((a, b) => Number(!!b.m.active) - Number(!!a.m.active) || Number(!!a.m.preview) - Number(!!b.m.preview));
+      for (const p of order) {
+        const pre = p.m.preview ? L("（受ける前）", " (not accepted)") : "";
+        const text = L(`${TARGET_LABELS[p.kind]}　${p.m.name}${pre}`, `${tr(TARGET_LABELS[p.kind])}  ${tr(p.m.name)}${pre}`);
+        const bw = ctx.measureText(text).width + 14;
+        const bh = 22;
+        const headY = p.sy - p.hgt + p.rad;
+        const right = p.sx + p.rad + 6;
+        const left = p.sx - p.rad - 6 - bw;
+        // 右に入らなければ左を先に試す
+        const xs = right + bw <= W - 4 ? [right, left] : [left, right];
+        let best: { x: number; y: number } | null = null;
+        for (const dy of [0, 26, -26, 52, -52, 78, -78, 104, -104]) {
+          for (const x of xs) {
+            const y = headY - 11 + dy;
+            const r = { x0: x - 2, y0: y - 2, x1: x + bw + 2, y1: y + bh + 2 };
+            if (x < 2 || x + bw > W - 2 || y < 2 || y + bh > H - 2) continue;
+            if (!hit(r)) {
+              best = { x, y };
+              break;
+            }
+          }
+          if (best) break;
+        }
+        const bx = best?.x ?? xs[0];
+        const by = best?.y ?? headY - 11;
+        taken.push({ x0: bx, y0: by, x1: bx + bw, y1: by + bh });
+        if (Math.abs(by + 11 - headY) > 1) {
+          // ずらした札へ、針の頭から細い線
+          ctx.beginPath();
+          ctx.moveTo(p.sx, headY);
+          ctx.lineTo(bx < p.sx ? bx + bw : bx, by + bh / 2);
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(14,18,24,0.88)";
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, bh, 6);
+        ctx.fill();
+        ctx.fillStyle = p.color;
+        ctx.fillRect(bx, by, 4, bh);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(text, bx + 9, by + 16);
+        if (p.m.id !== undefined) this.markHits.push({ id: p.m.id, x0: bx - 4, y0: by - 6, x1: bx + bw + 4, y1: by + 28 });
       }
     }
 
