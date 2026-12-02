@@ -1,0 +1,266 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.food.06",
+      "genre": "food",
+      "title": "だしのうま味が重なるとき",
+      "names": [],
+      "facts": [
+        "うま味は甘味、酸味、塩味、苦味と並ぶ基本味の一つで、香りとは異なる。",
+        "かつお節にはイノシン酸、トマトにはグルタミン酸、干しシイタケにはグアニル酸が含まれる。",
+        "だしを取ると食材の水に溶けるうま味成分が汁に移る。",
+        "グルタミン酸とイノシン酸、またはグアニル酸の組み合わせにはうま味の相乗効果があり、その強さは配合によって変わる。",
+        "トマトと肉を煮込む料理などにも、うま味成分の組み合わせが見られる。"
+      ],
+      "parts": [
+        {
+          "text": "具の入っていない澄んだお吸い物でも、口に含むと、だしの味がしっかりと感じられることがあります。今日は、そんなだしの中で、違う食材から来た味の成分が出会うと何が起こるのか、というお話です。",
+          "en": "Even a clear soup with nothing floating in it can have a wonderfully full savory taste. Today, let’s talk about what happens when flavor compounds from different ingredients meet in a broth."
+        },
+        {
+          "text": "うま味は、甘味、酸味、塩味、苦味と並ぶ、基本的な味の一つです。鼻で感じる香りとは別の感覚ですから、香りの強い食材を使ったからといって、それだけでうま味も強くなるとは限りません。",
+          "en": "Umami is one of the basic tastes, alongside sweetness, sourness, saltiness, and bitterness. It is distinct from aroma, which we sense through the nose. An ingredient with a strong fragrance does not necessarily have a strong umami taste."
+        },
+        {
+          "text": "うま味を持つ物質は、一種類だけではありません。たとえば、かつお節に多く含まれているのはイノシン酸という成分です。薄く削られたかつお節を湯に入れると、水に溶ける味の成分が、少しずつ汁の方へ移っていきます。",
+          "en": "More than one substance produces umami. Dried bonito flakes, for example, are rich in a compound called inosinate. When the thin shavings are placed in hot water, their water-soluble flavor compounds gradually pass into the broth."
+        },
+        {
+          "text": "一方、身近な野菜の中にも、うま味の成分があります。赤く熟したトマトに含まれるグルタミン酸が、その一つです。野菜の味と魚の味はずいぶん違いますが、うま味という点では、どちらも料理の味を支える材料になります。",
+          "en": "Familiar vegetables also contain umami compounds. Glutamate, found in ripe red tomatoes, is one example. Vegetables and fish taste quite different, but both can provide savory depth to a dish."
+        },
+        {
+          "text": "ここで少し面白いのは、グルタミン酸とイノシン酸を組み合わせると、それぞれを別々に味わったときの強さを単純に足したものよりも、強いうま味を感じることがある、という点です。これを、うま味の相乗効果と呼びます。",
+          "en": "Here is the interesting part. When glutamate and inosinate are combined, the savory taste can be stronger than simply adding together the tastes of the two compounds on their own. This is called umami synergy."
+        },
+        {
+          "text": "干しシイタケに含まれるグアニル酸という成分も、グルタミン酸と組み合わせると、同じような相乗効果を示します。うま味のある食材を二つ合わせるときには、それぞれがどんな成分を持っているかも関係するわけです。",
+          "en": "Guanylate, a compound found in dried shiitake mushrooms, produces a similar synergistic effect when combined with glutamate. So when two savory ingredients are brought together, the particular compounds they contain matter, too."
+        },
+        {
+          "text": "ただし、二種類の成分が入っていれば、どんな分量でも同じ味になるわけではありません。どちらか一方が多い場合と、両方がほどよい割合で含まれる場合とでは、相乗効果によって感じられるうま味の強さも変わります。",
+          "en": "Having both compounds present does not mean every mixture will taste the same. The strength of the synergistic effect depends on their proportions, so a mixture dominated by one compound may taste different from a more balanced one."
+        },
+        {
+          "text": "トマトと肉を一緒に煮込んだ料理にも、この組み合わせが見られます。トマトからはグルタミン酸が、肉からはイノシン酸が加わります。だしと呼ばれていない料理の中でも、同じ味の仕組みが働いていることがあるのです。",
+          "en": "The same pairing occurs in dishes where tomatoes and meat are simmered together. The tomatoes supply glutamate, and the meat supplies inosinate. This principle can be at work in dishes we would not normally describe as broth."
+        },
+        {
+          "text": "だしの味は、一つの材料だけで決まるとは限らず、異なる成分が出会うことで広がることもあるのですね。食卓でいただく何気ない一杯の汁にも、こんな味の組み合わせが隠れているのかもしれません。",
+          "en": "The taste of a broth is not always determined by a single ingredient. It can deepen when different compounds come together, and even an ordinary bowl of soup may contain a little of that chemistry."
+        }
+      ]
+    },
+    {
+      "id": "trivia.food.07",
+      "genre": "food",
+      "title": "タマネギを切ると涙が出るわけ",
+      "names": [],
+      "facts": [
+        "タマネギを切ると細胞が壊れ、通常は隔てられた酵素と含硫化合物が接触する。",
+        "アリイナーゼの反応でできる中間物質を別の酵素が変化させ、催涙成分が生じる。",
+        "催涙成分は揮発性で、空気を通って目に届く。",
+        "催涙成分が目を刺激すると反射的に涙が出る。",
+        "タマネギの切断後の化学反応は、催涙成分以外にも特徴的な香りを持つ含硫化合物を生じさせる。"
+      ],
+      "parts": [
+        {
+          "text": "台所のまな板でタマネギを切っていると、いつの間にか涙がこぼれてくることがありますね。あの涙のもとになる物質は、丸ごとのタマネギの中にそのままたくわえられているというよりも、切ったときに作られるものなのです。",
+          "en": "Chopping an onion on a kitchen board can make tears well up before you realize it. The substance responsible is not simply stored inside the whole onion. It is actually produced when the onion is cut."
+        },
+        {
+          "text": "タマネギの一枚一枚の層は、たくさんの小さな細胞でできています。その中には、硫黄を含む物質と、化学反応を助ける酵素が入っています。細胞が壊れていないときには、それらは仕切られた場所に収まっています。",
+          "en": "Each layer of an onion consists of many tiny cells. Inside are sulfur-containing compounds and enzymes, which help chemical reactions take place. As long as the cells remain intact, these substances are kept in separate compartments."
+        },
+        {
+          "text": "包丁の刃が通ったところでは、細胞の仕切りが壊れます。すると、今まで離れていた成分が混ざり合い、アリイナーゼという酵素が、硫黄を含む物質に働きかけます。このとき、もとの物質とは別の、新しい物質が生まれます。",
+          "en": "Where a knife passes through the onion, the barriers inside the cells break down. Substances that were previously separated come together, and an enzyme called alliinase acts on sulfur-containing compounds, producing a new substance."
+        },
+        {
+          "text": "その反応だけでは、涙のもとができるまでの説明にはなりません。さらにもう一種類の酵素が働いて、途中でできた物質の形を変えます。こうして生まれたものが、催涙成分と呼ばれる、涙を誘う物質です。",
+          "en": "That first reaction alone does not explain how the tear-inducing substance forms. A second enzyme changes the structure of the intermediate compound. The resulting substance is known as a lachrymatory factor, meaning a compound that causes tears."
+        },
+        {
+          "text": "この催涙成分には、空気中に出ていきやすいという性質があります。ですから、タマネギの切り口に顔を直接触れなくても、まな板と顔の間の空気を通って、できたばかりの成分が目のところまで届くのです。",
+          "en": "This tear-inducing compound readily passes into the air. That is why it can travel from the chopping board to your eyes without your face ever touching the cut onion."
+        },
+        {
+          "text": "目の表面にその成分が届くと、刺激を感じる仕組みが反応します。それに応じて、自然に涙が分泌されます。悲しいことを考えていなくても涙が出るのは、気持ちとは別の、目への刺激による反応が起きているからです。",
+          "en": "When the compound reaches the surface of the eye, the nerves that detect irritation respond, triggering the release of tears. You do not have to feel sad to cry over an onion; the tears are a reflex triggered by irritation."
+        },
+        {
+          "text": "タマネギを切ったときの独特な香りも、細胞が壊れたあとに生じる化学反応と関係があります。ただし、香りのもとになる物質は一つではなく、涙を誘う成分のほかにも、いくつもの硫黄を含む物質が作られます。",
+          "en": "The distinctive smell of a freshly cut onion also comes from chemical reactions that occur after its cells are damaged. There is more than one compound behind the aroma. Several sulfur-containing substances form in addition to the one that brings on tears."
+        },
+        {
+          "text": "ひと続きに見えるタマネギの断面で、二種類の酵素が順番に働き、空気に出やすい物質を作り出しているのですね。切るという何気ない動作が、もともと別の場所にいた物質を引き合わせるきっかけになっています。",
+          "en": "On that seemingly simple cut surface, two enzymes work in succession to produce a compound that readily escapes into the air. The ordinary act of slicing brings substances together that had previously been kept apart."
+        },
+        {
+          "text": "台所でタマネギを扱ったときに出るあの涙は、包丁で細胞を壊したところから始まった、小さな化学反応の結果だったのです。まな板の上と目の表面が、目には見えない物質でつながっているというお話でした。",
+          "en": "Those familiar kitchen tears are the result of a tiny chemical reaction that begins when a knife breaks open onion cells. It is a connection between the chopping board and our eyes, carried by a substance we cannot see."
+        }
+      ]
+    },
+    {
+      "id": "trivia.food.08",
+      "genre": "food",
+      "title": "ドレッシングはなぜ分かれる",
+      "names": [],
+      "facts": [
+        "油と酢の主成分である水は互いに混ざりにくく、一般的な食用油は酢より密度が小さい。",
+        "振ったりかき混ぜたりすると片方の液体が細かい滴となって他方に分散し、乳化状態ができる。",
+        "単純な油と酢の乳化は不安定で、滴が集まって再び層に分かれる。",
+        "粉末のマスタードに含まれる成分は乳化を安定させ、分離を遅らせる。",
+        "滴の大きさや液体の粘りなどは乳化状態の持続に影響する。"
+      ],
+      "parts": [
+        {
+          "text": "サラダにかけるドレッシングの瓶を見ていると、上と下で色の違う二つの層に分かれているものがあります。瓶を振ると全体が混ざって見えるのに、しばらく置いておくとまた分かれるのは、どうしてなのでしょう。",
+          "en": "Some bottles of salad dressing contain two layers with distinctly different colors. Shake the bottle and everything appears to mix, but leave it standing for a while and the layers return. Why does that happen?"
+        },
+        {
+          "text": "油と酢を使ったドレッシングを考えてみましょう。酢の大部分は水でできていますが、水と油は互いに混ざりにくい液体です。一般的な食用油は酢よりも同じ体積あたりの重さが小さいので、分かれると上の方に集まります。",
+          "en": "Consider a dressing made from oil and vinegar. Vinegar consists mostly of water, and water and oil do not readily mix. Ordinary cooking oil is less dense than vinegar, so when they separate, the oil gathers at the top."
+        },
+        {
+          "text": "それでは、瓶を振って混ぜたときに、何が変わるのでしょうか。たとえば油が小さな滴に分かれて、酢の中のあちこちに散らばります。見た目には一つの液体になったようでも、油が水の中に溶けてしまったわけではありません。",
+          "en": "What changes when the bottle is shaken? The oil, for instance, breaks into tiny droplets that become distributed throughout the vinegar. It may look like a single liquid, but the oil has not actually dissolved in the water."
+        },
+        {
+          "text": "このように、互いに混ざりにくい液体の片方が、小さな滴となってもう片方の中に散らばった状態を、乳化と呼びます。細かな油の滴がたくさんできると、ドレッシングは全体が均一に混ざったように見えるようになります。",
+          "en": "When one liquid is dispersed as tiny droplets within another liquid that it would not normally mix with, we call the resulting mixture an emulsion. With many fine droplets of oil, the dressing begins to look evenly blended."
+        },
+        {
+          "text": "ところが、小さな滴はいつまでも離れたままとは限りません。隣り合った油の滴が一つになることを繰り返し、だんだん大きくなります。油の集まりが上に移動していくと、酢との境目が再び目に見えるようになります。",
+          "en": "Those tiny droplets do not necessarily remain separate forever. Neighboring oil droplets can merge, gradually growing larger. As the oil gathers toward the top, the boundary between it and the vinegar becomes visible again."
+        },
+        {
+          "text": "この分離を遅らせるための材料の一つに、マスタードがあります。粉末のマスタードに含まれる成分には、油と水の混ざった状態を安定させる働きがあります。油と酢だけを混ぜたものより、分かれるまでの時間が長くなります。",
+          "en": "One ingredient that can slow this separation is mustard. Substances found in ground mustard help stabilize a mixture of oil and water. The resulting dressing can remain mixed longer than one made with oil and vinegar alone."
+        },
+        {
+          "text": "液体の粘りも、混ざった状態がどのくらい続くかに関係します。滴が動きにくい液体の中では、別の滴と出会う機会が減ることがあります。また、混ぜるときにできた滴の大きさによっても、分かれ方は変わります。",
+          "en": "The thickness of the liquid also affects how long the mixture stays together. Droplets may encounter one another less often when they cannot move easily through the surrounding liquid. Their size when the dressing is mixed also affects how it separates."
+        },
+        {
+          "text": "乳化を助ける材料が入っていても、必ず分離しなくなるというわけではありません。材料の組み合わせや混ぜ方が違えば、混ざった状態が続く長さも変わります。一口にドレッシングと言っても、その性質はいろいろです。",
+          "en": "Even with ingredients that help stabilize an emulsion, separation does not necessarily disappear altogether. Different ingredients and mixing methods lead to mixtures that last for different lengths of time. Dressings come with many different physical properties."
+        },
+        {
+          "text": "瓶の中に現れる二つの層は、もともと混ざりにくい液体が、ひとときだけ細かな滴として散らばっていたことの名残です。ドレッシングの何気ない見た目の変化から、油と水の性質を知ることができるのですね。",
+          "en": "The two layers in the bottle are a reminder that these liquids, which do not readily mix, had briefly been dispersed as tiny droplets. An ordinary change in the appearance of salad dressing can tell us something about the nature of oil and water."
+        }
+      ]
+    },
+    {
+      "id": "trivia.food.09",
+      "genre": "food",
+      "title": "海水から塩を取り出す工夫",
+      "names": [],
+      "facts": [
+        "海水には塩化ナトリウムなどの物質が水に溶けている。",
+        "海水の水分を蒸発させると塩分の濃度が上がり、十分に濃くなると塩化ナトリウムの結晶ができる。",
+        "天日塩は日光や風による蒸発を利用し、濃縮用の池と結晶を取る池を使い分けることがある。",
+        "雨が多い地域では、海水をあらかじめ濃縮してから釜で煮詰める方法も使われてきた。",
+        "かつての塩田には砂に海水を含ませて乾かし、砂についた塩分を海水で洗い出す方法がある。",
+        "地下に堆積した岩塩を採掘したり、水で溶かして取り出したりする製塩法もある。"
+      ],
+      "parts": [
+        {
+          "text": "料理の仕上げに、ほんの少しだけ加える白い塩ですが、海辺では、もともと水に溶けていた塩分を取り出して作ることができます。今日は、海水の中にある塩を、昔から人々がどんな工夫で取り出してきたのか、お話しします。",
+          "en": "A little white salt may be all we need to finish a dish, but along the coast, salt can be obtained from substances already dissolved in seawater. Today, let’s look at some of the ways people have extracted salt from the sea over the centuries."
+        },
+        {
+          "text": "海水には、食塩の主な成分である塩化ナトリウムのほかにも、いろいろな物質が溶けています。水分が蒸発すると、残った水の中の塩分が濃くなります。十分に濃くなったところから、塩化ナトリウムの結晶ができ始めます。",
+          "en": "Seawater contains sodium chloride, the main component of table salt, along with other dissolved substances. As water evaporates, the remaining liquid becomes saltier. Once it is sufficiently concentrated, crystals of sodium chloride begin to form."
+        },
+        {
+          "text": "この水の蒸発を、日光や風の力で進める方法があります。海の近くに浅い池を設け、そこへ海水を引き込みます。水分が空気中へ出ていくのを待ちながら、塩分の濃い水を作っていくのです。",
+          "en": "One method uses sunshine and wind to help the water evaporate. Seawater is brought into shallow ponds near the coast. As moisture escapes into the air, increasingly concentrated saltwater is left behind."
+        },
+        {
+          "text": "広い塩田では、海水を濃くするための池と、塩の結晶を取り出すための池を分けていることがあります。池から池へと水を移すうちに塩分が濃くなり、最後の池で結晶を集めます。自然の力を借りた、段階的な塩づくりです。",
+          "en": "Large saltworks sometimes have separate ponds for concentrating seawater and harvesting salt crystals. As the water passes from one pond to another, it becomes more concentrated, and salt is collected in the final ponds. It is a process that makes use of natural forces in stages."
+        },
+        {
+          "text": "ただ、雨が多い土地では、水分が蒸発する一方で雨水が加わるため、海水をそのまま乾かして結晶を得るのは簡単ではありません。そこで、まず海水をある程度まで濃くして、それから釜で煮詰める方法も使われてきました。",
+          "en": "In rainy regions, however, rainwater can replace the moisture lost through evaporation, making it difficult to obtain crystals simply by leaving seawater out to dry. Another method is to concentrate the seawater first and then boil it down in a pan."
+        },
+        {
+          "text": "かつての塩田には、海水を砂に含ませて乾かす方法もありました。乾いた砂の表面には塩分が残ります。その砂を集めて、再び海水を使って洗うと、砂に残っていた塩分が水に溶け出し、もとの海水よりも濃い塩水ができます。",
+          "en": "Some traditional saltworks used sand to absorb seawater and then let it dry. Salt was left on the surface of the sand. The sand was collected and washed with more seawater, dissolving the salt and producing a solution more concentrated than ordinary seawater."
+        },
+        {
+          "text": "こうして濃い塩水を用意しておけば、釜の中で蒸発させなければならない水の量を減らすことができます。海水から直接結晶を取り出すのではなく、砂を使う工程を間に挟んでいたところが、この方法の特徴です。",
+          "en": "Starting with concentrated saltwater reduces the amount of water that must be boiled away in the pan. Rather than obtaining crystals directly from seawater, this method introduces an additional stage using sand."
+        },
+        {
+          "text": "ところで、塩の原料は海水だけではありません。地下には、塩が地層の一部となって残っている場所もあります。そうした岩塩を掘り出す方法や、水に溶かしてから地上へくみ上げ、塩を取り出す方法もあるそうです。",
+          "en": "Seawater is not the only source of salt. In some places, salt forms part of underground rock deposits. It can be mined directly as rock salt or dissolved in water, pumped to the surface, and recovered from the resulting brine."
+        },
+        {
+          "text": "食卓に並ぶ塩の粒には、海辺の池でゆっくり水を蒸発させたり、濃い塩水を釜で煮詰めたり、地中の塩を取り出したりする、さまざまな作り方があるのですね。今日は、塩が食卓に届くまでのお話でした。",
+          "en": "The grains of salt on our tables can come from many different processes: slowly evaporating water in coastal ponds, boiling concentrated brine, or extracting salt from the ground. That was a little look at how salt makes its way to the table."
+        }
+      ]
+    },
+    {
+      "id": "trivia.food.10",
+      "genre": "food",
+      "title": "お餅の粘りはどこから来る",
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "餅は正月の雑煮や焼き餅などに使われ、伝統的には蒸したもち米をついて作る。",
+        "米のでんぷんは主にアミロースとアミロペクチンからできており、前者は主に直鎖状、後者は枝分かれが多い。",
+        "一般的なうるち米のでんぷんにはアミロースとアミロペクチンが含まれ、もち米のでんぷんはほぼアミロペクチンである。",
+        "米のでんぷんは水分と熱で糊化し、柔らかく粘るようになる。",
+        "蒸したもち米をつくと米粒の組織が崩れ、粘りのあるまとまった生地になる。",
+        "餅は冷めるとでんぷんの老化などで硬くなり、加熱すると再び柔らかくなる。"
+      ],
+      "parts": [
+        {
+          "text": "冬の食卓に並ぶお雑煮や焼き餅、同じ米から作られる食べ物でも、いつものご飯とはずいぶん違った食感を持っていますよね。今日は、お餅が柔らかく伸びる理由を、材料であるもち米の中から探ってみたいと思います。",
+          "en": "Mochi rice cakes in winter soups or served grilled have a very different texture from a bowl of ordinary rice, even though both are made from rice. Today, let’s look inside the glutinous rice used for mochi to discover why it becomes so soft and stretchy."
+        },
+        {
+          "text": "普段のご飯に使う米は、うるち米と呼ばれます。それに対して、餅を作るときに使うのが、もち米です。どちらの米にも、でんぷんが多く含まれていますが、そのでんぷんを作っている成分の割合が違っています。",
+          "en": "The rice we usually eat with meals is known as non-glutinous rice. Mochi is made using glutinous rice instead. Both contain plenty of starch, but the proportions of the substances that make up that starch are different."
+        },
+        {
+          "text": "米のでんぷんを作る主な成分には、アミロースとアミロペクチンという二つがあります。どちらも小さな糖の分子がたくさんつながったものですが、つながり方には違いがあります。ここが、米の食感と関係しています。",
+          "en": "Rice starch consists mainly of two substances, amylose and amylopectin. Both are made from many small sugar molecules linked together, but the links are arranged differently. That difference helps determine the texture of the rice."
+        },
+        {
+          "text": "アミロースは、主に長いひもを思わせるようなつながり方をしています。それに対して、アミロペクチンには、木の枝のような枝分かれがたくさんあります。同じような材料からできていても、全体の形が違っているのです。",
+          "en": "Amylose consists mostly of long chains, rather like lengths of string. Amylopectin, in contrast, has many branches, rather like a tree. Although the building blocks are similar, the overall structures are different."
+        },
+        {
+          "text": "一般的なうるち米のでんぷんには、どちらの成分も含まれています。もち米のでんぷんは、ほとんどがアミロペクチンです。米の種類によって炊き上がったときの粘りが違うのには、こうした成分の割合も関係しています。",
+          "en": "Ordinary non-glutinous rice contains both kinds of starch. In glutinous rice, almost all the starch is amylopectin. The proportions of these substances help explain why different kinds of rice become more or less sticky when cooked."
+        },
+        {
+          "text": "米のでんぷんは、水を含んだ状態で熱が加わると、もとの粒の構造が崩れて、水を取り込んで膨らみます。これを糊化と呼びます。生の米とは違って、蒸したり炊いたりした米が柔らかく粘るのは、この変化によるものです。",
+          "en": "When starch in rice is heated in the presence of water, its original granular structure breaks down and the granules absorb water and swell. This is called gelatinization. It helps explain why steamed or boiled rice becomes soft and sticky, unlike raw rice."
+        },
+        {
+          "text": "餅つきでは、蒸して柔らかくなったもち米を、繰り返しついていきます。米粒の組織が崩れて互いにくっつき、粒の形が分からないほどにまとまっていきます。もち米のでんぷんの強い粘りが、餅の独特な食感につながります。",
+          "en": "When making mochi, the steamed, softened glutinous rice is pounded repeatedly. The structure of the grains breaks down, and they stick together until their individual shapes are almost impossible to distinguish. The stickiness of glutinous rice starch gives mochi its distinctive texture."
+        },
+        {
+          "text": "つきたての餅は柔らかいですが、冷めてしばらくたつと硬くなっていきます。水分が残っていても、でんぷんの分子が再び集まって並ぶことで硬さが変わります。冷えた餅に熱を加えると柔らかさが戻るのも、この性質と関係しています。",
+          "en": "Freshly pounded mochi is soft, but it gradually firms up as it cools and sits. Even when moisture remains, the starch molecules begin to arrange themselves together again, changing its firmness. Reheating softens mochi because of this property."
+        },
+        {
+          "text": "冬のお雑煮に入った餅と、いつもの茶碗に盛られたご飯、その食感の違いには、米の中のでんぷんのつながり方と割合、それに水と熱の働きが関わっているのです。小さな米粒の中にある、冬の台所の雑学でした。",
+          "en": "The difference in texture between mochi in a winter soup and an ordinary bowl of rice has to do with the structures and proportions of the starch inside each grain, as well as the effects of water and heat. A little piece of winter kitchen science, tucked inside a grain of rice."
+        }
+      ]
+    }
+  ]
+}

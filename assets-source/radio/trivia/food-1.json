@@ -1,0 +1,259 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.food.01",
+      "genre": "food",
+      "title": "パンの中の小さな空洞",
+      "names": [],
+      "facts": [
+        "酵母は微生物の一種で、糖を利用して発酵し二酸化炭素を生じる。",
+        "小麦粉に水を加えてこねると、たんぱく質からグルテンの網目ができる。",
+        "生地の中の気泡に二酸化炭素がたまり、生地が膨らむ。",
+        "焼くと気体が膨張し、酵母の活動が止まり、でんぷんとたんぱく質の変化によって生地の構造が固まる。",
+        "パンの気泡の大きさや分布は、生地や製法によって異なる。"
+      ],
+      "parts": [
+        {
+          "text": "食パンを一枚、横から眺めると、白い部分に小さな穴がたくさん開いていますが、あの穴はいつ、どんなふうにできたのでしょうか。今日は、小麦粉の生地がふっくらとしたパンになるまでのお話です。",
+          "en": "Take a look at a slice of bread and you'll find lots of little holes in the soft interior. When and how do those holes form? Today, let's explore how flour dough turns into a fluffy loaf."
+        },
+        {
+          "text": "パン作りに使われる酵母は、目で一つ一つを見分けることが難しいほど小さな生き物です。生地の中にある糖を利用して活動します。そのときに生まれるものの一つが、二酸化炭素という気体です。",
+          "en": "The yeast used in breadmaking is made up of living organisms too small to distinguish individually with the naked eye. They use sugars in the dough, producing carbon dioxide gas along the way."
+        },
+        {
+          "text": "酵母が作った気体がそのまま外に逃げてしまうと、生地を大きく膨らませることはできません。そこで役に立つのが、小麦粉に含まれるたんぱく質です。水を加えてこねると、グルテンという網目状の構造ができます。",
+          "en": "If all that gas simply escaped, it couldn't make the dough rise very much. This is where the proteins in wheat flour come in. Adding water and kneading helps them form a network known as gluten."
+        },
+        {
+          "text": "グルテンの網目は、引っ張ると伸びる性質を持っています。生地の中では、小さな気泡を取り囲むように広がっています。風船の中に空気が入るように、気泡に気体がたまると、その周りの生地も少しずつ伸びていきます。",
+          "en": "The gluten network can stretch. Inside the dough, it surrounds tiny gas bubbles. As gas collects in them, the dough around them stretches, much like the skin of a balloon being inflated."
+        },
+        {
+          "text": "こねた直後の生地と、発酵が進んだ生地を比べると、材料を追加していないのに、大きさが変わっています。小麦粉そのものが増えたのではなく、生地の内部にある気泡が大きくなって、全体の体積が増えたのです。",
+          "en": "Compare freshly kneaded dough with dough that has had time to rise. It grows even though no more ingredients have been added. There is no extra flour; the bubbles inside have expanded, increasing the dough's volume."
+        },
+        {
+          "text": "生地を焼き始めると、中にある気体は熱で膨張します。パンがさらに膨らむのは、この働きも関係しています。ただし、いつまでも酵母が気体を作っているわけではありません。温度が上がると、酵母の活動は止まります。",
+          "en": "As baking begins, the gas inside the dough expands with the heat, helping the bread rise further. But the yeast does not keep producing gas forever. As the temperature climbs, its activity stops."
+        },
+        {
+          "text": "同じころ、生地に含まれるでんぷんやたんぱく質にも変化が起こり、柔らかかった生地の形が固まっていきます。気泡を囲んでいた壁も形を保つようになります。パンを焼き上げたあとも穴が残っているのは、このためです。",
+          "en": "Around the same time, starches and proteins in the dough undergo changes that set its shape. The walls around the gas bubbles become firm enough to hold their form. That's why the holes remain after baking."
+        },
+        {
+          "text": "パンによっては、小さな穴が均等に並ぶものもあれば、大きな穴があちらこちらに開いているものもあります。生地の性質や発酵の進み方、成形の仕方などが違うと、焼き上がったパンの断面にも違いが出てきます。",
+          "en": "Some breads have small, evenly spaced holes, while others have large openings here and there. Differences in the dough, fermentation and shaping all leave their mark on the finished loaf."
+        },
+        {
+          "text": "焼き上がったパンの穴は、何もない隙間のように見えますが、そこには生地の中で酵母が気体を作り、グルテンが伸び、熱でその形が固まるまでの、いくつもの変化の跡が残っているんですね。",
+          "en": "A hole in a loaf may look like an empty space, but it preserves the traces of several changes: yeast making gas, gluten stretching, and heat setting the resulting shape."
+        }
+      ]
+    },
+    {
+      "id": "trivia.food.02",
+      "genre": "food",
+      "title": "卵の白身はなぜ白くなる",
+      "names": [],
+      "facts": [
+        "鶏卵の白身は主に水とたんぱく質でできている。",
+        "加熱によってたんぱく質の立体構造が変化する現象を変性という。",
+        "変性したたんぱく質が集まって網目を作り、水を抱えたゲルになる。",
+        "加熱した白身が白く見えるのは、たんぱく質の集まりが光を散乱させるためである。",
+        "加熱で凝固した卵白は冷ましても通常は元の液状に戻らず、加熱の程度で食感が変わる。"
+      ],
+      "parts": [
+        {
+          "text": "目玉焼きの白身は、卵を割ったばかりのころは透き通っているのに、火が通るにつれて、どんどん白くなっていきますよね。調味料を入れなくても色が変わるのは、白身の中でどんなことが起きているからでしょうか。",
+          "en": "When an egg is cracked into a pan, its white is nearly transparent. As it cooks, it turns white, even without any seasoning. What exactly is happening inside it?"
+        },
+        {
+          "text": "鶏の卵の白身は、その大部分が水です。残りの成分のうち、多くを占めるのがたんぱく質です。生の白身では、いろいろな種類のたんぱく質が水の中に存在しています。目に見えない小さな粒のようなものを思い浮かべてください。",
+          "en": "Most of a chicken egg white is water, and much of the rest is protein. In a raw egg white, several kinds of proteins are dispersed in that water. Imagine particles so small you can't see them individually."
+        },
+        {
+          "text": "たんぱく質は、長い鎖のような分子が折り畳まれ、それぞれに特有の形を取っています。加熱すると、その形が保たれにくくなり、折り畳まれていた部分がほどけたりします。このような構造の変化を、変性と呼びます。",
+          "en": "Proteins are long chains of molecules folded into particular shapes. When heated, those shapes become harder to maintain, and some folded sections unravel. This kind of structural change is called denaturation."
+        },
+        {
+          "text": "形が変わったたんぱく質は、別のたんぱく質と結び付きやすくなることがあります。いくつもの分子が集まり、さらに集まり同士がつながります。やがて白身の中には、細かな網を張り巡らせたような構造ができていきます。",
+          "en": "Once their shapes change, proteins may be more likely to bond with others. Molecules gather into groups, and those groups connect in turn. Eventually, a fine network extends throughout the egg white."
+        },
+        {
+          "text": "この網目の間には、水が抱え込まれています。液体だった白身が柔らかな固まりになるのは、このためです。水分がすっかりなくなったわけではありません。ゆで卵の白身に弾力があるのも、水を含んだ網目の働きです。",
+          "en": "Water is held within this network, which is why a liquid egg white becomes a soft solid. The water hasn't all disappeared. The springy texture of a boiled egg white comes from that water-filled network."
+        },
+        {
+          "text": "では、白い色はどこから来るのでしょう。加熱してできたたんぱく質の集まりに光が当たると、光はさまざまな方向へ散らばります。生の白身とは光の通り方が変わり、向こう側が見えにくく、白く見えるようになります。",
+          "en": "So where does the white color come from? When light meets the protein clusters formed by heating, it scatters in many directions. Light no longer passes through as it did before, making the egg white opaque and white."
+        },
+        {
+          "text": "火から下ろした目玉焼きは、冷めても元の透き通った液体には戻りません。温度が下がっただけでは、一度できたたんぱく質の網目はほどけないからです。氷が溶けたり水が凍ったりするような変化とは、仕組みが違います。",
+          "en": "A fried egg doesn't become transparent and runny again when it cools. Simply lowering the temperature doesn't undo the protein network. It's a different kind of change from water freezing or ice melting."
+        },
+        {
+          "text": "同じ白身でも、加熱の進み方によって、柔らかい固まりにも、しっかりとした歯ごたえのある固まりにもなります。どちらも、水の中でたんぱく質の形が変わり、互いにつながっていくという基本の仕組みは共通しています。",
+          "en": "Depending on how far cooking has progressed, the same egg white can become a soft mass or something much firmer. Both textures arise from the same basic process of proteins changing shape and linking together in water."
+        },
+        {
+          "text": "朝食の目玉焼きや、お弁当のゆで卵など、普段から見慣れた料理の白い部分には、火を通すだけで食材の見た目と手触りを変えてしまう、たんぱく質の小さな構造の変化が現れているのです。",
+          "en": "The familiar whites of breakfast eggs and boiled eggs in lunchboxes reveal tiny structural changes in proteins, changes that transform both the appearance and texture of food simply through heat."
+        }
+      ]
+    },
+    {
+      "id": "trivia.food.03",
+      "genre": "food",
+      "title": "切ったリンゴが茶色くなるわけ",
+      "names": [],
+      "facts": [
+        "リンゴにはポリフェノールとポリフェノール酸化酵素があり、無傷の細胞では主に別の場所に存在する。",
+        "切断や打撲で細胞が壊れると、酵素とポリフェノールが酸素の存在下で反応し褐色の物質が生じる。",
+        "この現象は酵素的褐変と呼ばれ、酸素との接触を減らすと遅くなる。",
+        "レモン果汁の酸性とアスコルビン酸は褐変を遅らせる働きがある。",
+        "褐変の速さは品種による酵素やポリフェノールの違い、温度などの条件で変わる。"
+      ],
+      "parts": [
+        {
+          "text": "お皿に並べたリンゴを少し置いておくと、切りたてのころの淡い色が、いつの間にか茶色に変わっていることがありますが、皮の内側では白っぽかったリンゴが、空気に触れると色を変えるのには理由があります。",
+          "en": "Leave some sliced apples on a plate for a while and their pale surfaces may turn brown. There is a reason why flesh that was pale beneath the skin changes color once exposed to the air."
+        },
+        {
+          "text": "リンゴの果肉は、とても小さな細胞がたくさん集まってできています。その中には、ポリフェノールと呼ばれる成分と、それに働きかける酵素があります。傷のない細胞では、それらは主に別々の場所に収められています。",
+          "en": "Apple flesh consists of many tiny cells. They contain compounds called polyphenols and an enzyme that acts on them. In undamaged cells, these are mostly kept in separate compartments."
+        },
+        {
+          "text": "包丁でリンゴを切ると、切り口にある細胞が壊れます。すると、別々の場所にあった成分が出会うようになります。さらに、切り口は空気に触れていますから、空気の中の酸素もそこに加わり、色を変える反応が進みます。",
+          "en": "Cutting an apple breaks open cells along the cut surface. Compounds that were previously separate can now meet. Oxygen from the air reaches the exposed flesh and joins in the reaction that changes its color."
+        },
+        {
+          "text": "ここで働く酵素は、ポリフェノール酸化酵素といいます。酸素があるところでポリフェノールを変化させます。そこでできた物質がさらに反応を重ねて、茶色っぽい色を持つ物質が生まれます。この現象を酵素的褐変と呼びます。",
+          "en": "The enzyme is called polyphenol oxidase. In the presence of oxygen, it transforms polyphenols. The resulting compounds react further, forming brown-colored substances in a process known as enzymatic browning."
+        },
+        {
+          "text": "皮をむかなくても、リンゴを押したりぶつけたりした場所が茶色くなることがあります。そこでも細胞が傷ついているため、似た反応が起こります。包丁で切ったかどうかよりも、細胞の中の仕切りが壊れたことが重要なのです。",
+          "en": "An apple can turn brown where it has been pressed or bruised, even without peeling it. Damage to the cells causes a similar reaction. What matters is not the knife itself, but the breakdown of the barriers within the cells."
+        },
+        {
+          "text": "切ったリンゴにレモンの果汁をかけると、色が変わるのを遅らせることができます。レモンのように酸性の強い環境では、この酵素の働きが弱まります。また、果汁に含まれるアスコルビン酸にも、褐変を遅らせる働きがあります。",
+          "en": "Lemon juice can slow the browning of sliced apples. The enzyme is less active in a sufficiently acidic environment, and ascorbic acid in the juice also helps delay the color change."
+        },
+        {
+          "text": "酸素が切り口に届きにくいようにしても、反応は遅くなります。酸素が関わる反応ですから、酸素との接触が少なくなれば、同じようには進みません。切ったリンゴを水に浸したとき、褐変が遅くなるのもその一例です。",
+          "en": "Reducing the oxygen that reaches the cut surface also slows the reaction. Because oxygen is involved, the process cannot proceed in quite the same way when less is available. Immersing apple slices in water is one example."
+        },
+        {
+          "text": "リンゴなら、どれも同じ速さで茶色になるというわけではありません。品種によって酵素の働きやポリフェノールの量などに違いがありますし、温度や空気に触れる条件によっても、色の変わり方は異なってきます。",
+          "en": "Not all apples turn brown at the same rate. Varieties differ in enzyme activity and polyphenol content, and conditions such as temperature and exposure to air also affect how the color develops."
+        },
+        {
+          "text": "切ったリンゴの色の変化は、果肉の中にあった成分と空気中の酸素が、細胞の傷をきっかけに出会った結果で、台所でも目にすることのできる、小さな化学反応の積み重ねなんですね。",
+          "en": "The changing color of sliced apples is the result of compounds in the flesh meeting oxygen in the air when cells are damaged. It's a series of tiny chemical reactions we can observe right in the kitchen."
+        }
+      ]
+    },
+    {
+      "id": "trivia.food.04",
+      "genre": "food",
+      "title": "ポップコーンがはじける仕組み",
+      "names": [],
+      "facts": [
+        "ポップコーン用のトウモロコシの粒には硬い外皮、でんぷん、水分がある。",
+        "加熱すると粒内部の水蒸気の圧力が高まり、でんぷんは水分と熱で軟らかくなる。",
+        "圧力で外皮が破れると急激な膨張が起こり、でんぷんが泡状に広がって冷え固まる。",
+        "はじけた粒の白い部分は主にでんぷんで、外皮の破片も残る。",
+        "水分が少なすぎたり外皮に傷があったりする粒は、十分な圧力が生じずはじけないことがある。"
+      ],
+      "parts": [
+        {
+          "text": "ポップコーンを作るとき、鍋の中からポン、ポンと音が聞こえてきますが、あの小さくて硬いトウモロコシの粒は、どうしてあんなに大きく、しかも白くて軽い形になるのでしょうか。",
+          "en": "When popcorn is cooking, you hear a series of pops from inside the pan. How does such a small, hard kernel turn into something so large, white and light?"
+        },
+        {
+          "text": "ポップコーンに使うのは、トウモロコシの中でも、加熱するとはじける性質を持つものです。粒の外側には硬い皮があります。その内側には、でんぷんがたくさん詰まっています。そして、わずかな水分も含まれています。",
+          "en": "Popcorn comes from a kind of corn whose kernels can burst open when heated. Each kernel has a tough outer hull, an interior packed with starch, and a small amount of moisture."
+        },
+        {
+          "text": "乾いて見える粒の中にも、水が含まれているところが、このお話の大事な点です。粒を温めると、中の水の一部が水蒸気になります。硬い皮に包まれているため、水蒸気はすぐには外へ出られず、粒の内部の圧力が高まっていきます。",
+          "en": "The important point is that even a kernel that looks dry contains water. As it heats, some of that water becomes vapor. Trapped by the tough hull, the vapor cannot immediately escape, and pressure builds inside."
+        },
+        {
+          "text": "水分と熱は、粒の中のでんぷんにも働きかけます。もともと硬かったでんぷんの部分が柔らかくなっていきます。外から見ると小さな粒の姿はほとんど変わらなくても、その内側では圧力とでんぷんの状態が変わっているのです。",
+          "en": "Moisture and heat also affect the starch inside the kernel, softening what was once hard. The outside may look almost unchanged, even while the pressure and the condition of the starch are changing within."
+        },
+        {
+          "text": "やがて内部の圧力に硬い皮が耐えられなくなり、破れます。すると、閉じ込められていた水蒸気が急に膨張し、柔らかくなったでんぷんを押し広げます。この急激な変化が、ポップコーンがはじける瞬間に起こっています。",
+          "en": "Eventually, the tough hull can no longer withstand the pressure and ruptures. The trapped vapor expands suddenly, pushing the softened starch outward. This rapid transformation is what happens at the moment a kernel pops."
+        },
+        {
+          "text": "押し広げられたでんぷんは、細かな泡をたくさん含んだ構造になります。そして、急速に冷えてその形を保つようになります。白い部分がかさばって見えるのは、中にたくさんの空間があるからです。材料そのものが増えたわけではありません。",
+          "en": "The expanded starch forms a structure filled with tiny bubbles. It cools rapidly and holds its new shape. The white portion is bulky because of all the spaces inside, not because any extra material has been added."
+        },
+        {
+          "text": "できあがったポップコーンに、薄い茶色のかけらが付いていることがあります。これは、はじける前の粒を包んでいた皮の一部です。粒の外側にあった皮が破れ、内側にあったでんぷんの部分が白く大きく広がった姿なのです。",
+          "en": "You may notice thin brown flakes on popped popcorn. They are pieces of the hull that surrounded the original kernel. Its outer covering has split, and the starch that was inside has expanded into the large white portion."
+        },
+        {
+          "text": "鍋の底に、はじけなかった粒が残ることもあります。粒に含まれる水分が少なすぎたり、皮に傷があって水蒸気が逃げたりすると、十分な圧力を作れないことがあります。硬い皮と適度な水分の両方が、はじけるために必要なのです。",
+          "en": "Sometimes unpopped kernels remain at the bottom of the pan. Too little moisture or damage to the hull that lets vapor escape can prevent enough pressure from building. A tough hull and the right amount of moisture both matter."
+        },
+        {
+          "text": "ひと粒のポップコーンには、水を含んだでんぷんと、それを包む皮という、小さな仕掛けがそろっています。台所で聞こえる短い音は、その仕掛けが熱を受けて、一気に形を変えたときの音なんです。",
+          "en": "A single popcorn kernel contains a tiny mechanism: moist starch enclosed by a hull. That brief sound in the kitchen marks the moment heat makes this mechanism transform the kernel's shape."
+        }
+      ]
+    },
+    {
+      "id": "trivia.food.05",
+      "genre": "food",
+      "title": "チョコレートのつやと結晶",
+      "names": [],
+      "facts": [
+        "チョコレートにはカカオ由来の油脂であるカカオバターが含まれる。",
+        "カカオバターは温度によって溶けたり固まったりし、分子の並び方が異なる複数の結晶形を取る。",
+        "一般的な板チョコレートでは五型の結晶が望ましく、つや、歯切れ、口溶けに関係する。",
+        "テンパリングは加熱と冷却などで望ましい結晶の形成を促す温度調整である。",
+        "温度変化や保存中の油脂の移動・結晶の変化によって白っぽいファットブルームが生じることがある。"
+      ],
+      "parts": [
+        {
+          "text": "板チョコレートを手で割ると、パキッと小さな音がして、口に入れるとゆっくり溶けていきますが、その割れ方や口溶けには、目では見分けられないほど細かな油脂の結晶が関係しています。",
+          "en": "A bar of chocolate makes a small snap when broken, then gradually melts in the mouth. Both its snap and the way it melts have something to do with fat crystals too tiny to distinguish with the naked eye."
+        },
+        {
+          "text": "チョコレートの原料になるカカオには、カカオバターと呼ばれる油脂が含まれています。バターという名前が付いていますが、牛乳から作るバターとは別のものです。この油脂が、板チョコレートの硬さを支える成分の一つです。",
+          "en": "Cacao contains a fat called cocoa butter. Despite its name, it is different from butter made from milk. This fat is one of the components that give a chocolate bar its firmness."
+        },
+        {
+          "text": "カカオバターは温度が上がると溶け、温度が下がると固まる性質を持ちます。固まるときには、油脂の分子が規則正しく並び、結晶を作ります。ただし、いつも全く同じ並び方になるというわけではないところが面白い点です。",
+          "en": "Cocoa butter melts as its temperature rises and solidifies as it cools. When it sets, fat molecules arrange themselves in ordered patterns called crystals. What's interesting is that they do not always arrange themselves in exactly the same way."
+        },
+        {
+          "text": "同じカカオバターでも、どのような条件で固まったかによって、異なる形の結晶ができます。並び方が違うと、固まった状態の性質や、再び溶け始める温度も違ってきます。材料が同じでも、仕上がりが変わるのです。",
+          "en": "The same cocoa butter can form different crystal structures depending on the conditions under which it sets. Different arrangements affect the properties of the solid fat and the temperature at which it melts again. The ingredients may be the same, but the result can differ."
+        },
+        {
+          "text": "板チョコレートを作る際に、特によく使われるのが、五型と呼ばれる結晶です。この結晶を中心に固まったチョコレートは、表面につやが出やすく、割ったときの歯切れもよくなります。口の中で溶けるときの感触にも関わっています。",
+          "en": "Chocolate makers generally aim for a crystal structure called Form Five. Chocolate set mainly with these crystals tends to be glossy and to break cleanly. The crystals also influence the sensation as it melts in the mouth."
+        },
+        {
+          "text": "そこで、チョコレートを作るときには、テンパリングという温度の調整が行われます。いったん溶かしたものを冷やして結晶を作り、再び少し温めるなどして、望ましい種類の結晶が育ちやすい状態に整えていく作業です。",
+          "en": "Chocolate making therefore includes a process called tempering. Melted chocolate is cooled to form crystals, then gently warmed again, among other steps, to create conditions that favor the desired crystal structure."
+        },
+        {
+          "text": "チョコレートは固まったあとも、内部の油脂の状態が全く変わらないわけではありません。保存している間の温度変化などによって、油脂が移動したり、結晶の並び方が変化したりすることがあります。",
+          "en": "Even after chocolate has set, the fat inside does not necessarily remain unchanged. Temperature fluctuations during storage and other conditions can cause fat to migrate or its crystals to change their arrangement."
+        },
+        {
+          "text": "表面が白っぽく見えるチョコレートの中には、こうした油脂の変化が原因になっているものがあります。これはファットブルームという現象です。チョコレートの表面の様子にも、内部の油脂の状態が関係しているのです。",
+          "en": "Sometimes a whitish coating on chocolate is caused by such changes in its fat. This phenomenon is called fat bloom. The appearance of the surface, too, is connected to the state of the fat inside."
+        },
+        {
+          "text": "つやのある表面も、パキッという音も、口に入れたときの溶け方も、カカオバターの小さな結晶と結び付いていますから、チョコレートの食感には、原料だけではなく、その原料をどう固めたかも関わっているんですね。",
+          "en": "The glossy surface, the snap and the melting sensation are all linked to tiny cocoa butter crystals. Chocolate's texture depends not only on its ingredients, but also on how those ingredients were allowed to set."
+        }
+      ]
+    }
+  ]
+}
