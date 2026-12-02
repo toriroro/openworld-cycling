@@ -183,7 +183,8 @@ describe("ラジオの台詞の並べ方（声の草案 3 章・13.1・14 章）
       const end = STATIONS.news.gap + song("news", next).dur - NEWS_TAIL_S;
       const last = r.cues.at(-1)!;
       expect(last.at + last.dur).toBeLessThanOrEqual(end + 1e-6);
-      expect(end - (last.at + last.dur)).toBeLessThan(20);
+      // 記事は 110〜140 字・約 17〜20 秒（2026-12-02 に長くした）。つなぎと間を足した記事 1 本ぶん（約 25 秒）以上の空きを残さない
+      expect(end - (last.at + last.dur)).toBeLessThan(25);
       for (const c of r.cues) if (c.key) expect(dur(c.key.split("/")[1])).toBeGreaterThan(0);
       for (const c of r.cues) if (/news\.news\./.test(c.key)) read.push(c.key);
     }

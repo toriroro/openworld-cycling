@@ -1608,8 +1608,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "図書館で、雪あかり工作会が開かれました。参加した子どもたちは、紙の袋に穴を開け、電池式の明かりを入れた飾りを作ったということです。",
-      "en": "The library held a Snow Lantern Workshop. Children made decorations by piercing paper bags and placing battery-powered lights inside.",
+      "text": "図書館で、雪あかり工作会が開かれました。参加した子どもたちは、紙の袋に星や魚の形の穴を開け、中に電池式の明かりを入れました。完成した飾りは、館内の窓辺に並べられるということです。わたしも日が暮れてから、明かりの模様を見てみたいものです。",
+      "en": "The library held a snow lantern workshop where children cut star and fish shapes into paper bags and placed battery-powered lights inside. The finished lanterns will be displayed by the library windows. I'd quite like to see the patterns they make after dark.",
       "names": [
         "雪あかり工作会"
       ],
@@ -1624,8 +1624,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "港の待合所に、ぬれた手袋を置くための棚が設けられました。棚にはすき間があり、暖房の近くで風が通るよう工夫されています。",
-      "en": "A shelf for wet gloves has been installed in the harbor waiting room. Gaps in the shelf allow air to circulate near the heater.",
+      "text": "港の待合所に、ぬれた手袋を置くための棚が設けられました。棚板にはすき間があり、暖房の近くで風が通るよう工夫されています。手袋を左右そろえて置けるよう、仕切りも設けられました。船を待つ間に手袋まで乾かせるとは、ありがたい工夫ですね。",
+      "en": "A new rack for wet gloves has been installed in the harbor waiting room. Its slatted shelves allow warm air to circulate, and small dividers help keep each pair together. Being able to dry your gloves while waiting for the boat is a thoughtful little improvement.",
       "names": [],
       "fit": {
         "season": [
@@ -1638,8 +1638,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "小学校で、雪を使った温度の観察が行われました。児童は雪を入れた容器を校内の異なる場所に置き、溶け方の違いを記録しました。",
-      "en": "Pupils conducted an experiment with snow. They placed containers of snow in different parts of the school and recorded how quickly it melted.",
+      "text": "小学校の理科の授業で、雪を使った温度の観察が行われました。児童は同じ量の雪を入れた容器を窓辺や廊下などに置き、溶け方の違いを記録しました。結果は場所ごとに表にまとめたそうです。雪を使って、校内の暖かさの地図も作れそうですね。",
+      "en": "Elementary school pupils used snow to study temperature in science class. They placed equal amounts of snow in containers by windows and in corridors, recording how quickly each sample melted. The results were then organized into a table. They could almost use snow to make a temperature map of the school.",
       "names": [],
       "fit": {
         "season": [
@@ -1652,8 +1652,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "商店街の霜羽工房で、木製のそりの修理が行われています。持ち込まれたそりの滑走面を磨き、傷んだ部分を交換しているということです。",
-      "en": "The Frost Feather Workshop on the shopping street is repairing wooden sleds. Workers polish the runners and replace damaged parts.",
+      "text": "商店街の霜羽工房では、木製のそりの修理が行われています。職人は持ち込まれたそりの滑走面を磨き、傷んだ板を交換しています。親から子へと受け継がれたそりも持ち込まれているそうです。手入れを続ければ、親子で同じそりを使えるというのはいいものですね。",
+      "en": "Wooden sled repairs are underway at Shimohane Workshop on the shopping street. Craftspeople are polishing runners and replacing worn boards. Some of the sleds have been passed down from parents to children. With a little care, a sled can serve two generations. That's rather nice.",
       "names": [
         "霜羽工房"
       ],
@@ -1668,8 +1668,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "駅前の休憩所に、雪を払うための小さなブラシが備えられました。腰をかがめずに靴の雪を落とせるよう、台の上に取り付けられています。",
-      "en": "A small boot brush has been installed at the station rest area, raised on a stand so visitors can clear snow without bending down.",
+      "text": "駅前の休憩所に、靴についた雪を払うための小さなブラシが備えられました。腰をかがめずに使えるよう台に固定され、靴の横や底の雪も落とせるということです。床の掃除を担当する職員の提案で設置されたそうです。靴の雪は、部屋に入る前に落とせると助かりますね。",
+      "en": "Small brushes for removing snow from shoes have been installed at the station rest area. Mounted on a stand, they allow visitors to clear snow from the sides and soles of their shoes without bending down. The idea came from the cleaning staff. It's certainly useful to have somewhere to brush off the snow before going inside.",
       "names": [],
       "fit": {
         "season": [
@@ -1682,8 +1682,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "畑のそばで、雪に残る野鳥の足跡を観察する会が開かれました。参加者は足跡の形を紙に写し、鳥の歩き方を比べたということです。",
-      "en": "A bird-track observation group met near the fields. Participants copied footprints in the snow onto paper and compared the birds' walking patterns.",
+      "text": "畑のそばで、雪に残る野鳥の足跡を観察する会が開かれました。参加者は足跡の形や間隔を紙に写し、跳ねる鳥と歩く鳥の違いを比べたということです。足跡が途中で途切れる場所も記録されました。そこから先は空の道ですから、地図にするのは難しそうですね。",
+      "en": "A bird-tracking group met near the fields to examine footprints in the snow. Participants sketched the shapes and spacing of the tracks, comparing birds that hop with those that walk. They also noted where the tracks suddenly disappeared. Mapping the next part of those journeys might be a little difficult.",
       "names": [],
       "fit": {
         "season": [
@@ -1696,8 +1696,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "岬の遊歩道に、冬の海鳥を紹介する案内板が取り付けられました。鳥の姿のほか、羽を休める場所についても説明が添えられています。",
-      "en": "A sign introducing winter seabirds has been installed along the cape trail, with illustrations and notes on where the birds rest.",
+      "text": "岬の遊歩道に、冬の海鳥を紹介する案内板が取り付けられました。鳥の姿を描いた絵のほか、羽を休める岩場や、海に浮かんで過ごすときの特徴も紹介されています。遠くにいる鳥を見分ける手がかりになりそうです。わたしなら、双眼鏡も持って出かけたいところです。",
+      "en": "A new information board about winter seabirds has been installed along the cape's walking trail. It features illustrations of the birds, their rocky resting places, and their behavior on the water. It should help visitors identify birds from a distance. I'd be inclined to bring a pair of binoculars along, too.",
       "names": [],
       "fit": {
         "season": [
@@ -1710,8 +1710,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "町の集会所で、余った毛糸を使ったひざ掛けづくりが進んでいます。住民が編んだ小さな四角い布をつなぎ合わせる取り組みです。",
-      "en": "Residents at the community hall are joining small knitted squares made from leftover yarn to create lap blankets.",
+      "text": "町の集会所で、余った毛糸を使ったひざ掛けづくりが進んでいます。住民が編んだ小さな四角い布を持ち寄り、色や大きさを見ながらつなぎ合わせる取り組みです。完成したひざ掛けは集会所の椅子に置く予定だそうです。どの色を隣に置くか、編むのとは別の楽しみがありそうですね。",
+      "en": "Residents are making lap blankets from leftover yarn at the community hall. Small knitted squares are brought together and arranged according to their size and color. The finished blankets will be placed on chairs around the hall. Choosing which colors go next to each other sounds like an enjoyable activity in its own right.",
       "names": [],
       "fit": {
         "season": [
@@ -1724,8 +1724,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "岬で見られる草花をまとめた小冊子、岬の草花帳が完成しました。散策を続けてきた住民が、花の咲く場所や葉の形を記録したものです。",
-      "en": "Cape Wildflower Notes, a booklet about plants found on the headland, is complete. Local walkers recorded where flowers grow and what their leaves look like.",
+      "text": "岬で見られる草花をまとめた小冊子、岬の草花帳が完成しました。散策を続けてきた住民が、花の咲く場所や葉の形を記録し、手描きの絵を添えたものです。花の咲いていない時期にも使えるよう工夫されています。次に岬を歩くときは、足元にも目を向けてみたいと思います。",
+      "en": "A new booklet titled the Cape Wildflower Guide has been completed. Local walkers recorded where flowers grow and what their leaves look like, adding hand-drawn illustrations. The guide is designed to be useful even when plants are not in bloom. Next time I walk around the cape, I think I'll pay a little more attention to what's growing beside the path.",
       "names": [
         "岬の草花帳"
       ],
@@ -1740,8 +1740,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "学校の畑で、野菜の苗に名札を立てる作業が行われました。子どもたちは苗の絵も添えて、葉が伸びる前から区別できるようにしました。",
-      "en": "Pupils labeled vegetable seedlings in the school garden, adding drawings so the plants can be identified even before their leaves grow.",
+      "text": "学校の畑では、野菜の苗に名札を立てる作業が行われました。子どもたちは野菜の名前と苗の絵を木の札に描き、葉が伸びる前から区別できるようにしました。成長した姿も後から記録するそうです。名札の小さな絵と見比べると、成長の変化がよく分かりそうですね。",
+      "en": "Children have been labeling vegetable seedlings in the school garden. They wrote the names of the vegetables on wooden markers and added drawings to help identify the plants before their leaves fully develop. They will also record how the plants look as they grow. Those little drawings should make it easy to see just how much has changed.",
       "names": [],
       "fit": {
         "season": [
@@ -1754,8 +1754,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "海沿いの広場で、風待ち凧の日が開かれました。参加者は自作のたこを持ち寄り、風向きに合わせて尾の長さを調整していました。",
-      "en": "The seaside square hosted Windwaiting Kite Day. Participants brought homemade kites and adjusted the length of their tails to suit the wind.",
+      "text": "海沿いの広場で、風待ち凧の日が開かれました。参加者は自作のたこを持ち寄り、風向きに合わせて尾の長さや結び目の位置を調整していました。風が弱まると、たこを地面に置いて互いの作り方を見比べたそうです。風が吹かない時間にも、話の種は尽きなかったようですね。",
+      "en": "Kite and Breeze Day was held at the seaside square. Participants brought homemade kites and adjusted their tails and string attachments to suit the wind. When the breeze faded, they set their kites down and compared construction techniques. It seems there was plenty to talk about, even when there wasn't enough wind to fly.",
       "names": [
         "風待ち凧の日"
       ],
@@ -1770,8 +1770,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "港近くの歩道で、夏に向けた日よけの取り付けが始まりました。布製の日よけは、海からの風が抜けるように間隔を空けて設置されます。",
-      "en": "Summer shade canopies are being installed along the harbor walkway. The fabric panels are spaced apart to let sea breezes pass through.",
+      "text": "港近くの歩道で、夏に向けた日よけの取り付けが始まりました。布製の日よけは、海からの風が抜けるよう間隔を空け、歩道沿いのベンチを中心に設置される予定です。布の張り具合も確かめながら作業が進められています。風と日陰を一緒に楽しめる場所になりそうです。",
+      "en": "Work has begun on installing sunshades along the walkway near the harbor ahead of summer. The fabric shades will be positioned mainly above benches, with gaps allowing the sea breeze to pass through. Workers are also checking the tension of the fabric. It looks like a pleasant spot to enjoy both the shade and the breeze.",
       "names": [],
       "fit": {
         "season": [
@@ -1784,8 +1784,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "畑の脇の用水路で、草を取り除く作業が行われました。水の流れを確かめながら、住民が岸辺に伸びた草を順に刈り取ったということです。",
-      "en": "Residents cleared vegetation from an irrigation channel beside the fields, checking the water flow as they trimmed grass along the banks.",
+      "text": "畑の脇を通る用水路で、草を取り除く作業が行われました。住民は水の流れを確かめながら、岸辺に伸びた草を順に刈り取りました。刈った草が水路に残らないよう、手分けして集めたということです。畑の手入れというと土を思い浮かべますが、水の通り道も大切ですね。",
+      "en": "Residents have been clearing vegetation from an irrigation channel beside the fields. They checked the water flow as they trimmed grass growing along the banks, then worked together to collect the cuttings. When we think of tending a field, we usually think of the soil, but keeping the water flowing is just as important.",
       "names": [],
       "fit": {
         "season": [
@@ -1798,8 +1798,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "商店街で、夏の夜に使う紙のちょうちんが作られています。店ごとに異なる模様を描き、通りに並べて飾る予定だということです。",
-      "en": "Paper lanterns are being made for summer evenings on the shopping street. Each shop will paint a different pattern before the lanterns are displayed together.",
+      "text": "商店街では、夏の夜に使う紙のちょうちんが作られています。店ごとに波や草花など異なる模様を描き、通りに並べて飾る予定だということです。明かりを入れたときの色合いも確かめながら制作が進んでいます。昼と夜で、同じ絵がどう変わるのか気になるところです。",
+      "en": "Shops along the shopping street are making paper lanterns for the summer evenings. Each shop is painting a different design, including waves and flowers, before the lanterns are displayed along the street. The makers are also checking how the colors look when illuminated. I'm curious to see how different the same paintings will look by day and by night.",
       "names": [],
       "fit": {
         "season": [
@@ -1812,8 +1812,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "秋の畑で、収穫を終えた茎を使ったかご編みの講習が開かれました。参加者は茎の太さをそろえ、小さなかごを編み上げました。",
-      "en": "An autumn basket-weaving workshop used stalks left after harvest. Participants sorted them by thickness and wove small baskets.",
+      "text": "秋の畑で、収穫を終えた茎を使ったかご編みの講習が開かれました。参加者は茎の太さをそろえ、折れないよう少しずつ曲げながら、小さなかごを編み上げました。種や木の実を入れるのにちょうどよい大きさだそうです。収穫の後にも、畑にはまだ出番があるものですね。",
+      "en": "An autumn basket-weaving workshop was held in the fields using stalks left over from the harvest. Participants sorted the stalks by thickness and gradually bent them into shape to make small baskets. The baskets are just the right size for storing seeds and nuts. It seems the fields still have something to offer after the harvest is finished.",
       "names": [],
       "fit": {
         "season": [
@@ -1826,8 +1826,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "島の図書館で、押し葉を使ったしおりの展示が始まりました。展示品には、葉を拾った季節や木の種類についての説明も添えられています。",
-      "en": "The island library is displaying bookmarks made with pressed leaves, accompanied by notes about the season they were collected and the tree species.",
+      "text": "島の図書館で、押し葉を使ったしおりの展示が始まりました。展示品には、葉を拾った季節や木の種類の説明が添えられ、葉脈が見えるよう透明な紙で挟んだものも並んでいます。しおりを手に取るたびに、葉を拾った日のことも思い出せそうですね。わたしも散歩の途中で一枚探してみたくなりました。",
+      "en": "An exhibition of pressed-leaf bookmarks has opened at the island library. Each piece includes information about the season in which the leaf was collected and the type of tree it came from. Some leaves are enclosed in transparent sheets to reveal their veins. A bookmark like that could bring back memories of the day you found it. I might look for a leaf myself on my next walk.",
       "names": [],
       "fit": {
         "season": [
@@ -1840,8 +1840,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "港の近くにある波縫い文庫で、本の交換棚が新しくなりました。棚には読み終えた本を持ち寄り、別の本と交換できる仕組みが設けられています。",
-      "en": "The Wave Stitch Reading Room near the harbor has renewed its book exchange shelf. Readers can bring a finished book and swap it for another.",
+      "text": "港の近くにある波縫い文庫で、本の交換棚が新しくなりました。読み終えた本を持ち寄り、棚にある別の本と交換できる仕組みです。本には、前の持ち主が感想を書いた小さな紙を添えることもできるそうです。知らない誰かの感想から、次に読む本が決まるのも面白いですね。",
+      "en": "The book exchange shelf at Naminui Library near the harbor has been renewed. Visitors can bring a book they've finished and exchange it for another. Previous owners can also leave a small note describing what they thought of the book. There's something interesting about choosing your next read based on the thoughts of a complete stranger.",
       "names": [
         "波縫い文庫"
       ]
@@ -1851,8 +1851,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "駅前の広場で、案内図を読みやすくする作業が行われました。坂道と平らな道を色で分け、歩いて移動する際の参考にできるということです。",
-      "en": "The station square's map has been updated to distinguish slopes from level streets by color, helping people plan routes on foot.",
+      "text": "駅前の広場で、案内図を読みやすくする作業が行われました。坂道と平らな道を色で分け、歩いて移動する際の参考にできるということです。広場から見える建物も、目印として書き加えられました。地図の上では短い道でも、坂があると歩いたときの印象は違うものですからね。",
+      "en": "The map in front of the station has been updated to make it easier to read. Sloping streets and level roads are now marked in different colors to help people plan their walks. Buildings visible from the square have also been added as landmarks. A short route on a map can feel quite different when there's a hill involved.",
       "names": []
     },
     {
@@ -1860,8 +1860,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "町の資料室で、昔の船の模型の展示が始まりました。船大工が残した図面をもとに、住民が木材を削って作った模型が並べられています。",
-      "en": "The town archive is displaying models of old boats, carved by residents using plans left by boatbuilders.",
+      "text": "町の資料室に、昔の船の模型が並び始めました。船大工が残した図面をもとに、住民が木材を削って作ったもので、船底の形や荷物を置く場所なども再現されています。図面の写しも一緒に展示されているそうです。小さな船を見ながら、昔の港の仕事ぶりを想像してみたいものです。",
+      "en": "Models of historic boats have gone on display at the town archive. Residents carved the models from wood using drawings left by former boatbuilders, recreating details such as the shapes of the hulls and the cargo areas. Copies of the original plans are also on display. I'd like to spend some time looking at these little boats and imagining how the harbor once operated.",
       "names": []
     },
     {
@@ -1869,8 +1869,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "商店街の共同休憩所に、島の地形を表した木の模型が置かれました。指で触れて坂の高さや海岸線の形を確かめることができます。",
-      "en": "A wooden model of the island's terrain has been placed in the shopping street's communal rest area. Visitors can feel the hills and coastline with their fingers.",
+      "text": "商店街の共同休憩所に、島の地形を表した木の模型が置かれました。指で触れて坂の高さや海岸線の形を確かめることができ、港や駅の位置には小さな目印がつけられています。島の道がどうつながっているかも分かるそうです。指先でなら、島で一番の坂もすぐに登れますね。",
+      "en": "A wooden model of the island's terrain has been placed in the shared rest area on the shopping street. Visitors can feel the elevation of the hills and the shape of the coastline, with small markers indicating the harbor and station. The model also shows how the island's roads connect. With just a fingertip, even the island's steepest hill is an easy climb.",
       "names": []
     },
     {
@@ -2815,8 +2815,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.1",
-      "text": "話題は変わりまして、図書館の工作会です。",
-      "en": "On another topic, the library craft workshop."
+      "text": "話題は変わりまして、図書館の雪あかり工作会です。",
+      "en": "On another topic, the snow lantern workshop at the library."
     },
     {
       "id": "news.bridge.town.2",
@@ -2833,8 +2833,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.3",
-      "text": "続きまして、小学校の雪の観察についてです。",
-      "en": "Moving on, the snow study at the elementary school."
+      "text": "続きまして、小学校の雪の観察実習についてです。",
+      "en": "Moving on, the elementary school's snow experiment."
     },
     {
       "id": "news.bridge.town.4",
@@ -2842,8 +2842,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.4",
-      "text": "続いて、木のそりの修理の話題です。",
-      "en": "Next, wooden sled repairs."
+      "text": "続いて、霜羽工房のそりの修理の話題です。",
+      "en": "Next, sled repairs at Shimohane Workshop."
     },
     {
       "id": "news.bridge.town.5",
@@ -2851,8 +2851,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.5",
-      "text": "話題は変わりまして、駅前の休憩所のブラシです。",
-      "en": "On another topic, the brushes at the station rest area."
+      "text": "話題は変わりまして、駅前休憩所の雪払いブラシです。",
+      "en": "On another topic, the snow brushes at the station rest area."
     },
     {
       "id": "news.bridge.town.6",
@@ -2860,8 +2860,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.6",
-      "text": "次は、野鳥の足跡の観察会の話題です。",
-      "en": "Next up, the bird track watching event."
+      "text": "次は、雪に残る野鳥の足跡観察の話題です。",
+      "en": "Next up, the study of bird tracks in the snow."
     },
     {
       "id": "news.bridge.town.7",
@@ -2869,8 +2869,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.7",
-      "text": "続きまして、岬の海鳥の案内板についてです。",
-      "en": "Moving on, the seabird signboard on the cape."
+      "text": "続きまして、岬の冬の海鳥案内板についてです。",
+      "en": "Moving on, the winter seabird information board at the cape."
     },
     {
       "id": "news.bridge.town.8",
@@ -2878,8 +2878,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.8",
-      "text": "続いて、毛糸のひざ掛けづくりの話題です。",
-      "en": "Next, knitting lap blankets."
+      "text": "続いて、集会所のひざ掛けづくりの話題です。",
+      "en": "Next, the community blanket-making project."
     },
     {
       "id": "news.bridge.town.9",
@@ -2887,8 +2887,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.9",
-      "text": "話題は変わりまして、岬の草花の小冊子です。",
-      "en": "On another topic, the cape wildflower booklet."
+      "text": "話題は変わりまして、岬の草花帳の完成です。",
+      "en": "On another topic, the completion of the Cape Wildflower Guide."
     },
     {
       "id": "news.bridge.town.10",
@@ -2896,8 +2896,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.10",
-      "text": "次は、学校の畑の苗の名札の話題です。",
-      "en": "Next up, name tags for seedlings in the school garden."
+      "text": "次は、学校の畑の野菜の名札の話題です。",
+      "en": "Next up, the vegetable labels in the school garden."
     },
     {
       "id": "news.bridge.town.11",
@@ -2905,8 +2905,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.11",
-      "text": "続きまして、海沿いの広場の凧の日についてです。",
-      "en": "Moving on, kite day at the seaside plaza."
+      "text": "続きまして、広場の風待ち凧の日についてです。",
+      "en": "Moving on, Kite and Breeze Day at the seaside square."
     },
     {
       "id": "news.bridge.town.12",
@@ -2915,7 +2915,7 @@
       "when": "town",
       "for": "news.news.town.12",
       "text": "続いて、港近くの歩道の日よけの話題です。",
-      "en": "Next, sunshades along the harbor walkway."
+      "en": "Next, the new sunshades along the harbor walkway."
     },
     {
       "id": "news.bridge.town.13",
@@ -2923,8 +2923,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.13",
-      "text": "話題は変わりまして、用水路の草刈りです。",
-      "en": "On another topic, weeding the irrigation ditch."
+      "text": "話題は変わりまして、畑の用水路の草刈り作業です。",
+      "en": "On another topic, the clearing of irrigation channels near the fields."
     },
     {
       "id": "news.bridge.town.14",
@@ -2932,8 +2932,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.14",
-      "text": "次は、商店街の紙のちょうちんの話題です。",
-      "en": "Next up, paper lanterns in the shopping street."
+      "text": "次は、商店街の紙ちょうちんの話題です。",
+      "en": "Next up, the shopping street's paper lanterns."
     },
     {
       "id": "news.bridge.town.15",
@@ -2941,8 +2941,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.15",
-      "text": "続きまして、収穫後の茎のかご編みについてです。",
-      "en": "Moving on, weaving baskets from harvested stalks."
+      "text": "続きまして、収穫後の茎を使ったかご編みについてです。",
+      "en": "Moving on, basket weaving with leftover crop stalks."
     },
     {
       "id": "news.bridge.town.16",
@@ -2950,8 +2950,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.16",
-      "text": "続いて、押し葉のしおりの展示の話題です。",
-      "en": "Next, the pressed-leaf bookmark exhibit."
+      "text": "続いて、図書館の押し葉のしおり展の話題です。",
+      "en": "Next, the pressed-leaf bookmark exhibition at the library."
     },
     {
       "id": "news.bridge.town.17",
@@ -2959,8 +2959,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.17",
-      "text": "話題は変わりまして、港の近くの本の交換棚です。",
-      "en": "On another topic, the book exchange shelf near the harbor."
+      "text": "話題は変わりまして、波縫い文庫の本の交換棚です。",
+      "en": "On another topic, the book exchange shelf at Naminui Library."
     },
     {
       "id": "news.bridge.town.18",
@@ -2968,8 +2968,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.18",
-      "text": "次は、駅前の案内図の話題です。",
-      "en": "Next up, the map board by the station."
+      "text": "次は、駅前広場の案内図の改良の話題です。",
+      "en": "Next up, improvements to the station square map."
     },
     {
       "id": "news.bridge.town.19",
@@ -2977,8 +2977,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.19",
-      "text": "続きまして、昔の船の模型の展示についてです。",
-      "en": "Moving on, the old ship model exhibit."
+      "text": "続きまして、資料室の昔の船の模型展についてです。",
+      "en": "Moving on, the exhibition of historic model boats."
     },
     {
       "id": "news.bridge.town.20",
@@ -2986,8 +2986,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.20",
-      "text": "続いて、島の地形の木の模型の話題です。",
-      "en": "Next, the wooden model of the island's terrain."
+      "text": "続いて、共同休憩所の島の地形模型の話題です。",
+      "en": "Next, the wooden terrain model at the shopping street rest area."
     },
     {
       "id": "news.bridge.town.21",

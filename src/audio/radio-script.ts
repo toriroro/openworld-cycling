@@ -475,8 +475,9 @@ function planNews(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
     }
     for (let k = 0; k < 6; k++) if (!putArticle(pick("news", "econ", `:${k}`))) break;
   }
-  // 残りの時間は島の話題（入らなくなるまで）
-  for (let k = 0; k < 12; k++) if (!putArticle(pick("news", "town", `:${k}`))) break;
+  // 残りの時間は島の話題（入らなくなるまで）。記事が長くなり（2026-12-02。声の草案 19 章）長さに差があるので、
+  // 入らない記事があってもすぐにはやめず、ほかの記事を 3 本まで試す（終わりの空きを短くする）
+  for (let k = 0, miss = 0; k < 15 && miss < 3; k++) if (!putArticle(pick("news", "town", `:${k}`))) miss++;
   put(pick("outro", corner));
   return { cues, used };
 }

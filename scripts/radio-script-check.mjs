@@ -58,7 +58,8 @@ const COUNTS = {
   },
 };
 /** text の字数の上限（局・kind ごと。無ければ 40） */
-const MAX_TEXT = { "news.news": 90, "chill.ident": 30 };
+// 記事は 110〜140 字（2026-12-02 に長くした。声の草案 19 章）。書き直しが終わるまでは、前の短い記事（50〜90 字）も混ざる
+const MAX_TEXT = { "news.news": 140, "chill.ident": 30 };
 /** ニュースの局で相方（ソラ）が読む kind */
 const NEWS_PARTNER = ["weather_now", "weather_change", "ride"];
 
@@ -104,7 +105,8 @@ const newsChars = [];
 function checkText(id, o, { maxText = 40, free = false } = {}) {
   for (const k of ["text", "en"]) if (typeof o[k] !== "string" || !o[k].trim()) E(id, `${k} が無い`);
   if (len(o.text) > maxText) E(id, `text が ${len(o.text)} 字（${maxText} 字まで）: ${o.text}`);
-  if (len(o.en) > maxText * 2.5) W(id, `en が ${len(o.en)} 字: ${o.en}`);
+  // 英語は字幕だけ。長い記事（110〜140 字）の英訳は 140×2.5 を少し超えるので、記事は 3 倍まで
+  if (len(o.en) > maxText * (maxText >= 140 ? 3 : 2.5)) W(id, `en が ${len(o.en)} 字: ${o.en}`);
   // 読み（kana）は無くてよい（AivisSpeech は漢字の文を読む）。ある時は仮名だけか見る
   if (o.kana && !KANA_OK.test(o.kana)) {
     const bad = [...new Set([...o.kana].filter((c) => !KANA_OK.test(c)))].join("");
@@ -190,7 +192,7 @@ for (const l of lines) {
   checkText(id, l, { maxText: MAX_TEXT[`${l.station}.${l.kind}`] ?? 40, free: isArticle || (l.station === "chill" && l.kind === "hour") });
   if (isArticle) {
     newsChars.push(len(l.text));
-    if (len(l.text) < 45) W(id, `記事が ${len(l.text)} 字（50〜90 字のはず。短い）`);
+    if (len(l.text) < 45) W(id, `記事が ${len(l.text)} 字（110〜140 字のはず。短い）`);
     if (!Array.isArray(l.names)) W(id, "記事に names が無い（作った固有名詞が無ければ空の配列）");
     else for (const n of l.names) names.set(n, [...(names.get(n) ?? []), id]);
   }
