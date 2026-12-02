@@ -70,8 +70,9 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
         },
         {
           face: "point",
-          text: L(`食べると体力が戻って、自転車店で修理ができるよ。リアキャリア（${yen(n.carrierCost)}）はメニューの「装備」から。`, `Eating restores energy, and the bike shop does repairs. The rear rack (${yen(n.carrierCost)}) is under Gear in the menu.`),
-          target: () => t.menu("装備"),
+          text: L(`食べると体力が戻るよ。自転車店では修理と、リアキャリア（${yen(n.carrierCost)}）が買えるよ。`, `Eating restores energy. The bike shop does repairs and sells the rear rack (${yen(n.carrierCost)}).`),
+          marks: [{ mark: "bike", label: L("自転車店", "Bike shop") }],
+          target: t.minimap,
         },
       ],
     },

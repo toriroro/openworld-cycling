@@ -3,6 +3,7 @@
 
 import { type DeliveryOrder, type DeliveryResult, ORDER_KIND_LABELS, ORDER_SOURCE_LABELS } from "../shared/delivery.ts";
 import { countUp } from "./count-up.ts";
+import { type GearBikeState, gearBikeSvg } from "./gear-bike.ts";
 import { L, lang, nm, tr, yen } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
@@ -51,8 +52,8 @@ export class DeliveryPanel {
   /** 受けている注文の i 件目をやめる・そちらへ向かう（リアキャリアで 2 件持てる。配達の草案 22.6 の 49） */
   onCancel: (i: number) => void = () => {};
   onFocus: (i: number) => void = () => {};
-  /** リアキャリアを買う */
-  onBuyGear: () => void = () => {};
+  /** 近くの自転車店へ向かう（リアキャリアは自転車店で買う。2026-12-03） */
+  onGoShop: () => void = () => {};
   /** 個人の中古の軽自動車を買う・乗る・降りる（配達の草案 36.8 の 74） */
   onBuyCar: () => void = () => {};
   onRideCar: (on: boolean) => void = () => {};
@@ -79,7 +80,8 @@ export class DeliveryPanel {
   private fill(title: string, rows: [string, string][]) {
     this.title.textContent = tr(title);
     this.title.classList.remove("late");
-    this.root.classList.remove("result");
+    this.root.classList.remove("result", "gear");
+    this.root.querySelector(".gear-bike")?.remove();
     this.rows.replaceChildren();
     for (const [k, v] of rows) {
       h("dt", "", k, this.rows);
@@ -123,25 +125,30 @@ export class DeliveryPanel {
     list.forEach((_, i) => this.button(list.length > 1 ? L(`${i + 1} 件目をやめる`, `Cancel #${i + 1}`) : "注文をやめる", () => this.onCancel(i)));
   }
 
-  /** 自転車の装備（22.6 の 49） */
   /**
+   * 自転車の装備（22.6 の 49。2026-12-03 に作り直した: 自転車の絵で部位ごとの具合を見せる）。
+   * リアキャリアは自転車店で買う（ここでは買わない）。shop は「近くの自転車店へ」を出すか。
    * car: 開業の前の個人の中古の軽自動車（経営している時は null。業者の車は経営の画面で乗る）。
    * has は持っているか、driving は乗っているか、note は乗り換えられない理由など
    */
-  showGear(gear: string, carry: number, money: number, price: number, has: boolean, care: [string, string][] = [], car: { has: boolean; driving: boolean; price: number; carry: number; note: string } | null = null) {
+  showGear(g: { gear: string; carry: number; money: number; bike: GearBikeState; shop: boolean; car: { has: boolean; driving: boolean; price: number; carry: number; note: string } | null }) {
+    const car = g.car;
     this.fill("装備", [
-      ["今の装備", gear],
-      ["同時に持てる注文", L(`${carry} 件`, `${carry}`)],
-      ["大きめの小包（家からの発送）", has ? "運べる" : "リアキャリアが要る（自転車店でも買える）"],
-      ...care,
-      ...(car ? ([["中古の軽自動車", car.has ? (car.driving ? "乗っている" : "持っている") : L(`${car.price.toLocaleString("ja-JP")} 円。同時に ${car.carry} 件、車の注文を受けられる。開業すると業者の車になる`, `${yen(car.price)}. Takes car orders, ${car.carry} at once. Becomes a company car when you start a company.`)]] as [string, string][]) : []),
+      ["今の装備", g.gear],
+      ["同時に持てる注文", L(`${g.carry} 件`, `${g.carry}`)],
+      ["大きめの小包", g.bike.carrier ? "運べる" : "運べない"],
+      ...(car ? ([["中古の軽自動車", car.has ? (car.driving ? "乗っている" : "持っている") : L(`${car.price.toLocaleString("ja-JP")} 円・同時に ${car.carry} 件・車の注文`, `${yen(car.price)}, ${car.carry} at once, car orders`)]] as [string, string][]) : []),
       ...(car?.note ? ([["", car.note]] as [string, string][]) : []),
-      ["所持金", L(`${money} 円`, yen(money))],
+      ["所持金", L(`${g.money} 円`, yen(g.money))],
     ]);
-    if (!has) this.button(L(`リアキャリアを買う ${price.toLocaleString("ja-JP")} 円`, `Buy rear rack ${yen(price)}`), () => this.onBuyGear(), true, money < price);
-    if (car && !car.has) this.button(L(`中古の軽自動車を買う ${car.price.toLocaleString("ja-JP")} 円`, `Buy used kei car ${yen(car.price)}`), () => this.onBuyCar(), has, money < car.price);
+    this.root.classList.add("gear");
+    const pic = h("div", "gear-bike");
+    pic.innerHTML = gearBikeSvg(g.bike);
+    this.rows.before(pic);
+    if (g.shop) this.button("近くの自転車店へ", () => this.onGoShop(), !g.bike.carrier);
+    if (car && !car.has) this.button(L(`中古の軽自動車を買う ${car.price.toLocaleString("ja-JP")} 円`, `Buy used kei car ${yen(car.price)}`), () => this.onBuyCar(), g.bike.carrier, g.money < car.price);
     if (car?.has) this.button(car.driving ? "自転車に戻る" : "軽自動車に乗る", () => this.onRideCar(!car.driving), true);
-    this.button("閉じる", () => this.onClose(), has && !car);
+    this.button("閉じる", () => this.onClose(), !this.buttons.querySelector(".delivery-primary"));
   }
 
   /** 配達を受けられる範囲の外にいる */

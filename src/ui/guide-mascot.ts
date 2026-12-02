@@ -16,6 +16,7 @@ const FACE_OF_STEP: Record<string, GuideFace> = {
   area: "point",
   branch: "explain",
   carrier: "point",
+  "carrier-shop": "happy",
   car: "point",
   open: "happy",
   join: "think",

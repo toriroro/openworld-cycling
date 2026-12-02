@@ -1875,12 +1875,10 @@ export class Game {
       this.gearNote = this.ridePersonal(on) ?? "";
       this.openGear();
     };
-    this.deliveryPanel.onBuyGear = () => {
-      if (this.gear === "carrier" || this.money < CARRIER_COST) return;
-      this.money -= CARRIER_COST;
-      this.gear = "carrier";
-      void this.save();
-      this.openGear();
+    // リアキャリアは自転車店で買う（2026-12-03 ユーザーの指定）。装備の札からはいちばん近い自転車店へ向かう
+    this.deliveryPanel.onGoShop = () => {
+      this.deliveryPanel.hide();
+      this.goBikeShop();
     };
     this.hud.addButton(
       "マイページ",
@@ -2894,9 +2892,25 @@ export class Game {
 
   /** 装備の画面（配達の草案 22.6 の 49） */
   openGear() {
-    const care: [string, string][] = CARE_PARTS.map((p) => [CARE_LABELS[p], L(`${Math.round(this.care[p] * 100)}%（自転車店で直す）`, `${Math.round(this.care[p] * 100)}% (fix at a bike shop)`)]);
     const car = this.market?.own() || !this.feat.company ? null : { has: this.ownCar, driving: this.ownDrive, price: USED_KEI.price, carry: USED_KEI.carry, note: this.gearNote };
-    this.deliveryPanel.showGear(GEAR_LABELS[this.gear], this.carry(), Math.round(this.money), CARRIER_COST, this.gear === "carrier", care, car);
+    const shop = this.mode === "delivery" && this.feat.shops && !this.driving && !this.shopOut && !!this.ride?.road;
+    this.deliveryPanel.showGear({ gear: GEAR_LABELS[this.gear], carry: this.carry(), money: Math.round(this.money), bike: { ...this.care, carrier: this.gear === "carrier" }, shop, car });
+  }
+
+  /** いちばん近い自転車店（1km 以内）へ向かう。着いて止まると札が出て、修理とリアキャリアを頼める */
+  private goBikeShop() {
+    const ride = this.ride;
+    if (!ride?.road || this.watching || this.restAction || this.shopOut || this.driving) return;
+    const p = ride.pose();
+    const d = (s: RestStop) => Math.hypot(s.roadX - p.x, s.roadZ - p.z);
+    const st = this.restsForMap()
+      .filter((s) => s.kind === "bike" && this.roads.net.roads.has(s.road))
+      .sort((a, b) => d(a) - d(b))[0];
+    if (!st) {
+      this.hud.flash(L("1km 以内に自転車店が無い", "No bike shop within 1 km"), "hit");
+      return;
+    }
+    this.goToRest(st);
   }
   private gearNote = "";
 
@@ -3781,12 +3795,13 @@ export class Game {
         seconds: 15,
       },
       {
-        id: "carrier",
-        when: () => !own && this.gear === "bag" && this.wallet >= CARRIER_COST && this.feat.shops,
-        text: "リアキャリアが買えます。メニューの「装備」で買うと、同時に 2 件持てます。",
-        target: () => this.menuTarget("装備"),
-        closeOnPress: false,
-        done: () => this.deliveryPanel.isOpen || this.gear !== "bag",
+        // リアキャリアは自転車店で買う（2026-12-03 ユーザーの指定）。小地図の緑の丸が自転車店
+        id: "carrier-shop",
+        when: () => !own && !this.driving && this.gear === "bag" && this.wallet >= CARRIER_COST && this.feat.shops,
+        text: L(`自転車店でリアキャリア（${CARRIER_COST.toLocaleString("ja-JP")} 円）が買えるようになったよ！ 小地図の緑の丸が自転車店だよ。`, `You can get a rear rack at the bike shop now (${yen(CARRIER_COST)})! Bike shops are the green circles on the minimap.`),
+        target: () => this.minimap.root,
+        done: () => this.gear !== "bag" || this.restCard.stop?.kind === "bike",
+        seconds: 15,
       },
       {
         id: "car",
@@ -4345,8 +4360,9 @@ export class Game {
       why: careBlock(s, this.care, this.money),
       onClick: () => this.buyCare(s),
     }));
+    // リアキャリアは自転車店で買う（2026-12-03 ユーザーの指定）。まだ無ければ品書きのいちばん上に出す
     if (st.kind === "bike")
-      entries.push({
+      entries[this.gear === "carrier" ? "push" : "unshift"]({
         name: "リアキャリア",
         price: `${CARRIER_COST.toLocaleString("ja-JP")} 円`,
         gain: L(`同時に持てる注文 ${carryLimit("carrier")} 件・大きめの小包`, `Carry ${carryLimit("carrier")} orders, larger parcels`),
