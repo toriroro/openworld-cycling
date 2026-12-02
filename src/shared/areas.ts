@@ -43,8 +43,8 @@ export function areaOf(p: AddressPoint): AreaId {
   return "odori";
 }
 
-/** 地区を開けられるようになる届けた件数【初期値】（1 件目で 1 つ目、3 件で 2 つ目…） */
-export const AREA_AT = [1, 3, 6, 10, 15] as const;
+/** 地区を開けられるようになる届けた件数【初期値】（6 件で 1 つ目、8 件で 2 つ目…）。1 つ目は開放の草案の配達圏の段（UNLOCK_AT.areas）と同じ。2026-12-02 に [1, 3, 6, 10, 15] から改めた */
+export const AREA_AT = [6, 8, 11, 15, 20] as const;
 /** 地区を開いた時の手当（円、地区ごとに 1 回）【初期値】 */
 export const AREA_BONUS = 1000;
 /** 寄ったことにする距離 (m): 喫茶店は止まる所から。名所は landmarks.ts の着いた判定を使う */
@@ -69,6 +69,21 @@ export function openableAreas(opened: ReadonlySet<AreaId>, delivered: number, ru
   const extra = [...opened].filter((a) => a !== rules.start).length;
   if (extra >= areasAllowed(delivered)) return [];
   return rules.areas.filter((a) => !opened.has(a.id));
+}
+
+/**
+ * 届けた件数で自動で開く地区（地区の開放の草案。2026-12-02 ユーザーの指定「配達をこなすと行けるようになる」）。
+ * 開けてよい数に足りない分を、決め事の並び（rules.areas）の順に、まだ開いていない地区から返す。寄る所に寄るのは手当をもらうためだけになった
+ */
+export function autoOpenAreas(opened: ReadonlySet<AreaId>, delivered: number, rules: AreaRules = SAPPORO_AREA_RULES): AreaDef[] {
+  const extra = [...opened].filter((a) => a !== rules.start).length;
+  const n = areasAllowed(delivered) - extra;
+  return n > 0 ? rules.areas.filter((a) => !opened.has(a.id)).slice(0, n) : [];
+}
+
+/** 次に開く地区（全部開いていれば null） */
+export function nextArea(opened: ReadonlySet<AreaId>, rules: AreaRules = SAPPORO_AREA_RULES): AreaDef | null {
+  return rules.areas.find((a) => !opened.has(a.id)) ?? null;
 }
 
 /** 次の地区を開けられるようになる件数（全部開いた・今開けられるなら null） */

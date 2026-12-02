@@ -1,0 +1,273 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.plant.06",
+      "genre": "plant",
+      "title": "冬の枝に眠る春の芽",
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "多くの落葉樹は冬になる前に翌春の芽を作り、芽の中には若い葉や花などがある。",
+        "芽の位置や内容には違いがあり、枝先や葉の付け根にできる芽、葉芽や花芽などがある。",
+        "多くの冬芽を覆う芽鱗は内部を守るが、芽鱗のない冬芽もある。",
+        "冬芽は休眠し、種類に応じた寒さやその後の暖かさなどの条件によって成長を再開する。",
+        "葉痕と冬芽の形、位置、並び方は葉のない季節の樹木の識別に役立つ。",
+        "芽鱗が落ちた跡が枝に残る種類では、枝の伸びた区間を知る手がかりになる。"
+      ],
+      "parts": [
+        {
+          "text": "雪の季節、公園の木を眺めていると、すっかり葉を落とした枝にも、小さなふくらみがついていることがありますが、あのふくらみの中に何が入っているのか、ご存じでしょうか。",
+          "en": "In the snowy season, you may notice little swellings on the bare branches of trees in a park. Do you know what is tucked inside them?"
+        },
+        {
+          "text": "これは冬芽と呼ばれるものです。多くの落葉樹では、冬が来るより前から、次の春に伸びる芽を作っています。外から見ると小さな粒のようですが、芽の中には、まだ開いていない若い葉や花などが収まっています。",
+          "en": "These are winter buds. Many deciduous trees form the buds for the following spring before winter arrives. They may look like tiny beads, but inside are young leaves, flowers, or other developing parts waiting to open."
+        },
+        {
+          "text": "芽ができる場所にも、いくつかの違いがあります。枝の先端にある芽もあれば、葉がついていた場所のすぐ上にある芽もあります。中に入っているものも、葉になるものと、花になるものでは違います。",
+          "en": "Buds appear in different places. Some are at the tip of a twig, while others sit just above where a leaf used to be. Their contents differ, too, depending on whether they will develop into leaves or flowers."
+        },
+        {
+          "text": "よく見る冬芽の表面には、薄い板のようなものが重なっています。芽鱗といって、芽を包んで守るための部分です。すべての冬芽がこのような覆いを持つわけではなく、芽鱗がない種類の木もあります。",
+          "en": "Many familiar winter buds are covered with little overlapping plates. These are bud scales, which protect the developing tissue inside. Not every winter bud has this sort of covering; some trees have buds without scales."
+        },
+        {
+          "text": "冬の間、芽は休眠という状態に入っています。木の種類にもよりますが、ある程度の寒さを経験したあと、暖かくなることなどが、芽が再び伸び始める条件になります。冬芽が枝にあるからといって、すぐに開くわけではありません。",
+          "en": "During winter, the buds are dormant. Depending on the species, a period of cold followed by warmer conditions can help trigger renewed growth. Just because a bud is already there does not mean it is ready to open."
+        },
+        {
+          "text": "葉がない時期の木を見分けるときにも、冬芽が役に立ちます。先がとがっているものや、丸みのあるもの。枝に向かい合ってつくものや、左右にずれてつくもの。芽の形だけでなく、並び方も木を知る手がかりです。",
+          "en": "Winter buds also help us identify trees when there are no leaves. Some are pointed, others rounded. Some grow in opposite pairs, while others alternate along the twig. Both their shape and their arrangement offer clues."
+        },
+        {
+          "text": "もうひとつ、芽の近くに注目したいところがあります。葉が落ちたところには、葉痕と呼ばれる跡が残ります。これも木によって形が異なるので、冬芽と葉痕を組み合わせると、葉のない枝からでも種類を絞り込めます。",
+          "en": "There is another detail worth noticing near the buds. A fallen leaf leaves behind a mark called a leaf scar. Its shape varies among trees, so looking at both the scars and the buds helps narrow down the identity of a bare twig."
+        },
+        {
+          "text": "また、芽が開くときに芽鱗が落ち、その跡が枝に残る木もあります。枝先から少し戻ったところに細い線が集まっていたら、以前の芽があった場所かもしれません。枝がどこからどこまで伸びたかを調べる目印になります。",
+          "en": "In some trees, the scales fall away as the bud opens and leave marks on the twig. A cluster of fine lines a little way back from the tip may mark the site of an earlier bud. These marks help reveal the length of a period of growth."
+        },
+        {
+          "text": "冬の木というと、葉が落ちたあとの姿に目が向きますが、枝先にはもう次の季節に開くものが用意されているのですね。春になって葉が広がる前にも、木の種類や成長の跡が、小さな枝の上に残されています。",
+          "en": "When we think of winter trees, we tend to picture what is left after the leaves fall, yet the tips of their branches already hold the beginnings of another season. Even before spring foliage unfolds, a little twig carries clues to the tree’s identity and growth."
+        }
+      ]
+    },
+    {
+      "id": "trivia.plant.07",
+      "genre": "plant",
+      "title": "ヒマワリが向く方角",
+      "fit": {
+        "season": [
+          "green"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "若いヒマワリの茎の先端やつぼみは日中に東から西へ向きを変え、夜に東へ戻る。",
+        "若いヒマワリの向きの変化は茎の東側と西側で伸びる速さが異なるために起きる。",
+        "日中は茎の東側が、夜は西側がより伸び、光の方向と体内時計が運動に関わる。",
+        "花が開く頃に成長と追日運動が弱まり、成熟した花は東向きになる傾向がある。",
+        "東向きの花は朝に暖まりやすく、朝の花粉を運ぶ昆虫の訪問が増えることが実験で示されている。"
+      ],
+      "parts": [
+        {
+          "text": "夏の花壇や畑に並ぶヒマワリは、太陽のほうを向く花として知られていますが、実は、花が開く前と開いたあととでは、太陽との付き合い方が少し違うのです。",
+          "en": "Sunflowers in summer gardens and fields are famous for following the sun. But their relationship with sunlight changes a little between the time before they bloom and the time afterward."
+        },
+        {
+          "text": "まだ成長している途中のヒマワリでは、茎の先端や、これから開くつぼみが、朝は東のほうを向いています。日が高くなるにつれて向きが変わり、夕方には西のほうへ。空を移動する太陽を追うような動きです。",
+          "en": "In a young, growing sunflower, the tip of the stem and the developing bud face east in the morning. As the sun climbs, they gradually turn, until they face west in the evening, as though following the sun across the sky."
+        },
+        {
+          "text": "面白いのは、日が沈んでからの動きです。太陽が見えなくなったあとも、茎の向きは少しずつ変わります。夜の間に西から東へと戻り、次の朝、太陽が昇ってくる方向を向くようになるのです。",
+          "en": "What is particularly interesting is what happens after sunset. Even when the sun is no longer visible, the stem keeps changing direction. Overnight it turns back from west to east, toward the place where the sun will rise again."
+        },
+        {
+          "text": "では、どのように向きを変えているのでしょう。実は、茎の片側が反対側より長く伸びることで、茎そのものが曲がっています。曲がるところで茎がくるくる回っているのではなく、成長する速さの違いを使っているのです。",
+          "en": "So how does it turn? One side of the stem grows longer than the other, making the stem itself bend. Rather than rotating at a joint, the sunflower changes direction by growing at different rates on its two sides."
+        },
+        {
+          "text": "日中は茎の東側が西側よりよく伸びるので、先端は西へと傾きます。夜になると、今度は西側がより伸びて、先端が東へ戻ります。この交代には光の方向と、植物の体内時計の両方が関わっていることが分かっています。",
+          "en": "During the day, the eastern side of the stem grows faster, bending the tip westward. At night, the western side grows more, bending it back east. Both the direction of the light and the plant’s internal clock are involved."
+        },
+        {
+          "text": "こうして毎日向きを変えていたヒマワリも、花が開く頃には、茎の伸びがゆっくりになります。それにつれて動きも小さくなり、成熟した花は東を向いたままになる傾向があります。大きく開いた花が一日中太陽を追うわけではないのですね。",
+          "en": "As the sunflower approaches flowering, the growth of its stem slows. Its daily movements become smaller, and mature flower heads tend to remain facing east. A sunflower in full bloom does not necessarily follow the sun throughout the day."
+        },
+        {
+          "text": "東を向いた花には、朝の光が当たりやすくなります。花の向きを変えて比べた実験では、東を向いた花のほうが朝に早く暖まることが確かめられました。朝に花粉を運ぶ昆虫も、東向きの花を多く訪れる場合があったそうです。",
+          "en": "An east-facing flower receives the morning sunlight readily. In experiments comparing flowers facing different directions, the east-facing ones warmed up earlier. In some of those experiments, they also received more visits from pollinating insects in the morning."
+        },
+        {
+          "text": "一枚の写真だけでは、花が太陽を追っている途中なのか、もう動かなくなったあとなのかは分かりません。同じヒマワリでも、まだつぼみの時期と、花がすっかり開いた時期とでは、見えている動きが違うからです。",
+          "en": "A single photograph does not tell us whether the plant is still tracking the sun or has stopped moving. Even on the same sunflower, what we see at the bud stage differs from what we see once the flower is fully open."
+        },
+        {
+          "text": "夏の道沿いでヒマワリを見かけたら、花の向きに加えて、つぼみなのか、開ききった花なのかという違いも、ちょっと面白い見どころになります。太陽を追うというおなじみの話には、花が育つ途中の時間も含まれていたのですね。",
+          "en": "If you pass sunflowers along a summer road, their stage of growth may be as interesting as the direction they face. That familiar story about following the sun is really a story about a particular time in the life of the flower."
+        }
+      ]
+    },
+    {
+      "id": "trivia.plant.08",
+      "genre": "plant",
+      "title": "オジギソウが葉を閉じるわけ",
+      "names": [],
+      "facts": [
+        "オジギソウの葉は多数の小葉からなる複葉で、触れると小葉が閉じ、葉柄が垂れることがある。",
+        "オジギソウは筋肉や神経細胞を持たず、刺激で生じた電気信号が葉の組織を伝わる。",
+        "小葉や葉柄の付け根にある葉枕は運動を担う部分である。",
+        "葉枕の細胞のイオン移動によって水が移動し、膨圧の差が生まれて葉が動く。",
+        "この運動は成長による曲がりとは異なり、膨圧が回復すると葉は再び開く。",
+        "触刺激による葉の運動が葉を食べる昆虫への防御に役立つことが実験で示されている。"
+      ],
+      "parts": [
+        {
+          "text": "植物の葉というと、風に揺れる姿を思い浮かべます。ところが、風が吹いていなくても、触れられただけで自分の葉を折りたたむ植物があるのです。おじぎをするような姿から名前がついた、オジギソウのお話です。",
+          "en": "When we think of plant leaves moving, we often picture them swaying in the wind. But one plant can fold its leaves in response to a touch, even without a breeze. It is the sensitive plant, whose Japanese name refers to its bowing motion."
+        },
+        {
+          "text": "オジギソウの葉は、一本の細い軸に、小さな葉がいくつも並んだ形をしています。この小さな葉を小葉と呼びます。触れたときには、開いていた小葉が互いに寄り合い、場合によっては葉全体が下を向きます。",
+          "en": "A sensitive plant has leaves made up of many little leaflets arranged along slender stalks. When touched, the open leaflets fold toward one another. Sometimes the whole leaf droops as well."
+        },
+        {
+          "text": "動物なら、こうした動きには筋肉が関わっています。でも、オジギソウには動物のような筋肉も神経細胞もありません。触れられた刺激によって生じた電気の信号が、葉の組織の中を伝わるところから、動きが始まります。",
+          "en": "An animal would use muscles for a movement like this. Yet the sensitive plant has neither muscles nor nerve cells. Its movement begins when a touch generates an electrical signal that travels through the leaf tissue."
+        },
+        {
+          "text": "小葉の付け根や、葉を支える柄の付け根には、葉枕という部分があります。ここは葉が動くときに働く場所です。葉そのものを端から引っ張るのではなく、この付け根の部分で曲がることで、葉の向きが変わります。",
+          "en": "At the bases of the leaflets and the leaf stalk are structures called pulvini. These are the parts that drive the movement. The plant does not pull on the leaves from their tips; it changes their angle by bending at the base."
+        },
+        {
+          "text": "葉枕の細胞では、内側の水が細胞の壁を押しています。この力を膨圧と呼びます。信号が届くと、細胞の内と外でイオンと呼ばれる粒子が移動し、それに伴って水も移動します。すると、水が抜けた細胞では膨圧が下がります。",
+          "en": "Inside the cells of a pulvinus, water presses against the cell walls. This force is called turgor pressure. When a signal arrives, ions move across cell membranes and water moves as well. The cells that lose water become less pressurized."
+        },
+        {
+          "text": "葉枕の中で、こうした細胞の張り具合に差ができると、葉の付け根が曲がります。成長する速さの違いで曲がる場合とは異なり、水の移動を利用するため、オジギソウの葉は目で追えるほど短い時間で閉じることができます。",
+          "en": "When cells on different sides of the pulvinus develop different pressures, the base of the leaf bends. Unlike bending caused by differences in growth, this movement uses shifts of water, allowing the sensitive plant to fold its leaves in a matter of moments."
+        },
+        {
+          "text": "閉じた葉は、そのままずっと閉じているわけではありません。葉枕の細胞が水を取り戻して張りが回復すると、小葉はまた開いていきます。葉を作り直さなくても、同じ葉を閉じたり開いたりできる仕組みなのです。",
+          "en": "The folded leaf does not stay closed forever. As cells in the pulvinus regain water and their pressure recovers, the leaflets open again. The same leaf can close and reopen without the plant having to grow a new one."
+        },
+        {
+          "text": "この動きには、葉を食べる昆虫から身を守る役割もあるようです。実験では、触れられたときに葉が動くことが、昆虫による葉の食害を減らすのに役立つと示されています。動くことで守るという、植物にもある仕組みですね。",
+          "en": "This movement also appears to help protect the plant from leaf-eating insects. Experiments have shown that movement in response to touch can help reduce damage from insects. Moving as a means of defense is not something limited to animals."
+        },
+        {
+          "text": "オジギソウが葉を閉じてから、またゆっくり広げるまでの間には、葉の付け根で水の出入りが起きています。普段はなかなか見えない植物の細胞の水の働きが、葉の動きという形で表に現れる例なのです。",
+          "en": "Between the folding of the sensitive plant’s leaves and their gradual reopening, water is moving in and out of cells at their bases. It is an example of the usually invisible work of water inside plant cells becoming visible as movement."
+        }
+      ]
+    },
+    {
+      "id": "trivia.plant.09",
+      "genre": "plant",
+      "title": "竹はどこから伸びるのか",
+      "names": [],
+      "facts": [
+        "モウソウチクはイネ科の植物で、地中の地下茎から新しいタケノコが生じる。",
+        "タケノコには地上に出る前から将来の稈の節や節間が形成され、太さや節数はおおむね決まっている。",
+        "地上に出たタケノコは多数の節間が伸びることにより急速に高くなる。",
+        "成長中のタケノコは皮で覆われ、モウソウチクの新しい稈は葉が十分に展開する前に大きく伸びる。",
+        "新しい稈の成長には地下茎などに蓄えられた資源やつながった既存の竹からの資源が使われる。",
+        "竹の稈は木の幹のように年輪を作って毎年太くなるのではなく、伸長後の直径は大きく増えない。"
+      ],
+      "parts": [
+        {
+          "text": "竹林に立つ細長い竹には、ところどころに輪のような節があります。地面から高く伸びるあの姿を、春先に顔を出す小さなタケノコと見比べると、竹の伸び方にはどんな仕組みがあるのか気になります。",
+          "en": "Tall bamboo stems have ring-like joints at intervals. Comparing those towering stems with the little bamboo shoots that emerge in spring raises an interesting question: how exactly does bamboo grow so tall?"
+        },
+        {
+          "text": "竹の仲間は、木のように高くなるものもありますが、植物の分類ではイネ科に入ります。身近な大きな竹のひとつ、モウソウチクは、地面の下に地下茎を伸ばし、そこから新しいタケノコを出します。",
+          "en": "Some bamboos grow as tall as trees, but botanically they belong to the grass family. Moso bamboo, a familiar large species, spreads underground stems called rhizomes, from which new bamboo shoots emerge."
+        },
+        {
+          "text": "地上から見える竹の長い茎は、稈と呼ばれます。モウソウチクのタケノコには、地上に出てくるより前から、将来の稈の節ができています。竹の茎の太さや節の数も、この時期にはおおよそ決まっています。",
+          "en": "The tall aboveground stem of a bamboo is called a culm. In moso bamboo, the future culm’s joints are already forming before the shoot emerges. Its approximate diameter and number of joints are also largely established by then."
+        },
+        {
+          "text": "節と節の間の部分を、節間といいます。地面から出てきたばかりのタケノコでは、この節間がまだ短くなっています。その後、たくさんの節間が伸びていくことで、タケノコ全体がぐんぐん高くなっていきます。",
+          "en": "The section between two joints is called an internode. In a newly emerged bamboo shoot, these sections are still short. As many internodes lengthen, the entire shoot rises rapidly above the ground."
+        },
+        {
+          "text": "先端だけに新しい部分が加わって高さが増すと考えると、少し違います。竹では茎のいくつもの場所で、成長が進んでいるのです。短かった節間があちこちで長くなるので、その伸びを合わせると、大きな高さの変化になります。",
+          "en": "It would be slightly misleading to imagine that all the new height is added at the very tip. Growth takes place at many points along the bamboo stem. As short internodes lengthen in multiple places, their combined growth produces a substantial increase in height."
+        },
+        {
+          "text": "伸びている途中のタケノコには、皮が重なるようについています。モウソウチクでは、まだ葉が十分に広がっていない段階から、茎が大きく伸びます。葉で日光を受ける準備が整うよりも先に、高さが増していく時期があるのです。",
+          "en": "Growing bamboo shoots are covered in overlapping sheaths. In moso bamboo, the new stem gains considerable height before its leaves have fully unfolded. Much of its upward growth happens before it has developed its own full canopy."
+        },
+        {
+          "text": "その成長を支えるものは、地面の下にもあります。地下茎などに蓄えられていた養分や、地下茎でつながる既存の竹から運ばれる資源が、新しいタケノコの成長に利用されます。一本の若い茎だけで成長しているわけではありません。",
+          "en": "Part of what supports this growth lies underground. The new shoot can draw on stored resources in the underground system and on resources supplied by older bamboo stems connected through rhizomes. It does not grow entirely on its own."
+        },
+        {
+          "text": "十分に伸びた竹は、そのあとも木の幹のように年輪を重ねて太くなり続けるわけではありません。高さが伸びる時期と、茎の太さが決まる時期が違うのです。竹の太さだけから、その茎が何年たったかを読むことはできません。",
+          "en": "Once bamboo has reached its height, it does not keep thickening year after year by adding annual rings like a tree trunk. The timing of height growth differs from the timing of diameter formation. Thickness alone cannot reveal the age of a bamboo stem."
+        },
+        {
+          "text": "竹を見上げるとき、輪のような節だけでなく、その間にある長い部分にも、竹が背を伸ばしてきた仕組みが表れています。地面の下で始まった成長の準備が、いくつもの節間の伸びを通して、あの細長い姿になったのですね。",
+          "en": "Looking up at bamboo, the long stretches between its ring-like joints are as revealing as the joints themselves. The preparations for growth began underground, and the lengthening of many internodes produced that familiar slender shape."
+        }
+      ]
+    },
+    {
+      "id": "trivia.plant.10",
+      "genre": "plant",
+      "title": "イチゴの粒の正体",
+      "names": [],
+      "facts": [
+        "一般的な栽培イチゴの表面の粒は種子そのものではなく痩果という小さな果実で、その中に通常一つの種子が入る。",
+        "イチゴの花の中央の花托には多くの雌しべが並び、それぞれに子房がある。",
+        "受粉と受精を経て子房が痩果に発達し、胚珠は種子になる。",
+        "赤い肉質の部分は主に花托が発達したもので、イチゴは多数の果実と花托がまとまった集合果であり偽果である。",
+        "発達する痩果からの植物ホルモンなどの働きが花托の成長に関わり、受精が偏ると形が不均一になることがある。",
+        "白い花びらは果実の成長の過程で落ち、緑色のがくが上部に残る。"
+      ],
+      "parts": [
+        {
+          "text": "イチゴの表面に並んでいる小さな粒を、種だと思っている方は多いかもしれません。確かに種に見えるあの粒ですが、植物の仕組みから見ると、赤い部分も小さな粒も、普段の呼び方とは少し違ったものなのです。",
+          "en": "Many people probably think of the little specks on a strawberry as seeds. They certainly look like seeds, but in botanical terms, both the red flesh and those little specks are something a little different from what we usually call them."
+        },
+        {
+          "text": "まずは、表面の粒のほうから見てみましょう。ひとつひとつの粒は、痩果と呼ばれる小さな果実です。粒そのものが種子なのではなく、果実の壁に包まれるようにして、その内側に通常ひとつの種子が入っています。",
+          "en": "Let us begin with the little specks. Each is a small fruit called an achene. The speck is not the seed itself. Normally, it contains a single seed enclosed within its fruit wall."
+        },
+        {
+          "text": "その粒ができる前の姿は、イチゴの白い花にあります。花の中央には、小さく盛り上がった花托という部分があり、その上にたくさんの雌しべが並んでいます。それぞれの雌しべには、果実になる子房があります。",
+          "en": "The earlier form of these specks can be found in the strawberry’s white flower. At the center is a small mound called the receptacle, covered with many pistils. Each pistil has an ovary that can develop into a fruit."
+        },
+        {
+          "text": "花粉が雌しべに届いて受粉し、そのあと受精が起こると、子房は小さな果実へと発達します。子房の中にあった胚珠は種子になります。つまり、ひとつの花からたくさんの小さな果実ができて、それらが表面に並ぶのです。",
+          "en": "Once pollen reaches a pistil and fertilization follows, the ovary develops into a small fruit. The ovule inside develops into a seed. A single flower therefore produces many tiny fruits, which end up arranged across the surface."
+        },
+        {
+          "text": "それでは、わたしたちが果肉と呼ぶ赤い部分は、どこからできるのでしょうか。これは、雌しべが並んでいた土台である花托が、大きく発達したものです。小さかった花の中央の盛り上がりが、イチゴの形の大部分を作ります。",
+          "en": "Then where does the red flesh come from? It develops mainly from the receptacle, the base on which all those pistils were arranged. The little mound at the center of the flower grows to form most of the strawberry’s familiar shape."
+        },
+        {
+          "text": "イチゴは、一輪の花にあったたくさんの果実が集まるので、集合果と呼ばれます。また、子房以外の部分が大きくなっているため、偽果とも呼ばれます。偽という字がつきますが、食べ物としての果物を否定する言葉ではありません。",
+          "en": "Because many fruits from one flower are gathered together, a strawberry is called an aggregate fruit. It is also an accessory fruit because tissue outside the ovaries makes up much of its bulk. These botanical terms do not mean that a strawberry is not a fruit in everyday language."
+        },
+        {
+          "text": "花托が大きくなるときには、発達する小さな果実から出る植物ホルモンなどが関わっています。受精する場所に偏りがあると、花托の伸び方にも場所によって違いができて、イチゴの形が不均一になることがあります。",
+          "en": "As the receptacle expands, it is influenced by plant hormones and other signals from the developing little fruits. If fertilization is uneven across the flower, parts of the receptacle may grow differently, sometimes producing an unevenly shaped strawberry."
+        },
+        {
+          "text": "白い花びらは、イチゴが育つ途中で落ちていきます。一方で、花の外側についていた緑色のがくは、赤く育ったイチゴの上にも残ります。表面の粒だけでなく、上についている緑の部分にも、花だった頃の形が残っているのです。",
+          "en": "The white petals fall away as the strawberry develops. Meanwhile, the green sepals from the outside of the flower remain at the top of the ripe strawberry. Not only the specks but also that leafy green top preserve traces of the original flower."
+        },
+        {
+          "text": "普段はひとつと数えているイチゴも、植物の作りから見ると、たくさんの小さな果実を乗せた花の土台です。あの赤い形と表面の粒には、一輪の花の中でどの部分が育っていったのかが、そのまま表れています。",
+          "en": "What we normally count as one strawberry is, botanically, a flower’s expanded base carrying many tiny fruits. Its red shape and little specks reveal how the different parts of a single flower developed."
+        }
+      ]
+    }
+  ]
+}

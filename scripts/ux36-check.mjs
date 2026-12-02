@@ -20,7 +20,7 @@ const snap = (name) => page.screenshot({ path: `${out}/${name}.png` });
 const result = { errors };
 const card = () => g(() => ({ rows: [...document.querySelectorAll(".rest-card .rest-rows dt")].map((e) => `${e.textContent} ${e.nextElementSibling.textContent}`), items: [...document.querySelectorAll(".rest-card .rest-item")].map((b) => `${b.innerText.replace(/\n/g, " ")}${b.disabled ? "（押せない）" : ""}`) }));
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 await page.waitForTimeout(1500);
 await g(() => {

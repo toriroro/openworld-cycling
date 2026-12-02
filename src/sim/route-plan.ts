@@ -3,7 +3,7 @@
 // 曲がるたびに重みを足して、まっすぐ進む回数の多い経路にする（配達の草案 26 章）。
 
 import type { JunctionArm, Road } from "../shared/world/types.ts";
-import type { RoadNetwork, RoadPosition } from "./road-network.ts";
+import { type RoadNetwork, type RoadPosition, sampleRoad } from "./road-network.ts";
 
 export interface PlanStep {
   /** この接続点で選ぶ腕 */
@@ -113,9 +113,20 @@ export function isTurn(net: RoadNetwork, inRoad: string, inS: number, inDir: num
 
 /** 行き先と接続点の位置の比べで許す誤差 (m) */
 const GOAL_EPS = 0.5;
+/** 通れない所を見る間隔 (m) */
+const GATE_STEP = 15;
 
 /** 今の位置から行き先までの経路。行けなければ null */
-export function planRoute(net: RoadNetwork, from: RoadPosition, goalX: number, goalZ: number, style: RouteStyle = "short", noCycleway = false): RoutePlan | null {
+export function planRoute(
+  net: RoadNetwork,
+  from: RoadPosition,
+  goalX: number,
+  goalZ: number,
+  style: RouteStyle = "short",
+  noCycleway = false,
+  /** 通れない所（地区の開放の草案）。区間の上を GATE_STEP m ごとに見て、通れない点のある区間を使わない */
+  gate: ((x: number, z: number) => boolean) | null = null,
+): RoutePlan | null {
   // 今いる道路が切れ端の上でなければ、行き先も切れ端の上に置かない
   // 車は自転車道の上に行き先を置かない（川沿いの自転車道の上の行き先へは経路が無く、行き先なしで町の外まで走り続けていた。配達の草案 36.13）
   const goal = nearestOnNetwork(net, goalX, goalZ, !net.roads.get(from.road)?.island, noCycleway);
@@ -127,6 +138,26 @@ export function planRoute(net: RoadNetwork, from: RoadPosition, goalX: number, g
   const cost = (road: string, s0: number, s1: number) => {
     const r = net.roads.get(road);
     return r ? segmentCost(r, s0, s1, style) : Math.abs(s1 - s0);
+  };
+  const shut = new Map<string, boolean>();
+  /** 道路 road の s0〜s1 に通れない点があるか */
+  const closed = (road: string, s0: number, s1: number) => {
+    if (!gate) return false;
+    const k = `${road}|${s0}|${s1}`;
+    let v = shut.get(k);
+    if (v === undefined) {
+      v = false;
+      const r = net.roads.get(road);
+      if (r) {
+        const n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / GATE_STEP));
+        for (let i = 0; i <= n && !v; i++) {
+          const p = sampleRoad(r, s0 + ((s1 - s0) * i) / n);
+          v = gate(p.x, p.z);
+        }
+      }
+      shut.set(k, v);
+    }
+    return v;
   };
   const prev = new Map<string, { from: string; junction: string; arm: JunctionArm } | null>();
   const heap: [number, string][] = [];
@@ -177,7 +208,7 @@ export function planRoute(net: RoadNetwork, from: RoadPosition, goalX: number, g
     // 0.5m の誤差を許す（行き止まりの端に行き先があると、端の接続点の s と行き先の s が丸めで 0.001m ずれ、どこからも着けなかった。藻岩山展望台）
     if (road === goal.road && (goal.s - s) * dir >= -GOAL_EPS) {
       const nj = nextOn(road, s, dir);
-      if (!nj || (nj.s - goal.s) * dir >= -GOAL_EPS) {
+      if ((!nj || (nj.s - goal.s) * dir >= -GOAL_EPS) && !closed(road, s, goal.s)) {
         const d = base + cost(road, s, goal.s);
         if (d < (dist.get("@goal") ?? Infinity)) {
           dist.set("@goal", d);
@@ -188,7 +219,7 @@ export function planRoute(net: RoadNetwork, from: RoadPosition, goalX: number, g
       }
     }
     const nj = nextOn(road, s, dir);
-    if (!nj) return;
+    if (!nj || closed(road, s, nj.s)) return;
     const d = base + turn + cost(road, s, nj.s);
     const v = `${nj.junction.id}|${road}|${dir}|${nj.s}`;
     if (d < (dist.get(v) ?? Infinity)) {

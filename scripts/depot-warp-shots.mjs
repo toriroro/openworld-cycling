@@ -27,7 +27,7 @@ const warpBtn = () => page.evaluate(() => {
 });
 
 // 1. はじめから。リアキャリアを付け、籠の色を空色にして後ろから撮る
-await page.goto(`${base}/?${q}&fresh=1`);
+await page.goto(`${base}/?${q}&fresh=1&unlock=all`);
 await ready(page);
 await safe();
 await page.evaluate(() => {

@@ -70,6 +70,10 @@ export interface RankingView {
   solos: Entity[];
   /** 速報（新しい順。経営と縄張り争いの草案 4.2） */
   news: { ago: string; text: string; mine: boolean }[];
+  /** 業態の段（開放の草案）。無ければ町の配達・島内の運輸・長距離のタブを隠す */
+  lines?: boolean;
+  /** 所属の段（開放の草案）。無ければ「入る」を出さない */
+  join?: boolean;
 }
 
 const yen = (n: number) => L(`${Math.round(n / 1000).toLocaleString("ja-JP")} 千円`, `¥${Math.round(n / 1000).toLocaleString("en-US")}k`);
@@ -157,6 +161,12 @@ export class RankingPanel {
     const v = this.view;
     if (!v) return;
     const mine = v.company ? v.entities.find((e) => e.id === v.company) : null;
+    // 業態のタブは業態の段から（開放の草案）
+    if (!v.lines && this.group !== "all" && this.group !== "news") this.group = "all";
+    for (const b of this.groups.children) {
+      const g = (b as HTMLElement).dataset.key;
+      (b as HTMLElement).classList.toggle("hidden", !v.lines && g !== "all" && g !== "news");
+    }
     this.title.textContent = L(`順位  ${v.weekday}`, `Ranking  ${tr(v.weekday)}`);
     this.note.textContent = [L(`${v.owns ? "経営" : "所属"} ${mine ? mine.name : "個人"}  昨日から持ち主が変わった丁目 ${v.changed}`, `${v.owns ? "Running" : "Member of"} ${mine ? tr(mine.name) : "Solo"}  Blocks that changed hands since yesterday ${v.changed}`), v.rival].filter(Boolean).join("\n");
     this.renderTabs();
@@ -251,7 +261,7 @@ export class RankingPanel {
       line(box, "商圏", L(`${ha(e.area)}（${e.chomes} 丁目）`, `${ha(e.area)} (${e.chomes} blocks)`));
       line(box, L("昨日から", "Since yesterday"), `${dArea >= 0 ? "+" : "−"}${ha(Math.abs(dArea))}`, dArea > 0 ? "good" : dArea < 0 ? "bad" : "plain");
     }
-    if (!solo && !v.owns) {
+    if (!solo && !v.owns && v.join !== false) {
       const join = h("button", "btn ranking-join", e.id === v.company ? L("やめる", "Leave") : "入る", box);
       join.type = "button";
       join.addEventListener("click", () => this.onJoin(e.id === v.company ? null : e.id));

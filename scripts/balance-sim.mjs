@@ -44,7 +44,7 @@ const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 
 const page = await (await browser.newContext({ viewport: { width: 1000, height: 700 } })).newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
 
 const runs = await page.evaluate(

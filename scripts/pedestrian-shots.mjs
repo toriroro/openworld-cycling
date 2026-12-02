@@ -12,7 +12,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=${process.env.TIME || 11}&weather=clear&x=${x}&z=${z}`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=${process.env.TIME || 11}&weather=clear&x=${x}&z=${z}`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road && window.__dev.view.pedestrians.real.ready, null, { timeout: 240000, polling: 250 });
 await page.evaluate(() => {
   const v = window.__dev.view;

@@ -26,7 +26,7 @@ const deliveryText = () => g(() => document.querySelector(".delivery-panel").inn
 const companyText = () => g(() => document.querySelector(".company").innerText);
 const state = () => g(() => ({ gear: window.__dev.game.gear, n: window.__dev.game.deliveries.length, orders: window.__dev.game.deliveries.map((d) => ({ no: d.order.no, phase: d.phase, target: d.target.name })), strip: document.querySelector(".delivery-strip")?.innerText ?? "" }));
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.market && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 
 // 1. 装備: 背負い鞄、所持金が足りないと買えない

@@ -18,7 +18,7 @@ const result = { errors: [], steps: [] };
 page.on("pageerror", (e) => result.errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && !/favicon|api|Failed to load resource/.test(m.text()) && result.errors.push(m.text()));
 if (process.env.ONLY !== "weather") {
-await page.goto(`${base}/?play=delivery&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.game?.ride?.road && window.__dev.game.market, null, { timeout: 240000 });
 // 最初の操作で音が始まる
 await page.mouse.click(437, 120);
@@ -142,7 +142,7 @@ result.weather = {};
 for (const w of ["clear", "rain", "snow"]) {
   const p2 = await (await browser.newContext({ viewport: { width: 874, height: 342 }, hasTouch: true })).newPage();
   p2.on("pageerror", (e) => result.errors.push(`${w}: ${e}`));
-  await p2.goto(`${base}/?play=delivery&fresh=1&notitle=1&time=11&weather=${w}&touch=1`);
+  await p2.goto(`${base}/?play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=${w}&touch=1`);
   await p2.waitForFunction(() => window.__dev?.game?.ride?.road, null, { timeout: 240000 });
   await p2.mouse.click(437, 120);
   await p2.waitForTimeout(6000);

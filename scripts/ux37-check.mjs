@@ -24,7 +24,7 @@ const road = () => g(() => {
   return [...document.querySelectorAll(".my-page .career-step")].map((c) => `${c.querySelector(".w-chip, .chip")?.textContent ?? ""} ${c.querySelector(".w-card-title").textContent}`);
 });
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
 await page.waitForTimeout(2500);
 // 前の日の稼ぎを入れておく（棒の見え方）

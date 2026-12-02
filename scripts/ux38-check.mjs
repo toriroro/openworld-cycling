@@ -31,7 +31,7 @@ const feedAreas = () =>
     return gm.feed.items.map((i) => `${of(i.order.pickup)}→${of(i.order.dropoff)}${i.order.car ? "(車)" : ""}`);
   });
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
 await g(() => {
   const gm = window.__dev.game;

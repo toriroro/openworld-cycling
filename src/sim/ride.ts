@@ -25,6 +25,10 @@ const EDGE_MARGIN = 0.5;
 const EDGE_LOOK = 120;
 /** 進路の候補を出し始める距離 (m) */
 export const CHOICE_DISTANCE = 150;
+/** 分岐の腕が通れない所へ入るかを、腕の口からこれだけ先で見る (m)【初期値】 */
+const GATE_ARM = 25;
+/** 通れない所の中にいた時、出てから gate を効かせ始めるまでの距離 (m)【初期値】 */
+const GATE_FREE = 40;
 /** 先読みする距離 (m) */
 const LOOKAHEAD = 140;
 
@@ -50,6 +54,8 @@ export interface Upcoming {
   defaultIndex: number;
   /** 選んだ候補（選んでいなければ null） */
   selected: number | null;
+  /** まだ通れない地区へ入る腕（候補から外した。地区の開放の草案） */
+  closed?: Choice[];
   /** 経路に沿って自動で選んだ */
   byPlan?: boolean;
 }
@@ -162,6 +168,15 @@ export class Ride {
   adventure: { readonly balance: number; spend(d: number): void } | null = null;
   /** 冒険の距離が無く、未走行の区間の手前で止まっている */
   blocked = false;
+  /**
+   * まだ通れない所（地区の開放の草案。2026-12-02 ユーザーの指定「まだ行けない方向へ舵を切れないように」）。
+   * 世界座標 (x, z) が通れない所なら true。今いる所が通れない所なら効かない（出られなくならないように）。他の人・NPC には効かない
+   */
+  gate: ((x: number, z: number) => boolean) | null = null;
+  /** 通れない所に当たった最後の所（分岐で腕を外した・道の先で止まった）。n は当たるたびに増える */
+  gateHit: { x: number; z: number; n: number } | null = null;
+  /** 通れない所の手前で止まっている */
+  gated = false;
 
   constructor(
     private net: RoadNetwork,
@@ -213,6 +228,24 @@ export class Ride {
     return 4 * BUMP_H * t * (1 - t);
   }
 
+  /** 今いる所で gate が効くか（今いる所が通れない所なら効かない） */
+  private gateOn(): boolean {
+    const g = this.gate;
+    const r = this.road;
+    if (!g || !r || this.odometer < this.gateFreeUntil) return false;
+    const p = sampleRoad(r, this.pos.s);
+    if (!g(p.x, p.z)) return true;
+    // 通れない所の中にいる: 出るまで（出てから GATE_FREE m 走るまで）効かせない
+    this.gateFreeUntil = this.odometer + GATE_FREE;
+    return false;
+  }
+  /** この走った距離 (m) までは gate を効かせない（通れない所の中にいた・両の向きとも塞がっていた） */
+  private gateFreeUntil = -1;
+
+  private hitGate(x: number, z: number) {
+    this.gateHit = { x, z, n: (this.gateHit?.n ?? 0) + 1 };
+  }
+
   /** 候補を選ぶ（候補の番号） */
   choose(index: number) {
     if (this.upcoming && index >= 0 && index < this.upcoming.choices.length) {
@@ -259,7 +292,8 @@ export class Ride {
   private replan() {
     this.replanT = 30;
     const goal = this.goal;
-    const plan = (dir: 1 | -1) => (goal ? planRoute(this.net, { ...this.pos, dir }, goal.x, goal.z, this.routeStyle, !!this.car) : null);
+    const gate = this.gateOn() ? this.gate : null;
+    const plan = (dir: 1 | -1) => (goal ? planRoute(this.net, { ...this.pos, dir }, goal.x, goal.z, this.routeStyle, !!this.car, gate) : null);
     // U ターンを待っている間は、回った後の向きで引く
     const dir = this.uTurnPending ? ((-this.pos.dir) as 1 | -1) : this.pos.dir;
     this.plan = plan(dir);
@@ -373,7 +407,8 @@ export class Ride {
       this.curveLimit = this.curveSpeedLimit();
     }
     // 冒険の距離が足りない時は、未走行の区間の手前で止まれるように減速する（冒険の草案 2.1）
-    const edge = this.adventureEdge();
+    const gEdge = this.gateEdge();
+    const edge = Math.min(this.adventureEdge(), gEdge);
     const limit = edge < Infinity ? Math.min(this.curveLimit, Math.sqrt(2 * ADVENTURE_DECEL * Math.max(0, edge - EDGE_MARGIN))) : this.curveLimit;
     this.autoBrake = this.speed > limit ? Math.min(1, (this.speed - limit) * 0.6 + 0.15) : 0;
     // U ターンを頼まれていたら UTURN_SPEED まで減速する。それより遅くても接続点を曲がっている途中なら、
@@ -404,7 +439,15 @@ export class Ride {
       dist = Math.max(0, edge - EDGE_MARGIN);
       this.speed = 0;
     }
-    this.blocked = edge < Infinity && edge - EDGE_MARGIN < 0.05;
+    const stuck = edge < Infinity && edge - EDGE_MARGIN < 0.05;
+    this.gated = stuck && gEdge - EDGE_MARGIN < 0.05;
+    this.blocked = stuck && !this.gated;
+    // 通れない所の手前で止まったら折り返す（行き止まりと同じ）
+    if (this.gated && this.speed < 0.5 && !this.uTurnPending) {
+      this.uTurn();
+      // 回った先もすぐ塞がっている（通れない所に挟まれた短い区間）なら、出られるまで効かせない
+      if (this.gateEdge() < RIDDEN_BIN) this.gateFreeUntil = this.odometer + GATE_FREE;
+    }
     this.advance(dist);
     if (this.uTurnPending && !this.turn && this.speed <= UTURN_SPEED && this.road) this.startUTurnArc();
     this.time += dt;
@@ -440,6 +483,34 @@ export class Ride {
     }
     this.updateUpcoming();
     this.applyPlan();
+  }
+
+  /**
+   * 通れない所までの道のり (m)。今の道路の先を次の接続点まで（最大 EDGE_LOOK m）10m ごとに見る。
+   * 接続点の先は、分岐の候補から通れない腕を外して止める（choicesAt）。gate が効かない・曲がっている途中は Infinity
+   */
+  gateEdge(): number {
+    if (this.turn || !this.gateOn()) return Infinity;
+    const road = this.road!;
+    const g = this.gate!;
+    const dir = this.pos.dir;
+    const nj = this.nextJunction(road);
+    const stop = nj ? Math.abs(nj.s - this.pos.s) : Infinity;
+    // 次の接続点の上（接続点そのものが通れない所の中なら、その手前で止める）まで見る
+    for (let d = RIDDEN_BIN; d <= EDGE_LOOK + RIDDEN_BIN; d += RIDDEN_BIN) {
+      const last = d >= stop;
+      const dd = last ? stop : d;
+      if (dd > EDGE_LOOK) break;
+      const s = this.pos.s + dir * dd;
+      if (s < 0 || s > road.length) break;
+      const p = sampleRoad(road, s);
+      if (g(p.x, p.z)) {
+        if (dd <= 40) this.hitGate(p.x, p.z);
+        return Math.max(0, dd - RIDDEN_BIN);
+      }
+      if (last) break;
+    }
+    return Infinity;
   }
 
   /**
@@ -621,12 +692,14 @@ export class Ride {
     return null;
   }
 
-  private choicesAt(j: Junction, s: number): { choices: Choice[]; defaultIndex: number } {
+  private choicesAt(j: Junction, s: number): { choices: Choice[]; defaultIndex: number; closed: Choice[] } {
     const road = this.road!;
     const here = sampleRoad(road, s);
     const hx = here.dx * this.pos.dir;
     const hz = here.dz * this.pos.dir;
     const choices: Choice[] = [];
+    const closed: Choice[] = [];
+    const gate = this.gateOn() ? this.gate : null;
     for (const a of j.arms) {
       const r = this.net.roads.get(a.road);
       if (!r) continue;
@@ -643,7 +716,16 @@ export class Ride {
       az /= l;
       const angle = Math.atan2(hx * az - hz * ax, hx * ax + hz * az);
       const dest = this.net.destinationOf(a);
-      choices.push({ arm: a, angle, destination: dest.name, distance: dest.distance, straightOn: a.road === road.id && a.dir === this.pos.dir });
+      const c = { arm: a, angle, destination: dest.name, distance: dest.distance, straightOn: a.road === road.id && a.dir === this.pos.dir };
+      // まだ通れない地区へ入る腕は候補にしない（腕の口から GATE_ARM m 先で見る）
+      if (gate) {
+        const q = sampleRoad(r, Math.max(0, Math.min(r.length, a.s + a.dir * GATE_ARM)));
+        if (gate(q.x, q.z)) {
+          closed.push(c);
+          continue;
+        }
+      }
+      choices.push(c);
     }
     choices.sort((p, q) => p.angle - q.angle);
     let def = -1;
@@ -656,7 +738,7 @@ export class Ride {
         def = i;
       }
     });
-    return { choices, defaultIndex: def };
+    return { choices, defaultIndex: def, closed };
   }
 
   private passJunction(j: Junction, s: number, turning = false) {
@@ -702,7 +784,13 @@ export class Ride {
     }
     if (!this.upcoming || this.upcoming.junction.id !== next.junction.id) {
       const c = this.choicesAt(next.junction, next.s);
-      this.upcoming = { junction: next.junction, distance: d, s: next.s, choices: c.choices, defaultIndex: c.defaultIndex, selected: null };
+      this.upcoming = { junction: next.junction, distance: d, s: next.s, choices: c.choices, defaultIndex: c.defaultIndex, selected: null, closed: c.closed };
+      const shut = c.closed[0];
+      const sr = shut && this.net.roads.get(shut.arm.road);
+      if (sr) {
+        const q = sampleRoad(sr, Math.max(0, Math.min(sr.length, shut.arm.s + shut.arm.dir * GATE_ARM)));
+        this.hitGate(q.x, q.z);
+      }
     }
     this.upcoming.distance = d;
   }

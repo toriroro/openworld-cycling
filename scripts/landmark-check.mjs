@@ -21,7 +21,7 @@ const ready = () => page.waitForFunction(() => window.__dev?.state().ready && wi
 const pedal = (on) => page.evaluate((v) => window.dispatchEvent(new KeyboardEvent(v ? "keydown" : "keyup", { code: "Space" })), on);
 const result = { id, errors };
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await ready();
 const [sx, sz] = STARTS[id] ?? [100, -60];
 await page.evaluate(({ x, z }) => window.__dev.teleport(x, z), { x: sx, z: sz });

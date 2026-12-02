@@ -31,8 +31,8 @@ describe("島の地区", () => {
     const opened = new Set(areasFromJSON(undefined, 0, ISLAND_AREA_RULES));
     expect([...opened]).toEqual(["center"]);
     expect(openableAreas(opened, 0, ISLAND_AREA_RULES)).toEqual([]);
-    expect(openableAreas(opened, 1, ISLAND_AREA_RULES).map((a) => a.id)).toEqual(["arcade", "port", "hill", "forest", "cape"]);
-    expect(nextAreaAt(opened, 0, ISLAND_AREA_RULES)).toBe(1);
+    expect(openableAreas(opened, 6, ISLAND_AREA_RULES).map((a) => a.id)).toEqual(["arcade", "port", "hill", "forest", "cape"]);
+    expect(nextAreaAt(opened, 0, ISLAND_AREA_RULES)).toBe(6);
     expect(areasFromJSON(["port", "odori", "x"], 3, ISLAND_AREA_RULES)).toEqual(["center", "port"]);
   });
 });

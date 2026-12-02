@@ -37,6 +37,6 @@ await p.evaluate(() => {
 });
 await p.waitForTimeout(2500);
 await p.screenshot({ path: `${out}/4-result.png` });
-const boxes = await p.evaluate(() => Object.fromEntries([".branch", ".road-name", ".uturn", ".minimap-wrap", ".phone", ".phone-list", ".touch-btn.brake", ".delivery-panel"].map((s) => { const e = document.querySelector(s)?.getBoundingClientRect(); return [s, e ? [e.left, e.top, e.right, e.bottom].map(Math.round) : null]; })));
+const boxes = await p.evaluate(() => Object.fromEntries([".branch", ".road-name", ".uturn", ".minimap-wrap", ".phone", ".phone-list", ".touch-btn.brake", ".touch-left", ".touch-right", ".pace-bar", ".delivery-panel"].map((s) => { const e = document.querySelector(s)?.getBoundingClientRect(); return [s, e ? [e.left, e.top, e.right, e.bottom].map(Math.round) : null]; })));
 console.log(boxes);
 await b.close();

@@ -19,7 +19,7 @@ for (const [name, vp] of [
   const r = (result[name] = {});
   const page = await (await browser.newContext({ viewport: vp, deviceScaleFactor: 2, hasTouch: true })).newPage();
   page.on("pageerror", (e) => result.errors.push(`${name}: ${e}`));
-  await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+  await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   if (name === "landscape") await page.addStyleTag({ content: SAFE });
   await page.keyboard.press("KeyM");

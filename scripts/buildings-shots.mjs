@@ -10,7 +10,7 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
-await page.goto(`${base}/?fresh=1`);
+await page.goto(`${base}/?fresh=1&unlock=all`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 180000, polling: 250 });
 await page.evaluate(() => {
   const d = window.__dev;

@@ -20,7 +20,7 @@ for (const [name, vp, safe] of [
   await page.routeWebSocket(/.*/, () => {});
   page.on("pageerror", (e) => result.errors.push(`${name}: ${e}`));
   page.on("console", (m) => m.type() === "error" && !/favicon|api|Failed to load resource/.test(m.text()) && result.errors.push(`${name}: ${m.text()}`));
-  await page.goto(`${base}/?fresh=1&notitle=1&time=11&weather=clear&touch=1&lang=${lang}`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1&lang=${lang}`);
   if (safe) await page.addStyleTag({ content: `:root{--safe-l:${safe}px !important;--safe-r:${safe}px !important;--safe-b:8px !important}` });
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
   await page.evaluate(() => window.__dev.game.coach?.setOff(true));

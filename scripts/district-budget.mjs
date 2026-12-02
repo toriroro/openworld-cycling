@@ -8,7 +8,7 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const result = {};
 for (const [quality, w, h] of [["standard", 1440, 900], ["light", 844, 390]]) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
-  await page.goto(`${base}/?fresh=1&notitle=1&quality=${quality}`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&quality=${quality}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 180000, polling: 250 });
   await page.evaluate(() => {
     const d = window.__dev;

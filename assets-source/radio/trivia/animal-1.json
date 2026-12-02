@@ -1,0 +1,266 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.animal.01",
+      "genre": "animal",
+      "title": "雪の上を歩くウサギ",
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "カンジキウサギの名は、体重を広い面に分散させる雪上歩行用のかんじきに似た後ろ足に由来する。",
+        "カンジキウサギの後ろ足は大きく、足の裏には毛が密に生えている。",
+        "大きな後ろ足は体重を広い面に分散させ、雪の上で沈みにくくする。",
+        "カンジキウサギの多くは夏に茶色、冬に白に近い毛色になる。",
+        "季節ごとの毛色の変化は周囲の風景に紛れるのに役立つ。",
+        "毛色は毛の生え替わりによって変わり、途中では茶色と白が混じる。日照時間の変化が生え替わりのきっかけになる。"
+      ],
+      "parts": [
+        {
+          "text": "新しく積もった雪の上を歩くと、足が深く沈んでしまうことがありますね。そんな雪の上を移動するための、大きな後ろ足を持つウサギがいるんです。名前はカンジキウサギといいます。",
+          "en": "Have you ever stepped onto freshly fallen snow and found your foot sinking deep into it? There is a hare with enormous hind feet that help it travel over snow like this. It is called the snowshoe hare."
+        },
+        {
+          "text": "かんじきというのは、雪の上を歩くときに足につける道具のことです。普通の靴よりも広い面で雪を踏むことで、体の重さを分散させます。このウサギの名前にもなっているのは、後ろ足がその道具によく似ているからです。",
+          "en": "A snowshoe is something you attach to your feet to walk over snow. It spreads your weight across a larger area than an ordinary shoe. This hare gets its name from hind feet that work in much the same way."
+        },
+        {
+          "text": "カンジキウサギの後ろ足は、体の大きさに比べてとても立派です。足の裏には毛がたくさん生えていて、広い足で雪を踏むことができます。足の小さな動物と同じ重さなら、広い足の方が雪にかかる力が分散します。",
+          "en": "A snowshoe hare has remarkably large hind feet for its body size. They are densely covered with fur underneath and provide a broad surface to step on the snow. At the same weight, wider feet distribute the pressure over more snow than smaller ones."
+        },
+        {
+          "text": "雪に足がまったく沈まないというわけではありません。それでも、同じ体重を狭い場所で支えるより、広い場所で支える方が沈みにくくなります。特別な道具を身につけなくても、後ろ足そのものがかんじきの役目を果たすんですね。",
+          "en": "That does not mean its feet never sink into snow. But spreading the same weight over a wider surface makes sinking less likely. Without putting on any special equipment, the hare already has a pair of snowshoes of its own."
+        },
+        {
+          "text": "さて、このウサギには足とは別に、季節に合わせたもうひとつの特徴があります。多くのカンジキウサギは、夏には茶色っぽい毛に覆われていますが、冬になると白に近い姿へ変わります。季節によって、ずいぶん印象が違う動物です。",
+          "en": "There is another seasonal feature besides those feet. Many snowshoe hares have brownish fur in summer and become almost white in winter. The same animal can look quite different from one season to the next."
+        },
+        {
+          "text": "茶色の毛は、土や枯れ葉などの色に紛れやすく、白い毛は雪の色に紛れやすくなります。体の形を隠すのではなく、周りの色に近づけることで、ほかの動物から見つかりにくくなるという仕組みです。",
+          "en": "Brown fur blends into earth and fallen leaves, while white fur blends into snow. Rather than hiding the outline of the body itself, the hare becomes harder for other animals to spot by matching the colors around it."
+        },
+        {
+          "text": "毛の色が変わるといっても、生えている茶色の毛がそのまま白くなるのではありません。古い毛が抜けて、新しい色の毛が生えてきます。ですから、生え替わりの途中には、茶色いところと白いところが混ざった姿も見られます。",
+          "en": "The existing brown hairs do not simply turn white. Old hairs are shed and replaced by new ones of a different color. Partway through the molt, a hare may have a mixture of brown and white patches."
+        },
+        {
+          "text": "この生え替わりの大切なきっかけは、一日のうちで明るい時間がどれくらいあるかということです。雪が降ったその日に急に白くなるのではなく、季節とともに変わる昼の長さに応じて、少しずつ毛が生え替わっていきます。",
+          "en": "An important cue for this change is the amount of daylight in a day. The hare does not suddenly turn white on the first day it snows. Instead, its coat changes gradually in response to the shifting length of the days."
+        },
+        {
+          "text": "広い足で雪に沈みにくくなり、白い毛で雪の風景に紛れるカンジキウサギ。雪の上を歩くときの工夫には、足元の形だけでなく、季節に合わせて生え替わる毛の色まで関わっているんですね。",
+          "en": "Broad feet help the snowshoe hare stay above the snow, and white fur helps it blend into the landscape. Its adaptations to a snowy world involve not only the shape of its feet, but also the changing color of its coat."
+        }
+      ]
+    },
+    {
+      "id": "trivia.animal.02",
+      "genre": "animal",
+      "title": "ミツバチが踊って伝える道",
+      "names": [],
+      "facts": [
+        "ミツバチは餌場から巣に戻ると、踊りで仲間に餌場の方向と距離を伝えることがある。",
+        "八の字に似た踊りでは、腹を振って直進する部分と戻る部分を繰り返す。",
+        "垂直な巣板では、真上に対する直進部分の角度が太陽の方向を基準にした餌場の方向を示す。",
+        "餌場までの距離が長いほど腹を振って直進する時間も長くなる。",
+        "踊りが示す方向や距離にはばらつきがあり、厳密な位置を示すものではない。"
+      ],
+      "parts": [
+        {
+          "text": "誰かに道を教えるときは、どちらの方角へ、どれくらい進めばよいかを伝えますよね。ミツバチにも、仲間に食べ物のある場所を知らせる方法があるのですが、それは言葉ではなく、ちょっと変わった踊りなんです。",
+          "en": "When giving directions, we usually say which way to go and how far to travel. Honeybees also have a way to tell their companions where food can be found. Instead of words, they use a rather unusual dance."
+        },
+        {
+          "text": "花の蜜などを見つけたミツバチは、巣に戻ってから仲間のそばで踊ることがあります。その踊りには、巣を出てどちらの方向へ飛べばよいか、そしてどのくらいの距離を飛べばよいかという、ふたつの情報が含まれています。",
+          "en": "After finding nectar or another food source, a honeybee may return to the hive and dance near its nestmates. The dance carries two pieces of information: which direction to fly from the hive, and roughly how far to go."
+        },
+        {
+          "text": "まず、踊りの形から見ていきましょう。ミツバチはお腹を小刻みに振りながら、まっすぐ進みます。それから弧を描いて元の位置へ戻り、またお腹を振りながら進みます。次に反対側から戻ると、全体が八の字に似た形になります。",
+          "en": "First, consider the shape of the dance. The bee walks straight ahead while waggling its abdomen, then loops back and repeats the straight run. When it returns on the opposite side, the overall pattern resembles a figure eight."
+        },
+        {
+          "text": "方向を知らせるのに重要なのは、お腹を振りながらまっすぐ進む部分です。縦になった巣の面で、ミツバチが真上に向かって進んだ場合、それは巣の外へ出て、太陽のある方角へ飛ぶと餌場があるという意味になります。",
+          "en": "The straight, waggling part is important for communicating direction. On a vertical comb, a bee that waggles straight upward is indicating that the food source lies in the direction of the sun when its nestmates fly outside."
+        },
+        {
+          "text": "もし餌場が太陽の方角よりも右にずれていれば、踊りも真上から右へ傾きます。左にずれているなら、踊りは左に傾きます。空にある太陽の方角を、巣の中では重力に対する上下の方向を使って表しているわけです。",
+          "en": "If the food lies to the right of the sun, the dance tilts to the right of vertical. If it lies to the left, the dance tilts left. The bee represents a direction in the sky using the up-and-down reference provided by gravity inside the hive."
+        },
+        {
+          "text": "もうひとつの情報である距離は、動きの向きではなく、時間に表れます。お腹を振りながら進む時間が長いほど、餌場までの距離も長くなります。八の字を何回描いたかではなく、その中のまっすぐ進む部分の長さが手がかりです。",
+          "en": "The other piece of information, distance, is expressed through time rather than direction. The longer the straight waggle run lasts, the farther away the food source is. The clue is the duration of that run, not simply how many figure eights the bee makes."
+        },
+        {
+          "text": "ただし、同じ場所を知らせるための踊りでも、まっすぐ進む向きや時間は毎回ぴったり同じにはなりません。踊りには多少のばらつきがあります。地図の上に正確な一点を示すというより、おおよその行き先を伝えるものです。",
+          "en": "Even when a bee is describing the same food source, the angle and duration of its straight runs are not identical every time. There is some variation. The dance gives an approximate destination rather than marking a perfectly precise point on a map."
+        },
+        {
+          "text": "この八の字に似た踊りは、一見すると同じような動きを何度も繰り返しているだけに見えます。けれど、どちらへ進んでいるかと、どれくらい長くお腹を振っているかを分けて見ると、方角と距離という別々の情報が見えてきます。",
+          "en": "At first glance, the figure-eight dance may look like nothing more than a repeated movement. But looking separately at the direction of each straight run and the time spent waggling reveals two distinct kinds of information: direction and distance."
+        },
+        {
+          "text": "道の案内には、向かう方角と目的地までの距離が欠かせません。花の周りを飛んでいるミツバチにも、巣に戻れば、言葉も地図も使わずに仲間へ道を知らせる方法があるのです。",
+          "en": "Direction and distance are essential parts of giving someone directions. And when those honeybees flying around the flowers return to their hive, they too have a way to guide their companions without words or a map."
+        }
+      ]
+    },
+    {
+      "id": "trivia.animal.03",
+      "genre": "animal",
+      "title": "猫のひげは何を感じる",
+      "names": [],
+      "facts": [
+        "猫の感覚毛は口元のほか、目の上やあご、前足などにもある。",
+        "感覚毛は普通の体毛より太く、根元の毛包には多くの神経がある。",
+        "感覚毛そのものではなく、毛の動きによる根元への刺激を神経が感じ取る。",
+        "猫は物への接触や微細な空気の流れによるひげの動きから周囲の情報を得る。",
+        "目の上の感覚毛への刺激はまばたきなどの反応につながることがある。"
+      ],
+      "parts": [
+        {
+          "text": "猫の顔を思い浮かべてみてください。鼻の両側から、細長いひげが伸びていますね。あのひげは見た目の特徴というだけでなく、猫が自分のすぐ近くにあるものを調べるための、感覚の器官でもあります。",
+          "en": "Picture a cat’s face. Long whiskers extend from either side of its nose. They are more than a distinctive part of its appearance: whiskers are also sensory structures that help a cat explore its immediate surroundings."
+        },
+        {
+          "text": "実は、猫のこうした毛は口の周りだけに生えているわけではありません。目の上やあごの辺り、それから前足にも生えています。場所によって目立ち方は違いますが、どれも周りからの刺激を感じ取るために役立つ毛です。",
+          "en": "These specialized hairs are not limited to the area around a cat’s mouth. They also grow above the eyes, near the chin and on the forelegs. Some are more noticeable than others, but all help the cat sense stimuli from its surroundings."
+        },
+        {
+          "text": "普通の体毛と比べると、ひげは太く、しっかりしています。そして、見えている部分よりも大切なのが、皮膚の中にある毛の根元です。ひげが生えている毛包という組織の周りには、刺激を受け取る神経がたくさんあります。",
+          "en": "Compared with ordinary fur, whiskers are thicker and sturdier. Yet the most important part is hidden beneath the skin. The structure that houses the root of the whisker, called a hair follicle, is surrounded by many sensory nerves."
+        },
+        {
+          "text": "ひげの先が何かに触れると、毛が少し曲がったり動いたりします。その動きが根元へ伝わり、神経を刺激します。ひげの先そのものが触れた感覚を持っているのではなく、根元で毛の動きを感じ取っているという仕組みです。",
+          "en": "When the tip of a whisker touches something, the hair bends or shifts slightly. That motion travels to the root and stimulates the nerves there. It is not the tip itself that feels the contact; the sensation comes from detecting the movement at the root."
+        },
+        {
+          "text": "長い棒の片端を持って、もう片方が何かに触れたところを想像すると、少し分かりやすいかもしれません。持っている手まで小さな振動が伝わりますよね。猫のひげも、離れたところで起きた刺激を根元に伝える役目を持っています。",
+          "en": "Imagine holding one end of a long stick while its other end brushes against something. A small vibration reaches your hand. A cat’s whisker similarly conveys a stimulus from a point away from its skin back to its root."
+        },
+        {
+          "text": "さらに、猫のひげが動くのは、何かに直接触れたときだけではありません。周りの空気がわずかに動いたときにも、ひげは反応します。近くで物が動いたりして空気の流れが変わると、それも周囲を知る手がかりになります。",
+          "en": "Direct contact is not the only thing that moves a cat’s whiskers. They also respond to subtle air movements. When an object nearby moves and changes the airflow, that change can provide the cat with another clue about its surroundings."
+        },
+        {
+          "text": "目の上のひげには、また少し違った働きがあります。そこに何かが触れた刺激で、猫がまばたきをすることがあります。目に物が直接触れてからではなく、その手前にある毛を通して、近づいてきたものを感じ取れるのです。",
+          "en": "The whiskers above the eyes have a somewhat different role. Contact with them can prompt a cat to blink. This allows the cat to sense something approaching through the hairs in front of its eyes, before it actually touches the eye itself."
+        },
+        {
+          "text": "こうした特別な毛を、感覚毛と呼びます。口元のひげだけでなく、目の上や前足にもあるということを知っていると、猫の姿を見たときに、どこから周りの情報を得ているのか、少し違った見方ができそうです。",
+          "en": "These specialized hairs are known as sensory hairs, or vibrissae. Knowing that they are found above the eyes and on the forelegs as well as around the mouth gives us another way to look at how a cat gathers information about the world."
+        },
+        {
+          "text": "猫のひげは、顔から伸びた細い毛でありながら、周りの空気の動きや物との接触を根元へ伝える道具でもあります。次に猫を見かけたときには、口元以外に生えている小さなひげも、目に留まるかもしれません。",
+          "en": "A cat’s whiskers are slender hairs that also carry information about contact and moving air back to their roots. The next time you see a cat, you might notice some of those smaller whiskers in places other than its muzzle."
+        }
+      ]
+    },
+    {
+      "id": "trivia.animal.04",
+      "genre": "animal",
+      "title": "ラッコは毛の中に空気をまとう",
+      "names": [],
+      "facts": [
+        "ラッコはほかの多くの海生哺乳類のような厚い皮下脂肪層を持たず、密な毛皮に頼って体温を保つ。",
+        "密な下毛と外側の毛があり、毛の間に保持された空気が断熱に役立つ。",
+        "ラッコは毛づくろいによって毛皮に空気を含ませる。",
+        "ラッコは水面に仰向けに浮かんで休んだり食事をしたりし、石で貝などの殻を割ることがある。",
+        "ラッコの前足の付け根には食べ物を入れられる皮膚の袋がある。",
+        "ラッコは休む際に海藻を利用して流されにくくすることがある。"
+      ],
+      "parts": [
+        {
+          "text": "海の上で、仰向けにぷかぷか浮かんでいるラッコ。その姿からは分かりにくいのですが、冷たい水の中で体の熱を逃がさないために、ほかの多くの海の哺乳類とは違った仕組みを持っています。",
+          "en": "A sea otter floating on its back may not look particularly unusual. But beneath that familiar sight is a way of keeping warm in cold water that differs from the one used by many other marine mammals."
+        },
+        {
+          "text": "海で暮らす哺乳類には、皮膚の下に厚い脂肪の層を持つものがいます。この層は体の熱を外へ逃がしにくくします。一方、ラッコはそのような厚い脂肪の層を持っていません。代わりに頼っているのが、全身を覆う密な毛皮です。",
+          "en": "Some marine mammals have a thick layer of fat beneath their skin, which slows the loss of body heat. Sea otters lack such a thick layer of blubber. Instead, they rely on the dense fur that covers their bodies."
+        },
+        {
+          "text": "ラッコの毛には、外側のしっかりした毛と、その下に密集して生えている細い毛があります。その細かな毛の間には空気をとどめておくことができます。この空気の層が、冷たい海水に体の熱を奪われにくくしているんです。",
+          "en": "A sea otter’s coat has sturdier outer hairs and a dense layer of fine hairs underneath. Air can be trapped among those fine hairs. The layer of air helps slow the loss of body heat to the cold seawater."
+        },
+        {
+          "text": "冬の上着に厚みがあるのも、布や中身の間に空気を抱え込むという点で、よく似ています。ラッコの場合は、毛が密に生えていることだけでなく、その毛の間に空気を保てる状態になっていることも重要です。",
+          "en": "A thick winter coat works on a similar principle, trapping air among its fabric and filling. For a sea otter, it matters not only that its fur is dense, but also that the coat remains in a condition that can hold that insulating air."
+        },
+        {
+          "text": "ラッコは水面で、前足で顔や体をこすったり、くるりと体の向きを変えたりしながら毛づくろいをします。こうして毛を整え、毛の間に空気を含ませます。身だしなみを整えているような動きにも、体温を保つという役割があるわけです。",
+          "en": "At the surface, sea otters groom by rubbing their faces and bodies with their forepaws and rolling over. These movements arrange the fur and help work air into it. What looks like a simple grooming routine plays an important part in keeping them warm."
+        },
+        {
+          "text": "仰向けで浮かぶ姿には、もうひとつ面白いところがあります。その姿勢で休むだけでなく、おなかの辺りに石を置いて、貝などの硬い殻を打ちつけて割ることもあります。水に浮かびながら、体の上を作業台のように使っているんですね。",
+          "en": "There is another interesting detail about floating on the back. Sea otters not only rest in that position; they may also place a stone on their belly and strike hard shells against it to open them. Their bodies become a kind of workbench afloat on the water."
+        },
+        {
+          "text": "前足の付け根には、皮膚がたるんで袋のようになっている部分もあります。海の底などで見つけた食べ物をそこに入れて、水面まで運ぶことができます。前足で一つずつ持ち続けなくても、食べ物をまとめて運べる仕組みです。",
+          "en": "Near the base of each foreleg is a loose fold of skin that forms a pocket. A sea otter can tuck food it finds on the seafloor into these pockets and carry it back to the surface, rather than having to hold every item separately in its paws."
+        },
+        {
+          "text": "海藻の生えている場所では、休むときにその長い葉を体に巻きつけることもあります。水面に浮いたままだと水の動きに合わせて流されますが、海藻を利用すれば流されにくくなります。休む場所でも、海にあるものをうまく使っています。",
+          "en": "Where kelp grows, sea otters sometimes wrap its long fronds around themselves while resting. An animal floating freely can drift with the moving water, but using kelp helps it stay in place. The surroundings provide something useful even at rest."
+        },
+        {
+          "text": "石を使って食事をし、海藻を使って休み、毛の間には空気をためて体の熱を保つラッコ。水面から見えるふわふわした毛には、冷たい海で暮らすための、大切な断熱材としての働きがあるのです。",
+          "en": "Sea otters use stones to eat, kelp to rest and air trapped in their fur to stay warm. That fluffy coat we see at the surface is an important layer of insulation for life in cold seawater."
+        }
+      ]
+    },
+    {
+      "id": "trivia.animal.05",
+      "genre": "animal",
+      "title": "タコの吸盤は味も感じる",
+      "names": [],
+      "facts": [
+        "タコには八本の柔軟な腕があり、腕に吸盤が並んでいる。",
+        "タコの吸盤は対象に密着し、内部の水圧を筋肉の働きで下げることで吸着する。",
+        "吸盤には接触による刺激と物質による化学的な刺激を受け取る細胞がある。",
+        "タコは腕を伸ばして海底や岩の隙間を探り、吸盤の感覚を使って餌を探す。",
+        "実験では吸盤の接触による化学感覚だけで餌に由来する物質と餌ではないものに由来する物質を区別できることが示された。"
+      ],
+      "parts": [
+        {
+          "text": "台所でタコを見かけると、八本ある腕に丸い吸盤が並んでいますね。あの吸盤は物にくっつくために使われますが、それだけではありません。触れたものにどんな物質があるかを感じ取る働きまで持っています。",
+          "en": "When you see an octopus in the kitchen, you can see round suckers lining its eight arms. Those suckers are used to attach to objects, but they do much more than that. They can also detect chemical substances on the things they touch."
+        },
+        {
+          "text": "まずは、物にくっつく仕組みのお話です。タコの吸盤が物の表面に触れると、吸盤の縁がその表面に密着します。それから筋肉を使って吸盤の内側の水圧を下げると、周りの水の圧力によって吸盤が物に押しつけられます。",
+          "en": "First, consider how a sucker attaches to an object. Its rim forms a close seal against the surface. Muscles then lower the water pressure inside the sucker, allowing the greater pressure of the surrounding water to press it against the object."
+        },
+        {
+          "text": "これは、接着剤で物を貼りつけるのとは違う仕組みです。吸盤の内側と外側に圧力の差を作ることで、物をつかみます。柔らかい腕にたくさんの吸盤が並んでいるので、腕を伸ばしながら、あちこちの表面に触れることができます。",
+          "en": "This is different from attaching something with glue. A difference in pressure between the inside and outside of the sucker creates the grip. With many suckers lining its flexible arms, an octopus can reach out and make contact with all sorts of surfaces."
+        },
+        {
+          "text": "吸盤には、物に触れたときの刺激を感じ取る細胞があります。それに加えて、触れたものに含まれている物質に反応する細胞もあります。つまり、吸盤を表面に当てることで、触った感覚と化学的な情報の両方を得られるのです。",
+          "en": "Suckers contain cells that detect the physical sensation of touch. They also have cells that respond to chemicals on the surfaces they encounter. By placing a sucker against something, an octopus can receive both tactile and chemical information."
+        },
+        {
+          "text": "人の場合、物を指先で触って分かることと、舌で味を感じて分かることは違いますね。タコの吸盤には、このふたつに少し似た働きが備わっています。ただし、人の舌とまったく同じように味を感じているという意味ではありません。",
+          "en": "For us, information gained through our fingertips is different from information gained by tasting something with our tongue. An octopus sucker has functions somewhat similar to both. That does not mean it experiences taste exactly as our tongues do."
+        },
+        {
+          "text": "海の底で餌を探すタコは、岩の隙間などに柔らかな腕を伸ばします。腕が物に触れるたびに、その表面から吸盤を通して情報を受け取ることができます。岩の奥のように腕を伸ばした先が見えにくい場所でも、役立つ仕組みです。",
+          "en": "When searching for food on the seafloor, an octopus reaches its flexible arms into places such as gaps between rocks. Its suckers gather information from the surfaces they touch. This is useful even in places where the far end of an arm is difficult to see."
+        },
+        {
+          "text": "吸盤が物質を区別できるかどうかについては、実験でも調べられています。研究では、餌に由来する物質と、餌ではないものに由来する物質を用意して、タコが吸盤で触れたときに、どのように反応するかを比べました。",
+          "en": "Researchers have also tested whether suckers can distinguish different substances. In one experiment, they prepared substances derived from food and from things that were not food, then compared how octopuses responded when their suckers contacted them."
+        },
+        {
+          "text": "見た目や手触りなどでは区別できないようにした条件でも、餌に由来する物質に対して、タコは違った反応を見せました。この結果から、吸盤で触れたときに得られる化学的な情報だけでも、餌かどうかを区別する手がかりになると分かります。",
+          "en": "Even under conditions designed to eliminate clues such as appearance and texture, the octopuses responded differently to food-derived substances. This shows that chemical information obtained through contact alone can help them distinguish potential food from other things."
+        },
+        {
+          "text": "普段は物にくっつくところに目が向きがちなタコの吸盤ですが、触れたものを調べる役割も持っています。海の底を探る八本の腕には、周りの情報を受け取る小さな感覚の窓が、いくつも並んでいるのです。",
+          "en": "We tend to notice an octopus’s suckers when they cling to something, but they also help examine what they touch. The eight arms exploring the seafloor are lined with little sensory windows that gather information from the world around them."
+        }
+      ]
+    }
+  ]
+}

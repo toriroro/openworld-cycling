@@ -1,6 +1,7 @@
 // 保存データの形（モック仕様 7.3）。版番号つきの純粋なデータ。読み込む時は信用せず、壊れた項目は既定値で埋める。
 // 保存先は platform の storage（ここでは扱わない）。
 
+import { clampStage } from "./unlock.ts";
 import { DEFAULT_OUTFIT, type Outfit, sanitizeOutfit } from "./outfit.ts";
 import { POWER_MAX, POWER_MIN } from "../sim/power.ts";
 import { AdventureLedger } from "../sim/adventure.ts";
@@ -95,6 +96,8 @@ export interface WorkSave {
   days?: { day: number; delivered: number; earned: number }[];
   /** 開いた地区（配達の草案 36.7）。無ければ届けた件数から決める（areasFromJSON） */
   areas?: string[];
+  /** 開いたが、まだ寄る所に寄っていない地区（寄ると手当。地区の開放の草案） */
+  areaVisit?: string[];
   /** 開業の前に個人で買った中古の軽自動車（配達の草案 36.8 の 74）。drive は乗っているか */
   ownCar?: { drive: boolean } | null;
   /** 自分の車の燃料と傷み（車の種類ごと。D7b、配達の草案 34 章）。無ければ満タン・整備したて */
@@ -103,6 +106,8 @@ export interface WorkSave {
   carMods?: Partial<Record<DriveKind, CarMods>>;
   /** 実績の記録（島の草案 6 章）: 期限の半分で届けた件数、遅れ 0 の日の数と最後のその日、届けた丁目・番地、寄った名所 */
   record?: { fast: number; perfectDays: number; perfectDay: number; places: string[]; landmarks: string[] };
+  /** 段で開く仕組み（開放の草案）: 届いた段と、所属の問いかけに答えたか。前の保存には無い（今の状態から決める。stageFromLegacy） */
+  unlock?: { stage: number; joinAnswered: boolean };
 }
 
 /** 仕事を始めた時の所持金 (円)【初期値】（最初から喫茶店で食べられるように） */
@@ -142,7 +147,9 @@ export function sanitizeWork(value: unknown): WorkSave {
     bike: careFromJSON(w.bike),
     day: sanitizeDay(w.day),
     ownCar: w.ownCar && typeof w.ownCar === "object" ? { drive: rec(w.ownCar).drive === true } : undefined,
+    unlock: w.unlock && typeof w.unlock === "object" ? { stage: clampStage(Number(rec(w.unlock).stage)), joinAnswered: rec(w.unlock).joinAnswered === true } : undefined,
     areas: Array.isArray(w.areas) ? w.areas.filter((x): x is string => typeof x === "string").slice(0, 16) : undefined,
+    areaVisit: Array.isArray(w.areaVisit) ? w.areaVisit.filter((x): x is string => typeof x === "string").slice(0, 16) : undefined,
     days: Array.isArray(w.days)
       ? w.days
           .map((x) => sanitizeDay({ ...rec(x), onTime: 0 }))

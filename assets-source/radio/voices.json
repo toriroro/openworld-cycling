@@ -1,11 +1,13 @@
 {
-  "_": "ラジオの声の話者（声の草案 13.8・13.13・14 章）。局は 3 つ: shiokaze（しおかぜ便り。お便り）・news（はまなす島ニュース。host が記事、partner が天気と道）・chill（まどろみ。host の名乗りだけ）。engine が aivis の人は AivisSpeech の model・modelStyle で読ませる。emotion は AivisSpeech の感情の強さ（intonationScale。無ければ 1）。全体に落ち着いた話し方にする（2026-12-01 のユーザーの指定「テンションは通常〜おとなしめ」）ので、速さは 1 より少し遅め。ほかは VOICEVOX（speaker はスタイルの番号、intonation は抑揚の大きさ、shape は radio-voice-shape.mjs の文の下がり・間）。credit はライセンスの画面に出す表記",
+  "_": "ラジオの声の話者（声の草案 13.8・13.13・14 章）。局は 3 つ（2026-12-02 に trivia（はまなす雑学室。文吾とことはが、ジャンルで分けて 1 人ずつ雑学を語る。genres が受け持つジャンル。声の草案 15 章）を足した。shiokaze は隠す）: shiokaze（しおかぜ便り。お便り）・news（はまなす島ニュース。host が記事、partner が天気と道）・chill（まどろみ。host の名乗りだけ）。engine が aivis の人は AivisSpeech の model・modelStyle で読ませる。emotion は AivisSpeech の感情の強さ（intonationScale。無ければ 1）。全体に落ち着いた話し方にする（2026-12-01 のユーザーの指定「テンションは通常〜おとなしめ」）ので、速さは 1 より少し遅め。ほかは VOICEVOX（speaker はスタイルの番号、intonation は抑揚の大きさ、shape は radio-voice-shape.mjs の文の下がり・間）。credit はライセンスの画面に出す表記",
   "engine": "0.23.0",
   "voices": {
     "shiokaze.host": { "name": "浜田さざなみ", "nameEn": "Sazanami Hamada", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "まお", "modelStyle": "おちつき", "style": "AivisSpeech まお おちつき（ACML 1.0）", "speed": 0.95, "credit": "AivisSpeech: まお" },
     "shiokaze.partner": { "name": "岬ゲン", "nameEn": "Gen Misaki", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "阿井田 茂", "modelStyle": "Mid", "style": "AivisSpeech 阿井田 茂 Mid（ACML 1.0）", "speed": 0.93, "credit": "AivisSpeech: 阿井田 茂" },
     "news.host": { "name": "ミナト", "nameEn": "Minato", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "阿井田 茂", "modelStyle": "Calm", "style": "AivisSpeech 阿井田 茂 Calm（ACML 1.0）", "speed": 0.97, "credit": "AivisSpeech: 阿井田 茂" },
     "news.partner": { "name": "ソラ", "nameEn": "Sora", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "にせ", "modelStyle": "ノーマル", "style": "AivisSpeech にせ ノーマル（ACML 1.0）", "speed": 0.97, "credit": "AivisSpeech: にせ" },
+    "trivia.bungo": { "name": "汐見文吾", "nameEn": "Bungo Shiomi", "genres": ["words", "tools", "ride", "life", "science"], "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "澤原 玄二郎", "modelStyle": "ノーマル", "style": "AivisSpeech 澤原 玄二郎 ノーマル（ACML 1.0）", "speed": 0.95, "credit": "AivisSpeech: 澤原 玄二郎" },
+    "trivia.kotoha": { "name": "汐見ことは", "nameEn": "Kotoha Shiomi", "genres": ["animal", "plant", "sky", "sea", "food"], "speaker": 14, "style": "冥鳴ひまり ノーマル", "speed": 0.97, "pitch": 0, "intonation": 1.3, "shape": { "intonation": 1.3, "fall": 0.1, "pause": 1.1 }, "credit": "VOICEVOX:冥鳴ひまり" },
     "chill.host": { "name": "シノ", "nameEn": "Shino", "engine": "aivis", "engineVersion": "1.1.0-dev", "model": "コハク", "modelStyle": "ねむたい", "style": "AivisSpeech コハク ねむたい（ACML 1.0）", "speed": 0.92, "credit": "AivisSpeech: コハク" }
   }
 }

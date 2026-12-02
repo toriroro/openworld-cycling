@@ -15,7 +15,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-await page.goto(`${base}/?fresh=1&quality=${quality}`);
+await page.goto(`${base}/?fresh=1&unlock=all&quality=${quality}`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 180000, polling: 250 });
 // 眺める乗り方を入れる（これ以降は操作しない）
 await page.evaluate(() => {

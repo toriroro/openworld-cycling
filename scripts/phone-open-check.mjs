@@ -5,7 +5,7 @@ const b = await chromium.launch({ channel: "chrome" });
 for (const [n, vp, safe] of [["portrait", { width: 402, height: 680 }, 0], ["landscape", { width: 874, height: 342 }, 61]]) {
   const p = await (await b.newContext({ viewport: vp, deviceScaleFactor: 2, hasTouch: true })).newPage();
   await p.routeWebSocket(/.*/, () => {});
-  await p.goto("http://localhost:5180/?fresh=1&notitle=1&time=11&weather=clear&touch=1");
+  await p.goto("http://localhost:5180/?fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1");
   if (safe) await p.addStyleTag({ content: `:root{--safe-l:${safe}px !important;--safe-r:${safe}px !important}` });
   await p.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000 });
   await p.evaluate(() => window.__dev.game.coach?.setOff(true));

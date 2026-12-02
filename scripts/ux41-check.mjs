@@ -19,7 +19,7 @@ const g = (fn, arg) => page.evaluate(fn, arg);
 const snap = (n) => page.screenshot({ path: `${out}/${n}.png` });
 const result = { errors };
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
 // 案内は出さない（言葉の札だけを見る）
 await g(() => {
@@ -85,7 +85,7 @@ result.toastBox = await g(() => {
   const lp = await (await browser.newContext({ viewport: { width: 874, height: 342 }, deviceScaleFactor: 2, hasTouch: true })).newPage();
   await lp.routeWebSocket(/.*/, () => {});
   lp.on("pageerror", (e) => errors.push(String(e)));
-  await lp.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+  await lp.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
   await lp.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
   result.landscape = await lp.evaluate(async () => {
     const gm = window.__dev.game;

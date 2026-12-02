@@ -16,7 +16,7 @@ const page = await browser.newPage({ viewport: vp });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e.stack || e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=10&weather=clear&quality=${quality}`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=10&weather=clear&quality=${quality}`);
 const settle = () => page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
 await settle();
 const result = { quality, places: {}, ride: null, errors };

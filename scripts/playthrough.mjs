@@ -29,7 +29,7 @@ const snap = (name) => page.screenshot({ path: `${out}/${name}.png` });
 const result = { errors };
 const save = () => writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 2));
 
-await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
 
 // ---------------- A. アルバイト ----------------

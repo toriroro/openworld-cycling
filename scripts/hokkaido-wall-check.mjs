@@ -39,7 +39,7 @@ for (const [name, x, z] of PLACES.filter(([n]) => !only || only.has(n))) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=10&weather=clear&x=${x}&z=${z}`);
+  await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=10&weather=clear&x=${x}&z=${z}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   await page.evaluate(() => {
     const v = window.__dev.view;

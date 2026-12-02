@@ -7,7 +7,7 @@ const cam = JSON.parse(process.argv[2]);
 const pts = process.argv.slice(3).map((s) => s.split(",").map(Number));
 const b = await chromium.launch({ channel: "chrome", headless: true });
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-await p.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=10&weather=clear&x=${ax}&z=${az}`);
+await p.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=10&weather=clear&x=${ax}&z=${az}`);
 await p.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
 await p.evaluate(() => { const v = window.__dev.view; v._f = v.frame.bind(v); v.frame = (e, t, f, cb) => (v._cam ? v._f(v._cam.e, v._cam.t, v._cam.fov ?? 45, cb) : v._f(e, t, f, cb)); window.__dev.setPaused(true); });
 await p.evaluate((cam) => (window.__dev.view._cam = cam), cam);

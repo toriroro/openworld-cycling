@@ -25,14 +25,15 @@ describe("配達の地区（配達の草案 36.7）", () => {
     const opened = new Set<AreaId>([START_AREA]);
     expect(areasAllowed(0)).toBe(0);
     expect(openableAreas(opened, 0)).toEqual([]);
-    expect(nextAreaAt(opened, 0)).toBe(1);
-    // 1 件届けると、どの地区でも 1 つ開けられる
-    expect(openableAreas(opened, 1).map((a) => a.id)).toEqual(["eki", "hokudai", "susukino", "east", "west"]);
-    expect(nextAreaAt(opened, 1)).toBeNull();
+    expect(nextAreaAt(opened, 0)).toBe(6);
+    expect(openableAreas(opened, 5)).toEqual([]);
+    // 6 件届けると（配達圏の段）、どの地区でも 1 つ開けられる
+    expect(openableAreas(opened, 6).map((a) => a.id)).toEqual(["eki", "hokudai", "susukino", "east", "west"]);
+    expect(nextAreaAt(opened, 6)).toBeNull();
     opened.add("hokudai");
-    expect(openableAreas(opened, 2)).toEqual([]);
-    expect(nextAreaAt(opened, 2)).toBe(3);
-    expect(openableAreas(opened, 3)).toHaveLength(4);
+    expect(openableAreas(opened, 7)).toEqual([]);
+    expect(nextAreaAt(opened, 7)).toBe(8);
+    expect(openableAreas(opened, 8)).toHaveLength(4);
     for (const a of AREAS) opened.add(a.id);
     expect(nextAreaAt(opened, 100)).toBeNull();
     expect(openableAreas(opened, 100)).toEqual([]);
@@ -40,7 +41,7 @@ describe("配達の地区（配達の草案 36.7）", () => {
 
   it("前からの保存は届けた件数の分だけ開いている。壊れた値は除く", () => {
     expect(areasFromJSON(undefined, 0)).toEqual(["odori"]);
-    expect(areasFromJSON(undefined, 7)).toEqual(["odori", "eki", "hokudai", "susukino"]);
+    expect(areasFromJSON(undefined, 8)).toEqual(["odori", "eki", "hokudai"]);
     expect(areasFromJSON(undefined, 40)).toHaveLength(6);
     expect(areasFromJSON(["west", "nope", 3, "west"], 0)).toEqual(["odori", "west"]);
   });

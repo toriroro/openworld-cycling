@@ -6,7 +6,7 @@ const [x, z] = (process.env.AT || "0,0").split(",").map(Number);
 const R = Number(process.env.R || 15);
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const page = await browser.newPage({ viewport: { width: 800, height: 500 } });
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&x=${x}&z=${z}`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear&x=${x}&z=${z}`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 const r = await page.evaluate(async ({ x, z, R }) => {
   const d = window.__dev, local = d.view.world.local, SW = local.sidewalks, C = SW.index.cell;

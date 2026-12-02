@@ -33,7 +33,7 @@ for (const [name, vp, safe] of [
       const errors = [];
       page.on("pageerror", (e) => errors.push(String(e)));
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-      await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=${hour}&weather=clear&touch=1&quality=${quality}&x=-4&z=60`);
+      await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=${hour}&weather=clear&touch=1&quality=${quality}&x=-4&z=60`);
       if (safe) await page.addStyleTag({ content: `:root{--safe-l:${safe}px;--safe-r:${safe}px}` });
       await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
       await page.evaluate(() => {

@@ -71,7 +71,7 @@ const drive = async (page) => {
 
 // ---- 戦国デリバリー（横） ----
 {
-  const page = await open("play=delivery&fresh=1&notitle=1&time=11&weather=clear&touch=1");
+  const page = await open("play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1");
   await page.evaluate(() => window.__dev.game.radioApp.set(null));
   await page.evaluate(() => window.__dev.game.phone.setOpen(true, false));
   await step(page, "ラジオ切（BGM が鳴る）", null, 3000);
@@ -143,7 +143,7 @@ const drive = async (page) => {
 }
 // ---- 縦の画面 ----
 {
-  const page = await open("play=delivery&fresh=1&notitle=1&time=11&weather=clear&touch=1", "portrait");
+  const page = await open("play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1", "portrait");
   await page.evaluate(() => window.__dev.game.phone.setOpen(true, false));
   await page.locator(".phone-apps-btn").click();
   await page.waitForTimeout(400);
@@ -160,7 +160,7 @@ const drive = async (page) => {
 }
 // ---- サイクリング: ラジオのアプリだけ ----
 {
-  const page = await open("play=cycling&fresh=1&notitle=1&time=11&weather=clear&touch=1");
+  const page = await open("play=cycling&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1");
   await page.waitForTimeout(1000);
   result.cycling = await page.evaluate(() => ({
     phoneShown: !document.querySelector(".phone")?.classList.contains("hidden"),
@@ -176,7 +176,7 @@ const drive = async (page) => {
 }
 // ---- 雪の日: ラジオにも BGM と同じ音色 ----
 {
-  const page = await open("play=delivery&fresh=1&notitle=1&time=11&weather=snow&touch=1");
+  const page = await open("play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=snow&touch=1");
   await page.evaluate(() => window.__dev.game.radioApp.set("shiokaze"));
   await page.waitForTimeout(6000);
   result.snow = await page.evaluate(() => {

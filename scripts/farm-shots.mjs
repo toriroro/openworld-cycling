@@ -23,7 +23,7 @@ for (const [name, x, z] of SPOTS) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto(`${base}/?fresh=1&notitle=1&quality=${quality}&x=${x}&z=${z}`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&quality=${quality}&x=${x}&z=${z}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   await page.evaluate(() => {
     const d = window.__dev;

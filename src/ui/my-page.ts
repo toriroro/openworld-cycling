@@ -198,9 +198,10 @@ export class MyPage {
         );
     }
 
+    // 段の道筋・実績は運送業の段から（開放の草案。それまでは空で渡る）
     const now = i.career.find((c) => !c.done) ?? null;
     const done = i.career.filter((c) => c.done).length;
-    const road = this.fold("career", "段の道筋", now ? L(`${done} / ${i.career.length}・次 ${now.title}`, `${done} / ${i.career.length} · Next: ${tr(now.title)}`) : `${done} / ${i.career.length}`);
+    const road = i.career.length && this.fold("career", "段の道筋", now ? L(`${done} / ${i.career.length}・次 ${now.title}`, `${done} / ${i.career.length} · Next: ${tr(now.title)}`) : `${done} / ${i.career.length}`);
     if (road)
       for (const c of i.career) {
         const state = c.done ? "done" : c === now ? "now" : "later";
@@ -214,7 +215,7 @@ export class MyPage {
 
     // 実績: 取った物を先に、取っていない物は進み具合
     const got = i.achievements.filter((a) => a.done);
-    const ach = this.fold("achievements", "実績", `${got.length} / ${i.achievements.length}`);
+    const ach = i.achievements.length && this.fold("achievements", "実績", `${got.length} / ${i.achievements.length}`);
     if (ach)
       for (const a of [...got, ...i.achievements.filter((x) => !x.done)]) {
         const card = el("div", `w-card achievement ${a.done ? "career-done" : "career-later"}`, "", ach);

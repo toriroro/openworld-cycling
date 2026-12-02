@@ -20,7 +20,7 @@ for (const [name, vp] of [
   const page = await (await browser.newContext({ viewport: vp, deviceScaleFactor: 2, hasTouch: true })).newPage();
   page.on("pageerror", (e) => result.errors.push(`${name}: ${e}`));
   page.on("console", (m) => m.type() === "error" && !/favicon|api|Failed to load resource/.test(m.text()) && result.errors.push(`${name}: ${m.text()}`));
-  await page.goto(`${base}/?play=delivery&fresh=1&time=11&weather=clear&touch=1`);
+  await page.goto(`${base}/?play=delivery&fresh=1&unlock=all&time=11&weather=clear&touch=1`);
   if (name === "landscape") await page.addStyleTag({ content: SAFE });
   await page.waitForFunction(() => window.__dev?.game?.ride?.road, null, { timeout: 240000 });
   await page.waitForTimeout(1500);

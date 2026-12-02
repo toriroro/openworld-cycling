@@ -26,7 +26,7 @@ for (const [name, world, x, z] of PLACES.filter(([n]) => !only || only.has(n))) 
   const vp = quality === "light" ? { width: 844, height: 390 } : { width: 1440, height: 900 };
   const page = await browser.newPage({ viewport: vp });
   const at = x === null ? "" : `&x=${x}&z=${z}`;
-  await page.goto(`${base}/?world=${world}&fresh=1&notitle=1&time=10&weather=clear&quality=${quality}${at}`);
+  await page.goto(`${base}/?world=${world}&fresh=1&unlock=all&notitle=1&time=10&weather=clear&quality=${quality}${at}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 300000, polling: 250 });
   await page.waitForTimeout(4000);
   const r = await page.evaluate(async () => {

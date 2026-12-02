@@ -124,6 +124,8 @@ export interface CompanyContext {
   now: number;
   /** 長距離の便の行き先（本店からの道。調べている間は null） */
   dests: FreightDest[] | null;
+  /** 業態の段（開放の草案）。無ければ運輸・便のタブを隠す */
+  lines?: boolean;
 }
 
 export type CompanyTab = "ledger" | "crew" | "vehicles" | "depots" | "turf" | "isle" | "freight";
@@ -397,7 +399,13 @@ export class CompanyPanel {
     turf.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter" || ev.key === " ") toTurf();
     });
-    for (const b of this.tabs.children) (b as HTMLElement).classList.toggle("selected", (b as HTMLElement).dataset.key === this.tab);
+    // 運輸・便は業態の段から（開放の草案）
+    if (!ctx.lines && (this.tab === "isle" || this.tab === "freight")) this.tab = "ledger";
+    for (const b of this.tabs.children) {
+      const k = (b as HTMLElement).dataset.key;
+      (b as HTMLElement).classList.toggle("selected", k === this.tab);
+      (b as HTMLElement).classList.toggle("hidden", !ctx.lines && (k === "isle" || k === "freight"));
+    }
     const was = this.shownTab;
     this.shownTab = this.tab;
     if (this.tab === "turf") this.turfEnter ||= was !== "turf";

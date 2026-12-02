@@ -25,7 +25,7 @@ for (const w of WORLDS) {
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   const q = w.at ? `&x=${w.at[0]}&z=${w.at[1]}` : "";
-  await page.goto(`${base}/?fresh=1&notitle=1&time=10&weather=clear${w.query}${q}`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=10&weather=clear${w.query}${q}`);
   const settle = () => page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   await settle();
   const info = () => page.evaluate(() => window.__dev.trainerInfo());

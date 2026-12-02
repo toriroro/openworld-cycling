@@ -21,7 +21,7 @@ for (const [name, vp, safe] of [
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   const g = (fn, arg) => page.evaluate(fn, arg);
   // 世界を指定しない（配達の既定が島か）
-  await page.goto(`${base}/?fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
   if (safe) await page.addStyleTag({ content: `:root{--safe-l:${safe}px;--safe-r:${safe}px}` });
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   await page.waitForFunction(() => (window.__dev.view.landmarks?.list.length ?? 0) > 0, null, { timeout: 60000, polling: 250 }).catch(() => {});

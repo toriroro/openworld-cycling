@@ -18,6 +18,7 @@ const FACE_OF_STEP: Record<string, GuideFace> = {
   carrier: "point",
   car: "point",
   open: "happy",
+  join: "think",
 };
 
 export function guideFaceOf(stepId: string): GuideFace {

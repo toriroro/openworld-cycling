@@ -44,7 +44,7 @@ for (const c of CASES) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   const pos = X && Z ? `&x=${X}&z=${Z}` : "";
-  await page.goto(`${base}/?world=island&fresh=1&notitle=1&touch=1&time=${c.time}&weather=${c.weather}${c.quality ? `&quality=${c.quality}` : ""}${pos}`);
+  await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&touch=1&time=${c.time}&weather=${c.weather}${c.quality ? `&quality=${c.quality}` : ""}${pos}`);
   const ready = () => page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   await ready();
   await page.waitForTimeout(5000);

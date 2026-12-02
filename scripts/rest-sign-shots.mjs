@@ -9,7 +9,7 @@ const out = process.env.OUT || "artifacts/rest-signs";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const page = await browser.newPage({ viewport: { width: 874, height: 342 } });
-await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=12&weather=clear&x=312.5&z=312.5`);
+await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=12&weather=clear&x=312.5&z=312.5`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road && window.__dev.game.restStops.length, null, { timeout: 240000, polling: 250 });
 await page.waitForTimeout(3000);
 await page.evaluate(() => {

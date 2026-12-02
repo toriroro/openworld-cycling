@@ -16,7 +16,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-await page.goto(`${base}/?fresh=1&notitle=1`);
+await page.goto(`${base}/?fresh=1&unlock=all&notitle=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 180000, polling: 250 });
 // KIND=village: 起点にいちばん近い集落へ移って撮る（集落の建物は型が決まっておらず、描く時に家の型を当てる）
 let nodeId = "n_-9_2";
@@ -26,7 +26,7 @@ if (process.env.KIND === "village") {
     return [...d.roads.net.nodes.values()].filter((q) => q.kind === "village").sort((p, q) => Math.hypot(p.x - o.x, p.z - o.z) - Math.hypot(q.x - o.x, q.z - o.z))[0];
   });
   nodeId = v.id;
-  await page.goto(`${base}/?fresh=1&notitle=1&x=${v.x}&z=${v.z}`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&x=${v.x}&z=${v.z}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 180000, polling: 250 });
 }
 const list = await page.evaluate((nodeId) => {

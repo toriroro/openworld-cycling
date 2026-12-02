@@ -16,7 +16,7 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 const t0 = Date.now();
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=10&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=10&weather=clear`);
 const settle = () => page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
 await settle();
 const loadSec = (Date.now() - t0) / 1000;

@@ -6,7 +6,7 @@ mkdirSync("artifacts/tmp", { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const page = await (await browser.newContext({ viewport: { width: 1200, height: 700 } })).newPage();
 const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
-await page.goto(`http://localhost:5180/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&x=1325&z=-960`);
+await page.goto(`http://localhost:5180/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear&x=1325&z=-960`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 await page.waitForTimeout(3000);
 console.log(JSON.stringify(await page.evaluate(() => ({ stats: window.__dev.view.cutWalls.stats, t: (() => { const t0 = performance.now(); const g = window.__dev.game; g.view.cutWalls.key = ""; g.view.cutWalls.update(g.roads.net.roads.values(), g.view.heights, g.view.originX, g.view.originZ, g.ride.pose().x, g.ride.pose().z, g.roads.net.version); return Math.round(performance.now() - t0); })() }))));

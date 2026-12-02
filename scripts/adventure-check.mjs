@@ -43,7 +43,7 @@ for (const w of WORLDS) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto(`${base}/?fresh=1&notitle=1&time=10&weather=clear${w.query}`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=10&weather=clear${w.query}`);
   const settle = () => page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   await settle();
   const r = { errors };

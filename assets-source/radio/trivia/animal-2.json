@@ -1,0 +1,274 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.animal.06",
+      "genre": "animal",
+      "title": "コウモリが聞く音の地図",
+      "fit": {
+        "time": [
+          "night",
+          "late"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "多くのコウモリは自ら音を発し、物に当たって戻る反響を利用して飛行や採餌を行う。",
+        "反響が戻るまでの時間は物までの距離の手がかりになり、音の方向などから物の位置を探ることもできる。",
+        "多くのコウモリの反響定位の声は人の耳には聞こえないほど高い音である。",
+        "昆虫を追うコウモリは獲物に接近すると発声の間隔を短くする。",
+        "コウモリは目が見えないわけではなく、視覚と反響定位の両方を利用する種もいる。"
+      ],
+      "parts": [
+        {
+          "text": "広い廊下や何も置いていない部屋では、自分の声が少し遅れて返ってくることがありますね。そんな音の反響を、空を飛ぶときの手がかりにしている動物がいます。今夜の話題はコウモリです。ここでは、音を頼りに飛ぶ種類に注目してみます。",
+          "en": "In a long hallway or an empty room, you may hear your own voice come back a moment later. Some animals use echoes like these to find their way through the air. Our subject tonight is the bat, particularly the kinds that navigate by sound."
+        },
+        {
+          "text": "多くのコウモリは、飛びながら短い音を出します。その音が近くの木や壁、飛んでいる虫などに当たると、一部がはね返ってきます。コウモリはその小さな反響を聞き取り、周囲に何があるかを探ることができます。",
+          "en": "Many bats make short sounds as they fly. When those sounds strike a nearby tree, a wall or a flying insect, some of the sound returns. By listening to these faint echoes, bats can find out what is around them."
+        },
+        {
+          "text": "この仕組みを、反響定位といいます。少し難しい名前ですが、反響を使って物の位置を知る、という意味です。自分から音を出して、その返事を待つようなものですね。物にぶつかる前に、進む方向を考えるための情報が得られます。",
+          "en": "This is called echolocation. The name simply means finding the location of something by its echo. It is rather like sending out a sound and waiting for an answer. The information can help the bat choose where to fly before it reaches an obstacle."
+        },
+        {
+          "text": "たとえば、近くに壁がある場合と、ずっと遠くに壁がある場合を考えてみましょう。音が壁まで行って戻ってくるには、遠い壁のほうが長い時間がかかります。音を出してから戻ってくるまでの時間は、距離を知る手がかりになるのです。",
+          "en": "Imagine a wall close by and another much farther away. Sound takes longer to travel to the distant wall and back. The time between making a sound and hearing its echo therefore provides a clue to how far away something is."
+        },
+        {
+          "text": "距離だけではなく、どちらの方向から音が戻ってきたのかも大切です。前にある物と、少し横にある物では、反響の届き方が異なります。いくつもの手がかりを組み合わせることで、コウモリは周囲の物の位置を探っていきます。",
+          "en": "Distance is not the only useful clue. The direction the echo comes from matters too. Something directly ahead sends back sound differently from something off to the side. Combining these clues helps the bat locate objects around it."
+        },
+        {
+          "text": "ところで、コウモリがこれほど音を出しているのに、わたしたちには聞こえないことが多いのはなぜでしょう。反響定位に使う音の多くは、とても高い音だからです。人の耳に聞こえる範囲を越えた音を、超音波と呼びます。",
+          "en": "Why, then, do we so often hear nothing when bats are making all these sounds? Many of their echolocation calls are extremely high in pitch. Sound above the range of human hearing is called ultrasound."
+        },
+        {
+          "text": "虫を追いかける種類では、獲物に近づくにつれて、音を出す間隔が短くなります。少し離れたところにいる虫を探すときと、もうすぐ追いつきそうなときとでは、音の使い方が違うのです。短い間に、次々と反響を受け取ります。",
+          "en": "In insect-hunting bats, the calls come closer together as the bat approaches its prey. Searching for an insect some distance away calls for a different pattern of sounds from the final approach. The bat receives a rapid succession of echoes."
+        },
+        {
+          "text": "音に頼っていると聞くと、コウモリは目が見えないのではないかと思うかもしれません。でも、コウモリにも視覚があります。目から得られる情報と、反響から得られる情報の両方を使って周囲を確かめる種類もいるのです。",
+          "en": "Hearing how much bats rely on sound, you might wonder whether they can see at all. But bats do have eyesight. Some kinds use information from both their eyes and the echoes they hear to make sense of their surroundings."
+        },
+        {
+          "text": "わたしたちが道の先を目で確かめるように、コウモリの仲間には音で行く先を確かめるものがいます。目には映らず、人の耳にも届かないことの多い音が、あたりの様子を知らせているのですね。夜の空には、そんな道の探し方もあります。",
+          "en": "Just as we look ahead to see the road, some bats listen to find their way forward. Sounds we cannot see and often cannot hear tell them what is around them. It is another way of finding a path through the night sky."
+        }
+      ]
+    },
+    {
+      "id": "trivia.animal.07",
+      "genre": "animal",
+      "title": "ヤモリの足が壁につく仕組み",
+      "names": [],
+      "facts": [
+        "吸着できる種類のヤモリは壁やガラス、天井などを歩ける。",
+        "指の裏には微細な毛が密集し、その毛の先端も細かく枝分かれしている。",
+        "毛の先端が面に接近すると分子間に働く微弱な引力が生じ、多数の接触によって大きな付着力になる。",
+        "主な付着機構は吸盤や接着剤ではなく微細構造による乾いた付着である。",
+        "毛を面に沿わせるように動かすと付着し、指を反らして毛の角度を変えると離れやすくなる。"
+      ],
+      "parts": [
+        {
+          "text": "窓ガラスの向こう側に、小さなヤモリが張りついているのを見たことはありますか。平らな面を歩く様子を見ていると、足の裏がどんな形をしているのか気になります。今日は、壁を登るヤモリの指に隠された仕組みのお話です。",
+          "en": "Have you ever seen a little gecko clinging to the other side of a window? Watching it walk across a smooth surface may make you wonder what its feet look like underneath. Today we will explore the mechanism hidden in a wall-climbing gecko's toes."
+        },
+        {
+          "text": "ヤモリの仲間には、垂直なガラスを登ったり、天井を逆さまになって歩いたりできる種類がいます。手でつかまるような出っ張りが見当たらないところでも歩けます。どうやら、物に引っかかる爪だけでは説明できないようです。",
+          "en": "Some geckos can climb vertical glass and even walk upside down across a ceiling. They can do this on surfaces with no obvious ledges to grab. Claws that hook onto things cannot, on their own, explain what is happening."
+        },
+        {
+          "text": "その秘密を知るには、指の裏を大きく拡大してみる必要があります。そこには、肉眼では一本ずつ見分けられないほど細い毛が、たくさん並んでいます。さらに、その毛の先を詳しく見ると、もっと細かな枝に分かれていることが分かります。",
+          "en": "To find the secret, we need to magnify the underside of a toe. There are countless hairs, each too fine to distinguish with the naked eye. Magnify the tips further and you will find that each hair divides into even smaller branches."
+        },
+        {
+          "text": "こうした細かな構造があることで、毛の先は壁の表面に非常に近づくことができます。物をつくっている分子どうしには、ごく近くまで寄ったときに働く弱い引力があります。ヤモリの足は、この小さな力を利用しているのです。",
+          "en": "These tiny structures allow the ends of the hairs to get extremely close to the wall. Molecules exert a weak attractive force on one another when they come very close. Gecko feet make use of this tiny force."
+        },
+        {
+          "text": "ひとつひとつの接触で生まれる力は、ほんのわずかです。でも、指の裏には無数の毛が並び、その先も細かく分かれています。たくさんの毛の先が同時に面に触れることで、体を支えるほどの付着力が生まれるというわけです。",
+          "en": "The force at any individual point of contact is very small. But the toe has countless hairs, and each has branching tips. When many of these tips touch the surface at once, their combined attraction becomes strong enough to support the animal's body."
+        },
+        {
+          "text": "吸盤で面に張りついているのでも、のりのような液体を出しているのでもありません。指の裏の細かな形そのものが、面に付着する仕組みをつくっています。乾いたままでもくっつくところが、この足の面白い特徴のひとつです。",
+          "en": "The gecko does not cling by means of suction cups or by spreading a liquid glue. The tiny structures on the underside of its toes provide the means of attachment. One notable feature is that they can work while dry."
+        },
+        {
+          "text": "ここで、もうひとつ疑問が出てきます。体を支えられるほどしっかりつくのなら、次の一歩を踏み出すときに困らないのでしょうか。実は、毛が面に触れている角度を変えることで、くっつき方を調節することができるのです。",
+          "en": "This raises another question. If the attachment is strong enough to hold the gecko up, does that make taking the next step difficult? As it turns out, changing the angle at which the hairs meet the surface allows the gecko to adjust their grip."
+        },
+        {
+          "text": "指を置いて面に沿うように動かすと、毛の先が付着しやすくなります。反対に、指を反らせるようにして毛の向きを変えると、面から離れやすくなります。指の動きによって、しっかりつく状態と離れる状態を切り替えているのですね。",
+          "en": "Placing the toe down and moving it slightly along the surface helps the hair tips grip. Bending the toe back changes the angle of the hairs and makes them easier to release. The movement of the toe switches the foot between gripping and letting go."
+        },
+        {
+          "text": "すいすいと壁を登っていくヤモリの一歩には、見ただけでは分からないほど細かな形と、指の動きが関わっています。ガラスの向こうで足の裏が見えることがあったら、その小さな指がどんな仕組みで面についているか、思い出せそうです。",
+          "en": "Each seemingly effortless step up a wall depends on structures too small to see and on the movement of the toes. If you happen to glimpse a gecko's feet through a window, you may remember what makes those little toes cling to the glass."
+        }
+      ]
+    },
+    {
+      "id": "trivia.animal.08",
+      "genre": "animal",
+      "title": "ペンギンが身を寄せる冬",
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      },
+      "names": [
+        "南極"
+      ],
+      "facts": [
+        "コウテイペンギンは南極の冬に繁殖し、多くは海に張った氷の上で子育てを始める。",
+        "メスが産む卵は一つで、オスが足の上にのせて腹部の皮膚で覆い、温める。",
+        "抱卵中はメスが海へ餌を取りに行き、オスは餌を取らずに卵を守る。",
+        "オスは寒さや風に対して密集することで体から逃げる熱を減らす。",
+        "集団は固定されておらず、個体が移動して外側と内側の位置関係が変化する。",
+        "メスは海から戻るとひなに餌を与え、オスは海へ餌を取りに行く。"
+      ],
+      "parts": [
+        {
+          "text": "冷たい風の吹く場所では、風を受ける面を少なくするだけでも、体から逃げる熱が変わってきます。遠く離れた南極には、仲間どうしで身を寄せ合いながら、冬を過ごす鳥がいます。コウテイペンギンというペンギンの仲間です。",
+          "en": "In a cold, windy place, reducing how much of your body is exposed to the wind can make a difference to the heat you lose. Far away in Antarctica, there is a bird that spends the winter huddling close to its companions: the emperor penguin."
+        },
+        {
+          "text": "コウテイペンギンには、南極の冬に繁殖するという特徴があります。多くは、海に張った氷の上に集まって子育てを始めます。冬の寒さをしのぐだけではなく、その季節に次の世代を育てる準備も進めているというわけです。",
+          "en": "Emperor penguins have an unusual characteristic: they breed during the Antarctic winter. Many gather on frozen seawater to begin raising their young. They are not merely getting through the cold season; they are also preparing for the next generation."
+        },
+        {
+          "text": "メスが産む卵はひとつです。その卵を受け取って温める役目は、オスが担います。卵を氷の上に置く代わりに、自分の両足の上にそっとのせます。そして、おなかの下にある皮膚のひだをかぶせて、卵を冷たい外気から守るのです。",
+          "en": "The female lays a single egg, and the male takes over the task of keeping it warm. Instead of placing the egg on the ice, he balances it on his feet. A fold of skin beneath his belly covers the egg, shielding it from the cold outside air."
+        },
+        {
+          "text": "その間、メスは餌を取りに海へ向かいます。一方のオスは、卵を抱えたまま氷の上に残り、餌を取らずに過ごします。食べ物から新たなエネルギーを得られない時期だからこそ、体から熱を逃がしにくくすることが大切になります。",
+          "en": "Meanwhile, the female heads to sea to find food. The male remains on the ice with the egg and goes without feeding. With no new energy coming from food during this period, reducing heat loss becomes particularly important."
+        },
+        {
+          "text": "そこで見られるのが、たくさんのペンギンが、肩を寄せるようにして集まる行動です。体と体の間を狭くすると、冷たい風に直接さらされる部分が少なくなります。一羽で離れて立っている場合に比べ、熱を保ちやすくなるのです。",
+          "en": "This is when many penguins gather into a tightly packed huddle. As the gaps between their bodies narrow, less of each bird is directly exposed to the cold wind. They can retain heat more easily than they would standing apart."
+        },
+        {
+          "text": "ただし、この集団は、いつも同じ形で止まっているわけではありません。風を受ける側にいるペンギンが、集団の脇を少しずつ歩いて、風の当たりにくい側へ回ることがあります。集団全体の形も、時間とともに変わっていきます。",
+          "en": "The huddle does not remain still in one fixed shape. Penguins on the windward side may gradually shuffle along its edges and rejoin on the sheltered side. The shape of the whole gathering changes over time."
+        },
+        {
+          "text": "つまり、外側にいる顔ぶれも、内側にいる顔ぶれも、ずっと同じではないのです。仲間に囲まれている場所と、冷たい風を受ける場所との位置関係が、少しずつ入れ替わります。一羽一羽が動くことで、集団もゆっくりと動いていくのですね。",
+          "en": "In other words, the birds on the outside and those on the inside are not always the same individuals. Their positions gradually change between being surrounded by companions and being exposed to the wind. As individual birds move, the huddle itself slowly changes."
+        },
+        {
+          "text": "やがてメスが海から戻り、ひなに餌を与える時期がやってきます。卵を長く守ってきたオスも、ようやく餌を取りに海へ向かうことができます。氷の上で過ごす時間と、海で餌を取る時間を、親鳥が交代しながら子育てを続けます。",
+          "en": "Eventually, the female returns from the sea and feeds the chick. The male, after tending the egg for so long, can finally head out to feed himself. The parents continue raising their young by taking turns on the ice and at sea."
+        },
+        {
+          "text": "コウテイペンギンが冬の氷の上で身を寄せる姿には、寒さの中で卵を温め続けるための仕組みが隠れています。はまなす島からは遠い場所ですが、冷たい風の季節には、あのゆっくり動くペンギンの集団を思い浮かべることもありそうです。",
+          "en": "The sight of emperor penguins huddled on winter ice reveals one of the ways they keep their eggs warm in the cold. They are a long way from Hamanasu Island, but the season of chilly winds may bring those slowly moving gatherings to mind."
+        }
+      ]
+    },
+    {
+      "id": "trivia.animal.09",
+      "genre": "animal",
+      "title": "サケが生まれた川を探す方法",
+      "names": [],
+      "facts": [
+        "海へ下るサケの仲間は川で生まれ、海で成長して産卵のために川へ戻る。",
+        "多くの個体は生まれた川やその近くに帰るが、別の川へ入る個体もいる。",
+        "若いサケは海へ下る前の時期に生まれた川の水の化学的な特徴を覚える。",
+        "川の水に含まれる化学物質によるにおいを嗅覚で感知し、帰るときの手がかりにする。",
+        "海での長距離移動には地磁気などの手がかりも関わると考えられるが、仕組みの全体は解明されていない。"
+      ],
+      "parts": [
+        {
+          "text": "川が海に流れ込む場所には、海から川へ向かって泳いでくる魚もいます。サケの仲間です。広い海を泳ぎ回ったあと、生まれた川の近くへ帰ってくるものが多いことで知られています。いったい何を目印に、帰る場所を探しているのでしょうか。",
+          "en": "Where a river flows into the sea, some fish swim the other way, from the sea into the river. These include salmon. Many salmon return to the vicinity of their birthplace after roaming the ocean. What clues help them find their way back?"
+        },
+        {
+          "text": "海へ下るサケの仲間は、まず川で生まれます。しばらく淡水の中で過ごしたあと、川を下って海へ出ていきます。海で育ち、やがて卵を産む時期になると、再び川へ向かいます。一生のうちに、淡水と海水の両方で暮らす魚なのです。",
+          "en": "Sea-going salmon begin their lives in rivers. After spending some time in fresh water, they travel downstream to the ocean. They grow at sea and eventually head back toward rivers to reproduce. Their lives span both freshwater and marine environments."
+        },
+        {
+          "text": "帰る先は、いつでも最初に生まれた場所とぴったり同じというわけではありません。別の川に入るサケもいます。それでも、多くの個体が生まれた川やその近くへ戻ることから、何らかの手がかりを使って帰る場所を選んでいると分かります。",
+          "en": "The destination is not always precisely where the fish began its life. Some salmon enter other rivers. Nevertheless, the fact that many return to their natal river or its vicinity tells us that they use clues to choose where to go."
+        },
+        {
+          "text": "その手がかりのひとつが、川の水のにおいです。水は見た目がよく似ていても、その中にはさまざまな物質が溶け込んでいます。サケは嗅覚を使って水の中の物質を感じ取り、川の水が持っている化学的な特徴を見分けることができます。",
+          "en": "One of those clues is the scent of the river water. Different samples of water may look alike while containing various dissolved substances. With their sense of smell, salmon can detect substances in water and distinguish the chemical characteristics of a river."
+        },
+        {
+          "text": "しかも、帰るときになって初めて、その水の特徴を知るのではありません。若いサケは海へ出る前の時期に、生まれた川の水の特徴を覚えます。海で過ごす時間を経ても、その記憶が、後で川に戻るための手がかりになるのです。",
+          "en": "Salmon do not first learn these characteristics on the return journey. While still young, before heading out to sea, they learn the features of their home river's water. That memory can provide a clue even after their time in the ocean."
+        },
+        {
+          "text": "たとえば、川の流れが分かれている場所では、それぞれの流れから来る水に違いがあることになります。帰ってきたサケは、水のにおいを手がかりに、進んでいく方向を選ぶことができます。わたしたちが道の分かれ目で目印を探すのと似ています。",
+          "en": "At a river junction, for example, the water arriving from each branch can have different characteristics. Returning salmon can use the scent of the water as a clue to which way to go. It is a little like looking for a landmark where a road forks."
+        },
+        {
+          "text": "では、川から遠く離れた海の中でも、同じように水のにおいだけで泳ぐ方向を決めているのでしょうか。海での長い移動には、地球が持つ磁気なども手がかりになっていると考えられています。どの情報をどう使うか、まだ分かっていない部分もあります。",
+          "en": "But far out at sea, do salmon choose their direction using scent alone? The Earth's magnetic field is thought to be among the clues involved in their long ocean journeys. Exactly how they combine and use such information is not yet fully understood."
+        },
+        {
+          "text": "遠い海を進むときの手がかりと、川の中で行き先を探すときの手がかりは、必ずしも同じではありません。遠くから帰ってくることと、最後にどの流れへ入るかを決めること。その両方があって、生まれた場所に近づいていくのですね。",
+          "en": "The clues used far out at sea are not necessarily the same as those used within a river. There is the journey home across a great distance, and then there is the choice of which branch to enter. Both help bring the salmon closer to its birthplace."
+        },
+        {
+          "text": "港や川沿いを通るとき、海へ流れていく水は、魚にとって道の目印にもなるのだと考えると、いつもの川の見方が少し変わります。目には見えない水の特徴が、長い旅を終えようとするサケに、帰る場所を知らせているのです。",
+          "en": "When passing a harbor or a riverbank, it is worth remembering that water flowing out to sea can also be a landmark for fish. Invisible characteristics of the water help tell salmon nearing the end of a long journey where home lies."
+        }
+      ]
+    },
+    {
+      "id": "trivia.animal.10",
+      "genre": "animal",
+      "title": "クモの網には違う糸がある",
+      "names": [],
+      "facts": [
+        "円形の網を張るクモの仲間は用途によって性質の異なる糸を作る。",
+        "枠や放射状の糸には主に粘り気のない丈夫な糸を使う。",
+        "粘着性のある円網では、獲物を捕まえるらせん状の糸に粘り気のある液滴がつく。",
+        "クモは粘着性の低い放射状の糸などを移動の足場として利用する。",
+        "丈夫な糸は移動時の命綱としても使われる。",
+        "円形の網を張る種類の中には古い網を食べ、糸の成分を再利用するものがいる。"
+      ],
+      "parts": [
+        {
+          "text": "庭の木の枝や、軒下に張られた丸いクモの網。よく見ると、中心から外へ伸びている糸と、その間をつないでいる糸があります。どれも同じような細い糸に見えますが、実は役目によって、違った性質の糸が使われています。",
+          "en": "A round spider web strung between garden branches or beneath the eaves has threads that radiate from the center and others that connect them. The strands may all look much alike, but threads with different properties are used for different jobs."
+        },
+        {
+          "text": "今日取り上げるのは、丸い網を張るクモの仲間です。中でも、粘り気のある糸を使って虫を捕まえる種類の網を見てみましょう。網を支えるための糸と、虫を捕まえるための糸が組み合わさって、ひとつの形を作り上げています。",
+          "en": "Today we are looking at orb-weaving spiders, especially those whose webs use sticky silk to catch insects. The strands supporting the web and the strands catching insects work together to form a single structure."
+        },
+        {
+          "text": "まず、外側の枠にあたる部分と、中心から外へ向かって伸びる糸があります。自転車の車輪でいえば、輪の部分と、中心から輪へ伸びる細い棒に似ています。網のこうした部分には、主に粘り気のない丈夫な糸が使われます。",
+          "en": "First there is an outer frame, with threads reaching outward from the center. On a bicycle wheel, these would resemble the rim and the thin spokes extending from the hub. These parts of the web are made mainly from strong, non-sticky silk."
+        },
+        {
+          "text": "それから、中心の周りをぐるぐると取り囲むように、獲物を捕まえるための糸が張られます。この糸は、枠を支える糸とは性質が違います。粘着性のある円形の網では、糸の表面に粘り気のある小さな液の粒が並んでいます。",
+          "en": "Then the catching thread winds around the center in a spiral. Its properties differ from those of the supporting strands. In a sticky orb web, tiny droplets of adhesive liquid line the surface of the catching thread."
+        },
+        {
+          "text": "網に飛んできた虫が触れたとき、その糸の粘り気が虫をとどめる役目を果たします。網全体の形を保つ部分と、触れた物をつかまえる部分を、同じ性質の糸で作る必要はないのです。一本ずつの役目が違っていても、網として働きます。",
+          "en": "When a flying insect touches the web, the sticky thread helps hold it in place. The parts that maintain the shape of the web and the parts that catch things do not need to be made of identical silk. Strands with different jobs work together as a web."
+        },
+        {
+          "text": "では、網を作ったクモ自身が、そこを歩くときはどうするのでしょう。中心から伸びる糸など、粘り気の少ない部分を足場として使うことができます。網には、虫を捕まえる場所ばかりでなく、クモ自身が動くための道もあるわけです。",
+          "en": "What happens when the spider itself walks across the web? It can use less sticky areas, such as the threads radiating from the center, as footholds. The web has routes for its maker to travel along as well as areas for catching insects."
+        },
+        {
+          "text": "丈夫な糸には、網を支える以外の使い道もあります。クモが移動するときに、糸をつなぎ止めておけば、落ちそうになった場合の命綱にもなります。網の骨組みに使う糸と、移動するときに体を支える糸には、共通する役割があるのですね。",
+          "en": "Strong silk also has uses beyond supporting a web. If the spider anchors a thread as it moves, that strand can serve as a safety line in case it falls. Silk that forms a web's framework and silk that supports the spider during movement have a function in common."
+        },
+        {
+          "text": "もうひとつ、面白いのは、古くなった網の扱いです。丸い網を張る種類の中には、網を作り直すときに、それまで使っていた糸を食べるものがいます。体の中に取り込むことで、糸を作っていた成分を再び利用することができるのです。",
+          "en": "Another notable feature is what happens to an old web. Some orb weavers eat the silk from their previous web when rebuilding it. By taking it back into their bodies, they can reuse some of the materials from which the silk was made."
+        },
+        {
+          "text": "木の枝の間にある小さな網にも、枠を支える糸、虫を捕まえる糸、クモが移動するための道が組み合わさっています。遠目にはどれも同じ糸に見える丸い網ですが、場所によって違う役目を持った、細かな構造物なのです。",
+          "en": "Even a small web between tree branches combines supporting strands, catching threads and paths for the spider itself. From a distance, the threads of a round web may look identical, but they form a delicate structure whose different parts have different purposes."
+        }
+      ]
+    }
+  ]
+}

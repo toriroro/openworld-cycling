@@ -19,7 +19,7 @@ const snap = (name) => page.screenshot({ path: `${out}/${name}.png` });
 const g = (fn, arg) => page.evaluate(fn, arg);
 const result = { errors };
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await settle();
 await page.waitForFunction(() => window.__dev.game.streetWork !== null && window.__dev.game.ride?.road, null, { timeout: 60000 });
 await page.click(".menu-btn");

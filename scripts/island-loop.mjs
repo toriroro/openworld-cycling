@@ -29,7 +29,7 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 const g = (fn, arg) => page.evaluate(fn, arg);
-await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=11&weather=clear&x=${WAY[0][1]}&z=${WAY[0][2]}`);
+await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=11&weather=clear&x=${WAY[0][1]}&z=${WAY[0][2]}`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 await g((scale) => {
   const gm = window.__dev.game;

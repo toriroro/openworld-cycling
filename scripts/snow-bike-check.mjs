@@ -15,7 +15,7 @@ for (const weather of ["snow", "clear"])
     const name = `${weather}-pace${pace}`;
     const page = await browser.newPage({ viewport: { width: 874, height: 342 } });
     page.on("pageerror", (e) => result.errors.push(`${name}: ${e}`));
-    await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=12&weather=${weather}&x=312.5&z=312.5`);
+    await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=12&weather=${weather}&x=312.5&z=312.5`);
     await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
     await page.evaluate((pace) => window.__dev.game.setPace(pace), pace);
     await page.waitForTimeout(1500);

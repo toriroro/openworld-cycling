@@ -18,7 +18,7 @@ const WORLDS = [
 const result = {};
 for (const w of WORLDS) {
   const page = await browser.newPage({ viewport: { width: 960, height: 600 } });
-  await page.goto(`${base}/?fresh=1&notitle=1&time=10&weather=clear${w.query}`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=10&weather=clear${w.query}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   // 眺める・道なり・交通なし・30fps の上限なし。ページの中で 1 フレームごとに記録する
   await page.evaluate(() => {

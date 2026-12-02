@@ -16,7 +16,7 @@ const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
-await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=${process.env.TIME || 11}&weather=${process.env.WEATHER || "cloudy"}`);
+await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=${process.env.TIME || 11}&weather=${process.env.WEATHER || "cloudy"}`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 await page.evaluate(() => {
   const v = window.__dev.view;

@@ -22,7 +22,7 @@ for (const [label, vp, pad] of [
   page.on("console", (m) => m.type() === "error" && result.errors.push(`${label}: ${m.text()}`));
   const g = (fn, arg) => page.evaluate(fn, arg);
   const snap = (name) => page.screenshot({ path: `${out}/${label}-${name}.png` });
-  await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=11&weather=clear`);
+  await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.market && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   if (pad) await page.addStyleTag({ content: `:root { --safe-l: ${pad}px !important; --safe-r: ${pad}px !important; --safe-b: 8px !important; }` });
 

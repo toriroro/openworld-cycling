@@ -140,20 +140,29 @@ export class MapOverlay {
   }
 
   private toggleLayer(key: MapLayerKey | "all") {
-    if (key === "all") this.layers = this.layers.size === ALL_MAP_LAYERS.size ? new Set() : new Set(ALL_MAP_LAYERS);
+    if (key === "all") this.layers = [...this.avail].every((k) => this.layers.has(k)) ? new Set() : new Set(ALL_MAP_LAYERS);
     else if (this.layers.has(key)) this.layers.delete(key);
     else this.layers.add(key);
     void platform.storage.save(LAYERS_KEY, JSON.stringify([...this.layers]));
     this.applyLayers();
   }
 
+  /** 段でまだ出さない絞り込み（開放の草案）。その札を隠し、地図にも出さない。覚えた組は変えない */
+  private avail: ReadonlySet<MapLayerKey> = ALL_MAP_LAYERS;
+  setAvailable(keys: ReadonlySet<MapLayerKey>) {
+    this.avail = keys;
+    this.applyLayers();
+  }
+
   private applyLayers() {
+    const shown = new Set([...this.layers].filter((k) => this.avail.has(k)));
     for (const [k, b] of this.chips) {
-      const on = k === "all" ? this.layers.size === ALL_MAP_LAYERS.size : this.layers.has(k);
+      const on = k === "all" ? [...this.avail].every((x) => shown.has(x)) : shown.has(k);
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", String(on));
+      if (k !== "all") b.classList.toggle("hidden", !this.avail.has(k));
     }
-    this.map?.setLayers(this.layers);
+    this.map?.setLayers(shown);
   }
 
   private zoom(f: number) {

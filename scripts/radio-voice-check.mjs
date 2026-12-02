@@ -24,7 +24,7 @@ await page.addInitScript(() => {
   window.__dt = 0;
   Date.now = () => orig() + window.__dt * 1000;
 });
-await page.goto(`${base}/?play=delivery&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.game?.ride?.road, null, { timeout: 240000 });
 await page.keyboard.press("Shift");
 await page.waitForTimeout(2500);

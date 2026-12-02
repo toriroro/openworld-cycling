@@ -54,7 +54,7 @@ if (want("watch")) {
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${base}/?fresh=1`);
+  await page.goto(`${base}/?fresh=1&unlock=all`);
   await ready(page);
   await page.evaluate(() => window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyV" })));
   await page.evaluate(() => window.dispatchEvent(new KeyboardEvent("keyup", { code: "KeyV" })));
@@ -139,7 +139,7 @@ if (want("audio")) {
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${base}/?fresh=1`);
+  await page.goto(`${base}/?fresh=1&unlock=all`);
   await ready(page);
   const before = await page.evaluate(() => window.__dev.soundInfo());
   await page.mouse.click(640, 400);

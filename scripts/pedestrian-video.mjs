@@ -56,7 +56,7 @@ for (const [name, q] of [["lineup-side", "view=side&group=0"], ["lineup-quarter"
 // 2. ゲームの中: 歩いている人を 1 人選び、横に並んで追う
 await record("street-follow", async (page) => {
   const t0 = Date.now();
-  await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=${process.env.TIME || 11}&weather=clear&x=${x}&z=${z}`);
+  await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=${process.env.TIME || 11}&weather=clear&x=${x}&z=${z}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road && window.__dev.view.pedestrians.real.ready, null, { timeout: 240000, polling: 250 });
   await page.evaluate(() => {
     // 画面の部品を隠す（描画の面とそれを含む物だけ残す）

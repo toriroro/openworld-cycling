@@ -1,0 +1,119 @@
+{
+  "steps": [
+    {
+      "name": "2-arcade-locked",
+      "target": "arcade",
+      "placed": {
+        "road": "h408_13",
+        "s": 45,
+        "dir": 1,
+        "d": 380.33134665151624,
+        "x": 420.000001373291,
+        "z": 0,
+        "junction": "hj274"
+      },
+      "entered": false,
+      "uTurns0": 0,
+      "uTurns": 0,
+      "flashes": [
+        "この先は商店街。あと 6 件届けると通れる"
+      ],
+      "end": {
+        "delivered": 0,
+        "areas": [
+          "center"
+        ],
+        "areaVisit": [],
+        "gate": true,
+        "tip": "あと 6 件で商店街へ通れる（地区 1 / 6）",
+        "flash": null,
+        "cut": null
+      }
+    },
+    {
+      "name": "5-arcade-open",
+      "placed": {
+        "road": "h408_13",
+        "s": 45,
+        "dir": 1,
+        "d": 380.33134665151624,
+        "x": 420.000001373291,
+        "z": 0,
+        "junction": "hj274"
+      },
+      "areasSeen": [
+        "center",
+        "arcade"
+      ]
+    },
+    {
+      "name": "6-port-locked",
+      "target": "port",
+      "placed": {
+        "road": "h263_14",
+        "s": 1,
+        "dir": 1,
+        "d": 642.737933441062,
+        "x": 500,
+        "z": 635.0000003051758
+      },
+      "entered": false,
+      "uTurns0": 0,
+      "uTurns": 1,
+      "flashes": [
+        "この先は港。あと 2 件届けると通れる"
+      ],
+      "end": {
+        "delivered": 6,
+        "areas": [
+          "center",
+          "arcade"
+        ],
+        "areaVisit": [
+          "arcade"
+        ],
+        "gate": true,
+        "tip": "すずらん横丁の門に寄ると手当 1,000 円（押すと経路）",
+        "flash": null,
+        "cut": null
+      }
+    }
+  ],
+  "errors": [],
+  "start": {
+    "delivered": 0,
+    "areas": [
+      "center"
+    ],
+    "areaVisit": [],
+    "gate": true,
+    "tip": "あと 6 件で商店街へ通れる（地区 1 / 6）",
+    "flash": null,
+    "cut": null
+  },
+  "opened": {
+    "delivered": 6,
+    "areas": [
+      "center"
+    ],
+    "areaVisit": [],
+    "gate": true,
+    "tip": "今日の目当て 0 / 3",
+    "flash": null,
+    "cut": "配達圏を広げる届けた件数で地区が開く。開いた地区へ通れて、注文も来る"
+  },
+  "afterOpen": {
+    "delivered": 6,
+    "areas": [
+      "center",
+      "arcade"
+    ],
+    "areaVisit": [
+      "arcade"
+    ],
+    "gate": true,
+    "tip": "すずらん横丁の門に寄ると手当 1,000 円（押すと経路）",
+    "flash": null,
+    "cut": null
+  }
+}

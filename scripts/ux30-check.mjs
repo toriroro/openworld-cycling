@@ -20,7 +20,7 @@ for (const v of [
   const page = await (await browser.newContext({ viewport: { width: v.w, height: v.h }, deviceScaleFactor: 1, hasTouch: v.touch })).newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear${v.touch ? "&touch=1" : ""}`);
+  await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear${v.touch ? "&touch=1" : ""}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   if (v.safe) await page.addStyleTag({ content: `:root{--safe-l:${v.safe}px !important;--safe-r:${v.safe}px !important}` });
   await page.evaluate(() => {

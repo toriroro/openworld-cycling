@@ -712,7 +712,8 @@ export class WorldMap {
     if (shade) {
       const [ax, ay] = [(shade.x0 - v.x0) / this.mpp, (shade.z0 - v.z0) / this.mpp];
       ctx.save();
-      ctx.globalAlpha = 0.38;
+      // 開いていない地区は通れない（地区の開放の草案）ので、はっきり暗くする（前は 0.38 で、地形の色に紛れて見分けにくかった）
+      ctx.globalAlpha = 0.62;
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(shade.image, ax, ay, (shade.x1 - shade.x0) / this.mpp, (shade.z1 - shade.z0) / this.mpp);
       ctx.restore();

@@ -14,7 +14,7 @@ for (const lang of ["ja", "en"]) {
   await page.routeWebSocket(/.*/, () => {});
   page.on("pageerror", (e) => result.errors.push(`${lang}: ${e}`));
   page.on("console", (m) => m.type() === "error" && !/favicon|api|Failed to load resource/.test(m.text()) && result.errors.push(`${lang}: ${m.text()}`));
-  await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=11&weather=clear&lang=${lang}`);
+  await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=11&weather=clear&lang=${lang}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
   await page.waitForTimeout(1500);
   // 地区を全部開き、届けた件数を進める（開業の前）

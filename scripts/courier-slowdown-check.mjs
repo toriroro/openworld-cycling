@@ -18,7 +18,7 @@ const page = await (await browser.newContext({ viewport: { width: 874, height: 3
 page.on("pageerror", (e) => result.errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && result.errors.push(m.text()));
 const g = (fn, arg) => page.evaluate(fn, arg);
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 await page.mouse.click(437, 40);
 await g(() => window.__dev.game.coach?.setOff(true));

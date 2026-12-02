@@ -13,7 +13,7 @@ for (const world of ["hokkaido", "generated"])
     const page = await browser.newPage({ viewport: vp });
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
-    await page.goto(`${base}/?world=${world}&fresh=1&notitle=1&time=10&weather=clear&quality=${quality}`);
+    await page.goto(`${base}/?world=${world}&fresh=1&unlock=all&notitle=1&time=10&weather=clear&quality=${quality}`);
     await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
     await page.waitForTimeout(1500);
     const s = await page.evaluate(() => {

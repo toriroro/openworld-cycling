@@ -30,7 +30,7 @@ for (const [name, world, x, z] of PLACES.filter(([n]) => !only || only.has(n))) 
   page.on("pageerror", (e) => errors.push(String(e)));
   const t0 = Date.now();
   const at = x === null ? "" : `&x=${x}&z=${z}`;
-  await page.goto(`${base}/?world=${world}&fresh=1&notitle=1&time=10&weather=clear&quality=${quality}${at}`);
+  await page.goto(`${base}/?world=${world}&fresh=1&unlock=all&notitle=1&time=10&weather=clear&quality=${quality}${at}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 300000, polling: 250 });
   const loadSec = (Date.now() - t0) / 1000;
   await page.evaluate(() => {

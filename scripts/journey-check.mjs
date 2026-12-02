@@ -27,7 +27,7 @@ for (const w of WORLDS) {
   const settle = () => page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   const info = () => page.evaluate(() => window.__dev.journeyInfo());
   // 冒険で始めて、旅に出る（画面のボタン）
-  await page.goto(`${base}/?fresh=1&notitle=1&time=10&weather=clear${w.query}`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=10&weather=clear${w.query}`);
   await settle();
   await page.evaluate(() => window.__dev.startAdventure());
   await settle();

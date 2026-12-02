@@ -12,7 +12,7 @@ const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 
 const page = await (await browser.newContext({ viewport: { width: 874, height: 342 }, hasTouch: true })).newPage();
 const result = { errors: [] };
 page.on("pageerror", (e) => result.errors.push(String(e)));
-await page.goto(`${base}/?play=cycling&fresh=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?play=cycling&fresh=1&unlock=all&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.game?.ride?.road, null, { timeout: 240000 });
 // 最初の操作で音が始まる
 await page.mouse.click(437, 120);

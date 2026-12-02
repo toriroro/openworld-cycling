@@ -18,7 +18,7 @@ const settle = () => page.waitForFunction(() => window.__dev?.state().ready && w
 const snap = (name) => page.screenshot({ path: `${out}/${name}.png` });
 const g = (fn, arg) => page.evaluate(fn, arg);
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=10&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=10&weather=clear`);
 await settle();
 await page.waitForFunction(() => window.__dev.game.addresses !== null && window.__dev.game.deliveryArea !== null, null, { timeout: 60000 });
 const result = { errors };

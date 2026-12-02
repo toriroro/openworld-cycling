@@ -36,7 +36,7 @@ for (const [name, vp] of [
   const safe = () => (name === "landscape" ? page.addStyleTag({ content: ":root { --safe-l: 61px !important; --safe-r: 61px !important; --safe-b: 8px !important; }" }) : null);
 
   // 1. はじめから少し進めた所で保存し、保存した時刻を 7 時間 12 分前にずらす
-  await page.goto(`${base}/?${q}&fresh=1`);
+  await page.goto(`${base}/?${q}&fresh=1&unlock=all`);
   await ready(page);
   await page.evaluate(async () => {
     const gm = window.__dev.game;

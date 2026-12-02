@@ -20,7 +20,7 @@ const g = (fn, arg) => page.evaluate(fn, arg);
 const result = { errors };
 const save = () => writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 2));
 
-await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road && window.__dev.game.market && window.__dev.game.streetWork, null, { timeout: 240000, polling: 250 }).catch(async (e) => {
   // 同じフォルダのほかの作業の書きかけでページが読めない時は、頁の誤りを残して止める
   result.note = `読み込めなかった: ${e.message.split("\n")[0]}`;

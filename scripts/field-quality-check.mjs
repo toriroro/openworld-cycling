@@ -58,7 +58,7 @@ for (const [name, x, z] of places.filter(([n]) => !only || only.has(n))) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto(`${base}/?world=${WORLD}&fresh=1&notitle=1&time=11&weather=clear&x=${x}&z=${z}`);
+  await page.goto(`${base}/?world=${WORLD}&fresh=1&unlock=all&notitle=1&time=11&weather=clear&x=${x}&z=${z}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   await page.evaluate(() => {
     const v = window.__dev.view;

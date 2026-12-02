@@ -22,7 +22,7 @@ const page = await browser.newPage({ viewport: { width: 800, height: 500 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 const ready = () => page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road && !(window.__dev.view.realBuildings?.pending), null, { timeout: 240000, polling: 250 });
 await ready();
 const area = await page.evaluate(() => {
@@ -292,7 +292,7 @@ for (const t of todo) {
     } catch (e) {
       if (attempt >= 2) throw e;
       console.log(`${t.i},${t.j} やり直し（${String(e).slice(0, 120)}）`);
-      await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+      await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
       await ready();
     }
   }

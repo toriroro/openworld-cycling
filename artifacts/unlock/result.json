@@ -1,0 +1,170 @@
+{
+  "steps": [
+    {
+      "name": "start",
+      "stage": 0,
+      "feat": {
+        "requests": false,
+        "shops": false,
+        "areas": false,
+        "turf": false,
+        "join": false,
+        "company": false,
+        "lines": false
+      },
+      "buttons": {
+        "装備": false,
+        "順位": false,
+        "経営": false,
+        "マイページ": true,
+        "配達": true
+      },
+      "tip": "あと 6 件で商店街へ通れる（地区 1 / 6）",
+      "rests": 0,
+      "join": false,
+      "joinChoices": [],
+      "company": null
+    },
+    {
+      "name": "trouble",
+      "stage": 1,
+      "feat": {
+        "requests": true,
+        "shops": true,
+        "areas": false,
+        "turf": false,
+        "join": false,
+        "company": false,
+        "lines": false
+      },
+      "buttons": {
+        "装備": true,
+        "順位": false,
+        "経営": false,
+        "マイページ": true,
+        "配達": true
+      },
+      "tip": "あと 3 件で商店街へ通れる（地区 1 / 6）",
+      "rests": 61,
+      "join": false,
+      "joinChoices": [],
+      "company": null
+    },
+    {
+      "name": "areas",
+      "stage": 2,
+      "feat": {
+        "requests": true,
+        "shops": true,
+        "areas": true,
+        "turf": false,
+        "join": false,
+        "company": false,
+        "lines": false
+      },
+      "buttons": {
+        "装備": true,
+        "順位": false,
+        "経営": false,
+        "マイページ": true,
+        "配達": true
+      },
+      "tip": "今日の目当て 0 / 3",
+      "rests": 61,
+      "join": false,
+      "joinChoices": [],
+      "company": null
+    },
+    {
+      "name": "turf",
+      "stage": 3,
+      "feat": {
+        "requests": true,
+        "shops": true,
+        "areas": true,
+        "turf": true,
+        "join": false,
+        "company": false,
+        "lines": false
+      },
+      "buttons": {
+        "装備": true,
+        "順位": true,
+        "経営": false,
+        "マイページ": true,
+        "配達": true
+      },
+      "tip": "すずらん横丁の門に寄ると手当 1,000 円（押すと経路）",
+      "rests": 61,
+      "join": false,
+      "joinChoices": [],
+      "company": null
+    },
+    {
+      "name": "join",
+      "stage": 4,
+      "feat": {
+        "requests": true,
+        "shops": true,
+        "areas": true,
+        "turf": true,
+        "join": true,
+        "company": false,
+        "lines": false
+      },
+      "buttons": {
+        "装備": true,
+        "順位": true,
+        "経営": false,
+        "マイページ": true,
+        "配達": true
+      },
+      "tip": "すずらん横丁の門に寄ると手当 1,000 円（押すと経路）",
+      "rests": 61,
+      "join": true,
+      "joinChoices": [
+        "はまなす便に入る",
+        "ハスカップ便に入る",
+        "シマエナガ便に入る",
+        "一人で続ける"
+      ],
+      "company": null
+    },
+    {
+      "name": "rise",
+      "stage": 5,
+      "feat": {
+        "requests": true,
+        "shops": true,
+        "areas": true,
+        "turf": true,
+        "join": true,
+        "company": true,
+        "lines": false
+      },
+      "buttons": {
+        "装備": true,
+        "順位": true,
+        "経営": true,
+        "マイページ": true,
+        "配達": true
+      },
+      "tip": "すずらん横丁の門に寄ると手当 1,000 円（押すと経路）",
+      "rests": 61,
+      "join": false,
+      "joinChoices": [],
+      "company": "c0"
+    }
+  ],
+  "errors": [],
+  "picked": "はまなす便に入る",
+  "mapChips": [
+    "全部",
+    "住所",
+    "頼み事",
+    "店",
+    "自販機",
+    "名所",
+    "縄張り"
+  ]
+}

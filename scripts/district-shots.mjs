@@ -15,7 +15,7 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 const at = process.env.AT ? process.env.AT.split(",").map(Number) : null;
-await page.goto(`${base}/?fresh=1&notitle=1${at ? `&x=${at[0]}&z=${at[1]}` : ""}`);
+await page.goto(`${base}/?fresh=1&unlock=all&notitle=1${at ? `&x=${at[0]}&z=${at[1]}` : ""}`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled, null, { timeout: 180000, polling: 250 });
 await page.evaluate(() => {
   const d = window.__dev;

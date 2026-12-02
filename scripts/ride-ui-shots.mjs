@@ -20,7 +20,7 @@ for (const [name, vp, safe] of [
   page.on("pageerror", (e) => result.errors.push(`${name}: ${e}`));
   page.on("console", (m) => m.type() === "error" && result.errors.push(`${name}: ${m.text()}`));
   const g = (fn, arg) => page.evaluate(fn, arg);
-  await page.goto(`${base}/?fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+  await page.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
   if (safe) await page.addStyleTag({ content: `:root{--safe-l:${safe}px !important;--safe-r:${safe}px !important;--safe-b:8px !important}` });
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   await g(() => window.__dev.game.coach?.setOff(true));

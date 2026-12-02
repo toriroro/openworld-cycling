@@ -1,0 +1,273 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.plant.01",
+      "genre": "plant",
+      "title": "冬も緑の針葉樹",
+      "names": [],
+      "facts": [
+        "マツなどの常緑針葉樹は冬にも葉を保つ。",
+        "針状の葉は細く厚く、体積に対する表面積が小さいため水分を失いにくい。",
+        "葉の表面を覆うろう質と、気孔を閉じる働きは水分の損失を抑える。",
+        "土が凍ると根から水を補いにくく、冬も葉から水分が失われることがある。",
+        "冬の光合成は抑えられるが、条件がよければ行われ、春も残った葉を利用できる。",
+        "常緑樹も古い葉を落として新しい葉に入れ替える。"
+      ],
+      "parts": [
+        {
+          "text": "雪の積もった町を眺めると、すっかり葉を落とした木々の間に、緑色の枝を伸ばすマツのような木が見つかります。寒い冬になっても葉が残っている木には、どんな仕組みがあるのでしょうか。",
+          "en": "Look across a snowy town and you may spot a tree such as a pine, its green branches standing among trees that have lost all their leaves. How do some trees manage to keep their foliage through the cold winter?"
+        },
+        {
+          "text": "冬も緑の葉をつけている木を、常緑樹と呼びます。マツの仲間の多くは常緑樹です。細長くて針のように見える部分が葉にあたります。広い葉をつける木とは、葉の形がずいぶん違いますね。",
+          "en": "Trees that stay green through winter are called evergreens. Many members of the pine family are evergreen. Those slender, needle-shaped parts are their leaves, quite different from the broad leaves of many other trees."
+        },
+        {
+          "text": "細い針のような葉は、平たく広い葉に比べると、厚みのある形をしています。葉の中身の大きさに対して、外の空気に触れる面が小さくなる形です。そのため、水分が外へ逃げにくくなります。",
+          "en": "Needle-shaped leaves tend to be relatively thick compared with broad, flat leaves. Their shape gives them less exposed surface for the amount of tissue inside, helping reduce water loss."
+        },
+        {
+          "text": "葉の表面には、ろうのような成分でできた覆いもあります。これも水分を保つための仕組みです。さらに、葉には気孔という小さな出入り口があり、そこを閉じることで、水が逃げる量を抑えられます。",
+          "en": "The leaves also have a protective coating made of waxy substances. This helps retain moisture. They have tiny openings called stomata, too, which can close to limit the amount of water escaping."
+        },
+        {
+          "text": "寒い季節には、水の補給が難しくなります。地面の中の水が凍っていると、根から水を取り入れにくいからです。雪がたくさん積もっている場所でも、木が使える水が十分にあるとは限らないのですね。",
+          "en": "Water can be harder to replenish in cold weather. When water in the ground freezes, roots have difficulty absorbing it. Even a place covered in snow does not necessarily offer a tree enough usable water."
+        },
+        {
+          "text": "葉を残している以上、冬の間も水分を失うことがあります。日差しや風のある日には、葉から水分が逃げることもあります。針のような形や表面の覆いは、そうした水分の損失を減らすのに役立ちます。",
+          "en": "As long as the leaves remain, the tree can still lose moisture in winter. Sunny or windy days can draw water out of the foliage. The needles and their protective coating help limit that loss."
+        },
+        {
+          "text": "冬の間は、光を使って養分を作る光合成も、盛んな時期に比べて抑えられています。ただし、気温などの条件がよければ光合成を行えます。春を迎えたときにも、残しておいた葉を使うことができます。",
+          "en": "Photosynthesis, the process of making sugars using light, generally slows during winter. It can still take place when conditions such as temperature are favorable. The leaves that remain are also available when spring arrives."
+        },
+        {
+          "text": "ところで、常緑樹という名前から、一枚の葉がいつまでも残るように思えるかもしれません。実際には古い葉も落ちます。葉を少しずつ入れ替えているので、木全体としては緑色を保っていられるのです。",
+          "en": "The name evergreen might suggest that each leaf lasts forever. In fact, old leaves fall as well. By replacing their foliage gradually, these trees can maintain an overall green appearance."
+        },
+        {
+          "text": "雪の日に見える緑の枝は、冬に合わせた葉の形と、水分を守る仕組みがあってこそのものです。葉を全部落とさずに冬を過ごす木には、細い針の一本一本に、こうした特徴が備わっているのですね。",
+          "en": "The green branches visible on a snowy day owe their color to leaves suited to cold conditions and equipped to conserve moisture. Each slender needle carries features that help the tree keep its foliage through winter."
+        }
+      ],
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      }
+    },
+    {
+      "id": "trivia.plant.02",
+      "genre": "plant",
+      "title": "空を回って落ちるカエデの実",
+      "names": [],
+      "facts": [
+        "カエデの実は翼のある二つの部分からなり、成熟すると分かれる。",
+        "翼のある果実は翼果と呼ばれ、種子の部分が重く翼は軽い。",
+        "翼果は落下時の空気の流れで自転する。",
+        "回転する翼の前縁付近の渦が揚力を生み、落下を遅くする。",
+        "ゆっくり落ちることで風に運ばれる時間が増え、種子の散布範囲が広がりうるが、落下地点は風向きや風の強さにも左右される。"
+      ],
+      "parts": [
+        {
+          "text": "木の実の中には、カエデのように、地面へまっすぐ落ちるのではなく、くるくると回りながら降りてくるものがあります。小さな翼を持つこの木の実は、どんな仕組みで空を飛んでいるのでしょうか。",
+          "en": "Some tree fruits, such as those of the maple, spiral down instead of falling straight to the ground. How do these little winged fruits travel through the air?"
+        },
+        {
+          "text": "枝についているカエデの実を見ると、小さな翼が二枚並んでいます。それぞれの翼の根元には、種子の入ったふくらみがあります。実が熟すと、この二つの部分が分かれ、一枚ずつの翼を持った形になります。",
+          "en": "A maple fruit on its branch has two little wings side by side. At the base of each wing is a bulge containing a seed. When the fruit ripens, its two halves separate, leaving each with a single wing."
+        },
+        {
+          "text": "こうした翼を持つ果実を、翼果と呼びます。翼果は、翼の先まで同じ重さではありません。種子が入っている根元の部分は重く、そこから細長く伸びる翼の部分は軽いので、重さが片側に偏っています。",
+          "en": "A winged fruit like this is called a samara. Its weight is not evenly distributed. The base containing the seed is heavier, while the long wing extending from it is light, so most of the weight lies toward one end."
+        },
+        {
+          "text": "枝を離れた翼果が落ち始めると、翼に空気が当たります。その力で実が回り始め、やがて種子のある方を中心に近づけた形で回転します。ヘリコプターの羽根に似ていますが、動力はついていません。",
+          "en": "As a samara starts falling from the branch, air flows against its wing and makes it spin. It settles into a rotation with the seed end near the center. It resembles a helicopter blade, but has no motor."
+        },
+        {
+          "text": "回転しながら落ちていく翼の、空気が当たる側の縁には、渦ができます。この渦を伴う空気の流れによって、翼には上向きの力が働きます。この力は揚力と呼ばれ、実が落ちる速さを抑えています。",
+          "en": "A swirl of air forms near the leading edge of the spinning wing. The airflow associated with that vortex produces an upward force called lift, slowing the fruit’s descent."
+        },
+        {
+          "text": "翼果が地面に着くまでの時間は、翼がなくて速く落ちる場合より長くなります。その間に横から風が吹いていれば、風に乗って移動することができます。回転は、ただ見た目が面白いだけではないのです。",
+          "en": "A samara remains airborne longer than it would if it simply fell quickly without a wing. If a breeze is blowing sideways, it can carry the fruit along. The spinning is more than just an interesting sight."
+        },
+        {
+          "text": "ここで飛んでいるのは、種子を包んだ実そのものです。種子と翼が一緒になっているため、風で運ばれた先にも種子が残ります。親の木の真下に落ちるだけでなく、離れた場所へ届く可能性が生まれます。",
+          "en": "What flies through the air is the fruit itself, with the seed inside. Because the seed and wing travel together, the seed arrives wherever the wind carries it. It has a chance of reaching somewhere beyond the base of its parent tree."
+        },
+        {
+          "text": "もちろん、どの実も遠くまで飛ぶとは限りません。落ちていく間の風向きや風の強さによって、運ばれる場所は変わります。同じ枝から離れた実でも、風を受けることで、それぞれ違うところへ落ちていきます。",
+          "en": "Of course, not every fruit travels a long way. Its destination depends on the direction and strength of the wind during its fall. Fruits leaving the same branch can be carried to different places."
+        },
+        {
+          "text": "道沿いの木から、翼のついた実がくるくると回りながら落ちてくるのは、重い種子と軽い翼の組み合わせが生む、小さな飛行です。風のある日には、どんな場所まで運ばれていくのでしょうね。",
+          "en": "A winged fruit spinning down from a roadside tree is a tiny flight made possible by the combination of a heavy seed and a light wing. On a breezy day, I wonder where it might land."
+        }
+      ]
+    },
+    {
+      "id": "trivia.plant.03",
+      "genre": "plant",
+      "title": "ハスの葉を転がる水滴",
+      "names": [],
+      "facts": [
+        "ハスの葉の上面は水を強くはじき、水滴が丸くなりやすい。",
+        "葉の表面には微小な突起があり、その上にさらに細かなろう質の結晶がある。",
+        "ろう質は水となじみにくく、微細な凹凸の隙間に空気が残ることで水と葉の接触面積が小さくなる。",
+        "水滴は転がるときに付着した汚れの粒を運び去ることがある。",
+        "この自浄作用はハスの葉にちなむロータス効果と呼ばれる。",
+        "ハスの表面構造は人工の撥水性や自浄性を持つ材料の研究にも利用されている。"
+      ],
+      "parts": [
+        {
+          "text": "池のハスの葉に、雨のしずくが乗っているところを見たことはありますか。水は葉の上に薄く広がらず、丸い粒になっていて、葉が傾くと、その粒はころころと転がりながら葉の外へ落ちていきます。",
+          "en": "Have you ever seen raindrops resting on a lotus leaf in a pond? Rather than spreading out into a thin film, the water forms round beads that roll over the edge when the leaf tilts."
+        },
+        {
+          "text": "ハスの葉の上の面には、水をとても強くはじく性質があります。葉は離れたところから見るとなめらかに見えますが、細かな部分まで調べてみると、見た目とは違った形をしていることが分かります。",
+          "en": "The upper surface of a lotus leaf repels water remarkably well. From a distance it looks smooth, but a close examination reveals a rather different structure."
+        },
+        {
+          "text": "顕微鏡で葉の表面を拡大すると、小さな突起がたくさん並んでいます。さらに細かく見ると、その突起の表面に、ろうのような成分でできた小さな結晶があります。大小の凹凸が重なっているのです。",
+          "en": "Under a microscope, the surface is covered with tiny bumps. Look closer still and you find minute crystals of a waxy substance coating those bumps. The leaf has layers of texture at different scales."
+        },
+        {
+          "text": "水の粒がこの葉に乗ったとき、葉の凹凸のすべてに水が入り込むわけではありません。水は主に突起の先の方に触れ、その下の隙間には空気が残ります。水が葉に触れている部分が小さくなる仕組みです。",
+          "en": "When a drop lands on the leaf, it does not fill every hollow in the texture. It rests mostly on the tips of the bumps, with air remaining in the spaces beneath. This reduces the area of contact with the leaf."
+        },
+        {
+          "text": "ろうのような成分そのものも、水となじみにくい性質を持っています。そこに細かな凹凸の働きが加わることで、水は葉の上に広がりにくくなります。丸みのある水滴は、葉の上を移動しやすくなります。",
+          "en": "The waxy substance itself does not readily mix with water. Combined with the fine surface texture, it makes water reluctant to spread across the leaf. The rounded droplets can move easily over its surface."
+        },
+        {
+          "text": "この性質には、もう一つの働きがあります。葉に細かな汚れの粒がついていると、転がってきた水滴がその粒を取り込むことがあります。そして、水滴が葉から落ちるときに、汚れも一緒に運び去ります。",
+          "en": "There is another effect. When tiny particles of dirt are sitting on the leaf, a passing droplet can pick them up. As the droplet rolls off the leaf, it can carry the dirt away with it."
+        },
+        {
+          "text": "ハスの葉にちなみ、このように水滴によって汚れが落ちる働きは、ロータス効果と呼ばれています。水をはじくだけではなく、転がる水が汚れを持っていくというところも、この仕組みの特徴です。",
+          "en": "This way of shedding dirt with rolling water droplets is known as the lotus effect, named after the plant. The distinctive feature is not just water repellency but also the ability of moving water to carry dirt away."
+        },
+        {
+          "text": "葉の表面の形は、人工の材料を作る研究にも取り入れられています。ハスの葉に似た細かい凹凸を作り、水をはじいたり、水滴とともに汚れが落ちたりする表面を作れないか、調べられているのです。",
+          "en": "The leaf’s surface has also inspired research into artificial materials. Researchers explore ways to reproduce its fine texture to make surfaces that repel water or shed dirt as droplets roll away."
+        },
+        {
+          "text": "雨が上がったあと、ハスの葉に残る丸い水滴には、目では見えないほど小さな凹凸の働きが表れています。池の上で見かけるあの水の粒は、葉の表面の仕組みを、そのまま見せてくれているのですね。",
+          "en": "The round droplets left on a lotus leaf after rain reveal the work of textures too small to see with the naked eye. Those little beads above the pond are a visible expression of the leaf’s hidden structure."
+        }
+      ],
+      "fit": {
+        "season": [
+          "green"
+        ]
+      }
+    },
+    {
+      "id": "trivia.plant.04",
+      "genre": "plant",
+      "title": "秋の葉に現れる色",
+      "names": [],
+      "facts": [
+        "緑の葉には光合成に関わる緑色の色素である葉緑素が多く含まれる。",
+        "葉にはもともと黄色や橙色のカロテノイドもある。",
+        "落葉前に葉緑素が分解されると黄色や橙色が目立つ。",
+        "赤く色づく種類では秋にアントシアニンという赤や紫の色素が作られる。",
+        "イチョウは黄色の色づきが代表的で、赤い色の出方は樹種などで異なる。",
+        "日照や温度などの条件は秋の色づきに影響する。"
+      ],
+      "parts": [
+        {
+          "text": "秋の並木道を眺めると、黄色の葉をつけた木もあれば、赤みの強い葉をつけた木もあって、木によってずいぶん色が違います。あの色は秋になって現れたのか、それとも緑の葉の中に隠れていたのでしょうか。",
+          "en": "Along a tree-lined street in autumn, the colors vary considerably, with some trees turning yellow and others a rich red. Do those colors appear in autumn, or were they hidden in the green leaves all along?"
+        },
+        {
+          "text": "まず、春や夏の緑色の葉について考えてみます。葉の中には葉緑素という緑色の色素がたくさんあります。光を使って養分を作る光合成に関わる成分です。葉が緑に見えるのは、この色素の働きによります。",
+          "en": "First, consider the green leaves of spring and summer. They contain plenty of chlorophyll, a green pigment involved in photosynthesis, which makes sugars using light. It is largely responsible for the green appearance of leaves."
+        },
+        {
+          "text": "ただ、緑の葉に入っている色素は、葉緑素だけではありません。カロテノイドと呼ばれる、黄色やだいだい色の色素も含まれています。葉緑素が多い時期には、その緑色に隠れて、あまり目立ちません。",
+          "en": "Chlorophyll is not the only pigment in a green leaf. It also contains yellow and orange pigments called carotenoids. While chlorophyll is abundant, its green color largely masks them."
+        },
+        {
+          "text": "秋になって葉を落とす準備が進むと、葉緑素は分解されて減っていきます。すると、それまで緑色に隠れていた黄色やだいだい色が、見えるようになります。最初から葉の中にあった色が現れるのです。",
+          "en": "As a tree prepares to shed its leaves in autumn, chlorophyll breaks down and becomes less abundant. The yellows and oranges that were masked by green become visible. Those colors were in the leaf from the beginning."
+        },
+        {
+          "text": "一方、赤くなる葉では、それとは少し違うことが起きています。アントシアニンという、赤や紫の色のもとになる色素が、秋になって作られることがあるのです。赤い葉には、新しくできた色も加わっています。",
+          "en": "Something a little different happens in leaves that turn red. Pigments called anthocyanins, which produce reds and purples, can be made in autumn. Red leaves can therefore contain colors that have only recently been produced."
+        },
+        {
+          "text": "緑色が減っていくことと、赤い色素が作られることは、別々の変化です。残っている緑や黄色の色素の量、加わった赤い色素の量によって、同じ葉でも、季節が進むにつれて色合いが変わっていきます。",
+          "en": "The loss of green and the production of red pigment are separate changes. The changing balance of remaining green and yellow pigments and newly produced red ones gives a leaf different shades as autumn progresses."
+        },
+        {
+          "text": "木の種類によっても違いがあります。たとえば、イチョウは黄色く色づく木として知られています。秋になって赤い色素を盛んに作る種類もありますが、どの木も同じように赤くなるわけではありません。",
+          "en": "Different kinds of trees have different patterns. Ginkgo, for example, is known for its yellow autumn foliage. Some trees produce a great deal of red pigment in autumn, but not every tree turns red in the same way."
+        },
+        {
+          "text": "また、色づきには日差しや気温といった条件も関わっています。同じ種類の木でも、育っている場所などの条件によって、秋の色の出方に違いが生まれます。木の種類だけで色合いが決まるわけではないのです。",
+          "en": "Sunlight and temperature also influence autumn colors. Even trees of the same kind may display different colors depending on their growing conditions. The species alone does not determine the exact shade."
+        },
+        {
+          "text": "黄色の落ち葉と赤い落ち葉の違いの裏には、もともとあった色素が見えるようになる変化と、新しい色素が作られる変化があります。秋の道には、葉の中で起きた違いが、色になって残っています。",
+          "en": "Yellow fallen leaves and red ones reflect two processes: the revealing of pigments already present and the production of new ones. Along an autumn road, their colors preserve a record of what happened inside those leaves."
+        }
+      ]
+    },
+    {
+      "id": "trivia.plant.05",
+      "genre": "plant",
+      "title": "きのこの見えない部分",
+      "names": [],
+      "facts": [
+        "きのこを作る菌類の多くは、土や木の中などに菌糸を伸ばして暮らす。",
+        "菌糸は先端が伸び枝分かれし、集まりを菌糸体と呼ぶ。",
+        "菌類の中には酵素で枯れ木や落ち葉を分解し養分を吸収するものがいる。",
+        "きのこは胞子を作り散布する子実体であり、植物ではなく菌類の一部である。",
+        "きのこの形や胞子を作る場所は種類によって異なる。",
+        "胞子の一部は適した条件で発芽し菌糸を伸ばし、子実体のない時期にも菌糸体は存在しうる。"
+      ],
+      "parts": [
+        {
+          "text": "森の地面にかさを開いたきのこが生えていたり、木の幹にきのこがついていたりすることがあります。目に見えているその部分は、きのこを作る生き物の全体からすると、ほんの一部分であることが多いのです。",
+          "en": "You may come across a mushroom with an open cap on a forest floor, or one growing on a tree trunk. What you can see is often only a small part of the living organism that produced it."
+        },
+        {
+          "text": "きのこは植物ではなく、菌類の仲間です。きのこを作る菌類の多くは、土の中や木の中などに、細い糸のようなものを伸ばして暮らしています。この糸は菌糸と呼ばれ、一本一本はとても細いものです。",
+          "en": "Mushrooms belong to the fungi, not the plants. Many mushroom-producing fungi live by extending delicate threads through soil, wood or other materials. Each of these threads, called a hypha, is very fine."
+        },
+        {
+          "text": "菌糸は先端から伸びていき、途中で枝分かれもします。こうして増えていった菌糸の集まりを、菌糸体と呼びます。地面や木の中に広がっているので、外からはその広がりを見渡すことができません。",
+          "en": "Hyphae grow at their tips and branch as they extend. The growing network of threads is called a mycelium. Because it can spread through soil or inside wood, its full extent is hidden from view."
+        },
+        {
+          "text": "菌類の中には、枯れた木や落ち葉を分解して暮らすものがいます。そうした菌類は、酵素という物質を使って周りのものを細かく分解し、そこから養分を取り入れます。菌糸が広がった場所で起きる働きです。",
+          "en": "Some fungi live by breaking down dead wood and fallen leaves. They use substances called enzymes to break materials around them into simpler forms and absorb nutrients. This happens wherever their threads have spread."
+        },
+        {
+          "text": "それでは、地面の上に出ているきのこには、どんな役目があるのでしょう。きのこは子実体と呼ばれる部分で、胞子を作り、外へ送り出す役割を持っています。菌糸の広がりとは違った形をしていますね。",
+          "en": "What, then, does the mushroom above the ground do? It is a structure called a fruiting body, which produces spores and releases them into its surroundings. Its form is very different from the spreading network of threads."
+        },
+        {
+          "text": "かさを持つきのこの中には、かさの裏側のひだなどで胞子を作るものがいます。ただし、きのこの形は一様ではありません。種類によって、胞子を作る場所も異なります。かさと柄がある形だけではないのです。",
+          "en": "Some cap-shaped mushrooms produce spores on structures such as the gills beneath their caps. However, mushrooms come in many forms, and the places where they make spores vary. Not all of them have the familiar cap and stalk."
+        },
+        {
+          "text": "外へ出ていった胞子の一部は、条件の合う場所に届くと、そこから菌糸を伸ばすことがあります。きのこの部分で作られた胞子から、また細い糸の形の暮らしが始まるのです。胞子にはこのような役割があります。",
+          "en": "Some released spores reach a suitable place and begin growing hyphae. Life in the form of fine threads starts again from spores produced by a mushroom. This is how spores contribute to the fungus’s reproduction."
+        },
+        {
+          "text": "きのこが見当たらない場所でも、土や木の中に菌糸体が残っていることがあります。地上に子実体が現れている時期だけが、菌類の暮らしている時期ではありません。見えない場所で菌糸が広がっているのです。",
+          "en": "Even when there is no mushroom in sight, a mycelium may remain in the soil or wood. A fungus does not live only during the time its fruiting bodies are visible. Its threads can extend through hidden places."
+        },
+        {
+          "text": "散歩道の脇で見かける小さなきのこは、胞子を送り出すために現れた部分です。その下の土や、つながっている木の中には、糸のような形をした、目に見えない広がりが続いているかもしれません。",
+          "en": "A little mushroom beside a walking path is a structure that releases spores. Below it in the soil, or inside the wood to which it is attached, an unseen network of fine threads may extend much farther."
+        }
+      ]
+    }
+  ]
+}

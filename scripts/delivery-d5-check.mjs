@@ -31,7 +31,7 @@ const freight = () =>
     return c && { cash: c.cash, staff: c.staff, trust: +c.trust.toFixed(3), trucks: c.fleet.truck ?? 0, contracts: (c.contracts ?? []).map((k) => ({ town: k.town, loads: k.loads, rate: k.rate, km: k.km, min: k.min, runs: k.runs.length, next: k.next, total: k.total, pending: k.pending.length, sum: k.sum })), freight: c.freight, freightAt: c.freightAt };
   });
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.market && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 
 // 1. 開業する（D4 と同じ。所持金と届けた数を足し、営業所の無い丁目へ移る）

@@ -3442,7 +3442,7 @@ html, body {
   }
   /* 開いている間、小地図はアプリの左。＋－は畳んでから使う */
   .hud-root.has-touch:has(.phone:not(.folded):not(.hidden)) .minimap-wrap {
-    right: calc(var(--safe-r) + 10px + 228px + 8px);
+    right: calc(var(--safe-r) + 10px + 220px + 8px);
   }
   .hud-root.has-touch:has(.phone:not(.folded):not(.hidden)) .minimap-zoom {
     display: none;
@@ -3531,9 +3531,6 @@ html, body {
     font-size: 10.5px;
     line-height: 1.4;
   }
-  .hud-root.has-touch .phone:not(.folded) .phone-track {
-    margin-top: 4px;
-  }
   .hud-root.has-touch .phone:not(.folded) .btn.phone-ok,
   .hud-root.has-touch .phone:not(.folded) .btn.phone-go {
     min-height: 32px;
@@ -3574,4 +3571,166 @@ html, body {
   .hud-root.has-touch .phone:not(.folded) .w-kpi-value {
     font-size: 13px;
   }
+}
+
+/* ---- 注文のカードを 3 行に（2026-12-02 ユーザーの指定）----
+   1 行目: 報酬・種類の札・右に届ける期限。2 行目: 受け取り → 届け先（距離つき）。3 行目: 受付の残りの帯と、その右に時間 */
+.phone-top .phone-due {
+  margin-left: auto;
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+.phone-route {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+}
+.phone-from,
+.phone-to {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.phone-from,
+.phone-to {
+  flex: 0 1 auto;
+}
+.phone-km {
+  flex: none;
+  font-size: 0.9em;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+.phone-km:empty {
+  display: none;
+}
+.phone-arrow {
+  flex: none;
+  color: #9ca3af;
+}
+.phone-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+}
+.phone-foot .phone-track {
+  flex: 1;
+  margin-top: 0;
+}
+.phone-foot .phone-remain {
+  margin-left: 0;
+  flex: none;
+  font-size: 10px;
+}
+.hud-root.has-touch .phone:not(.folded) .phone-top .phone-due {
+  font-size: 10.5px;
+}
+.hud-root.has-touch .phone:not(.folded) .phone-foot .phone-remain {
+  font-size: 9.5px;
+}
+
+/* ---- 4. 自転車の操作は左手（2026-12-02 ユーザーの決定）----
+   タッチ端末の横画面: 「左へ」「右へ」「ブレーキ」を左下に並べ、右下を空ける。開いた配達アプリは右の列を下まで使う */
+@media (orientation: landscape) {
+  .hud-root.has-touch .touch-right {
+    left: calc(var(--safe-l) + 10px + 54px + 6px);
+    right: auto;
+    gap: 6px;
+  }
+  .hud-root.has-touch .touch-right .touch-btn.lane {
+    order: -1;
+  }
+  .hud-root.has-touch .touch-btn.brake {
+    position: static;
+  }
+  /* 注文のカードの頼む人の言葉も詰める */
+  .hud-root.has-touch .phone:not(.folded) .phone-talk {
+    gap: 5px;
+    margin-bottom: 4px;
+    padding: 4px 6px;
+  }
+  .hud-root.has-touch .phone:not(.folded) .talk-face {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+  .hud-root.has-touch .phone:not(.folded) .talk-who {
+    font-size: 9.5px;
+  }
+  .hud-root.has-touch .phone:not(.folded) .talk-line {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+  /* アプリ全体を画面の下の 10px までにし、一覧（注文・配達中・記録・ラジオ）が残りの高さを使う */
+  .hud-root.has-touch .phone:not(.folded) {
+    max-height: calc(100vh - var(--safe-t) - var(--safe-b) - 58px - 10px);
+    box-sizing: border-box;
+  }
+  .hud-root.has-touch .phone:not(.folded) .phone-screen {
+    flex: 0 1 auto;
+  }
+  .hud-root.has-touch .phone:not(.folded) .phone-list {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+/* 所属の問いかけ（開放の草案）: 説明役の吹き出しに、業者を選ぶ釦を並べる */
+.hud-root .join-card {
+  position: fixed;
+  z-index: 52;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(420px, calc(100vw - 140px));
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fffdf5;
+  color: #1f2a24;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.join-card .join-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.join-card .join-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hud-root .join-card .join-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: #eef3ee;
+  color: #1f2a24;
+  font-weight: 600;
+}
+.hud-root .join-card .join-choice.solo {
+  background: #2fbf71;
+  color: #fff;
+}
+.join-card .join-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
 }

@@ -31,7 +31,7 @@ const own = () =>
     return c && { id: c.id, name: c.name, cash: c.cash, staff: c.staff, depots: c.depots, fleet: Object.fromEntries(Object.entries(c.fleet).filter(([, n]) => n > 0).sort()), price: c.price, trust: +c.trust.toFixed(3), ledger: c.ledger, crew: c.crew.map((m) => [m.no, m.speed, m.wage]) };
   });
 
-await page.goto(`${base}/?world=hokkaido&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=hokkaido&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.market && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 
 // 1. 開業の前（条件に届いていない）

@@ -34,7 +34,7 @@ const g = (fn, arg) => page.evaluate(fn, arg);
 const result = { ride: RIDE, minutes: MINUTES, errors };
 const save = () => writeFileSync(`${out}/${RIDE}.json`, JSON.stringify(result, null, 2));
 
-await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notitle=1&time=11&weather=clear`);
+await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&unlock=all&notitle=1&time=11&weather=clear`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
 await page.waitForTimeout(1500);
 

@@ -26,7 +26,7 @@ for (const p of PLACES) {
   const page = await browser.newPage({ viewport: phone ? { width: 874, height: 342 } : { width: 1280, height: 800 } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=11&weather=clear&perf=1&quality=${quality}&x=${p.at.x}&z=${p.at.z}`);
+  await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=11&weather=clear&perf=1&quality=${quality}&x=${p.at.x}&z=${p.at.z}`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
   const [ge, gt] = await page.evaluate((c) => window.__dev.groundAt([[c.e.x, c.e.z], [c.t.x, c.t.z]]), p.cam);
   const cam = p.cam.abs ? p.cam : { e: { ...p.cam.e, y: (ge ?? 0) + p.cam.e.y }, t: { ...p.cam.t, y: (gt ?? 0) + p.cam.t.y }, fov: p.cam.fov };

@@ -14,7 +14,7 @@ const page = await (await browser.newContext({ viewport: { width: 402, height: 6
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 const g = (fn, arg) => page.evaluate(fn, arg);
-await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?world=${process.env.WORLD || "hokkaido"}&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
 await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road, null, { timeout: 240000, polling: 250 });
 // 注文を 1 件持って走る（一覧に届いた物を受ける）
 await g(() => {

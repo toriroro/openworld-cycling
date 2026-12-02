@@ -17,7 +17,7 @@ for (const lang of ["ja", "en"]) {
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   const g = (fn, arg) => page.evaluate(fn, arg);
-  await page.goto(`${base}/?world=island&fresh=1&notitle=1&time=11&weather=clear&lang=${lang}&x=1000&z=-150`);
+  await page.goto(`${base}/?world=island&fresh=1&unlock=all&notitle=1&time=11&weather=clear&lang=${lang}&x=1000&z=-150`);
   await page.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.deliveryArea && window.__dev.game.ride?.road && window.__dev.game.streetWork, null, { timeout: 240000, polling: 250 });
   await page.waitForTimeout(1500);
   // 地区を開く前（はじめの地区だけ）と、全部開いた後の印の数
