@@ -140,8 +140,8 @@ const ADVENTURE_REVEAL = 300;
 const FOG_SOFT = 40;
 /** 霧を晴らす所を、開いた地区の升から外へ広げる幅 (m)（縁の道まで見えるように） */
 const FOG_GROW = 40;
-/** 地図で見られる範囲の、開いた地区の外へのはみ出し (m)。区画 2 つ分（開放の草案 8 章） */
-const MAP_BOUNDS_MARGIN = 250;
+/** 地図で見られる範囲の、開いた地区の外へのはみ出し (m)。縁の道と霧の縁が少し見える程度（開放の草案 8 章。2026-12-02 に 250 から狭めた） */
+const MAP_BOUNDS_MARGIN = 60;
 /** list のうち (x, z) にいちばん近い物 */
 function nearestOf<T extends { x: number; z: number }>(list: T[], x: number, z: number): T | null {
   let best: T | null = null;

@@ -428,14 +428,14 @@ export class WorldMap {
 
   /**
    * 見られる範囲（game.viewBounds）の外へ地図を引いたり動かしたりさせない（開放の草案 8 章）。
-   * 範囲が全部入る縮尺までしか引けず、範囲より画面が広い向きは範囲の真ん中に寄せる
+   * 画面が範囲からはみ出さない縮尺までしか引けない（いちばん引いても霧がほとんど見えない。2026-12-02 ユーザーの指定。前は範囲が全部入る縮尺で、横長の画面の左右に霧が広く見えた）。
    */
   private clampView() {
     const b = this.opts.game?.viewBounds?.();
     if (!b) return;
     const W = this.cssW;
     const H = this.cssH;
-    this.mpp = Math.min(this.mpp, Math.max((b.x1 - b.x0) / W, (b.z1 - b.z0) / H));
+    this.mpp = Math.min(this.mpp, Math.min((b.x1 - b.x0) / W, (b.z1 - b.z0) / H));
     const fit = (c: number, lo: number, hi: number, half: number) => (hi - lo <= half * 2 ? (lo + hi) / 2 : Math.max(lo + half, Math.min(hi - half, c)));
     this.cx = fit(this.cx, b.x0, b.x1, (W / 2) * this.mpp);
     this.cz = fit(this.cz, b.z0, b.z1, (H / 2) * this.mpp);
