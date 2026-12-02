@@ -105,6 +105,16 @@ export function areasFromJSON(v: unknown, delivered: number, rules: AreaRules = 
 }
 
 /**
+ * サイクリングで走れる地区（App Store の草案 6.6。2026-12-02 ユーザーの指定「メインモードで開放したエリアだけサイクリングできる」）:
+ * 戦国デリバリーの保存で開いた地区に、届けた件数でもう開いてよい地区（配達でまだ見張りが開けていない分）を足したもの。並びは rules.areas の順
+ */
+export function cyclingAreas(v: unknown, delivered: number, rules: AreaRules = SAPPORO_AREA_RULES): AreaId[] {
+  const open = new Set(areasFromJSON(v, delivered, rules));
+  for (const a of autoOpenAreas(open, delivered, rules)) open.add(a.id);
+  return rules.areas.filter((a) => open.has(a.id)).map((a) => a.id);
+}
+
+/**
  * 配達の丁目に数える住所か（届け先・地区の決め方に使う）。範囲の長方形の縁から margin m より内で、
  * gridOnly（札幌）なら碁盤の丁目（条のある住所）だけ。碁盤でない川向こうの住所（豊平など）は範囲の外（島の草案 15.17）
  */

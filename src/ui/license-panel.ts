@@ -1,4 +1,5 @@
 // ライセンスの画面（App Store の草案 4.3: アプリ内に「ライセンス」の画面（全文）を置く）。設定の画面から開く。
+// ホームの BGM（外部の曲「Train」MATSU・OpenTracks）の出典と、音源の取り出しを禁じる一文（OpenTracks のゲームへの組み込みの条件）も出す。
 // 中身: 使っているライブラリ（three.js、MIT）の全文と、素材の出所（public/assets/LICENSES.txt。CC0 の素材の記録）。
 // Capacitor とプラグインを足した時は、ここに全文を足す。
 // ラジオの話し手の声（VOICEVOX）のクレジットは、声の目録（public/radio/voice/manifest.json）から出す（声の草案 9 章）。
@@ -33,6 +34,13 @@ export class LicensePanel {
     h("pre", "license-text", threeLicense.trim(), body);
     h("h3", "license-name", "素材", body);
     this.assets = h("pre", "license-text", "読み込み中", body);
+    // ホームの BGM（外部の曲。出典は public/audio/README.md。App Store の草案 6.6）
+    const mh = h("h3", "license-name", "", body);
+    mh.textContent = L("ホームの BGM", "Home screen music");
+    h("pre", "license-text", "", body).textContent = L(
+      "「Train」 作曲: MATSU\nOpenTracks（https://opentracks.com/）のフリー BGM\nアプリに入っている音楽・音声のファイルを取り出して、このゲームとは別の用途に使うこと（配布・販売を含む）を禁止します。",
+      '"Train" composed by MATSU\nFree BGM from OpenTracks (https://opentracks.com/)\nExtracting the music or audio files contained in the app and using them for any purpose other than this game (including redistribution or sale) is prohibited.',
+    );
     const vh = h("h3", "license-name", "", body);
     vh.textContent = L("ラジオの声", "Radio voices");
     this.voices = h("pre", "license-text", "読み込み中", body);

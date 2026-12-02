@@ -185,7 +185,14 @@ if (q.get("mode") === "m2" && devTools) {
   game.settingsPanel.addButton("問い合わせ", () => platform.openExternal(`${legal}contact?v=${APP_VERSION}`));
   game.settingsPanel.addButton("プライバシー", () => platform.openExternal(`${legal}privacy`));
   if (opening) {
-    opening.onStart = () => void game.sound.start().then(() => game.sound.play("theme"));
+    // 触れたらホームの曲（App Store の草案 6.6）。曲のファイルが無い時だけ、前の短い主題を鳴らす
+    opening.onStart = () =>
+      void game.sound
+        .start()
+        .then(() => game.sound.homeMusicReady())
+        .then((ok) => {
+          if (!ok) game.sound.play("theme");
+        });
     void game.ready.then(
       () => opening.setReady(),
       () => opening.setReady(),

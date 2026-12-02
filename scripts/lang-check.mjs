@@ -42,7 +42,8 @@ for (const [name, vp] of [
   await page.waitForTimeout(300);
   await snap("4-controls");
   await page.locator(".help-panel .btn").click();
-  await page.locator(".home-card-delivery .title-buttons .btn").first().click();
+  await page.locator(".home-mode-delivery").click();
+  await page.locator(".mode-detail .title-buttons .btn").first().click();
   await page.waitForFunction(() => window.__dev?.game?.ride?.road, null, { timeout: 120000 });
   await page.waitForTimeout(3000);
   await snap("5-ride");

@@ -36,9 +36,10 @@ for (let run = 0; run < RUNS; run++) {
   await page.waitForSelector(".title-screen:not(.hidden)", { timeout: 30000 });
   r.homeShown = sec(Date.now() - t0);
   await page.waitForTimeout(1500); // ホームを読んで押すまで
-  const label = await page.locator(".home-card-delivery .title-buttons .btn").first().innerText();
+  await page.locator(".home-mode-delivery").click();
+  const label = await page.locator(".mode-detail .title-buttons .btn").first().innerText();
   r.homeButton = label;
-  await page.locator(".home-card-delivery .title-buttons .btn").first().click();
+  await page.locator(".mode-detail .title-buttons .btn").first().click();
   const tStart = Date.now();
   await page.waitForFunction(() => window.__dev?.game?.ride?.road && window.__dev.game.market, null, { timeout: 240000, polling: 250 });
   r.rideReady = sec(Date.now() - t0);

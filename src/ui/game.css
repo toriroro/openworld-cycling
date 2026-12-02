@@ -2901,18 +2901,38 @@ html, body {
   }
 }
 
-/* ホーム（App Store の草案 6.1）: メインの戦国デリバリーとサブのサイクリングの札、下に設定・操作・アカウント */
-.home-panel {
+/* ホーム（App Store の草案 6.1・6.6）: 見出し、メインの戦国デリバリーとサブのサイクリングのボタン、下に設定・操作・アカウント。
+   モードのボタンを押すと、そのモードの詳細（中身・記録・進む／戻る）の画面に替わる（2026-12-02） */
+.title-screen.home {
+  background: radial-gradient(120% 90% at 50% 40%, rgba(8, 12, 16, 0.35), rgba(8, 12, 16, 0.82));
+}
+.home-panel,
+.mode-detail {
   width: min(720px, 100%);
 }
+.mode-detail.hidden,
+.home-panel.hidden {
+  display: none;
+}
 .home-head {
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.home-emblem {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 .home-head .title-name {
   margin: 0;
+  font-size: 26px;
 }
 .home-head .title-place {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
 }
 .home-live {
   display: grid;
@@ -2948,62 +2968,50 @@ html, body {
   min-width: 44px;
   font-size: 13px;
 }
-.home-cards {
+.home-modes {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 12px;
-  align-items: start;
 }
-.home-card {
+.btn.home-mode {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 128px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  text-align: left;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
-.home-card.hidden {
-  display: none;
+.btn.home-mode-delivery {
+  background: linear-gradient(160deg, rgba(214, 120, 36, 0.75), rgba(120, 52, 18, 0.55));
+  border-color: rgba(240, 160, 80, 0.7);
 }
-.home-card-delivery {
-  background: linear-gradient(160deg, rgba(181, 101, 29, 0.32), rgba(255, 255, 255, 0.05));
-  border-color: rgba(229, 142, 60, 0.55);
-}
-.home-card-top {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-.home-card-kind {
-  padding: 1px 7px;
+.home-mode-kind {
+  padding: 1px 8px;
   border-radius: 999px;
   font-size: 11px;
-  background: rgba(255, 255, 255, 0.14);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.18);
 }
-.home-card-delivery .home-card-kind {
+.home-mode-delivery .home-mode-kind,
+.mode-detail-delivery .home-mode-kind {
   background: #b5651d;
 }
-.home-card-name {
-  margin: 0;
-  font-size: 20px;
+.home-mode-name {
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.03em;
 }
-.home-card-delivery .home-card-name {
-  font-size: 24px;
+.home-mode-delivery .home-mode-name {
+  font-size: 26px;
 }
-.home-card-desc {
-  margin: 0;
+.home-mode-sub {
   font-size: 13px;
-  line-height: 1.45;
   opacity: 0.8;
-}
-.home-card .title-info {
-  margin-bottom: 0;
-}
-.home-card .title-info:empty {
-  display: none;
 }
 .home-foot {
   display: grid;
@@ -3022,10 +3030,67 @@ html, body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* 縦の狭い画面: 札を縦に並べる */
+/* モードの詳細 */
+.mode-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.btn.mode-back {
+  flex: none;
+  min-height: 42px;
+  min-width: 64px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.mode-detail-names {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.mode-detail-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.mode-detail-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.mode-detail-points {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mode-detail-points li + li {
+  margin-top: 6px;
+}
+.mode-detail .title-info {
+  margin-bottom: 10px;
+}
+.mode-detail .title-info:empty {
+  display: none;
+}
+.title-note {
+  padding: 2px 0 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+/* 縦の狭い画面: 縦に並べる */
 @media (max-width: 620px) {
-  .home-cards {
+  .home-modes,
+  .mode-detail-body {
     grid-template-columns: 1fr;
+  }
+  .btn.home-mode {
+    min-height: 96px;
   }
   .home-foot {
     grid-template-columns: 1fr 1fr;
@@ -3034,41 +3099,60 @@ html, body {
     grid-column: 1 / -1;
   }
 }
-/* 低い横画面: 札の中を詰める（起動画面の 2 列の並びは使わない） */
+/* 低い横画面（スマホの横）: 詰める（起動画面の 2 列の並びは使わない） */
 @media (max-height: 520px) and (orientation: landscape) {
-  .home-panel {
+  .home-panel,
+  .mode-detail {
     width: min(760px, 100%);
     display: block;
     padding: 12px 14px;
   }
   .home-head {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
-  .home-card {
-    padding: 10px 12px;
-    gap: 6px;
+  .home-emblem {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
   }
-  .home-card-desc {
-    font-size: 12px;
+  .home-head .title-name {
+    font-size: 22px;
   }
-  .home-card .title-info {
-    font-size: 13px;
-  }
-  .home-card .title-row {
-    padding: 1px 0;
-  }
-  .home-card .title-buttons {
-    gap: 6px;
-  }
-  .home-card .title-buttons .btn {
-    min-height: 38px;
-    font-size: 14px;
+  .btn.home-mode {
+    min-height: 112px;
+    padding: 12px 14px;
   }
   .home-foot {
-    margin-top: 8px;
+    margin-top: 10px;
   }
   .home-foot .btn {
-    min-height: 36px;
+    min-height: 38px;
+  }
+  .mode-detail-head {
+    margin-bottom: 8px;
+  }
+  .btn.mode-back {
+    min-height: 38px;
+  }
+  .mode-detail-name {
+    font-size: 20px;
+  }
+  .mode-detail-points {
+    font-size: 13px;
+  }
+  .mode-detail .title-info {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .mode-detail .title-row {
+    padding: 1px 0;
+  }
+  .mode-detail .title-buttons {
+    gap: 6px;
+  }
+  .mode-detail .title-buttons .btn {
+    min-height: 38px;
+    font-size: 14px;
   }
 }
 

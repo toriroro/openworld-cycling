@@ -14,7 +14,9 @@
 // - 2026-12-02（ユーザーの指定）: ラジオを切っている時の BGM をやめ、環境音だけにする（music.ts は鳴らさない）。環境音を足す:
 //   雑踏（近くを歩く人の多さで大きさを変える、ざわめき）、歩行者信号の誘導音（近くの信号の歩行者の灯が青の間。向きの組でピヨ・カッコー）、
 //   小鳥のさえずり（昼の、雨でない静かな所でまばらに）
+// - 2026-12-02（ユーザーの指定）: ホームの BGM（home-music.ts。外部の曲）。ホームにいる間だけ、ほかの系統とは別に主音量の出口へ流す
 
+import { HomeMusic } from "./home-music.ts";
 import { Music, type MusicState, weatherTone } from "./music.ts";
 import { type RadioBreak, RadioPlayer } from "./radio-synth.ts";
 import { RadioVoice } from "./radio-voice.ts";
@@ -155,6 +157,7 @@ export class SoundSystem {
   /** ボタンの音（設定で消せる） */
   clicks = true;
   private music: Music | null = null;
+  private home: HomeMusic | null = null;
   private radio: RadioPlayer | null = null;
   private voice: RadioVoice | null = null;
   /** ラジオの声を流す（設定。音が始まる前に決めてよい） */
@@ -186,6 +189,7 @@ export class SoundSystem {
       this.otherAudio = p;
       // 消す時は 1 秒ほど、戻す時は 2 秒ほどかけて
       this.applyBuses(p ? 0.3 : 0.6);
+      this.home?.setMuted(p);
     });
     // ボタンを押した時の小さい音（画面のどのボタンでも。設定で消せる）
     addEventListener(
@@ -238,6 +242,11 @@ export class SoundSystem {
     this.music.out.gain.value = 0;
     this.music.out.connect(bgm);
     this.music.set(this.musicState);
+    // ホームの BGM（ラジオ・環境音の系統とは別。主音量の出口へ直に）
+    this.home = new HomeMusic(ctx);
+    this.home.out.connect(this.master);
+    this.home.setMuted(this.otherAudio);
+    this.home.set(this.musicState.scene === "home");
     this.radio = new RadioPlayer(ctx);
     // ラジオ（曲と声）は自分の音量を通してから BGM の系統へ
     this.radioBus = ctx.createGain();
@@ -306,11 +315,17 @@ export class SoundSystem {
     this.buses.get("env")?.gain.setTargetAtTime(this.busVol.env, t, 0.05);
   }
 
+  /** ホームの曲を鳴らせるか（start の後に呼ぶ。曲のファイルが無ければ false） */
+  homeMusicReady(): Promise<boolean> {
+    return this.home ? this.home.ready() : Promise.resolve(false);
+  }
+
   /** BGM の場面（毎フレーム呼んでよい。変わった時だけ効く） */
   setMusic(s: MusicState) {
     const prev = this.musicState;
     this.musicState = s;
     this.music?.set(s);
+    this.home?.set(s.scene === "home");
     if (this.radio && (prev.night !== s.night || prev.dim !== s.dim || (prev.rain ?? 0) !== (s.rain ?? 0) || (prev.snow ?? 0) !== (s.snow ?? 0))) this.radio.setTone(weatherTone(s).cut);
   }
 
@@ -697,6 +712,7 @@ export class SoundSystem {
       otherAudio: this.otherAudio,
       bgmGain: Math.round((this.buses.get("bgm")?.gain.value ?? 0) * 1000) / 1000,
       radio: this.radio ? { station: this.station, now: summarize(this.radio.nowPlaying()), notes: { ...this.radio.notes }, cut: this.radio.cut, gain: Math.round(this.radio.out.gain.value * 1000) / 1000, bed: this.radio.bedGain, vol: this.radioVol, voice: this.voice ? { on: this.voiceOn, loaded: this.voice.loaded, trivia: this.voice.triviaLoaded, ...this.voice.count, script: !!this.voice.script } : null } : null,
+      home: this.home ? { on: this.home.playing, loaded: this.home.loaded, failed: this.home.failed, gain: Math.round(this.home.out.gain.value * 1000) / 1000 } : null,
       musicOut: this.music ? Math.round(this.music.out.gain.value * 1000) / 1000 : null,
       music: this.music ? { scene: this.music.scene, track: this.music.track, timbre: this.music.timbre, tracks: this.music.tracks, switches: this.music.switches.slice(0, 8), notes: { ...this.music.notes } } : null,
       played: this.played.slice(),

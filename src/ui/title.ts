@@ -1,7 +1,8 @@
 // ホーム画面と操作の説明（App Store の草案 6 章）。文言は操作・状態・事実情報だけ（CLAUDE.md）。
-// ホーム: メインの戦国デリバリーとサブのサイクリングの札を並べ、それぞれ保存の事実（所持金・届けた件数／総距離・チェックポイント）と
-// 始めるボタンを出す。下に設定・操作・アカウント。見出しは戦国デリバリー（舞台の島の名前は出さない）。世界の選択は出さない（札幌などは開発のビルドの ?world= だけ）。
-// 今読み込んでいない遊び方のボタンは onMode で読み込み直してから始める（main.ts の ?start=）。
+// ホーム（2026-12-02 に作り直した。ユーザーの指定「ホームに 2 モードの記録や説明を雑に載せず、各モードのボタンを押したら詳細と進むかを問う画面」）:
+// 見出し（戦国デリバリー）、メインの戦国デリバリーとサブのサイクリングの 2 つのボタン、下に設定・操作・アカウント。
+// モードのボタンを押すと、そのモードの詳細（中身・記録）と「進む／戻る」の画面に替わる。進むとフィールドへ。
+// 世界の選択は出さない（札幌などは開発のビルドの ?world= だけ）。今読み込んでいない遊び方は onMode で読み込み直してから始める（main.ts の ?start=）。
 
 import type { SaveData } from "../shared/save.ts";
 import { isLandmarkStamp } from "../shared/world/landmarks.ts";
@@ -26,15 +27,37 @@ const btn = (label: string, parent: HTMLElement, cls = "") => {
 export type TitleChoice = "continue" | "new" | "new-adventure" | "new-delivery" | "watch";
 export const TITLE_CHOICES: TitleChoice[] = ["continue", "new", "new-adventure", "new-delivery", "watch"];
 
-/** 札の中身（遊び方ごと） */
-const CARD_TEXT: Record<PlayMode, { kind: string; desc: string }> = {
-  delivery: { kind: "メイン", desc: "注文を受けて届ける。稼いで業者を興し、地区の丁目を取る。全地区でシェア 1 位が目標" },
-  cycling: { kind: "サブ", desc: "島を巡る。名所のチェックポイント・ワープ・喫茶店のスタンプ" },
+/** モードの中身（詳細の画面に出す。事実だけ） */
+const MODE_TEXT: Record<PlayMode, { kind: string; sub: string; points: string[] }> = {
+  delivery: {
+    kind: "メイン",
+    sub: "配達と経営",
+    points: ["配達アプリで注文を受け、店から届け先へ運ぶ", "稼いで業者に入る・業者を興す。地区の丁目を取り合う", "届けた件数で走れる地区が増える。全地区でシェア 1 位が目標"],
+  },
+  cycling: {
+    kind: "サブ",
+    sub: "島を巡る",
+    points: ["配達なしで島を走る。名所のチェックポイント・喫茶店のスタンプ", "走れるのは戦国デリバリーで開いた地区だけ", "取ったチェックポイントへワープできる。眺める（自動で走る）もある"],
+  },
 };
+
+/** 走れる地区の数（詳細の画面に出す。Game が保存から求めて入れる） */
+export interface AreaCount {
+  open: number;
+  total: number;
+  /** 開いた地区の名前 */
+  names: string[];
+}
 
 export class TitleScreen {
   readonly root: HTMLElement;
-  private cards: Record<PlayMode, { info: HTMLElement; buttons: HTMLElement }>;
+  /** ホーム（モードのボタン） */
+  private homePanel: HTMLElement;
+  /** モードの詳細（進む・戻る） */
+  private detail: HTMLElement;
+  private detailMode: PlayMode | null = null;
+  private save: SaveData | null = null;
+  private modeBtns: Partial<Record<PlayMode, HTMLButtonElement>> = {};
   onChoose: (c: TitleChoice) => void = () => {};
   onHelp: () => void = () => {};
   /** 設定の画面を開く */
@@ -45,6 +68,8 @@ export class TitleScreen {
   onAccount: () => void = () => {};
   /** 島のチェックポイント（名所）の数。Game が名所を読んだ後に入れる */
   checkpointTotal = 0;
+  /** 開いた地区（配達の範囲の無い世界では null） */
+  areaCount: AreaCount | null = null;
   private account: HTMLButtonElement;
   private live: HTMLElement;
 
@@ -55,33 +80,43 @@ export class TitleScreen {
     this.root = h("div", "title-screen home hidden");
     document.body.appendChild(this.root);
     const panel = h("div", "title-panel home-panel", "", this.root);
+    this.homePanel = panel;
     const head = h("div", "home-head", "", panel);
     // 前に出すのは配達の遊び方（島の名前は出さない。2026-11-30 のユーザーの指定）。開発用のほかの世界だけ世界の名前を出す
     const island = !world || world.id === "island";
-    h("h1", "title-name", island ? PLAY_LABELS.delivery : world.label, head);
-    if (island) h("div", "title-place", "配達・経営シミュレーション", head);
-    if (world?.delivery && world.id !== "island") h("div", "title-place", world.delivery.text, head);
+    const emblem = document.createElement("img");
+    emblem.className = "home-emblem";
+    emblem.src = `${import.meta.env.BASE_URL}assets/icon/app-icon-512.webp`;
+    emblem.alt = "";
+    emblem.decoding = "async";
+    head.appendChild(emblem);
+    const names = h("div", "home-names", "", head);
+    h("h1", "title-name", island ? PLAY_LABELS.delivery : world.label, names);
+    if (island) h("div", "title-place", "配達・経営シミュレーション", names);
+    if (world?.delivery && world.id !== "island") h("div", "title-place", world.delivery.text, names);
     // お知らせと新しい版（アプリ内更新の草案 1.1・3 章）。無ければ隠す
     this.live = h("div", "home-live hidden", "", panel);
-    const cards = h("div", "home-cards", "", panel);
-    const card = (m: PlayMode) => {
-      const c = h("section", `home-card home-card-${m}${m === mode ? " current" : ""}`, "", cards);
-      const top = h("div", "home-card-top", "", c);
-      h("span", "home-card-kind", CARD_TEXT[m].kind, top);
-      // 見出しが戦国デリバリーなので、メインの札は中身の名前にする
-      h("h2", "home-card-name", m === "delivery" && island ? "配達と経営" : PLAY_LABELS[m], top);
-      h("p", "home-card-desc", CARD_TEXT[m].desc, c);
-      return { info: h("div", "title-info", "", c), buttons: h("div", "title-buttons", "", c) };
-    };
-    this.cards = { delivery: card("delivery"), cycling: card("cycling") };
-    // 配達のできない世界（開発用の生成の世界）では戦国デリバリーの札を隠す
-    if (!world?.delivery) cards.querySelector(".home-card-delivery")?.classList.add("hidden");
+    const modes = h("div", "home-modes", "", panel);
+    for (const m of ["delivery", "cycling"] as PlayMode[]) {
+      // 配達のできない世界（開発用の生成の世界）では戦国デリバリーを出さない
+      if (m === "delivery" && !world?.delivery) continue;
+      const b = btn("", modes, `home-mode home-mode-${m}`);
+      h("span", "home-mode-kind", MODE_TEXT[m].kind, b);
+      h("span", "home-mode-name", PLAY_LABELS[m], b);
+      h("span", "home-mode-sub", MODE_TEXT[m].sub, b);
+      b.addEventListener("click", () => this.openDetail(m));
+      this.modeBtns[m] = b;
+    }
     const foot = h("div", "home-foot", "", panel);
     btn("設定", foot).addEventListener("click", () => this.onSettings());
     btn("操作", foot).addEventListener("click", () => this.onHelp());
     this.account = btn("アカウント", foot, "home-account");
     this.account.addEventListener("click", () => this.onAccount());
     if (world?.attribution.length) panel.appendChild(creditLine(world, "title-credit"));
+    this.detail = h("div", "title-panel mode-detail hidden", "", this.root);
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && this.visible && this.detailMode) this.closeDetail();
+    });
   }
 
   /**
@@ -115,35 +150,68 @@ export class TitleScreen {
     return !this.root.classList.contains("hidden");
   }
 
+  /** 開いている詳細のモード（ホームのボタンの並びの時は null） */
+  get openMode(): PlayMode | null {
+    return this.detailMode;
+  }
+
+  /** ホームを出す（いつもモードのボタンの並びから） */
   show(save: SaveData | null) {
-    for (const m of ["delivery", "cycling"] as PlayMode[]) {
-      this.cards[m].buttons.replaceChildren();
-      this.cards[m].info.replaceChildren();
-    }
-    this.showDelivery(save);
-    this.showCycling(save);
+    this.save = save;
+    this.closeDetail();
     this.root.classList.remove("hidden");
   }
 
-  private row(m: PlayMode, k: string, v: string) {
-    const r = h("div", "title-row", "", this.cards[m].info);
+  /** モードの詳細を開く */
+  openDetail(m: PlayMode) {
+    this.detailMode = m;
+    const d = this.detail;
+    d.replaceChildren();
+    d.className = `title-panel mode-detail mode-detail-${m}`;
+    const head = h("div", "mode-detail-head", "", d);
+    btn("戻る", head, "mode-back").addEventListener("click", () => this.closeDetail());
+    const names = h("div", "mode-detail-names", "", head);
+    h("span", "home-mode-kind", MODE_TEXT[m].kind, names);
+    h("h2", "mode-detail-name", PLAY_LABELS[m], names);
+    const body = h("div", "mode-detail-body", "", d);
+    const ul = h("ul", "mode-detail-points", "", body);
+    for (const p of MODE_TEXT[m].points) h("li", "", p, ul);
+    const side = h("div", "mode-detail-side", "", body);
+    const info = h("div", "title-info", "", side);
+    const buttons = h("div", "title-buttons", "", side);
+    if (m === "delivery") this.showDelivery(info, buttons);
+    else this.showCycling(info, buttons);
+    this.homePanel.classList.add("hidden");
+    this.root.scrollTop = 0;
+  }
+
+  /** 詳細を閉じてホームのボタンの並びへ */
+  closeDetail() {
+    this.detailMode = null;
+    this.detail.classList.add("hidden");
+    this.homePanel.classList.remove("hidden");
+  }
+
+  private row(info: HTMLElement, k: string, v: string) {
+    const r = h("div", "title-row", "", info);
     h("span", "title-key", k, r);
     h("span", "title-val", v, r);
   }
 
-  /** 戦国デリバリー: 所持金・届けた件数・業者・最後に遊んだ日。はじめからは仕事の記録（所持金・届けた件数・業者）を消す */
-  private showDelivery(save: SaveData | null) {
-    const box = this.cards.delivery.buttons;
+  /** 戦国デリバリー: 所持金・届けた件数・業者・開いた地区・最後に遊んだ日。はじめからは仕事の記録（所持金・届けた件数・業者）を消す */
+  private showDelivery(info: HTMLElement, box: HTMLElement) {
+    const save = this.save;
     const w = save?.work ?? null;
     const hasProgress = !!w && (w.delivered > 0 || !!w.economy);
     if (save && w && hasProgress) {
-      this.row("delivery", "所持金", yen(w.money));
-      this.row("delivery", "届けた件数", L(`${w.delivered} 件（期限内 ${w.onTime} 件）`, `${w.delivered} (${w.onTime} on time)`));
+      this.row(info, "所持金", yen(w.money));
+      this.row(info, "届けた件数", L(`${w.delivered} 件（期限内 ${w.onTime} 件）`, `${w.delivered} (${w.onTime} on time)`));
       const e = w.economy;
       const own = e?.player.company ? e.companies.find((c) => c.id === e.player.company) : null;
-      if (own) this.row("delivery", "業者", nm(own.name));
-      if (save.savedAt) this.row("delivery", "最後に遊んだ日", new Date(save.savedAt).toLocaleDateString("sv-SE"));
-    }
+      if (own) this.row(info, "業者", nm(own.name));
+      if (this.areaCount) this.row(info, "開いた地区", `${this.areaCount.open} / ${this.areaCount.total}`);
+      if (save.savedAt) this.row(info, "最後に遊んだ日", new Date(save.savedAt).toLocaleDateString("sv-SE"));
+    } else h("div", "title-note", "記録なし", info);
     btn(hasProgress ? "続きから" : "はじめる", box, "primary").addEventListener("click", () => this.choose("delivery", "continue"));
     if (!hasProgress) return;
     const fresh = btn("はじめから", box);
@@ -154,12 +222,18 @@ export class TitleScreen {
     });
   }
 
-  /** サイクリング: 総距離・チェックポイント・スタンプなど。はじめからは自由と冒険を選ぶ */
-  private showCycling(save: SaveData | null) {
-    const box = this.cards.cycling.buttons;
+  /** サイクリング: 走れる地区・総距離・チェックポイント・スタンプなど。はじめからは自由と冒険を選ぶ */
+  private showCycling(info: HTMLElement, box: HTMLElement) {
+    const save = this.save;
     const hasProgress = !!save && (save.odometer > 0 || save.stamps.length > 0);
+    const row = (k: string, v: string) => this.row(info, k, v);
+    const a = this.areaCount;
+    if (a) {
+      row("走れる地区", `${a.open} / ${a.total}`);
+      const names = a.names.map((n) => tr(n));
+      h("div", "title-note", a.open < a.total ? L(`${names.join("・")}。ほかの地区は戦国デリバリーで配達すると開く`, `${names.join(", ")}. Deliver in Sengoku Delivery to open more`) : "全部の地区を走れる", info);
+    }
     if (save && hasProgress) {
-      const row = (k: string, v: string) => this.row("cycling", k, v);
       row("総距離", `${(save.odometer / 1000).toFixed(1)} km`);
       const cp = save.stamps.filter((s) => isLandmarkStamp(s.poi)).length;
       row("チェックポイント", this.checkpointTotal ? `${cp} / ${this.checkpointTotal}` : `${cp}`);
@@ -172,7 +246,7 @@ export class TitleScreen {
     if (hasProgress) {
       const fresh = btn("はじめから", box);
       fresh.addEventListener("click", () => {
-        const free = btn("記録を消して自由ではじめる（全部の道を走れる）", box, "danger");
+        const free = btn("記録を消して自由ではじめる（開いた地区の道を走れる）", box, "danger");
         const adv = btn("記録を消して冒険ではじめる（運動の記録で広がる）", box, "danger");
         free.addEventListener("click", () => this.choose("cycling", "new"));
         adv.addEventListener("click", () => this.choose("cycling", "new-adventure"));
@@ -189,6 +263,7 @@ export class TitleScreen {
       return;
     }
     this.root.classList.add("hidden");
+    this.closeDetail();
     this.onChoose(c);
   }
 }

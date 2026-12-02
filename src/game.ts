@@ -12,7 +12,7 @@ import { DEFAULT_SETTINGS, parseSave, SAVE_VERSION, type SaveData, type SaveSett
 import { FIXED_WEATHER, GAME_SPEED, type Weather, type WeatherKind, WEATHER_LABELS, snowSeason, weatherAt, WEEKDAYS, worldDay, worldHour } from "./shared/world/weather.ts";
 import { type CareerId, careerSteps, type DayRecord, newlyDone, pushDay } from "./shared/career.ts";
 import { DAILY_BONUS, type DailyKind, dailyGoals, dailyTier, unpaidGoals } from "./shared/daily-goals.ts";
-import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, autoOpenAreas, CAFE_REACH, deliveryAddress, feedGapFactor, nextArea, nextAreaAt, openableAreas, orderRanges, RAMP_END, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
+import { AREA_BONUS, type AreaDef, type AreaId, type AreaRules, areasFromJSON, autoOpenAreas, CAFE_REACH, cyclingAreas, deliveryAddress, feedGapFactor, nextArea, nextAreaAt, openableAreas, orderRanges, RAMP_END, SAPPORO_AREA_RULES, VISIT_SPEED } from "./shared/areas.ts";
 import { RiddenLog } from "./sim/ridden.ts";
 import { watchChoice } from "./sim/watch.ts";
 import { CRR, DT } from "./sim/bicycle.ts";
@@ -705,6 +705,7 @@ export class Game {
       // サイクリングでも、戦国デリバリーの配達員が配達の範囲の町を走る（App Store の草案 6.3。1.0 は一人用なので NPC）
       const b = view.world.delivery.box;
       this.traffic.couriers = (x, z) => (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 ? 1 : 0);
+      this.loadCyclingAddresses();
     }
     // トレーナー（トレーナー連携の草案 5章）
     this.trainerPanel = new TrainerPanel(this.trainerSettings(), !!opts.dev);
@@ -1065,6 +1066,14 @@ export class Game {
   private place(): boolean {
     if (!this.loaded) return false;
     if (this.startAt && !this.resolveStartAt()) return false;
+    // サイクリング: 地区の住所を読んでから。続きからの所が閉じた地区の中（前の、全部走れた版の保存など）なら起点から
+    if (this.mode === "cycling" && this.view.world.delivery) {
+      if (!this.cyclingAddressesDone) return false;
+      if (this.cyclingClosedAt(this.anchor.x, this.anchor.z)) {
+        this.anchor = { ...this.view.world.origin };
+        if (this.resume) this.resume.pos = null;
+      }
+    }
     const a = this.anchor;
     if (!this.roads.ready({ x0: a.x - 600, z0: a.z - 600, x1: a.x + 600, z1: a.z + 600 })) return false;
     // 続きから: 保存した道路がそのままあれば、その位置と向きに乗せる
@@ -1248,6 +1257,11 @@ export class Game {
             this.mapNote = { text: "冒険では、走った道か立ち寄った所の近くへだけワープできる", until: performance.now() + 4000 };
             return;
           }
+          // サイクリングは開いた地区へだけ
+          if (this.cyclingClosedAt(x, z)) {
+            this.mapNote = { text: this.closedWarpNote(x, z), until: performance.now() + 4000 };
+            return;
+          }
           this.mapOverlay.close();
           this.teleport(x, z);
           return;
@@ -1314,6 +1328,10 @@ export class Game {
   /** ホームを出す（チェックポイントの数を入れてから） */
   private showHome(save: SaveData | null) {
     this.title.checkpointTotal = this.view.landmarks?.list.length ?? 0;
+    // 開いた地区（モードの詳細に出す。サイクリングで走れる地区と同じ数え方）
+    const rules = this.areaRules;
+    const open = this.unlockAll ? rules.areas.map((a) => a.id) : cyclingAreas(save?.work?.areas, save?.work?.delivered ?? 0, rules);
+    this.title.areaCount = this.view.world.delivery ? { open: open.length, total: rules.areas.length, names: rules.areas.filter((a) => open.includes(a.id)).map((a) => a.name) } : null;
     this.title.show(save);
   }
 
@@ -2112,7 +2130,8 @@ export class Game {
     this.fuelWarned = 1;
     this.dayStats = w?.day ? { ...w.day } : { day: -1, delivered: 0, earned: 0, onTime: 0 };
     this.dayLog = w?.days ? [...w.days] : [];
-    this.areas = new Set(areasFromJSON(w?.areas, this.delivered, this.areaRules));
+    // サイクリングは、届けた件数でもう開いてよい地区も走れる（配達の見張りが開ける前の分。App Store の草案 6.6）
+    this.areas = new Set(this.mode === "cycling" ? cyclingAreas(w?.areas, this.delivered, this.areaRules) : areasFromJSON(w?.areas, this.delivered, this.areaRules));
     this.areaVisit = new Set((w?.areaVisit ?? []).filter((x): x is AreaId => this.areas.has(x as AreaId)));
     const rc = w?.record;
     this.record = { fast: rc?.fast ?? 0, perfectDays: rc?.perfectDays ?? 0, perfectDay: rc?.perfectDay ?? -1, places: new Set(rc?.places ?? []), landmarks: new Set(rc?.landmarks ?? []) };
@@ -3518,10 +3537,50 @@ export class Game {
     return locked(cx, cz) && locked(cx - 1, cz) && locked(cx + 1, cz) && locked(cx, cz - 1) && locked(cx, cz + 1);
   };
 
-  /** 今の走行に付ける通れない所（配達で、まだ開いていない地区がある時だけ。?unlock=all では付けない） */
+  /**
+   * 今の走行に付ける通れない所（まだ開いていない地区がある時だけ。?unlock=all では付けない）。
+   * サイクリングも、戦国デリバリーで開いた地区だけ走れる（App Store の草案 6.6、2026-12-02 ユーザーの指定）
+   */
   private areaGate(): ((x: number, z: number) => boolean) | null {
-    if (this.mode !== "delivery" || this.unlockAll || this.areas.size >= this.areaRules.areas.length) return null;
+    if (!this.view.world.delivery || this.unlockAll || this.areas.size >= this.areaRules.areas.length) return null;
     return this.areaGateFn;
+  }
+
+  /** サイクリングで地区を決める住所を読んだ（読めなかった時も true。その時は地区で閉じない） */
+  private cyclingAddressesDone = false;
+
+  /** サイクリング: 地区の判定（areaAt）に使う住所だけ読む（注文・市場は作らない） */
+  private loadCyclingAddresses() {
+    const place = this.view.world.delivery;
+    if (!place) {
+      this.cyclingAddressesDone = true;
+      return;
+    }
+    void fetch(`${this.view.world.base}addresses.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<AddressPoint[]>) : null))
+      .then((list) => {
+        if (!list) return;
+        this.addresses = new AddressBook(list);
+        this.isDeliveryAddress = (p) => deliveryAddress(p, place.box, place.gridOnly, DELIVERY_MARGIN);
+      })
+      .catch(() => {
+        /* 住所が無ければ地区で閉じない */
+      })
+      .finally(() => (this.cyclingAddressesDone = true));
+  }
+
+  /** サイクリングで (x, z) が閉じた地区の中か（ワープ・続きからの所の確かめ） */
+  private cyclingClosedAt(x: number, z: number): boolean {
+    if (this.mode !== "cycling") return false;
+    const g = this.areaGate();
+    return !!g && g(x, z);
+  }
+
+  /** サイクリングのワープを閉じた地区へ向けた時の知らせ */
+  private closedWarpNote(x: number, z: number): string {
+    const id = this.areaAt(x, z);
+    const a = id && this.areaRules.areas.find((r) => r.id === id);
+    return a ? L(`${a.name}はまだ走れない。戦国デリバリーで配達すると開く`, `${tr(a.name)} is not open yet. Deliver in Sengoku Delivery to open it`) : L("まだ走れない地区", "Not open yet");
   }
 
   /** 通れない所に当たったら、どこの地区で、あと何件で通れるかを短く知らせる（6 秒に 1 回まで） */
@@ -3539,7 +3598,9 @@ export class Game {
     const next = nextArea(this.areas, this.areaRules);
     const left = at === null ? null : at - this.delivered;
     const text =
-      next?.id === a.id && left !== null
+      this.mode === "cycling"
+        ? L(`この先は${a.name}。戦国デリバリーで配達すると通れる`, `${tr(a.name)} ahead. Deliver in Sengoku Delivery to open it`)
+        : next?.id === a.id && left !== null
         ? L(`この先は${a.name}。あと ${left} 件届けると通れる`, `${tr(a.name)} ahead. Deliver ${left} more to get through`)
         : L(`この先は${a.name}。配達を続けると通れるようになる`, `${tr(a.name)} ahead. Keep delivering to open it`);
     this.hud.flash(text, "ok");
@@ -4922,6 +4983,11 @@ export class Game {
 
   /** スタンプ帳の店から走る（記録は引き継ぐ） */
   startFrom(st: Stamp) {
+    // サイクリングは開いた地区へだけ（前の版で取ったチェックポイント・スタンプが閉じた地区にある時）
+    if (this.cyclingClosedAt(st.x, st.z)) {
+      this.hud.flash(this.closedWarpNote(st.x, st.z), "hit");
+      return;
+    }
     this.depart();
     const r = this.ride;
     this.resume = {

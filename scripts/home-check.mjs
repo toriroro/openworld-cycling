@@ -52,7 +52,7 @@ for (const [name, vp] of [
     await page.waitForTimeout(300);
     return page.evaluate(() => ({
       head: document.querySelector(".home-head")?.innerText,
-      cards: [...document.querySelectorAll(".home-card")].map((c) => ({ text: c.innerText.split("\n").filter(Boolean), hidden: c.classList.contains("hidden"), over: c.getBoundingClientRect().bottom > innerHeight })),
+      cards: [...document.querySelectorAll(".home-mode")].map((c) => ({ text: c.innerText.split("\n").filter(Boolean), hidden: c.classList.contains("hidden"), over: c.getBoundingClientRect().bottom > innerHeight })),
       foot: [...document.querySelectorAll(".home-foot .btn")].map((b) => b.textContent),
       world: !!document.querySelector(".title-world"),
       scroll: document.querySelector(".title-screen").scrollHeight > innerHeight + 1,
@@ -73,7 +73,8 @@ for (const [name, vp] of [
   await snap("2-settings");
   await page.locator(".settings-panel .stamp-head .btn").click();
   // 3. 戦国デリバリーを始める
-  await page.locator(".home-card-delivery .btn", { hasText: "はじめる" }).click();
+  await page.locator(".home-mode-delivery").click();
+  await page.locator(".mode-detail .btn", { hasText: "はじめる" }).click();
   await page.waitForFunction(() => window.__dev?.game.ride?.road && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   r.delivery = await page.evaluate(() => ({ mode: window.__dev.game.mode, world: window.__dev.view.world.id }));
   await page.evaluate(() => window.__dev.game.coach?.setOff(true));
@@ -91,7 +92,8 @@ for (const [name, vp] of [
   await press(".menu .btn", "ホームへ");
   r.home2 = await home();
   await snap("4-home-after-delivery");
-  await page.locator(".home-card-cycling .btn", { hasText: /続きから|はじめる/ }).first().click();
+  await page.locator(".home-mode-cycling").click();
+  await page.locator(".mode-detail .btn", { hasText: /続きから|はじめる/ }).first().click();
   await page.waitForFunction(() => window.__dev?.game?.mode === "cycling" && window.__dev.game.ride?.road && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   r.cycling = await page.evaluate(() => ({ mode: window.__dev.game.mode, url: location.search, titleVisible: window.__dev.game.title.visible, paused: window.__dev.game.paused }));
   await style();
