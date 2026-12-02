@@ -13,7 +13,7 @@ export type WeatherCode = "clear" | "cloudy" | "fog" | "rain" | "snow";
 export const STATION_IDS: readonly StationId[] = ["trivia", "news", "chill"];
 
 /** 局の性格。音の置き方（radio-synth.ts）がこれで変わる。news は読み上げの後ろの静かな下地の音だけ */
-export type RadioStyle = "mellow" | "pop" | "night" | "news";
+export type RadioStyle = "mellow" | "pop" | "night" | "news" | "chip";
 /** 局の番組の形（話し手の声の置き方。radio-script.ts）: お便り（曲＋一言＋お便り）・ニュース（下地の音の上で読み続ける）・チル（曲だけ、たまに名乗り）・雑学（曲の間ごとに 1 本語る） */
 export type Program = "letters" | "news" | "chill" | "trivia";
 
@@ -31,10 +31,10 @@ export interface StationDef {
   /** 曲の間の長さ（秒） */
   gap: number;
   /**
-   * 曲を流さない（雑学の局。2026-12-03 ユーザーの指定「雑学チャンネルは BGM 無しにしたい」）。
-   * 曲の長さを 0 にして曲の間（語り）だけを続け、曲の間の下地の和音も鳴らさない。合図は語りの区切りに残す
+   * 語りが中心の局（雑学。2026-12-03 ユーザーの指定）。曲は本と本の間の短い間奏（アイキャッチ。8 小節・約 11 秒）で、
+   * 曲の題名は知らせない。語っている間は局の性格の下地をうっすら鳴らす。語りの途中で点けたら、今の本の次の段落から読む
    */
-  noSongs?: true;
+  talkMain?: true;
   /** トークの入る長い曲の間の長さ（秒）と、それを置く曲（その曲の後） */
   talkGap?: number;
   talkAfter?: readonly number[];
@@ -94,23 +94,24 @@ export const STATIONS: Record<StationId, StationDef> = {
   trivia: {
     id: "trivia",
     name: { ja: "はまなす雑学室", en: "Hamanasu Trivia Room" },
-    style: "mellow",
+    // 8-bit 風のかわいい音（2026-12-03 ユーザーの指定「雑学研究室みたいな 8-bit 風のピコピコかわいい BGM」）
+    style: "chip",
     program: "trivia",
     // 曲の間に雑学を 1 本（2〜3 分）。曲の間の長さは本の長さで決まる（gapAfter）。gap は台本の無い時だけ。
-    // 曲は流さない（noSongs）: 合図 → 本 → 合図 → 本 … と語りだけが続く。曲の題名・和音の設定は並びの番号のために残す
+    // 曲は本と本の間の間奏（talkMain。8 小節を速めに、約 11 秒）。語り終えてから次を語り始めるまで 約 15 秒（2.5＋間奏＋2）
     gap: 14,
-    noSongs: true,
-    bpm: [70, 84],
-    keys: [62, 65, 67, 60],
+    talkMain: true,
+    bpm: [176, 188],
+    keys: [60, 62, 65, 67],
     progs: [
-      [[0, "M7"], [5, "M7"], [0, "M7"], [5, "M7"]],
-      [[2, "m7"], [7, "M"], [0, "M7"], [9, "m7"]],
-      [[5, "M7"], [4, "m7"], [2, "m7"], [7, "sus"]],
-      [[0, "M7"], [9, "m7"], [2, "m7"], [7, "M"]],
+      [[0, "M"], [7, "M"], [9, "m"], [5, "M"]],
+      [[0, "M"], [5, "M"], [7, "M"], [0, "M"]],
+      [[5, "M"], [7, "M"], [4, "m"], [9, "m"]],
+      [[0, "M"], [9, "m"], [5, "M"], [7, "sus"]],
     ],
-    sections: ["intro", "a", "b", "b", "outro"],
-    density: 0.42,
-    jingle: [0, 7, 4, 12],
+    sections: ["b"],
+    density: 0.6,
+    jingle: [0, 4, 7, 12],
     titles: [
       ["朝の港", "Morning Harbor"],
       ["坂の上の喫茶", "Café up the Slope"],
@@ -360,9 +361,7 @@ export function makeSong(station: StationId, index: number): RadioSong {
     melody.push(row);
   }
   const step = 60 / bpm / 4;
-  // 曲を流さない局は長さ 0（曲の頭がそのまま曲の間の始まり）
-  const sections = st.noSongs ? [] : st.sections;
-  const dur = sections.length * BARS * 16 * step;
+  const dur = st.sections.length * BARS * 16 * step;
   return {
     station,
     index: i,
@@ -372,7 +371,7 @@ export function makeSong(station: StationId, index: number): RadioSong {
     key,
     chords,
     melody,
-    sections,
+    sections: st.sections,
     step,
     dur,
   };
@@ -461,15 +460,6 @@ export function radioJumpTo(station: StationId, long: boolean, lead = 5): number
   for (let s = 0.25; s < cyc * 2; s += 0.25) {
     const p = radioAt(station, now + s);
     const left = p.song.dur - p.t;
-    // 曲を流さない局: 次の曲の間（語り）の始まりが lead 秒先になる所
-    if (STATIONS[station].noSongs) {
-      const q = radioAt(station, now + s + lead);
-      if (q.t < 0.25 && q.t >= 0) {
-        clockShift += s;
-        return s;
-      }
-      continue;
-    }
     if (!p.gap && left <= lead && left > lead - 0.25 && (!long || !STATIONS[station].talkAfter || isTalkGap(station, p.song.index))) {
       clockShift += s;
       return s;

@@ -5,6 +5,7 @@
 // - pop（まちかど POP）: 裏の和音の刻み、8 分の低音、4 つ打ち、手拍子、8 分の刻み、角のある旋律
 // - night（まどろみ）: 長く減っていく鍵盤を 1 小節に 1 回、まばらな高い鈴、伸ばす低音、ごく弱い刻み、丸い旋律
 // - news（はまなす島ニュース）: 読み上げの後ろの下地。小さな鍵盤を 1 小節に 1 回と伸ばす低音だけ（旋律・刻みは無し）
+// - chip（はまなす雑学室）: 8-bit 風。本と本の間の短い間奏（矩形波の旋律と和音の転がし・三角波の低音・雑音の刻み）と、語りの後ろのうっすらした下地
 // BGM（music.ts）と同じく、裏に回っている間は音を置かない（戻ったら実時刻から置き直す）。
 
 import { BARS, type RadioSong, type RadioStyle, gapAfter, radioClock, type Section, STATIONS, type StationId, radioAt, song } from "./radio.ts";
@@ -39,6 +40,13 @@ const MIX: Record<RadioStyle, Record<Section, Mix>> = {
     a: { keys: 1, bass: 0.7 },
     b: { keys: 0.9, bass: 0.8 },
     outro: { keys: 1 },
+  },
+  // 雑学の間奏（8 小節だけなので b だけ使う）
+  chip: {
+    intro: { stab: 1, bass: 1 },
+    a: { stab: 1, bass: 1, hat: 1, kick: 0.8 },
+    b: { stab: 0.8, bass: 1, hat: 1, kick: 0.8, lead: 1 },
+    outro: { stab: 1, bass: 0.6 },
   },
 };
 
@@ -91,6 +99,8 @@ export class RadioPlayer {
   private bedAt: number | null = null;
   /** 声を流している間は下地を小さくする（0〜1） */
   private bedLevel = 1;
+  /** 曲の間の下地を置いた数（8-bit 風の下地の和音を進める） */
+  private bedN = 0;
 
   constructor(private ctx: AudioContext) {
     this.out = ctx.createGain();
@@ -167,16 +177,15 @@ export class RadioPlayer {
       this.cur = null;
       const gap = gapAfter(id, pos.song.index);
       this.pending = { index: pos.song.index + 1, at: at + (pos.song.dur + gap - pos.t) };
-      if (STATIONS[id].noSongs) {
-        // 曲を流さない局（雑学）は、語りの途中で点けても次の本まで黙らないよう、今の曲の間を始まりから知らせる。
-        // 過ぎた段落は声の係（radio-voice.ts）が飛ばし、次の段落から読む。下地の和音は鳴らさない。
-        // 裏から戻った時（announce が偽）は知らせない（もう置いた声と重ねないため）
-        this.bedAt = null;
-        const b = { index: pos.song.index, cycle: pos.cycle, at: at - (pos.t - pos.song.dur), gap };
-        if (announce) this.events.push({ at, fn: () => this.onBreak(id, b) });
-        return;
-      }
       this.bedAt = at + 0.5;
+      this.bedN = 0;
+      if (STATIONS[id].talkMain && announce) {
+        // 語りが中心の局（雑学）は、語りの途中で点けても次の本まで語りが無いままにならないよう、今の曲の間を始まりから知らせる。
+        // 過ぎた段落は声の係（radio-voice.ts）が飛ばし、次の段落から読む。
+        // 裏から戻った時（announce が偽）は知らせない（もう置いた声と重ねないため）
+        const b = { index: pos.song.index, cycle: pos.cycle, at: at - (pos.t - pos.song.dur), gap };
+        this.events.push({ at, fn: () => this.onBreak(id, b) });
+      }
       return;
     }
     const start = at - pos.t;
@@ -185,7 +194,7 @@ export class RadioPlayer {
     const n = Math.ceil((at - start) / beat - 1e-6) * 4;
     this.cur = { song: pos.song, start, n };
     this.pending = null;
-    if (announce && !STATIONS[id].noSongs) this.onSong(pos.song);
+    if (announce && !STATIONS[id].talkMain) this.onSong(pos.song);
   }
 
   /** 今流れている曲（表示用） */
@@ -227,8 +236,8 @@ export class RadioPlayer {
           const ended = c.song.index;
           this.events.push({ at: end, fn: () => this.onBreak(id, { index: ended, cycle, at: end, gap }) });
           this.pending = { index: c.song.index + 1, at: end + gap };
-          // 曲を流さない局（雑学）は曲の間の下地も鳴らさない
-          this.bedAt = STATIONS[id].noSongs ? null : end + 1.8;
+          this.bedAt = end + 1.8;
+          this.bedN = 0;
           this.cur = null;
           continue;
         }
@@ -247,7 +256,8 @@ export class RadioPlayer {
         if (this.bedAt !== null) this.endBed(this.pending.at);
         this.bedAt = null;
         this.cur = { song: s, start: this.pending.at, n: 0 };
-        if (!STATIONS[id].noSongs) this.events.push({ at: this.pending.at, fn: () => this.onSong(s) });
+        // 語りが中心の局（雑学）の曲は間奏なので、曲の題名を知らせない
+        if (!STATIONS[id].talkMain) this.events.push({ at: this.pending.at, fn: () => this.onSong(s) });
         this.pending = null;
         continue;
       }
@@ -287,6 +297,14 @@ export class RadioPlayer {
       if ((s === 4 || s === 12) && v("clap")) this.burst("clap", t, "bandpass", 1500, 0.9, 0.09 * v("clap"), 0.11);
       if (s % 2 === 0 && v("hat")) this.burst("hat", t, "highpass", 7500, 0.7, (s % 4 === 2 ? 0.032 : 0.02) * v("hat"), 0.04);
       if (s % 2 === 0 && v("lead")) this.lead(sg, bar, s, t, "square", 0.032 * v("lead"), 2600);
+    } else if (st.style === "chip") {
+      // 8-bit 風（ゲーム機の音のような矩形波と三角波）: 和音を 16 分で上下に転がす・跳ねる低音・短い雑音の刻み・1 オクターブ上の短く切る旋律
+      const arp = [0, 1, 2, 1];
+      if (v("stab")) this.pluck("stab", chord.tones[arp[s % 4] % chord.tones.length] + 12, t, STEP * 0.8, "square", 0.011 * v("stab"), 3200);
+      if (s % 4 === 0 && v("bass")) this.pluck("bass", chord.root + 12 + (s % 8 === 4 ? 12 : 0), t, STEP * 1.8, "triangle", 0.14 * v("bass"));
+      if (s % 2 === 1 && v("hat")) this.burst("hat", t, "highpass", 7000, 0.7, 0.014 * v("hat"), 0.025);
+      if ((s === 0 || s === 8) && v("kick")) this.burst("kick", t, "lowpass", 300, 0.8, 0.12 * v("kick"), 0.06);
+      if (s % 2 === 0 && v("lead")) this.chipLead(sg, bar, s, t, 0.026 * v("lead"));
     } else if (st.style === "news") {
       // 声の後ろで邪魔にならないよう、小さく丸く
       if (s === 0 && v("keys")) for (const m of chord.tones) this.keys(m, t, STEP * 16, 0.014 * v("keys"), 2.6);
@@ -316,6 +334,16 @@ export class RadioPlayer {
     let len = 1;
     while (s / 2 + len < 8 && row[s / 2 + len] === -2) len++;
     this.pluck("lead", m, t, sg.step * 2 * len, wave, peak, cut, true);
+  }
+
+  /** 8-bit 風の旋律の 8 分音符 1 つ（1 オクターブ上の矩形波。伸ばす音も短めに切って跳ねさせる） */
+  private chipLead(sg: RadioSong, bar: number, s: number, t: number, peak: number) {
+    const row = sg.melody[bar];
+    const m = row[s / 2];
+    if (m <= 0) return;
+    let len = 1;
+    while (s / 2 + len < 8 && row[s / 2 + len] === -2) len++;
+    this.pluck("lead", m + 12, t, sg.step * (len > 1 ? 2 * len - 0.5 : 1.5), "square", peak, 4200);
   }
 
   /** 柔らかい鍵盤（正弦波と 1 オクターブ上の弱い音。打った後に減る） */
@@ -416,6 +444,15 @@ export class RadioPlayer {
   /** 曲の間の下地: 次の曲の初めの和音を、ごく小さく長く鳴らす（声の後ろ） */
   private bed(id: StationId, next: number, t: number) {
     const sg = song(id, next);
+    if (STATIONS[id].style === "chip") {
+      // 8-bit 風の下地（雑学の語りの後ろ。2026-12-03 ユーザーの指定「うっすら残す」）: 和音を 8 分で上下に転がす小さな矩形波と、拍ごとの三角波の低音。
+      // BED_S（4 秒）ごとに次の曲の和音を 1 つずつ進める
+      const chord = sg.chords[this.bedN++ % sg.chords.length];
+      const up = [0, 1, 2, 1, 0, 2, 1, 2];
+      for (let i = 0; i < 16; i++) this.pluck("bed", chord.tones[up[i % 8] % chord.tones.length] + 12, t + i * (BED_S / 16), BED_S / 16 * 0.7, "square", 0.0045, 2600);
+      for (let i = 0; i < 4; i++) this.pluck("bed", chord.root + 12, t + i * (BED_S / 4), BED_S / 4 * 0.5, "triangle", 0.035);
+      return;
+    }
     const chord = sg.chords[0];
     for (const m of chord.tones) this.keys(m, t, BED_S + 0.6, 0.011, 2.4, "bed");
     this.pluck("bed", chord.root + 12, t, BED_S * 0.9, "sine", 0.03, undefined, true);
@@ -447,6 +484,11 @@ export class RadioPlayer {
     if (!id) return;
     const st = STATIONS[id];
     const key = (st.keys[0] % 12) + 72;
+    if (st.style === "chip") {
+      // 8-bit 風の合図（短い矩形波を駆け上がる）
+      st.jingle.forEach((d, i) => this.pluck("jingle", key + d, t + i * 0.09, 0.14, "square", 0.03, 4000));
+      return;
+    }
     const gapS = st.style === "night" ? 0.32 : st.style === "pop" ? 0.14 : 0.2;
     st.jingle.forEach((d, i) => this.bell("jingle", key + d, t + i * gapS, 0.05));
   }

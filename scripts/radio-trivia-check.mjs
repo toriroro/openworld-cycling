@@ -1,6 +1,6 @@
 // 雑学の局（はまなす雑学室。声の草案 17 章）の確認。数値と画面写真だけで、音を聞いての確認ではない。
-// 雑学の局は曲を流さない（2026-12-03）。頁の時計（Date.now）を進めて、次の本の始まりの少し前に合わせて待つ:
-//   1. 声を入れて: 読み込んだのが今と次の本だけか → 段落を鳴らした数・飛ばした数・曲の 1 行（♪）が出ないか・今の 1 行（語り手と題）
+// 雑学の局の曲は本と本の間の 8-bit 風の間奏（2026-12-03）。頁の時計（Date.now）を進めて、次の本の曲の間の少し前に合わせて待つ:
+//   1. 声を入れて: 読み込んだのが今と次の本だけか → 段落を鳴らした数・飛ばした数・曲の題名の 1 行（♪ 題 — 歌い手、曲の間）が出ないか・間奏の 1 行・今の 1 行（語り手と題）
 //   2. 声を切って: 段落が字幕で出る
 //   3. 時計を大きく進めて点け直す: 読み込む本が替わり、前の本の声を捨てる
 //   4. 語りの途中で点ける: 次の本まで黙らず、次の段落から読む
@@ -52,7 +52,8 @@ async function nextEnd(lead, after = 0, mid = 0) {
   const cyc = cycleSeconds("trivia");
   for (let s = after; s < after + cyc; s += 0.25) {
     const p = radioAt("trivia", r + s + lead);
-    if (p.t >= 0 && p.t < 0.3) return { dt: s + (mid ? lead + mid : 0), index: p.song.index };
+    const g = p.t - p.song.dur;
+    if (p.gap && g >= 0 && g < 0.3) return { dt: s + (mid ? lead + mid : 0), index: p.song.index };
   }
   throw new Error("見つからない");
 }
@@ -84,7 +85,9 @@ async function runOnce(name, { voice = true, after = 0, wait, mid = 0 } = {}) {
   }, [dt]);
   // 本の始まりまでの 25 秒で、今と次の本の声を読み込む（途中で点けた時は待たずに数え始める）
   if (!mid) await page.waitForTimeout(8000);
-  const pre = (await radio()).voice;
+  const r0 = await radio();
+  const pre = r0.voice;
+  const notes0 = r0.notes;
   const before = pre;
   const timeline = [];
   const span = wait ?? Math.ceil((mid ? 0 : 17) + gapAfter("trivia", index) + 3);
@@ -101,7 +104,9 @@ async function runOnce(name, { voice = true, after = 0, wait, mid = 0 } = {}) {
     timeline.push({ s: Math.round((Date.now() - t0) / 100) / 10, bed: r.bed, now: r.now ? `${r.now.title} ${r.now.section ?? "曲の間"}` : null, ticker });
     if (timeline.length === 14) await page.screenshot({ path: `${out}/${name}.png` });
   }
-  const after2 = (await radio()).voice;
+  const r1 = await radio();
+  const after2 = r1.voice;
+  const notes = Object.fromEntries(Object.keys(r1.notes).map((k) => [k, r1.notes[k] - (notes0[k] ?? 0)]).filter(([, n]) => n));
   const row = {
     name,
     voice,
@@ -115,12 +120,15 @@ async function runOnce(name, { voice = true, after = 0, wait, mid = 0 } = {}) {
     skipped: after2.skipped - before.skipped,
     failed: after2.failed,
     bedLowSamples: timeline.filter((x) => x.bed < 1).length,
-    songTickers: timeline.filter((x) => /♪|曲の間/.test(x.ticker ?? "")).length,
+    songTickers: timeline.filter((x) => /♪ (?!間奏)|曲の間/.test(x.ticker ?? "")).length,
+    interludeTickers: timeline.filter((x) => /♪ 間奏/.test(x.ticker ?? "")).length,
     missingSamples: timeline.filter((x) => x.missing).length,
+    notes,
     tickers: [...new Set(timeline.map((x) => x.ticker).filter(Boolean))],
   };
   result.cases.push(row);
-  console.log(`${name}: 本 ${row.piece}（${row.parts} 段落・曲の間 ${row.gap} 秒）読み込んだ本 ${JSON.stringify(row.loadedTrivia)}・声 ${row.loadedFiles} 本 / 鳴らした ${row.played}・飛ばした ${row.skipped}・失敗 ${row.failed}・下地を下げていた見本 ${row.bedLowSamples}・曲の 1 行（♪・曲の間）の見本 ${row.songTickers}・ラジオの値が無かった見本 ${row.missingSamples}`);
+  console.log(`${name}: 本 ${row.piece}（${row.parts} 段落・曲の間 ${row.gap} 秒）読み込んだ本 ${JSON.stringify(row.loadedTrivia)}・声 ${row.loadedFiles} 本 / 鳴らした ${row.played}・飛ばした ${row.skipped}・失敗 ${row.failed}・下地を下げていた見本 ${row.bedLowSamples}・曲の題名の 1 行の見本 ${row.songTickers}・間奏の 1 行の見本 ${row.interludeTickers}・ラジオの値が無かった見本 ${row.missingSamples}`);
+  console.log(`  置いた音: ${JSON.stringify(row.notes)}`);
   for (const s of row.tickers) console.log(`  1 行: ${s.slice(0, 80)}`);
   writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 1));
 }
