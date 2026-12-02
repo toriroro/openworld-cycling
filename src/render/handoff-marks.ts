@@ -91,9 +91,10 @@ export class HandoffView {
     this.group.name = "handoff-marks";
     const fade = fadeTexture();
     const disc = discTexture();
-    // 明るい空の前でも見えるよう、足す混ぜ方ではなく普通の半透明にする。外側の光は建物の向こうでも見せる（depthTest なし）
-    const glow = (map: THREE.Texture, opacity: number, throughWalls: boolean) =>
-      new THREE.MeshBasicMaterial({ map, transparent: true, opacity, depthWrite: false, depthTest: !throughWalls, side: THREE.DoubleSide, fog: false });
+    // 明るい空の前でも見えるよう、足す混ぜ方ではなく普通の半透明にする。
+    // 柱は建物に隠れる（depthTest あり。2026-12-03 ユーザーの指定「建物を貫通して見えないように」）。建物より上へ伸びる所は今まで通り見える
+    const glow = (map: THREE.Texture, opacity: number) =>
+      new THREE.MeshBasicMaterial({ map, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, fog: false });
     const pillarGeo = new THREE.CylinderGeometry(2.4, 2.4, PILLAR_H, 20, 1, true);
     pillarGeo.translate(0, PILLAR_H / 2, 0);
     const coreGeo = new THREE.CylinderGeometry(0.7, 0.7, PILLAR_H, 12, 1, true);
@@ -104,9 +105,9 @@ export class HandoffView {
     ringGeo.rotateX(-Math.PI / 2);
     for (let i = 0; i < SLOTS; i++) {
       const s: Slot = {
-        pillar: new THREE.Mesh(pillarGeo, glow(fade, 0.6, true)),
-        core: new THREE.Mesh(coreGeo, glow(fade, 0.95, false)),
-        disc: new THREE.Mesh(discGeo, glow(disc, 0.9, false)),
+        pillar: new THREE.Mesh(pillarGeo, glow(fade, 0.6)),
+        core: new THREE.Mesh(coreGeo, glow(fade, 0.95)),
+        disc: new THREE.Mesh(discGeo, glow(disc, 0.9)),
         ring: new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.8, depthWrite: false, fog: false })),
       };
       for (const m of [s.pillar, s.core, s.disc, s.ring]) {

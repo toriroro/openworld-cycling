@@ -135,7 +135,6 @@ export class SoundSystem {
   private analyser: AnalyserNode | null = null;
   /** 系統ごとの出口（env・sfx・bgm） */
   private buses = new Map<string, GainNode>();
-  private wind: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private rainHiss: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private rainPatter: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private paved: { gain: GainNode; filter: BiquadFilterNode } | null = null;
@@ -282,7 +281,7 @@ export class SoundSystem {
       src.start();
       return { gain, filter };
     };
-    this.wind = loop(noiseBuffer(ctx, 3, 0.94, 3), "lowpass", 300);
+    // 走行中の風切り音は鳴らさない（2026-12-03 ユーザーの指定「風切り音は消してもいいかも」。前は速いほど大きくなる低めの雑音）
     this.paved = loop(noiseBuffer(ctx, 2, 0.9, 2), "lowpass", 110, 0.5);
     this.gravel = loop(gravelBuffer(ctx, 2), "lowpass", 1400, 0.5);
     // 車: タイヤと風を切る音（低めの雑音）。近く・速いほど大きく高く
@@ -506,15 +505,11 @@ export class SoundSystem {
   /** 毎フレーム呼ぶ */
   update(s: SoundState) {
     const ctx = this.ctx;
-    if (!ctx || !this.wind || !this.paved || !this.gravel) return;
+    if (!ctx || !this.paved || !this.gravel) return;
     const now = ctx.currentTime;
     const v = s.riding ? s.speed : 0;
     const tc = s.riding ? 0.2 : 0.05;
-    // 風: 速いほど大きく高く。走っている間ずっと鳴るので小さめに（2026-12-03 ユーザーの指定「風切り音か走行音のノイズが大きくて不快」。
-    // 大きさを前の 約 4 割（上限 0.035 → 0.014、速さあたり 0.0012 → 0.0005）にし、高い方へ開くのも半分にしてざらつきを減らした）
-    this.wind.gain.gain.setTargetAtTime(Math.min(0.014, v * 0.0005), now, tc);
-    this.wind.filter.frequency.setTargetAtTime(160 + v * 6, now, 0.3);
-    // 路面（同じ指定で前の 約 4〜5 割に）
+    // 路面（2026-12-03 ユーザーの指定「走行音のノイズが大きくて不快」で前の 約 4〜5 割に）
     const roll = Math.min(1, v / 12);
     const onPaved = s.surface === "paved";
     this.paved.gain.gain.setTargetAtTime(onPaved ? 0.011 * roll : 0, now, tc);
