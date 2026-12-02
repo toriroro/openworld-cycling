@@ -43,8 +43,6 @@ const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ""
 const money = wyen;
 const km = (m: number) => `${(m / 1000).toFixed(1)} km`;
 const OPEN_KEY = "phone-open";
-/** カードでは店の名前だけにする（「ラーメン（南1東3）」→「ラーメン」。幅 220px に距離と届け先も並べるため） */
-const shopOnly = (name: string) => name.replace(/\s*[（(][^（()）]*[）)]$/, "") || name;
 
 export interface PhoneItem {
   order: DeliveryOrder;
@@ -115,6 +113,12 @@ export class OrderPhone {
   onAccept: (no: number) => void = () => {};
   /** 配達中のタブで「向かう」を押した（注文の番号） */
   onFocus: (no: number) => void = () => {};
+  /** 注文のカードを押して選んだ・選び直した（null で選んでいない）。地図と小地図に受け取りと届け先の印を出すのに使う（2026-12-02） */
+  onSelect: (no: number | null) => void = () => {};
+  /** 選んでいる注文の番号 */
+  get selectedNo(): number | null {
+    return this.selected;
+  }
 
   constructor(parent: HTMLElement) {
     this.root = h("div", "phone hidden", "", parent);
@@ -356,7 +360,10 @@ export class OrderPhone {
         r.root.remove();
         this.rows.delete(no);
       }, 450);
-      if (this.selected === no) this.selected = null;
+      if (this.selected === no) {
+        this.selected = null;
+        this.onSelect(null);
+      }
     }
     let prev: HTMLElement | null = null;
     for (const it of items) {
@@ -377,7 +384,7 @@ export class OrderPhone {
       r.root.classList.toggle("here", !!it.here);
       r.way.classList.toggle("hidden", !it.sameWay);
       r.fight.classList.toggle("hidden", !it.contested);
-      const from = it.order.pickedAtStart ? L("その場で受け取り", "Pickup here") : shopOnly(placeName(it.order.pickup.name));
+      const from = it.order.pickedAtStart ? L("その場で受け取り", "Pickup here") : placeName(it.order.pickup.name);
       if (r.from.textContent !== from) r.from.textContent = from;
       const fromKm = it.order.pickedAtStart ? "" : km(it.fromHere);
       if (r.fromKm.textContent !== fromKm) r.fromKm.textContent = fromKm;
@@ -399,15 +406,15 @@ export class OrderPhone {
     if (o.car) h("span", "phone-kind car-only", "車", top);
     const way = h("span", "phone-kind same-way hidden", "同じ方面", top);
     const fight = h("span", "phone-kind contested hidden", "接戦", top);
-    // 2026-12-02 カードを 3 行に詰めた（ユーザーの指定）: 報酬と札と届ける期限 / 受け取り → 届け先 / 受付の残りの帯と時間
+    // 2026-12-02 カードを詰めた（ユーザーの指定）: 報酬と札と届ける期限 / 受け取り / 届け先 / 受付の残りの帯と時間
     h("span", "phone-due", L(`期限 ${fmtDuration(o.limit)}`, `Limit ${fmtDuration(o.limit)}`), top);
-    const route = h("div", "phone-line phone-route", "", root);
-    // 名前は長いと「…」で切り、距離はいつも見せる
-    const from = h("span", "phone-from", "", route);
-    const fromKm = h("span", "phone-km", "", route);
-    h("span", "phone-arrow", "→", route);
-    h("span", "phone-to", placeName(o.dropoff.name), route);
-    h("span", "phone-km", km(o.distance), route);
+    // 受け取りと届け先を 1 行ずつ。頭の点は地図・小地図の印と同じ色（受け取りは桃、届け先は緑）。名前は長いと「…」で切り、距離はいつも見せる
+    const pick = h("div", "phone-line phone-stop pickup", "", root);
+    const from = h("span", "phone-place", "", pick);
+    const fromKm = h("span", "phone-km", "", pick);
+    const drop = h("div", "phone-line phone-stop dropoff", "", root);
+    h("span", "phone-place", placeName(o.dropoff.name), drop);
+    h("span", "phone-km", km(o.distance), drop);
     const foot = h("div", "phone-foot", "", root);
     const track = h("div", "phone-track", "", foot);
     const bar = h("div", "phone-bar", "", track);
@@ -423,6 +430,7 @@ export class OrderPhone {
     root.addEventListener("click", () => {
       this.selected = this.selected === o.no ? null : o.no;
       for (const [no, r] of this.rows) r.root.classList.toggle("open", this.selected === no);
+      this.onSelect(this.selected);
     });
     return { root, bar, remain, way, fight, from, fromKm, ok, why, gone: false };
   }

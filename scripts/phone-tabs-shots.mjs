@@ -28,6 +28,14 @@ await shot("1-orders");
 await p.evaluate(() => document.querySelector(".phone-list:not(.phone-pane) .phone-item:not(.gone):not(.here)")?.click());
 await p.waitForTimeout(400);
 await shot("2-orders-open");
+// 選んだ注文の受け取り・届け先が小地図に出ている所（小地図の所を切り出す）と、地図を開いた所
+const mm = await p.evaluate(() => { const e = document.querySelector(".minimap-wrap").getBoundingClientRect(); return { x: e.left - 8, y: e.top - 8, width: e.width + 16, height: e.height + 16 }; });
+await p.screenshot({ path: `${out}/2-orders-open-minimap.png`, clip: mm });
+await p.evaluate(() => document.querySelector(".minimap").click());
+await p.waitForTimeout(2500);
+await p.screenshot({ path: `${out}/2-orders-open-map.png` });
+await p.evaluate(() => window.__dev.game.mapOverlay.close());
+await p.waitForTimeout(500);
 // 受けて、配達中のタブ
 await p.evaluate(() => document.querySelector(".phone-item.open .phone-ok")?.click());
 await p.waitForTimeout(500);

@@ -3573,8 +3573,8 @@ html, body {
   }
 }
 
-/* ---- 注文のカードを 3 行に（2026-12-02 ユーザーの指定）----
-   1 行目: 報酬・種類の札・右に届ける期限。2 行目: 受け取り → 届け先（距離つき）。3 行目: 受付の残りの帯と、その右に時間 */
+/* ---- 注文のカードを詰める（2026-12-02 ユーザーの指定）----
+   1 行目: 報酬・種類の札・右に届ける期限。2・3 行目: 受け取り・届け先（距離つき）。4 行目: 受付の残りの帯と、その右に時間 */
 .phone-top .phone-due {
   margin-left: auto;
   flex: none;
@@ -3583,22 +3583,31 @@ html, body {
   color: #374151;
   font-variant-numeric: tabular-nums;
 }
-.phone-route {
+/* 受け取り・届け先の行: 頭に地図の印と同じ色の点 */
+.phone-stop {
   display: flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
 }
-.phone-from,
-.phone-to {
+.phone-stop::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4fa3;
+}
+.phone-stop.dropoff::before {
+  background: #35e08a;
+}
+.phone-place {
+  flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.phone-from,
-.phone-to {
-  flex: 0 1 auto;
 }
 .phone-km {
   flex: none;
@@ -3608,10 +3617,6 @@ html, body {
 }
 .phone-km:empty {
   display: none;
-}
-.phone-arrow {
-  flex: none;
-  color: #9ca3af;
 }
 .phone-foot {
   display: flex;

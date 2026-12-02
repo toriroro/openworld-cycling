@@ -64,7 +64,8 @@ export interface GameMapLayer {
   /** 住所（丁目の名前を拡大した時に描く。配達の草案 13 章） */
   addresses?: AddressBook;
   /** 配達の行き先の印（配達の草案 3.3 の案内）。kind があれば受け取り・届け先の色の目立つ印（26 章） */
-  marks?: () => { x: number; z: number; name: string; kind?: "pickup" | "dropoff"; active?: boolean; id?: number }[];
+  /** preview: 配達アプリで選んだ注文（受ける前）の受け取り・届け先（2026-12-02） */
+  marks?: () => { x: number; z: number; name: string; kind?: "pickup" | "dropoff"; active?: boolean; id?: number; preview?: boolean }[];
   /** 体力を戻す所（配達の草案 28 章）。拡大した時に名前 */
   rests?: () => { x: number; z: number; kind: "vending" | "gyudon" | "teishoku" | "bike" | "car"; name: string }[];
   /** 工場・倉庫（店の仕入れの受け取り。業態の草案 16 章）。拡大した時に名前 */
@@ -1136,17 +1137,19 @@ export class WorldMap {
       ctx.arc(sx, sy - hgt + rad, rad, Math.PI, 0);
       ctx.bezierCurveTo(sx + rad * 1.05, sy - hgt + rad * 0.9, sx + rad * 0.4, sy - hgt * 0.45, sx, sy);
       ctx.closePath();
-      ctx.fillStyle = color;
+      // 受ける前の注文は白い地に色の縁（受けた物は色で塗る）
+      ctx.fillStyle = m.preview ? "#ffffff" : color;
       ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = m.preview ? 3.5 : 2.5;
+      ctx.strokeStyle = m.preview ? color : "#ffffff";
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(sx, sy - hgt + rad, rad * 0.42, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = m.preview ? color : "#ffffff";
       ctx.fill();
       // 名前の札
-      const text = L(`${TARGET_LABELS[m.kind]}　${m.name}`, `${tr(TARGET_LABELS[m.kind])}  ${tr(m.name)}`);
+      const pre = m.preview ? L("（受ける前）", " (not accepted)") : "";
+      const text = L(`${TARGET_LABELS[m.kind]}　${m.name}${pre}`, `${tr(TARGET_LABELS[m.kind])}  ${tr(m.name)}${pre}`);
       ctx.font = "bold 13px sans-serif";
       const tw = ctx.measureText(text).width;
       // 右に入らなければ針の左に出す

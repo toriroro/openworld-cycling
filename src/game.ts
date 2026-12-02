@@ -4476,12 +4476,20 @@ export class Game {
   }
 
   /** 地図の印（持っている注文の行き先。案内によらず出す。配達の草案 27 章）。受け取りか届け先か、いま向かっている方か。id は注文の番号 */
-  private deliveryMarks(): { x: number; z: number; name: string; kind: "pickup" | "dropoff"; active: boolean; id: number }[] {
+  private deliveryMarks(): { x: number; z: number; name: string; kind: "pickup" | "dropoff"; active: boolean; id?: number; preview?: boolean }[] {
     const cur = this.delivery;
-    return this.deliveries.map((d) => {
+    const marks: { x: number; z: number; name: string; kind: "pickup" | "dropoff"; active: boolean; id?: number; preview?: boolean }[] = this.deliveries.map((d) => {
       const z = (this.driving ? this.carZones : this.zones).get(d.target);
       return { x: z?.zone.x ?? d.target.x, z: z?.zone.z ?? d.target.z, name: placeName(d.target.name), kind: d.phase === "pickup" ? "pickup" : "dropoff", active: d === cur, id: d.order.no };
     });
+    // 配達アプリでカードを押して選んだ注文（受ける前）の受け取りと届け先も出す（2026-12-02 ユーザーの指定）
+    const no = this.phone?.selectedNo ?? null;
+    const o = no == null ? null : (this.feed.items.find((it) => it.order.no === no)?.order ?? (this.cardOffer?.order.no === no ? this.cardOffer.order : null));
+    if (o && !this.deliveries.some((d) => d.order.no === no)) {
+      if (!o.pickedAtStart) marks.push({ x: o.pickup.x, z: o.pickup.z, name: placeName(o.pickup.name), kind: "pickup", active: false, preview: true });
+      marks.push({ x: o.dropoff.x, z: o.dropoff.z, name: placeName(o.dropoff.name), kind: "dropoff", active: false, preview: true });
+    }
+    return marks;
   }
 
   /** 地図で受け取り・届け先の印を押した: その注文を向かう方にして、行き先まで経路を引いて漕ぎ出す（配達の草案 27 章） */

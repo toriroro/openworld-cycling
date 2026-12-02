@@ -30,7 +30,7 @@ export interface MinimapInput {
   /** 工場・倉庫（店の仕入れの受け取り。業態の草案 16 章）: 紫の角の丸い四角 */
   plants?: { x: number; z: number }[];
   /** 配達の行き先（受け取り・届け先）。円の外なら縁に出す（配達の草案 26 章） */
-  targets?: { x: number; z: number; kind: "pickup" | "dropoff"; active: boolean }[];
+  targets?: { x: number; z: number; kind: "pickup" | "dropoff"; active: boolean; preview?: boolean }[];
   /** 行き先までの経路の線（世界座標 x, z の交互の並び） */
   route?: number[] | null;
 }
@@ -295,6 +295,17 @@ export class Minimap {
       if (d > lim) {
         gx = R + (ddx / d) * lim;
         gy = R + (ddy / d) * lim;
+      }
+      // 配達アプリで選んだ注文（受ける前）: 白い地に色の太い輪（2026-12-02）
+      if (g.preview) {
+        ctx.beginPath();
+        ctx.arc(gx, gy, 6 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = TARGET_COLORS[g.kind];
+        ctx.lineWidth = 3 * dpr;
+        ctx.stroke();
+        continue;
       }
       ctx.beginPath();
       ctx.arc(gx, gy, (g.active ? 7 : 5) * dpr, 0, Math.PI * 2);
