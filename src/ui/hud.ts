@@ -634,8 +634,8 @@ export class Hud {
     if (showCare) {
       const pct = Math.max(0, Math.min(100, Math.round(st.care! * 100)));
       care.fill.style.width = `${pct}%`;
-      const t = L(`${pct}% 店で直す`, `${pct}% fix at shop`);
-      if (care.value.textContent !== t) care.value.textContent = t;
+      // 棒だけにする（2026-12-02 ユーザーの指定: ％と「店で直す」は要らない）
+      if (care.value.textContent) care.value.textContent = "";
       care.root.classList.toggle("low", st.care! < 0.2);
     }
     // 自転車で配達している時だけ、詳しい数字の上の説明を出す

@@ -10,6 +10,7 @@ import type { RiddenLog } from "../sim/ridden.ts";
 import { type AddressBook, shortAddress } from "../shared/world/address.ts";
 import { L, lang, nm, tr } from "../shared/i18n.ts";
 import { TILE_PX } from "../workers/map-tile.ts";
+import { fmtDuration } from "./delivery-panel.ts";
 import type { RegionPayload, WorldRequest, WorldResponse } from "../workers/world-protocol.ts";
 
 export const GRADE_STEPS = [0.03, 0.05, 0.07, 0.09, 0.11];
@@ -61,11 +62,19 @@ export interface GameMapLayer {
   landmarks?: () => { x: number; z: number; name: string; visited: boolean; goal: boolean }[];
   /** 冒険の地図: 走った道と現在地からこの距離 (m) だけ未走行の道を描く。null なら全部（冒険の草案 2 章） */
   reveal?: () => number | null;
+  /**
+   * 配達の地図の霧（開放の草案 8 章）: 開いた地区の外に掛ける。open は開いた地区の升を塗った絵（x0..z1 の範囲に貼る。塗った所が晴れる）、
+   * soft は縁をぼかす幅 (m)。null なら霧なし
+   */
+  fog?: () => { open: CanvasImageSource; x0: number; z0: number; x1: number; z1: number; soft: number } | null;
+  /** 地図で見られる範囲（世界座標）。この外へは引けない・動かせない。null なら制限なし（開放の草案 8 章） */
+  viewBounds?: () => Rect | null;
   /** 住所（丁目の名前を拡大した時に描く。配達の草案 13 章） */
   addresses?: AddressBook;
   /** 配達の行き先の印（配達の草案 3.3 の案内）。kind があれば受け取り・届け先の色の目立つ印（26 章） */
   /** preview: 配達アプリで選んだ注文（受ける前）の受け取り・届け先（2026-12-02） */
-  marks?: () => { x: number; z: number; name: string; kind?: "pickup" | "dropoff"; active?: boolean; id?: number; preview?: boolean }[];
+  /** remaining: 受けた注文の届ける期限までの残り秒。limit: 受ける前の注文の届ける期限（秒）。どちらも届け先の札に出す */
+  marks?: () => { x: number; z: number; name: string; kind?: "pickup" | "dropoff"; active?: boolean; id?: number; preview?: boolean; remaining?: number; limit?: number }[];
   /** 体力を戻す所（配達の草案 28 章）。拡大した時に名前 */
   rests?: () => { x: number; z: number; kind: "vending" | "gyudon" | "teishoku" | "bike" | "car"; name: string }[];
   /** 工場・倉庫（店の仕入れの受け取り。業態の草案 16 章）。拡大した時に名前 */
@@ -183,6 +192,73 @@ const TERRITORY_MPP = 40;
 /** 丁目の名前を描く縮尺の上限 (m/px): 短い形（北3西4）と、正式の形（北3条西4丁目） */
 const ADDRESS_SHORT_MPP = 2.6;
 const ADDRESS_FULL_MPP = 1.3;
+
+/** 地図の霧の靄の模様 1 枚が覆う世界の幅 (m)。区画（125m）より十分大きく、島（4km ほど）に 1〜2 枚 */
+const MIST_TILE = 2600;
+let mistTex: HTMLCanvasElement | null = null;
+
+/**
+ * 地図の霧の靄の模様（開放の草案 8 章）。端がつながる値ノイズを 4 段重ね、白に近い灰の色と濃さのむらにする。
+ * 見た目だけの物なので乱数は固定の種から作る（毎回同じ模様）
+ */
+function mistTexture(): HTMLCanvasElement {
+  if (mistTex) return mistTex;
+  const N = 256;
+  let seed = 0x5eed1234;
+  const rand = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const val = new Float32Array(N * N);
+  for (const [g, w] of [
+    [3, 0.45],
+    [6, 0.28],
+    [12, 0.17],
+    [24, 0.1],
+  ]) {
+    const grid = Float32Array.from({ length: g * g }, rand);
+    const cellPx = N / g;
+    for (let y = 0; y < N; y++) {
+      const gy = y / cellPx;
+      const y0 = Math.floor(gy);
+      const ty = gy - y0;
+      const sy = ty * ty * (3 - 2 * ty);
+      for (let x = 0; x < N; x++) {
+        const gx = x / cellPx;
+        const x0 = Math.floor(gx);
+        const tx = gx - x0;
+        const sx = tx * tx * (3 - 2 * tx);
+        const at = (i: number, j: number) => grid[(j % g) * g + (i % g)];
+        const top = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx;
+        const bot = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
+        val[y * N + x] += w * (top + (bot - top) * sy);
+      }
+    }
+  }
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const n of val) {
+    lo = Math.min(lo, n);
+    hi = Math.max(hi, n);
+  }
+  const c = document.createElement("canvas");
+  c.width = c.height = N;
+  const g2 = c.getContext("2d")!;
+  const img = g2.createImageData(N, N);
+  for (let i = 0; i < N * N; i++) {
+    const n = (val[i] - lo) / (hi - lo || 1);
+    // 濃い所ほど白く、不透明に（薄い所は下の地図がかすかに透ける）
+    const l = 200 + 50 * n;
+    img.data[i * 4] = l - 8;
+    img.data[i * 4 + 1] = l - 4;
+    img.data[i * 4 + 2] = l;
+    img.data[i * 4 + 3] = Math.round(255 * (0.87 + 0.12 * n));
+  }
+  g2.putImageData(img, 0, 0);
+  return (mistTex = c);
+}
 
 /** 丁目の短い名前（北3西4、大通西6）。碁盤の住所でなければそのまま */
 export { shortAddress };
@@ -346,6 +422,21 @@ export class WorldMap {
   /** 画面の点 → 世界座標 */
   toWorld(px: number, py: number): { x: number; z: number } {
     return { x: this.cx + (px - this.cssW / 2) * this.mpp, z: this.cz + (py - this.cssH / 2) * this.mpp };
+  }
+
+  /**
+   * 見られる範囲（game.viewBounds）の外へ地図を引いたり動かしたりさせない（開放の草案 8 章）。
+   * 範囲が全部入る縮尺までしか引けず、範囲より画面が広い向きは範囲の真ん中に寄せる
+   */
+  private clampView() {
+    const b = this.opts.game?.viewBounds?.();
+    if (!b) return;
+    const W = this.cssW;
+    const H = this.cssH;
+    this.mpp = Math.min(this.mpp, Math.max((b.x1 - b.x0) / W, (b.z1 - b.z0) / H));
+    const fit = (c: number, lo: number, hi: number, half: number) => (hi - lo <= half * 2 ? (lo + hi) / 2 : Math.max(lo + half, Math.min(hi - half, c)));
+    this.cx = fit(this.cx, b.x0, b.x1, (W / 2) * this.mpp);
+    this.cz = fit(this.cz, b.z0, b.z1, (H / 2) * this.mpp);
   }
 
   private viewRect(): Rect {
@@ -659,6 +750,7 @@ export class WorldMap {
 
   private draw() {
     this.dirty = false;
+    this.clampView();
     const ctx = this.ctx;
     const W = this.cssW;
     const H = this.cssH;
@@ -708,8 +800,9 @@ export class WorldMap {
       ctx.restore();
     }
 
-    // まだ開いていない地区（配達の草案 36.7）
-    const shade = this.opts.game?.areaShade?.();
+    // まだ開いていない地区（配達の草案 36.7）。霧の時は塗らない（霧の濃さを全体で同じにする。開放の草案 8 章。開いた地区の周りまでしか地図を引けない）
+    const fog = this.opts.game?.fog?.() ?? null;
+    const shade = fog ? null : this.opts.game?.areaShade?.();
     if (shade) {
       const [ax, ay] = [(shade.x0 - v.x0) / this.mpp, (shade.z0 - v.z0) / this.mpp];
       ctx.save();
@@ -943,17 +1036,21 @@ export class WorldMap {
       }
     }
 
-    // 名所（どの縮尺でも出す。行った名所は塗る）
-    for (const lm of this.opts.game?.landmarks?.() ?? []) {
-      // 行き先にした名所は絞り込みで消さない
-      if (!on("spot") && !lm.goal) continue;
-      if (lm.x < v.x0 || lm.x > v.x1 || lm.z < v.z0 || lm.z > v.z1) continue;
-      const [sx, sy] = toScreen(lm.x, lm.z);
-      drawLandmark(ctx, sx, sy, lm.visited, lm.goal, 1);
-      if (this.mpp <= 40) label(ctx, lm.name, sx + 10, sy + 4, 12, "#1b1b1b");
-    }
+    // 名所（どの縮尺でも出す。行った名所は塗る）。霧がある時は霧の後に描く（星はいつも、名前は晴れた所だけ。開放の草案 8 章）
+    const drawLandmarks = (fogged: ((x: number, z: number) => boolean) | null) => {
+      for (const lm of this.opts.game?.landmarks?.() ?? []) {
+        // 行き先にした名所は絞り込みで消さない
+        if (!on("spot") && !lm.goal) continue;
+        if (lm.x < v.x0 || lm.x > v.x1 || lm.z < v.z0 || lm.z > v.z1) continue;
+        const [sx, sy] = toScreen(lm.x, lm.z);
+        drawLandmark(ctx, sx, sy, lm.visited, lm.goal, 1);
+        if (this.mpp <= 40 && !fogged?.(lm.x, lm.z)) label(ctx, lm.name, sx + 10, sy + 4, 12, "#1b1b1b");
+      }
+    };
+    if (!fog) drawLandmarks(null);
 
-    // 結節点
+    // 結節点（島の名前など。霧の時は霧の上に描く）
+    const drawNodes = () => {
     for (const n of this.nodes.values()) {
       if (n.x < v.x0 || n.x > v.x1 || n.z < v.z0 || n.z > v.z1) continue;
       const [sx, sy] = toScreen(n.x, n.z);
@@ -968,6 +1065,8 @@ export class WorldMap {
       if ((n.kind === "town" && this.mpp <= 60) || (n.kind === "village" && this.mpp <= 20))
         label(ctx, n.name, sx + r + 3, sy - r - 1, n.kind === "town" ? 14 : 12, "#111");
     }
+    };
+    if (!fog) drawNodes();
 
     // 丁目の名前（拡大時。配達の草案 13 章）
     const book = this.opts.game?.addresses;
@@ -982,6 +1081,11 @@ export class WorldMap {
         label(ctx, full || lang() === "en" ? p.name : shortAddress(p), sx, sy + 4, full ? 12 : 11, "#3a3a52");
       }
       ctx.textAlign = "start";
+    }
+    // 霧（開放の草案 8 章）: ここまでに描いた地形・道・店・丁目の名前・縄張りの塗りを覆う。この後に描く物（名所の星・島の名前・営業所・経路・行き先の印・現在地）は霧の上
+    if (fog) {
+      drawLandmarks(this.drawFog(ctx, fog, v));
+      drawNodes();
     }
     // 自分が取った（白の丸に＋）・取られた（黒の丸に−）丁目
     if (terr)
@@ -1166,7 +1270,15 @@ export class WorldMap {
       for (const p of order) {
         const pre = p.m.preview ? L("（受ける前）", " (not accepted)") : "";
         const text = L(`${TARGET_LABELS[p.kind]}　${p.m.name}${pre}`, `${tr(TARGET_LABELS[p.kind])}  ${tr(p.m.name)}${pre}`);
-        const bw = ctx.measureText(text).width + 14;
+        // 届け先の札の右に、届ける期限までの残り（受ける前は期限の長さ）。1 分を切ったら赤（2026-12-02 ユーザーの指定）
+        const due =
+          p.kind !== "dropoff" ? null
+          : p.m.remaining !== undefined ? { text: L(`残り ${fmtDuration(p.m.remaining)}`, `${fmtDuration(p.m.remaining)} left`), color: p.m.remaining < 60 ? "#ff6b6b" : "#ffd84a" }
+          : p.m.limit !== undefined ? { text: L(`期限 ${fmtDuration(p.m.limit)}`, `Due ${fmtDuration(p.m.limit)}`), color: "#c9d2dc" }
+          : null;
+        const tw = ctx.measureText(text).width;
+        const dw = due ? ctx.measureText(due.text).width + 10 : 0;
+        const bw = tw + dw + 14;
         const bh = 22;
         const headY = p.sy - p.hgt + p.rad;
         const right = p.sx + p.rad + 6;
@@ -1206,6 +1318,10 @@ export class WorldMap {
         ctx.fillRect(bx, by, 4, bh);
         ctx.fillStyle = "#ffffff";
         ctx.fillText(text, bx + 9, by + 16);
+        if (due) {
+          ctx.fillStyle = due.color;
+          ctx.fillText(due.text, bx + 9 + tw + 10, by + 16);
+        }
         if (p.m.id !== undefined) this.markHits.push({ id: p.m.id, x0: bx - 4, y0: by - 6, x1: bx + bw + 4, y1: by + 28 });
       }
     }
@@ -1342,7 +1458,74 @@ export class WorldMap {
     return false;
   }
 
-  /** 走った区間の線（世界座標から anchor を引いた座標） */
+  private fogLayerCanvas: HTMLCanvasElement | null = null;
+
+  /**
+   * 配達の地図の霧（開放の草案 8 章）。地図の全体に靄の絵（世界に貼り付けた模様。地図を動かすと一緒に動く）を敷き、
+   * 開いた地区の升を抜いてから重ねる。抜いた縁は soft (m) の幅でぼかす。
+   * 返すのは、その所が霧の中かを調べる関数（名所の名前を出すかに使う）
+   */
+  private drawFog(ctx: CanvasRenderingContext2D, fog: NonNullable<ReturnType<NonNullable<GameMapLayer["fog"]>>>, v: Rect): (x: number, z: number) => boolean {
+    const Wd = this.canvas.width;
+    const Hd = this.canvas.height;
+    const cv = (this.fogLayerCanvas ??= document.createElement("canvas"));
+    if (cv.width !== Wd || cv.height !== Hd) {
+      cv.width = Wd;
+      cv.height = Hd;
+    }
+    const f = cv.getContext("2d", { willReadFrequently: true })!;
+    f.setTransform(1, 0, 0, 1, 0, 0);
+    f.clearRect(0, 0, Wd, Hd);
+    // 世界座標 (m) で描く変換
+    const toWorld = () => {
+      f.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      f.translate(this.cssW / 2, this.cssH / 2);
+      f.scale(1 / this.mpp, 1 / this.mpp);
+      f.translate(-this.cx, -this.cz);
+    };
+    // 靄: 大きな模様で濃さ（透け具合）を、小さな模様で色のむらを付ける
+    const tex = mistTexture();
+    for (const [tile, alpha, op] of [
+      [MIST_TILE, 1, "source-over"],
+      [MIST_TILE * 0.29, 0.45, "source-atop"],
+    ] as const) {
+      toWorld();
+      const s = tile / tex.width;
+      f.scale(s, s);
+      f.globalAlpha = alpha;
+      f.globalCompositeOperation = op;
+      f.fillStyle = f.createPattern(tex, "repeat")!;
+      f.fillRect(v.x0 / s, v.z0 / s, (v.x1 - v.x0) / s, (v.z1 - v.z0) / s);
+    }
+    // 晴らす: 開いた地区の升の絵で抜く。縁をぼかすため、絵は画面の外に描いてその影（ぼかし付き）だけを戻す（影のずらしは変換に掛からない画素の値）
+    const OFF = 20000;
+    f.setTransform(this.dpr, 0, 0, this.dpr, -OFF, 0);
+    f.translate(this.cssW / 2, this.cssH / 2);
+    f.scale(1 / this.mpp, 1 / this.mpp);
+    f.translate(-this.cx, -this.cz);
+    f.globalAlpha = 1;
+    f.globalCompositeOperation = "destination-out";
+    f.shadowColor = "#000";
+    f.shadowBlur = (fog.soft / this.mpp) * this.dpr;
+    f.shadowOffsetX = OFF;
+    f.imageSmoothingEnabled = true;
+    f.drawImage(fog.open, fog.x0, fog.z0, fog.x1 - fog.x0, fog.z1 - fog.z0);
+    f.shadowColor = "transparent";
+    f.shadowBlur = 0;
+    f.shadowOffsetX = 0;
+    f.globalCompositeOperation = "source-over";
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(cv, 0, 0);
+    ctx.restore();
+    return (x, z) => {
+      const px = Math.floor(((x - v.x0) / this.mpp) * this.dpr);
+      const py = Math.floor(((z - v.z0) / this.mpp) * this.dpr);
+      if (px < 0 || py < 0 || px >= Wd || py >= Hd) return false;
+      return f.getImageData(px, py, 1, 1).data[3] > 128;
+    };
+  }
+
   private rebuildRidden(ridden: RiddenLog) {
     this.riddenVersion = ridden.version;
     const path = new Path2D();

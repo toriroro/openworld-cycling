@@ -136,6 +136,12 @@ const JOURNEY_FRAME_MS = 12;
 
 /** 冒険の地図で、走った道と現在地の周りに未走行の道を描く距離 (m)【初期値】 */
 const ADVENTURE_REVEAL = 300;
+/** 配達の地図の霧（開いた地区の外）の縁をぼかす幅 (m)（開放の草案 8 章） */
+const FOG_SOFT = 40;
+/** 霧を晴らす所を、開いた地区の升から外へ広げる幅 (m)（縁の道まで見えるように） */
+const FOG_GROW = 40;
+/** 地図で見られる範囲の、開いた地区の外へのはみ出し (m)。区画 2 つ分（開放の草案 8 章） */
+const MAP_BOUNDS_MARGIN = 250;
 /** list のうち (x, z) にいちばん近い物 */
 function nearestOf<T extends { x: number; z: number }>(list: T[], x: number, z: number): T | null {
   let best: T | null = null;
@@ -1272,6 +1278,8 @@ export class Game {
       onMark: (no) => this.goToMark(no),
       territory: () => this.territoryLayer(),
       areaShade: () => this.areaLayer(),
+      fog: () => this.fogLayer(),
+      viewBounds: () => this.mapBounds(),
       depots: () => (this.feat.turf ? (this.market?.depots() ?? []) : []),
       turfMarks: () => (this.feat.turf ? (this.market?.marks() ?? []) : []),
       freight: () => this.freightLayer(),
@@ -2626,6 +2634,76 @@ export class Game {
 
   /** 縄張りの画像（持ち主が変わった時だけ塗り直す） */
   private areaImg: { canvas: HTMLCanvasElement; key: string } | null = null;
+  /**
+   * 地図の霧（開放の草案 8 章）: 開いた地区の外に掛ける。返すのは開いた地区の升を塗った絵（塗った所が晴れる）。
+   * 配達だけ。冒険・サイクリング・?unlock=all と、全部の地区が開いた時は null
+   */
+  private fogLayer() {
+    const m = this.market;
+    if (!m || this.mode !== "delivery" || this.unlockAll || this.adventure?.active || this.areas.size >= this.areaRules.areas.length) return null;
+    const key = [...this.areas].join();
+    const r = m.arena.raster;
+    let img = this.fogImg;
+    if (!img || img.key !== key) {
+      const canvas = img?.canvas ?? document.createElement("canvas");
+      canvas.width = r.nx;
+      canvas.height = r.nz;
+      const ctx = canvas.getContext("2d")!;
+      const data = ctx.createImageData(r.nx, r.nz);
+      const open = new Uint8Array(r.idx.length);
+      for (let i = 0; i < r.idx.length; i++) {
+        const a = this.areaAt(r.x0 + ((i % r.nx) + 0.5) * r.cell, r.z0 + (Math.floor(i / r.nx) + 0.5) * r.cell);
+        if (a && this.areas.has(a)) open[i] = 1;
+      }
+      // 地区の縁の道が霧に半分掛からないよう、FOG_GROW (m) だけ外へ広げて晴らす
+      const k = Math.ceil(FOG_GROW / r.cell);
+      for (let i = 0; i < open.length; i++) {
+        if (!open[i]) continue;
+        const ci = i % r.nx;
+        const cj = Math.floor(i / r.nx);
+        for (let dj = -k; dj <= k; dj++)
+          for (let di = -k; di <= k; di++) {
+            const x = ci + di;
+            const y = cj + dj;
+            if (x >= 0 && y >= 0 && x < r.nx && y < r.nz) data.data[(y * r.nx + x) * 4 + 3] = 255;
+          }
+      }
+      ctx.putImageData(data, 0, 0);
+      img = this.fogImg = { canvas, key };
+    }
+    return { open: img.canvas, x0: r.x0, z0: r.z0, x1: r.x0 + r.nx * r.cell, z1: r.z0 + r.nz * r.cell, soft: FOG_SOFT };
+  }
+  private fogImg: { canvas: HTMLCanvasElement; key: string } | null = null;
+
+  /**
+   * 地図で見られる範囲（開放の草案 8 章）: 開いた地区の升を囲む四角に、周り MAP_BOUNDS_MARGIN を足した所。
+   * 地区が開くたびに広がる。霧の無い時と、全部の地区が開いた時は制限なし
+   */
+  private mapBounds(): { x0: number; z0: number; x1: number; z1: number } | null {
+    const m = this.market;
+    if (!m || !this.fogLayer() || this.areas.size >= this.areaRules.areas.length) return null;
+    const key = [...this.areas].join();
+    if (this.boundsCache?.key === key) return this.boundsCache.rect;
+    const r = m.arena.raster;
+    let x0 = Infinity;
+    let z0 = Infinity;
+    let x1 = -Infinity;
+    let z1 = -Infinity;
+    for (let i = 0; i < r.idx.length; i++) {
+      const cx = r.x0 + ((i % r.nx) + 0.5) * r.cell;
+      const cz = r.z0 + (Math.floor(i / r.nx) + 0.5) * r.cell;
+      const a = this.areaAt(cx, cz);
+      if (!a || !this.areas.has(a)) continue;
+      x0 = Math.min(x0, cx - r.cell / 2);
+      z0 = Math.min(z0, cz - r.cell / 2);
+      x1 = Math.max(x1, cx + r.cell / 2);
+      z1 = Math.max(z1, cz + r.cell / 2);
+    }
+    const rect = x0 > x1 ? null : { x0: x0 - MAP_BOUNDS_MARGIN, z0: z0 - MAP_BOUNDS_MARGIN, x1: x1 + MAP_BOUNDS_MARGIN, z1: z1 + MAP_BOUNDS_MARGIN };
+    this.boundsCache = { key, rect };
+    return rect;
+  }
+  private boundsCache: { key: string; rect: { x0: number; z0: number; x1: number; z1: number } | null } | null = null;
   /** まだ開いていない地区を塗る画像（経済の場の升を使う。配達の草案 36.7） */
   private areaLayer() {
     const m = this.market;
@@ -4580,18 +4658,20 @@ export class Game {
   }
 
   /** 地図の印（持っている注文の行き先。案内によらず出す。配達の草案 27 章）。受け取りか届け先か、いま向かっている方か。id は注文の番号 */
-  private deliveryMarks(): { x: number; z: number; name: string; kind: "pickup" | "dropoff"; active: boolean; id?: number; preview?: boolean }[] {
+  private deliveryMarks(): { x: number; z: number; name: string; kind: "pickup" | "dropoff"; active: boolean; id?: number; preview?: boolean; remaining?: number; limit?: number }[] {
     const cur = this.delivery;
-    const marks: { x: number; z: number; name: string; kind: "pickup" | "dropoff"; active: boolean; id?: number; preview?: boolean }[] = this.deliveries.map((d) => {
+    const marks: { x: number; z: number; name: string; kind: "pickup" | "dropoff"; active: boolean; id?: number; preview?: boolean; remaining?: number; limit?: number }[] = this.deliveries.map((d) => {
       const z = (this.driving ? this.carZones : this.zones).get(d.target);
-      return { x: z?.zone.x ?? d.target.x, z: z?.zone.z ?? d.target.z, name: placeName(d.target.name), kind: d.phase === "pickup" ? "pickup" : "dropoff", active: d === cur, id: d.order.no };
+      // 届ける期限までの残り（地図の札に出す。2026-12-02 ユーザーの指定）
+      const remaining = this.ride ? d.remaining(this.ride.time) : d.order.limit;
+      return { x: z?.zone.x ?? d.target.x, z: z?.zone.z ?? d.target.z, name: placeName(d.target.name), kind: d.phase === "pickup" ? "pickup" : "dropoff", active: d === cur, id: d.order.no, remaining };
     });
     // 配達アプリでカードを押して選んだ注文（受ける前）の受け取りと届け先も出す（2026-12-02 ユーザーの指定）
     const no = this.phone?.selectedNo ?? null;
     const o = no == null ? null : (this.feed.items.find((it) => it.order.no === no)?.order ?? (this.cardOffer?.order.no === no ? this.cardOffer.order : null));
     if (o && !this.deliveries.some((d) => d.order.no === no)) {
       if (!o.pickedAtStart) marks.push({ x: o.pickup.x, z: o.pickup.z, name: placeName(o.pickup.name), kind: "pickup", active: false, preview: true });
-      marks.push({ x: o.dropoff.x, z: o.dropoff.z, name: placeName(o.dropoff.name), kind: "dropoff", active: false, preview: true });
+      marks.push({ x: o.dropoff.x, z: o.dropoff.z, name: placeName(o.dropoff.name), kind: "dropoff", active: false, preview: true, limit: o.limit });
     }
     return marks;
   }
