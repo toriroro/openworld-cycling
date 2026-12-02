@@ -78,6 +78,8 @@ export class DeliveryPanel {
 
   private fill(title: string, rows: [string, string][]) {
     this.title.textContent = tr(title);
+    this.title.classList.remove("late");
+    this.root.classList.remove("result");
     this.rows.replaceChildren();
     for (const [k, v] of rows) {
       h("dt", "", k, this.rows);
@@ -149,18 +151,31 @@ export class DeliveryPanel {
     this.button("閉じる", () => this.onClose());
   }
 
+  /**
+   * 届けた結果（2026-12-02 見やすく並べ直した）: 上にお金（報酬・所持金）を大きく、その下に短い数字を 2 組ずつ横に、
+   * 長い文（内容・届け先・受け取った店など）は 1 行を広く使う。低い横画面でも上が切れないよう、高さは画面に収める（game.css）
+   */
   showResult(r: DeliveryResult, money: number, count: number, onTime: number, extra: [string, string][] = []) {
     this.fill("届けた", [
-      ["内容", L(`${ORDER_KIND_LABELS[r.order.kind]}（${ORDER_SOURCE_LABELS[r.order.source]}）`, `${tr(ORDER_KIND_LABELS[r.order.kind])} (${tr(ORDER_SOURCE_LABELS[r.order.source])})`)],
-      ["届け先", placeName(r.order.dropoff.name)],
+      ["報酬", yen(0)],
+      ["所持金", yen(money - r.reward)],
       ["かかった時間", fmtDuration(r.elapsed)],
       ["期限", `${fmtDuration(r.order.limit)}${r.late ? L("（遅れ）", " (late)") : ""}`],
       ["走った距離", km(r.ridden)],
-      ["報酬", yen(0)],
-      ["所持金", yen(money - r.reward)],
       ["届けた数", L(`${count} 件（期限内 ${onTime} 件）`, `${count} (${onTime} on time)`)],
+      ["内容", L(`${ORDER_KIND_LABELS[r.order.kind]}（${ORDER_SOURCE_LABELS[r.order.source]}）`, `${tr(ORDER_KIND_LABELS[r.order.kind])} (${tr(ORDER_SOURCE_LABELS[r.order.source])})`)],
+      ["届け先", placeName(r.order.dropoff.name)],
       ...extra,
     ]);
+    this.root.classList.add("result");
+    this.title.classList.toggle("late", r.late);
+    h("span", "result-badge", r.late ? "遅れ" : "期限内", this.title);
+    const dts = [...this.rows.querySelectorAll("dt")];
+    dts.forEach((dt, i) => {
+      const dd = dt.nextElementSibling as HTMLElement;
+      if (i < 2) dd.classList.add("result-money");
+      else if (i >= 6) dd.classList.add("wide");
+    });
     this.button("配達アプリを開く", () => this.onOther(), true);
     this.button("閉じる", () => this.onClose());
     this.countMoney(r.reward, money);

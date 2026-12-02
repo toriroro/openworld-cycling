@@ -45,6 +45,7 @@ export const EN_DELIVERY: Readonly<Record<string, string>> = {
   "今日 届けた": "Delivered today",
   "合わせて 届けた": "Delivered in total",
   期限内: "On time",
+  遅れ: "Late",
   常連の店: "Regular shops",
   注文を待っている: "Waiting for orders",
   目の前: "Right here",
