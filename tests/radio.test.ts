@@ -12,6 +12,8 @@ import {
   nextStation,
   parseStation,
   radioAt,
+  radioClock,
+  radioJumpTo,
   slotsOf,
   song,
   triviaAt,
@@ -31,9 +33,12 @@ describe("ゲーム内ラジオ（App Store の草案 7.13）", () => {
         expect(a.chords).toHaveLength(BARS);
         expect(a.melody).toHaveLength(BARS);
         for (const row of a.melody) expect(row).toHaveLength(8);
-        // 曲の長さは 1 分半〜2 分半（ニュースの局の下地は 1 分強）
-        expect(a.dur).toBeGreaterThan(st.program === "news" ? 60 : 90);
-        expect(a.dur).toBeLessThan(160);
+        // 曲の長さは 1 分半〜2 分半（ニュースの局の下地は 1 分強）。曲を流さない局（雑学。2026-12-03）は 0
+        if (st.noSongs) expect(a.dur).toBe(0);
+        else {
+          expect(a.dur).toBeGreaterThan(st.program === "news" ? 60 : 90);
+          expect(a.dur).toBeLessThan(160);
+        }
         // 旋律の音は陽音階（主音から 0・2・4・7・9 半音）
         for (const row of a.melody) for (const m of row) if (m > 0) expect([0, 2, 4, 7, 9]).toContain((((m - a.key) % 12) + 12) % 12);
         // 終わりの小節は主音で始まる
@@ -66,11 +71,15 @@ describe("ゲーム内ラジオ（App Store の草案 7.13）", () => {
       const seen = new Set<number>();
       let gaps = 0;
       let prevGap = false;
+      let prevIndex = -1;
       for (let s = 0; s < cyc; s += 1) {
         const p = radioAt(id, t0 + s);
         seen.add(p.song.index);
-        if (p.gap && !prevGap) gaps++;
+        // 曲を流さない局は、曲の間が続けて並ぶ（番号が替わる所を数える）
+        if (p.gap && (!prevGap || (STATIONS[id].noSongs && p.song.index !== prevIndex))) gaps++;
         prevGap = p.gap;
+        prevIndex = p.song.index;
+        if (STATIONS[id].noSongs) expect(p.gap).toBe(true);
         expect(p.t).toBeGreaterThanOrEqual(0);
         expect(p.t).toBeLessThan(p.song.dur + gapAfter(id, p.song.index));
       }
@@ -81,6 +90,23 @@ describe("ゲーム内ラジオ（App Store の草案 7.13）", () => {
     const t = 1_800_000_123;
     const pos = STATION_IDS.map((id) => radioAt(id, t));
     expect(new Set(pos.map((p) => `${p.song.station}:${p.song.index}:${Math.round(p.t)}`)).size).toBe(3);
+  });
+
+  it("雑学の局は曲を流さない（2026-12-03 ユーザーの指定）: 本の曲の間が続けて並び、確認用の飛び先は次の本の始まりの手前", () => {
+    expect(STATIONS.trivia.noSongs).toBe(true);
+    for (let i = 0; i < 16; i++) expect(song("trivia", i).dur).toBe(0);
+    // ほかの局は今まで通り曲を流す
+    for (const id of ["news", "chill"] as const) expect(song(id, 0).dur).toBeGreaterThan(60);
+    // 1 巡りの長さ = 本の曲の間の合計
+    let sum = 0;
+    for (let i = 0; i < slotsOf("trivia"); i++) sum += gapAfter("trivia", i);
+    expect(cycleSeconds("trivia")).toBeCloseTo(sum, 3);
+    // 次の本の始まりの 5 秒前へ飛ぶ
+    const s = radioJumpTo("trivia", false, 5);
+    expect(s).toBeGreaterThan(0);
+    const p = radioAt("trivia", radioClock() + 5);
+    expect(p.gap).toBe(true);
+    expect(p.t).toBeLessThan(0.5);
   });
 
   it("選局の順は 切 → はまなす雑学室 → はまなす島ニュース → まどろみ → 切。保存の値を読む（前の局の値は切。隠したしおかぜ便りは雑学の局）", () => {

@@ -165,7 +165,17 @@ export class RadioPlayer {
     this.events = [];
     if (pos.gap) {
       this.cur = null;
-      this.pending = { index: pos.song.index + 1, at: at + (pos.song.dur + gapAfter(id, pos.song.index) - pos.t) };
+      const gap = gapAfter(id, pos.song.index);
+      this.pending = { index: pos.song.index + 1, at: at + (pos.song.dur + gap - pos.t) };
+      if (STATIONS[id].noSongs) {
+        // 曲を流さない局（雑学）は、語りの途中で点けても次の本まで黙らないよう、今の曲の間を始まりから知らせる。
+        // 過ぎた段落は声の係（radio-voice.ts）が飛ばし、次の段落から読む。下地の和音は鳴らさない。
+        // 裏から戻った時（announce が偽）は知らせない（もう置いた声と重ねないため）
+        this.bedAt = null;
+        const b = { index: pos.song.index, cycle: pos.cycle, at: at - (pos.t - pos.song.dur), gap };
+        if (announce) this.events.push({ at, fn: () => this.onBreak(id, b) });
+        return;
+      }
       this.bedAt = at + 0.5;
       return;
     }
@@ -175,7 +185,7 @@ export class RadioPlayer {
     const n = Math.ceil((at - start) / beat - 1e-6) * 4;
     this.cur = { song: pos.song, start, n };
     this.pending = null;
-    if (announce) this.onSong(pos.song);
+    if (announce && !STATIONS[id].noSongs) this.onSong(pos.song);
   }
 
   /** 今流れている曲（表示用） */
@@ -217,7 +227,8 @@ export class RadioPlayer {
           const ended = c.song.index;
           this.events.push({ at: end, fn: () => this.onBreak(id, { index: ended, cycle, at: end, gap }) });
           this.pending = { index: c.song.index + 1, at: end + gap };
-          this.bedAt = end + 1.8;
+          // 曲を流さない局（雑学）は曲の間の下地も鳴らさない
+          this.bedAt = STATIONS[id].noSongs ? null : end + 1.8;
           this.cur = null;
           continue;
         }
@@ -236,7 +247,7 @@ export class RadioPlayer {
         if (this.bedAt !== null) this.endBed(this.pending.at);
         this.bedAt = null;
         this.cur = { song: s, start: this.pending.at, n: 0 };
-        this.events.push({ at: this.pending.at, fn: () => this.onSong(s) });
+        if (!STATIONS[id].noSongs) this.events.push({ at: this.pending.at, fn: () => this.onSong(s) });
         this.pending = null;
         continue;
       }

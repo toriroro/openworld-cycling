@@ -1,8 +1,9 @@
 // 雑学の局（はまなす雑学室。声の草案 17 章）の確認。数値と画面写真だけで、音を聞いての確認ではない。
-// 頁の時計（Date.now）を進めて、曲の終わりの少し前に合わせ、曲の間を待つ:
-//   1. 声を入れて: 読み込んだのが今と次の本だけか → 曲の間に段落を鳴らした数・飛ばした数・下地を下げた秒・今の 1 行（語り手と題）
+// 雑学の局は曲を流さない（2026-12-03）。頁の時計（Date.now）を進めて、次の本の始まりの少し前に合わせて待つ:
+//   1. 声を入れて: 読み込んだのが今と次の本だけか → 段落を鳴らした数・飛ばした数・曲の 1 行（♪）が出ないか・今の 1 行（語り手と題）
 //   2. 声を切って: 段落が字幕で出る
 //   3. 時計を大きく進めて点け直す: 読み込む本が替わり、前の本の声を捨てる
+//   4. 語りの途中で点ける: 次の本まで黙らず、次の段落から読む
 // 使い方: 開発の頁を開いておき（MAP_BASE、既定 5180）、npx tsx scripts/radio-trivia-check.mjs。結果は artifacts/radio-trivia/ に。
 
 import { chromium } from "@playwright/test";
@@ -45,13 +46,13 @@ await setup();
 const radio = () => page.evaluate(() => window.__dev.soundInfo().radio);
 const real = async () => (await page.evaluate(() => Date.now() - window.__dt * 1000)) / 1000;
 
-/** 今から after 秒より先で、曲の終わりの lead 秒前になる時計のずれ（秒）と、その曲の番号 */
-async function nextEnd(lead, after = 0) {
+/** 今から after 秒より先で、次の本の始まりの lead 秒前になる時計のずれ（秒）と、その本の曲の番号。mid なら本の始まりから mid 秒の所 */
+async function nextEnd(lead, after = 0, mid = 0) {
   const r = await real();
   const cyc = cycleSeconds("trivia");
   for (let s = after; s < after + cyc; s += 0.25) {
-    const p = radioAt("trivia", r + s);
-    if (!p.gap && p.song.dur - p.t <= lead && p.song.dur - p.t > lead - 0.3) return { dt: s, index: p.song.index };
+    const p = radioAt("trivia", r + s + lead);
+    if (p.t >= 0 && p.t < 0.3) return { dt: s + (mid ? lead + mid : 0), index: p.song.index };
   }
   throw new Error("見つからない");
 }
@@ -71,9 +72,9 @@ async function runCase(name, opts = {}) {
   }
 }
 
-async function runOnce(name, { voice = true, after = 0, wait } = {}) {
+async function runOnce(name, { voice = true, after = 0, wait, mid = 0 } = {}) {
   await page.evaluate(([v]) => window.__dev.game.sound.setRadioVoice(v), [voice]);
-  const { dt, index } = await nextEnd(25, after);
+  const { dt, index } = await nextEnd(mid ? 0 : 25, after, mid);
   const piece = triviaAt(index);
   await page.evaluate(([d]) => {
     window.__dt = d;
@@ -81,12 +82,12 @@ async function runOnce(name, { voice = true, after = 0, wait } = {}) {
     window.__dev.game.radioApp.set(null);
     window.__dev.game.radioApp.set("trivia");
   }, [dt]);
-  // 曲の終わりまでの 25 秒で、今と次の本の声を読み込む
-  await page.waitForTimeout(8000);
+  // 本の始まりまでの 25 秒で、今と次の本の声を読み込む（途中で点けた時は待たずに数え始める）
+  if (!mid) await page.waitForTimeout(8000);
   const pre = (await radio()).voice;
   const before = pre;
   const timeline = [];
-  const span = wait ?? Math.ceil(17 + gapAfter("trivia", index) + 3);
+  const span = wait ?? Math.ceil((mid ? 0 : 17) + gapAfter("trivia", index) + 3);
   const t0 = Date.now();
   while (Date.now() - t0 < span * 1000) {
     await page.waitForTimeout(2000);
@@ -114,11 +115,12 @@ async function runOnce(name, { voice = true, after = 0, wait } = {}) {
     skipped: after2.skipped - before.skipped,
     failed: after2.failed,
     bedLowSamples: timeline.filter((x) => x.bed < 1).length,
+    songTickers: timeline.filter((x) => /♪|曲の間/.test(x.ticker ?? "")).length,
     missingSamples: timeline.filter((x) => x.missing).length,
     tickers: [...new Set(timeline.map((x) => x.ticker).filter(Boolean))],
   };
   result.cases.push(row);
-  console.log(`${name}: 本 ${row.piece}（${row.parts} 段落・曲の間 ${row.gap} 秒）読み込んだ本 ${JSON.stringify(row.loadedTrivia)}・声 ${row.loadedFiles} 本 / 鳴らした ${row.played}・飛ばした ${row.skipped}・失敗 ${row.failed}・下地を下げていた見本 ${row.bedLowSamples}・ラジオの値が無かった見本 ${row.missingSamples}`);
+  console.log(`${name}: 本 ${row.piece}（${row.parts} 段落・曲の間 ${row.gap} 秒）読み込んだ本 ${JSON.stringify(row.loadedTrivia)}・声 ${row.loadedFiles} 本 / 鳴らした ${row.played}・飛ばした ${row.skipped}・失敗 ${row.failed}・下地を下げていた見本 ${row.bedLowSamples}・曲の 1 行（♪・曲の間）の見本 ${row.songTickers}・ラジオの値が無かった見本 ${row.missingSamples}`);
   for (const s of row.tickers) console.log(`  1 行: ${s.slice(0, 80)}`);
   writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 1));
 }
@@ -127,6 +129,8 @@ await runCase("voice-on");
 await runCase("voice-off", { voice: false, wait: 50 });
 // 1 日先へ（読み込む本が替わり、前の本を捨てる）
 await runCase("next-day", { after: 86400, wait: 45 });
+// 語りの途中（本の始まりから 40 秒の所）で点ける: 次の段落から読む
+await runCase("join-mid", { mid: 40, wait: 45 });
 console.log(`頁の誤り ${result.errors.length}`);
 for (const e of result.errors.slice(0, 5)) console.log("  " + e);
 writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 1));

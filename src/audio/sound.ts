@@ -383,7 +383,10 @@ export class SoundSystem {
       const last = cues[cues.length - 1];
       this.radio.duck(false, b.at + last.at + last.dur + 0.1);
     }
-    this.onRadioCues(id, cues, this.voice.script?.names[id]);
+    // 曲の間の途中から始めた時（曲を流さない雑学の局を点けた時）: 過ぎた台詞は声も飛ばすので、字幕からも除き、時を今からに直す
+    const late = this.ctx ? this.ctx.currentTime - b.at : 0;
+    const shown = late > 0.05 ? cues.filter((c) => c.at >= late).map((c) => ({ ...c, at: c.at - late })) : cues;
+    this.onRadioCues(id, shown, this.voice.script?.names[id]);
   }
 
   get radioStation(): StationId | null {

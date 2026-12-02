@@ -48,6 +48,8 @@ export class RadioApp {
   /** 電源を入れた時の局（最後に聞いた局） */
   private last: StationId = "trivia";
   private notice: { text: string; until: number } | null = null;
+  /** 曲を流さない局（雑学）で、今語っている本の題（曲の行に出す） */
+  private topic: { station: StationId; text: string } | null = null;
   private now: HTMLElement;
   private stationName: HTMLElement;
   private songTitle: HTMLElement;
@@ -166,6 +168,8 @@ export class RadioApp {
         const last = cues[cues.length - 1];
         const who = names?.[first.speaker];
         const text = who ? L(`${who.ja}「${first.topic}」`, `${who.en} — Trivia`) : L(`雑学「${first.topic}」`, "Trivia");
+        // 曲を流さない局は、曲の行に今の本の題を出しておく（次の本まで）
+        this.topic = { station: id, text: L(`「${first.topic}」`, "Trivia") };
         this.timers.push(setTimeout(() => this.station === id && this.say(text, last.at + last.dur - first.at + 0.4), first.at * 1000));
       }
       for (const c of cues) {
@@ -273,11 +277,13 @@ export class RadioApp {
     const np = this.sound.radioNow();
     const live = this.notice && performance.now() < this.notice.until ? this.notice.text : null;
     if (!live) this.notice = null;
-    const song = np && !np.gap ? songLine(np.song) : null;
+    const song = np && !np.gap && np.song.dur ? songLine(np.song) : null;
+    // 曲の間の表示: 曲を流さない局（雑学）は「曲の間」と出さず、今の本の題（まだ無ければ空）
+    const between = id && STATIONS[id].noSongs ? (this.topic?.station === id ? this.topic.text : "") : L("曲の間", "Between songs");
     // スマートフォンのアプリ
     set(this.stationName, id ? name(id) : L("ラジオは切っている", "Radio off"));
     // 切っている時は局の名前の行だけにする（説明の文は見切れて要らなかった。2026-12-02 ユーザーの指定）
-    set(this.songTitle, id ? (song ?? L("曲の間", "Between songs")) : "");
+    set(this.songTitle, id ? (song ?? between) : "");
     const share = np && !np.gap ? Math.min(1, np.t / np.song.dur) : 0;
     this.bar.style.transform = `scaleX(${share})`;
     set(this.time, np && !np.gap ? `${mmss(np.t)} / ${mmss(np.song.dur)}` : "");
@@ -291,7 +297,7 @@ export class RadioApp {
     this.voiceBtn.classList.toggle("selected", voice);
     set(this.voiceBtn, voice ? L("声 入", "Voice on") : L("声 切", "Voice off"));
     // 見出しの下の 1 行
-    this.phone.setTicker(id ? (live ?? `${name(id)}　${song ?? L("曲の間", "Between songs")}`) : null);
+    this.phone.setTicker(id ? (live ?? [name(id), song ?? between].filter(Boolean).join("　")) : null);
     // 車のオーディオ
     this.car.classList.toggle("on", !!id);
     set(this.carPower, id ? L("切", "Off") : L("入", "On"));

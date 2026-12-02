@@ -30,6 +30,11 @@ export interface StationDef {
   program: Program;
   /** 曲の間の長さ（秒） */
   gap: number;
+  /**
+   * 曲を流さない（雑学の局。2026-12-03 ユーザーの指定「雑学チャンネルは BGM 無しにしたい」）。
+   * 曲の長さを 0 にして曲の間（語り）だけを続け、曲の間の下地の和音も鳴らさない。合図は語りの区切りに残す
+   */
+  noSongs?: true;
   /** トークの入る長い曲の間の長さ（秒）と、それを置く曲（その曲の後） */
   talkGap?: number;
   talkAfter?: readonly number[];
@@ -91,8 +96,10 @@ export const STATIONS: Record<StationId, StationDef> = {
     name: { ja: "はまなす雑学室", en: "Hamanasu Trivia Room" },
     style: "mellow",
     program: "trivia",
-    // 曲の間に雑学を 1 本（2〜3 分）。曲の間の長さは本の長さで決まる（gapAfter）。gap は台本の無い時だけ
+    // 曲の間に雑学を 1 本（2〜3 分）。曲の間の長さは本の長さで決まる（gapAfter）。gap は台本の無い時だけ。
+    // 曲は流さない（noSongs）: 合図 → 本 → 合図 → 本 … と語りだけが続く。曲の題名・和音の設定は並びの番号のために残す
     gap: 14,
+    noSongs: true,
     bpm: [70, 84],
     keys: [62, 65, 67, 60],
     progs: [
@@ -353,7 +360,9 @@ export function makeSong(station: StationId, index: number): RadioSong {
     melody.push(row);
   }
   const step = 60 / bpm / 4;
-  const dur = st.sections.length * BARS * 16 * step;
+  // 曲を流さない局は長さ 0（曲の頭がそのまま曲の間の始まり）
+  const sections = st.noSongs ? [] : st.sections;
+  const dur = sections.length * BARS * 16 * step;
   return {
     station,
     index: i,
@@ -363,7 +372,7 @@ export function makeSong(station: StationId, index: number): RadioSong {
     key,
     chords,
     melody,
-    sections: st.sections,
+    sections,
     step,
     dur,
   };
@@ -452,6 +461,15 @@ export function radioJumpTo(station: StationId, long: boolean, lead = 5): number
   for (let s = 0.25; s < cyc * 2; s += 0.25) {
     const p = radioAt(station, now + s);
     const left = p.song.dur - p.t;
+    // 曲を流さない局: 次の曲の間（語り）の始まりが lead 秒先になる所
+    if (STATIONS[station].noSongs) {
+      const q = radioAt(station, now + s + lead);
+      if (q.t < 0.25 && q.t >= 0) {
+        clockShift += s;
+        return s;
+      }
+      continue;
+    }
     if (!p.gap && left <= lead && left > lead - 0.25 && (!long || !STATIONS[station].talkAfter || isTalkGap(station, p.song.index))) {
       clockShift += s;
       return s;
