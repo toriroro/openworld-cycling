@@ -265,6 +265,7 @@ export class Game {
   readonly remoteRiders: RemoteRiderView | null = null;
   private othersSel: HTMLSelectElement | null = null;
   private trafficSel: HTMLSelectElement;
+  private minimapSel: HTMLSelectElement;
   /** 音（モック仕様 7.5） */
   readonly sound = new SoundSystem();
   private volumeSel: HTMLSelectElement;
@@ -615,6 +616,21 @@ export class Game {
       },
     );
     this.traffic.level = this.settings.traffic;
+    // 小地図の向き（2026-12-03）: 北が上（既定）か、進む向きが上
+    this.minimapSel = this.hud.addSelect(
+      "小地図の向き",
+      [
+        ["north", "北が上"],
+        ["heading", "進む向きが上"],
+      ],
+      this.settings.minimapOrient,
+      (v) => {
+        this.settings.minimapOrient = v;
+        this.minimap.orient = v;
+        void this.save();
+      },
+    );
+    this.minimap.orient = this.settings.minimapOrient;
     // ほかの人（影）: 島だけ。表示しない時は読みにも行かない
     if (view.world.id === "island") {
       const link = new RiderLink(view.world.generator, this.settings.others);
@@ -1018,6 +1034,8 @@ export class Game {
     this.syncSoundSettings();
     this.fpsSel.value = d.settings.fps30 ? "30" : "free";
     this.trafficSel.value = d.settings.traffic;
+    this.minimapSel.value = d.settings.minimapOrient;
+    this.minimap.orient = d.settings.minimapOrient;
     if (this.othersSel && this.riderLink) {
       this.othersSel.value = d.settings.others ? "on" : "off";
       this.riderLink.show = d.settings.others;

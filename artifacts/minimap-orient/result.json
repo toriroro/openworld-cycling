@@ -1,0 +1,27 @@
+{
+  "errors": [],
+  "north": {
+    "orient": "north",
+    "select": "north",
+    "saved": "north",
+    "heading": 90,
+    "x": 300,
+    "z": 998
+  },
+  "heading": {
+    "orient": "heading",
+    "select": "heading",
+    "saved": "heading",
+    "heading": 90,
+    "x": 300,
+    "z": 998
+  },
+  "reloaded": {
+    "orient": "heading",
+    "select": "heading",
+    "saved": "heading",
+    "heading": 90,
+    "x": 300,
+    "z": 998
+  }
+}

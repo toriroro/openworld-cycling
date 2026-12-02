@@ -1,4 +1,5 @@
-// 小地図（モック仕様 7.4）: 進行方向が上の円形。近くの道路（走った区間は太く）、喫茶店、行き先の向き。
+// 小地図（モック仕様 7.4）: 円形。近くの道路（走った区間は太く）、喫茶店、行き先の向き。
+// 向きは設定で選ぶ（2026-12-03）: 北が上（既定。地図は回らず、自分の矢印が回る）か、進む向きが上（地図が回り、縁に N）。
 // 押すと世界地図を開く。sim の状態は読むだけ。
 
 import type { Poi, Road } from "../shared/world/types.ts";
@@ -51,6 +52,8 @@ export class Minimap {
   private rangeTimer = 0;
   /** 半径に入れる距離 (m) */
   radiusM = 700;
+  /** 向き: 北が上（north）か、進む向きが上（heading） */
+  orient: "north" | "heading" = "north";
 
   constructor(parent: HTMLElement, onTap: () => void) {
     this.wrap = document.createElement("div");
@@ -121,7 +124,8 @@ export class Minimap {
     if (r.width === 0) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
     const W = Math.round(r.width * dpr);
-    if (this.canvas.width !== W) {
+    // 高さも見る（canvas の既定は 300×150 なので、幅がたまたま 300 の時に高さが 150 のまま残っていた）
+    if (this.canvas.width !== W || this.canvas.height !== W) {
       this.canvas.width = W;
       this.canvas.height = W;
     }
@@ -136,8 +140,10 @@ export class Minimap {
     ctx.fillStyle = "rgba(22,30,26,0.78)";
     ctx.fill();
     ctx.clip();
-    // 進行方向を上に: 世界 (x, z) → 画面。前 (dx, dz) が上 (−y)、右 (−dz, dx) が右 (+x)
-    const fx = m.dx, fz = m.dz;
+    // 世界 (x, z) → 画面。北が上: 北 (−z) が上、東 (+x) が右（世界地図と同じ）。
+    // 進む向きが上: 前 (dx, dz) が上 (−y)、右 (−dz, dx) が右 (+x)。回すのは位置だけで、印や字は立てたまま描く
+    const heading = this.orient === "heading";
+    const fx = heading ? m.dx : 0, fz = heading ? m.dz : -1;
     const toScreen = (x: number, z: number): [number, number] => {
       const ox = x - m.x, oz = z - m.z;
       const right = ox * -fz + oz * fx;
@@ -317,7 +323,11 @@ export class Minimap {
       ctx.lineWidth = 2 * dpr;
       ctx.stroke();
     }
-    // 自分（中心の矢印）
+    // 自分（中心の矢印）。北が上の時は進む向きへ回す
+    ctx.save();
+    ctx.translate(R, R);
+    if (!heading) ctx.rotate(Math.atan2(m.dx, -m.dz));
+    ctx.translate(-R, -R);
     ctx.beginPath();
     ctx.moveTo(R, R - 9 * dpr);
     ctx.lineTo(R + 6 * dpr, R + 6 * dpr);
@@ -329,11 +339,32 @@ export class Minimap {
     ctx.strokeStyle = "#111";
     ctx.lineWidth = 1.5 * dpr;
     ctx.stroke();
+    ctx.restore();
     // 縁
     ctx.beginPath();
     ctx.arc(R, R, R - 1, 0, Math.PI * 2);
     ctx.strokeStyle = "rgba(255,255,255,0.55)";
     ctx.lineWidth = 2 * dpr;
     ctx.stroke();
+    // 進む向きが上の時は、縁の北の所に N（字は立てたまま）
+    if (heading) {
+      const [nx, ny] = toScreen(m.x, m.z - this.radiusM);
+      const ddx = nx - R, ddy = ny - R;
+      const d = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+      const lim = R - 9 * dpr;
+      const px = R + (ddx / d) * lim, py = R + (ddy / d) * lim;
+      ctx.beginPath();
+      ctx.arc(px, py, 7 * dpr, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(16,20,18,0.9)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.7)";
+      ctx.lineWidth = 1.2 * dpr;
+      ctx.stroke();
+      ctx.fillStyle = "#ff6b5a";
+      ctx.font = `700 ${9 * dpr}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("N", px, py + 0.5 * dpr);
+    }
   }
 }

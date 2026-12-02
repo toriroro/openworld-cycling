@@ -66,6 +66,8 @@ export interface SaveSettings {
   others: boolean;
   /** 閉じている間はおまかせで配達する（配達の草案 42 章の 90） */
   omakase: boolean;
+  /** 小地図の向き: 北が上 / 進む向きが上（2026-12-03。前の保存に無い時は北が上） */
+  minimapOrient: "north" | "heading";
 }
 
 /** 仕事（配達）の記録（配達の草案 14 章、D1）。受けている注文は保存しない */
@@ -230,6 +232,7 @@ export const DEFAULT_SETTINGS: SaveSettings = {
   trainerRoute: "manual",
   others: true,
   omakase: true,
+  minimapOrient: "north",
 };
 
 /** 体重・機材の重さの範囲（草案 3.2【初期値】） */
@@ -266,6 +269,7 @@ export function sanitizeSettings(value: unknown): SaveSettings {
     trainerRoute: s.trainerRoute === "follow" || s.trainerRoute === "unridden" ? s.trainerRoute : "manual",
     others: typeof s.others === "boolean" ? s.others : d.others,
     omakase: typeof s.omakase === "boolean" ? s.omakase : d.omakase,
+    minimapOrient: s.minimapOrient === "heading" ? "heading" : "north",
   };
 }
 
