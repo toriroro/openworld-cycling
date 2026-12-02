@@ -2616,6 +2616,610 @@
       "kind": "ident",
       "text": "音楽の時間です。まどろみ。",
       "en": "Time for music. Madoromi."
+    },
+    {
+      "id": "news.bridge.town.1",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.1",
+      "text": "話題は変わりまして、図書館の工作会です。",
+      "en": "On another topic, the library craft workshop."
+    },
+    {
+      "id": "news.bridge.town.2",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.2",
+      "text": "次は、港の待合所の手袋の棚の話題です。",
+      "en": "Next up, the glove rack at the harbor waiting room."
+    },
+    {
+      "id": "news.bridge.town.3",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.3",
+      "text": "続きまして、小学校の雪の観察についてです。",
+      "en": "Moving on, the snow study at the elementary school."
+    },
+    {
+      "id": "news.bridge.town.4",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.4",
+      "text": "続いて、木のそりの修理の話題です。",
+      "en": "Next, wooden sled repairs."
+    },
+    {
+      "id": "news.bridge.town.5",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.5",
+      "text": "話題は変わりまして、駅前の休憩所のブラシです。",
+      "en": "On another topic, the brushes at the station rest area."
+    },
+    {
+      "id": "news.bridge.town.6",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.6",
+      "text": "次は、野鳥の足跡の観察会の話題です。",
+      "en": "Next up, the bird track watching event."
+    },
+    {
+      "id": "news.bridge.town.7",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.7",
+      "text": "続きまして、岬の海鳥の案内板についてです。",
+      "en": "Moving on, the seabird signboard on the cape."
+    },
+    {
+      "id": "news.bridge.town.8",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.8",
+      "text": "続いて、毛糸のひざ掛けづくりの話題です。",
+      "en": "Next, knitting lap blankets."
+    },
+    {
+      "id": "news.bridge.town.9",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.9",
+      "text": "話題は変わりまして、岬の草花の小冊子です。",
+      "en": "On another topic, the cape wildflower booklet."
+    },
+    {
+      "id": "news.bridge.town.10",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.10",
+      "text": "次は、学校の畑の苗の名札の話題です。",
+      "en": "Next up, name tags for seedlings in the school garden."
+    },
+    {
+      "id": "news.bridge.town.11",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.11",
+      "text": "続きまして、海沿いの広場の凧の日についてです。",
+      "en": "Moving on, kite day at the seaside plaza."
+    },
+    {
+      "id": "news.bridge.town.12",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.12",
+      "text": "続いて、港近くの歩道の日よけの話題です。",
+      "en": "Next, sunshades along the harbor walkway."
+    },
+    {
+      "id": "news.bridge.town.13",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.13",
+      "text": "話題は変わりまして、用水路の草刈りです。",
+      "en": "On another topic, weeding the irrigation ditch."
+    },
+    {
+      "id": "news.bridge.town.14",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.14",
+      "text": "次は、商店街の紙のちょうちんの話題です。",
+      "en": "Next up, paper lanterns in the shopping street."
+    },
+    {
+      "id": "news.bridge.town.15",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.15",
+      "text": "続きまして、収穫後の茎のかご編みについてです。",
+      "en": "Moving on, weaving baskets from harvested stalks."
+    },
+    {
+      "id": "news.bridge.town.16",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.16",
+      "text": "続いて、押し葉のしおりの展示の話題です。",
+      "en": "Next, the pressed-leaf bookmark exhibit."
+    },
+    {
+      "id": "news.bridge.town.17",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.17",
+      "text": "話題は変わりまして、港の近くの本の交換棚です。",
+      "en": "On another topic, the book exchange shelf near the harbor."
+    },
+    {
+      "id": "news.bridge.town.18",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.18",
+      "text": "次は、駅前の案内図の話題です。",
+      "en": "Next up, the map board by the station."
+    },
+    {
+      "id": "news.bridge.town.19",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.19",
+      "text": "続きまして、昔の船の模型の展示についてです。",
+      "en": "Moving on, the old ship model exhibit."
+    },
+    {
+      "id": "news.bridge.town.20",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.20",
+      "text": "続いて、島の地形の木の模型の話題です。",
+      "en": "Next, the wooden model of the island's terrain."
+    },
+    {
+      "id": "news.bridge.town.21",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.21",
+      "text": "話題は変わりまして、端切れの小物の展示です。",
+      "en": "On another topic, the fabric scrap crafts exhibit."
+    },
+    {
+      "id": "news.bridge.town.22",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.22",
+      "text": "次は、港の倉庫の古い荷札の話題です。",
+      "en": "Next up, old shipping tags at the harbor warehouse."
+    },
+    {
+      "id": "news.bridge.town.23",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.23",
+      "text": "続きまして、手作りの打楽器についてです。",
+      "en": "Moving on, handmade percussion instruments."
+    },
+    {
+      "id": "news.bridge.town.24",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.24",
+      "text": "続いて、岬への道の柵の塗り直しの話題です。",
+      "en": "Next, repainting the fence on the cape road."
+    },
+    {
+      "id": "news.bridge.town.25",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.25",
+      "text": "話題は変わりまして、昔の折り紙の見本です。",
+      "en": "On another topic, old origami samples."
+    },
+    {
+      "id": "news.bridge.town.26",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.26",
+      "text": "次は、島の方言の聞き取りの話題です。",
+      "en": "Next up, recording the island dialect."
+    },
+    {
+      "id": "news.bridge.town.27",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.27",
+      "text": "続きまして、駅前の空気入れの点検についてです。",
+      "en": "Moving on, the bike pump check by the station."
+    },
+    {
+      "id": "news.bridge.town.28",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.28",
+      "text": "続いて、灯台のレンズの模型の話題です。",
+      "en": "Next, the lighthouse lens model."
+    },
+    {
+      "id": "news.bridge.town.29",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.29",
+      "text": "話題は変わりまして、町の路地の写真展です。",
+      "en": "On another topic, the photo exhibit of town alleys."
+    },
+    {
+      "id": "news.bridge.town.30",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.30",
+      "text": "次は、漁具を使った教材の話題です。",
+      "en": "Next up, teaching materials made from fishing gear."
+    },
+    {
+      "id": "news.bridge.town.31",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.31",
+      "text": "続きまして、読み聞かせの台についてです。",
+      "en": "Moving on, the new read-aloud stand."
+    },
+    {
+      "id": "news.bridge.town.32",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.32",
+      "text": "続いて、工場の見学室の展示の話題です。",
+      "en": "Next, the factory visitor room exhibit."
+    },
+    {
+      "id": "news.bridge.town.33",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.33",
+      "text": "話題は変わりまして、商店街の植木の当番表です。",
+      "en": "On another topic, the plant care rota in the shopping street."
+    },
+    {
+      "id": "news.bridge.town.34",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.34",
+      "text": "次は、小学校の長さを測る実習の話題です。",
+      "en": "Next up, the measuring lesson at the elementary school."
+    },
+    {
+      "id": "news.bridge.town.35",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.35",
+      "text": "続きまして、公民館の人形劇についてです。",
+      "en": "Moving on, the puppet show at the community hall."
+    },
+    {
+      "id": "news.bridge.town.36",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.36",
+      "text": "続いて、港の待合所の歴史年表の話題です。",
+      "en": "Next, the history timeline at the harbor waiting room."
+    },
+    {
+      "id": "news.bridge.town.37",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.37",
+      "text": "話題は変わりまして、木の音の違いの展示です。",
+      "en": "On another topic, the exhibit on the sounds of different woods."
+    },
+    {
+      "id": "news.bridge.town.38",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.38",
+      "text": "次は、郵便窓口の手紙の展示の話題です。",
+      "en": "Next up, the letter writing display at the post office."
+    },
+    {
+      "id": "news.bridge.town.39",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.39",
+      "text": "続きまして、駅前の通路の大きな絵についてです。",
+      "en": "Moving on, the large painting in the station passage."
+    },
+    {
+      "id": "news.bridge.town.40",
+      "station": "news",
+      "kind": "bridge",
+      "when": "town",
+      "for": "news.news.town.40",
+      "text": "続いて、道具の手入れの会の話題です。",
+      "en": "Next, the tool care workshop."
+    },
+    {
+      "id": "news.bridge.econ.1",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.1",
+      "text": "続いて、港の水揚げの話題です。",
+      "en": "Next, the harbor's fish landings."
+    },
+    {
+      "id": "news.bridge.econ.2",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.2",
+      "text": "話題は変わりまして、衣類の修理です。",
+      "en": "On another topic, clothing repairs."
+    },
+    {
+      "id": "news.bridge.econ.3",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.3",
+      "text": "次は、港の倉庫の棚の増設の話題です。",
+      "en": "Next up, new shelving at the harbor warehouse."
+    },
+    {
+      "id": "news.bridge.econ.4",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.4",
+      "text": "続きまして、製材所の木材の注文についてです。",
+      "en": "Moving on, lumber orders at the sawmill."
+    },
+    {
+      "id": "news.bridge.econ.5",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.5",
+      "text": "続いて、駅前の店の軽食の話題です。",
+      "en": "Next, takeaway snacks by the station."
+    },
+    {
+      "id": "news.bridge.econ.6",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.6",
+      "text": "話題は変わりまして、工場の部品の交換です。",
+      "en": "On another topic, parts replacement at the factory."
+    },
+    {
+      "id": "news.bridge.econ.7",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.7",
+      "text": "次は、岬の宿の連泊の話題です。",
+      "en": "Next up, longer stays at the cape inns."
+    },
+    {
+      "id": "news.bridge.econ.8",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.8",
+      "text": "続きまして、朝市の小分けの野菜についてです。",
+      "en": "Moving on, small vegetable packs at the morning market."
+    },
+    {
+      "id": "news.bridge.econ.9",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.9",
+      "text": "続いて、印刷所の注文の話題です。",
+      "en": "Next, orders at the print shop."
+    },
+    {
+      "id": "news.bridge.econ.10",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.10",
+      "text": "話題は変わりまして、港の木箱の修理です。",
+      "en": "On another topic, repairs of harbor crates."
+    },
+    {
+      "id": "news.bridge.econ.11",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.11",
+      "text": "次は、商店街の照明の交換の話題です。",
+      "en": "Next up, new lighting in the shopping street."
+    },
+    {
+      "id": "news.bridge.econ.12",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.12",
+      "text": "続きまして、工場の部品の保管についてです。",
+      "en": "Moving on, parts storage at the factory."
+    },
+    {
+      "id": "news.bridge.econ.13",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.13",
+      "text": "続いて、自転車店の荷台の取り付けの話題です。",
+      "en": "Next, rack fittings at the bike shop."
+    },
+    {
+      "id": "news.bridge.econ.14",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.14",
+      "text": "話題は変わりまして、製パン所の焼き上げの時間です。",
+      "en": "On another topic, baking times at the bakery."
+    },
+    {
+      "id": "news.bridge.econ.15",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.15",
+      "text": "次は、根菜の収穫の話題です。",
+      "en": "Next up, the root vegetable harvest."
+    },
+    {
+      "id": "news.bridge.econ.16",
+      "station": "news",
+      "kind": "bridge",
+      "when": "econ",
+      "for": "news.news.econ.16",
+      "text": "続きまして、雪かきの道具の修理についてです。",
+      "en": "Moving on, snow shovel repairs."
+    },
+    {
+      "id": "news.bridge.weather_change.1",
+      "station": "news",
+      "kind": "bridge",
+      "when": "weather_change",
+      "speaker": "partner",
+      "text": "続いて、この先の空模様です。",
+      "en": "Next, the outlook."
+    },
+    {
+      "id": "news.bridge.weather_change.2",
+      "station": "news",
+      "kind": "bridge",
+      "when": "weather_change",
+      "speaker": "partner",
+      "text": "この先の天気もお伝えします。",
+      "en": "Here's what's coming in the weather."
+    },
+    {
+      "id": "news.bridge.ride.1",
+      "station": "news",
+      "kind": "bridge",
+      "when": "ride",
+      "speaker": "partner",
+      "text": "続いて、道の様子です。",
+      "en": "Next, road conditions."
+    },
+    {
+      "id": "news.bridge.ride.2",
+      "station": "news",
+      "kind": "bridge",
+      "when": "ride",
+      "speaker": "partner",
+      "text": "ここからは、道路の情報です。",
+      "en": "Now for the roads."
+    },
+    {
+      "id": "shiokaze.close.mail.1",
+      "station": "shiokaze",
+      "kind": "close",
+      "when": "mail",
+      "text": "お便り、ありがとうございました。",
+      "en": "Thank you for the letter."
+    },
+    {
+      "id": "shiokaze.close.mail.2",
+      "station": "shiokaze",
+      "kind": "close",
+      "when": "mail",
+      "text": "すてきなお便りを、ありがとうございました。",
+      "en": "Thank you for such a lovely letter."
+    },
+    {
+      "id": "shiokaze.close.town.1",
+      "station": "shiokaze",
+      "kind": "close",
+      "when": "town",
+      "text": "町で聞いたお話でした。",
+      "en": "That was a story from around town."
+    },
+    {
+      "id": "shiokaze.close.town.2",
+      "station": "shiokaze",
+      "kind": "close",
+      "when": "town",
+      "text": "以上、町のお話をお届けしました。",
+      "en": "That's our story from town."
+    },
+    {
+      "id": "shiokaze.close.song.1",
+      "station": "shiokaze",
+      "kind": "close",
+      "when": "song",
+      "text": "音楽にまつわるお話でした。",
+      "en": "That was a little talk about music."
+    },
+    {
+      "id": "shiokaze.close.song.2",
+      "station": "shiokaze",
+      "kind": "close",
+      "when": "song",
+      "text": "曲のお話は、ここまでです。",
+      "en": "That's it for our music talk."
+    },
+    {
+      "id": "shiokaze.close.delivery.1",
+      "station": "shiokaze",
+      "kind": "close",
+      "when": "delivery",
+      "text": "配達にまつわるお話でした。",
+      "en": "That was a story about deliveries."
+    },
+    {
+      "id": "shiokaze.close.delivery.2",
+      "station": "shiokaze",
+      "kind": "close",
+      "when": "delivery",
+      "text": "以上、配達のお話でした。",
+      "en": "That's our delivery story."
     }
   ]
 }

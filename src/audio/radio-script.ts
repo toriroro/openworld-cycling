@@ -20,8 +20,10 @@ export type EconTopic = "territory" | "rank" | "open" | "close" | "price" | "fre
 export interface ScriptLine {
   id: string;
   station: StationId;
-  kind: "ident" | "time" | "weather_now" | "weather_change" | "goals" | "ride" | "song_intro" | "lead" | "corner" | "news" | "game_econ" | "outro";
+  kind: "ident" | "time" | "weather_now" | "weather_change" | "goals" | "ride" | "song_intro" | "lead" | "close" | "corner" | "news" | "bridge" | "game_econ" | "outro";
   when?: string;
+  /** つなぎ（bridge）がつなぐ記事の id */
+  for?: string;
   /** 話す人（無ければ話し手）。ニュースの局の天気と道は相方（気象の読み手） */
   speaker?: Speaker;
   /** その時だけ読む条件（ニュースの記事の季節の話など。トークと同じ） */
@@ -82,6 +84,10 @@ export const VOICE_SPACE_S = 0.6;
 export const PART_SPACE_S = 1.0;
 /** ニュースの記事と記事の間（秒） */
 export const NEWS_SPACE_S = 1.4;
+/** 話題の替わり目に置く、ふだんより長い間（秒）。つなぎの一言の前に足す（2026-12-02 のユーザーの指定「意図的に少し間を開ける」） */
+export const TOPIC_PAUSE_S = 0.9;
+/** つなぎの一言と次の話の間（秒） */
+export const BRIDGE_SPACE_S = 0.5;
 /** ニュースの読み上げを終えてから、次の合図までの秒 */
 export const NEWS_TAIL_S = 2.5;
 /** 景況のコーナーで、業者の動きの 1 行（字幕だけ）を出しておく秒 */
@@ -90,7 +96,8 @@ export const ECON_LINE_S = 4.5;
 export const INTRO_LEAD_S = 0.6;
 /** 避ける最近の台詞の数（ニュースは 1 回に多く読むので多めに） */
 const RECENT = 10;
-const RECENT_NEWS = 30;
+// 話題のつなぎを入れて 1 回に読む記事が減った（2026-12-02）ので、記事 20 本ぶんを覚えるよう 40 にした
+const RECENT_NEWS = 40;
 /** ニュースの局のコーナーの並び（曲の番号ごと。radio.ts の題名と同じ） */
 export const NEWS_CORNERS: readonly Corner[] = ["town", "weather", "town", "econ", "town", "weather", "town", "econ"];
 
@@ -255,6 +262,17 @@ function planLetters(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
         t += d + PART_SPACE_S;
       });
       used.push(talk.id);
+      // 話の後に締めの一言を置いてから曲の紹介へ（いきなり曲の紹介に移らないよう。2026-12-02 のユーザーの指定）。入らなければ置かない
+      const close = pick("close", talk.when);
+      if (close) {
+        const at = t - PART_SPACE_S + TOPIC_PAUSE_S;
+        const c = cue(close, at);
+        if (!intro || at + c.dur + PART_SPACE_S <= introAt) {
+          cues.push(c);
+          used.push(close.id);
+          t = at + c.dur + PART_SPACE_S;
+        }
+      }
     }
   } else {
     // ふつうの曲の間: 声 1 を次の順で 1 つ（声の草案 3 章）
@@ -306,7 +324,7 @@ function planChill(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
 /** ニュースの局: 次のコーナーの記事を、下地の音が終わるまで読み続ける */
 function planNews(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
   const { station, info } = p;
-  const { used, pick, cue } = tools(p);
+  const { used, pick, cue, mine } = tools(p);
   const next = (p.index + 1) % SONGS_PER_STATION;
   const corner = NEWS_CORNERS[next];
   // 読み終える時（曲の間の始まりからの秒）: 曲の間＋次の下地の長さから、終わりの余白を引いた所
@@ -323,6 +341,33 @@ function planNews(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
     t += c.dur + NEWS_SPACE_S;
     return true;
   };
+  /**
+   * 話題の替わり目: 少し長めの間を置き、つなぎの一言（「続きまして、〜についてです」）を読んでから次の話を読む（2026-12-02 のユーザーの指定）。
+   * つなぎと話の両方が入る時だけ置く。つなぎが無ければ話だけ
+   */
+  const putAfter = (bridge: ScriptLine | null, l: ScriptLine | null, track = true): boolean => {
+    if (!l) return false;
+    if (!bridge) return put(l);
+    const b0 = t + TOPIC_PAUSE_S;
+    const b = cue(bridge, b0);
+    const c = cue(l, b0 + b.dur + BRIDGE_SPACE_S);
+    if (c.at + c.dur > end) return false;
+    cues.push(b, c);
+    // 記事ごとのつなぎは記事で決まるので、最近の台詞に数えない（数えると最近読んだ記事を覚える数が減る）
+    used.push(...(track ? [bridge.id] : []), l.id);
+    t = c.at + c.dur + NEWS_SPACE_S;
+    return true;
+  };
+  const bridges = mine.filter((l): l is ScriptLine => l.kind === "bridge");
+  /** コーナーの前置きのすぐ後か（その記事にはつなぎを置かない） */
+  let fresh = true;
+  /** 記事を読む。コーナーの前置きのすぐ後でなければ、記事ごとのつなぎを前に置く */
+  const putArticle = (l: ScriptLine | null): boolean => {
+    if (!l) return false;
+    const ok = fresh ? put(l) : putAfter(bridges.find((b) => b.for === l.id) ?? null, l, false);
+    if (ok) fresh = false;
+    return ok;
+  };
   /** 声の無い 1 行（業者の動き。字幕だけ） */
   const caption = (text: string): boolean => {
     if (t + ECON_LINE_S > end) return false;
@@ -335,21 +380,28 @@ function planNews(p: PlanInput): { cues: VoiceCue[]; used: string[] } {
   put(pick("corner", corner));
   if (corner === "weather") {
     // 天気と道（相方）: 今の天気 → この先の天気（変わる時）→ 道の一言
-    if (info.kind) put(pick("weather_now", info.kind));
-    if (info.nextKind) put(pick("weather_change", info.nextKind));
-    put(pick("ride", info.car ? "car" : "bike"));
+    // 話題が替わる所（今の天気 → この先・道）には、相方のつなぎの一言を挟む
+    const now = info.kind ? put(pick("weather_now", info.kind)) : false;
+    if (info.nextKind) {
+      const l = pick("weather_change", info.nextKind);
+      if (now) putAfter(pick("bridge", "weather_change"), l);
+      else put(l);
+    }
+    putAfter(pick("bridge", "ride"), pick("ride", info.car ? "car" : "bike"));
     put(pick("ride", "any"));
+    fresh = cues.length === 0;
   } else if (corner === "econ") {
     // 景況: ゲームの業者の動き（配達の遊び方の時だけ。前置きを読み、中身の 1 行は字幕に出す）→ 島の景況の記事
     if (info.econ) {
       const items = info.econ.slice(0, 2);
       if (!items.length) put(pick("game_econ", "quiet"));
       for (const [i, n] of items.entries()) if (put(pick("game_econ", ECON_TOPIC[n.kind] ?? "quiet", `:${i}`))) caption(n.text);
+      if (cues.some((c) => c.key.includes(".game_econ."))) fresh = false;
     }
-    for (let k = 0; k < 6; k++) if (!put(pick("news", "econ", `:${k}`))) break;
+    for (let k = 0; k < 6; k++) if (!putArticle(pick("news", "econ", `:${k}`))) break;
   }
   // 残りの時間は島の話題（入らなくなるまで）
-  for (let k = 0; k < 12; k++) if (!put(pick("news", "town", `:${k}`))) break;
+  for (let k = 0; k < 12; k++) if (!putArticle(pick("news", "town", `:${k}`))) break;
   put(pick("outro", corner));
   return { cues, used };
 }

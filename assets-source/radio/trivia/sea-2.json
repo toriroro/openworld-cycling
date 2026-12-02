@@ -1,0 +1,259 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.sea.06",
+      "genre": "sea",
+      "title": "貝殻はどこから大きくなる",
+      "names": [],
+      "facts": [
+        "二枚貝の殻は主に炭酸カルシウムからでき、外套膜が殻の材料を分泌する",
+        "殻の縁に新しい材料を加えて広がり、内側に材料を加えて厚くなる",
+        "殻の頂部付近には若いころの部分が残る",
+        "成長速度の変化が殻の成長線に表れることがあるが、すべてが一年ごとの線ではない",
+        "水温や餌の条件によって殻の成長速度は変わることがある"
+      ],
+      "parts": [
+        {
+          "text": "砂浜で二枚貝の殻を見つけたら、ふくらんだ部分から縁へと広がる模様に、目を向けてみたくなることがありますが、あの硬い殻は、貝の体が大きくなるとき、どんなふうに育っていくのでしょうか。",
+          "en": "When you find a clam shell on a beach, you may notice the patterns spreading from its rounded top toward the edge. How does that hard shell grow as the animal inside gets bigger?"
+        },
+        {
+          "text": "貝殻の主な材料は、炭酸カルシウムという物質です。貝の柔らかい体を包んでいる、外套膜という部分が、殻を作る材料を出します。殻は海の底で拾ってきたものではなく、貝が自分の体で作るものなんです。",
+          "en": "The main ingredient in a shell is calcium carbonate. A tissue called the mantle, which surrounds the soft body, secretes the material that forms the shell. The clam makes its own shell rather than finding one on the seabed."
+        },
+        {
+          "text": "殻を広げるときに働くのは、主に外套膜の縁です。すでにできている殻の縁に、新しい材料が少しずつ付け加えられます。古い殻そのものが伸びて広くなるのではなく、その先に新しい部分ができていくわけです。",
+          "en": "The edge of the mantle does most of the work of expanding the shell. It gradually adds new material along the existing rim. The old shell does not stretch; new shell is built beyond it."
+        },
+        {
+          "text": "一方、殻の内側でも材料が加わります。こちらは殻を厚くするための成長です。縁で広がることと、内側で厚くなること。貝の殻は、この二つの方向への成長によって、大きさだけでなく厚みも変わっていきます。",
+          "en": "Material is also deposited on the inside of the shell, making it thicker. Expansion at the rim and thickening on the inside are two different directions of growth, changing both the size and the thickness of the shell."
+        },
+        {
+          "text": "二枚貝の殻には、二枚がつながっていた場所の近くに、頂部と呼ばれるふくらみがあります。そのあたりには、貝がまだ小さかったころの殻が残っています。縁へ向かって広がる殻には、その後の成長が積み重なっています。",
+          "en": "Near the place where the two halves of a bivalve shell were joined is a raised area called the umbo. It retains shell material from when the animal was young. Later growth builds outward toward the rim."
+        },
+        {
+          "text": "成長の速さは、いつも同じとは限りません。水が冷たくなる時期や、餌の条件が変わる時期には、殻を作る速さが変わる貝もいます。その変化が、成長線と呼ばれる筋や帯になって、殻に残ることがあります。",
+          "en": "Growth does not always proceed at the same pace. In some clams, colder water or changes in food availability alter how quickly they build shell. Those changes can leave marks or bands known as growth lines."
+        },
+        {
+          "text": "木の年輪に似ていますが、目に見える線を一つ数えるごとに、一歳ずつ年を取ったというわけではありません。貝の種類によって、成長の跡ができる間隔は違います。もっと短い周期でできる線も知られています。",
+          "en": "It resembles the rings of a tree, but counting one visible line does not necessarily mean adding one year to the animal’s age. Different species form growth marks at different intervals, and some lines develop much more frequently."
+        },
+        {
+          "text": "貝の年齢を殻から調べるには、どのような間隔でその線ができるのかを、種類ごとに確かめる必要があります。殻に残る筋は成長を調べる手がかりですが、筋の本数だけで、どの貝の年齢も分かるというものではないんです。",
+          "en": "To work out a clam’s age from its shell, researchers need to establish how often the particular species forms its lines. The marks are useful clues to its growth, but simply counting them does not reveal the age of every clam."
+        },
+        {
+          "text": "貝殻の小さなふくらみと、その周りに広がる硬い縁を見比べてみると、一枚の殻の中に、まだ体の小さかったころの部分と、ずっと後にできた部分とが、一緒に残っていることが分かります。",
+          "en": "Compare the small raised top of a shell with its broad, hard rim, and you can find material from when the animal was young alongside parts it formed much later."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sea.07",
+      "genre": "sea",
+      "title": "港の静けさを作る防波堤",
+      "names": [],
+      "facts": [
+        "防波堤は港内に入る波を抑え、船の停泊や荷役をしやすくする",
+        "防波堤には船が出入りするための開口部が必要で、波も入りうる",
+        "防波堤には石を積む形式や、石の土台にケーソンを据える形式がある",
+        "消波ブロックは波のエネルギーを散らして防波堤に作用する波の力を弱める",
+        "波の反射や開口部からの波の回り込みも考慮して防波堤を設計する"
+      ],
+      "parts": [
+        {
+          "text": "港の沖に向かって伸びる長いコンクリートの壁は、船が並んでいる岸壁とは少し違う仕事をしていますが、その壁の向こうとこちらとで、水面の様子がどのように違うのか、考えてみたことはありますか。",
+          "en": "The long concrete walls stretching out from a harbor serve a different purpose from the quays where boats are tied up. Have you ever considered how the water on either side of such a wall might differ?"
+        },
+        {
+          "text": "あの壁は防波堤と呼ばれます。沖から来る波を遮り、港の中の水面をなるべく穏やかに保つためのものです。波による船の動きが小さくなれば、船を岸につないでおくことも、荷物を積み下ろしすることも、しやすくなります。",
+          "en": "The wall is called a breakwater. It shields the harbor from incoming waves, keeping the water inside as calm as possible. When boats move less in the waves, mooring them and loading or unloading cargo becomes easier."
+        },
+        {
+          "text": "ただし、港の入り口をすっかり閉じてしまうことはできません。船が海と港の間を通れるように、開いた部分を残す必要があります。その入り口から波も入ってくるので、港の形や防波堤の位置が大切になるんです。",
+          "en": "A harbor cannot be completely sealed off, however. There has to be an opening for boats to travel between the harbor and the sea. Waves can enter through that opening too, so the shape of the harbor and the position of the breakwaters matter."
+        },
+        {
+          "text": "防波堤には、石を積み上げて作ったものもあれば、コンクリートの大きな箱を並べたものもあります。この箱はケーソンと呼ばれます。海底に石を敷いて作った土台の上に、箱を据えていく形式がよく使われます。",
+          "en": "Some breakwaters are made from piles of rock, while others consist of large concrete boxes called caissons. A common design places these boxes on a foundation of stone laid on the seabed."
+        },
+        {
+          "text": "壁の海側に、角ばった大きなコンクリートの塊がいくつも積まれていることもあります。これは消波ブロックです。平らな壁だけではなく、複雑な形の塊を置くことで、波のエネルギーを分散させる役割を持たせています。",
+          "en": "Sometimes many angular concrete shapes are stacked on the seaward side of the wall. These are wave-dissipating blocks. Their complex shapes help disperse wave energy instead of leaving only a smooth wall facing the water."
+        },
+        {
+          "text": "波がブロックの間に入り込むと、水の流れが複雑になり、波のエネルギーの一部が失われます。こうして、防波堤そのものに加わる波の力を弱めます。ブロックの間の隙間にも、ちゃんと役割があるというわけです。",
+          "en": "When waves enter the gaps between the blocks, the water moves in complicated ways and some of the wave energy is dissipated. This reduces the force on the breakwater itself. Even the gaps between the blocks have a purpose."
+        },
+        {
+          "text": "波は壁に当たって戻ることもありますし、防波堤の端から内側へ回り込むこともあります。壁の長さだけを考えて造るのではなく、波がどちらから来て、港のどこに伝わるのかも考えながら、全体の形を決めていきます。",
+          "en": "Waves can bounce off a wall or bend around the end of a breakwater into the harbor. The overall layout is designed not just around wall length, but also around the direction of incoming waves and where they will travel."
+        },
+        {
+          "text": "防波堤があっても、港の中の波が完全になくなるわけではありません。船が出入りする場所を確保しながら、船を泊めたり荷物を扱ったりする場所へ届く波を小さくすることが、防波堤に求められる仕事です。",
+          "en": "Even with a breakwater, waves do not disappear entirely from a harbor. Its job is to reduce the waves reaching mooring and cargo-handling areas while keeping the entrance open to vessels."
+        },
+        {
+          "text": "船の行き来する道の先に、長い壁と穏やかな水面が見える港では、その静かな水面もまた、防波堤の置き方や形によって作られている、港の設備の働きの一つなのですね。",
+          "en": "In a harbor where a long wall shelters calm water beside the boat traffic, that calm surface is itself one of the things the harbor’s carefully placed and shaped structures help create."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sea.08",
+      "genre": "sea",
+      "title": "海の底にある平らな山",
+      "names": [],
+      "facts": [
+        "海底から盛り上がる山状の地形を海山という",
+        "多くの海山は火山活動によってできた",
+        "海面上に達して火山島になる場合がある",
+        "海面付近で波に削られた火山島が沈降し、平頂海山になる場合がある",
+        "海山には急な斜面や平らな頂部など異なる形がある"
+      ],
+      "parts": [
+        {
+          "text": "船で沖に出たとき、水平線まで広がる海の下には、いったいどんな地形があるのでしょう。陸の上と同じように、海底にも山があり、中には頂上を水平に近い形に削られたような、不思議な姿の山もあるんです。",
+          "en": "What kind of landscape lies beneath the sea stretching to the horizon? Just like on land, there are mountains on the seabed. Some even have summits that look as though they have been cut almost flat."
+        },
+        {
+          "text": "海底から大きく盛り上がった山のような地形は、海山と呼ばれます。海山の多くは、海底での火山活動によってできたものです。海の上には何も出ていなくても、水の底から見れば、斜面の続く大きな山があるわけです。",
+          "en": "A large mountain-like rise from the seabed is called a seamount. Many were formed by volcanic activity beneath the ocean. Even if nothing sticks out of the water, a great mountain with sloping sides may rise from the ocean floor."
+        },
+        {
+          "text": "海底の火山から出た溶岩が冷えて固まり、その上にまた溶岩が重なると、海底の盛り上がりが大きくなっていきます。こうした活動が繰り返されて、周りの海底よりも高い山が作られていくことがあります。",
+          "en": "When lava from an underwater volcano cools and hardens, further lava can pile up on top of it. Repeated activity can gradually build a mountain that rises well above the surrounding seabed."
+        },
+        {
+          "text": "その山が十分に高くなって、海面を越えることもあります。すると、水の上に出ている部分が島になります。山全体が水の下にある海山と、海面の上まで達した火山島は、同じような火山活動から生まれる場合があるのです。",
+          "en": "Sometimes the mountain grows tall enough to rise above sea level. The part above the water becomes an island. A fully submerged seamount and a volcanic island can therefore originate from similar volcanic processes."
+        },
+        {
+          "text": "海面付近に出てきた岩は、波によって少しずつ削られます。海底の火山が島になった後も、波はその周りの岩に働き続けます。長い時間がたつと、海面近くにあった部分が削られて、平らに近い地形ができることがあります。",
+          "en": "Rocks near the sea surface gradually wear away under the action of waves. Even after an underwater volcano becomes an island, waves continue to erode its rocks. Over a long period, erosion near sea level can create a nearly flat surface."
+        },
+        {
+          "text": "その後、山のある海底が沈降して、山の頂上が海面より低くなることがあります。以前は波に削られる位置にあった平らな部分も、水の下へ移っていきます。こうした経過で生まれるのが、平らな頂を持つ海山の一つです。",
+          "en": "Later, the seabed supporting the mountain can subside until the summit lies below sea level. The flat surface once exposed to the waves moves underwater too. This is one way a flat-topped seamount can form."
+        },
+        {
+          "text": "このような形の海山は、平頂海山と呼ばれます。頂上が平らであっても、そこから下の海底までは大きな高さがあることがあります。海の底から立ち上がる斜面と、上に広がる平らな部分を持つ地形です。",
+          "en": "A seamount of this shape is called a guyot, or flat-topped seamount. A flat summit can still stand far above the seabed beneath it. The landform has slopes rising from the ocean floor and a broad, relatively level top."
+        },
+        {
+          "text": "もちろん、海山の形は一つではありません。頂上がとがった山も、平たい頂を持つ山もあります。海底で岩が積み重なってできた地形に、波による侵食や海底の沈降が加わることで、違った形が残る場合があるんですね。",
+          "en": "Of course, seamounts do not all have the same shape. Some have pointed peaks, while others have flat summits. Volcanic buildup, wave erosion and subsidence can leave behind different landforms."
+        },
+        {
+          "text": "水の上からは同じような海に見える場所でも、その下には、かつて海面の近くで波に洗われていた岩の平たい頂や、まだ海面まで届いたことのない山の斜面が、広がっていることがあります。",
+          "en": "Places that look much the same from the surface can conceal flat summits once washed by waves near sea level, or mountain slopes that have never reached the surface at all."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sea.09",
+      "genre": "sea",
+      "title": "川の下を海水がさかのぼる",
+      "names": [],
+      "facts": [
+        "川の淡水と海水が出会う河口には汽水域ができることがある",
+        "同じ温度では塩分の多い水のほうが密度が高い",
+        "塩水くさびができる河口では、表層の淡水が海へ流れ、下層の海水が川の奥へ入り込む",
+        "淡水と海水は境目で混ざり、潮汐や河川流量などで塩分分布が変わる",
+        "潮の流れなどによる混合が強い河口では上下の塩分差が小さいこともある"
+      ],
+      "parts": [
+        {
+          "text": "川の水は海へ向かって流れていきますが、海と川が出会う河口では、水面近くの流れを見ているだけでは分からない、海の水が川の底に沿って奥へ入り込むような水の動きが見られることがあります。",
+          "en": "Rivers flow toward the sea, but where a river meets the ocean, there can be movement hidden beneath the surface: seawater may travel inland along the riverbed."
+        },
+        {
+          "text": "川から来る水は淡水、海から来る水は塩水です。その二つが出会い、混ざり合う場所を汽水域と呼びます。海と川の境目は、地図の上では線で表せても、水の塩分については、きっぱりと分かれているとは限りません。",
+          "en": "Water arriving from the river is fresh, while water arriving from the ocean is salty. Where the two meet and mix, they form an area of brackish water. A map can mark a line between river and sea, but their salt levels need not change at a sharp boundary."
+        },
+        {
+          "text": "ここで大切なのは、水の密度です。同じ温度で比べると、塩分の多い水は、塩分の少ない水よりも、同じ量で重くなります。海水と川の水が出会っても、すぐに均一に混ざるとは限らない理由の一つが、この重さの違いです。",
+          "en": "Density is important here. At the same temperature, a given volume of saltier water weighs more than the same volume of less salty water. That difference is one reason river water and seawater do not necessarily mix evenly as soon as they meet."
+        },
+        {
+          "text": "川の流れが強く、潮の流れによる混ざり方が弱い河口では、上のほうを淡水が海へ流れ、その下に海水が入り込むことがあります。水面の近くと川底の近くとでは、流れの向きが反対になる場合もあるんです。",
+          "en": "In an estuary with strong river flow and little mixing from tidal currents, fresh water can flow out to sea above a layer of incoming seawater. The water near the surface and the water near the bed may even move in opposite directions."
+        },
+        {
+          "text": "この下の海水の層は、海に近い場所では厚く、川の奥へ向かうほど薄くなるような形を取ることがあります。横から見たときに、先の細いくさびのような形になるので、塩水くさびと呼ばれている現象です。",
+          "en": "This lower layer of seawater can be thick near the ocean and taper as it extends farther upstream. Seen from the side, it resembles a wedge with a narrow tip, which is why the phenomenon is called a salt wedge."
+        },
+        {
+          "text": "もちろん、水の間に板のような仕切りがあるわけではありません。上の淡水と下の塩水は、接しているところで少しずつ混ざります。塩分が変わっていく境目はありながらも、その両側の水はつながっています。",
+          "en": "There is no solid barrier between the layers, of course. The fresh water above and the salty water below gradually mix where they meet. There is a transition in salinity, but the water on either side remains connected."
+        },
+        {
+          "text": "雨で川の水量が変わったり、潮の満ち引きで海から入ってくる水の動きが変わったりすると、塩水の入り込む範囲も変わります。同じ河口でも、いつも同じ位置まで海水が入っているというわけではありません。",
+          "en": "Rain can change how much water flows down the river, and the tides can alter the movement of seawater coming in. These changes affect how far the salty water extends. Even in the same estuary, seawater does not always reach the same point."
+        },
+        {
+          "text": "また、どの河口でも、はっきりと上下に水が分かれるわけではありません。潮の流れなどで水がよくかき混ぜられる場所では、水面近くと底の近くの塩分が、ほとんど同じになることも知られています。",
+          "en": "Not every estuary has clearly separated layers. In places where tidal currents and other forces mix the water thoroughly, the salt content near the surface can be almost the same as it is near the bottom."
+        },
+        {
+          "text": "橋の上から見下ろす川が、海へと続く一本の流れに見えていても、その水面の下には、川から来る淡水と、海から入り込む塩水とが、少しずつ混ざりながら通り合う場所があるのですね。",
+          "en": "A river seen from a bridge may look like a single stream heading toward the sea, yet beneath its surface, fresh water from inland and salt water from the ocean may be passing one another and slowly mixing."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sea.10",
+      "genre": "sea",
+      "title": "砂浜の砂はどこから来た",
+      "names": [],
+      "facts": [
+        "砂は粒の大きさによる呼び方で、材料は一種類ではない",
+        "岩石が風化や侵食で細かくなり、川や波などで運ばれて砂浜の砂になることがある",
+        "砂浜には石英や長石を含む砂や、火山岩由来の黒っぽい砂がある",
+        "サンゴの骨格や貝殻など生き物に由来する炭酸カルシウムの砂もある",
+        "砂浜の色は含まれる粒の材料やその割合によって異なる"
+      ],
+      "parts": [
+        {
+          "text": "砂浜の砂を手のひらに少しのせてみると、遠くから見ていたときには一色に見えた砂の中にも、透明に近い粒や黒っぽい粒などが混じっていることがありますが、あの粒はどこから来たのでしょうか。",
+          "en": "A handful of beach sand may contain almost transparent grains and dark ones, even when the beach looked like a single color from a distance. Where did all those little grains come from?"
+        },
+        {
+          "text": "砂というのは、ある決まった物質の名前ではありません。粒の大きさによって、砂と呼ばれているものです。細かく砕かれた岩石の粒も、生き物の硬い部分が細かくなった粒も、大きさが砂の範囲に入れば砂になります。",
+          "en": "Sand is not the name of one particular substance. It is a category based on grain size. Small fragments of rock and fragments of hard parts made by living things both count as sand if they fall within the right size range."
+        },
+        {
+          "text": "岩石からできる砂の出発点は、海岸だけではありません。陸の岩石が風化してもろくなったり、侵食されて細かくなったりすると、その一部が川に運ばれます。流れの先にある海岸まで届く粒もあるのです。",
+          "en": "Rock-derived sand does not have to begin its journey at the coast. As rocks inland become weakened by weathering or broken down by erosion, some fragments are carried into rivers. Some of those grains eventually reach the coast."
+        },
+        {
+          "text": "川を流れる間や、海岸に着いて波に動かされる間にも、岩のかけらはさらに細かくなることがあります。こうして、もともとは岩石の一部だったものが、海辺で手のひらにのせられるような小さな粒になります。",
+          "en": "Fragments can become smaller as they travel down rivers or are moved around by waves along the shore. In this way, a piece of a larger rock can end up as a tiny grain that fits in the palm of your hand."
+        },
+        {
+          "text": "岩石に由来する砂には、石英や長石という鉱物が含まれていることがあります。石英の中には透明に近い粒もあり、長石にも白っぽい粒などがあります。同じ砂浜の中に、こうした違う材料の粒が混じっていることがあるんです。",
+          "en": "Sand derived from rocks can contain minerals such as quartz and feldspar. Some quartz grains are almost transparent, and some feldspar grains are whitish. Grains of different materials can be mixed together on the same beach."
+        },
+        {
+          "text": "火山の周りの海岸には、黒っぽい砂浜が見られることもあります。火山から出た溶岩が固まってできた、玄武岩などの黒っぽい岩石が細かくなると、暗い色の砂の材料になります。砂の色には、元の岩の違いが表れるわけですね。",
+          "en": "Dark beaches can be found along some volcanic coasts. Dark rocks such as basalt, formed from cooled lava, can break down into dark grains of sand. The color of the sand can reflect the differences between the rocks it came from."
+        },
+        {
+          "text": "一方、明るい色の砂の中には、岩石とはまた違う出発点を持つものがあります。サンゴの骨格や貝殻などが砕かれてできる砂です。こうした粒には、生き物が作った硬い部分に含まれる炭酸カルシウムが多く含まれています。",
+          "en": "Some light-colored sand has quite a different origin. It is made of broken pieces of coral skeletons, seashells and similar material. These grains are rich in calcium carbonate, a substance found in the hard structures those living things make."
+        },
+        {
+          "text": "砂浜の色が場所によって違うのは、そこに集まった粒の材料や、その割合が違うためです。岩石から来た砂だけの場所もあれば、生き物に由来する砂が多い場所もあり、遠くから見える浜の色にも、その違いが表れます。",
+          "en": "Beaches differ in color because their grains are made from different materials in different proportions. Some beaches consist of rock-derived sand, while others contain a great deal of biological material. That difference shows up even in the color of a beach seen from afar."
+        },
+        {
+          "text": "海岸に続く砂浜は、粒の一つ一つを見れば、陸から川を伝って運ばれてきた岩のかけらや、海辺で細かくなった生き物の硬い部分など、それぞれに違う由来を持つものが集まってできた場所でもあるんですね。",
+          "en": "A sandy beach is a gathering place for grains with many origins: fragments of rock carried from inland by rivers, hard parts of living things broken down near the sea, and other tiny pieces that have arrived there along different paths."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+// 段が開いた時の説明（2026-12-02 のユーザーの指定「カットインだけでなく、何ができるようになったか・地図での見方・町でどんな印の人が出るかを、
+// マスコットに説明させて画面に出したい」。開放の草案 7 章）。
+// 段の知らせ（カットイン）の後に、説明役が数枚に分けて話す。各枚に、町・小地図・地図で見える印の見本と、画面のどこを見るか（光らせる）を付ける。
+// メニューの「遊び方」から、開いた段の説明をもう一度見られる。
+
+import { guideFaceImg, type GuideFace } from "./guide-mascot.ts";
+import { L, yen } from "../shared/i18n.ts";
+
+/** 印の見本（小地図・地図・町で描いている物と同じ形と色。src/ui/minimap.ts・world-map.ts・src/render/pedestrians.ts） */
+export type GuideMark = "errand" | "flag" | "vending" | "food" | "bike" | "car" | "locked" | "turf" | "courier" | "plant" | "news";
+
+export interface GuidePage {
+  face: GuideFace;
+  /** 説明役の言葉（人の言葉。1〜2 行） */
+  text: string;
+  /** 印の見本と名前 */
+  marks?: { mark: GuideMark; label: string }[];
+  /** 画面で光らせる所（メニューの釦・小地図など。無ければ光らせない） */
+  target?: () => HTMLElement | null;
+}
+
+export interface StageGuideDef {
+  stage: number;
+  title: string;
+  pages: GuidePage[];
+}
+
+/** 説明に入れる数（ゲームの定数から渡す） */
+export interface GuideNumbers {
+  areaBonus: number;
+  dailyBonus: number;
+  carrierCost: number;
+  openMoney: number;
+  openDelivered: number;
+}
+
+/** 画面の所を引く道具（game.ts から渡す） */
+export interface GuideTargets {
+  menu: (label: string) => HTMLElement | null;
+  minimap: () => HTMLElement | null;
+  phoneTip: () => HTMLElement | null;
+}
+
+/** 段ごとの説明（段の番号は src/shared/unlock.ts の STAGE。所属（4）は問いかけの札が説明を兼ね、開業（6）は経営の画面が知らせる） */
+export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
+  return [
+    {
+      stage: 1,
+      title: L("町の頼み事・店", "Requests and shops"),
+      pages: [
+        { face: "happy", text: L("配達に慣れてきたね。町の人の頼み事と、店が使えるようになったよ。", "You're getting the hang of it. Town requests and shops are open now.") },
+        {
+          face: "point",
+          text: L("頭の上に橙の菱形が浮かぶ人と、橙の旗が立つ家が頼み事。そばで止まると受けられるよ。", "People with an orange diamond overhead and houses with an orange flag have requests. Stop nearby to take one."),
+          marks: [
+            { mark: "errand", label: L("頼み事の人", "Request") },
+            { mark: "flag", label: L("旗の家", "Flagged house") },
+          ],
+        },
+        {
+          face: "explain",
+          text: L("小地図と地図では、店は丸の色で分かるよ。店の前で止まると札が出るよ。", "On the minimap and map, shops are colored dots. Stop in front of one to see its menu."),
+          marks: [
+            { mark: "vending", label: L("自販機", "Vending") },
+            { mark: "food", label: L("食べる店", "Food") },
+            { mark: "bike", label: L("自転車店", "Bike shop") },
+            { mark: "car", label: L("車の整備", "Car service") },
+          ],
+          target: t.minimap,
+        },
+        {
+          face: "point",
+          text: L(`食べると体力が戻って、自転車店で修理ができるよ。リアキャリア（${yen(n.carrierCost)}）はメニューの「装備」から。`, `Eating restores energy, and the bike shop does repairs. The rear rack (${yen(n.carrierCost)}) is under Gear in the menu.`),
+          target: () => t.menu("装備"),
+        },
+      ],
+    },
+    {
+      stage: 2,
+      title: L("配達圏を広げる", "Wider delivery area"),
+      pages: [
+        { face: "happy", text: L("届けた件数で、島の地区が順に開いていくよ。", "Island areas open one by one as you make deliveries.") },
+        {
+          face: "explain",
+          text: L("地図で暗く塗られているのが、まだ開いていない地区。開くまでは、その先へ通れないよ。", "Areas shaded dark on the map aren't open yet. You can't ride into them until they open."),
+          marks: [{ mark: "locked", label: L("開いていない地区", "Closed area") }],
+          target: () => t.menu("地図"),
+        },
+        {
+          face: "point",
+          text: L(`配達アプリを開くと、一覧のいちばん上に次の地区まであと何件かが出るよ。開いた地区の寄る所へ行くと手当 ${yen(n.areaBonus)}。`, `Open the delivery app to see, at the top of the list, how many more deliveries open the next area. Visit the new area's stop for a ${yen(n.areaBonus)} bonus.`),
+          target: t.phoneTip,
+        },
+        {
+          face: "point",
+          text: L(`今日の目当ても始まるよ。1 つ済むごとに手当 ${yen(n.dailyBonus)}。マイページで見られるよ。`, `Today's goals start too: ${yen(n.dailyBonus)} for each one done. See them in My Page.`),
+          target: () => t.menu("マイページ"),
+        },
+      ],
+    },
+    {
+      stage: 3,
+      title: L("商圏", "Market areas"),
+      pages: [
+        { face: "surprise", text: L("島の業者が、丁目ごとに届けた件数を競っているんだ。", "The island's carriers compete block by block on deliveries.") },
+        {
+          face: "explain",
+          text: L("町を走る配達員の荷物の色は、その業者の色。メニューの「順位」で業者の順位を見られるよ。", "A courier's bag shows their carrier's color. See carrier rankings under Rankings in the menu."),
+          marks: [{ mark: "courier", label: L("配達員の荷物", "Courier bag") }],
+          target: () => t.menu("順位"),
+        },
+        {
+          face: "point",
+          text: L("地図の絞り込みで「縄張り」を選ぶと、丁目が持ち主の業者の色で塗られるよ。", "Pick Territory in the map filter to color each block by the carrier that holds it."),
+          marks: [{ mark: "turf", label: L("縄張り", "Territory") }],
+          target: () => t.menu("地図"),
+        },
+        {
+          face: "explain",
+          text: L("順位や縄張りが動くと速報が出るよ。ニュースの局でも景況を読むよ。", "Rank and territory changes show up as bulletins. The news station covers them too."),
+          marks: [{ mark: "news", label: L("速報", "Bulletin") }],
+        },
+      ],
+    },
+    {
+      stage: 5,
+      title: L("運送業", "Carrier business"),
+      pages: [
+        { face: "happy", text: L("自分の業者を開けるようになったよ。", "You can now start your own carrier.") },
+        {
+          face: "point",
+          text: L(`所持金 ${yen(n.openMoney)}・届けた件数 ${n.openDelivered} 件で開業できるよ。メニューの「経営」に進み具合が出ているよ。`, `Open with ${yen(n.openMoney)} and ${n.openDelivered} deliveries. Business in the menu shows your progress.`),
+          target: () => t.menu("経営"),
+        },
+        {
+          face: "explain",
+          text: L("中古の軽自動車も「装備」で買えるよ。車なら 2 件持てて、車の注文も受けられるよ。", "A used kei car is under Gear. By car you can carry 2 orders and take car orders."),
+          target: () => t.menu("装備"),
+        },
+        {
+          face: "point",
+          text: L("段の道筋と実績はマイページに出るよ。次の段の条件もそこで見られるよ。", "Your career path and achievements are in My Page, with the next step's conditions."),
+          target: () => t.menu("マイページ"),
+        },
+      ],
+    },
+    {
+      stage: 7,
+      title: L("業態", "Business lines"),
+      pages: [
+        { face: "happy", text: L("島内の運輸と、長距離の便を始められるよ。", "Island freight and long-haul runs are open now.") },
+        {
+          face: "explain",
+          text: L("地図の紫の角の丸い四角が工場・倉庫。店の仕入れの荷を受け取る所だよ。", "Purple rounded squares on the map are factories and warehouses, where shop supplies are picked up."),
+          marks: [{ mark: "plant", label: L("工場・倉庫", "Factory / warehouse") }],
+          target: () => t.menu("地図"),
+        },
+        {
+          face: "point",
+          text: L("経営の画面の「運輸」「便」のタブから始めるよ。", "Start them from the Transport and Freight tabs on the Business screen."),
+          target: () => t.menu("経営"),
+        },
+      ],
+    },
+  ];
+}
+
+/** 印の見本の SVG（22×22） */
+function markSvg(m: GuideMark): string {
+  const s = (body: string) => `<svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${body}</svg>`;
+  switch (m) {
+    case "errand":
+      return s(`<path d="M11 2 L17 11 L11 20 L5 11 Z" fill="#ff8a1f" stroke="#3a1a00" stroke-width="1.4"/>`);
+    case "flag":
+      return s(`<path d="M6 20 V3" stroke="#4a3a2a" stroke-width="1.8"/><path d="M6.8 3.5 H17 L14.5 7.5 L17 11.5 H6.8 Z" fill="#ff8a1f"/>`);
+    case "vending":
+      return s(`<circle cx="11" cy="11" r="3.4" fill="#4cc3ff"/>`);
+    case "food":
+      return s(`<circle cx="11" cy="11" r="6" fill="#e2771e" stroke="#fff" stroke-width="2"/>`);
+    case "bike":
+      return s(`<circle cx="11" cy="11" r="6" fill="#2a9d5a" stroke="#fff" stroke-width="2"/>`);
+    case "car":
+      return s(`<circle cx="11" cy="11" r="6" fill="#5c6670" stroke="#fff" stroke-width="2"/>`);
+    case "locked":
+      return s(`<rect x="1" y="1" width="20" height="20" rx="3" fill="#8fae7a"/><path d="M1 1 H21 V21 H9 L1 13 Z" fill="#1d2420" opacity="0.72"/>`);
+    case "turf":
+      return s(`<rect x="1" y="1" width="9.5" height="9.5" fill="#d9534f"/><rect x="11.5" y="1" width="9.5" height="9.5" fill="#3f7fd6"/><rect x="1" y="11.5" width="9.5" height="9.5" fill="#3f7fd6"/><rect x="11.5" y="11.5" width="9.5" height="9.5" fill="#e0a526"/>`);
+    case "courier":
+      return s(`<circle cx="9" cy="5" r="2.6" fill="#2b3442"/><path d="M6 9 H12 V16 H6 Z" fill="#2b3442"/><rect x="11" y="6.5" width="8" height="8" rx="1.2" fill="#3f7fd6" stroke="#18304f" stroke-width="1"/><circle cx="6" cy="18.5" r="2.6" fill="none" stroke="#2b3442" stroke-width="1.4"/><circle cx="16" cy="18.5" r="2.6" fill="none" stroke="#2b3442" stroke-width="1.4"/>`);
+    case "plant":
+      return s(`<rect x="2.5" y="4" width="17" height="14" rx="4" fill="#7b5bd6" stroke="#fff" stroke-width="1.4"/><path d="M6 14 V10 L9 8 V10 L12 8 V10 L15 8 V14 Z" fill="#fff"/>`);
+    case "news":
+      return s(`<rect x="1.5" y="5" width="19" height="12" rx="3" fill="#1f2a24"/><path d="M5 11 H17" stroke="#ffd84a" stroke-width="2.4" stroke-linecap="round"/>`);
+  }
+}
+
+export class StageGuide {
+  private root: HTMLElement | null = null;
+  private ring: HTMLElement | null = null;
+  private defs: StageGuideDef[] = [];
+  private cur = 0;
+  private page = 0;
+  private onClose: (() => void) | null = null;
+
+  constructor(private readonly parent: HTMLElement) {}
+
+  get isOpen() {
+    return this.root !== null;
+  }
+
+  /** 出す。defs の start 番目の段から。複数の段を渡すと、上に段を選ぶ札を並べる（メニューの「遊び方」） */
+  show(defs: StageGuideDef[], start = 0, onClose?: () => void) {
+    this.hide();
+    if (!defs.length) return;
+    this.defs = defs;
+    this.cur = Math.max(0, Math.min(defs.length - 1, start));
+    this.page = 0;
+    this.onClose = onClose ?? null;
+    const root = document.createElement("div");
+    root.className = "stage-guide";
+    root.setAttribute("role", "dialog");
+    this.root = root;
+    const ring = document.createElement("div");
+    ring.className = "coach-ring hidden";
+    this.ring = ring;
+    this.parent.append(ring, root);
+    this.render();
+  }
+
+  hide() {
+    const was = this.root !== null;
+    this.root?.remove();
+    this.ring?.remove();
+    this.root = null;
+    this.ring = null;
+    if (was) {
+      const f = this.onClose;
+      this.onClose = null;
+      f?.();
+    }
+  }
+
+  /** 毎フレーム: 光らせる所に輪を合わせる */
+  tick() {
+    const ring = this.ring;
+    if (!ring || !this.root) return;
+    const el = this.defs[this.cur]?.pages[this.page]?.target?.() ?? null;
+    const r = el && !el.closest(".hidden") ? el.getBoundingClientRect() : null;
+    const show = !!r && r.width > 0 && r.height > 0;
+    ring.classList.toggle("hidden", !show);
+    if (!show) return;
+    const pad = 4;
+    Object.assign(ring.style, { left: `${r!.left - pad}px`, top: `${r!.top - pad}px`, width: `${r!.width + pad * 2}px`, height: `${r!.height + pad * 2}px` });
+  }
+
+  private render() {
+    const root = this.root!;
+    root.textContent = "";
+    const def = this.defs[this.cur];
+    const pg = def.pages[this.page];
+    // 段を選ぶ札（遊び方から開いた時）
+    if (this.defs.length > 1) {
+      const tabs = document.createElement("div");
+      tabs.className = "stage-guide-tabs";
+      this.defs.forEach((d, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `btn stage-guide-tab${i === this.cur ? " on" : ""}`;
+        b.textContent = d.title;
+        b.addEventListener("click", () => {
+          this.cur = i;
+          this.page = 0;
+          this.render();
+        });
+        tabs.append(b);
+      });
+      root.append(tabs);
+    } else {
+      const head = document.createElement("div");
+      head.className = "stage-guide-title";
+      head.textContent = L(`できるようになったこと: ${def.title}`, `Now open: ${def.title}`);
+      root.append(head);
+    }
+    const body = document.createElement("div");
+    body.className = "stage-guide-body";
+    const face = document.createElement("span");
+    face.className = "coach-face";
+    face.dataset.face = pg.face;
+    face.append(guideFaceImg(pg.face));
+    const col = document.createElement("div");
+    col.className = "stage-guide-col";
+    const text = document.createElement("div");
+    text.className = "coach-text";
+    text.textContent = pg.text;
+    col.append(text);
+    if (pg.marks?.length) {
+      const marks = document.createElement("div");
+      marks.className = "stage-guide-marks";
+      for (const m of pg.marks) {
+        const item = document.createElement("span");
+        item.className = "stage-guide-mark";
+        item.dataset.mark = m.mark;
+        item.innerHTML = markSvg(m.mark);
+        const label = document.createElement("span");
+        label.textContent = m.label;
+        item.append(label);
+        marks.append(item);
+      }
+      col.append(marks);
+    }
+    body.append(face, col);
+    root.append(body);
+    const foot = document.createElement("div");
+    foot.className = "stage-guide-foot";
+    const count = document.createElement("span");
+    count.className = "stage-guide-count";
+    count.textContent = `${this.page + 1} / ${def.pages.length}`;
+    foot.append(count);
+    if (this.page > 0) {
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "btn stage-guide-back";
+      back.textContent = L("戻る", "Back");
+      back.addEventListener("click", () => {
+        this.page--;
+        this.render();
+      });
+      foot.append(back);
+    }
+    const last = this.page >= def.pages.length - 1;
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "btn coach-ok stage-guide-next";
+    next.textContent = last ? L("分かった", "Got it") : L("次へ", "Next");
+    next.addEventListener("click", () => {
+      if (last) this.hide();
+      else {
+        this.page++;
+        this.render();
+      }
+    });
+    foot.append(next);
+    root.append(foot);
+    this.tick();
+  }
+}

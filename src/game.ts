@@ -38,6 +38,7 @@ import type { Cafe } from "./render/town-layout.ts";
 import { Minimap } from "./ui/minimap.ts";
 import { Coach, type CoachStep } from "./ui/coach.ts";
 import { JoinCard } from "./ui/join-card.ts";
+import { StageGuide, type StageGuideDef, stageGuides } from "./ui/stage-guide.ts";
 import { ALL_FEATURES, featuresAt, type Features, nextStage, STAGE, STAGE_NOTICE, stageFromLegacy } from "./shared/unlock.ts";
 import type { MapLayerKey } from "./ui/world-map.ts";
 import { TalkToast } from "./ui/talk-view.ts";
@@ -100,6 +101,8 @@ import { applyMod, type CarMods, type ModId, modBlock, modCost, NO_MODS, PAINT, 
 import { CAR_PART_LABELS, CAR_PARTS, type CarCare, carEffects, type CarService, carServiceBlock, carServicePrice, CAR_SERVICES, driveWear, freshCar, RESCUE, rescueCar, serviceCar, SNOW_CAR, snowCarEffects, TANK, worstCarPart } from "./shared/car-care.ts";
 import { PACE_LABELS } from "./shared/stamina.ts";
 
+/** 段の知らせ（カットイン）から説明を出すまで (ms)【初期値】 */
+const STAGE_GUIDE_DELAY_MS = 2800;
 /** 起点から始めた時に、押して出る自転車店を探す範囲 (m)【初期値】 */
 const START_SHOP_REACH = 400;
 /** 自分の車（D7a。配達の草案 33 章）: ペースの段ごとの速さ (km/h)、加速・ブレーキ (m/s²)、大きさ (m)、受け渡しで歩く時間 (s)【初期値】 */
@@ -514,8 +517,11 @@ export class Game {
   /** 開発の確かめで全部を出す（?unlock=all） */
   private readonly unlockAll = typeof location !== "undefined" && new URLSearchParams(location.search).get("unlock") === "all";
   /** 段で出し分けるメニューのボタン */
-  private stageBtns: { gear?: HTMLButtonElement; ranking?: HTMLButtonElement; company?: HTMLButtonElement } = {};
+  private stageBtns: { gear?: HTMLButtonElement; ranking?: HTMLButtonElement; company?: HTMLButtonElement; guide?: HTMLButtonElement } = {};
   private joinCard: JoinCard | null = null;
+  /** 段が開いた時の説明（開放の草案 7 章）。pending は知らせた段と、出してよくなる時 */
+  private stageGuide: StageGuide | null = null;
+  private stageGuidePending: { stage: number; at: number; until: number } | null = null;
   /** 受け取り・受け渡し・店の人の言葉（配達の草案 38.2） */
   private talkToast: TalkToast | null = null;
   /** はじめの案内（配達の草案 38.3）。配達の時だけ */
@@ -1862,6 +1868,7 @@ export class Game {
       this.hud.toggleMenu(false);
       this.openRanking();
     });
+    this.stageBtns.guide = this.hud.addButton("遊び方", () => this.openStageGuides());
     this.stageBtns.company = this.hud.addButton("経営", () => {
       this.hud.toggleMenu(false);
       this.openCompany();
@@ -2189,6 +2196,7 @@ export class Game {
     if (area && ride) this.phone.setInfo(this.phoneInfo(time));
     this.checkUnlock();
     this.checkCareer();
+    this.updateStageGuide();
     this.updateGuide();
     {
       const m = Math.floor((((this.view.env.hour % 24) + 24) % 24) * 60);
@@ -3526,7 +3534,7 @@ export class Game {
     if (!coach || !ride || this.watching || !this.deliveryArea) return;
     coach.tick();
     const now = performance.now();
-    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.shopOut || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.joinCard?.isOpen) return;
+    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.shopOut || this.stageGuide?.isOpen || this.stageGuidePending || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.joinCard?.isOpen) return;
     this.guideCheckAt = now;
     const root = this.hud.root;
     const own = this.market?.own() ?? null;
@@ -3667,6 +3675,8 @@ export class Game {
         if (!n) continue;
         this.sound.play("stage");
         this.hud.cutIn(L(n.title, n.titleEn), L(n.text, n.textEn));
+        // カットインが引いてから、説明役が何ができるようになったかを話す（説明の無い段は出さない）
+        if (this.guideDefs().some((d) => d.stage === s)) this.stageGuidePending = { stage: s, at: now + STAGE_GUIDE_DELAY_MS, until: now + STAGE_GUIDE_DELAY_MS + 20000 };
         // 地区が開く知らせは、段の知らせの後（次の見張り）に出す
         this.unlockCheckAt = now + 1000;
         break;
@@ -3680,11 +3690,58 @@ export class Game {
     this.offerJoin();
   }
 
+  /** 段の説明の中身（開放の草案 7 章） */
+  private guideDefs(): StageGuideDef[] {
+    return stageGuides(
+      { areaBonus: AREA_BONUS, dailyBonus: DAILY_BONUS, carrierCost: CARRIER_COST, openMoney: OPEN_MONEY, openDelivered: OPEN_DELIVERED },
+      { menu: (label) => this.menuTarget(label), minimap: () => this.minimap.root, phoneTip: () => {
+          // 配達アプリを畳んでいる時は、帯が一覧ごと隠れているので見出しを光らせる
+          const tip = this.hud.root.querySelector<HTMLElement>(".phone-tip:not(.hidden)");
+          return tip && !tip.closest(".hidden") && tip.getBoundingClientRect().height > 0 ? tip : this.hud.root.querySelector<HTMLElement>(".phone-head");
+        },
+      },
+    );
+  }
+
+  /**
+   * 段が開いた時の説明を出す: カットインが引いてから、ほかの札・画面が閉じている時に。出している間は自転車を止める（manual.brake）。
+   * 案内の吹き出しが出ていれば閉じるのを待ち、待ちきれなければ（20 秒）出さずに済ませる（メニューの「遊び方」で見られる）
+   */
+  private updateStageGuide() {
+    const g = (this.stageGuide ??= new StageGuide(this.hud.root));
+    g.tick();
+    this.stageBtns.guide?.classList.toggle("hidden", !(this.mode === "delivery" && (this.unlockAll || this.unlockStage >= STAGE.trouble)));
+    const p = this.stageGuidePending;
+    if (!p || g.isOpen) return;
+    const now = performance.now();
+    if (now < p.at) return;
+    if (now > p.until) {
+      this.stageGuidePending = null;
+      return;
+    }
+    if (this.paused || this.watching || this.stop || this.coach?.showing || this.restAction || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.rankingPanel.isOpen || this.mapOverlay.isOpen || this.joinCard?.isOpen || this.myPage.isOpen) return;
+    const def = this.guideDefs().find((d) => d.stage === p.stage);
+    this.stageGuidePending = null;
+    if (!def) return;
+    this.hud.toggleMenu(false);
+    // 店の札は閉じる（説明の後、止まっていればまた出る）
+    if (this.restCard.isOpen) this.restCard.hide();
+    g.show([def]);
+  }
+
+  /** メニューの「遊び方」: 開いた段の説明を選んで見る */
+  private openStageGuides() {
+    this.hud.toggleMenu(false);
+    const defs = this.guideDefs().filter((d) => this.unlockAll || d.stage <= this.unlockStage);
+    if (!defs.length) return;
+    (this.stageGuide ??= new StageGuide(this.hud.root)).show(defs, defs.length - 1);
+  }
+
   /** 所属の問いかけ: 所属の段で、まだ答えていなければ、止まっている時に出す */
   private offerJoin() {
     const m = this.market;
     if (!m || this.joinAnswered || this.unlockStage !== STAGE.join || this.unlockAll) return;
-    if (this.joinCard?.isOpen || this.coach?.showing || this.watching || this.paused) return;
+    if (this.joinCard?.isOpen || this.coach?.showing || this.stageGuide?.isOpen || this.stageGuidePending || this.watching || this.paused) return;
     if (this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.rankingPanel.isOpen || this.mapOverlay.isOpen) return;
     if ((this.ride?.speed ?? 0) > 0.5) return;
     const choices = m.state.companies
@@ -4014,7 +4071,7 @@ export class Game {
     }
     // 止まりきれずに通り過ぎ、経路の行き先も外れていたら、もう一度そこへ経路を引く（すぐそばの所を押した時に、行き先なしで走り続けていた。配達の草案 36.12）
     if (p && rg && !ride.goal && Math.hypot(rg.roadX - p.x, rg.roadZ - p.z) > REST_STOP_RANGE[rg.kind] + 20) ride.setGoal(rg.roadX, rg.roadZ);
-    if (!p || card.isOpen || ride.speed > 0.5 || this.watching || this.stop || this.joinCard?.isOpen) return;
+    if (!p || card.isOpen || ride.speed > 0.5 || this.watching || this.stop || this.joinCard?.isOpen || this.stageGuide?.isOpen) return;
     const at = restStopAt(this.restStops, p.x, p.z);
     if (!at || at.id === this.restDismissed) return;
     this.showRest(at, "");
@@ -4888,7 +4945,7 @@ export class Game {
     if (lane && ride && !this.paused && performance.now() - this.input.laneSince > LANE_HOLD_MS) ride.shiftLane(lane * LANE_SPEED * dt);
     // 自転車店から出る間は止めておく（配達の草案 40 章）
     if (this.shopOut) this.manual.pedal = false;
-    this.manual.brake = this.shopOut || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.zoneHold || this.carAheadBrake() ? 1 : 0;
+    this.manual.brake = this.shopOut || this.stageGuide?.isOpen || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.zoneHold || this.carAheadBrake() ? 1 : 0;
     this.trainer.power.brake = this.manual.brake;
     this.updateTrainer();
     // 冒険の距離はトレーナー以外で走る時だけ使う（冒険の草案 0 章の 7）

@@ -9,6 +9,9 @@ import {
   INTRO_LEAD_S,
   NEWS_CORNERS,
   NEWS_TAIL_S,
+  NEWS_SPACE_S,
+  BRIDGE_SPACE_S,
+  TOPIC_PAUSE_S,
   PART_SPACE_S,
   VOICE_FROM_S,
   latestEcon,
@@ -95,6 +98,11 @@ describe("ラジオの台詞の並べ方（声の草案 3 章・13.1・14 章）
           expect(t.fit?.season?.includes("snow") ?? false).toBe(false);
           expect(t.fit?.time?.includes("night") ?? false).toBe(false);
         }
+        // 話の後は、話の種類に合う締めの一言（少し長めの間をあけて）を置いてから曲の紹介へ
+        const close = r.cues.findIndex((c) => c.key.includes(".close."));
+        expect(close).toBe(r.cues.indexOf(talk.at(-1)!) + 1);
+        expect(r.cues[close].key.startsWith(`shiokaze/shiokaze.close.${(t as { when?: string }).when}.`)).toBe(true);
+        expect(r.cues[close].at - (talk.at(-1)!.at + talk.at(-1)!.dur)).toBeCloseTo(TOPIC_PAUSE_S, 5);
         const last = r.cues.at(-1)!;
         expect(last.key).toContain(".song_intro.");
         expect(last.at + last.dur).toBeLessThanOrEqual(TALK_GAP - INTRO_LEAD_S + 1e-6);
@@ -180,6 +188,39 @@ describe("ラジオの台詞の並べ方（声の草案 3 章・13.1・14 章）
     }
     // 直近 20 本の中で同じ記事を読まない
     for (let k = 0; k < read.length; k++) expect(read.slice(Math.max(0, k - 20), k)).not.toContain(read[k]);
+  });
+
+  it("ニュースの局（本物の台本と声）: 記事が替わる時は、少し長めの間とその記事のつなぎ（「続きまして、〜についてです」）を挟む", () => {
+    let memo = newMemo();
+    let bridged = 0;
+    for (let n = 0; n < 16; n++) {
+      const i = n % 8;
+      const r = planBreak({ script, station: "news", index: i, cycle: 7 + Math.floor(n / 8), gap: STATIONS.news.gap, info: { ...info, nextKind: "rain", econ: [{ kind: "took", text: "A社が駅前を取った" }] }, memo, dur });
+      memo = r.memo;
+      const keys = r.cues.map((c) => c.key);
+      keys.forEach((k, j) => {
+        if (!/news\.news\./.test(k)) return;
+        const prev = keys[j - 1] ?? "";
+        // コーナーの見出しのすぐ後の記事は、つなぎ無し。ほかはその記事のつなぎが前にある
+        if (/\.corner\.|\.ident\./.test(prev)) return;
+        const id = k.split("/")[1];
+        const b = script.lines.find((l) => l.kind === "bridge" && (l as ScriptLine).for === id)!;
+        expect(prev).toBe(`news/${b.id}`);
+        const pb = r.cues[j - 1];
+        expect(r.cues[j].at - (pb.at + pb.dur)).toBeCloseTo(BRIDGE_SPACE_S, 5);
+        const before = r.cues[j - 2];
+        expect(pb.at - (before.at + before.dur)).toBeGreaterThanOrEqual(TOPIC_PAUSE_S - 1e-6);
+        expect(pb.at - (before.at + before.dur)).toBeCloseTo(before.key ? NEWS_SPACE_S + TOPIC_PAUSE_S : NEWS_SPACE_S * 0.5 + TOPIC_PAUSE_S, 5);
+        bridged++;
+      });
+      // 天気の局: 今の天気の後、この先の天気・道の前に相方のつなぎ
+      if (NEWS_CORNERS[(i + 1) % 8] === "weather") {
+        const w = keys.findIndex((k) => /weather_change\.rain/.test(k));
+        if (w > 0 && /weather_now/.test(keys[w - 2] ?? "")) expect(keys[w - 1]).toMatch(/news\.bridge\.weather_change\./);
+        expect(r.cues.filter((c) => /bridge\.(weather_change|ride)/.test(c.key)).every((c) => c.speaker === "partner")).toBe(true);
+      }
+    }
+    expect(bridged).toBeGreaterThan(20);
   });
 
   it("チルの局: 3 回に 1 回だけ名乗る", () => {

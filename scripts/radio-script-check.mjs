@@ -27,6 +27,8 @@ const WHEN = {
     // トークの前置き（when はトークの when と同じ）
     lead: ["mail", "town", "song", "delivery"],
     talk: ["mail", "town", "song", "delivery"],
+    // トークの後の締めの一言（when はトークの when と同じ。2026-12-02）
+    close: ["mail", "town", "song", "delivery"],
   },
   news: {
     ident: [undefined],
@@ -37,16 +39,18 @@ const WHEN = {
     weather_now: SKY,
     weather_change: SKY,
     ride: ["bike", "car", "any"],
+    // 話題の替わり目のつなぎ（2026-12-02）: 記事ごと（for が記事の id）と、天気と道のコーナーの中（相方）
+    bridge: ["town", "econ", "weather_change", "ride"],
   },
   chill: { ident: [undefined] },
 };
 const OLD = ["machikado", "yofuke"];
 /** when ごとの数。関数なら (station, kind, when) → 数。talk は when ごと */
-const NEWS_COUNT = { ident: 3, corner: 3, outro: 2, news: { town: 40, econ: 16 }, game_econ: 2, weather_now: 2, weather_change: 2, ride: 2 };
+const NEWS_COUNT = { ident: 3, corner: 3, outro: 2, news: { town: 40, econ: 16 }, bridge: { town: 40, econ: 16, weather_change: 2, ride: 2 }, game_econ: 2, weather_now: 2, weather_change: 2, ride: 2 };
 const COUNTS = {
   round3: { shiokaze: { talk: { mail: 12 } }, news: NEWS_COUNT, chill: { ident: 8 } },
   full: {
-    shiokaze: { ident: 3, time: 2, weather_now: 2, weather_change: 1, goals: 1, ride: 1, song_intro: 1, lead: { mail: 3, town: 2, song: 2, delivery: 2 }, talk: { mail: 15, town: 3, song: 2, delivery: 2 } },
+    shiokaze: { ident: 3, time: 2, weather_now: 2, weather_change: 1, goals: 1, ride: 1, song_intro: 1, lead: { mail: 3, town: 2, song: 2, delivery: 2 }, talk: { mail: 15, town: 3, song: 2, delivery: 2 }, close: { mail: 2, town: 2, song: 2, delivery: 2 } },
     news: NEWS_COUNT,
     chill: { ident: 8 },
   },
@@ -189,9 +193,12 @@ for (const l of lines) {
   }
   // 話す人: ニュースの天気と道は相方、ほかは話し手（speaker は無くてよい）
   const who = l.speaker ?? "host";
+  const partnerLine = l.station === "news" && (NEWS_PARTNER.includes(l.kind) || (l.kind === "bridge" && NEWS_PARTNER.includes(l.when)));
+  // 記事のつなぎは、つなぐ記事（for）がある
+  if (l.kind === "bridge" && (l.when === "town" || l.when === "econ") && !lines.some((x) => x.id === l.for && x.kind === "news")) E(id, `つなぐ記事が無い: ${l.for}`);
   if (l.speaker !== undefined && l.speaker !== "host" && l.speaker !== "partner") E(id, `speaker が違う: ${l.speaker}`);
-  else if (l.station === "news" && NEWS_PARTNER.includes(l.kind) && who !== "partner") E(id, "天気と道は相方（speaker: partner）が読む");
-  else if (!(l.station === "news" && NEWS_PARTNER.includes(l.kind)) && who !== "host") E(id, "この行は話し手（host）が読む");
+  else if (partnerLine && who !== "partner") E(id, "天気と道は相方（speaker: partner）が読む");
+  else if (!partnerLine && who !== "host") E(id, "この行は話し手（host）が読む");
   // 景況の前置きにゲームの業者の名前を入れない（業者は遊ぶと変わる）
   if (l.kind === "game_econ" && /[ァ-ヶー]{3,}|[一-龠]{2,}(?:社|便|運輸|急便)/.test(l.text) && !/ニュース/.test(l.text)) W(id, `業者の名前らしき語？: ${l.text}`);
 

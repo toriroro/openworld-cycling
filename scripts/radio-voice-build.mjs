@@ -152,7 +152,7 @@ for (const [k, v] of Object.entries(voices)) {
 const slim = lines.map((l) =>
   l.kind === "talk"
     ? { id: l.id, station: l.station, kind: l.kind, when: l.when, ...(l.fit ? { fit: l.fit } : {}), parts: l.parts.map((p) => ({ speaker: p.speaker, text: p.text, en: p.en })) }
-    : { id: l.id, station: l.station, kind: l.kind, ...(l.when !== undefined ? { when: l.when } : {}), ...(l.speaker ? { speaker: l.speaker } : {}), ...(l.fit ? { fit: l.fit } : {}), text: l.text, en: l.en },
+    : { id: l.id, station: l.station, kind: l.kind, ...(l.when !== undefined ? { when: l.when } : {}), ...(l.for ? { for: l.for } : {}), ...(l.speaker ? { speaker: l.speaker } : {}), ...(l.fit ? { fit: l.fit } : {}), text: l.text, en: l.en },
 );
 writeFileSync(`${OUT}/script.json`, JSON.stringify({ version: manifest.version, names, lines: slim }) + "\n");
 console.log(`作った ${made} 本・そのまま ${kept} 本（${Math.round((Date.now() - t0) / 1000)} 秒）。目録の版 ${manifest.version}`);

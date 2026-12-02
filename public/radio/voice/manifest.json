@@ -1,9 +1,11 @@
 {
- "version": 10,
+ "version": 11,
  "credits": [
   "AivisSpeech: まお",
   "AivisSpeech: 阿井田 茂",
   "AivisSpeech: にせ",
+  "AivisSpeech: 澤原 玄二郎",
+  "VOICEVOX:冥鳴ひまり",
   "AivisSpeech: コハク"
  ],
  "items": {
@@ -46,6 +48,306 @@
    "dur": 2.86,
    "sig": "71dcac2bc7a8",
    "wavSig": "539523a6f5be"
+  },
+  "news.bridge.econ.1": {
+   "dur": 2.55,
+   "sig": "8426c9b382b0",
+   "wavSig": "cc06dc24dcff"
+  },
+  "news.bridge.econ.10": {
+   "dur": 3.25,
+   "sig": "bb720b1a6410",
+   "wavSig": "951b802aaa09"
+  },
+  "news.bridge.econ.11": {
+   "dur": 3.07,
+   "sig": "ac073c0c975b",
+   "wavSig": "ffc62f41b1af"
+  },
+  "news.bridge.econ.12": {
+   "dur": 3.19,
+   "sig": "d6edfd861f3a",
+   "wavSig": "87758c62b961"
+  },
+  "news.bridge.econ.13": {
+   "dur": 3.2,
+   "sig": "61ded77bec8c",
+   "wavSig": "ac8d03487109"
+  },
+  "news.bridge.econ.14": {
+   "dur": 3.46,
+   "sig": "da1454c5b508",
+   "wavSig": "c6ae8a6d691d"
+  },
+  "news.bridge.econ.15": {
+   "dur": 2.49,
+   "sig": "ed2845e5ddbf",
+   "wavSig": "ce899919d05c"
+  },
+  "news.bridge.econ.16": {
+   "dur": 3.11,
+   "sig": "12ece62379a5",
+   "wavSig": "cb4362462861"
+  },
+  "news.bridge.econ.2": {
+   "dur": 2.66,
+   "sig": "7dcc32312abf",
+   "wavSig": "3226b472abc0"
+  },
+  "news.bridge.econ.3": {
+   "dur": 3.28,
+   "sig": "ea7171b39ec1",
+   "wavSig": "5e96393b3a88"
+  },
+  "news.bridge.econ.4": {
+   "dur": 3.29,
+   "sig": "81ebc5f8142a",
+   "wavSig": "642d0b59fee5"
+  },
+  "news.bridge.econ.5": {
+   "dur": 2.9,
+   "sig": "a2d99a1a25ff",
+   "wavSig": "0f3e22950a39"
+  },
+  "news.bridge.econ.6": {
+   "dur": 3.35,
+   "sig": "0232b3403f29",
+   "wavSig": "e98bb2229002"
+  },
+  "news.bridge.econ.7": {
+   "dur": 2.74,
+   "sig": "63ea2b1d6728",
+   "wavSig": "3d96847d3e82"
+  },
+  "news.bridge.econ.8": {
+   "dur": 3.1,
+   "sig": "b1086093f81e",
+   "wavSig": "e34fed6c9c40"
+  },
+  "news.bridge.econ.9": {
+   "dur": 2.63,
+   "sig": "ddb9f235991d",
+   "wavSig": "435e66ed82e2"
+  },
+  "news.bridge.ride.1": {
+   "dur": 2.18,
+   "sig": "49f2826cff2d",
+   "wavSig": "351359320c50"
+  },
+  "news.bridge.ride.2": {
+   "dur": 2.43,
+   "sig": "34fdb8332d35",
+   "wavSig": "446bb3c42961"
+  },
+  "news.bridge.town.1": {
+   "dur": 3.27,
+   "sig": "6de5681a6b67",
+   "wavSig": "5f84a9e5c66a"
+  },
+  "news.bridge.town.10": {
+   "dur": 3.08,
+   "sig": "0ada9acd490b",
+   "wavSig": "9b27eb259c40"
+  },
+  "news.bridge.town.11": {
+   "dur": 3.22,
+   "sig": "9a23210a1eef",
+   "wavSig": "8979476e6066"
+  },
+  "news.bridge.town.12": {
+   "dur": 3.29,
+   "sig": "71861cd3f343",
+   "wavSig": "b0777f956a6a"
+  },
+  "news.bridge.town.13": {
+   "dur": 3.12,
+   "sig": "d89d77efcd10",
+   "wavSig": "e2b94e7e4eaa"
+  },
+  "news.bridge.town.14": {
+   "dur": 3.01,
+   "sig": "f7bb0cb3c75b",
+   "wavSig": "a962b444fba9"
+  },
+  "news.bridge.town.15": {
+   "dur": 3.33,
+   "sig": "3068510c92f2",
+   "wavSig": "7f2f76a50251"
+  },
+  "news.bridge.town.16": {
+   "dur": 2.93,
+   "sig": "f080c1751475",
+   "wavSig": "0d82a4acd208"
+  },
+  "news.bridge.town.17": {
+   "dur": 3.93,
+   "sig": "c98da3743896",
+   "wavSig": "bce5b34ef7dc"
+  },
+  "news.bridge.town.18": {
+   "dur": 2.39,
+   "sig": "71e3299b32c0",
+   "wavSig": "5a06422ec5f3"
+  },
+  "news.bridge.town.19": {
+   "dur": 3.38,
+   "sig": "65edf30ea641",
+   "wavSig": "ef386954fb63"
+  },
+  "news.bridge.town.2": {
+   "dur": 3.41,
+   "sig": "0fd2917098d6",
+   "wavSig": "ea7bfbfa5bb4"
+  },
+  "news.bridge.town.20": {
+   "dur": 3.07,
+   "sig": "cf2a76327839",
+   "wavSig": "ff32a3cc8092"
+  },
+  "news.bridge.town.21": {
+   "dur": 3.31,
+   "sig": "66bc32cd7a2e",
+   "wavSig": "15360c487d77"
+  },
+  "news.bridge.town.22": {
+   "dur": 3.11,
+   "sig": "96777043b420",
+   "wavSig": "f8e9da8caf35"
+  },
+  "news.bridge.town.23": {
+   "dur": 2.91,
+   "sig": "ec0eaaa67610",
+   "wavSig": "8c4cb490aba8"
+  },
+  "news.bridge.town.24": {
+   "dur": 3.65,
+   "sig": "670ed93d82df",
+   "wavSig": "86d5d626b687"
+  },
+  "news.bridge.town.25": {
+   "dur": 3.39,
+   "sig": "ae40eb1a8d21",
+   "wavSig": "33fbcda207c0"
+  },
+  "news.bridge.town.26": {
+   "dur": 2.84,
+   "sig": "509d43b13f1e",
+   "wavSig": "a653ad4d7e83"
+  },
+  "news.bridge.town.27": {
+   "dur": 3.29,
+   "sig": "2d54a0954339",
+   "wavSig": "6e428a9f4c5b"
+  },
+  "news.bridge.town.28": {
+   "dur": 2.95,
+   "sig": "d4f7a250c3eb",
+   "wavSig": "0a8ce99d9f34"
+  },
+  "news.bridge.town.29": {
+   "dur": 3.19,
+   "sig": "dc44d6fecf8e",
+   "wavSig": "997dadc5c8b8"
+  },
+  "news.bridge.town.3": {
+   "dur": 3.25,
+   "sig": "352c8951f329",
+   "wavSig": "4ffbbc44aa76"
+  },
+  "news.bridge.town.30": {
+   "dur": 2.56,
+   "sig": "e001e9a083c4",
+   "wavSig": "4aa0e156d33b"
+  },
+  "news.bridge.town.31": {
+   "dur": 2.72,
+   "sig": "d7a430811357",
+   "wavSig": "8d75d75c95a3"
+  },
+  "news.bridge.town.32": {
+   "dur": 3.25,
+   "sig": "3c00840be108",
+   "wavSig": "27109202f997"
+  },
+  "news.bridge.town.33": {
+   "dur": 3.72,
+   "sig": "035f71a8794f",
+   "wavSig": "6fac2de0ddbc"
+  },
+  "news.bridge.town.34": {
+   "dur": 3.48,
+   "sig": "c1417f2dd984",
+   "wavSig": "6e716cefae82"
+  },
+  "news.bridge.town.35": {
+   "dur": 3.2,
+   "sig": "04f6c0f4dbec",
+   "wavSig": "2f47e2ff768b"
+  },
+  "news.bridge.town.36": {
+   "dur": 3.49,
+   "sig": "6f38eeebf49f",
+   "wavSig": "7627eb9d9054"
+  },
+  "news.bridge.town.37": {
+   "dur": 3.27,
+   "sig": "d7d453136251",
+   "wavSig": "c3187ec716fa"
+  },
+  "news.bridge.town.38": {
+   "dur": 3.22,
+   "sig": "f69523e1e7a3",
+   "wavSig": "bb8c4cbd18a8"
+  },
+  "news.bridge.town.39": {
+   "dur": 3.23,
+   "sig": "f762f1102c61",
+   "wavSig": "bbaa0b157107"
+  },
+  "news.bridge.town.4": {
+   "dur": 2.63,
+   "sig": "43643cc66053",
+   "wavSig": "acf4e0dca2c5"
+  },
+  "news.bridge.town.40": {
+   "dur": 2.72,
+   "sig": "a1492df30092",
+   "wavSig": "1f69a1e3eca9"
+  },
+  "news.bridge.town.5": {
+   "dur": 3.44,
+   "sig": "7dfc32f40ffe",
+   "wavSig": "15df99b1684e"
+  },
+  "news.bridge.town.6": {
+   "dur": 3.17,
+   "sig": "b7dfb6da05fc",
+   "wavSig": "dba386ba36b0"
+  },
+  "news.bridge.town.7": {
+   "dur": 3.47,
+   "sig": "d96269d22696",
+   "wavSig": "afef4091d6a3"
+  },
+  "news.bridge.town.8": {
+   "dur": 2.9,
+   "sig": "80d0d4c4e46c",
+   "wavSig": "db5b8cb823f0"
+  },
+  "news.bridge.town.9": {
+   "dur": 3.67,
+   "sig": "be21a8b4194e",
+   "wavSig": "86305af00de2"
+  },
+  "news.bridge.weather_change.1": {
+   "dur": 2.81,
+   "sig": "989eacc22e9f",
+   "wavSig": "6f63ee35d2ee"
+  },
+  "news.bridge.weather_change.2": {
+   "dur": 2,
+   "sig": "90d20ba46d31",
+   "wavSig": "b53aaca60305"
   },
   "news.corner.econ.1": {
    "dur": 2.23,
@@ -616,6 +918,46 @@
    "dur": 5.3,
    "sig": "91863471a9a8",
    "wavSig": "e00d4acf5a03"
+  },
+  "shiokaze.close.delivery.1": {
+   "dur": 2.43,
+   "sig": "e0c9a8272f47",
+   "wavSig": "5447c0ae5c12"
+  },
+  "shiokaze.close.delivery.2": {
+   "dur": 2.64,
+   "sig": "6cad5dca862a",
+   "wavSig": "1bffa2f4fa9b"
+  },
+  "shiokaze.close.mail.1": {
+   "dur": 2.62,
+   "sig": "6733569190e8",
+   "wavSig": "8ff134a193be"
+  },
+  "shiokaze.close.mail.2": {
+   "dur": 3.29,
+   "sig": "d085ce2b280c",
+   "wavSig": "1f846889b2e1"
+  },
+  "shiokaze.close.song.1": {
+   "dur": 2.27,
+   "sig": "f16d4878c66e",
+   "wavSig": "35b7116248c4"
+  },
+  "shiokaze.close.song.2": {
+   "dur": 2.56,
+   "sig": "619849dc5b21",
+   "wavSig": "5cce3739cd53"
+  },
+  "shiokaze.close.town.1": {
+   "dur": 2.14,
+   "sig": "d3d81b9bb6f4",
+   "wavSig": "46dd1f9e183f"
+  },
+  "shiokaze.close.town.2": {
+   "dur": 3.15,
+   "sig": "dbd65bc832c4",
+   "wavSig": "798606dbe69c"
   },
   "shiokaze.goals.all_done.1": {
    "dur": 4.75,

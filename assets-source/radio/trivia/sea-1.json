@@ -1,0 +1,264 @@
+{
+  "trivia": [
+    {
+      "id": "trivia.sea.01",
+      "genre": "sea",
+      "title": "港の水面が上下するわけ",
+      "names": [],
+      "facts": [
+        "潮汐は主に月と太陽の引力の場所による違いで起こる周期的な海面変動で、近い月の影響が大きい",
+        "多くの海岸では満潮と干潮が一日に各二回ほどあり、月の公転に伴い時刻がずれるが回数は地域で異なる",
+        "新月と満月のころは大潮、上弦と下弦のころは小潮になりやすい",
+        "潮位の変化の大きさや時刻は海岸線や海底の地形にも左右される",
+        "浮桟橋は水面に浮き、潮位に合わせて上下する"
+      ],
+      "parts": [
+        {
+          "text": "港の岸壁には、少し前まで海水に隠れていた部分が見えることがあります。船をつないでいる場所は変わらないのに、水面の高さが変わるのはなぜなのでしょうか。",
+          "en": "Along a harbor wall, you may notice a section that was underwater not long ago. Why does the water level change even though the boats are moored in the very same place?"
+        },
+        {
+          "text": "海の水面が周期的に高くなったり低くなったりすることを、潮汐といいます。水面が高くなったところを満潮、低くなったところを干潮と呼びます。風でできる波とは違い、もっとゆっくりと進む海の変化です。",
+          "en": "The regular rise and fall of the sea is called the tide. The high point is high tide, and the low point is low tide. Unlike wind-driven waves, this is a much slower change in the sea."
+        },
+        {
+          "text": "潮汐を起こす主なものは、月と太陽の引力です。地球のどこにいるかによって、月や太陽から受ける引力にはわずかな違いがあります。その違いが海の水を動かし、水面の高さを変えるもとになります。",
+          "en": "Tides are driven mainly by the gravity of the Moon and the Sun. Their gravitational pull varies slightly from one part of Earth to another. Those differences set ocean water in motion and cause sea levels to rise and fall."
+        },
+        {
+          "text": "月は太陽よりもずっと小さい天体ですが、地球の近くにあるため、潮汐には太陽よりも大きく影響します。海の満ち引きを考えるときには、天体の大きさだけではなく、地球からの距離も関係してくるのです。",
+          "en": "The Moon is much smaller than the Sun, but because it is so much closer to Earth, it has a greater effect on the tides. Both the size of a celestial body and its distance from Earth matter here."
+        },
+        {
+          "text": "多くの海岸では、一日のうちに満潮と干潮がそれぞれ二回ほど訪れます。ただし、月も地球の周りを移動しているので、満潮は毎日まったく同じ時刻になるわけではありません。回数が異なる場所もあります。",
+          "en": "On many coasts, high and low tide each occur roughly twice a day. But the Moon is also moving around Earth, so high tide does not occur at exactly the same time every day. Some places have a different number of tides."
+        },
+        {
+          "text": "満月や新月のころには、太陽と月による潮汐の作用が重なります。満潮と干潮の水面の差が大きくなる時期で、これを大潮と呼びます。満月と新月では月の見え方が違いますが、どちらも大潮になるころです。",
+          "en": "Around the full and new moons, the tidal effects of the Sun and Moon reinforce each other. The difference between high and low water grows larger, a period known as spring tides. Both lunar phases bring spring tides, despite their very different appearances."
+        },
+        {
+          "text": "月が半分ほど明るく見える上弦や下弦のころには、月と太陽の作用が一部打ち消し合います。この時期は小潮と呼ばれます。ただし、実際の海では、湾の形や海底の深さによっても潮の高さや時刻は変わります。",
+          "en": "Around the first and last quarters, when half the Moon's face appears lit, the tidal effects partly cancel each other out. These are neap tides. In real seas, the shape of bays and the depth of the seabed also affect tidal heights and times."
+        },
+        {
+          "text": "港にある浮桟橋は、水の上に浮かぶように作られています。潮が満ちると桟橋も高くなり、潮が引くと低くなるので、浮いている船と桟橋の高さの関係を保ちやすくなります。固定された岸壁とは違う仕組みです。",
+          "en": "A floating dock is designed to rest on the water. It rises and falls with the tide, helping it stay at a convenient height relative to floating boats. That is quite different from a fixed harbor wall."
+        },
+        {
+          "text": "港を訪れたとき、岸壁の水際と浮桟橋の高さを見比べてみると、同じ景色の中にも海の満ち引きが表れていることが分かります。遠くの月と太陽の働きは、港の足元にも届いているのですね。",
+          "en": "When you visit a harbor, the waterline on the wall and the height of a floating dock offer two different glimpses of the tide. The effects of the distant Moon and Sun reach right down to the waterfront."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sea.02",
+      "genre": "sea",
+      "title": "灯台の光が遠くまで届く仕組み",
+      "names": [],
+      "facts": [
+        "灯台は船が海岸や港の位置などを知るための目印になる",
+        "レンズは光を曲げて特定方向に集め、遠くから見えやすくする",
+        "段状の同心円からなるレンズは厚い一枚のレンズよりガラスの量を抑えられる",
+        "回転式のレンズでは光源が点灯したままでも遠方からは周期的な閃光に見える",
+        "灯台の光の色や点滅の間隔などは灯質として海図などに示され、識別に役立つ"
+      ],
+      "parts": [
+        {
+          "text": "夜の海に向かって立つ灯台には、一定の間隔で明るい光を見せるものがあります。あの光を遠くまで届けるために、灯台の中ではどんな工夫がされているのでしょう。",
+          "en": "Some lighthouses facing the night sea display a bright flash at regular intervals. What goes on inside a lighthouse to make its light visible from so far away?"
+        },
+        {
+          "text": "灯台は、海を進む船に海岸や港の位置などを知らせるための目印です。暗い海の上では、ただ光っているというだけでなく、どの灯台の光が見えているのかを区別できることも大切な役割の一つになります。",
+          "en": "Lighthouses provide landmarks that help vessels locate coastlines and harbors. On a dark sea, their purpose is not just to shine, but also to help sailors distinguish one light from another."
+        },
+        {
+          "text": "明かりをそのまま置いておくと、光はさまざまな方向へ広がっていきます。そこで灯台では、レンズを使って光の進む方向を変え、遠くから見えやすくします。同じ明かりでも、光を届けたい方向へ集める工夫ができるのです。",
+          "en": "An exposed lamp sends light in many directions. A lighthouse can use lenses to redirect and concentrate that light, making it easier to see from a distance. The same lamp can send more of its light where it is needed."
+        },
+        {
+          "text": "昔から使われてきた灯台のレンズには、中心を囲むように、ガラスの輪が何重にも並んでいるものがあります。正面から見ると、まるで水面に広がった波紋のような形です。輪の部分にも光を曲げる働きがあります。",
+          "en": "Some traditional lighthouse lenses have multiple rings of glass arranged around the center. Seen from the front, they resemble ripples spreading across water. The rings themselves bend the light."
+        },
+        {
+          "text": "大きなレンズを普通の凸レンズと同じ形で作ると、厚みが増して重くなります。輪を段々に並べる方式なら、光を曲げるのに必要な面を残しながら、ガラスの量を少なくできます。大きな灯台の装置に適した形なのです。",
+          "en": "A large conventional convex lens becomes thick and heavy. Arranging the glass in stepped rings preserves the surfaces needed to bend light while using less glass. This makes the design well suited to large lighthouse apparatus."
+        },
+        {
+          "text": "光を集めるレンズを明かりの周りで回転させると、細い光の束が順に海の上を通っていきます。船から見てその光がこちらを向いたときに、灯台はひときわ明るく見えます。明かり自体が消えていなくても、点滅して見えるわけです。",
+          "en": "When lenses rotate around the lamp, narrow beams sweep across the sea. From a boat, the lighthouse appears especially bright whenever a beam points toward it. The lamp itself can remain on while the observer sees a series of flashes."
+        },
+        {
+          "text": "もちろん、すべての灯台がこの方法で光っているわけではありません。明かりそのものを点滅させるものや、一定の光を見せ続けるものもあります。光の色や光り方には、灯台を区別するための意味があります。",
+          "en": "Of course, not every lighthouse works this way. Some switch the light itself on and off, while others display a steady light. The color and pattern help identify the lighthouse."
+        },
+        {
+          "text": "何回光ってから長い間隔が空くのか、どのような色の光なのか。そうした特徴を灯質と呼びます。海図などには灯質が示されていて、船から見える光と照らし合わせることで、どの目印なのかを確かめることができます。",
+          "en": "How many flashes come before a longer pause? What color is the light? These details form its light characteristic. Nautical charts and other references record those characteristics so sailors can match what they see to a known landmark."
+        },
+        {
+          "text": "海の向こうで光が明るくなるたびに、それは単なる繰り返しではなく、船に場所を伝えるための決まった合図でもあります。灯台の光には、遠くへ届ける工夫と、見分けるための工夫が一緒に詰まっているのですね。",
+          "en": "Each time a lighthouse brightens across the sea, the repeated pattern is also a deliberate signal that helps vessels identify their location. A lighthouse combines the art of sending light far away with the art of making it recognizable."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sea.03",
+      "genre": "sea",
+      "title": "海が凍ると塩はどこへ行く",
+      "fit": {
+        "season": [
+          "snow"
+        ]
+      },
+      "names": [],
+      "facts": [
+        "海氷は海水が凍ってできる氷で、陸上の氷河から分離した氷山とは成り立ちが違う",
+        "真水は普通の気圧で零度、一般的な塩分濃度の海水は零下約二度で凍り始める",
+        "海水が凍ると氷の結晶から塩分の多くが押し出される",
+        "新しい海氷には濃い塩水が小さな隙間に残る",
+        "海氷の塩水が流出すると塩分が減ることがあり、海氷内部には空気も含まれる"
+      ],
+      "parts": [
+        {
+          "text": "寒い地方の海では、水面そのものが凍って白く覆われることがあります。海水には塩が溶けていますが、海が凍るとき、その塩は氷の中にそのまま残るのでしょうか。",
+          "en": "In cold regions, the sea itself sometimes freezes over and turns white. Seawater contains dissolved salt, but does all that salt stay inside the ice when the sea freezes?"
+        },
+        {
+          "text": "海の水が凍ってできた氷を海氷と呼びます。海に浮かぶ大きな氷山も氷のかたまりですが、こちらは陸上の氷河などから分かれて海に出てきたものです。海の上にある氷でも、でき方には違いがあります。",
+          "en": "Ice formed by freezing seawater is called sea ice. Icebergs are also great masses of floating ice, but they break away from glaciers or similar bodies of land ice. Floating ice can therefore have quite different origins."
+        },
+        {
+          "text": "真水が凍り始める温度は、普通の気圧では零度です。海水には塩などが溶けているので、それよりも低い温度まで冷えないと凍り始めません。一般的な海水なら、零下およそ二度に近い温度で凍り始めます。",
+          "en": "At ordinary atmospheric pressure, fresh water starts freezing at zero degrees Celsius. Dissolved salts mean seawater must become colder before it freezes. Typical seawater begins to freeze at a temperature close to minus two degrees Celsius."
+        },
+        {
+          "text": "では、海水が凍り始めるところを、小さな結晶の大きさで考えてみます。水の分子は決まった形に並んで氷の結晶を作りますが、溶けていた塩の成分の多くは、この並びの中にはうまく入ることができません。",
+          "en": "Now imagine seawater freezing on the scale of tiny crystals. Water molecules arrange themselves into an orderly ice crystal, but most of the dissolved salt does not fit into that arrangement."
+        },
+        {
+          "text": "氷の結晶が育つにつれて、塩分の多くは周りの水へ押し出されます。もとの海水よりも濃い塩水ができることになります。海水が凍るということは、冷えて固まるだけではなく、水と塩分が分かれていく過程でもあるのです。",
+          "en": "As ice crystals grow, much of the salt is left behind in the surrounding liquid. This produces water that is saltier than the original seawater. Freezing the sea is not merely a change from liquid to solid; it also separates water from much of its salt."
+        },
+        {
+          "text": "ただ、塩分が一度にすべて外へ出ていくわけではありません。できたばかりの海氷には、結晶と結晶の間に細かな隙間があり、その中に濃い塩水が閉じ込められています。固い氷の内部にも液体の部分が残るのです。",
+          "en": "Not all the salt escapes at once, though. Newly formed sea ice contains tiny spaces between its crystals, trapping pockets of concentrated salt water. Even inside apparently solid ice, some liquid remains."
+        },
+        {
+          "text": "海氷の中の隙間が通り道となって、塩水が下の海へ流れ出ていくこともあります。時間がたつうちに、海氷の塩分が少なくなる場合があるのはそのためです。海氷の中身は、できたときのままとは限りません。",
+          "en": "The spaces inside sea ice can form channels through which salty water drains into the ocean below. That is one reason sea ice may become less salty over time. Its contents do not necessarily stay the same as when it first formed."
+        },
+        {
+          "text": "海氷を調べるときには、氷そのものに加えて、こうした塩水や、内部に残った空気の存在も関係してきます。見た目が白くて固い一枚の氷であっても、中は水だけでできた均一なかたまりではないのですね。",
+          "en": "When studying sea ice, the ice crystals are only part of the picture. The trapped salt water and air inside it matter as well. A seemingly solid white sheet of sea ice is not a uniform block of frozen water."
+        },
+        {
+          "text": "冬の海を覆う氷と、冷凍庫で作った真水の氷は、似た姿をしていても中の様子が違います。海氷には、もとが塩を含んだ海の水だったことの痕跡が、小さな隙間やそこに残る塩分として刻まれているのです。",
+          "en": "Winter sea ice and ice made from fresh water in a freezer may look alike, but they are different inside. The tiny spaces and salt left in sea ice preserve traces of the seawater from which it formed."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sea.04",
+      "genre": "sea",
+      "title": "沖から届く波は何を運ぶ",
+      "names": [],
+      "facts": [
+        "風が海面にエネルギーを渡すことで風波が生まれ、風の強さや吹く時間、距離によって発達する",
+        "沖合の波は主にエネルギーを伝え、水の粒子はおおむね円を描くように動くがわずかな移動もある",
+        "風で生まれた波は風の吹いている海域を離れてうねりとして伝わることがある",
+        "波は浅い場所に進むと海底の影響を受け、遅くなり波長が短くなって波の山が急になることがある",
+        "波が急になりすぎると砕け、波打ち際では水そのものも大きく移動する"
+      ],
+      "parts": [
+        {
+          "text": "沖から次々に波がやってくる砂浜で、海に浮かぶ小さな木片を眺めたことはありますか。波の山が前へ進んでいくのに、木片のほうは上下する動きが目立ちます。",
+          "en": "Have you ever watched a little piece of driftwood floating off a sandy beach as waves come rolling in? The wave crests travel forward, but the wood mostly seems to rise and fall."
+        },
+        {
+          "text": "海の波の多くは、風が吹くことで生まれます。風は水面を揺らし、水にエネルギーを渡します。風が強いほど、長く吹くほど、また風が吹き渡る海面が広いほど、波は大きく発達しやすくなります。",
+          "en": "Many ocean waves begin with the wind. It disturbs the surface and transfers energy to the water. Stronger winds, longer periods of blowing, and greater stretches of open water tend to produce larger waves."
+        },
+        {
+          "text": "深い海を進んでいく波を考えるときには、水の動きと、波の動きを分けてみると分かりやすくなります。波の山が何度も遠くへ進んでいくからといって、同じ水がその山についていくとは限りません。",
+          "en": "To understand waves in deep water, it helps to separate the movement of the water from the movement of the wave itself. A crest can travel a long way without the same water following it all the way."
+        },
+        {
+          "text": "波が通るとき、海面の水は上へ下へ、そして前へ後ろへと動きます。深い海では、その動きをつなげると、おおむね円を描くような形になります。水のわずかな移動もありますが、波が進む距離とはずいぶん違います。",
+          "en": "As a wave passes, water near the surface moves up and down as well as forward and backward. In deep water, those motions form a roughly circular path. There is also some gradual movement of the water, but it is very different from the distance traveled by the wave."
+        },
+        {
+          "text": "たとえば、長い縄を床に置いて、片方の端を揺らすところを思い浮かべてください。縄にできた山は向こうへ移っていきますが、縄そのものが同じ速さで向こうへ移動するわけではありません。波も、似た考え方で眺めることができます。",
+          "en": "Imagine laying a long rope on the floor and shaking one end. A hump travels along the rope, but the rope itself does not move forward at the same speed. Ocean waves can be understood in a similar way."
+        },
+        {
+          "text": "風によって育った波は、風が吹いている場所を離れても進むことがあります。遠くまで伝わってきた、こうした波をうねりと呼びます。海岸で風があまり吹いていなくても、沖のほうから波が届くのには、こんな理由もあります。",
+          "en": "Waves generated by the wind can continue traveling after leaving the area where the wind is blowing. Waves that travel on in this way are called swell. This is one reason waves may arrive at a coast even when the local wind is light."
+        },
+        {
+          "text": "その波が岸へ近づき、水深の浅いところに入ると、海底の影響を受けるようになります。波の進む速さが落ち、波と波の間隔が狭くなります。条件によっては、波の山の形もだんだん急になっていきます。",
+          "en": "As a wave approaches the shore and enters shallow water, the seabed starts to affect it. The wave slows down and the space between crests becomes shorter. Under certain conditions, the crests also grow increasingly steep."
+        },
+        {
+          "text": "波の山が急になりすぎると、形を保てなくなって砕けます。砂浜に打ち寄せる白い波は、そのような変化を経たものです。このあたりでは水そのものも岸へ向かって流れたり、沖へ戻ったりと、大きく動くようになります。",
+          "en": "If a crest becomes too steep, it can no longer hold its shape and breaks. The white surf washing onto a sandy beach is a result of that change. Here, the water itself also moves substantially, rushing shoreward and flowing back out again."
+        },
+        {
+          "text": "波打ち際に届く波の中には、ずっと遠い沖で吹いた風から力を受け取ったものもあります。海を渡るのは船や海流だけではなく、波という形をとったエネルギーもそうなのです。",
+          "en": "Some of the waves reaching the shore received their energy from winds far out at sea. Boats and currents are not the only things that travel across the ocean. Energy travels too, in the form of waves."
+        }
+      ]
+    },
+    {
+      "id": "trivia.sea.05",
+      "genre": "sea",
+      "title": "海の中に広がる海藻の森",
+      "names": [],
+      "facts": [
+        "オオウキモは大型の褐藻で、海底から海面近くまで成長して海藻の森を作ることがある",
+        "オオウキモは岩などに付着器で固定され、陸上植物の根のように水や養分を吸い上げる器官ではない",
+        "海水中の栄養分を体の表面から取り込み、光合成をする",
+        "葉のような部分の付け根にある気胞が浮力を生み、柔軟な茎状部とともに光の届く海面近くに体を広げる",
+        "海藻の森は魚や無脊椎動物などのすみかや餌場になる"
+      ],
+      "parts": [
+        {
+          "text": "海の中にも、木々が立ち並ぶ森のような場所があるのをご存じでしょうか。海底の岩から海面近くまで長く伸びる海藻が集まって、森に似た景色を作ることがあるのです。",
+          "en": "Did you know that there are places beneath the sea that resemble a forest of tall trees? Seaweeds growing from rocks on the seabed nearly to the surface can form an underwater landscape much like a forest."
+        },
+        {
+          "text": "そのような森を作る海藻の一つに、オオウキモというものがあります。コンブの仲間にあたる大型の褐藻です。長く伸びた体には葉のような部分がたくさん並び、海面近くにまで広がるほど大きく成長することがあります。",
+          "en": "One seaweed that forms such forests is giant kelp, a large brown alga related to other kinds of kelp. Its long body bears many leaflike blades and can grow large enough to spread out near the surface of the sea."
+        },
+        {
+          "text": "陸の木は根を土の中に張りますが、オオウキモは付着器と呼ばれる部分で海底の岩などにくっついています。枝分かれした形は根に似ていますが、陸の植物の根のように、水や養分を吸い上げるための器官ではありません。",
+          "en": "Trees on land send roots into the soil. Giant kelp instead attaches to rocks and other surfaces using a structure called a holdfast. Its branching shape resembles roots, but it is not an organ for drawing up water and nutrients in the way plant roots do."
+        },
+        {
+          "text": "海藻の体は周りを海水に囲まれています。オオウキモは海水に溶けている栄養分を体の表面から取り込みます。そして、陸の植物と同じように、光を利用して光合成を行います。海の中でも、光は大切なものなのです。",
+          "en": "A seaweed is surrounded by seawater. Giant kelp absorbs dissolved nutrients through its surfaces and, like land plants, uses light for photosynthesis. Light is important even beneath the sea."
+        },
+        {
+          "text": "海中では、どうやって光の届くところへ体を伸ばしていくのでしょうか。オオウキモには、葉のような部分の付け根に、小さな丸い袋があります。その中には気体が入っていて、水の中で体を浮かせる働きをしています。",
+          "en": "How does the kelp extend its body toward the light underwater? At the base of its leaflike blades, giant kelp has little rounded sacs filled with gas. These help lift its body in the water."
+        },
+        {
+          "text": "この袋を気胞といいます。小さな浮きをいくつも付けているようなものですね。茎のように見える部分は硬い木の幹とは違ってしなやかで、海水の動きに合わせて揺れながら、気胞の力で上のほうへ伸びていきます。",
+          "en": "These sacs are called gas bladders. They are rather like a collection of little floats. The stemlike part is flexible, unlike a rigid tree trunk. It sways with the water as the bladders help keep it extended upward."
+        },
+        {
+          "text": "こうしてたくさんのオオウキモが育つと、水面近くに葉のような部分が集まり、その下には長く伸びた体が並びます。陸の森のように、上のほうと海底に近いところでは、体のつくる景色もずいぶん違ってきます。",
+          "en": "When many giant kelp grow together, their blades gather near the surface, with long fronds extending below. As in a forest on land, the upper part of the kelp forest looks quite different from the area close to its base."
+        },
+        {
+          "text": "海藻の間には魚が身を隠したり、葉のような部分を餌にする生き物がいたりします。海底の付着器の細かな隙間も、小さな生き物のすみかになります。一つ一つの海藻の形が、ほかの生き物の暮らす場所にもなっているのです。",
+          "en": "Fish find shelter among the fronds, and other creatures feed on the blades. Even the little spaces inside the holdfast provide homes for small animals. The structure of each kelp creates places where other forms of life can live."
+        },
+        {
+          "text": "海面からは一面の水しか見えない場所にも、海藻の長い体が重なった森が広がっていることがあります。そこでは、気体の入った小さな袋が、海底と海面をつなぐ海藻の体を支えているのですね。",
+          "en": "Beneath a stretch of apparently open water, a forest of overlapping kelp fronds may be growing. There, tiny gas-filled sacs help support the long bodies of seaweeds reaching from the seabed toward the surface."
+        }
+      ]
+    }
+  ]
+}

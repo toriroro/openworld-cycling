@@ -32,6 +32,7 @@ export const MENU_ITEMS: Record<string, { group: MenuGroup; order: number; icon:
   装備: { group: "work", order: 4, icon: "gear" },
   経営: { group: "work", order: 5, icon: "shop" },
   順位: { group: "work", order: 6, icon: "rank" },
+  遊び方: { group: "work", order: 7, icon: "help" },
   スタンプ帳: { group: "work", order: 3, icon: "stamp" },
   チェックポイント: { group: "work", order: 4, icon: "flag" },
   冒険: { group: "work", order: 5, icon: "compass" },
