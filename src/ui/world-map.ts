@@ -17,6 +17,8 @@ export const GRADE_STEPS = [0.03, 0.05, 0.07, 0.09, 0.11];
 export const GRADE_COLORS = ["#2f6fd0", "#1f9a52", "#d9b416", "#ee7a1a", "#d42424", "#7a1fa2"];
 const CLASS_PX = [4.2, 3.2, 2.4, 1.8, 1.6];
 const BLOCK = 8000;
+/** いちばん寄った縮尺 (m/画素)。2026-12-02 に 0.5 から寄せた（ユーザーの指定） */
+const MIN_MPP = 0.35;
 const ROADS_VISIBLE_MPP = 80;
 /** 鉄道を描く縮尺の上限と、鉄道を頼む区画の一辺 (m) */
 const RAILS_VISIBLE_MPP = 300;
@@ -66,7 +68,7 @@ export interface GameMapLayer {
    * 配達の地図の霧（開放の草案 8 章）: 開いた地区の外に掛ける。open は開いた地区の升を塗った絵（x0..z1 の範囲に貼る。塗った所が晴れる）、
    * soft は縁をぼかす幅 (m)。null なら霧なし
    */
-  fog?: () => { open: CanvasImageSource; x0: number; z0: number; x1: number; z1: number; soft: number } | null;
+  fog?: () => { open: HTMLCanvasElement; x0: number; z0: number; x1: number; z1: number; soft: number } | null;
   /** 地図で見られる範囲（世界座標）。この外へは引けない・動かせない。null なら制限なし（開放の草案 8 章） */
   viewBounds?: () => Rect | null;
   /** 住所（丁目の名前を拡大した時に描く。配達の草案 13 章） */
@@ -394,7 +396,7 @@ export class WorldMap {
   setView(x: number, z: number, mpp: number) {
     this.cx = x;
     this.cz = z;
-    this.mpp = Math.max(0.5, Math.min(1500, mpp));
+    this.mpp = Math.max(MIN_MPP, Math.min(1500, mpp));
     this.dirty = true;
   }
 
@@ -473,7 +475,7 @@ export class WorldMap {
       } else if (pts.size === 2 && pinch) {
         const [a, b] = [...pts.values()];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d > 0) this.mpp = Math.max(0.5, Math.min(1500, (pinch.mpp * pinch.d) / d));
+        if (d > 0) this.mpp = Math.max(MIN_MPP, Math.min(1500, (pinch.mpp * pinch.d) / d));
       }
       this.dirty = true;
     });
@@ -496,7 +498,7 @@ export class WorldMap {
         const py = e.clientY - r.top;
         const before = this.toWorld(px, py);
         const f = Math.pow(1.0015, e.deltaY);
-        this.mpp = Math.max(0.5, Math.min(1500, this.mpp * f));
+        this.mpp = Math.max(MIN_MPP, Math.min(1500, this.mpp * f));
         const after = this.toWorld(px, py);
         this.cx += before.x - after.x;
         this.cz += before.z - after.z;
@@ -1509,7 +1511,17 @@ export class WorldMap {
     f.shadowBlur = (fog.soft / this.mpp) * this.dpr;
     f.shadowOffsetX = OFF;
     f.imageSmoothingEnabled = true;
-    f.drawImage(fog.open, fog.x0, fog.z0, fog.x1 - fog.x0, fog.z1 - fog.z0);
+    // 見えている所（ぼかしの幅を足す）だけを描く（寄った時に絵の全体を描くと、影が大きすぎて描かれず全部霧になった）
+    const iw = fog.open.width;
+    const ih = fog.open.height;
+    const cw = (fog.x1 - fog.x0) / iw;
+    const ch = (fog.z1 - fog.z0) / ih;
+    const pad = fog.soft * 3;
+    const i0 = Math.max(0, Math.floor((v.x0 - pad - fog.x0) / cw));
+    const j0 = Math.max(0, Math.floor((v.z0 - pad - fog.z0) / ch));
+    const i1 = Math.min(iw, Math.ceil((v.x1 + pad - fog.x0) / cw));
+    const j1 = Math.min(ih, Math.ceil((v.z1 + pad - fog.z0) / ch));
+    if (i1 > i0 && j1 > j0) f.drawImage(fog.open, i0, j0, i1 - i0, j1 - j0, fog.x0 + i0 * cw, fog.z0 + j0 * ch, (i1 - i0) * cw, (j1 - j0) * ch);
     f.shadowColor = "transparent";
     f.shadowBlur = 0;
     f.shadowOffsetX = 0;
