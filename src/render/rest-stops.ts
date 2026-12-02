@@ -90,26 +90,28 @@ function vendingFace(): THREE.BufferGeometry {
 }
 
 /** 置き看板の板の大きさ (m) と、板の中心の高さ・厚み */
-const BOARD_W = 1.5;
-const BOARD_H = 0.75;
-const BOARD_Y = 2.1;
-const BOARD_T = 0.05;
+// 2026-12-02 ユーザーの指定: 板が人の頭の高さで、店の前ののぼり（高さ 2.9m）や人に重なって見づらかった。
+// 柱 1 本の高い看板にし、板の下の端をのぼりより上（約 3.4m）に、遠くから読めるよう少し大きく（縦横の比 2:1 はそのまま）
+const BOARD_W = 1.8;
+const BOARD_H = 0.9;
+const BOARD_Y = 3.85;
+const BOARD_T = 0.08;
 
 /**
  * 置き看板の柱・台・板の枠（原点は足元。板は x に沿う）。
- * 柱は板の外の左右 2 本にする（前は真ん中の 1 本が板を貫いて、両面の字にかぶっていた。2026-12-01 ユーザーの指摘）
+ * 柱は真ん中の 1 本で、板の下の端で止める（板を貫かないので、両面の字にかぶらない。2026-12-01 の指摘で 2 本にしていたのを、2026-12-02 に高い 1 本へ）
  */
 function signFrame(): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
-  const top = BOARD_Y + BOARD_H / 2 + 0.06;
-  for (const side of [-1, 1]) {
-    const pole = new THREE.CylinderGeometry(0.04, 0.04, top, 8).toNonIndexed();
-    pole.translate(side * (BOARD_W / 2 + 0.07), top / 2, 0);
-    parts.push(colored(pole, "#3a3d40"));
-    parts.push(box(0.22, 0.1, 0.36, side * (BOARD_W / 2 + 0.07), 0.05, 0, "#4a4d50"));
-  }
+  const bottom = BOARD_Y - BOARD_H / 2 - 0.05;
+  const pole = new THREE.CylinderGeometry(0.075, 0.09, bottom, 10).toNonIndexed();
+  pole.translate(0, bottom / 2, 0);
+  parts.push(colored(pole, "#3a3d40"));
+  // 根元の台と、板の下の受け（柱から板へ広がる短い腕。板の面より奥行きを小さくして字にかからない）
+  parts.push(box(0.36, 0.12, 0.36, 0, 0.06, 0, "#4a4d50"));
+  parts.push(box(0.7, 0.08, BOARD_T, 0, bottom, 0, "#2c2e31"));
   // 板の枠（字の面より少し大きい箱）
-  parts.push(box(BOARD_W + 0.08, BOARD_H + 0.08, BOARD_T, 0, BOARD_Y, 0, "#2c2e31"));
+  parts.push(box(BOARD_W + 0.1, BOARD_H + 0.1, BOARD_T, 0, BOARD_Y, 0, "#2c2e31"));
   return merge(parts);
 }
 

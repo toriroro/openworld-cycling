@@ -29,9 +29,11 @@ const stops = await page.evaluate(() => {
 for (const [kind, s] of Object.entries(stops)) {
   // 板の面の法線は道の向き（建物の向き fx, fz と直交）。その向きの両側から撮る
   const nx = -s.fz, nz = s.fx;
-  for (const [tag, k] of [["front", 1], ["back", -1]]) {
-    const e = { x: s.x + nx * 4.5 * k - s.fx * 1.2, y: s.y + 1.9, z: s.z + nz * 4.5 * k - s.fz * 1.2 };
-    await page.evaluate((c) => (window.__dev.view._cam = c), { e, t: { x: s.x, y: s.y + 1.8, z: s.z }, fov: 45 });
+  // 2026-12-02: 看板を柱 1 本の高い物（板の中心 3.85m）にしたので、近くからは少し離れて見上げ、
+  // もう 1 枚は道の上の自転車の目の高さ（約 14m 手前）から撮る（road）
+  for (const [tag, k, far, out_, ey, ty] of [["front", 1, 6, 1.2, 2.2, 2.9], ["back", -1, 6, 1.2, 2.2, 2.9], ["road", 1, 14, 4.5, 2.0, 2.4]]) {
+    const e = { x: s.x + nx * far * k - s.fx * out_, y: s.y + ey, z: s.z + nz * far * k - s.fz * out_ };
+    await page.evaluate((c) => (window.__dev.view._cam = c), { e, t: { x: s.x, y: s.y + ty, z: s.z }, fov: 45 });
     await page.waitForTimeout(1500);
     const f = `${out}/${kind}-${tag}.png`;
     await page.screenshot({ path: f });
