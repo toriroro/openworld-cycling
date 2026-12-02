@@ -1878,8 +1878,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "糸浜仕立室で、布の端切れを使った小物の展示が始まりました。訪れた人が持ち寄った布を組み合わせ、模様を作ったものだということです。",
-      "en": "Threadshore Sewing Room is exhibiting small items made from fabric scraps. Visitors contributed cloth that was combined into patterns.",
+      "text": "糸浜仕立室で、布の端切れを使った小物の展示が始まりました。訪れた人が持ち寄った布を組み合わせたもので、袋や敷物には花柄としま模様などが使われています。布の持ち主にも、完成するまでどんな模様になるか分からなかったというのが面白いですね。",
+      "en": "An exhibition of small items made from fabric scraps has opened at Itohama Sewing Studio. Bags and mats combine pieces brought in by visitors, mixing floral patterns with stripes and other designs. I find it rather interesting that even the people who supplied the fabric didn't know what the finished patterns would look like.",
       "names": [
         "糸浜仕立室"
       ]
@@ -1889,8 +1889,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "港の倉庫で、古い荷札の整理が進められています。荷物の種類ごとに使われていた印を調べ、資料として残す取り組みだということです。",
-      "en": "Old cargo tags are being cataloged in a harbor warehouse. The project records the marks once used for different kinds of cargo.",
+      "text": "港の倉庫では、長年保管されていた荷札の整理が進められています。荷物の種類ごとに使われていた印を調べ、当時の作業員の話とともに資料として残す取り組みです。文字が薄れた札もあるそうです。昔の荷物の行き先が、一枚の札から分かるかもしれませんね。",
+      "en": "Old cargo tags that have been stored for years are being cataloged at the harbor warehouse. Workers are documenting the symbols used for different types of cargo, together with recollections from former staff. Some tags have faded lettering. A single tag might still tell us where a shipment was headed long ago.",
       "names": []
     },
     {
@@ -1898,8 +1898,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "小学校の音楽室に、手作りの打楽器が並びました。子どもたちは箱の大きさや中に入れる材料を変え、音の違いを調べたということです。",
-      "en": "Handmade percussion instruments are on display in the school music room. Pupils compared sounds by varying box sizes and filling materials.",
+      "text": "小学校の音楽室に、児童が作った打楽器が並びました。子どもたちは箱の大きさを変えたり、中に木の実や小石を入れたりして、振ったときの音の違いを調べました。今後は授業で合奏にも使う予定です。どんな組み合わせで演奏するのか、耳を傾けてみたいものです。",
+      "en": "Homemade percussion instruments are on display in the elementary school music room. Pupils experimented with different box sizes and fillings, including nuts and pebbles, to compare the sounds they made when shaken. The instruments will also be used in ensemble lessons. I'd like to hear what the children come up with when they play them together.",
       "names": []
     },
     {
@@ -1907,8 +1907,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "岬へ向かう道で、木製の柵の塗り直しが行われました。傷みの少ない部分も点検し、木目が見える仕上げにそろえたということです。",
-      "en": "Wooden railings on the road to the cape have been repainted. Workers also inspected sound sections and applied a finish that leaves the grain visible.",
+      "text": "岬へ向かう道で、木製の柵の塗り直しが行われました。作業員は傷みの少ない部分も点検し、古い塗料を落としたうえで、木目が見える仕上げにそろえました。海に近い区間から順に作業を進めたそうです。木の色合いを残す仕上げは、岬の風景にもよく合いそうです。",
+      "en": "The wooden fence along the road to the cape has been repainted. Workers inspected even the less worn sections, removed old paint, and applied a finish that leaves the wood grain visible. They began with the stretches closest to the sea. I think that natural wood finish will fit in nicely with the scenery around the cape.",
       "names": []
     },
     {
@@ -1916,8 +1916,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "商店街の紙舟堂で、昔の折り紙の見本が公開されました。店に保管されていた折り方の記録を、来場者が手に取れる形にまとめています。",
-      "en": "Paper Boat Hall on the shopping street is displaying old origami samples, with folding instructions from its archives made available for visitors to handle.",
+      "text": "商店街の紙舟堂で、昔の折り紙の見本が公開されました。店に保管されていた折り方の記録を写し、途中まで折った紙と完成品を並べて、来場者が手に取れるようにしています。見本には舟の形もあるそうです。店の名前にちなみ、わたしはまず舟から折ってみたいですね。",
+      "en": "Kamifunedo on the shopping street is displaying examples of old origami designs. Folding instructions from the shop's archives have been copied, with partly folded and finished examples that visitors can pick up. Among the designs are paper boats. Given the shop's name, which means paper boat hall, I think I'd start with one of those.",
       "names": [
         "紙舟堂"
       ]
@@ -1927,8 +1927,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "町の集会所で、島の方言を記録する聞き取りが行われました。住民が日常の道具や仕事を表す言葉を紹介し、音声として残しています。",
-      "en": "The community hall hosted interviews to document the island dialect. Residents described words for everyday tools and work, which were recorded for the archive.",
+      "text": "町の集会所で、島の方言を記録する聞き取りが行われました。住民が日常の道具や仕事を表す言葉を紹介し、実際の会話でどう使うかも含めて音声に残しています。同じ言葉でも地区によって発音が違うそうです。文字だけでは伝わらない違いを聞いてみたいですね。",
+      "en": "Interviews were held at the community hall to document the island's dialect. Residents are recording words for everyday tools and tasks, along with examples of how they are used in conversation. Apparently, even the same word can sound different from one district to another. I'd like to hear those differences that are hard to capture in writing.",
       "names": []
     },
     {
@@ -1936,8 +1936,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "駅前の自転車置き場で、空気入れの点検が行われました。使い方を示す絵も新しくなり、初めて利用する人にも分かるようになっています。",
-      "en": "Air pumps at the station bicycle parking area have been inspected, and new illustrated instructions make them easier for first-time users.",
+      "text": "駅前の自転車置き場で、備え付けの空気入れの点検が行われました。職員がホースや持ち手の状態を確かめ、使い方を示す絵も、初めて利用する人向けに描き直しました。利用者が自分で手入れできる場所があるのは便利ですね。出発前に空気圧を確認しておきたいものです。",
+      "en": "The public bicycle pumps outside the station have been inspected. Staff checked their hoses and handles and updated the illustrated instructions for first-time users. It's handy to have somewhere to look after your own bicycle. Checking tire pressure before setting off is a good habit.",
       "names": []
     },
     {
@@ -1945,8 +1945,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "灯台の資料展示室に、かつて使われていたレンズの断面模型が加わりました。光がどのように集められるかを説明するためのものです。",
-      "en": "A cross-section model of a former lighthouse lens has been added to the lighthouse exhibition, showing how the lens concentrates light.",
+      "text": "灯台の資料展示室に、かつて使われていたレンズの断面模型が加わりました。レンズの厚みや曲面の形を再現し、光がどのように集められるかを矢印で示した説明も添えられています。普段は遠くから眺める灯台ですが、今度は明かりを作る仕組みをじっくり見てみたいと思います。",
+      "en": "A cross-section model of a historic lighthouse lens has been added to the lighthouse exhibition room. It reproduces the thickness and curved surfaces of the lens, with arrows illustrating how the light is focused. I usually look at the lighthouse from a distance, but this time I'd like to take a closer look at how its beam is produced.",
       "names": []
     },
     {
@@ -1954,8 +1954,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "砂紋写真室で、町の路地を撮影した写真展が開かれています。撮影した住民は、建物の細部や道の曲がり方を記録したと話しています。",
-      "en": "Sand Ripple Photo Room is hosting an exhibition of local alleyways. The resident photographer documented building details and the curves of the streets.",
+      "text": "砂紋写真室では、町の路地を撮影した写真展が開かれています。撮影した住民は、建物の窓枠や石段、道の曲がり方など、普段通り過ぎてしまう場所を記録したと話しています。撮影場所を記した地図も展示されました。写真を手がかりに、わたしも知らない路地を歩いてみたいです。",
+      "en": "An exhibition of photographs of the town's alleyways is underway at Samon Photo Studio. The local photographers say they focused on easily overlooked details such as window frames, stone steps and bends in the road. A map shows where the pictures were taken. I'd like to use the photographs as a guide to explore some unfamiliar lanes.",
       "names": [
         "砂紋写真室"
       ]
@@ -1965,8 +1965,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "港の作業場で、傷んだ漁具を再利用した教材が作られました。網の編み方や浮きの仕組みを学ぶため、学校に届けられる予定です。",
-      "en": "A harbor workshop has made teaching materials from worn fishing gear. They will be sent to schools to explain net weaving and how floats work.",
+      "text": "港の作業場で、傷んだ漁具を再利用した教材が作られました。漁業関係者が網の一部を切り出し、結び目の作り方や浮きの取り付け方を学べるよう、使い方の説明を添えています。教材は学校へ届けられる予定です。漁具の工夫を実物から学べる授業は、なかなか貴重だと思います。",
+      "en": "Teaching materials made from worn fishing gear have been prepared at a harbor workshop. Fishing workers have cut sections from old nets and added instructions showing how knots are tied and floats are attached. The materials will be delivered to schools. I think there's real value in learning about the ingenuity of fishing equipment from the gear itself.",
       "names": []
     },
     {
@@ -1974,8 +1974,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "町の図書館で、絵本の読み聞かせに使う台が新しくなりました。聞く人から絵が見えやすいよう、本を置く面の角度を変えられます。",
-      "en": "The town library has a new stand for picture-book readings. Its adjustable angle helps listeners see the illustrations.",
+      "text": "町の図書館で、絵本の読み聞かせに使う台が新しくなりました。本を置く面の角度を変えられるほか、大きな絵本も広げられるよう、台の幅が広くなりました。職員は後ろの席からも絵が見えるか確かめたそうです。読み手が身振りを交える余裕もできそうですね。",
+      "en": "The town library has a new book stand for storytime sessions. Its angle is adjustable, and the wider surface accommodates large picture books. Staff also checked that the illustrations could be seen from the back row. It should give the storyteller a little more freedom to use their hands while reading.",
       "names": []
     },
     {
@@ -1983,8 +1983,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "工場の見学室で、製品ができるまでの工程を紹介する展示が更新されました。材料の見本を並べ、加工する前と後を比べられるようにしています。",
-      "en": "A factory visitor room has updated its production exhibit. Samples let visitors compare materials before and after processing.",
+      "text": "島の工場の見学室で、製品ができるまでの工程を紹介する展示が更新されました。材料の見本を作業の順番に並べ、加工する前と後の形や表面の違いを比べられるようになっています。完成品だけを見ていたときには気づかなかった、職人の仕事も見えてきそうです。",
+      "en": "The visitor room at an island factory has updated its display explaining how products are made. Material samples are arranged in production order, showing how their shapes and surfaces change through processing. It should reveal some of the skilled work that's easy to miss when you only see the finished product.",
       "names": []
     },
     {
@@ -1992,8 +1992,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "商店街の通路で、植木の世話をする当番表が作られました。水やりや落ち葉の片づけを行った人が、表に印をつける仕組みです。",
-      "en": "A plant-care rota has been introduced on the shopping street. Volunteers mark the chart after watering plants or clearing fallen leaves.",
+      "text": "商店街の通路に並ぶ植木について、店の人たちが世話をするための当番表を作りました。水やりや落ち葉の片づけを行った人が、作業ごとに印をつける仕組みです。土の乾き具合も書き添えられるそうです。植木の様子が、店同士のちょっとした話題にもなりそうですね。",
+      "en": "Shopkeepers have drawn up a roster to care for the plants lining the shopping street. Anyone who waters the plants or clears fallen leaves marks the relevant task on the chart. There is also space to note how dry the soil is. The plants may well become a regular topic of conversation between neighboring shops.",
       "names": []
     },
     {
@@ -2001,8 +2001,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "小学校の授業で、身近な物の長さを測る実習が行われました。児童は教室の机や窓枠を測り、使った道具と測定結果を記録しました。",
-      "en": "Schoolchildren practiced measuring everyday objects. They measured desks and window frames, recording their tools and results.",
+      "text": "小学校の授業で、身近な物の長さを測る実習が行われました。児童は教室の机や窓枠を定規や巻き尺で測り、使った道具と測定結果を記録しました。測る位置によって結果が変わることも確かめたそうです。わたしも机の幅となると、毎日使っていても正確には答えられませんね。",
+      "en": "Elementary school pupils took part in a lesson on measuring everyday objects. They used rulers and tape measures to record the dimensions of classroom desks and window frames, noting which tools they used. They also checked how measurements changed depending on where they measured. I use a desk every day, but I couldn't tell you exactly how wide it is.",
       "names": []
     },
     {
@@ -2010,8 +2010,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "町の公民館で、古い布を使った人形劇の練習が行われています。人形の衣装や舞台の幕も、参加者が手分けして作ったということです。",
-      "en": "A puppet play using old fabric is being rehearsed at the community center. Participants made the costumes and stage curtains together.",
+      "text": "町の公民館では、古い布を使った人形劇の練習が行われています。参加者が手分けして人形の衣装や舞台の幕を作り、人形を動かす役とせりふを読む役で呼吸を合わせています。幕の端には衣装と同じ柄の布も使われたそうです。舞台のどこにその柄が現れるか、探してみたいですね。",
+      "en": "Rehearsals are underway at the civic hall for a puppet show made with old fabric. Participants have shared the work of making costumes and curtains, while puppeteers and voice performers practice coordinating their roles. Some of the costume fabric was also used along the edge of the curtain. I'd like to see where that pattern turns up onstage.",
       "names": []
     },
     {
@@ -2019,8 +2019,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "港の待合所で、利用者が読める島の歴史年表が掲示されました。昔の港の写真を添え、船着き場の変化をたどる内容になっています。",
-      "en": "A timeline of island history is on display in the harbor waiting room, illustrated with old photographs showing changes to the docks.",
+      "text": "港の待合所に、島の歴史を紹介する年表が掲示されました。昔の港の写真を添え、船着き場の位置や建物がどのように変わったかを年代順にたどる内容です。今も残る建物には印がつけられています。船を待ちながら、窓の外と昔の写真を見比べるのもよさそうです。",
+      "en": "A timeline of the island's history has been put up in the harbor waiting room. Historic photographs trace changes in the location of docks and buildings over the years. Buildings that still stand today are marked. Comparing the old photographs with the view outside might be a nice way to spend the time waiting for a boat.",
       "names": []
     },
     {
@@ -2028,8 +2028,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "木鳴り工房で、木材の種類による音の違いを紹介する展示が開かれています。来場者は小さな木片をたたいて、響きを比べられます。",
-      "en": "Woodnote Workshop is displaying differences in the sound of various woods. Visitors can tap small wooden blocks and compare their resonance.",
+      "text": "木鳴り工房で、木材の種類による音の違いを紹介する展示が開かれています。同じ大きさに切った木片が並び、来場者は小さなばちでたたいて、それぞれの響きを比べられます。木材の名前も添えられています。見た目だけでなく、音で木を覚えるというのも新鮮ですね。",
+      "en": "Kinari Workshop is holding an exhibition on the different sounds produced by different kinds of wood. Visitors can tap equally sized wooden blocks with a small mallet and compare their tones. Each block is labeled with the type of wood. Learning to recognize wood by its sound rather than just its appearance strikes me as a fresh approach.",
       "names": [
         "木鳴り工房"
       ]
@@ -2039,8 +2039,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "町の郵便窓口で、手紙の書き方を紹介する小さな展示が始まりました。封筒の見本のほか、住民から寄せられた昔の文具も並んでいます。",
-      "en": "A small exhibit at the town postal counter introduces letter writing, with sample envelopes and old stationery contributed by residents.",
+      "text": "町の郵便窓口で、手紙の書き方を紹介する小さな展示が始まりました。封筒の見本や宛名の書き方の説明に加え、住民から寄せられた昔のペンや便箋も並んでいます。道具によって文字の太さが変わることも紹介されています。久しぶりに手書きの便りを出したくなりました。",
+      "en": "A small exhibition on letter writing has opened at the town post office. Alongside sample envelopes and addressing instructions are old pens and stationery contributed by residents. The display also shows how different writing tools produce lines of different thicknesses. It's made me want to send a handwritten letter for the first time in a while.",
       "names": []
     },
     {
@@ -2048,8 +2048,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "駅前の通路に、待ち合わせに使える大きな絵が掲示されました。島の山並みを描いた作品で、町の絵画教室の参加者が共同で制作しました。",
-      "en": "A large painting has been put up in the station passage as a meeting point. Members of a local art class painted the island's mountain range together.",
+      "text": "駅前の通路に、待ち合わせの目印となる大きな絵が掲示されました。島の山並みを描いた作品で、町の絵画教室の参加者が分担して描き、最後に色合いをそろえたということです。絵には港から見える山も描かれています。これからは山の絵の前で、という待ち合わせが増えそうです。",
+      "en": "A large painting has been put up in the passage outside the station as a meeting point. Members of the town's painting class worked on different sections of the island's mountain scenery before bringing the colors together. The painting includes mountains visible from the harbor. I imagine “meet me by the mountain painting” will become a familiar phrase.",
       "names": []
     },
     {
@@ -2057,8 +2057,8 @@
       "station": "news",
       "kind": "news",
       "when": "town",
-      "text": "町の集会所で、家庭で使う道具の手入れを学ぶ会が開かれました。参加者は木の持ち手を磨き、金具の緩みを確かめる方法を学びました。",
-      "en": "A household tool maintenance session was held at the community hall. Participants learned to polish wooden handles and check for loose fittings.",
+      "text": "町の集会所で、家庭で使う道具の手入れを学ぶ会が開かれました。参加者は木の持ち手を磨き、金具の緩みを確かめる方法を学びました。長く使ってきた道具を持参し、手入れの仕方を相談する人もいたそうです。わたしも家の道具箱を、一度ゆっくり見直してみようと思います。",
+      "en": "A workshop on caring for household tools was held at the community hall. Participants learned how to smooth wooden handles and check for loose fittings. Some brought tools they had used for years and asked for maintenance advice. I think it's about time I took a proper look through my own toolbox.",
       "names": []
     },
     {
@@ -2995,8 +2995,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.21",
-      "text": "話題は変わりまして、端切れの小物の展示です。",
-      "en": "On another topic, the fabric scrap crafts exhibit."
+      "text": "話題は変わりまして、糸浜仕立室の端切れ小物展です。",
+      "en": "On another topic, the fabric scrap exhibition at Itohama Sewing Studio."
     },
     {
       "id": "news.bridge.town.22",
@@ -3004,8 +3004,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.22",
-      "text": "次は、港の倉庫の古い荷札の話題です。",
-      "en": "Next up, old shipping tags at the harbor warehouse."
+      "text": "次は、港の倉庫の古い荷札整理の話題です。",
+      "en": "Next up, the cataloging of old cargo tags at the harbor."
     },
     {
       "id": "news.bridge.town.23",
@@ -3013,8 +3013,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.23",
-      "text": "続きまして、手作りの打楽器についてです。",
-      "en": "Moving on, handmade percussion instruments."
+      "text": "続きまして、小学校の手作り打楽器についてです。",
+      "en": "Moving on, the elementary school’s homemade percussion instruments."
     },
     {
       "id": "news.bridge.town.24",
@@ -3022,8 +3022,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.24",
-      "text": "続いて、岬への道の柵の塗り直しの話題です。",
-      "en": "Next, repainting the fence on the cape road."
+      "text": "続いて、岬へ向かう道の木製の柵の話題です。",
+      "en": "Next, the wooden fence along the road to the cape."
     },
     {
       "id": "news.bridge.town.25",
@@ -3031,8 +3031,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.25",
-      "text": "話題は変わりまして、昔の折り紙の見本です。",
-      "en": "On another topic, old origami samples."
+      "text": "話題は変わりまして、紙舟堂の昔の折り紙展です。",
+      "en": "On another topic, the traditional origami exhibition at Kamifunedo."
     },
     {
       "id": "news.bridge.town.26",
@@ -3040,8 +3040,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.26",
-      "text": "次は、島の方言の聞き取りの話題です。",
-      "en": "Next up, recording the island dialect."
+      "text": "次は、集会所での島の方言記録の話題です。",
+      "en": "Next up, the recording of island dialect at the community hall."
     },
     {
       "id": "news.bridge.town.27",
@@ -3049,8 +3049,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.27",
-      "text": "続きまして、駅前の空気入れの点検についてです。",
-      "en": "Moving on, the bike pump check by the station."
+      "text": "続きまして、駅前の自転車用空気入れについてです。",
+      "en": "Moving on, the bicycle pumps outside the station."
     },
     {
       "id": "news.bridge.town.28",
@@ -3058,8 +3058,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.28",
-      "text": "続いて、灯台のレンズの模型の話題です。",
-      "en": "Next, the lighthouse lens model."
+      "text": "続いて、灯台のレンズの断面模型の話題です。",
+      "en": "Next, the lighthouse lens cross-section model."
     },
     {
       "id": "news.bridge.town.29",
@@ -3067,8 +3067,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.29",
-      "text": "話題は変わりまして、町の路地の写真展です。",
-      "en": "On another topic, the photo exhibit of town alleys."
+      "text": "話題は変わりまして、砂紋写真室の路地写真展です。",
+      "en": "On another topic, the alleyway photography exhibition at Samon Photo Studio."
     },
     {
       "id": "news.bridge.town.30",
@@ -3076,8 +3076,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.30",
-      "text": "次は、漁具を使った教材の話題です。",
-      "en": "Next up, teaching materials made from fishing gear."
+      "text": "次は、古い漁具を使った教材の話題です。",
+      "en": "Next up, the teaching materials made from old fishing gear."
     },
     {
       "id": "news.bridge.town.31",
@@ -3085,8 +3085,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.31",
-      "text": "続きまして、読み聞かせの台についてです。",
-      "en": "Moving on, the new read-aloud stand."
+      "text": "続きまして、図書館の読み聞かせ台についてです。",
+      "en": "Moving on, the library’s new storytime book stand."
     },
     {
       "id": "news.bridge.town.32",
@@ -3094,8 +3094,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.32",
-      "text": "続いて、工場の見学室の展示の話題です。",
-      "en": "Next, the factory visitor room exhibit."
+      "text": "続いて、工場見学室の工程展示の話題です。",
+      "en": "Next, the manufacturing process display at the factory."
     },
     {
       "id": "news.bridge.town.33",
@@ -3104,7 +3104,7 @@
       "when": "town",
       "for": "news.news.town.33",
       "text": "話題は変わりまして、商店街の植木の当番表です。",
-      "en": "On another topic, the plant care rota in the shopping street."
+      "en": "On another topic, the plant care roster on the shopping street."
     },
     {
       "id": "news.bridge.town.34",
@@ -3113,7 +3113,7 @@
       "when": "town",
       "for": "news.news.town.34",
       "text": "次は、小学校の長さを測る実習の話題です。",
-      "en": "Next up, the measuring lesson at the elementary school."
+      "en": "Next up, the elementary school’s measuring exercise."
     },
     {
       "id": "news.bridge.town.35",
@@ -3121,8 +3121,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.35",
-      "text": "続きまして、公民館の人形劇についてです。",
-      "en": "Moving on, the puppet show at the community hall."
+      "text": "続きまして、公民館の布の人形劇についてです。",
+      "en": "Moving on, the cloth puppet show at the civic hall."
     },
     {
       "id": "news.bridge.town.36",
@@ -3131,7 +3131,7 @@
       "when": "town",
       "for": "news.news.town.36",
       "text": "続いて、港の待合所の歴史年表の話題です。",
-      "en": "Next, the history timeline at the harbor waiting room."
+      "en": "Next, the island history timeline in the harbor waiting room."
     },
     {
       "id": "news.bridge.town.37",
@@ -3139,8 +3139,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.37",
-      "text": "話題は変わりまして、木の音の違いの展示です。",
-      "en": "On another topic, the exhibit on the sounds of different woods."
+      "text": "話題は変わりまして、木鳴り工房の木材の音展です。",
+      "en": "On another topic, the sounds of wood exhibition at Kinari Workshop."
     },
     {
       "id": "news.bridge.town.38",
@@ -3149,7 +3149,7 @@
       "when": "town",
       "for": "news.news.town.38",
       "text": "次は、郵便窓口の手紙の展示の話題です。",
-      "en": "Next up, the letter writing display at the post office."
+      "en": "Next up, the letter-writing display at the post office."
     },
     {
       "id": "news.bridge.town.39",
@@ -3157,8 +3157,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.39",
-      "text": "続きまして、駅前の通路の大きな絵についてです。",
-      "en": "Moving on, the large painting in the station passage."
+      "text": "続きまして、駅前通路の待ち合わせの絵についてです。",
+      "en": "Moving on, the meeting-point painting outside the station."
     },
     {
       "id": "news.bridge.town.40",
@@ -3166,8 +3166,8 @@
       "kind": "bridge",
       "when": "town",
       "for": "news.news.town.40",
-      "text": "続いて、道具の手入れの会の話題です。",
-      "en": "Next, the tool care workshop."
+      "text": "続いて、集会所の道具の手入れ講習の話題です。",
+      "en": "Next, the household tool maintenance workshop."
     },
     {
       "id": "news.bridge.econ.1",

@@ -1,0 +1,232 @@
+{
+  "lines": [
+    {
+      "id": "news.news.town.21",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [
+        "糸浜仕立室"
+      ],
+      "topic": "糸浜仕立室の端切れ小物展",
+      "topic_en": "the fabric scrap exhibition at Itohama Sewing Studio",
+      "text": "糸浜仕立室で、布の端切れを使った小物の展示が始まりました。訪れた人が持ち寄った布を組み合わせたもので、袋や敷物には花柄としま模様などが使われています。布の持ち主にも、完成するまでどんな模様になるか分からなかったというのが面白いですね。",
+      "en": "An exhibition of small items made from fabric scraps has opened at Itohama Sewing Studio. Bags and mats combine pieces brought in by visitors, mixing floral patterns with stripes and other designs. I find it rather interesting that even the people who supplied the fabric didn't know what the finished patterns would look like."
+    },
+    {
+      "id": "news.news.town.22",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "港の倉庫の古い荷札整理",
+      "topic_en": "the cataloging of old cargo tags at the harbor",
+      "text": "港の倉庫では、長年保管されていた荷札の整理が進められています。荷物の種類ごとに使われていた印を調べ、当時の作業員の話とともに資料として残す取り組みです。文字が薄れた札もあるそうです。昔の荷物の行き先が、一枚の札から分かるかもしれませんね。",
+      "en": "Old cargo tags that have been stored for years are being cataloged at the harbor warehouse. Workers are documenting the symbols used for different types of cargo, together with recollections from former staff. Some tags have faded lettering. A single tag might still tell us where a shipment was headed long ago."
+    },
+    {
+      "id": "news.news.town.23",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "小学校の手作り打楽器",
+      "topic_en": "the elementary school’s homemade percussion instruments",
+      "text": "小学校の音楽室に、児童が作った打楽器が並びました。子どもたちは箱の大きさを変えたり、中に木の実や小石を入れたりして、振ったときの音の違いを調べました。今後は授業で合奏にも使う予定です。どんな組み合わせで演奏するのか、耳を傾けてみたいものです。",
+      "en": "Homemade percussion instruments are on display in the elementary school music room. Pupils experimented with different box sizes and fillings, including nuts and pebbles, to compare the sounds they made when shaken. The instruments will also be used in ensemble lessons. I'd like to hear what the children come up with when they play them together."
+    },
+    {
+      "id": "news.news.town.24",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "岬へ向かう道の木製の柵",
+      "topic_en": "the wooden fence along the road to the cape",
+      "text": "岬へ向かう道で、木製の柵の塗り直しが行われました。作業員は傷みの少ない部分も点検し、古い塗料を落としたうえで、木目が見える仕上げにそろえました。海に近い区間から順に作業を進めたそうです。木の色合いを残す仕上げは、岬の風景にもよく合いそうです。",
+      "en": "The wooden fence along the road to the cape has been repainted. Workers inspected even the less worn sections, removed old paint, and applied a finish that leaves the wood grain visible. They began with the stretches closest to the sea. I think that natural wood finish will fit in nicely with the scenery around the cape."
+    },
+    {
+      "id": "news.news.town.25",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [
+        "紙舟堂"
+      ],
+      "topic": "紙舟堂の昔の折り紙展",
+      "topic_en": "the traditional origami exhibition at Kamifunedo",
+      "text": "商店街の紙舟堂で、昔の折り紙の見本が公開されました。店に保管されていた折り方の記録を写し、途中まで折った紙と完成品を並べて、来場者が手に取れるようにしています。見本には舟の形もあるそうです。店の名前にちなみ、わたしはまず舟から折ってみたいですね。",
+      "en": "Kamifunedo on the shopping street is displaying examples of old origami designs. Folding instructions from the shop's archives have been copied, with partly folded and finished examples that visitors can pick up. Among the designs are paper boats. Given the shop's name, which means paper boat hall, I think I'd start with one of those."
+    },
+    {
+      "id": "news.news.town.26",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "集会所での島の方言記録",
+      "topic_en": "the recording of island dialect at the community hall",
+      "text": "町の集会所で、島の方言を記録する聞き取りが行われました。住民が日常の道具や仕事を表す言葉を紹介し、実際の会話でどう使うかも含めて音声に残しています。同じ言葉でも地区によって発音が違うそうです。文字だけでは伝わらない違いを聞いてみたいですね。",
+      "en": "Interviews were held at the community hall to document the island's dialect. Residents are recording words for everyday tools and tasks, along with examples of how they are used in conversation. Apparently, even the same word can sound different from one district to another. I'd like to hear those differences that are hard to capture in writing."
+    },
+    {
+      "id": "news.news.town.27",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "駅前の自転車用空気入れ",
+      "topic_en": "the bicycle pumps outside the station",
+      "text": "駅前の自転車置き場で、備え付けの空気入れの点検が行われました。職員がホースや持ち手の状態を確かめ、使い方を示す絵も、初めて利用する人向けに描き直しました。利用者が自分で手入れできる場所があるのは便利ですね。出発前に空気圧を確認しておきたいものです。",
+      "en": "The public bicycle pumps outside the station have been inspected. Staff checked their hoses and handles and updated the illustrated instructions for first-time users. It's handy to have somewhere to look after your own bicycle. Checking tire pressure before setting off is a good habit."
+    },
+    {
+      "id": "news.news.town.28",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "灯台のレンズの断面模型",
+      "topic_en": "the lighthouse lens cross-section model",
+      "text": "灯台の資料展示室に、かつて使われていたレンズの断面模型が加わりました。レンズの厚みや曲面の形を再現し、光がどのように集められるかを矢印で示した説明も添えられています。普段は遠くから眺める灯台ですが、今度は明かりを作る仕組みをじっくり見てみたいと思います。",
+      "en": "A cross-section model of a historic lighthouse lens has been added to the lighthouse exhibition room. It reproduces the thickness and curved surfaces of the lens, with arrows illustrating how the light is focused. I usually look at the lighthouse from a distance, but this time I'd like to take a closer look at how its beam is produced."
+    },
+    {
+      "id": "news.news.town.29",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [
+        "砂紋写真室"
+      ],
+      "topic": "砂紋写真室の路地写真展",
+      "topic_en": "the alleyway photography exhibition at Samon Photo Studio",
+      "text": "砂紋写真室では、町の路地を撮影した写真展が開かれています。撮影した住民は、建物の窓枠や石段、道の曲がり方など、普段通り過ぎてしまう場所を記録したと話しています。撮影場所を記した地図も展示されました。写真を手がかりに、わたしも知らない路地を歩いてみたいです。",
+      "en": "An exhibition of photographs of the town's alleyways is underway at Samon Photo Studio. The local photographers say they focused on easily overlooked details such as window frames, stone steps and bends in the road. A map shows where the pictures were taken. I'd like to use the photographs as a guide to explore some unfamiliar lanes."
+    },
+    {
+      "id": "news.news.town.30",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "古い漁具を使った教材",
+      "topic_en": "the teaching materials made from old fishing gear",
+      "text": "港の作業場で、傷んだ漁具を再利用した教材が作られました。漁業関係者が網の一部を切り出し、結び目の作り方や浮きの取り付け方を学べるよう、使い方の説明を添えています。教材は学校へ届けられる予定です。漁具の工夫を実物から学べる授業は、なかなか貴重だと思います。",
+      "en": "Teaching materials made from worn fishing gear have been prepared at a harbor workshop. Fishing workers have cut sections from old nets and added instructions showing how knots are tied and floats are attached. The materials will be delivered to schools. I think there's real value in learning about the ingenuity of fishing equipment from the gear itself."
+    },
+    {
+      "id": "news.news.town.31",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "図書館の読み聞かせ台",
+      "topic_en": "the library’s new storytime book stand",
+      "text": "町の図書館で、絵本の読み聞かせに使う台が新しくなりました。本を置く面の角度を変えられるほか、大きな絵本も広げられるよう、台の幅が広くなりました。職員は後ろの席からも絵が見えるか確かめたそうです。読み手が身振りを交える余裕もできそうですね。",
+      "en": "The town library has a new book stand for storytime sessions. Its angle is adjustable, and the wider surface accommodates large picture books. Staff also checked that the illustrations could be seen from the back row. It should give the storyteller a little more freedom to use their hands while reading."
+    },
+    {
+      "id": "news.news.town.32",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "工場見学室の工程展示",
+      "topic_en": "the manufacturing process display at the factory",
+      "text": "島の工場の見学室で、製品ができるまでの工程を紹介する展示が更新されました。材料の見本を作業の順番に並べ、加工する前と後の形や表面の違いを比べられるようになっています。完成品だけを見ていたときには気づかなかった、職人の仕事も見えてきそうです。",
+      "en": "The visitor room at an island factory has updated its display explaining how products are made. Material samples are arranged in production order, showing how their shapes and surfaces change through processing. It should reveal some of the skilled work that's easy to miss when you only see the finished product."
+    },
+    {
+      "id": "news.news.town.33",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "商店街の植木の当番表",
+      "topic_en": "the plant care roster on the shopping street",
+      "text": "商店街の通路に並ぶ植木について、店の人たちが世話をするための当番表を作りました。水やりや落ち葉の片づけを行った人が、作業ごとに印をつける仕組みです。土の乾き具合も書き添えられるそうです。植木の様子が、店同士のちょっとした話題にもなりそうですね。",
+      "en": "Shopkeepers have drawn up a roster to care for the plants lining the shopping street. Anyone who waters the plants or clears fallen leaves marks the relevant task on the chart. There is also space to note how dry the soil is. The plants may well become a regular topic of conversation between neighboring shops."
+    },
+    {
+      "id": "news.news.town.34",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "小学校の長さを測る実習",
+      "topic_en": "the elementary school’s measuring exercise",
+      "text": "小学校の授業で、身近な物の長さを測る実習が行われました。児童は教室の机や窓枠を定規や巻き尺で測り、使った道具と測定結果を記録しました。測る位置によって結果が変わることも確かめたそうです。わたしも机の幅となると、毎日使っていても正確には答えられませんね。",
+      "en": "Elementary school pupils took part in a lesson on measuring everyday objects. They used rulers and tape measures to record the dimensions of classroom desks and window frames, noting which tools they used. They also checked how measurements changed depending on where they measured. I use a desk every day, but I couldn't tell you exactly how wide it is."
+    },
+    {
+      "id": "news.news.town.35",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "公民館の布の人形劇",
+      "topic_en": "the cloth puppet show at the civic hall",
+      "text": "町の公民館では、古い布を使った人形劇の練習が行われています。参加者が手分けして人形の衣装や舞台の幕を作り、人形を動かす役とせりふを読む役で呼吸を合わせています。幕の端には衣装と同じ柄の布も使われたそうです。舞台のどこにその柄が現れるか、探してみたいですね。",
+      "en": "Rehearsals are underway at the civic hall for a puppet show made with old fabric. Participants have shared the work of making costumes and curtains, while puppeteers and voice performers practice coordinating their roles. Some of the costume fabric was also used along the edge of the curtain. I'd like to see where that pattern turns up onstage."
+    },
+    {
+      "id": "news.news.town.36",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "港の待合所の歴史年表",
+      "topic_en": "the island history timeline in the harbor waiting room",
+      "text": "港の待合所に、島の歴史を紹介する年表が掲示されました。昔の港の写真を添え、船着き場の位置や建物がどのように変わったかを年代順にたどる内容です。今も残る建物には印がつけられています。船を待ちながら、窓の外と昔の写真を見比べるのもよさそうです。",
+      "en": "A timeline of the island's history has been put up in the harbor waiting room. Historic photographs trace changes in the location of docks and buildings over the years. Buildings that still stand today are marked. Comparing the old photographs with the view outside might be a nice way to spend the time waiting for a boat."
+    },
+    {
+      "id": "news.news.town.37",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [
+        "木鳴り工房"
+      ],
+      "topic": "木鳴り工房の木材の音展",
+      "topic_en": "the sounds of wood exhibition at Kinari Workshop",
+      "text": "木鳴り工房で、木材の種類による音の違いを紹介する展示が開かれています。同じ大きさに切った木片が並び、来場者は小さなばちでたたいて、それぞれの響きを比べられます。木材の名前も添えられています。見た目だけでなく、音で木を覚えるというのも新鮮ですね。",
+      "en": "Kinari Workshop is holding an exhibition on the different sounds produced by different kinds of wood. Visitors can tap equally sized wooden blocks with a small mallet and compare their tones. Each block is labeled with the type of wood. Learning to recognize wood by its sound rather than just its appearance strikes me as a fresh approach."
+    },
+    {
+      "id": "news.news.town.38",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "郵便窓口の手紙の展示",
+      "topic_en": "the letter-writing display at the post office",
+      "text": "町の郵便窓口で、手紙の書き方を紹介する小さな展示が始まりました。封筒の見本や宛名の書き方の説明に加え、住民から寄せられた昔のペンや便箋も並んでいます。道具によって文字の太さが変わることも紹介されています。久しぶりに手書きの便りを出したくなりました。",
+      "en": "A small exhibition on letter writing has opened at the town post office. Alongside sample envelopes and addressing instructions are old pens and stationery contributed by residents. The display also shows how different writing tools produce lines of different thicknesses. It's made me want to send a handwritten letter for the first time in a while."
+    },
+    {
+      "id": "news.news.town.39",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "駅前通路の待ち合わせの絵",
+      "topic_en": "the meeting-point painting outside the station",
+      "text": "駅前の通路に、待ち合わせの目印となる大きな絵が掲示されました。島の山並みを描いた作品で、町の絵画教室の参加者が分担して描き、最後に色合いをそろえたということです。絵には港から見える山も描かれています。これからは山の絵の前で、という待ち合わせが増えそうです。",
+      "en": "A large painting has been put up in the passage outside the station as a meeting point. Members of the town's painting class worked on different sections of the island's mountain scenery before bringing the colors together. The painting includes mountains visible from the harbor. I imagine “meet me by the mountain painting” will become a familiar phrase."
+    },
+    {
+      "id": "news.news.town.40",
+      "station": "news",
+      "kind": "news",
+      "when": "town",
+      "names": [],
+      "topic": "集会所の道具の手入れ講習",
+      "topic_en": "the household tool maintenance workshop",
+      "text": "町の集会所で、家庭で使う道具の手入れを学ぶ会が開かれました。参加者は木の持ち手を磨き、金具の緩みを確かめる方法を学びました。長く使ってきた道具を持参し、手入れの仕方を相談する人もいたそうです。わたしも家の道具箱を、一度ゆっくり見直してみようと思います。",
+      "en": "A workshop on caring for household tools was held at the community hall. Participants learned how to smooth wooden handles and check for loose fittings. Some brought tools they had used for years and asked for maintenance advice. I think it's about time I took a proper look through my own toolbox."
+    }
+  ]
+}
