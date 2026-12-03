@@ -5,7 +5,7 @@ import type { WorldChoice } from "../world-choice.ts";
 import { platform } from "../platform/index.ts";
 import { creditLine } from "./credit.ts";
 import { lang, tr } from "../shared/i18n.ts";
-import { ALL_MAP_LAYERS, DEFAULT_MAP_LAYERS, type GameMapLayer, MAP_LAYERS, type MapLayerKey, migrateMapLayers, parseMapLayers, WorldMap } from "./world-map.ts";
+import { ALL_MAP_LAYERS, DEFAULT_MAP_LAYERS, type GameMapLayer, MAP_LAYERS, type MapLayerKey, parseMapLayers, WorldMap } from "./world-map.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -17,9 +17,8 @@ const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ""
 
 const MPP_KEY = "map-mpp";
 /** 地図に出す物の絞り込み（MAP_LAYERS の key の並び）。端末に覚えておく */
-const LAYERS_KEY = "map-layers2";
-/** 縄張りを既定で出していた頃の保存（2026-12-01 まで） */
-const OLD_LAYERS_KEY = "map-layers";
+const LAYERS_KEY = "map-layers3";
+// 2026-12-03 に始めの組を「住所・頼み事」だけにした時、覚える所を map-layers3 に替えた（前の組は引き継がず、新しい始めの組から）
 
 /** 地図の下の案内（Game が日本語で組んだ文）を今の言語にする。形の分かる物だけ組み直し、ほかは tr */
 function infoText(text: string): string {
@@ -69,13 +68,7 @@ export class MapOverlay {
     // 出す物の札（上の帯。押すたびに出す・出さないを切り替える。「全部」は全部出す／全部消す）
     void (async () => {
       const t = await platform.storage.load(LAYERS_KEY);
-      if (t !== null) this.layers = parseMapLayers(t);
-      else {
-        // 前の形で覚えた組は、縄張りを一度だけ外して移す（経営と縄張り争いの草案 19.3、R12）
-        const moved = migrateMapLayers(await platform.storage.load(OLD_LAYERS_KEY));
-        this.layers = moved ?? new Set(DEFAULT_MAP_LAYERS);
-        if (moved) void platform.storage.save(LAYERS_KEY, JSON.stringify([...moved]));
-      }
+      this.layers = t !== null ? parseMapLayers(t) : new Set(DEFAULT_MAP_LAYERS);
       this.applyLayers();
     })();
     const chips = h("div", "map-layers", "", this.root);
@@ -149,6 +142,11 @@ export class MapOverlay {
 
   /** 段でまだ出さない絞り込み（開放の草案）。その札を隠し、地図にも出さない。覚えた組は変えない */
   private avail: ReadonlySet<MapLayerKey> = ALL_MAP_LAYERS;
+
+  /** 出している物（小地図も同じ物だけ出す。2026-12-03 のユーザーの指定） */
+  shown(k: MapLayerKey): boolean {
+    return this.layers.has(k) && this.avail.has(k);
+  }
   setAvailable(keys: ReadonlySet<MapLayerKey>) {
     this.avail = keys;
     this.applyLayers();

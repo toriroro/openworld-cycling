@@ -216,7 +216,7 @@ export const BARS = 8;
 /** 合図の後、語り始めるまで（秒）。radio-script.ts の VOICE_FROM_S と同じ */
 export const TRIVIA_HEAD_S = 2.0;
 /** 段落と段落の間（秒）【初期値】 */
-export const TRIVIA_PARA_S = 0.8;
+export const TRIVIA_PARA_S = 1.4; // 2026-12-03 のユーザーの指定「一文ごとに少し間を」で 0.8 から延ばした
 /** 語り終えてから次の曲まで（秒）【初期値】 */
 export const TRIVIA_TAIL_S = 2.5;
 

@@ -175,7 +175,7 @@ export class Hud {
     const help = h("div", "ride-help", "", info);
     for (const [k, ja, en] of [
       ["legs", "脚: 急ぐ・全力で減る。ゆっくり・止まると戻る。尽きると 20% まで遅い", "Legs: drop at Hurry / Sprint, refill at Easy / Stop. When spent, slow until 20%"],
-      ["energy", "体力: 漕ぐと減る。食べる・休むと戻る", "Energy: drops as you ride. Eat or rest to refill"],
+      ["energy", "体力: 漕ぐと減る。食事をとる・休むと戻る", "Energy: drops as you ride. Eat or rest to refill"],
       ["care", "自転車: 走ると傷む。自転車店で直す", "Bike: wears as you ride. Fix at a bike shop"],
     ] as const) {
       const line = h("div", `ride-help-line help-${k}`, "", help);
@@ -201,9 +201,31 @@ export class Hud {
       if (unit) h("span", "stat-unit", unit, box);
       this.stats[key] = v;
     }
-    // 上の真ん中の時計（世界の時刻と曜日。2026-12-03 のユーザーの指定）
+    // 右上の時計（世界の時刻。2026-12-03 のユーザーの指定: はじめ上の真ん中に文字で置き、同じ日に時計の形にして右上へ）。
+    // 文字盤に短針・長針、左に曜日。夜は文字盤を暗く
     this.topClock = h("div", "hud-clock hidden", "", this.root);
-    this.topClock.setAttribute("aria-label", tr("時刻"));
+    this.topClock.setAttribute("role", "img");
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "-20 -20 40 40");
+    svg.classList.add("hud-clock-face");
+    const add = (tag: string, attrs: Record<string, string>) => {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      svg.appendChild(e);
+      return e;
+    };
+    add("circle", { r: "18.5", class: "dial" });
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const r0 = i % 3 === 0 ? 13.5 : 15.2;
+      add("line", { x1: String(Math.sin(a) * r0), y1: String(-Math.cos(a) * r0), x2: String(Math.sin(a) * 16.8), y2: String(-Math.cos(a) * 16.8), class: i % 3 === 0 ? "tick major" : "tick" });
+    }
+    this.clockHour = add("line", { x1: "0", y1: "2", x2: "0", y2: "-9", class: "hand hour" });
+    this.clockMin = add("line", { x1: "0", y1: "3", x2: "0", y2: "-14.5", class: "hand min" });
+    add("circle", { r: "1.6", class: "pin" });
+    this.topClock.appendChild(svg);
+    this.clockDay = h("span", "hud-clock-day", "", this.topClock);
     // 今いる所（配達の草案 27 章）: 方位磁針（上が進む向き、赤い印が北）、丁目と進む方角、2 行目に道の名前・標高など
     this.roadEl = h("div", "road-name", "", this.root);
     const comp = h("div", "where-compass", "", this.roadEl);
@@ -583,6 +605,10 @@ export class Hud {
   }
 
   private topClock!: HTMLElement;
+  private clockHour!: SVGElement;
+  private clockMin!: SVGElement;
+  private clockDay!: HTMLElement;
+  private clockShown = "";
 
   update(st: HudState) {
     this.stats.speed.textContent = (st.speed * 3.6).toFixed(1);
@@ -592,8 +618,18 @@ export class Hud {
     this.stats.clock.parentElement!.classList.toggle("hidden", st.hour === undefined);
     this.topClock.classList.toggle("hidden", st.hour === undefined);
     if (st.hour !== undefined) {
-      const t = `${st.weekday ? `${tr(st.weekday)} ` : ""}${fmtHour(st.hour)}`;
-      if (this.topClock.textContent !== t) this.topClock.textContent = t;
+      const t = fmtHour(st.hour);
+      if (t !== this.clockShown) {
+        this.clockShown = t;
+        const [hh, mm] = t.split(":").map(Number);
+        this.clockHour.setAttribute("transform", `rotate(${((hh % 12) + mm / 60) * 30})`);
+        this.clockMin.setAttribute("transform", `rotate(${mm * 6})`);
+        this.topClock.setAttribute("aria-label", `${tr("時刻")} ${t}`);
+        this.topClock.classList.toggle("night", hh >= 18 || hh < 5);
+      }
+      const day = st.weekday ? tr(st.weekday) : "";
+      if (this.clockDay.textContent !== day) this.clockDay.textContent = day;
+      this.clockDay.classList.toggle("hidden", !day);
     }
     if (st.hour !== undefined) this.stats.clock.textContent = `${st.weekday ? `${tr(st.weekday)} ` : ""}${fmtHour(st.hour)}${st.weather ? ` ${tr(st.weather)}` : ""}`;
     this.stats.watts.textContent = String(Math.round(st.watts));
@@ -687,7 +723,87 @@ export class Hud {
     // ペースで漕ぐ間は「漕ぐ」を出さない（タッチの操作を減らす。配達の草案 27.6）
     this.pedalBtn.classList.toggle("hidden", !!st.onTrainer || st.pace != null);
     this.uturnBtn.classList.toggle("hidden", !st.canUTurn);
+    // U ターンは、ペースの列があればその右端（「休む」の横）に置く（2026-12-03 のユーザーの指定）。無ければ右上
+    const inRow = this.uturnBtn.parentElement === this.paceRow;
+    if (st.pace != null && !inRow) {
+      this.paceRow.appendChild(this.uturnBtn);
+      this.uturnBtn.classList.add("pace-btn");
+    } else if (st.pace == null && inRow) {
+      this.root.appendChild(this.uturnBtn);
+      this.uturnBtn.classList.remove("pace-btn");
+    }
     this.updateBranch(st.upcoming);
+    this.fitPace();
+    this.dockBranch();
+  }
+
+  private dockKey = "";
+  private fitKey = "";
+
+  /**
+   * タッチ端末の横画面: ペースの列を、左下の操作ボタンと開いたスマホ（どちらも動かせる）の間の空きに収める（画面の真ん中を優先）。
+   * 入りきらなければボタンを細くする（下限 40px）。U ターン・「休む」を足して列が長くなり、スマホの下に隠れたため（2026-12-03）
+   */
+  private fitPace() {
+    const bar = this.paceBar;
+    const on = this.root.classList.contains("has-touch") && innerWidth > innerHeight && !bar.classList.contains("hidden");
+    if (!on) {
+      if (this.fitKey) {
+        this.fitKey = "";
+        bar.style.left = bar.style.transform = "";
+        bar.style.removeProperty("--pace-w");
+      }
+      return;
+    }
+    const row = this.paceRow.getBoundingClientRect();
+    const n = [...this.paceRow.children].filter((e) => (e as HTMLElement).offsetWidth > 0).length;
+    const css = getComputedStyle(document.documentElement);
+    let lo = parseFloat(css.getPropertyValue("--safe-l")) || 0;
+    let hi = innerWidth - (parseFloat(css.getPropertyValue("--safe-r")) || 0);
+    const obstacles = [...this.root.querySelectorAll<HTMLElement>(".touch-btn"), ...document.querySelectorAll<HTMLElement>(".phone")];
+    for (const e of obstacles) {
+      if (e.offsetWidth === 0 || e.closest(".hidden")) continue;
+      const q = e.getBoundingClientRect();
+      if (q.bottom < row.top || q.top > row.bottom) continue;
+      if (q.left + q.width / 2 < innerWidth / 2) lo = Math.max(lo, q.right);
+      else hi = Math.min(hi, q.left);
+    }
+    lo += 8;
+    hi -= 8;
+    const gap = 3;
+    const w = Math.max(40, Math.min(50, Math.floor((hi - lo - gap * (n - 1)) / Math.max(1, n))));
+    const width = n * w + gap * Math.max(0, n - 1);
+    // 画面の真ん中に置けるなら真ん中、ぶつかる時だけずらす
+    const mid = Math.max(lo + width / 2, Math.min(hi - width / 2, innerWidth / 2));
+    const key = `${w}|${Math.round(mid)}`;
+    if (key === this.fitKey) return;
+    this.fitKey = key;
+    bar.style.setProperty("--pace-w", `${w}px`);
+    bar.style.left = `${Math.round(mid)}px`;
+  }
+  /**
+   * タッチ端末の横画面では、分岐の案内をペースの列のすぐ上に、ペースの列と同じ幅で薄く置く（2026-12-03 のユーザーの指定:
+   * 交差点の左右と加減速が離れていて直感的でない。目の前を狭めないよう薄く）。ペースの列が無い時は CSS の置き場所（右上）
+   */
+  private dockBranch() {
+    const b = this.branch;
+    const dock = this.root.classList.contains("has-touch") && innerWidth > innerHeight && !this.paceBar.classList.contains("hidden") && !b.classList.contains("hidden");
+    if (!dock) {
+      if (this.dockKey) {
+        this.dockKey = "";
+        b.classList.remove("docked");
+        b.style.left = b.style.width = b.style.bottom = "";
+      }
+      return;
+    }
+    const r = this.paceBar.getBoundingClientRect();
+    const key = `${Math.round(r.left)}|${Math.round(r.width)}|${Math.round(r.top)}|${innerHeight}`;
+    if (key === this.dockKey) return;
+    this.dockKey = key;
+    b.classList.add("docked");
+    b.style.left = `${Math.round(r.left)}px`;
+    b.style.width = `${Math.round(r.width)}px`;
+    b.style.bottom = `${Math.round(innerHeight - r.top + 4)}px`;
   }
 
   private updateBranch(u: Upcoming | null) {

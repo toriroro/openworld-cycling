@@ -318,6 +318,10 @@ html, body {
   top: calc(var(--safe-t) + 10px);
   right: calc(var(--safe-r) + 10px);
 }
+/* ペースの列の中（「休む」の横）では列に並べる */
+.pace-row .uturn {
+  position: static;
+}
 .pause-banner {
   position: fixed;
   left: 50%;
@@ -566,27 +570,69 @@ html, body {
   }
 }
 
-/* 上の真ん中の時計（世界の時刻と曜日。2026-12-03 のユーザーの指定） */
+/* 右上の時計（hud.ts。2026-12-03 のユーザーの指定: 時計の形で右上に）。文字盤と針、左に曜日（下の小地図に掛からないよう横に） */
 .hud-clock {
   position: fixed;
   top: calc(var(--safe-t) + 6px);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 2px 10px;
-  border-radius: 10px;
-  background: rgba(14, 18, 24, 0.72);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  right: calc(var(--safe-r) + 10px);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 4px;
   pointer-events: none;
 }
-/* タッチ端末の横画面は、上の列（今いる所・分岐・U ターン）がつながるので、その下の真ん中に */
-@media (orientation: landscape) {
-  .hud-root.has-touch .hud-clock {
-    top: calc(var(--safe-t) + 54px);
-  }
+.hud-clock-face {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+.hud-clock-face .dial {
+  fill: rgba(248, 246, 240, 0.92);
+  stroke: rgba(14, 18, 24, 0.85);
+  stroke-width: 1.5;
+}
+.hud-clock-face .tick {
+  stroke: #4b5563;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.hud-clock-face .tick.major {
+  stroke: #1f2937;
+  stroke-width: 1.6;
+}
+.hud-clock-face .hand {
+  stroke: #111827;
+  stroke-linecap: round;
+}
+.hud-clock-face .hand.hour {
+  stroke-width: 2.6;
+}
+.hud-clock-face .hand.min {
+  stroke-width: 1.6;
+}
+.hud-clock-face .pin {
+  fill: #e5484d;
+}
+.hud-clock.night .hud-clock-face .dial {
+  fill: rgba(30, 36, 48, 0.9);
+  stroke: rgba(240, 240, 240, 0.7);
+}
+.hud-clock.night .hud-clock-face .tick,
+.hud-clock.night .hud-clock-face .tick.major,
+.hud-clock.night .hud-clock-face .hand {
+  stroke: #f1f3f5;
+}
+.hud-clock-day {
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(14, 18, 24, 0.72);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+}
+/* U ターンが右上にある時（ペースの列が無い時）は、その左へ */
+.hud-root:has(> .btn.uturn:not(.hidden)) .hud-clock {
+  right: calc(var(--safe-r) + 104px);
 }
 
 /* 届けた時の左下の知らせ（result-toast.ts。2026-12-03 のユーザーの指定）。カットインの後に左からふっと出て、数秒で消える。押すと届けた画面 */
@@ -1414,6 +1460,29 @@ html, body {
   pointer-events: none;
   opacity: 0.6;
 }
+/* ログインの段（「ログインしている…」など）。点滅で動いていると分かるように */
+.account-error.working {
+  color: var(--ink);
+  animation: account-working 1.2s ease-in-out infinite;
+}
+@keyframes account-working {
+  50% {
+    opacity: 0.45;
+  }
+}
+/* アカウントの保存で読み込み直す間の幕（main.ts） */
+.reload-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #14181c;
+  color: #e8ecf0;
+  font-size: 15px;
+  animation: account-working 1.2s ease-in-out infinite;
+}
 .account-note {
   padding: 4px 0;
   font-size: 13px;
@@ -1704,6 +1773,18 @@ html, body {
     transform: translateY(-10px);
   }
 }
+/* ほかの配達員が受けた注文: 薄くして「受けた」の字だけ目立たせ、少ししたら消す（取り合い） */
+.phone-item.taken {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+.phone-item.taken .phone-remain {
+  color: #ff8a7a;
+  font-weight: 700;
+}
+.phone-item.taken .phone-bar {
+  visibility: hidden;
+}
 .phone-item.gone {
   opacity: 0;
   transform: translateX(30px);
@@ -1933,7 +2014,7 @@ html, body {
   gap: 3px;
 }
 .hud-root.has-touch .pace-btn {
-  width: 50px;
+  width: var(--pace-w, 50px);
   min-width: 0;
   min-height: 54px;
   padding: 0;
@@ -3653,8 +3734,49 @@ html, body {
     font-size: 11px;
   }
   /* 分岐の案内が出ている間は、今いる所を案内の左までに縮める */
-  .hud-root.has-touch:has(.branch:not(.hidden)) .road-name {
+  .hud-root.has-touch:has(.branch:not(.hidden):not(.docked)) .road-name {
     max-width: calc(100vw - var(--safe-l) - var(--safe-r) - 100px - 88px - 260px);
+  }
+}
+
+/* 分岐の案内をペースの列のすぐ上へ（hud.ts の dockBranch。2026-12-03 のユーザーの指定）。ペースの列と同じ幅で、高さを薄く。
+   左に「分岐まで」と距離を 1 行で、候補はその右に同じ幅で並べる */
+@media (orientation: landscape) {
+  .hud-root.has-touch .branch.docked {
+    top: auto;
+    right: auto;
+    transform: none;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 3px;
+    max-width: none;
+  }
+  .hud-root.has-touch .branch.docked .branch-dist {
+    flex: none;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .hud-root.has-touch .branch.docked .branch-row {
+    flex: 1;
+    gap: 3px;
+  }
+  .hud-root.has-touch .branch.docked .choice {
+    flex: 1;
+    min-width: 0;
+    min-height: 30px;
+    height: 30px;
+    padding: 0 4px;
+    justify-content: center;
+    border-radius: 8px;
+  }
+  .hud-root.has-touch .branch.docked .choice .arrow {
+    font-size: 15px;
   }
 }
 

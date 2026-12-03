@@ -63,6 +63,7 @@ import { JOURNEY_MAX_S, JourneySim } from "./sim/journey.ts";
 import { JourneyPanel } from "./ui/journey-panel.ts";
 import { AddressBook, type AddressPoint, banchiAt, shortAddress } from "./shared/world/address.ts";
 import type { Junction } from "./shared/world/types.ts";
+import { raceGapFactor, raceShare } from "./shared/order-race.ts";
 import { cancelFee, CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
 import { closeMask, closeReasonEn, mineId, newsLines, newsText, rivalLine } from "./shared/news.ts";
@@ -2295,7 +2296,9 @@ export class Game {
           return o;
         },
         // 雨の日は注文が増える（間隔が短い。2026-12-01）。所属のアプリの得意で間隔が変わる（13 章）
-        feedGapFactor(this.areas.size, this.areaRules.areas.length) * (this.weatherNow.kind === "rain" ? RAIN_ORDERS.gap : 1) * (this.joinedStyle() ? APP_STYLE_RULES[this.joinedStyle()!].gap : 1),
+        // ほかの配達員に取られる分は、届く間隔を縮めて補う（取り合い。order-race.ts）
+        feedGapFactor(this.areas.size, this.areaRules.areas.length) * (this.weatherNow.kind === "rain" ? RAIN_ORDERS.gap : 1) * (this.joinedStyle() ? APP_STYLE_RULES[this.joinedStyle()!].gap : 1) * raceGapFactor(raceShare(this.delivered)),
+        raceShare(this.delivered),
       );
     const limit = this.carry();
     const items = this.feed.items.map((it) => ({
@@ -2303,7 +2306,8 @@ export class Game {
       remain: it.until - time,
       life: it.until - it.at,
       fromHere: Math.hypot(it.order.pickup.x - p.x, it.order.pickup.z - p.z),
-      block: this.full ? L(`持てるのは ${limit} 件まで`, `Up to ${limit} orders`) : this.blockOf(it.order),
+      block: it.takenAt !== undefined ? L("ほかの配達員が受けた", "Taken by another courier") : this.full ? L(`持てるのは ${limit} 件まで`, `Up to ${limit} orders`) : this.blockOf(it.order),
+      taken: it.takenAt !== undefined,
       here: false,
       sameWay: this.deliveries.length > 0 && sameWay(it.order, this.deliveries),
       contested: this.contestedDrop(it.order),
@@ -2311,7 +2315,7 @@ export class Game {
     }));
     // 目の前の頼み事・家からの発送も配達アプリの一覧の先頭に出す（受ける所をアプリにそろえる。30 章）
     const c = this.cardOffer;
-    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? L(`持てるのは ${limit} 件まで`, `Up to ${limit} orders`) : this.blockOf(c.order), here: true, sameWay: false, contested: this.contestedDrop(c.order), talk: this.requestTalk(c.order) });
+    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? L(`持てるのは ${limit} 件まで`, `Up to ${limit} orders`) : this.blockOf(c.order), taken: false, here: true, sameWay: false, contested: this.contestedDrop(c.order), talk: this.requestTalk(c.order) });
     this.phone.update(items, "");
   }
 
@@ -2348,7 +2352,7 @@ export class Game {
       this.acceptCardOffer();
       return;
     }
-    const it = this.feed.items.find((x) => x.order.no === no);
+    const it = this.feed.open().find((x) => x.order.no === no);
     if (!it || this.full || this.blockOf(it.order)) return;
     this.feed.take(no);
     this.offer = it.order;
@@ -3931,7 +3935,7 @@ export class Game {
       {
         id: "energy",
         when: () => !this.driving && this.stamina.energyShare < 0.5 && this.feat.shops,
-        text: "体力は走るほど減ります。自販機・店（小地図の水色の点・橙の丸）で食べると戻ります。",
+        text: "体力は走るほど減ります。自販機・店で食事をとると戻ります。場所は地図の「店」「自販機」で出せます。",
         target: () => root.querySelector<HTMLElement>(".gauge-energy"),
         seconds: 12,
       },
@@ -5577,7 +5581,25 @@ export class Game {
     // 小地図（10 回／秒）と世界地図の表示
     if (pose && t - this.minimapT > 100) {
       this.minimapT = t;
-      this.minimap.draw({ roads: this.roads.roadEntries(), pois: this.roads.pois.values(), ridden: this.ridden, stamped: this.stampSet, x: pose.x, z: pose.z, dx: pose.dx, dz: pose.dz, goal, landmarks: this.landmarkMarks(), work: this.workMarks(), targets: this.deliveryMarks(), route: this.routeLine(), rests: this.restStops, plants: this.plantMarks() });
+      // 地図で出していない物は、小地図にも出さない（2026-12-03 のユーザーの指定）。行き先の名所は出す
+      const on = (k: Parameters<MapOverlay["shown"]>[0]) => this.mapOverlay.shown(k);
+      this.minimap.draw({
+        roads: this.roads.roadEntries(),
+        pois: on("shop") ? this.roads.pois.values() : [],
+        ridden: this.ridden,
+        stamped: this.stampSet,
+        x: pose.x,
+        z: pose.z,
+        dx: pose.dx,
+        dz: pose.dz,
+        goal,
+        landmarks: this.landmarkMarks().filter((l) => l.goal || on("spot")),
+        work: on("work") ? this.workMarks() : [],
+        targets: this.deliveryMarks(),
+        route: this.routeLine(),
+        rests: this.restStops.filter((r) => on(r.kind === "vending" ? "vending" : "shop")),
+        plants: on("plant") ? this.plantMarks() : [],
+      });
       this.warnLowEnergy(pose);
       this.warnCare(pose);
       this.updateCargo();

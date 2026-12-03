@@ -145,12 +145,22 @@ export class AccountPanel {
         err.textContent = tr(problem);
         return;
       }
-      err.textContent = tr("確かめている");
+      // 今どの段かを出す（ログインに時間がかかると止まって見えたため。2026-12-03 のユーザーの指摘）
+      const step = (t: string) => {
+        err.textContent = `${tr(t)}…`;
+        err.classList.add("working");
+        submit.textContent = tr(t);
+      };
+      step("この端末の保存を書いている");
       void this.run(async () => {
         try {
           await this.onSaveNow();
+          step(kind === "login" ? "ログインしている" : "アカウントを作っている");
           const res = kind === "login" ? await api.login(loginId, pw.value) : await api.register(loginId, pw.value);
+          step("アカウントの保存を受け取っている");
           const r = await acc.signIn(res);
+          err.classList.remove("working");
+          submit.textContent = tr(kind === "login" ? "ログイン" : "作ってログイン");
           if (r.canTakeGuest) this.renderTakeGuest();
           else if (r.check === "conflict") await this.render();
           else if (r.check !== "updated" && !(await acc.accountHasLocal())) {
@@ -159,6 +169,8 @@ export class AccountPanel {
             await this.render();
           } else this.onReload(false);
         } catch (e) {
+          err.classList.remove("working");
+          submit.textContent = tr(kind === "login" ? "ログイン" : "作ってログイン");
           err.textContent = tr(e instanceof ApiError ? e.message : "ログインできなかった");
         }
       });

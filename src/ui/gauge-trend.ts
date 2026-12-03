@@ -83,7 +83,7 @@ export function gaugeText(kind: "legs" | "energy" | "plain", v: number, rate: nu
   const pct = Math.max(0, Math.min(100, Math.round(v * 100)));
   if (kind === "plain") return { text: `${pct}%`, tone: "", level: 0 };
   if (out && kind === "legs") return { text: L("尽きた 20%まで遅い", "Spent: slow to 20%"), tone: "out", level: 0 };
-  if (out && kind === "energy") return { text: L("尽きた 食べると戻る", "Empty: eat to refill"), tone: "out", level: 0 };
+  if (out && kind === "energy") return { text: L("尽きた 食事をとると戻る", "Empty: eat to refill"), tone: "out", level: 0 };
   if (rate < -STILL && v > 0) return { text: "▼", tone: "down", level: trendLevel(kind, rate) };
   if (rate > STILL && pct < 100) return { text: "▲", tone: "up", level: trendLevel(kind, rate) };
   return { text: "", tone: "", level: 0 };

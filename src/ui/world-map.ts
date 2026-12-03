@@ -114,8 +114,11 @@ export const MAP_LAYERS = [
 ] as const;
 export type MapLayerKey = (typeof MAP_LAYERS)[number]["key"];
 export const ALL_MAP_LAYERS: ReadonlySet<MapLayerKey> = new Set(MAP_LAYERS.map((l) => l.key));
-/** 始めに出す物: 縄張りの色は外す（経営の画面の商圏のタブで見る。経営と縄張り争いの草案 19.3） */
-export const DEFAULT_MAP_LAYERS: ReadonlySet<MapLayerKey> = new Set([...ALL_MAP_LAYERS].filter((k) => k !== "turf"));
+/**
+ * 始めに出す物: 住所と頼み事だけ（2026-12-03 のユーザーの指定: 自販機・店などの丸が多くて見づらい）。
+ * 前は縄張りの色だけを外していた（経営と縄張り争いの草案 19.3）
+ */
+export const DEFAULT_MAP_LAYERS: ReadonlySet<MapLayerKey> = new Set<MapLayerKey>(["address", "work"]);
 
 /** 保存した文字列から、出す物の組を読む。読めなければ始めの組 */
 export function parseMapLayers(text: string | null): Set<MapLayerKey> {

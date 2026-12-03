@@ -55,6 +55,8 @@ export interface PhoneItem {
   block: string | null;
   /** 目の前の頼み事・家からの発送（止まった所で頼まれた。消える時間の帯を出さない。配達の草案 30 章） */
   here?: boolean;
+  /** ほかの配達員が受けた（取り合い。少しの間薄く見せてから消す。2026-12-03 のユーザーの指定） */
+  taken?: boolean;
   /** 持っている注文と同じ方面（配達の草案 36.8 の 81） */
   sameWay?: boolean;
   /** 届け先が接戦の丁目（自分が持ち主か 2 番手。経営と縄張り争いの草案 5.3） */
@@ -379,7 +381,7 @@ export class OrderPhone {
 
   /** 一覧を描き直す（届いた物を足し、消えた物を薄くしてから外す） */
   update(items: PhoneItem[], note: string) {
-    const n = items.length;
+    const n = items.filter((it) => !it.taken).length;
     const c = n ? L(`${n} 件`, `${n}`) : "";
     if (this.count.textContent !== c) this.count.textContent = c;
     if (this.homeBadge.textContent !== (n ? String(n) : "")) this.homeBadge.textContent = n ? String(n) : "";
@@ -416,11 +418,12 @@ export class OrderPhone {
       }
       prev = r.root;
       // 一覧から消えるまで（受けられる残り）。届ける期限（上の行の右）と取り違えないよう「受付」と書く
-      const left = it.here ? tr("目の前") : L(`受付 残り ${fmtDuration(it.remain)}`, `Accept ${fmtDuration(it.remain)}`);
+      const left = it.taken ? L("ほかの配達員が受けた", "Taken by another courier") : it.here ? tr("目の前") : L(`受付 残り ${fmtDuration(it.remain)}`, `Accept ${fmtDuration(it.remain)}`);
       if (r.remain.textContent !== left) r.remain.textContent = left;
       r.bar.style.transform = `scaleX(${it.here ? 1 : Math.max(0, Math.min(1, it.remain / it.life))})`;
       r.root.classList.toggle("soon", !it.here && it.remain < 15);
       r.root.classList.toggle("here", !!it.here);
+      r.root.classList.toggle("taken", !!it.taken);
       r.way.classList.toggle("hidden", !it.sameWay);
       r.fight.classList.toggle("hidden", !it.contested);
       const from = it.order.pickedAtStart ? L("その場で受け取り", "Pickup here") : placeName(it.order.pickup.name);

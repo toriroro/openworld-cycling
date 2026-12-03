@@ -144,6 +144,11 @@ if (q.get("mode") === "m2" && devTools) {
   accountPanel.onSaveNow = () => game.save();
   accountPanel.onReload = (save) => {
     if (!save) game.blockSave = true;
+    // 読み込み直す間（アプリでは数秒かかる）に止まって見えないよう、幕を出す（2026-12-03 のユーザーの指摘）
+    const cover = document.createElement("div");
+    cover.className = "reload-cover";
+    cover.textContent = L("アカウントの保存で読み込み直している…", "Reloading with your account's save…");
+    document.body.appendChild(cover);
     // ログインしてサーバーの保存を読む時は、ホームを通さずに続きから（2026-12-03 のユーザーの指定）
     if (account.isLoggedIn()) {
       const u = new URL(location.href);

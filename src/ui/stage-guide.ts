@@ -70,7 +70,7 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
         },
         {
           face: "point",
-          text: L(`食べると体力が戻るよ。自転車店では修理と、リアキャリア（${yen(n.carrierCost)}）が買えるよ。`, `Eating restores energy. The bike shop does repairs and sells the rear rack (${yen(n.carrierCost)}).`),
+          text: L(`食事をとると体力が戻るよ。自転車店では修理と、リアキャリア（${yen(n.carrierCost)}）が買えるよ。`, `Eating restores energy. The bike shop does repairs and sells the rear rack (${yen(n.carrierCost)}).`),
           marks: [{ mark: "bike", label: L("自転車店", "Bike shop") }],
           target: t.minimap,
         },

@@ -46,7 +46,7 @@ describe("脚・体力の棒の増減（配達の草案 44 章）", () => {
 
   it("尽きた時の字と、満タンの字", () => {
     expect(gaugeText("legs", 0.05, 0.001, true).text).toBe("尽きた 20%まで遅い");
-    expect(gaugeText("energy", 0, 0, true).text).toBe("尽きた 食べると戻る");
+    expect(gaugeText("energy", 0, 0, true).text).toBe("尽きた 食事をとると戻る");
     expect(gaugeText("plain", 0, 0, true).text).toBe("0%");
     expect(gaugeText("legs", 1, 0.001, false).text).toBe("");
   });

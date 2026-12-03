@@ -101,6 +101,8 @@ async function synth(job, v, wavPath) {
   Object.assign(q, { speedScale: v.speed, prePhonemeLength: 0.05, postPhonemeLength: 0.05, outputSamplingRate: 48000 });
   // AivisSpeech の intonationScale はスタイルの感情の強さ（1 が既定。小さいほど落ち着く）
   if (engineOf(v) === "aivis" && v.emotion !== undefined) q.intonationScale = v.emotion;
+  // 文と文の間の長さ（AivisSpeech。VOICEVOX は shape.pause。2026-12-03）
+  if (engineOf(v) === "aivis" && v.pause !== undefined) q.pauseLengthScale = v.pause;
   if (engineOf(v) === "voicevox") {
     Object.assign(q, { pitchScale: v.pitch, intonationScale: v.intonation });
     // 抑揚を足す（声の草案 13.11 の C）
@@ -126,7 +128,7 @@ const t0 = Date.now();
 for (const job of jobs) {
   const v = voices[`${job.station}.${job.who}`];
   const wavSig = createHash("sha1")
-    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana ?? job.text, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : [])]))
+    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana ?? job.text, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : []), ...(v.pause !== undefined ? [{ pause: v.pause }] : [])]))
     .digest("hex")
     .slice(0, 12);
   const enc = encOf(job);
