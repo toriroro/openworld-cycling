@@ -20,6 +20,8 @@ export interface TalkInput {
   count?: number;
   /** 常連になる件数 */
   regularAt?: number;
+  /** 今度届けると常連へ進む数（自転車は 2、車は 1。2026-12-03） */
+  regularStep?: number;
   /** 期限に対してかかった時間の割合（受け渡し） */
   share?: number;
   /** 遅れた分 (分、遅れていなければ 0) */
@@ -132,7 +134,7 @@ export function talkLine(i: TalkInput): Talk | null {
         ];
         return talk(SHOP, fill(say(pick(lines, i.seed, 3)), i));
       }
-      if (n === at - 1) return talk(SHOP, fill(L(`うちから ${at} 件目だね。届けてくれたら、次から直接頼むよ`, `That's order no. ${at} from us. Deliver this and we'll call you directly next time.`), i));
+      if (n + (i.regularStep ?? 1) >= at) return talk(SHOP, fill(L("これを届けてくれたら、次から直接頼むよ", "Deliver this and we'll call you directly next time."), i));
       const lines: Pair[] = [
         ["できてるよ。{dest}までお願い", "All ready. {dest}, please."],
         ["はい、これ。{dest}までね", "Here you go. To {dest}!"],

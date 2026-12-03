@@ -64,7 +64,7 @@ import { JourneyPanel } from "./ui/journey-panel.ts";
 import { AddressBook, type AddressPoint, banchiAt, shortAddress } from "./shared/world/address.ts";
 import type { Junction } from "./shared/world/types.ts";
 import { raceGapFactor, raceShare } from "./shared/order-race.ts";
-import { cancelFee, CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
+import { handoverWalk, REGULAR_BIKE_STEP, cancelFee, CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
 import { closeMask, closeReasonEn, mineId, newsLines, newsText, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
@@ -81,12 +81,13 @@ import { type StreetAsk, StreetWork } from "./sim/street-work.ts";
 import { type Walker, walkersNear } from "./sim/pedestrians.ts";
 import { DeliveryPanel, DeliveryStrip, OfferCard, placeName } from "./ui/delivery-panel.ts";
 import { L, nm, tr, yen } from "./shared/i18n.ts";
+import { POLICE, policeSees, ranRed } from "./shared/police.ts";
 import { OrderPhone } from "./ui/order-phone.ts";
 import { RadioApp } from "./ui/radio-app.ts";
 import type { RadioInfo } from "./audio/radio.ts";
 import { latestEcon } from "./audio/radio-script.ts";
 import { OrderFeed } from "./sim/order-feed.ts";
-import { CAR_HIT, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, rainBikeEffects, REST_S, snowBikeEffects, Stamina } from "./shared/stamina.ts";
+import { CAR_HIT, DRIVE_BONK_PACE, DRIVE_WATTS, effectivePace, FOODS, LEGS_BACK, type Pace, PACE_ASSIST, PACE_SPEED, paceWatts, rainBikeEffects, REST_S, snowBikeEffects, Stamina } from "./shared/stamina.ts";
 import { planPath, ROUTE_STYLE_LABELS, type RouteStyle } from "./sim/route-plan.ts";
 import type { HandoffKind, HandoffMark } from "./render/handoff-marks.ts";
 import type { AddressSign } from "./render/address-signs.ts";
@@ -120,9 +121,7 @@ const CAR_SPEC: Record<DriveKind, { accel: number; brake: number; length: number
 };
 /** 自転車の箱（前の車に止まる時の長さ・幅） */
 const BIKE_BOX = { length: 1.8, width: 0.6 };
-export const CAR_WALK_S = 30;
-/** 2 トンの荷の積み下ろし (s)【初期値】 */
-export const TRUCK_WALK_S = 60;
+// 車を駐めて歩く・積み下ろしの時間は shared/delivery.ts の PARK_WALK_S（2026-12-03 に地区で変わるようにした）
 /** 自分の車は、受け渡しの円から車の大きさの分（m）はみ出して止めても渡せる（円の中心が道の端にあり、車の中心は車線の中ほどのため） */
 export const CAR_REACH = 3;
 import { type BikeCare, CARE_LABELS, CARE_PARTS, CARE_SERVICES, careBlock, careEffects, careFromJSON, type CareService, FRESH_CARE, serviceCare, wear, worstPart } from "./shared/bike-care.ts";
@@ -464,6 +463,13 @@ export class Game {
   /** 対向車線の側の円の手前で、向かいの車が過ぎるのを待っている（止まる）。待ち始めた時刻 */
   private zoneHold = false;
   private zoneWaitSince: number | null = null;
+  /**
+   * 車で受け渡す間、自分の車線に駐めた車から人が歩いて建物へ行き、戻ってくる（2026-12-03 のユーザーの指定）。
+   * その間は車を動かさない。t0・ms は performance.now の時刻と長さ、carry は荷を持って行く（渡す）か持って戻る（受け取る）か
+   */
+  /** 信号無視で反則金を取られた時刻（performance.now。続けて取らない） */
+  private finedAt = -1e9;
+  private carErrand: { t0: number; ms: number; from: { x: number; y: number; z: number }; door: { x: number; z: number }; out: boolean } | null = null;
   /** 車に当たった時刻（同じ車で続けて減らさない） */
   private carHits = new Map<number, number>();
   /** 「横」で押した回数（配達員ごと。相手の一言を選ぶ。配達の草案 39 章） */
@@ -561,6 +567,9 @@ export class Game {
     // 出典（北海道の世界は走っている間も見える所に出す。北海道の草案 3.1・3.2）
     this.traffic = new Traffic(roads.net, (Date.now() & 0x7fffffff) | 1, (x, z) => view.heights.height(x, z));
     this.traffic.options = view.quality === "light" ? TRAFFIC_LIGHT : TRAFFIC_STANDARD;
+    this.traffic.police = view.quality === "light" ? POLICE.nearLight : POLICE.near;
+    // 交通の車は赤信号で止まる（2026-12-03 のユーザーの指定）
+    this.traffic.signalAt = (x, z, dx, dz) => view.realSigns?.signalCodeFacing(x, z, dx, dz, 35) ?? null;
     const st = this.settings;
     const settings: Settings = { power: this.manual.setting, sway: st.sway, quality: view.quality, clock: st.clock, hour: st.hour, weather: st.weather, camera: this.camera };
     this.hud = new Hud(this.input, settings, this.mode);
@@ -1000,6 +1009,7 @@ export class Game {
     if (s.quality) {
       view.setQuality(s.quality);
       this.traffic.options = s.quality === "light" ? TRAFFIC_LIGHT : TRAFFIC_STANDARD;
+      this.traffic.police = s.quality === "light" ? POLICE.nearLight : POLICE.near;
       this.player.setLod(s.quality === "light" ? "low" : "high");
       // 画質は選んだ時だけ残す（選んでいなければ端末に合わせた既定）
       if (fromUser) this.settings.quality = s.quality;
@@ -2260,7 +2270,9 @@ export class Game {
     this.updateGuide();
     {
       const m = Math.floor((((this.view.env.hour % 24) + 24) % 24) * 60);
-      this.phone.setClock(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`);
+      // スマホの左上の時刻に曜日も添える（右上の時計をやめた時に移した。2026-12-03）
+      const wd = this.forceSky?.hour !== undefined || this.settings.clock === "fixed" ? "" : ` ${weekdayText(worldDay(Date.now() + this.clockOffset).weekday)}`;
+      this.phone.setClock(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}${wd}`);
     }
     if (!area || !ride?.road || this.watching) return;
     const p = ride.pose();
@@ -2537,10 +2549,10 @@ export class Game {
   private crowdNear = 0;
 
   /**
-   * 足した環境音の材料（2026-12-02 ユーザーの指定）: 歩行者信号の誘導音（6〜21 時。向きの組 0 はカッコー、1 はピヨ）、
+   * 足した環境音の材料（2026-12-02 ユーザーの指定）: 歩行者信号の誘導音（6〜21 時。カッコーだけ。前は向きの組 1 がピヨだった。2026-12-03 のユーザーの指定でカッコーにそろえた）、
    * 小鳥（5〜17 時、降っていない、車・人の少ない所）。車に乗っている間は誘導音を鳴らさない。雑踏の音は 2026-12-03 に無くした（ユーザーの指定）
    */
-  private ambience(quiet: boolean): { pedSignal: { kind: "piyo" | "kakko"; dist: number } | null; birds: number } {
+  private ambience(quiet: boolean): { pedSignal: { kind: "kakko"; dist: number } | null; birds: number } {
     if (quiet) return { pedSignal: null, birds: 0 };
     const hour = this.view.env.hour;
     const p = this.anchor;
@@ -2549,7 +2561,7 @@ export class Game {
     const wet = Math.max(this.view.env.rain, this.view.env.snow);
     const day = hour >= 5 && hour < 17 ? 1 : 0;
     const birds = car ? 0 : day * Math.max(0, 1 - wet * 3) * Math.max(0, 1 - this.trafficLoudness() * 2) * Math.max(0, 1 - this.crowdNear * 1.5);
-    return { pedSignal: sig && { kind: sig.axis === 0 ? "kakko" : "piyo", dist: sig.dist }, birds };
+    return { pedSignal: sig && { kind: "kakko", dist: sig.dist }, birds };
   }
 
   /** 歩く人・頼み事の人・旗を描く（配達の範囲の中だけ） */
@@ -2579,6 +2591,8 @@ export class Game {
     }
     const me = this.restWalker();
     if (me) people.push(me);
+    const errand = this.errandWalker();
+    if (errand) people.push(errand);
     for (const w of this.parcelDrivers(pose)) people.push(w);
     // 人の多さは町の込み具合で変え（都心 1.4 倍・住宅街 0.4 倍）、足元は歩道・地面に合わせる（ビジュアルの点検 2026-11-26）
     const view = this.view;
@@ -3125,8 +3139,15 @@ export class Game {
       // 自分の車は円の中で止まってから、降りて歩いて渡す（配達の草案 33 章）
       const stopped = !this.driving || ride.speed < 0.5;
       const inside = z ? (this.driving ? Math.hypot(pose.x - z.zone.x, pose.z - z.zone.z) <= this.carReach(z) : inZone(z.zone, pose)) : false;
-      const r = z ? (inside && stopped ? d.handoff(ride.time, ride.odometer, this.walkS()) : null) : d.update(this.addresses, pose, ride.speed, ride.time, ride.odometer);
+      const walk = this.walkS(d.target);
+      // 車は人が実際に歩いて行き来する（その間は止まっている）。歩いて待った分は、駐めて歩く時間から引く
+      const errand = z && this.driving && inside && stopped ? this.errandOf(z, pose) : null;
+      const charge = walk === undefined || !errand ? walk : Math.max(0, walk - Math.round(errand.ms / 1000));
+      const r = z ? (inside && stopped ? d.handoff(ride.time, ride.odometer, charge) : null) : d.update(this.addresses, pose, ride.speed, ride.time, ride.odometer);
       if (!r) continue;
+      if (errand) this.carErrand = { ...errand, out: r !== "picked" };
+      // 車は駐めて歩いた分の時間を、受け取った・渡したの知らせに添える（人の多い地区では長い）
+      const parked = walk === undefined ? "" : L(`　駐めて歩いた +${walk} 秒`, `  parked, walked +${walk} s`);
       if (z)
         this.view.handoff.play(r === "picked" ? "pickup" : "dropoff", { x: z.px, y: z.py, z: z.pz }, { x: z.zone.x, y: z.y, z: z.zone.z }, () => this.ride?.pose() ?? pose);
       if (this.steeredToZone) {
@@ -3138,15 +3159,15 @@ export class Game {
         const shop = d.order.pickup;
         if (shop.kind === "shop" && shop.id) {
           const seed = this.placeSeed(shop);
-          this.say(talkLine({ scene: "pickup", seed, dest: d.order.dropoff.name, count: this.regulars[shop.id] ?? 0, regularAt: REGULAR_AFTER }), seed);
+          this.say(talkLine({ scene: "pickup", seed, dest: d.order.dropoff.name, count: this.regulars[shop.id] ?? 0, regularAt: REGULAR_AFTER, regularStep: this.driving ? 1 : REGULAR_BIKE_STEP }), seed);
         }
         this.deliveryNote = { text: "受け取った", until: performance.now() + 4000 };
-        this.hud.flash("受け取った", "ok");
+        this.hud.flash(`${tr("受け取った")}${parked}`, "ok");
         this.sound.play("pickup");
         if (d === this.delivery) this.guideTo(d.target);
         continue;
       }
-      this.hud.flash("渡した", "ok");
+      this.hud.flash(`${tr("渡した")}${parked}`, "ok");
       this.finishDelivery(d, r);
     }
   }
@@ -3232,6 +3253,12 @@ export class Game {
     // 道の中心から見た円の左右位置（右が正）を、左右位置の目標にする
     const c = sampleRoad(road, ride.pos.s);
     const lat = (z.zone.x - c.x) * -fz + (z.zone.z - c.z) * fx;
+    // 車は対向車線へ出ない。円が向かいの側なら自分の車線のまま止まり、人が道を渡って歩く（2026-12-03 のユーザーの指定）
+    if (this.driving && lat > 0) {
+      if (this.steeredToZone) ride.laneShift = 0;
+      this.steeredToZone = false;
+      return;
+    }
     // 円が対向車線の側にあって、向かいから車・配達員が来ている間は寄らずに自分の車線で待つ。
     // 寄ると、相手は自転車の手前で止まり、自転車も相手の手前で止まって、互いに待ったまま動かなくなっていた
     if (lat > 0 && this.oncomingBefore(pose, road.width, ahead + 15)) {
@@ -3247,6 +3274,81 @@ export class Game {
     this.zoneWaitSince = null;
     ride.laneShift = lat + road.width / 4;
     this.steeredToZone = true;
+  }
+
+  /**
+   * 車から建物まで歩く道筋と長さ（2026-12-03）: 車の建物の側の脇から、円の外（建物の側の道の端から 4m 先、建物がもっと近ければ建物）へ。
+   * 速めに歩いて 1.8m/s、建物で 2.5 秒。長くても 25 秒
+   */
+  private errandOf(z: { zone: HandoffZone; y: number; road: string; px: number; pz: number }, pose: { x: number; y: number; z: number; dx: number; dz: number }) {
+    const road = this.roads.net.roads.get(z.road);
+    const car = this.driving ? CAR_SPEC[this.driving] : null;
+    if (!road || !car) return null;
+    // 道の中心から円へ向かう横の向き（建物の側）
+    const rx = -pose.dz;
+    const rz = pose.dx;
+    const side = (z.zone.x - pose.x) * rx + (z.zone.z - pose.z) * rz >= 0 ? 1 : -1;
+    const from = { x: pose.x + rx * side * (car.width / 2 + 0.4), y: pose.y, z: pose.z + rz * side * (car.width / 2 + 0.4) };
+    const ex = z.zone.x + rx * side * 5.5;
+    const ez = z.zone.z + rz * side * 5.5;
+    const toBuilding = Math.hypot(z.px - z.zone.x, z.pz - z.zone.z);
+    const door = toBuilding < 5.5 ? { x: z.px, z: z.pz } : { x: ex, z: ez };
+    const dist = Math.hypot(door.x - from.x, door.z - from.z);
+    const ms = Math.min(25_000, ((2 * dist) / 1.8 + 2.5) * 1000);
+    return { t0: performance.now(), ms, from, door };
+  }
+
+  /**
+   * 自分の車が接続点へ入った時（2026-12-03）: 赤信号で入り、近くにパトカーがいれば、その場で反則金を払う。
+   * 自動運転は信号で止まらないので、止まるのは遊ぶ人が「止まる」を押した時だけ
+   */
+  private passedJunction = (j: { x: number; z: number }, dx: number, dz: number) => {
+    const signs = this.view.realSigns;
+    if (!this.driving || !signs || this.watching) return;
+    const t = Date.now() / 1000;
+    const now = signs.carLightFacing(j.x, j.z, dx, dz, t, 35);
+    if (!ranRed(now, signs.carLightFacing(j.x, j.z, dx, dz, t - POLICE.graceS, 35))) return;
+    const at = performance.now();
+    if (at - this.finedAt < POLICE.cooldownS * 1000 || !policeSees(j.x, j.z, this.traffic.vehicles)) return;
+    this.finedAt = at;
+    const fee = Math.min(POLICE.fine, this.money);
+    this.money = this.money - fee;
+    this.hud.flash(L(`信号無視をパトカーに見られた（反則金 ${fee} 円）`, `Ran a red light in front of the police (fine ${yen(fee)})`), "hit");
+  };
+
+  /** 人が車から歩いて受け渡している間（車を止めておく）。終われば消す */
+  private errandOn(): boolean {
+    if (this.carErrand && (!this.driving || performance.now() - this.carErrand.t0 >= this.carErrand.ms)) this.carErrand = null;
+    return this.carErrand !== null;
+  }
+
+  /** 車から建物へ歩く自分（業者の色の上着）。建物の前にいる間は描かない */
+  private errandWalker(): Walker | null {
+    const e = this.carErrand;
+    if (!e) return null;
+    const k = (performance.now() - e.t0) / e.ms;
+    if (k >= 1) {
+      this.carErrand = null;
+      return null;
+    }
+    const dist = Math.hypot(e.door.x - e.from.x, e.door.z - e.from.z);
+    const leg = dist / 1.8 / (e.ms / 1000);
+    let f: number;
+    let back = false;
+    if (k < leg) f = k / leg;
+    else if (k > 1 - leg) {
+      f = (1 - k) / leg;
+      back = true;
+    } else return null;
+    let dx = (e.door.x - e.from.x) / (dist || 1);
+    let dz = (e.door.z - e.from.z) / (dist || 1);
+    if (back) {
+      dx = -dx;
+      dz = -dz;
+    }
+    const x = e.from.x + (e.door.x - e.from.x) * f;
+    const z = e.from.z + (e.door.z - e.from.z) * f;
+    return { x, y: e.from.y, z, dx, dz, gait: (k * e.ms * 0.00225) % 1, still: false, seed: 77, coat: this.outfit.rider.jerseyColor, carry: back ? !e.out : e.out };
   }
 
   /** 前 dist m 以内（少し後ろも含む）の、自分の右側（対向車線）を向かってくる車・配達員がいるか */
@@ -3395,8 +3497,10 @@ export class Game {
   }
 
   /** 受け取り・受け渡しの歩く時間（自転車は既定、車 30 秒、2 トン 60 秒） */
-  private walkS(): number | undefined {
-    return this.driving === "truck" ? TRUCK_WALK_S : this.driving ? CAR_WALK_S : undefined;
+  /** 受け取り・受け渡しに歩く時間 (s)。車は駐めて歩くので長く、中心・商店街ではもっと掛かる（handoverWalk。2026-12-03） */
+  private walkS(at?: { x: number; z: number }): number | undefined {
+    if (!this.driving) return undefined;
+    return handoverWalk(this.driving === "truck" ? "truck" : "car", at ? this.areaAt(at.x, at.z) : null);
   }
 
   /** 個人の中古の軽自動車を買う（配達の草案 36.8 の 74）。理由があれば返す */
@@ -4342,7 +4446,8 @@ export class Game {
    */
   private restNearest(kind: "vending" | "food") {
     const ride = this.ride;
-    if (!ride?.road || this.watching || this.restAction || this.shopOut || this.driving) return;
+    // 車でも休める（2026-12-03 のユーザーの指定）
+    if (!ride?.road || this.watching || this.restAction || this.shopOut) return;
     const p = ride.pose();
     const want = (s: RestStop) => (kind === "vending" ? s.kind === "vending" : s.kind === "gyudon" || s.kind === "teishoku");
     const d = (s: RestStop) => Math.hypot(s.roadX - p.x, s.roadZ - p.z);
@@ -4912,13 +5017,15 @@ export class Game {
     const shop = r.order.pickup;
     // 工場・倉庫（店の仕入れ。業態の草案 16 章）は常連に数えない
     if (shop.kind === "shop" && shop.id && r.order.kind !== "supply") {
-      const n = (this.regulars[shop.id] ?? 0) + 1;
+      // 自転車で届けると常連に 2 つ進む（車は 1 つ。REGULAR_BIKE_STEP。2026-12-03 のユーザーの指定）
+      const n = (this.regulars[shop.id] ?? 0) + (this.driving ? 1 : REGULAR_BIKE_STEP);
       this.regulars[shop.id] = n;
-      extra.push(["受け取った店", L(`${shop.name} ${n} 件目${n >= REGULAR_AFTER ? "（常連）" : `（${REGULAR_AFTER} 件で常連）`}`, `${placeName(shop.name)} #${n}${n >= REGULAR_AFTER ? " (regular)" : ` (regular at ${REGULAR_AFTER})`}`)]);
+      extra.push(["受け取った店", n >= REGULAR_AFTER ? L(`${shop.name} 常連`, `${placeName(shop.name)}: regular`) : L(`${shop.name} 常連まで ${n} / ${REGULAR_AFTER}（自転車は 2 つ進む）`, `${placeName(shop.name)}: ${n} / ${REGULAR_AFTER} to regular (bike counts 2)`)]);
     }
     // 届け先の丁目の件数に入れる（所属の業者、無ければ個人。縄張り）
     const dropAt = this.addresses.at(r.order.dropoff.x, r.order.dropoff.z);
-    if (dropAt && this.market) this.market.record(this.worldToday(), dropAt.name, r.reward, r.late, r.order.car || r.order.truck ? r.order.pickup : undefined);
+    // 自転車の配達は業者の評価（信頼）が上がりやすい（BIKE_TRUST。2026-12-03）
+    if (dropAt && this.market) this.market.record(this.worldToday(), dropAt.name, r.reward, r.late, r.order.car || r.order.truck ? r.order.pickup : undefined, !this.driving);
     // 届けた注文の種類を数える（独立した自分のアプリの得意。アプリの奪い合いの草案 13 章）
     const cls = this.orderClass(r.order);
     if (cls && this.market) recordStyle(this.market.state, this.worldToday(), cls);
@@ -5381,7 +5488,7 @@ export class Game {
     if (lane && ride && !this.paused && performance.now() - this.input.laneSince > LANE_HOLD_MS) ride.shiftLane(lane * LANE_SPEED * dt);
     // 自転車店から出る間は止めておく（配達の草案 40 章）
     if (this.shopOut) this.manual.pedal = false;
-    this.manual.brake = this.shopOut || this.stageGuide?.isOpen || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.zoneHold || this.carAheadBrake() ? 1 : 0;
+    this.manual.brake = this.shopOut || this.stageGuide?.isOpen || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.zoneHold || this.errandOn() || this.carAheadBrake() ? 1 : 0;
     this.trainer.power.brake = this.manual.brake;
     this.updateTrainer();
     // 冒険の距離はトレーナー以外で走る時だけ使う（冒険の草案 0 章の 7）
@@ -5389,6 +5496,7 @@ export class Game {
     // まだ開いていない地区へは、自分だけ入れない（地区の開放の草案）
     if (ride) {
       ride.gate = this.areaGate();
+      ride.onJunction = this.driving ? this.passedJunction : null;
       this.noteGate();
     }
     if (ride && !this.paused && !this.stop) {
@@ -5397,10 +5505,11 @@ export class Game {
       const maxSteps = 24 * this.timeScale;
       while (this.acc >= DT && n < maxSteps) {
         // 脚と体力（配達の草案 14.2）: 手動では出せる出力を抑え、トレーナーでは減るだけ。眺める乗り方では使わない
-        // 体力とペースの補助は配達の自転車だけ。サイクリングは補助なしの出力で走る（配達の草案 28 章）。車は体力を使わない（33 章）
+        // 体力とペースの補助は配達の自転車だけ。サイクリングは補助なしの出力で走る（配達の草案 28 章）。車は体力をゆっくり使う（DRIVE_WATTS。2026-12-03 に 33 章から変えた）
         const work = this.mode === "delivery" && !this.driving;
         // 燃料が尽きたら走れない（D7b）
-        if (this.driving) ride.carTarget = this.carNow(this.driving).fuel > 0 ? CAR_PACE_KMH[this.manual.pedal ? 2 : this.manual.pace] / 3.6 : 0;
+        // 体力が尽きると、車も 30km/h までしか出さない（2026-12-03。運転中も体力が減る）
+        if (this.driving) ride.carTarget = this.carNow(this.driving).fuel > 0 ? CAR_PACE_KMH[Math.min(this.manual.pedal ? 2 : this.manual.pace, this.mode === "delivery" && this.stamina.bonk ? DRIVE_BONK_PACE : 4)] / 3.6 : 0;
         this.manual.cap = this.watching || !work ? Infinity : this.stamina.cap();
         // ペースの補助（配達の草案 26 章）: 手動で漕ぐ時だけ。漕ぐボタンは「ふつう」と同じ
         const assisted = ride.power === this.manual && !this.watching && work;
@@ -5410,7 +5519,9 @@ export class Game {
         const nominal = this.manual.pedal ? this.manual.setting : paceWatts(pace, this.manual.cp);
         ride.cruise = assisted && nominal > 0 ? (PACE_SPEED[pace] / 3.6) * Math.min(1, this.manual.cap / nominal) * snowBikeEffects(this.snowBike).speed : 0;
         ride.step(DT);
+        // 車を運転している間も体力はゆっくり減る（DRIVE_WATTS。2026-12-03 のユーザーの指定）
         if (!this.watching && work) this.stamina.update(ride.watts * snowBikeEffects(this.snowBike).legs, DT, rainBikeEffects(this.rainBike).energy);
+        else if (!this.watching && this.driving && this.mode === "delivery") this.stamina.update(ride.speed > 0.5 ? DRIVE_WATTS : 0, DT);
         this.acc -= DT;
         n++;
       }
@@ -5663,14 +5774,16 @@ export class Game {
       goalDistance,
       goalName: goalName && placeName(goalName),
       pace: !this.watching && ride.power === this.manual ? this.manual.pace : null,
-      // 「休む」（自転車で配達している時。店の段から）
-      rest: this.mode === "delivery" && !this.driving && !!this.feat.shops && !this.watching && !this.shopOut && !this.restAction,
+      // 「休む」（配達している時。店の段から。車でも出す: 2026-12-03 のユーザーの指定）
+      rest: this.mode === "delivery" && !!this.feat.shops && !this.watching && !this.shopOut && !this.restAction,
       // 脚が尽きて抑えている間に実際に走れるペース（選んだペースより遅い時だけ）
       paceCapped: !this.watching && ride.power === this.manual && this.mode === "delivery" ? this.cappedPace() : null,
       // 自分の車では、2 本の棒を燃料と車のいちばん傷んだ所にする（D7b）
       legs: this.watching || this.mode === "cycling" ? null : this.driving ? this.carNow(this.driving).fuel / TANK[this.driving] : this.stamina.legsShare,
       energy: this.watching || this.mode === "cycling" ? null : this.driving ? worstCarPart(this.carNow(this.driving)).share : this.stamina.energyShare,
       care: this.mode === "delivery" ? worstPart(this.care).share : null,
+      // 車でも体力の棒を 3 本目に出す（2026-12-03 のユーザーの指定）
+      driveEnergy: this.driving && this.mode === "delivery" && !this.watching ? this.stamina.energyShare : null,
       hour: this.view.env.hour,
       weekday: this.forceSky?.hour !== undefined || this.settings.clock === "fixed" ? null : weekdayText(worldDay(Date.now() + this.clockOffset).weekday),
       weather: WEATHER_LABELS[this.weatherNow.kind],

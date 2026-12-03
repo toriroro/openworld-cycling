@@ -162,6 +162,8 @@ export class Ride {
   private curveLimit = Infinity;
   /** 接続点を曲がっている途中なら、その線（pos は曲がり終える所） */
   turn: Turn | null = null;
+  /** 接続点を通る時（曲がる時は曲がり始め、まっすぐなら接続点の上）。(dx, dz) は入ってきた向き（信号の確かめ。2026-12-03） */
+  onJunction: ((j: Junction, dx: number, dz: number) => void) | null = null;
   /** 走った道路の区間 */
   ridden = new RiddenLog();
   /** 冒険の乗り方（冒険の草案 2.2）: 未走行の道を進む時に使う距離。null なら制限しない（自由・トレーナー） */
@@ -742,6 +744,10 @@ export class Ride {
   }
 
   private passJunction(j: Junction, s: number, turning = false) {
+    if (this.onJunction && this.road) {
+      const a = sampleRoad(this.road, s);
+      this.onJunction(j, a.dx * this.pos.dir, a.dz * this.pos.dir);
+    }
     let u = this.upcoming;
     if (!u || u.junction.id !== j.id) {
       const c = this.choicesAt(j, s);

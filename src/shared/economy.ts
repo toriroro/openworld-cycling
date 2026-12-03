@@ -988,7 +988,14 @@ export function styleCountsOf(s: EconomyState, day: number): Partial<Record<AppS
   return out;
 }
 
-export function recordPlayer(s: EconomyState, day: number, chome: string, reward: number, late = false, isle?: { arena: Arena; from: { x: number; z: number } }) {
+/**
+ * 自転車で期限内に届けた時の、業者の信頼（評価）の上がり方の倍率【初期値】。2026-12-03 のユーザーの指定
+ * 「車が楽すぎる。まず自転車の利点を足す」で、自転車の配達は評価が付きやすくした（車は 1 倍のまま）
+ */
+export const BIKE_TRUST = 2;
+
+export function recordPlayer(s: EconomyState, day: number, chome: string, reward: number, late = false, isle?: { arena: Arena; from: { x: number; z: number } }, bike = false) {
+  const gain = BALANCE.rideTrust * (bike ? BIKE_TRUST : 1);
   let d = s.player.days.find((x) => x.day === day);
   if (!d) {
     d = { day, counts: {}, sales: {} };
@@ -1007,14 +1014,14 @@ export function recordPlayer(s: EconomyState, day: number, chome: string, reward
       c.ties = { ...(c.ties ?? {}), [sh.id]: t };
       if (!t) delete c.ties[sh.id];
     }
-    if (c) c.trust = Math.min(1.5, Math.max(0.5, c.trust + (late ? -0.01 : BALANCE.rideTrust)));
+    if (c) c.trust = Math.min(1.5, Math.max(0.5, c.trust + (late ? -0.01 : gain)));
     return;
   }
   const key = `${co}|${chome}`;
   d.counts[key] = (d.counts[key] ?? 0) + 1;
   d.sales[co] = (d.sales[co] ?? 0) + reward;
   if (!late) (d.ontime ??= {})[key] = (d.ontime[key] ?? 0) + 1;
-  if (c) c.trust = Math.min(1.5, Math.max(0.5, c.trust + (late ? -0.01 : BALANCE.rideTrust)));
+  if (c) c.trust = Math.min(1.5, Math.max(0.5, c.trust + (late ? -0.01 : gain)));
 }
 
 /**

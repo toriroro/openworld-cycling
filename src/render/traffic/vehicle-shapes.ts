@@ -407,7 +407,28 @@ function courier(): VehicleGeometry {
   return { paint: merge(paint), fixed: merge(fixed) };
 }
 
-const BUILDERS: Record<VehicleType, () => VehicleGeometry> = { sedan, kei, minivan, van, keiTruck, bus, courier };
+/**
+ * パトカー（2026-12-03 のユーザーの指定）: セダンの形に、下半分の黒い塗り分けと屋根の赤い灯を足す。
+ * 上半分の白はインスタンスの色（traffic.ts が白にする）
+ */
+function police(): VehicleGeometry {
+  const base = sedan();
+  const hw = 0.885;
+  const lower = loft(
+    profile([
+      [-2.31, hw - 0.06, hw - 0.08, 0.35, 0.66],
+      [-2.21, hw, hw, 0.29, 0.68],
+      [1.91, hw, hw, 0.29, 0.68],
+      [2.31, hw - 0.08, hw - 0.1, 0.33, 0.6],
+    ]),
+  );
+  const fixed: THREE.BufferGeometry[] = [base.fixed, tint(lower, "#16181b")];
+  fixed.push(tint(box(0, 1.5, -0.25, 1.05, 0.1, 0.26), "#2a2c30"));
+  for (const side of [-1, 1]) fixed.push(tint(box(side * 0.3, 1.57, -0.25, 0.42, 0.08, 0.22), "#e0262a", 0.8));
+  return { paint: base.paint, fixed: merge(fixed) };
+}
+
+const BUILDERS: Record<VehicleType, () => VehicleGeometry> = { sedan, kei, minivan, van, keiTruck, bus, courier, police };
 
 const cache = new Map<VehicleType, VehicleGeometry>();
 export function vehicleGeometry(type: VehicleType): VehicleGeometry {

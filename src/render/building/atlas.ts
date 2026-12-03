@@ -12,10 +12,28 @@ type Ctx = CanvasRenderingContext2D;
 
 export interface Atlas extends AtlasLayout {
   texture: THREE.CanvasTexture;
+  /** 夜に窓から漏れる明かりの型紙（ガラスの所が白、桟・ブラインド・厚いカーテンは暗い）。2026-12-03 のユーザーの指定 */
+  glow: THREE.CanvasTexture;
+}
+
+/** 明かりの型紙を描いている間の canvas（makeAtlas の中だけ） */
+let glowCtx: Ctx | null = null;
+/** 型紙に明かりを置く（a は明るさ 0〜1） */
+function lightUp(x: number, y: number, w: number, h: number, a = 1) {
+  if (!glowCtx) return;
+  glowCtx.fillStyle = `rgba(255,255,255,${a})`;
+  glowCtx.fillRect(x, y, w, h);
+}
+/** 型紙の明かりを遮る（桟・ブラインド・カーテン。a は遮る割合） */
+function block(x: number, y: number, w: number, h: number, a = 1) {
+  if (!glowCtx) return;
+  glowCtx.fillStyle = `rgba(0,0,0,${a})`;
+  glowCtx.fillRect(x, y, w, h);
 }
 
 
 function glass(c: Ctx, x: number, y: number, w: number, h: number, bright = 0) {
+  lightUp(x, y, w, h);
   const g = c.createLinearGradient(0, y, 0, y + h);
   g.addColorStop(0, bright ? "#8aa3b0" : "#62798a");
   g.addColorStop(0.5, bright ? "#566b78" : "#34454f");
@@ -48,6 +66,7 @@ function lace(c: Ctx, x: number, y: number, w: number, h: number, alpha = 0.6) {
 /** 厚いカーテン（両脇に寄せた布） */
 function drape(c: Ctx, x: number, y: number, w: number, h: number, col: string) {
   for (const [a, b] of [[0, 0.24], [0.76, 1]]) {
+    block(x + w * a, y, w * (b - a), h, 0.7);
     c.fillStyle = col;
     c.fillRect(x + w * a, y, w * (b - a), h);
     c.fillStyle = "rgba(0,0,0,0.12)";
@@ -77,6 +96,7 @@ function slideWin(c: Ctx, x: number, y: number, w: number, h: number, frame: str
     c.fillRect(gx, gy, gw + 3, h - 2 * b);
     const ix = gx + 8, iy = gy + 8, iw = gw + 3 - 16, ih = h - 2 * b - 16;
     if (o.frosted) {
+      lightUp(ix, iy, iw, ih, 0.8);
       c.fillStyle = "#aebbc0";
       c.fillRect(ix, iy, iw, ih);
       c.fillStyle = "rgba(255,255,255,0.18)";
@@ -86,6 +106,7 @@ function slideWin(c: Ctx, x: number, y: number, w: number, h: number, frame: str
       if (o.lace) lace(c, ix, iy, iw, ih, o.lace);
       if (o.blind) {
         const bh = ih * o.blind;
+        block(ix, iy, iw, bh, 0.6);
         c.fillStyle = "#d9d7cf";
         c.fillRect(ix, iy, iw, bh);
         c.fillStyle = "rgba(0,0,0,0.13)";
@@ -96,6 +117,7 @@ function slideWin(c: Ctx, x: number, y: number, w: number, h: number, frame: str
     if (o.mid) {
       c.fillStyle = frame;
       c.fillRect(gx, gy + (h - 2 * b) * o.mid - 4, gw + 3, 8);
+      block(gx, gy + (h - 2 * b) * o.mid - 4, gw + 3, 8);
     }
   }
   if (o.drape) drape(c, x + b + 8, y + b + 8, w - 2 * b - 16, h - 2 * b - 16, o.drape);
@@ -103,6 +125,7 @@ function slideWin(c: Ctx, x: number, y: number, w: number, h: number, frame: str
     // 面格子（アルミの縦の棒）
     c.fillStyle = "#c9cdd0";
     for (let i = 0; i < 9; i++) c.fillRect(x + 10 + ((w - 26) * i) / 8, y + 6, 6, h - 12);
+    for (let i = 0; i < 9; i++) block(x + 10 + ((w - 26) * i) / 8, y + 6, 6, h - 12, 0.8);
     c.fillRect(x + 4, y + h * 0.22, w - 8, 6);
     c.fillRect(x + 4, y + h * 0.74, w - 8, 6);
   }
@@ -122,6 +145,8 @@ function woodWin(c: Ctx, x: number, y: number, w: number, h: number, frame: stri
     c.fillStyle = frame;
     for (let k = 1; k < cols; k++) c.fillRect(gx + 6 + ((gw - 12) * k) / cols - 2, gy + 6, 4, gh - 12);
     for (let k = 1; k < rows; k++) c.fillRect(gx + 6, gy + 6 + ((gh - 12) * k) / rows - 2, gw - 12, 4);
+    for (let k = 1; k < cols; k++) block(gx + 6 + ((gw - 12) * k) / cols - 2, gy + 6, 4, gh - 12);
+    for (let k = 1; k < rows; k++) block(gx + 6, gy + 6 + ((gh - 12) * k) / rows - 2, gw - 12, 4);
     if (kick) {
       c.fillStyle = "rgba(0,0,0,0.18)";
       c.fillRect(gx + 8, gy + gh + 2, gw - 16, (h - 2 * b) * kick - 10);
@@ -258,6 +283,14 @@ export function makeAtlas(aniso: number): Atlas {
   cv.width = W;
   cv.height = H;
   const c = cv.getContext("2d")!;
+  // 明かりの型紙は半分の大きさで足りる（ぼやけた光）
+  const gv = document.createElement("canvas");
+  gv.width = W / 2;
+  gv.height = H / 2;
+  glowCtx = gv.getContext("2d")!;
+  glowCtx.fillStyle = "#000";
+  glowCtx.fillRect(0, 0, gv.width, gv.height);
+  glowCtx.scale(0.5, 0.5);
   c.fillStyle = "#8c8f90";
   c.fillRect(0, 0, W, H);
   const R = (n: CellName) => CELLS[n] as readonly [number, number, number, number];
@@ -320,6 +353,8 @@ export function makeAtlas(aniso: number): Atlas {
       c.fillStyle = WOOD;
       for (let k = 1; k < 4; k++) c.fillRect(gx, y + 8 + (h * 0.62 * k) / 4 - 2, gw, 4);
       c.fillRect(gx + gw / 2 - 2, y + 8, 4, h * 0.62);
+      for (let k = 1; k < 4; k++) block(gx, y + 8 + (h * 0.62 * k) / 4 - 2, gw, 4);
+      block(gx + gw / 2 - 2, y + 8, 4, h * 0.62);
       c.fillStyle = "rgba(0,0,0,0.2)";
       c.fillRect(gx + 3, y + h * 0.62 + 16, gw - 6, h * 0.38 - 26);
     }
@@ -334,6 +369,7 @@ export function makeAtlas(aniso: number): Atlas {
       for (let j = 0; j < m; j++) {
         c.fillStyle = (i + j) % 2 ? "#bcd0d4" : "#a9c1c6";
         c.fillRect(x + 6 + i * s, y + 6 + j * t, s - 3, t - 3);
+        lightUp(x + 6 + i * s, y + 6 + j * t, s - 3, t - 3, 0.55);
         c.fillStyle = "rgba(255,255,255,0.3)";
         c.fillRect(x + 8 + i * s, y + 8 + j * t, s * 0.35, t * 0.3);
       }
@@ -389,6 +425,7 @@ export function makeAtlas(aniso: number): Atlas {
       const gx = x + 8 + (i * (w - 8)) / 3, gw = (w - 8) / 3 - 8;
       glass(c, gx, y + 10, gw, h - 20);
       const bh = (h - 20) * (i === 1 ? 0.3 : 0.6);
+      block(gx, y + 10, gw, bh, 0.6);
       c.fillStyle = "#d6d4cc";
       c.fillRect(gx, y + 10, gw, bh);
       c.fillStyle = "rgba(0,0,0,0.13)";
@@ -417,10 +454,13 @@ export function makeAtlas(aniso: number): Atlas {
     signCell(c, x, y, 64, 256, t, bg, fg);
   });
 
+  glowCtx = null;
   const texture = new THREE.CanvasTexture(cv);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = aniso;
-  return { texture, ...atlasLayout() };
+  const glow = new THREE.CanvasTexture(gv);
+  glow.colorSpace = THREE.SRGBColorSpace;
+  return { texture, glow, ...atlasLayout() };
 }
 
 /** 繰り返す模様の絵（壁・屋根）。kind: mortar = 塗り壁、tile = 小口のタイル、seam = 金属の屋根（縦のはぜ）、lap = 下見板 */

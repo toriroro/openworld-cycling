@@ -717,6 +717,30 @@ export class RealSigns {
     return best;
   }
 
+  /**
+   * (x, z) の接続点へ向き (dx, dz) で入る車に向いた信号の、車の灯（CAR の値。2026-12-03）。
+   * 灯は向かってくる車へ向いている（灯の向きと走る向きが逆）。within m の中に無ければ null（信号の無い接続点）
+   */
+  carLightFacing(x: number, z: number, dx: number, dz: number, t: number, within: number): number | null {
+    const code = this.signalCodeFacing(x, z, dx, dz, within);
+    return code === null ? null : carLight(t, code);
+  }
+
+  /** carLightFacing の信号の番号（signalCode）。交通の車が接続点ごとに 1 回調べて覚える */
+  signalCodeFacing(x: number, z: number, dx: number, dz: number, within: number): number | null {
+    const S = this.signals;
+    let best = Infinity;
+    let code = -1;
+    for (let i = 0; i < S.length; i += 7) {
+      if (S[i + 3] * dx + S[i + 4] * dz > -0.7) continue;
+      const d = Math.hypot(S[i] - x, S[i + 2] - z);
+      if (d > within || d >= best) continue;
+      best = d;
+      code = S[i + 5];
+    }
+    return code < 0 ? null : code;
+  }
+
   /** 点いている灯を、色が変わった時だけ並べ直す（t は世界共通の時刻、秒） */
   updateLamps(t: number) {
     const S = this.signals;

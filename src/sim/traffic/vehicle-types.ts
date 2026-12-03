@@ -1,7 +1,7 @@
 // 車の種類（都市と交通の草案 6.6）。寸法は日本の車の一般的な値【初期値】。形は render/traffic/vehicle-shapes.ts。
 // 北海道・東北の町と農村を手本に、軽自動車と軽トラックを多めにする。
 
-export type VehicleType = "sedan" | "kei" | "minivan" | "van" | "keiTruck" | "bus" | "courier";
+export type VehicleType = "sedan" | "kei" | "minivan" | "van" | "keiTruck" | "bus" | "courier" | "police";
 
 export interface VehicleSpec {
   /** 長さ・幅・高さ (m) */
@@ -21,6 +21,8 @@ export const VEHICLE_SPECS: Record<VehicleType, VehicleSpec> = {
   bus: { length: 10.5, width: 2.49, height: 3.05, pace: 0.85 },
   /** 自転車の配達員（配達の草案 28 章）。一般道で 18〜23km/h */
   courier: { length: 1.8, width: 0.6, height: 1.75, pace: 0.42 },
+  /** 町を巡回するパトカー（2026-12-03）。TYPE_MIX には入れず、Traffic.police の台数だけ出す */
+  police: { length: 4.6, width: 1.76, height: 1.6, pace: 0.85 },
 };
 
 export const VEHICLE_TYPES = Object.keys(VEHICLE_SPECS) as VehicleType[];

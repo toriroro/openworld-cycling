@@ -570,71 +570,6 @@ html, body {
   }
 }
 
-/* 右上の時計（hud.ts。2026-12-03 のユーザーの指定: 時計の形で右上に）。文字盤と針、左に曜日（下の小地図に掛からないよう横に） */
-.hud-clock {
-  position: fixed;
-  top: calc(var(--safe-t) + 6px);
-  right: calc(var(--safe-r) + 10px);
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  gap: 4px;
-  pointer-events: none;
-}
-.hud-clock-face {
-  width: 44px;
-  height: 44px;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
-}
-.hud-clock-face .dial {
-  fill: rgba(248, 246, 240, 0.92);
-  stroke: rgba(14, 18, 24, 0.85);
-  stroke-width: 1.5;
-}
-.hud-clock-face .tick {
-  stroke: #4b5563;
-  stroke-width: 0.9;
-  stroke-linecap: round;
-}
-.hud-clock-face .tick.major {
-  stroke: #1f2937;
-  stroke-width: 1.6;
-}
-.hud-clock-face .hand {
-  stroke: #111827;
-  stroke-linecap: round;
-}
-.hud-clock-face .hand.hour {
-  stroke-width: 2.6;
-}
-.hud-clock-face .hand.min {
-  stroke-width: 1.6;
-}
-.hud-clock-face .pin {
-  fill: #e5484d;
-}
-.hud-clock.night .hud-clock-face .dial {
-  fill: rgba(30, 36, 48, 0.9);
-  stroke: rgba(240, 240, 240, 0.7);
-}
-.hud-clock.night .hud-clock-face .tick,
-.hud-clock.night .hud-clock-face .tick.major,
-.hud-clock.night .hud-clock-face .hand {
-  stroke: #f1f3f5;
-}
-.hud-clock-day {
-  padding: 0 6px;
-  border-radius: 6px;
-  background: rgba(14, 18, 24, 0.72);
-  color: var(--ink);
-  font-size: 10px;
-  font-weight: 600;
-}
-/* U ターンが右上にある時（ペースの列が無い時）は、その左へ */
-.hud-root:has(> .btn.uturn:not(.hidden)) .hud-clock {
-  right: calc(var(--safe-r) + 104px);
-}
-
 /* 届けた時の左下の知らせ（result-toast.ts。2026-12-03 のユーザーの指定）。カットインの後に左からふっと出て、数秒で消える。押すと届けた画面 */
 .result-toast {
   position: fixed;
@@ -1740,8 +1675,17 @@ html, body {
 }
 .phone.folded .phone-list,
 .phone.folded .phone-tip,
-.phone.folded .phone-status,
 .phone.folded .phone-home {
+  display: none;
+}
+/* 畳んでいても上の帯の時刻は出す（2026-12-03 のユーザーの指定: 右上の時計をやめ、時刻はスマホの左上に）。カメラの穴と電波の印は出さない */
+.phone.folded .phone-status {
+  height: 15px;
+  padding: 0 8px 0 12px;
+  font-size: 10px;
+}
+.phone.folded .phone-island,
+.phone.folded .phone-icons {
   display: none;
 }
 .phone.folded .phone-head {
@@ -2021,6 +1965,10 @@ html, body {
   font-size: 12px;
   white-space: nowrap;
 }
+/* 列を細くした時（hud.ts の fitPace）は字を小さく */
+.hud-root.has-touch .pace-bar.narrow .pace-btn {
+  font-size: 10.5px;
+}
 /* ブレーキは「左へ」の上（縦）・「右へ」の左（横）の小さな丸 */
 .hud-root.has-touch .touch-btn.brake {
   position: fixed;
@@ -2279,7 +2227,8 @@ html, body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 9;
+  /* メニュー・経営の画面（〜60）より前、読み込み直しの幕・「横にする」の幕（100）より後ろ */
+  z-index: 90;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3739,8 +3688,8 @@ html, body {
   }
 }
 
-/* 分岐の案内をペースの列のすぐ上へ（hud.ts の dockBranch。2026-12-03 のユーザーの指定）。ペースの列と同じ幅で、高さを薄く。
-   左に「分岐まで」と距離を 1 行で、候補はその右に同じ幅で並べる */
+/* 分岐の案内をペースの列のすぐ上へ（hud.ts の dockBranch。2026-12-03 のユーザーの指定）。高さを薄く。
+   候補は「止まる」〜「全力」の上に同じ幅（--row-w）で、「分岐まで」と距離は右端の「休む」・U ターンの上に同じ幅（--dist-w）で */
 @media (orientation: landscape) {
   .hud-root.has-touch .branch.docked {
     top: auto;
@@ -3752,7 +3701,11 @@ html, body {
     max-width: none;
   }
   .hud-root.has-touch .branch.docked .branch-dist {
+    order: 2;
     flex: none;
+    width: var(--dist-w, auto);
+    box-sizing: border-box;
+    justify-content: center;
     max-width: none;
     display: flex;
     align-items: center;
@@ -3763,7 +3716,8 @@ html, body {
     white-space: nowrap;
   }
   .hud-root.has-touch .branch.docked .branch-row {
-    flex: 1;
+    flex: none;
+    width: var(--row-w, auto);
     gap: 3px;
   }
   .hud-root.has-touch .branch.docked .choice {

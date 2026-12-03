@@ -72,6 +72,14 @@ export function rainBikeEffects(raining: boolean): { brake: number; energy: numb
 /** 車に当たった時に減る体力（体力の量に対する割合）【初期値】 */
 export const CAR_HIT = 0.03;
 
+/**
+ * 車を運転している間の体力の減り（漕ぐ出力に直した W）【初期値】。2026-12-03 のユーザーの指定: 車に乗っても体力の棒と「休む」を残す。
+ * 自転車の「ふつう」（約 170 W）のおよそ 3 分の 1 の速さで減る。脚は漕がないので戻る
+ */
+export const DRIVE_WATTS = 60;
+/** 体力が尽きた時の車の速さの上限（ペースの段。1 = 30km/h） */
+export const DRIVE_BONK_PACE = 1;
+
 /** 食べ物（喫茶店）: 値段 (円) と戻る体力 (J)【初期値】 */
 export const FOODS = [
   { id: "coffee", name: "コーヒーとパン", price: 500, energy: 250_000 },

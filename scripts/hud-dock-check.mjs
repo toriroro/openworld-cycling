@@ -26,10 +26,9 @@ await p.getByText("配達に戻る").click({ timeout: 1000 }).catch(() => {});
 await p.waitForTimeout(400);
 await p.screenshot({ path: `${out}/1-branch-docked.png` });
 const rect = (s) => { const e = document.querySelector(s)?.getBoundingClientRect(); return e && e.width ? [e.left, e.top, e.right, e.bottom].map(Math.round) : null; };
-const boxes = await p.evaluate((f) => { const rect = eval(f); return Object.fromEntries([".branch", ".pace-bar", ".pace-row", ".uturn", ".hud-clock", ".minimap-wrap", ".road-name", ".phone"].map((s) => [s, rect(s)])); }, rect.toString());
+const boxes = await p.evaluate((f) => { const rect = eval(f); return Object.fromEntries([".branch", ".pace-bar", ".pace-row", ".uturn", ".minimap-wrap", ".road-name", ".phone"].map((s) => [s, rect(s)])); }, rect.toString());
 const docked = await p.evaluate(() => document.querySelector(".branch")?.classList.contains("docked"));
 const uturnInPace = await p.evaluate(() => !!document.querySelector(".pace-row .uturn"));
-await p.locator(".hud-clock").screenshot({ path: `${out}/2-clock.png` });
 // 小地図: 始めの組（住所・頼み事）と、全部出した時
 const layers = await p.evaluate(() => [...window.__dev.game.mapOverlay.layers]);
 await p.locator(".minimap-wrap").screenshot({ path: `${out}/3-minimap-default.png` });

@@ -410,6 +410,53 @@
   transform: translateX(-50%);
   z-index: 4;
 }
+/* 横の画面: 右下の角に小さく 2 段（上に局と曲、下に切・◀・▶・音量）。2026-12-03 のユーザーの指定 */
+.car-radio.car-radio-corner {
+  position: fixed;
+  right: calc(var(--safe-r, 0px) + 10px);
+  bottom: calc(var(--safe-b, 0px) + 10px);
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto 26px;
+  gap: 3px;
+  width: 176px;
+  padding: 3px;
+}
+.car-radio.car-radio-corner.hidden {
+  display: none;
+}
+.car-radio-corner .car-radio-display {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-height: 28px;
+  padding: 2px 6px;
+}
+.car-radio-corner .car-radio-name {
+  font-size: 10.5px;
+}
+.car-radio-corner .car-radio-text {
+  font-size: 9.5px;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+.car-radio-corner .car-radio-btn,
+.car-radio-corner .car-radio-vol .radio-vol-btn {
+  min-width: 0;
+  min-height: 0;
+  height: 26px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+.car-radio-corner .car-radio-vol .radio-vol-btn {
+  width: 100%;
+}
+.car-radio-corner .car-radio-vol .radio-vol-pop {
+  right: 0;
+}
 /* 切っている時の空の行は出さない */
 .radio-song:empty {
   display: none;

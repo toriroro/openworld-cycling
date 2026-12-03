@@ -94,7 +94,79 @@ function input(job, v) {
   return READING.reduce((t, [re, to]) => t.replace(re, to), job.text);
 }
 
+/** 16 bit のモノラル WAV の data（PCM）と標本化の速さを取り出す */
+function pcmOf(b) {
+  const d = b.indexOf("data");
+  return { pcm: b.subarray(d + 8, d + 8 + b.readUInt32LE(d + 4)), rate: b.readUInt32LE(24), channels: b.readUInt16LE(22) };
+}
+
+/** 前後の無音（振れ幅 400 未満）を削り、0.04 秒だけ残す */
+function trimPcm(pcm, rate) {
+  const n = pcm.length >> 1;
+  let a = 0, z = n - 1;
+  while (a < n && Math.abs(pcm.readInt16LE(a * 2)) < 400) a++;
+  while (z > a && Math.abs(pcm.readInt16LE(z * 2)) < 400) z--;
+  const pad = Math.round(0.04 * rate);
+  return pcm.subarray(Math.max(0, a - pad) * 2, Math.min(n, z + pad) * 2);
+}
+
+function wavOf(pcm, rate) {
+  const h = Buffer.alloc(44);
+  h.write("RIFF", 0);
+  h.writeUInt32LE(36 + pcm.length, 4);
+  h.write("WAVE", 8);
+  h.write("fmt ", 12);
+  h.writeUInt32LE(16, 16);
+  h.writeUInt16LE(1, 20);
+  h.writeUInt16LE(1, 22);
+  h.writeUInt32LE(rate, 24);
+  h.writeUInt32LE(rate * 2, 28);
+  h.writeUInt16LE(2, 32);
+  h.writeUInt16LE(16, 34);
+  h.write("data", 36);
+  h.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([h, pcm]);
+}
+
+/** 読点・句点の後ろで区切る（読点で終わる 5 字未満の切れ端は次とつなぐ） */
+function chunksOf(text) {
+  const out = [];
+  for (const m of text.matchAll(/[^、。！？]+[、。！？」』]*/g)) {
+    const c = m[0];
+    if (out.length && [...out[out.length - 1]].length < 5 && /、$/.test(out[out.length - 1])) out[out.length - 1] += c;
+    else out.push(c);
+  }
+  return out.length ? out : [text];
+}
+
+/**
+ * AivisSpeech の人で voices.json に gaps がある時: 読点・句点ごとに区切って読ませ、間に決めた長さの無音を入れてつなぐ。
+ * AivisSpeech は pauseLength・pauseLengthScale を渡しても句読点の間がほとんど変わらない（2026-12-03 に測った。読点で 0.1〜0.2 秒）。
+ * 文吾の読み上げがせわしないとのユーザーの指摘（2026-12-03）で入れた
+ */
+async function synthGaps(job, v, wavPath) {
+  const E = ENGINES.aivis;
+  const parts = [];
+  let rate = 48000;
+  for (const c of chunksOf(input(job, v))) {
+    const q = await (await fetch(`${E}/audio_query?speaker=${v.speaker}&text=${encodeURIComponent(c)}`, { method: "POST" })).json();
+    Object.assign(q, { speedScale: v.speed, prePhonemeLength: 0.02, postPhonemeLength: 0.02, outputSamplingRate: 48000 });
+    if (v.emotion !== undefined) q.intonationScale = v.emotion;
+    const r = await fetch(`${E}/synthesis?speaker=${v.speaker}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) });
+    if (!r.ok) throw new Error(`${job.key}: 合成に失敗 ${r.status}`);
+    const w = pcmOf(Buffer.from(await r.arrayBuffer()));
+    if (w.channels !== 1) throw new Error(`${job.key}: モノラルでない WAV`);
+    rate = w.rate;
+    parts.push(trimPcm(w.pcm, rate));
+    const gap = /[。！？][」』]*$/.test(c) ? v.gaps.period : /、$/.test(c) ? v.gaps.comma : 0;
+    parts.push(Buffer.alloc(Math.round(gap * rate) * 2));
+  }
+  parts.pop();
+  writeFileSync(wavPath, wavOf(Buffer.concat(parts), rate));
+}
+
 async function synth(job, v, wavPath) {
+  if (engineOf(v) === "aivis" && v.gaps) return synthGaps(job, v, wavPath);
   const E = ENGINES[engineOf(v)];
   const text = input(job, v);
   const q = await (await fetch(`${E}/audio_query?speaker=${v.speaker}&text=${encodeURIComponent(text)}`, { method: "POST" })).json();
@@ -128,7 +200,7 @@ const t0 = Date.now();
 for (const job of jobs) {
   const v = voices[`${job.station}.${job.who}`];
   const wavSig = createHash("sha1")
-    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana ?? job.text, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : []), ...(v.pause !== undefined ? [{ pause: v.pause }] : [])]))
+    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana ?? job.text, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : []), ...(v.pause !== undefined ? [{ pause: v.pause }] : []), ...(v.gaps ? [{ gaps: v.gaps }] : [])]))
     .digest("hex")
     .slice(0, 12);
   const enc = encOf(job);

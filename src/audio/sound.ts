@@ -12,7 +12,7 @@
 //   曲の間には話し手の声（radio-voice.ts。前もって作った音声。声の草案）を流し、その間は曲の間の下地を小さくする
 // - 2026-11-30: 雨の音（さあっという雑音と、粒の当たるまばらな音）。降る量で大きさを変える。雪は音を足さない
 // - 2026-12-02（ユーザーの指定）: ラジオを切っている時の BGM をやめ、環境音だけにする（music.ts は鳴らさない）。環境音を足す:
-//   雑踏（近くを歩く人の多さで大きさを変える、ざわめき）、歩行者信号の誘導音（近くの信号の歩行者の灯が青の間。向きの組でピヨ・カッコー）、
+//   雑踏（近くを歩く人の多さで大きさを変える、ざわめき）、歩行者信号の誘導音（近くの信号の歩行者の灯が青の間。カッコー。ピヨは 2026-12-03 に無くした）、
 //   小鳥のさえずり（昼の、雨でない静かな所でまばらに）
 // - 2026-12-03（ユーザーの指定）: 雑踏のざわめきを無くす（耳障りなため）。人の多さは小鳥を控えるのにだけ使う
 // - 2026-12-03（ユーザーの指定「無音すぎて臨場感が弱い」）: 控えめな走行音。前の路面のうなり（110Hz より下）はスマホのスピーカーでは
@@ -56,7 +56,7 @@ export interface SoundState {
   /** 自分の乗り物（車は走行音を車の物に替える） */
   vehicle?: "bike" | "car";
   /** 歩行者の灯が青の、いちばん近い信号（誘導音）。無ければ null */
-  pedSignal?: { kind: "piyo" | "kakko"; dist: number } | null;
+  pedSignal?: { kind: "kakko"; dist: number } | null;
   /** 小鳥のさえずりの多さ 0〜1 */
   birds?: number;
 }
@@ -107,7 +107,7 @@ export class SoundSystem {
   private engine: { osc: OscillatorNode; gain: GainNode } | null = null;
   /** 誘導音・さえずりを次に鳴らす時刻（AudioContext の秒） */
   private pedNext = 0;
-  private pedKind: "piyo" | "kakko" | null = null;
+  private pedKind: "kakko" | null = null;
   private birdNext = 0;
   private wave = new Float32Array(512);
   /** 効果音の素材（短い雑音） */
@@ -398,10 +398,10 @@ export class SoundSystem {
   }
 
   /**
-   * 歩行者信号の誘導音: 青の間、ピヨ（高い音が上がって下がる短い鳴き声を 2 つ）か、カッコー（高い音と低い音）を繰り返す。
+   * 歩行者信号の誘導音: 青の間、カッコー（高い音と低い音）を繰り返す（ピヨは 2026-12-03 のユーザーの指定で無くした）。
    * 遠いほど小さく（12m で半分ほど、40m より先は鳴らさない）
    */
-  private pedTick(now: number, sig: { kind: "piyo" | "kakko"; dist: number } | null) {
+  private pedTick(now: number, sig: { kind: "kakko"; dist: number } | null) {
     if (!sig || sig.dist > 40) {
       this.pedKind = null;
       return;
@@ -414,15 +414,9 @@ export class SoundSystem {
     if (now < this.pedNext - 0.1) return;
     const at = Math.max(now + 0.02, this.pedNext);
     const vol = 0.07 / (1 + (sig.dist / 12) ** 2);
-    if (sig.kind === "piyo") {
-      this.chirp(at, 2400, 3300, 2500, 0.11, vol);
-      this.chirp(at + 0.2, 2400, 3300, 2500, 0.11, vol);
-      this.pedNext = at + 1.0;
-    } else {
-      this.beepTone(at, 1050, 0.13, vol);
-      this.beepTone(at + 0.2, 830, 0.32, vol);
-      this.pedNext = at + 1.5;
-    }
+    this.beepTone(at, 1050, 0.13, vol);
+    this.beepTone(at + 0.2, 830, 0.32, vol);
+    this.pedNext = at + 1.5;
   }
 
   /** 小鳥のさえずり: 数秒おきに、高い短い鳴き声を 2〜5 回続ける */

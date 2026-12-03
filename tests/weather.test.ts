@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseSave } from "../src/shared/save.ts";
-import { CLOUDY_AT, DAY_MS, FOG_AT, GAME_SPEED, MONTH_DAYS, PRECIP_AT, snowSeason, weatherAt, worldDay, worldHour, worldMonth } from "../src/shared/world/weather.ts";
+import { CLOUDY_AT, DAY_MS, FOG_AT, GAME_SPEED, MONTH_DAYS, PRECIP_AT, hourOfLinear, snowSeason, weatherAt, worldDay, worldHour, worldMonth } from "../src/shared/world/weather.ts";
 
 const T0 = Date.UTC(2026, 10, 14, 3, 0, 0);
 
@@ -11,8 +11,7 @@ describe("世界の時計（概要仕様 3.7）", () => {
     const h0 = worldHour(T0);
     expect(h0).toBeGreaterThanOrEqual(0);
     expect(h0).toBeLessThan(24);
-    // 実時間 60 分 = 世界の 7 時間
-    expect(worldHour(T0 + 60 * 60e3)).toBeCloseTo((h0 + 7) % 24, 6);
+    // 実時間 1 日 = 世界の 1 週間（1 日の中の割り振りは hourOfLinear。下の「深夜 3〜6 時」）
     expect(worldHour(T0 + DAY_MS)).toBeCloseTo(h0, 6);
     expect(worldHour(-1 - 9 * 3600e3)).toBeGreaterThan(23.99);
   });
@@ -28,10 +27,34 @@ describe("世界の時計（概要仕様 3.7）", () => {
     expect(worldDay(midnight + 24 * 3600e3 - 1).weekday).toBe("日");
     expect(worldDay(midnight + 24 * 3600e3).day - worldDay(midnight).day).toBe(7);
     expect(MONTH_DAYS * DAY_MS).toBe(4 * 24 * 3600e3);
-    // 正午 JST は世界の木曜 12 時
+    // 正午 JST は世界の木曜の真ん中（3〜6 時が速いので、時刻は 13 時）
     const noon = midnight + 12 * 3600e3;
     expect(worldDay(noon).weekday).toBe("木");
-    expect(worldHour(noon)).toBeCloseTo(12, 6);
+    expect(worldHour(noon)).toBeCloseTo(13, 6);
+  });
+
+  it("深夜 3〜6 時は、ほかの時間の 3 倍の速さで流れる。1 日の長さは変わらない（2026-12-03 のユーザーの指定）", () => {
+    const midnight = Date.UTC(2026, 10, 23, 15, 0, 0);
+    // 世界の 1 時間に掛かる実時間（ms）を、ある時刻の前後で測る
+    const realPerHour = (h: number) => {
+      let lo = midnight, hi = midnight + DAY_MS - 1;
+      for (let i = 0; i < 60; i++) {
+        const m = (lo + hi) / 2;
+        if (worldHour(m) < h) lo = m;
+        else hi = m;
+      }
+      const at = lo;
+      return 60e3 / (worldHour(at + 60e3) - worldHour(at));
+    };
+    const day = realPerHour(12), night = realPerHour(4);
+    expect(day / night).toBeCloseTo(3, 3);
+    // ほかの時間は前（実時間 DAY_MS / 24）より少し遅い（12/11 倍）
+    expect(day / (DAY_MS / 24)).toBeCloseTo(12 / 11, 3);
+    expect(worldHour(midnight + DAY_MS - 1)).toBeGreaterThan(23.99);
+    expect(worldHour(midnight + DAY_MS)).toBeCloseTo(0, 6);
+    // 3 時・6 時でつながっている
+    expect(hourOfLinear(36 / 11)).toBeCloseTo(3, 9);
+    expect(hourOfLinear(48 / 11)).toBeCloseTo(6, 9);
   });
 });
 

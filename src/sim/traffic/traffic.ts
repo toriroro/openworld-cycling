@@ -6,6 +6,7 @@
 // - バスはバス停で止まる
 // sim は shared/world と sim の道路網だけに依存する（モック仕様 3.3）。描画は読むだけ。
 
+import { CAR, carLight } from "../../shared/world/signal.ts";
 import type { Junction, Road } from "../../shared/world/types.ts";
 import { cornerCurve, junctionShape, type Vec3 } from "../junction-shape.ts";
 import { type RoadNetwork, type RoadPosition, sampleRoad } from "../road-network.ts";
@@ -71,6 +72,10 @@ interface JunctionPlan {
   cleared: boolean;
   /** 行き止まり・道路の続きが読み込まれていない */
   dead: boolean;
+  /** 信号の番号（signalCode。信号が無ければ null、まだ調べていなければ undefined。2026-12-03） */
+  sig?: number | null;
+  /** 信号で止まる線（今の道路での接続点の口の道のり） */
+  lineS?: number;
 }
 
 export interface Vehicle {
@@ -173,6 +178,15 @@ export class Traffic {
   paint: ((x: number, z: number, type: VehicleType, u: number) => string | null) | null = null;
   /** 自転車の配達員の 1km あたりの数（場所で決める。配達の範囲の外は 0。配達の草案 28 章）。null なら出さない */
   couriers: ((x: number, z: number) => number) | null = null;
+  /** 範囲の中に出しておくパトカーの台数（幹線・一般道に出す。2026-12-03）。0 なら出さない */
+  police = 0;
+  /**
+   * 接続点 (x, z) へ向き (dx, dz) で入る車に向いた信号の番号（signalCode）。無ければ null（2026-12-03 のユーザーの指定で、
+   * 車が赤信号で止まる）。null の関数なら信号を見ない
+   */
+  signalAt: ((x: number, z: number, dx: number, dz: number) => number | null) | null = null;
+  /** 信号の時刻（世界共通の秒。灯の色と同じ時計） */
+  signalClock: () => number = () => Date.now() / 1000;
   /** 世界の時刻（時） */
   hour = 12;
   /** 確かめる用の数 */
@@ -340,7 +354,9 @@ export class Traffic {
       if (this.net.junctionsOn(road.id).some((j) => Math.abs(j.s - s) < 35)) continue;
       if (this.vehicles.some((o) => Math.hypot(o.x - p.x, o.z - p.z) < 25)) continue;
       // 乱数は配達員を出す道でだけ引く（出さない世界では今までと同じ並び）
-      this.vehicles.push(this.makeVehicle(road, s, dir, courier > 0 && this.rand() < courier));
+      const isCourier = courier > 0 && this.rand() < courier;
+      const police = !isCourier && this.police > 0 && road.cls <= 1 && this.vehicles.filter((v) => v.type === "police").length < this.police;
+      this.vehicles.push(this.makeVehicle(road, s, dir, isCourier, police));
       this.stats.spawned++;
       budget--;
     }
@@ -370,11 +386,11 @@ export class Traffic {
     return this.paint(p.x, p.z, type, this.rand());
   }
 
-  private makeVehicle(road: Road, s: number, dir: 1 | -1, courier = false): Vehicle {
-    const type: VehicleType = courier ? "courier" : pickWeighted(TYPE_MIX[road.cls] ?? TYPE_MIX[1], this.rand());
+  private makeVehicle(road: Road, s: number, dir: 1 | -1, courier = false, police = false): Vehicle {
+    const type: VehicleType = courier ? "courier" : police ? "police" : pickWeighted(TYPE_MIX[road.cls] ?? TYPE_MIX[1], this.rand());
     const spec = VEHICLE_SPECS[type];
     const palette = type === "bus" ? BUS_COLORS : type === "keiTruck" ? KEI_TRUCK_COLORS : type === "courier" ? COURIER_COLORS : CAR_COLORS;
-    const company = this.paintAt(road, s, type);
+    const company = police ? "#f4f4f0" : this.paintAt(road, s, type);
     const v: Vehicle = {
       id: this.nextId++,
       type,
@@ -504,6 +520,10 @@ export class Traffic {
         if (!plan.cleared) stopAt = Math.min(stopAt, Math.max(0, dist - 1));
       }
     }
+    if (!v.turn && plan && !plan.dead) {
+      const line = this.signalLine(v, plan, road);
+      if (line < Infinity) stopAt = Math.min(stopAt, line);
+    }
     if (!v.turn && v.type === "bus") stopAt = Math.min(stopAt, this.busStopDistance(v, road));
     if (!v.turn && v.delivers) stopAt = Math.min(stopAt, this.parcelDistance(v, road, dt));
 
@@ -561,6 +581,30 @@ export class Traffic {
     if (!v.turn) v.offset += Math.max(-rate, Math.min(rate, dOff));
 
     this.advance(v, v.speed * dt);
+  }
+
+  /**
+   * 信号で止まる線までの距離 (m)。止まらなくてよければ Infinity（2026-12-03）。
+   * 赤は止まる。黄は 3m/s² で線の手前に止まれる時だけ止まる。線を越えたら見ない。信号のある接続点では従道路の一時停止をしない
+   */
+  private signalLine(v: Vehicle, plan: JunctionPlan, road: Road): number {
+    if (!this.signalAt || !plan.junction) return Infinity;
+    const lineS = plan.lineS ?? plan.entryS;
+    if (lineS === null || lineS === undefined) return Infinity;
+    const dist = (lineS - v.pos.s) * v.pos.dir - v.length / 2;
+    if (dist < -0.5) return Infinity;
+    if (plan.sig === undefined) {
+      if (dist > 80) return Infinity;
+      const j = this.net.junctions.get(plan.junction);
+      const a = sampleRoad(road, Math.max(0, Math.min(road.length, lineS)));
+      plan.sig = j ? this.signalAt(j.x, j.z, a.dx * v.pos.dir, a.dz * v.pos.dir) : null;
+      if (plan.sig !== null) plan.cleared = true;
+    }
+    if (plan.sig === null) return Infinity;
+    const light = carLight(this.signalClock(), plan.sig);
+    if (light === CAR.green) return Infinity;
+    if (light === CAR.yellow && dist < (v.speed * v.speed) / 6) return Infinity;
+    return Math.max(0, dist - 0.5);
   }
 
   /** Intelligent Driver Model の加速度。gap は前の相手までの隙間 (m)、lv は相手の速さ */
@@ -788,12 +832,13 @@ export class Traffic {
     // 従道路: 今の道より等級の高い道路が接続点にある
     const others = j.arms.filter((a) => a.road !== road.id).map((a) => this.net.roads.get(a.road)?.cls ?? 9);
     const yieldFirst = arm.road !== road.id && others.length > 0 && Math.min(...others) < road.cls;
-    if (arm.road === road.id && arm.dir === v.pos.dir) {
-      v.plan = { junction: j.id, s: next.s, entryS: null, to: null, offOut: v.offset, yieldFirst: false, cleared: true, dead: false };
-      return;
-    }
     const shape = junctionShape(this.net, j);
     const inArm = shape.arms.find((a) => a.arm.road === road.id && a.arm.dir === -v.pos.dir && Math.abs(a.arm.s - next.s) < 0.5);
+    if (arm.road === road.id && arm.dir === v.pos.dir) {
+      // まっすぐ進む: 信号で止まる線は入る腕の口
+      v.plan = { junction: j.id, s: next.s, entryS: null, to: null, offOut: v.offset, yieldFirst: false, cleared: true, dead: false, lineS: inArm?.mouthS };
+      return;
+    }
     const outArm = shape.arms.find((a) => a.arm.road === arm.road && a.arm.dir === arm.dir && Math.abs(a.arm.s - arm.s) < 0.5);
     const out = this.net.roads.get(arm.road)!;
     if (!inArm || !outArm) {
@@ -803,7 +848,7 @@ export class Traffic {
     // もう口を過ぎていたら（出したばかりの車など）、そのまま進む
     const entryS = inArm.mouthS;
     if ((entryS - v.pos.s) * v.pos.dir < 0) {
-      v.plan = { junction: j.id, s: next.s, entryS: null, to: { road: arm.road, s: arm.s, dir: arm.dir }, offOut: this.laneOffset(out, v.width, v.type === "courier"), yieldFirst: false, cleared: true, dead: false };
+      v.plan = { junction: j.id, s: next.s, entryS: null, to: { road: arm.road, s: arm.s, dir: arm.dir }, offOut: this.laneOffset(out, v.width, v.type === "courier"), yieldFirst: false, cleared: true, dead: false, lineS: entryS };
       return;
     }
     v.plan = {

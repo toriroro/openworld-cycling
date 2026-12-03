@@ -37,7 +37,7 @@ const drag = async (sel, dx, dy) => {
 await open("&fresh=1");
 await page.evaluate(() => localStorage.removeItem("hud-places"));
 await open("&fresh=1");
-const before = { clock: await page.evaluate(() => document.querySelector(".hud-clock")?.textContent), clockBox: await box(".hud-clock"), minimap: await box(".minimap-wrap"), zoom: await box(".minimap-zoom"), phone: await box(".phone") };
+const before = { clock: await page.evaluate(() => document.querySelector(".phone-clock")?.textContent), minimap: await box(".minimap-wrap"), zoom: await box(".minimap-zoom"), phone: await box(".phone") };
 await page.screenshot({ path: `${out}/before.png` });
 // 小地図を左下へ、スマホ（見出し）を左へ
 await drag(".minimap-wrap", -560, 150);

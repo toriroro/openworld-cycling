@@ -20,11 +20,27 @@ export function worldMs(ms: number): number {
   return (ms + JST_MS) * GAME_SPEED;
 }
 
-/** 世界の時刻（時、0 以上 24 未満） */
+/**
+ * 深夜 3〜6 時は、ほかの時間の 3 倍の速さで流れる（2026-12-03 のユーザーの指定）。
+ * 1 日の長さと日の区切り（worldDay・dayStartMs）は変えず、1 日の中の時刻の割り振りだけを変える:
+ * ほかの 21 時間は k = 11/12 の速さ、3〜6 時は 3k。21 / k + 3 / (3k) = 24 になる
+ */
+export const FAST_NIGHT = { from: 3, to: 6, rate: 3 } as const;
+/** 時の割り振りを変える前の時刻（0〜24。実時間に比例する）から、世界の時刻へ */
+export function hourOfLinear(l: number): number {
+  const k = 11 / 12;
+  const a = FAST_NIGHT.from / k; // 3 時になる所 = 36/11
+  const b = a + (FAST_NIGHT.to - FAST_NIGHT.from) / (FAST_NIGHT.rate * k); // 6 時になる所 = 48/11
+  if (l < a) return k * l;
+  if (l < b) return FAST_NIGHT.from + FAST_NIGHT.rate * k * (l - a);
+  return Math.min(FAST_NIGHT.to + k * (l - b), 24 - 1e-9);
+}
+
+/** 世界の時刻（時、0 以上 24 未満）。3〜6 時は速く流れる（hourOfLinear） */
 export function worldHour(ms: number): number {
   const g = worldMs(ms);
   const r = g - Math.floor(g / REAL_DAY_MS) * REAL_DAY_MS;
-  return r / 3600000;
+  return hourOfLinear(r / 3600000);
 }
 
 /** 世界の日の通し番号（7 で割り切れる日が月曜）と曜日 */

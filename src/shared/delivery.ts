@@ -16,6 +16,21 @@ const PLAN_SPEED = 5;
 const LIMIT_SLACK = 120;
 /** 受け取り・受け渡しに歩いてかかる時間 (s)【初期値】。最寄りの走る道で止めて歩いて渡したことにする（草案 2.4 の a） */
 export const HANDOVER_S = 20;
+
+/**
+ * 車を駐めて歩いて渡す時間 (s)【初期値】（2026-12-03 のユーザーの指定「車が楽すぎるので、まず自転車の利点を足す」で、近場は自転車が速いようにした）。
+ * 自転車は店・家の前に寄せて渡す（HANDOVER_S）。車は駐める所を探して歩く。人と店の多い地区（中心・商店街など）ではもっと掛かる
+ */
+export const PARK_WALK_S = { car: 45, carDense: 90, truck: 60, truckDense: 150 } as const;
+/** 駐めるのに手間取る地区（島の中心・商店街、札幌の大通・駅・すすきの） */
+export const DENSE_AREAS: ReadonlySet<string> = new Set(["center", "arcade", "odori", "eki", "susukino"]);
+/** 受け取り・受け渡しに掛かる時間 (s)。ride は乗っている物、area は渡す所の地区 */
+export function handoverWalk(ride: "bike" | "car" | "truck", area: string | null): number {
+  if (ride === "bike") return HANDOVER_S;
+  const dense = area !== null && DENSE_AREAS.has(area);
+  if (ride === "truck") return dense ? PARK_WALK_S.truckDense : PARK_WALK_S.truck;
+  return dense ? PARK_WALK_S.carDense : PARK_WALK_S.car;
+}
 /** 期限に遅れたら報酬に掛ける倍率【初期値】 */
 const LATE_FACTOR = 0.7;
 /**
@@ -426,3 +441,5 @@ export function orderSeed(unixSeconds: number): number {
 
 /** 常連になる、同じ店から届けた件数【初期値】 */
 export const REGULAR_AFTER = 3;
+/** 自転車で届けた時に常連へ進む数（車は 1）【初期値】。2026-12-03 のユーザーの指定（自転車の配達は常連が付きやすい） */
+export const REGULAR_BIKE_STEP = 2;

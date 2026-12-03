@@ -62,6 +62,34 @@ describe("交通（都市と交通の草案 6 章）", () => {
     expect(traffic.stats.overlaps).toBeLessThanOrEqual(2);
   }, 120000);
 
+  it("赤信号では接続点の口で止まり、青なら通る（2026-12-03 のユーザーの指定）", () => {
+    // どの接続点にも信号がある扱いにし、時計を止めて、組 0 の灯をずっと赤（周の 50 秒）か青（10 秒）にする
+    const run = (clock: number) => {
+      const ride = new Ride(net, { road: startRoad.id, s: 5, dir: 1 }, new AutoPower(150));
+      const traffic = new Traffic(net, 7);
+      traffic.hour = 12;
+      traffic.signalAt = () => 0;
+      traffic.signalClock = () => clock;
+      const turning = new Map<number, boolean>();
+      let turns = 0;
+      for (let f = 0; f < 30 * 60 * 4; f++) {
+        for (let k = 0; k < 4; k++) ride.step(DT);
+        const r = riderOf(ride);
+        traffic.update(1 / 30, r.x, r.z, r);
+        for (const v of traffic.vehicles) {
+          if (v.turn && !turning.get(v.id)) turns++;
+          turning.set(v.id, !!v.turn);
+        }
+      }
+      return turns;
+    };
+    const red = run(50);
+    const green = run(10);
+    console.log("信号", { red, green });
+    expect(green).toBeGreaterThan(5);
+    expect(red).toBeLessThan(green * 0.2);
+  });
+
   it("同じ種なら同じ動き（Math.random を使わない）", () => {
     const run = () => {
       const ride = new Ride(net, { road: startRoad.id, s: 5, dir: 1 }, new AutoPower(150));

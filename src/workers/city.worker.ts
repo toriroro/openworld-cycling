@@ -27,7 +27,7 @@ let ready: Promise<void> = Promise.resolve();
 let excluded: number[][] = [];
 
 const post = (msg: CityResponse, transfer: Transferable[] = []) => (self as unknown as Worker).postMessage(msg, transfer);
-const buffers = (list: (MeshArrays | null)[]) => list.flatMap((a) => (a ? [a.pos.buffer, a.nor.buffer, a.uv.buffer, a.col.buffer, a.idx.buffer] : []));
+const buffers = (list: (MeshArrays | null)[]) => list.flatMap((a) => (a ? [a.pos.buffer, a.nor.buffer, a.uv.buffer, a.col.buffer, a.idx.buffer, ...(a.lit ? [a.lit.buffer] : [])] : []));
 
 self.onmessage = (ev: MessageEvent<CityRequest>) => {
   const req = ev.data;

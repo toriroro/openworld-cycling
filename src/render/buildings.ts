@@ -142,6 +142,40 @@ export class BuildingMeshes {
     this.atlas = makeAtlas(aniso);
     // 窓・扉・看板は壁から 3〜4cm 浮かせた四角形。遠くで壁と重なって見えないよう、奥行きを少し手前へずらす
     this.atlasMat = new THREE.MeshStandardMaterial({ map: this.atlas.texture, vertexColors: true, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+    // 夜の窓の明かり（2026-12-03 のユーザーの指定）: ガラスの所（atlas.glow）を、窓ごとの乱数（aLit）が点いている割合より小さい窓だけ光らせる。
+    // 割合を下げると、乱数の大きい窓から順に消える
+    const m = this.atlasMat;
+    m.emissiveMap = this.atlas.glow;
+    m.emissive.set(0xffffff);
+    m.emissiveIntensity = 0;
+    const lit = this.litUniform;
+    m.onBeforeCompile = (shader) => {
+      shader.uniforms.uLitShare = lit;
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nattribute float aLit;\nvarying float vLit;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvLit = aLit;");
+      shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uLitShare;\nvarying float vLit;").replace(
+        "#include <emissivemap_fragment>",
+        `#ifdef USE_EMISSIVEMAP
+  vec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv );
+  float litOn = ( vLit > 0.0 && vLit <= uLitShare ) ? 1.0 : 0.0;
+  // 窓ごとに、暖かい電球色・白い蛍光灯・明るさを少し変える
+  float litK = fract( vLit * 37.0 );
+  vec3 litCol = litK < 0.72 ? vec3( 1.0, 0.74, 0.44 ) : vec3( 0.86, 0.9, 1.0 );
+  // 窓の絵の濃淡（レースのカーテン・ガラス・桟）を光にも残す
+  float litPic = 0.35 + 1.1 * dot( diffuseColor.rgb, vec3( 0.3, 0.5, 0.2 ) );
+  totalEmissiveRadiance *= emissiveColor.rgb * litOn * litCol * litPic * ( 0.7 + 0.6 * fract( vLit * 113.0 ) );
+#endif`,
+      );
+    };
+    m.customProgramCacheKey = () => "owc-atlas-lit";
+  }
+
+  /** 窓の明かりが点いている割合（0〜1）と、光の強さ（0 で消す）。world-view から毎こま渡す */
+  private litUniform = { value: 0 };
+  setWindowLights(share: number, strength: number) {
+    this.litUniform.value = share;
+    this.atlasMat.emissiveIntensity = strength;
   }
 
   setOrigin(x: number, z: number) {

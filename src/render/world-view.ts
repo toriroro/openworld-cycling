@@ -1,6 +1,7 @@
 // 3D の描画をまとめる。地形・道路・空、原点の置き直し（モック仕様 5.2）、画質2段階（5.6）。
 // sim の状態は読むだけで書き換えない。
 
+import { windowLights } from "./window-lights.ts";
 import * as THREE from "three";
 import { Terrain, type TerrainLike } from "../shared/world/terrain.ts";
 import { generatedWorld, type WorldChoice } from "../world-choice.ts";
@@ -352,6 +353,11 @@ export class WorldView {
     }
     this.vegetation.setDaylight(this.env.light);
     this.districts.setDaylight(this.env.light);
+    // 夜の窓の明かり（0 時を回ると消えていき、3 時に真っ暗。window-lights.ts）
+    {
+      const wl = windowLights(this.env.hour, this.env.daylight);
+      this.buildings.setWindowLights(wl.share, wl.strength);
+    }
     this.env.follow(this.camera.position, eye.x, eye.z);
     this.renderer.toneMappingExposure = this.env.exposure;
     this.env.updatePrecip(this.camera, this.renderer.getDrawingBufferSize(this.tmpSize).y);

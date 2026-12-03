@@ -67,6 +67,8 @@ export interface HudState {
   energy?: number | null;
   /** 自転車のいちばん傷んだ所 (0〜1)。null なら隠す（配達の草案 29 章） */
   care?: number | null;
+  /** 車を運転している時の体力（3 本目の棒に出す。自転車の傷みの所を使う） */
+  driveEnergy?: number | null;
 }
 
 /** 自転車の傷みを札に出す境（配達の草案 44 章の 101）【初期値】 */
@@ -201,31 +203,7 @@ export class Hud {
       if (unit) h("span", "stat-unit", unit, box);
       this.stats[key] = v;
     }
-    // 右上の時計（世界の時刻。2026-12-03 のユーザーの指定: はじめ上の真ん中に文字で置き、同じ日に時計の形にして右上へ）。
-    // 文字盤に短針・長針、左に曜日。夜は文字盤を暗く
-    this.topClock = h("div", "hud-clock hidden", "", this.root);
-    this.topClock.setAttribute("role", "img");
-    const NS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "-20 -20 40 40");
-    svg.classList.add("hud-clock-face");
-    const add = (tag: string, attrs: Record<string, string>) => {
-      const e = document.createElementNS(NS, tag);
-      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-      svg.appendChild(e);
-      return e;
-    };
-    add("circle", { r: "18.5", class: "dial" });
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2;
-      const r0 = i % 3 === 0 ? 13.5 : 15.2;
-      add("line", { x1: String(Math.sin(a) * r0), y1: String(-Math.cos(a) * r0), x2: String(Math.sin(a) * 16.8), y2: String(-Math.cos(a) * 16.8), class: i % 3 === 0 ? "tick major" : "tick" });
-    }
-    this.clockHour = add("line", { x1: "0", y1: "2", x2: "0", y2: "-9", class: "hand hour" });
-    this.clockMin = add("line", { x1: "0", y1: "3", x2: "0", y2: "-14.5", class: "hand min" });
-    add("circle", { r: "1.6", class: "pin" });
-    this.topClock.appendChild(svg);
-    this.clockDay = h("span", "hud-clock-day", "", this.topClock);
+    // 右上の時計は 2026-12-03 に外した（ユーザーの指定: 時刻はスマホの左上に、畳んでいても出す。order-phone.ts）
     // 今いる所（配達の草案 27 章）: 方位磁針（上が進む向き、赤い印が北）、丁目と進む方角、2 行目に道の名前・標高など
     this.roadEl = h("div", "road-name", "", this.root);
     const comp = h("div", "where-compass", "", this.roadEl);
@@ -472,7 +450,8 @@ export class Hud {
     this.flashEl = h("div", "flash hidden", "", this.root);
     this.vignette = h("div", "hit-vignette hidden", "", this.root);
     // 受注のカットイン（配達の草案 28 章）: 斜めの帯と大きな字が一瞬横切る
-    this.cutEl = h("div", "cutin hidden", "", this.root);
+    // 開業などは経営の画面・メニューを開いたまま流れるので、画面の上の層（body）に置いて、画面より前に出す（2026-12-03）
+    this.cutEl = h("div", "cutin hidden", "", document.body);
     const band = h("div", "cutin-band", "", this.cutEl);
     this.cutMain = h("div", "cutin-main", "", band);
     this.cutSub = h("div", "cutin-sub", "", band);
@@ -604,33 +583,12 @@ export class Hud {
     this.root.classList.toggle("faded", !v);
   }
 
-  private topClock!: HTMLElement;
-  private clockHour!: SVGElement;
-  private clockMin!: SVGElement;
-  private clockDay!: HTMLElement;
-  private clockShown = "";
-
   update(st: HudState) {
     this.stats.speed.textContent = (st.speed * 3.6).toFixed(1);
     const kmh = String(Math.round(st.speed * 3.6));
     if (this.statusSpeed.textContent !== kmh) this.statusSpeed.textContent = kmh;
     this.stats.elev.textContent = String(Math.round(st.elevation));
     this.stats.clock.parentElement!.classList.toggle("hidden", st.hour === undefined);
-    this.topClock.classList.toggle("hidden", st.hour === undefined);
-    if (st.hour !== undefined) {
-      const t = fmtHour(st.hour);
-      if (t !== this.clockShown) {
-        this.clockShown = t;
-        const [hh, mm] = t.split(":").map(Number);
-        this.clockHour.setAttribute("transform", `rotate(${((hh % 12) + mm / 60) * 30})`);
-        this.clockMin.setAttribute("transform", `rotate(${mm * 6})`);
-        this.topClock.setAttribute("aria-label", `${tr("時刻")} ${t}`);
-        this.topClock.classList.toggle("night", hh >= 18 || hh < 5);
-      }
-      const day = st.weekday ? tr(st.weekday) : "";
-      if (this.clockDay.textContent !== day) this.clockDay.textContent = day;
-      this.clockDay.classList.toggle("hidden", !day);
-    }
     if (st.hour !== undefined) this.stats.clock.textContent = `${st.weekday ? `${tr(st.weekday)} ` : ""}${fmtHour(st.hour)}${st.weather ? ` ${tr(st.weather)}` : ""}`;
     this.stats.watts.textContent = String(Math.round(st.watts));
     this.stats.grade.textContent = (st.grade * 100).toFixed(1);
@@ -675,9 +633,20 @@ export class Hud {
     // 自転車の傷みは 50% を下回ったら 3 本目の棒（44 章の 101）
     const care = this.gauges.care;
     const showCare = bike && st.care != null && st.care < CARE_SHOW && st.legs != null;
-    care.root.classList.toggle("hidden", !showCare);
-    this.root.classList.toggle("care-low", showCare);
-    if (showCare) {
+    const driveE = !bike && st.driveEnergy != null ? st.driveEnergy : null;
+    care.root.classList.toggle("hidden", !showCare && driveE == null);
+    this.root.classList.toggle("care-low", showCare || driveE != null);
+    const careLabel = care.root.firstElementChild;
+    const want = tr(driveE != null ? "体力" : "自転車");
+    if (careLabel && careLabel.textContent !== want) careLabel.textContent = want;
+    if (driveE != null) {
+      // 車でも体力（2026-12-03 のユーザーの指定）。数字は 2 本の棒と同じ ％
+      const pct = Math.max(0, Math.min(100, Math.round(driveE * 100)));
+      care.fill.style.width = `${pct}%`;
+      const t = `${pct}%`;
+      if (care.value.textContent !== t) care.value.textContent = t;
+      care.root.classList.toggle("low", driveE < 0.2);
+    } else if (showCare) {
       const pct = Math.max(0, Math.min(100, Math.round(st.care! * 100)));
       care.fill.style.width = `${pct}%`;
       // 棒だけにする（2026-12-02 ユーザーの指定: ％と「店で直す」は要らない）
@@ -752,15 +721,20 @@ export class Hud {
         this.fitKey = "";
         bar.style.left = bar.style.transform = "";
         bar.style.removeProperty("--pace-w");
+        bar.classList.remove("narrow");
       }
       return;
     }
     const row = this.paceRow.getBoundingClientRect();
-    const n = [...this.paceRow.children].filter((e) => (e as HTMLElement).offsetWidth > 0).length;
+    const shownBtns = [...this.paceRow.children].filter((e): e is HTMLElement => e instanceof HTMLElement && e.offsetWidth > 0);
+    const n = shownBtns.length;
+    // 「休む」の左の空きなど、釦の外の余白
+    const margins = shownBtns.reduce((a, e) => a + (parseFloat(getComputedStyle(e).marginLeft) || 0), 0);
     const css = getComputedStyle(document.documentElement);
     let lo = parseFloat(css.getPropertyValue("--safe-l")) || 0;
     let hi = innerWidth - (parseFloat(css.getPropertyValue("--safe-r")) || 0);
-    const obstacles = [...this.root.querySelectorAll<HTMLElement>(".touch-btn"), ...document.querySelectorAll<HTMLElement>(".phone")];
+    // 右下の車のオーディオ（radio-app.ts）も避ける
+    const obstacles = [...this.root.querySelectorAll<HTMLElement>(".touch-btn"), ...document.querySelectorAll<HTMLElement>(".phone, .car-radio.car-radio-corner")];
     for (const e of obstacles) {
       if (e.offsetWidth === 0 || e.closest(".hidden")) continue;
       const q = e.getBoundingClientRect();
@@ -771,19 +745,22 @@ export class Hud {
     lo += 8;
     hi -= 8;
     const gap = 3;
-    const w = Math.max(40, Math.min(50, Math.floor((hi - lo - gap * (n - 1)) / Math.max(1, n))));
-    const width = n * w + gap * Math.max(0, n - 1);
+    const w = Math.max(40, Math.min(50, Math.floor((hi - lo - gap * (n - 1) - margins) / Math.max(1, n))));
+    const width = n * w + gap * Math.max(0, n - 1) + margins;
     // 画面の真ん中に置けるなら真ん中、ぶつかる時だけずらす
     const mid = Math.max(lo + width / 2, Math.min(hi - width / 2, innerWidth / 2));
     const key = `${w}|${Math.round(mid)}`;
     if (key === this.fitKey) return;
     this.fitKey = key;
     bar.style.setProperty("--pace-w", `${w}px`);
+    // 細くした時は字も小さく（車の「30km/h」が釦からはみ出さないように）
+    bar.classList.toggle("narrow", w < 50);
     bar.style.left = `${Math.round(mid)}px`;
   }
   /**
    * タッチ端末の横画面では、分岐の案内をペースの列のすぐ上に、ペースの列と同じ幅で薄く置く（2026-12-03 のユーザーの指定:
-   * 交差点の左右と加減速が離れていて直感的でない。目の前を狭めないよう薄く）。ペースの列が無い時は CSS の置き場所（右上）
+   * 交差点の左右と加減速が離れていて直感的でない。目の前を狭めないよう薄く）。ペースの列が無い時は CSS の置き場所（右上）。
+   * 同じ日のユーザーの指定で、候補は「止まる」〜「全力」の上に同じ幅で、「分岐まで」は右端の「休む」・U ターンの上に同じ幅で置く
    */
   private dockBranch() {
     const b = this.branch;
@@ -793,17 +770,29 @@ export class Hud {
         this.dockKey = "";
         b.classList.remove("docked");
         b.style.left = b.style.width = b.style.bottom = "";
+        b.style.removeProperty("--row-w");
+        b.style.removeProperty("--dist-w");
       }
       return;
     }
     const r = this.paceBar.getBoundingClientRect();
-    const key = `${Math.round(r.left)}|${Math.round(r.width)}|${Math.round(r.top)}|${innerHeight}`;
+    const shown = [...this.paceRow.children].filter((e): e is HTMLElement => e instanceof HTMLElement && e.offsetWidth > 0);
+    const speed = shown.filter((e) => !e.classList.contains("rest-btn") && !e.classList.contains("uturn")).map((e) => e.getBoundingClientRect());
+    const extra = shown.filter((e) => e.classList.contains("rest-btn") || e.classList.contains("uturn")).map((e) => e.getBoundingClientRect());
+    // 候補の幅: 速さの釦の左端から右端（無ければ列の全部）。「分岐まで」の幅: 休む・U ターンの左端から右端（無ければ字の幅）
+    const left = speed.length ? speed[0].left : r.left;
+    const rowW = speed.length ? speed[speed.length - 1].right - left : r.width;
+    const distW = extra.length ? extra[extra.length - 1].right - extra[0].left : 0;
+    const key = `${Math.round(left)}|${Math.round(rowW)}|${Math.round(distW)}|${Math.round(r.top)}|${innerHeight}`;
     if (key === this.dockKey) return;
     this.dockKey = key;
     b.classList.add("docked");
-    b.style.left = `${Math.round(r.left)}px`;
-    b.style.width = `${Math.round(r.width)}px`;
+    b.style.left = `${Math.round(left)}px`;
+    b.style.width = "";
     b.style.bottom = `${Math.round(innerHeight - r.top + 4)}px`;
+    b.style.setProperty("--row-w", `${Math.round(rowW)}px`);
+    if (distW) b.style.setProperty("--dist-w", `${Math.round(distW)}px`);
+    else b.style.removeProperty("--dist-w");
   }
 
   private updateBranch(u: Upcoming | null) {

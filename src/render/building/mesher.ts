@@ -42,6 +42,8 @@ export interface MeshArrays {
   uv: Float32Array;
   col: Float32Array;
   idx: Uint16Array | Uint32Array;
+  /** 絵の表の四角（窓など）ごとの乱数 0〜1（0 は四角でない所）。夜の窓の明かりを点ける・消す順に使う（buildings.ts） */
+  lit?: Float32Array;
   /** 包む球（中心と半径）。Worker で求めておくと、メインスレッドで頂点をなめずに済む */
   sphere?: [number, number, number, number];
 }
@@ -80,6 +82,9 @@ export class Mesher {
   uv: number[] = [];
   col: number[] = [];
   idx: number[] = [];
+  /** 頂点ごとの窓の乱数（MeshArrays.lit） */
+  lit: number[] = [];
+  private litNow = 0;
   /** p0→p1→p2→p3 が外から見て反時計回りの四角形。uv は各頂点 */
   quad(p: V3[], uv: [number, number][], c: Rgb) {
     this.poly(p, uv, c);
@@ -108,6 +113,7 @@ export class Mesher {
       this.nor.push(nx, ny, nz);
       this.uv.push(uv[i][0], uv[i][1]);
       this.col.push(c[0], c[1], c[2]);
+      this.lit.push(this.litNow);
     }
     for (let i = 1; i < p.length - 1; i++) this.idx.push(base, base + i, base + i + 1);
   }
@@ -128,7 +134,11 @@ export class Mesher {
     const u = v3(n.z, 0, -n.x);
     const p1 = add(p0, u, w);
     const ua = flip ? r[2] : r[0], ub = flip ? r[0] : r[2];
+    // 置いた所から決まる乱数（同じ窓は毎回同じ）。0 にならないようにする
+    const k = Math.sin(p0.x * 12.9898 + p0.y * 78.233 + p0.z * 37.719) * 43758.5453;
+    this.litNow = 0.001 + 0.998 * (k - Math.floor(k));
     this.quad([p0, p1, add(p1, UP, h), add(p0, UP, h)], [[ua, r[1]], [ub, r[1]], [ub, r[3]], [ua, r[3]]], c);
+    this.litNow = 0;
   }
   /** 中心 c、軸 X・Z（Z = X × UP）、寸法の直方体（側面 4 と上面。bottom で下面も）、頂点色 */
   box(c: V3, X: V3, Z: V3, w: number, h: number, d: number, col: Rgb, tex = 1, bottom = false) {
@@ -162,6 +172,8 @@ export class Mesher {
       uv: Float32Array.from(this.uv),
       col: Float32Array.from(this.col),
       idx: V > 65535 ? Uint32Array.from(this.idx) : Uint16Array.from(this.idx),
+      // 頂点を直に足す所（city-build.ts）があると数がずれるので、そろっている時だけ渡す
+      ...(this.lit.length === V && this.lit.some((x) => x > 0) ? { lit: Float32Array.from(this.lit) } : {}),
     };
   }
 }

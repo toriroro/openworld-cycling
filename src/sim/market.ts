@@ -101,10 +101,10 @@ export class Market {
   }
 
   /** プレイヤーが届けた。届け先の丁目が場の中なら件数に入れ、縄張りを計算し直す。isleFrom は運輸の荷の受け取りの位置 */
-  record(today: number, chome: string, reward: number, late = false, isleFrom?: { x: number; z: number }): boolean {
+  record(today: number, chome: string, reward: number, late = false, isleFrom?: { x: number; z: number }, bike = false): boolean {
     if (!this.arena.index.has(chome)) return false;
     // 運輸の荷（大きい荷・家具・家電）は島内の運輸の売上と荷主との取引に入れる（業態の草案 B-2）
-    recordPlayer(this.state, today, chome, reward, late, isleFrom ? { arena: this.arena, from: isleFrom } : undefined);
+    recordPlayer(this.state, today, chome, reward, late, isleFrom ? { arena: this.arena, from: isleFrom } : undefined, bike);
     this.now = this.compute(today);
     this.version++;
     return true;

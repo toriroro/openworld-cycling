@@ -253,6 +253,9 @@ export function buildFar(data: HokkaidoBuildings, heights: TerrainLike, list: nu
     rest.nor.push(...m.nor);
     rest.uv.push(...m.uv);
     rest.col.push(...m.col);
+    // 窓の乱数は、頂点の数とそろっている時だけ引き継ぐ（そろわなければ 0 で埋める）
+    if (m.lit.length === m.pos.length / 3) rest.lit.push(...m.lit);
+    else for (let i = 0; i < m.pos.length / 3; i++) rest.lit.push(0);
     for (const i of m.idx) rest.idx.push(i + base);
   }
   const meshes: MeshArrays[] = [];

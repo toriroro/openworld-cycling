@@ -138,14 +138,14 @@ export class RadioApp {
       if (v !== null && v !== undefined && Number.isFinite(n)) sound.setRadioVolume(n);
       this.syncVolume();
     });
-    // 横はペースの列の上、縦は分岐の案内の下（縦でペースの列の上に置くと、ブレーキ・小地図と重なる）
-    const pace = hudRoot.querySelector(".pace-bar");
+    // 横は右下の角に小さく（2026-12-03 のユーザーの指定: ペースの列の上に置くと、分岐の案内と重ねて下がせり上がる）。
+    // 縦は分岐の案内の下（縦で下に置くと、ブレーキ・小地図と重なる）
     const portrait = matchMedia("(orientation: portrait)");
     const place = () => {
-      const top = portrait.matches || !pace;
+      const top = portrait.matches;
       this.car.classList.toggle("car-radio-top", top);
-      if (top) hudRoot.appendChild(this.car);
-      else pace.prepend(this.car);
+      this.car.classList.toggle("car-radio-corner", !top);
+      hudRoot.appendChild(this.car);
     };
     place();
     portrait.addEventListener("change", place);
