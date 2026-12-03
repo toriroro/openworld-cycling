@@ -3,12 +3,16 @@
   X-Robots-Tag: noindex
 
 # iOS アプリは素材（assets・data・audio・radio）を公開サイトから読む（src/res.ts）。アプリの WebView（capacitor://localhost）から読めるようにする。
-# 中身は誰でも開ける素材なので、送り元は限らない
+# 中身は誰でも開ける素材なので、送り元は限らない。Timing-Allow-Origin は、オープニングが読んだ量を数えるため（src/ui/opening.ts）
 /assets/*
   Access-Control-Allow-Origin: *
+  Timing-Allow-Origin: *
 /data/*
   Access-Control-Allow-Origin: *
+  Timing-Allow-Origin: *
 /audio/*
   Access-Control-Allow-Origin: *
+  Timing-Allow-Origin: *
 /radio/*
   Access-Control-Allow-Origin: *
+  Timing-Allow-Origin: *

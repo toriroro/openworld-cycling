@@ -1,0 +1,237 @@
+{
+  "base": "https://delivery-rivals.kaerukun-dev.workers.dev",
+  "slow": false,
+  "marks": {
+    "openingReady": 4268,
+    "home": 5383,
+    "homeSettled": 8394
+  },
+  "kbToOpeningReady": 20727,
+  "kbToHomeSettled": 23782,
+  "byPath": {
+    "/assets/buildings": {
+      "n": 10,
+      "kb": 6365
+    },
+    "/assets/pedestrians": {
+      "n": 1,
+      "kb": 5539
+    },
+    "/data/island/main": {
+      "n": 26,
+      "kb": 5210
+    },
+    "/audio/home.m4a": {
+      "n": 1,
+      "kb": 2879
+    },
+    "/assets/rider": {
+      "n": 2,
+      "kb": 1746
+    },
+    "/assets/nature": {
+      "n": 7,
+      "kb": 1321
+    },
+    "/assets/main-iREtmbCy.js": {
+      "n": 1,
+      "kb": 552
+    },
+    "/assets/icon": {
+      "n": 3,
+      "kb": 62
+    },
+    "/assets/guide": {
+      "n": 5,
+      "kb": 46
+    },
+    "/assets/world-map-CtrrEns6.js": {
+      "n": 1,
+      "kb": 38
+    },
+    "/assets/main-BWJrZlld.css": {
+      "n": 1,
+      "kb": 18
+    },
+    "/data/island/landmarks-main.json": {
+      "n": 1,
+      "kb": 2
+    },
+    "/assets/preload-helper-7y9sWmk5.js": {
+      "n": 1,
+      "kb": 1
+    },
+    "/": {
+      "n": 1,
+      "kb": 1
+    },
+    "/data/island/props-main.json": {
+      "n": 1,
+      "kb": 1
+    },
+    "/version.json": {
+      "n": 1,
+      "kb": 1
+    },
+    "/api/config": {
+      "n": 1,
+      "kb": 1
+    },
+    "https://delivery-rivals.kaerukun-dev.workers.dev": {
+      "n": 6,
+      "kb": 0
+    }
+  },
+  "top": [
+    {
+      "url": "/assets/pedestrians/pedestrians-v2.bin",
+      "kb": 5539,
+      "start": 1094,
+      "end": 2573
+    },
+    {
+      "url": "/audio/home.m4a",
+      "kb": 2879,
+      "start": 5267,
+      "end": 5362
+    },
+    {
+      "url": "/assets/rider/cyclist-v2.glb",
+      "kb": 1743,
+      "start": 1094,
+      "end": 2007
+    },
+    {
+      "url": "/assets/buildings/exterior_wall_cladding_03_nor_gl.jpg",
+      "kb": 817,
+      "start": 1094,
+      "end": 1933
+    },
+    {
+      "url": "/assets/buildings/corrugated_iron_nor_gl.jpg",
+      "kb": 738,
+      "start": 1094,
+      "end": 1929
+    },
+    {
+      "url": "/assets/buildings/japanese_cedar_planks_nor_gl.jpg",
+      "kb": 729,
+      "start": 1094,
+      "end": 1932
+    },
+    {
+      "url": "/assets/buildings/corrugated_iron_Diffuse.jpg",
+      "kb": 703,
+      "start": 1094,
+      "end": 1929
+    },
+    {
+      "url": "/data/island/main/pages/sidewalks/1_1.bin",
+      "kb": 698,
+      "start": 353,
+      "end": 452
+    },
+    {
+      "url": "/assets/buildings/japanese_cedar_planks_Diffuse.jpg",
+      "kb": 688,
+      "start": 1094,
+      "end": 1931
+    },
+    {
+      "url": "/data/island/main/roads.bin",
+      "kb": 662,
+      "start": 281,
+      "end": 343
+    },
+    {
+      "url": "/assets/buildings/white_plaster_02_nor_gl.jpg",
+      "kb": 638,
+      "start": 1094,
+      "end": 1932
+    },
+    {
+      "url": "/assets/buildings/grey_roof_tiles_Diffuse.jpg",
+      "kb": 583,
+      "start": 1094,
+      "end": 1933
+    },
+    {
+      "url": "/assets/main-iREtmbCy.js",
+      "kb": 552,
+      "start": 128,
+      "end": 242
+    },
+    {
+      "url": "/assets/buildings/white_plaster_02_Diffuse.jpg",
+      "kb": 515,
+      "start": 1094,
+      "end": 1930
+    },
+    {
+      "url": "/assets/buildings/grey_roof_tiles_nor_gl.jpg",
+      "kb": 511,
+      "start": 1094,
+      "end": 1930
+    },
+    {
+      "url": "/data/island/main/pages/sidewalks/1_0.bin",
+      "kb": 458,
+      "start": 353,
+      "end": 440
+    },
+    {
+      "url": "/assets/buildings/exterior_wall_cladding_03_Diffuse.jpg",
+      "kb": 444,
+      "start": 1094,
+      "end": 1931
+    },
+    {
+      "url": "/data/island/main/pages/sidewalks/0_1.bin",
+      "kb": 322,
+      "start": 353,
+      "end": 477
+    },
+    {
+      "url": "/assets/nature/asphalt_02_Diffuse.jpg",
+      "kb": 282,
+      "start": 1094,
+      "end": 1118
+    },
+    {
+      "url": "/data/island/main/pages/buildings/1_1.bin",
+      "kb": 262,
+      "start": 353,
+      "end": 443
+    },
+    {
+      "url": "/assets/nature/tree_small_02_billboard.png",
+      "kb": 237,
+      "start": 1094,
+      "end": 1118
+    },
+    {
+      "url": "/data/island/main/pages/terrain/2_1.bin",
+      "kb": 237,
+      "start": 352,
+      "end": 467
+    },
+    {
+      "url": "/data/island/main/pages/terrain/2_2.bin",
+      "kb": 237,
+      "start": 353,
+      "end": 468
+    },
+    {
+      "url": "/data/island/main/pages/terrain/0_0.bin",
+      "kb": 237,
+      "start": 352,
+      "end": 395
+    },
+    {
+      "url": "/data/island/main/pages/terrain/1_1.bin",
+      "kb": 237,
+      "start": 352,
+      "end": 436
+    }
+  ]
+}

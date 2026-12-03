@@ -187,6 +187,10 @@ function webPlatform(): Platform {
  * - 振動: WebView に navigator.vibrate が無いので、Taptic Engine（@capacitor/haptics）
  * ほかはウェブのまま。ウェブ版では Capacitor のプラグインを読まない
  */
+/** ネイティブの保存の呼び出しが返らない時に、起動を止めないための待ちの上限 (ms) */
+const NATIVE_WAIT_MS = 3000;
+const within = <T>(p: Promise<T>, fallback: T): Promise<T> => Promise.race([p, new Promise<T>((r) => setTimeout(() => r(fallback), NATIVE_WAIT_MS))]);
+
 function nativePlatform(web: Platform): Platform {
   const prefs = import("@capacitor/preferences").then((m) => m.Preferences);
   const haptics = import("@capacitor/haptics");
@@ -195,7 +199,10 @@ function nativePlatform(web: Platform): Platform {
       const v = await web.storage.load(key);
       if (v !== null) return v;
       try {
-        return (await (await prefs).get({ key: PREFIX + key })).value ?? null;
+        return await within(
+          prefs.then((p) => p.get({ key: PREFIX + key })).then((r) => r.value ?? null),
+          null,
+        );
       } catch {
         return null;
       }
@@ -203,7 +210,7 @@ function nativePlatform(web: Platform): Platform {
     async save(key, value) {
       await web.storage.save(key, value);
       try {
-        await (await prefs).set({ key: PREFIX + key, value });
+        await within(prefs.then((p) => p.set({ key: PREFIX + key, value })), undefined);
       } catch {
         /* ネイティブに書けなくても遊びは止めない */
       }
@@ -211,7 +218,7 @@ function nativePlatform(web: Platform): Platform {
     async remove(key) {
       await web.storage.remove(key);
       try {
-        await (await prefs).remove({ key: PREFIX + key });
+        await within(prefs.then((p) => p.remove({ key: PREFIX + key })), undefined);
       } catch {
         /* 同上 */
       }

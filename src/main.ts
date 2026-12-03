@@ -101,7 +101,9 @@ async function switchPlay(m: PlayMode, c: TitleChoice) {
   location.href = u.toString();
 }
 
+opening?.setStage("島のデータ");
 const world = await chooseWorld();
+opening?.setStage("町の型と模様");
 if (!world.delivery) playMode = "cycling";
 const startX = num("x", world.origin.x);
 const startZ = num("z", world.origin.z);
@@ -131,9 +133,11 @@ if (q.get("mode") === "m2" && devTools) {
   const title = (q.get("title") === "1" || !navigator.webdriver) && q.get("notitle") !== "1" && resume;
   // アカウント（配達の草案 23.3、D6a）: ゲームが保存を読む前に、サーバーの保存を手元に入れる。
   // 遅い時は 8 秒で先へ進む（その後に届いた新しい保存は手元に入れず、「ほかの端末で進んだ保存がある」と出す）
+  opening?.setStage("アカウント");
   await Promise.race([account.initAccount().catch((e) => console.error("account", e)), new Promise((r) => setTimeout(r, 8000))]);
   account.markStarted();
   world.saveKey += account.scopeSuffix();
+  opening?.setStage("保存");
   const game = new Game(view, roads, { x: startX, z: startZ }, { resume, title, dev: !!devTools, mode: playMode, start: startChoice ?? undefined });
   const accountPanel = new AccountPanel();
   accountPanel.onSaveNow = () => game.save();

@@ -1,0 +1,225 @@
+{
+  "base": "https://delivery-rivals.kaerukun-dev.workers.dev",
+  "slow": true,
+  "marks": {
+    "openingReady": 5522,
+    "home": 5634,
+    "homeSettled": 8634
+  },
+  "kbToOpeningReady": 7079,
+  "kbToHomeSettled": 7243,
+  "byPath": {
+    "/data/island/main": {
+      "n": 26,
+      "kb": 5210
+    },
+    "/assets/nature": {
+      "n": 7,
+      "kb": 1321
+    },
+    "/assets/main-iREtmbCy.js": {
+      "n": 1,
+      "kb": 551
+    },
+    "/assets/icon": {
+      "n": 2,
+      "kb": 50
+    },
+    "/assets/guide": {
+      "n": 5,
+      "kb": 46
+    },
+    "/assets/world-map-CtrrEns6.js": {
+      "n": 1,
+      "kb": 38
+    },
+    "/assets/main-BWJrZlld.css": {
+      "n": 1,
+      "kb": 18
+    },
+    "/assets/rider": {
+      "n": 1,
+      "kb": 3
+    },
+    "/data/island/landmarks-main.json": {
+      "n": 1,
+      "kb": 2
+    },
+    "/assets/preload-helper-7y9sWmk5.js": {
+      "n": 1,
+      "kb": 1
+    },
+    "/": {
+      "n": 1,
+      "kb": 1
+    },
+    "/data/island/props-main.json": {
+      "n": 1,
+      "kb": 1
+    },
+    "/version.json": {
+      "n": 1,
+      "kb": 1
+    },
+    "/api/config": {
+      "n": 1,
+      "kb": 1
+    },
+    "https://delivery-rivals.kaerukun-dev.workers.dev": {
+      "n": 6,
+      "kb": 0
+    }
+  },
+  "top": [
+    {
+      "url": "/data/island/main/pages/sidewalks/1_1.bin",
+      "kb": 698,
+      "start": 1276,
+      "end": 4198
+    },
+    {
+      "url": "/data/island/main/roads.bin",
+      "kb": 662,
+      "start": 698,
+      "end": 1267
+    },
+    {
+      "url": "/assets/main-iREtmbCy.js",
+      "kb": 551,
+      "start": 155,
+      "end": 662
+    },
+    {
+      "url": "/data/island/main/pages/sidewalks/1_0.bin",
+      "kb": 458,
+      "start": 1276,
+      "end": 4038
+    },
+    {
+      "url": "/data/island/main/pages/sidewalks/0_1.bin",
+      "kb": 322,
+      "start": 1276,
+      "end": 3847
+    },
+    {
+      "url": "/assets/nature/asphalt_02_Diffuse.jpg",
+      "kb": 282,
+      "start": 4400,
+      "end": 7550
+    },
+    {
+      "url": "/data/island/main/pages/buildings/1_1.bin",
+      "kb": 262,
+      "start": 1276,
+      "end": 3735
+    },
+    {
+      "url": "/assets/nature/tree_small_02_billboard.png",
+      "kb": 237,
+      "start": 4400,
+      "end": 7128
+    },
+    {
+      "url": "/data/island/main/pages/terrain/1_1.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3646
+    },
+    {
+      "url": "/data/island/main/pages/terrain/0_2.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3646
+    },
+    {
+      "url": "/data/island/main/pages/terrain/2_0.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3643
+    },
+    {
+      "url": "/data/island/main/pages/terrain/2_1.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3645
+    },
+    {
+      "url": "/data/island/main/pages/terrain/0_1.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3674
+    },
+    {
+      "url": "/data/island/main/pages/terrain/0_0.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3675
+    },
+    {
+      "url": "/data/island/main/pages/terrain/1_2.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3645
+    },
+    {
+      "url": "/data/island/main/pages/terrain/2_2.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3674
+    },
+    {
+      "url": "/data/island/main/pages/terrain/1_0.bin",
+      "kb": 237,
+      "start": 1276,
+      "end": 3644
+    },
+    {
+      "url": "/assets/nature/asphalt_02_nor_gl.jpg",
+      "kb": 232,
+      "start": 4400,
+      "end": 7061
+    },
+    {
+      "url": "/assets/nature/asphalt_02_Rough.jpg",
+      "kb": 220,
+      "start": 4400,
+      "end": 6935
+    },
+    {
+      "url": "/assets/nature/rock_stream.glb",
+      "kb": 164,
+      "start": 5751,
+      "end": 7660
+    },
+    {
+      "url": "/data/island/main/pages/sidewalks/0_0.bin",
+      "kb": 160,
+      "start": 1276,
+      "end": 3028
+    },
+    {
+      "url": "/assets/nature/shrub_stream.glb",
+      "kb": 143,
+      "start": 4400,
+      "end": 5739
+    },
+    {
+      "url": "/data/island/main/pages/buildings/1_0.bin",
+      "kb": 134,
+      "start": 1276,
+      "end": 2776
+    },
+    {
+      "url": "/data/island/main/pages/buildings/0_1.bin",
+      "kb": 107,
+      "start": 1276,
+      "end": 2511
+    },
+    {
+      "url": "/data/island/main/pages/buildings/0_0.bin",
+      "kb": 58,
+      "start": 1276,
+      "end": 2009
+    }
+  ]
+}

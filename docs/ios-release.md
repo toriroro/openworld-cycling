@@ -62,6 +62,7 @@ npm run ios:sync
 
 6. 今の変更をコミットして push する（`.github/workflows/ios.yml` が GitHub に無いと Actions に出ない）。
 7. Actions → iOS → Run workflow。まず `check`（署名なしでコンパイルが通るか）、通ったら `testflight`。
+   初回は 2026-12-03、v0.1.0 / Build 1.1 で成功（`check` を挟まず `testflight` を直接流し、5 分 21 秒）。バンドル ID・アプリの記録・Variables はこの日に済ませ、API キーは keirin-3D と同じチームキー（キー ID 84R473G46F）を使う。
 8. 十数分後、App Store Connect の TestFlight にビルドが出る。iPhone の TestFlight アプリで、自分を内部テスターに足して入れる。
 
 版は package.json の `version`（今は 0.1.0）、ビルド番号は Actions の実行番号が入る。
