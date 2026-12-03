@@ -1,8 +1,10 @@
 # iOS アプリ（TestFlight・App Store）の手順
 
-ウェブ版とアプリは同じソースから作る。アプリは **薄い殻**（2026-12-03 のユーザーの決定）:
-アプリに入れるのは画面と処理（`index.html`・JS・CSS・`version.json`、約 2MiB）だけで、
-島のデータ・建物や人の型・音・ラジオは、公開サイトから遊ぶ時に読み込む。素材を直すだけなら、アプリの更新（審査）は要らない。
+ウェブ版とアプリは同じソースから作る。アプリには **遊びに要る物を全部入れる**（2026-12-03 のユーザーの決定「変わらないものはアプリに残して審査に出す」。[1.0 の素材](app-store-1.0.md) 1 章）:
+画面と処理（`index.html`・JS・CSS・`version.json`）、建物や人の型（`assets`）、音（`audio`）、島のデータ（`data/island`）、出典・サポートの頁（`legal`）。約 38MiB。
+公開サイトから読むのは、ラジオ（`radio`）と API だけ。電波が無くても起動して遊べる（ラジオ・アカウント・オンラインは使えない）。
+
+前の形「薄い殻」（画面と処理だけを入れ、素材は公開サイトから読む）は `APP_THIN=1` で作れる。
 
 ```
 src/ ──(npm run build)───────────▶ dist/ ──(npm run deploy)──▶ https://delivery-rivals.kaerukun-dev.workers.dev（ウェブ版・素材・API）
@@ -18,8 +20,9 @@ Mac は要らない。iOS のビルド・署名・アップロードは GitHub A
 | 場所 | 内容 |
 |---|---|
 | `capacitor.config.ts` | アプリ名 デリバリーライバルズ、バンドル ID `dev.kaerukun.deliveryrivals`（ID に `-` は使えないので続けて書く）、`webDir: dist-app` |
-| `scripts/build-app.mjs` | 殻のビルド。`APP_SHELL=1`・`VITE_RES_BASE`（素材の読み先）・`VITE_API_BASE`（API の先）を付けて `vite build` し、データ・音などが混ざっていないかを確かめる。読み先は `APP_SITE` で変えられる |
-| `src/res.ts` | 素材の URL を作る `res()`。ウェブ版は今まで通り同じサイト、アプリは公開サイト |
+| `scripts/build-app.mjs` | アプリの一式のビルド。`APP_SHELL=1`・`VITE_RADIO_BASE`（ラジオの読み先）・`VITE_API_BASE`（API の先）を付けて `vite build` し、公開サイトの目録（`manifest.json`）にある素材を入れる（手元の `public/` にハッシュの同じ物があれば写し、無ければ公開サイトから取る。Actions では島のデータと音は git に無いので取る）。ラジオ・北海道のデータが混ざっていないかを確かめる。公開先は `APP_SITE` で変えられる |
+| `src/res.ts` | 素材の URL を作る `res()`。ウェブ版は同じサイト、アプリは素材をアプリの中から、ラジオだけ公開サイトから |
+| `scripts/app-bundle-check.mjs` | アプリの一式（`dist-app`）を手元で配り、ほかのホストへの要求を断って（電波なし）、起動から 1 件目を届けるまで（`artifacts/app-bundle/`） |
 | `public/_headers` | `/assets/*`・`/data/*`・`/audio/*`・`/radio/*` に `Access-Control-Allow-Origin: *`（アプリの頁 `capacitor://localhost` から読むため） |
 | `src/platform/index.ts` | アプリだけの処理: 保存を端末の領域（`@capacitor/preferences`）にも書く、振動を Taptic Engine（`@capacitor/haptics`）に |
 | `ios/App/` | Xcode のプロジェクト（Swift Package Manager）。iOS 16.0 以上、iPhone だけ、横画面だけ、ステータスバーなし、日本語、暗号化の申告なし |
@@ -38,9 +41,10 @@ Mac は要らない。iOS のビルド・署名・アップロードは GitHub A
 npm run ios:sync
 ```
 
-殻をビルドして iOS のプロジェクトに入れる（Actions も同じことをする）。
+アプリの一式をビルドして iOS のプロジェクトに入れる（Actions も同じことをする）。素材は **今出ている公開サイト** の物を入れるので、アプリをビルドする前にデプロイしておく。
 
-殻が素材を別のオリジンから読めるかは、Windows のブラウザで確かめられる: `APP_SITE=http://localhost:5180 node scripts/build-app.mjs` → `dist-app` を別の口（5190）で配る → `node scripts/app-shell-check.mjs`（オープニング・ホーム・島で走り出すまで。`artifacts/app-shell/`）。
+電波なしで遊べるかは、Windows のブラウザで確かめられる: `node scripts/build-app.mjs` → `dist-app` を 5192 で配る（`.claude/launch.json` の app-bundle）→ `node scripts/app-bundle-check.mjs`。
+薄い殻（`APP_THIN=1`）の確かめは `scripts/app-shell-check.mjs`。
 
 ## 1 回目の前に（ユーザーの作業）
 
@@ -65,7 +69,7 @@ npm run ios:sync
    初回は 2026-12-03、v0.1.0 / Build 1.1 で成功（`check` を挟まず `testflight` を直接流し、5 分 21 秒）。バンドル ID・アプリの記録・Variables はこの日に済ませ、API キーは keirin-3D と同じチームキー（キー ID 84R473G46F）を使う。
 8. 十数分後、App Store Connect の TestFlight にビルドが出る。iPhone の TestFlight アプリで、自分を内部テスターに足して入れる。
 
-版は package.json の `version`（今は 0.1.0）、ビルド番号は Actions の実行番号が入る。
+版は package.json の `version`（今は 1.0.0。2026-12-04 に審査に向けて上げた）、ビルド番号は Actions の実行番号が入る。
 非公開リポジトリでは macOS の時間が 10 倍で数えられる（無料枠で月 200 分ほど、1 回 10 分ほど）。
 
 ## 試し用のビルド（公開サイトを毎回読む）
@@ -83,7 +87,8 @@ npm run ios:sync
 
 - **素材は後方互換**。アプリは公開サイトの今の素材を読むので、ファイルの名前・形を変える時は古い殻でも読めるようにする（消す・改名する時は、古い名前も残す）。
 - **API も後方互換**（概要仕様 10 章）。
-- 殻（JS）の中の計算や画面を変えたら、アプリは更新（審査）が要る。審査なしで殻を入れ替える仕組み（アプリ内更新の草案 1.3）はまだ作っていない。
+- アプリの中の物（画面・計算・素材・島のデータ）を変えたら、アプリは更新（審査）が要る。審査なしで入れ替える仕組み（アプリ内更新の草案 1.2・1.3）はまだ作っていない。
+- ラジオ・設定とお知らせ・API はすぐ届く。ラジオの目録と声のファイルは後方互換にする（古いアプリも読む）。
 - 設定とお知らせ（`/api/config`）はアプリにもすぐ届く。
 
 ## 実機（TestFlight）で確かめること
@@ -101,7 +106,6 @@ npm run ios:sync
 
 ## まだ無いもの
 
-- 端末に素材を持っておく仕組み（アプリ内更新の草案 1.2）。今は WebView の普通のキャッシュ頼みで、電波の無い所では遊べない。
 - 殻の入れ替え（同 1.3）。
 - アプリの名前の商標の確認。
 - App Store に出すための説明文・スクリーンショット・プライバシーの頁の URL（App Store の草案・出品の草案）。
