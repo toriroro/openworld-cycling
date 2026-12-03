@@ -5,7 +5,7 @@
 // 公開: npm run deploy
 // 秘密（設定ファイルには書かない）:
 //   npx wrangler secret put PASSWORD_PEPPER（アカウントのログイン鍵に混ぜる秘密、32 文字以上。一度決めたら変えない）
-//   止める時だけ: npx wrangler secret put ONLINE_STOP（riders = 影だけ、all = /api すべて）。戻す: npx wrangler secret delete ONLINE_STOP
+//   止める時だけ: npx wrangler secret put ONLINE_STOP（riders = 影だけ、together = 一緒に走る部屋だけ、all = /api すべて）。戻す: npx wrangler secret delete ONLINE_STOP
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "delivery-rivals",
@@ -19,12 +19,18 @@
   },
   // 版ごとの URL（<版>-openworld-cycling.….workers.dev）は出さない。古い版が残って開けてしまうため。
   "preview_urls": false,
-  // アカウントとセーブ（D6a。docs/online.md）。Durable Object は使わない。
+  // アカウントとセーブ（D6a。docs/online.md）。
   // 本番の D1 は 2026-11-29 に作った（APAC）。表は npm run db:migrate で本番に作る。
   // ローカル（npm run db:migrate:local、wrangler dev）は .wrangler/ の写しを使う。
   "d1_databases": [
     { "binding": "DB", "database_name": "openworld-cycling", "database_id": "58d9d73c-c31b-42d5-951f-cfdbb6b6fca6", "migrations_dir": "migrations" }
   ],
+  // 島で一緒に走る部屋（島で一緒に走る草案。2026-12-03 のユーザーの指定で Durable Object を使う）。
+  // 島ごと（混んだら 2 つ目から）の部屋。WebSocket の hibernation で、静かな間は寝る。保存はしない
+  "durable_objects": {
+    "bindings": [{ "name": "TOGETHER", "class_name": "TogetherRoom" }]
+  },
+  "migrations": [{ "tag": "together-v1", "new_sqlite_classes": ["TogetherRoom"] }],
   // 回数の上限（Cloudflare の拠点ごとの概数）
   "ratelimits": [
     // 同じ接続元からの /api の要求

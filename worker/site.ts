@@ -8,6 +8,7 @@
 
 import { serveApi } from "./api.ts";
 import type { D1Like } from "./db.ts";
+import type { DoNamespace } from "./together.ts";
 
 export interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
@@ -23,6 +24,8 @@ export interface Env {
   API_LIMIT_IP?: RateLimiter;
   /** /api を止めるスイッチ（worker/api.ts の ApiGateEnv） */
   ONLINE_STOP?: string;
+  /** 島で一緒に走る部屋（Durable Object。worker/together-room.ts） */
+  TOGETHER?: DoNamespace;
 }
 
 /** 前の門のログインの道。古いブックマークから来た人はトップへ送る */

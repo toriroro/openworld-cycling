@@ -1,7 +1,7 @@
 // /api/* の振り分け（配達の草案 23.3・23.11、D6a）。
 // アプリからも使う（島でほかの人と走る草案 R5）。サイトのパスワードの門は 2026-12-03 に撤廃した。
 // 守りはアカウント（Bearer のトークン）・試行の回数（account.ts）・接続元ごとの回数の上限（ここ）。
-// Durable Object は使わない（Worker と D1 だけ。23 章、2026-11-25 のユーザーの考え）。
+// Durable Object は島で一緒に走る部屋（/api/together。島で一緒に走る草案、2026-12-03 のユーザーの指定）だけに使う。ほかは Worker と D1。
 
 import { changePassword, deleteAccount, login, logout, me, register } from "./account.ts";
 import type { D1Like } from "./db.ts";
@@ -10,6 +10,7 @@ import { getLiveConfig } from "./live-config.ts";
 import { getRiders, putTrack } from "./riders.ts";
 import { getSave, putSave } from "./save.ts";
 import { postSupport } from "./support.ts";
+import { type DoNamespace, handleTogether } from "./together.ts";
 
 import type { RateLimiter } from "./site.ts";
 
@@ -27,9 +28,11 @@ export interface ApiGateEnv {
   API_LIMIT_IP?: RateLimiter;
   /**
    * 止めるスイッチ（秘密として置く。`wrangler secret put ONLINE_STOP`、戻すのは `wrangler secret delete ONLINE_STOP`）。
-   * "riders": 影の窓口だけ止める。"all": /api をすべて止める。ほかの値・無しは止めない
+   * "riders": 影の窓口だけ止める。"together": 一緒に走る部屋だけ止める。"all": /api をすべて止める。ほかの値・無しは止めない
    */
   ONLINE_STOP?: string;
+  /** 島で一緒に走る部屋（Durable Object） */
+  TOGETHER?: DoNamespace;
 }
 
 /**
@@ -57,6 +60,7 @@ const ROUTES: Record<string, Handler> = {
 };
 
 const RIDER_PATHS = new Set(["/api/island/track", "/api/island/riders"]);
+const TOGETHER_PATH = "/api/together";
 
 function corsHeaders(origin: string): Record<string, string> {
   return { "Access-Control-Allow-Origin": origin, "Access-Control-Expose-Headers": "Retry-After", Vary: "Origin" };
@@ -64,6 +68,8 @@ function corsHeaders(origin: string): Record<string, string> {
 
 /** API の入口（worker/site.ts から呼ぶ） */
 export async function serveApi(req: Request, env: ApiGateEnv, now: number): Promise<Response> {
+  // WebSocket の切り替えの応答（101）は包み直せないので、CORS を付けずにそのまま返す（WebSocket に CORS は効かない）
+  if (new URL(req.url).pathname === TOGETHER_PATH) return guarded(req, env, now);
   const origin = req.headers.get("Origin");
   const cors = origin !== null && APP_ORIGINS.includes(origin) ? corsHeaders(origin) : null;
   if (req.method === "OPTIONS") {
@@ -83,11 +89,12 @@ export async function serveApi(req: Request, env: ApiGateEnv, now: number): Prom
 async function guarded(req: Request, env: ApiGateEnv, now: number): Promise<Response> {
   const path = new URL(req.url).pathname;
   const stop = env.ONLINE_STOP?.trim();
-  if (stop === "all" || (stop === "riders" && RIDER_PATHS.has(path))) return json({ error: "stopped", message: "いまは止めている" }, 503, { "Retry-After": "600" });
+  if (stop === "all" || (stop === "riders" && RIDER_PATHS.has(path)) || (stop === "together" && path === TOGETHER_PATH)) return json({ error: "stopped", message: "いまは止めている" }, 503, { "Retry-After": "600" });
   if (env.API_LIMIT_IP) {
     const ip = req.headers.get("CF-Connecting-IP") ?? "unknown";
     if (!(await env.API_LIMIT_IP.limit({ key: `api:${ip}` })).success) return json({ error: "rate_limited", message: "要求が多すぎる。1 分ほど待ってから" }, 429, { "Retry-After": "60" });
   }
+  if (path === TOGETHER_PATH) return handleTogether(req, env, now);
   return handleApi(req, env, now);
 }
 

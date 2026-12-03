@@ -76,6 +76,9 @@ import { soloRiders } from "./shared/solo-riders.ts";
 import { SettingsPanel } from "./ui/settings-panel.ts";
 import { RiderLink, type TrackHead } from "./online/riders.ts";
 import { RemoteRiderView } from "./render/remote-riders.ts";
+import { TogetherLink, type TogetherPose, type TogetherSelf } from "./online/together.ts";
+import { TogetherView } from "./render/together-view.ts";
+import { aheadLength, type Look as TogetherLook } from "./shared/together.ts";
 import { CompanyPanel, type CompanyTab } from "./ui/company-panel.ts";
 import { type StreetAsk, StreetWork } from "./sim/street-work.ts";
 import { type Walker, walkersNear } from "./sim/pedestrians.ts";
@@ -267,6 +270,10 @@ export class Game {
   /** 島でほかの人と走る（影。島でほかの人と走る草案 3 章）。島だけ */
   readonly riderLink: RiderLink | null = null;
   readonly remoteRiders: RemoteRiderView | null = null;
+  /** 島で一緒に走る（島で一緒に走る草案）。島だけ */
+  readonly together: TogetherLink | null = null;
+  readonly togetherView: TogetherView | null = null;
+  private togetherNow: TogetherPose[] = [];
   private othersSel: HTMLSelectElement | null = null;
   private trafficSel: HTMLSelectElement;
   private minimapSel: HTMLSelectElement;
@@ -662,6 +669,9 @@ export class Game {
       this.riderLink = link;
       this.remoteRiders = new RemoteRiderView();
       view.scene.add(this.remoteRiders.group);
+      this.together = new TogetherLink();
+      this.togetherView = new TogetherView();
+      view.scene.add(this.togetherView.group);
       this.othersSel = this.hud.addSelect(
         "ほかの人",
         [
@@ -1372,6 +1382,19 @@ export class Game {
   private trackHead(): TrackHead {
     const own = this.market?.own();
     return { mode: this.mode, vehicle: this.driving ? "car" : "bike", outfit: this.outfit, company: own ? { name: own.name, color: own.color } : null };
+  }
+
+  /** 島で一緒に走る: ほかの人に見える自分の見た目 */
+  private togetherLook(): TogetherLook {
+    const co = this.companyNow();
+    const k = this.driving ? this.driveKind() : null;
+    return { outfit: this.outfit, vehicle: k ? "car" : "bike", mode: this.mode, company: co ? { name: co.name, color: co.color } : null, car: k ? { kind: k, color: this.carColor(k) } : null };
+  }
+
+  /** 島で一緒に走る: 自分の今の位置と、先の道の線 */
+  private togetherSelf(r: Ride): TogetherSelf {
+    const p = r.pose();
+    return { x: p.x, y: p.y, z: p.z, v: r.speed, ahead: r.pathAhead(aheadLength(r.speed), 4) };
   }
 
   /** ホームを出す（チェックポイントの数を入れてから） */
@@ -5721,7 +5744,18 @@ export class Game {
         const r = this.ride;
         const riding = !!r?.road && !this.paused && !this.watching && !this.title.visible;
         this.riderLink.tick(now, riding ? r!.pose() : null, r?.speed ?? 0, riding, this.trackHead());
-        this.remoteRiders.update(this.riderLink.ghosts(now), this.view.originX, this.view.originZ, this.anchor.x, this.anchor.z, this.paused ? 0 : dt);
+        // 今走っているほかの人がいる間は影を出さない（島で一緒に走る草案 O14）
+        const live = this.together && this.together.count() > 1;
+        this.remoteRiders.update(live ? [] : this.riderLink.ghosts(now), this.view.originX, this.view.originZ, this.anchor.x, this.anchor.z, this.paused ? 0 : dt);
+      }
+      // 島で一緒に走る（島で一緒に走る草案）: 動きを送り、今走っているほかの人を描く
+      if (this.together && this.togetherView) {
+        const r = this.ride;
+        const riding = !!r?.road && !this.paused && !this.watching && !this.title.visible;
+        const t = performance.now();
+        this.together.tick(t, this.settings.others && !document.hidden, this.togetherLook(), riding ? this.togetherSelf(r!) : null);
+        this.togetherNow = this.settings.others ? this.together.poses(t) : [];
+        this.togetherView.update(this.togetherNow, this.view.originX, this.view.originZ, this.anchor.x, this.anchor.z, this.paused ? 0 : dt);
       }
       this.view.trafficView.update(this.traffic, this.view.originX, this.view.originZ, lights, eye.x, eye.z, this.view.npcRiders.drawn);
       this.drawPeople(pose);
@@ -5800,6 +5834,8 @@ export class Game {
         plants: on("plant") ? this.plantMarks() : [],
         // パトカー（赤い☆。2026-12-03 のユーザーの指定）。配達で、絞り込みに関わらず出す
         police: this.mode === "delivery" ? this.traffic.vehicles.filter((v) => v.type === "police") : [],
+        others: this.togetherNow.map((p) => ({ x: p.x, z: p.z, color: p.look.company?.color ?? "#d9dde2" })),
+        online: this.settings.others ? (this.together?.count() ?? 0) : 0,
       });
       this.warnLowEnergy(pose);
       this.warnCare(pose);

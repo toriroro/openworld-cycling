@@ -8,7 +8,7 @@
                      （サイトのパスワードの門の外。Cookie は送らない）
 ```
 
-- Durable Object は使わない（Worker と D1 だけ）。ほかのプロジェクトで Durable Object の込みの分を超えているため（2026-11-25 のユーザーの話）。
+- Durable Object は、島で一緒に走る部屋（`/api/together`）だけに使う（2026-12-03 のユーザーの指定。[島で一緒に走る草案](history/specs/2026-12-03-online-live-draft.md)）。ほかは Worker と D1。ほかのプロジェクトで Durable Object の込みの分を超えているので、部屋は静かな間は寝る形にした。
 - API はサイトのパスワードの門の外に置いた（2026-11-29。[島でほかの人と走る草案](history/specs/2026-11-29-online-riding-draft.md) の R5 と 8 章。アプリから使うため）。門そのものは 2026-12-03 に撤廃した（ユーザーの指定）。
   - 守りはアカウントのトークン、試行の回数（下の「安全」）、同じ接続元からの要求の上限（60 秒に 120 回）。
   - CORS は iOS アプリのオリジン `capacitor://localhost` にだけ付ける（`worker/api.ts` の `APP_ORIGINS`）。アプリはビルドの時の `VITE_API_BASE` に公開サイトの URL を入れる。
@@ -29,6 +29,8 @@
 | `worker/support.ts`・`migrations/0003_support.sql`・`public/legal/` | 問い合わせ `POST /api/support`（ログイン不要）とサポート・問い合わせ・プライバシーの頁（門の外。[App Store の草案](history/specs/2026-11-28-app-store-draft.md) 7.5・7.8） |
 | `worker/riders.ts`・`migrations/0002_rider_tracks.sql` | 島でほかの人と走る（影）: 記録を置く `PUT /api/island/track`・読む `GET /api/island/riders`（[草案](history/specs/2026-11-29-online-riding-draft.md)） |
 | `src/shared/rider-track.ts`・`src/online/riders.ts`・`src/render/remote-riders.ts` | 影の記録の形と検査、送る・読む・再生、描く |
+| `src/shared/together.ts`・`worker/together.ts`・`worker/together-room.ts`・`src/online/together.ts`・`src/render/together-view.ts` | 島で一緒に走る（今走っているほかの人が見える。WebSocket と Durable Object の部屋。[草案](history/specs/2026-12-03-online-live-draft.md)） |
+| `scripts/together-check.mjs` | 2 つの端末で、ほかの人が見えるか・ずれと送る数（`artifacts/online/together`） |
 | `scripts/riders-check.mjs` | 2 つの端末で影が走るかの確認（`artifacts/online/riders`） |
 | `scripts/riders-prod-check.ts` | 本番の API で 2 人が影の記録を送り合えるか（試しのアカウントを作って最後に消す） |
 | `tests/online.test.ts`・`tests/d1-shim.ts` | 単体の検査（D1 は node:sqlite の写し） |
@@ -94,4 +96,4 @@ Vite の開発サーバー（5180）には API が無い。ゲストのままな
 - 公開: `npm run deploy`（`https://delivery-rivals.kaerukun-dev.workers.dev`）
 - 表を足した時: `npm run db:migrate`（本番の D1 に当てる）
 - 問い合わせを読む: `npm run support:list`（新しい 50 件）
-- 止める: `npx wrangler secret put ONLINE_STOP` に `riders`（影だけ）か `all`（`/api` すべて）。戻す: `npx wrangler secret delete ONLINE_STOP`
+- 止める: `npx wrangler secret put ONLINE_STOP` に `riders`（影だけ）、`together`（一緒に走る部屋だけ）か `all`（`/api` すべて）。戻す: `npx wrangler secret delete ONLINE_STOP`

@@ -821,8 +821,8 @@ export class Ride {
   }
 
   /** 進む向きの先の点の列（接続点では選んだ／既定の進路へ、曲がる線に沿って） */
-  pathAhead(dist: number, step: number): { x: number; z: number; d: number }[] {
-    const out: { x: number; z: number; d: number }[] = [];
+  pathAhead(dist: number, step: number): { x: number; y: number; z: number; d: number }[] {
+    const out: { x: number; y: number; z: number; d: number }[] = [];
     let road = this.road;
     if (!road) return out;
     let s = this.pos.s;
@@ -834,11 +834,11 @@ export class Ride {
     if (this.turn) {
       const t = this.turn;
       const p = this.turnPoint(t.d);
-      out.push({ x: p.x, z: p.z, d: 0 });
+      out.push({ x: p.x, y: p.y, z: p.z, d: 0 });
       for (let q = 0; q < t.pts.length; q++) {
         if (t.acc[q] <= t.d) continue;
         d = t.acc[q] - t.d;
-        out.push({ x: t.pts[q].x, z: t.pts[q].z, d });
+        out.push({ x: t.pts[q].x, y: t.pts[q].y, z: t.pts[q].z, d });
       }
       if (d > dist) return out;
       d += step;
@@ -848,7 +848,7 @@ export class Ride {
     for (let guard = 0; d <= dist && guard < 200; guard++) {
       if (s < 0 || s > road.length) break;
       const p = sampleRoad(road, s);
-      out.push({ x: p.x - p.dz * dir * off, z: p.z + p.dx * dir * off, d });
+      out.push({ x: p.x - p.dz * dir * off, y: p.y, z: p.z + p.dx * dir * off, d });
       let ns = s + dir * step;
       // 接続点を越える時は進路の先へ
       const u = this.upcoming;
@@ -863,7 +863,7 @@ export class Ride {
           const base = d - (s - from) * dir;
           // 入る口より先に置いた点は捨てる
           while (out.length > 1 && out[out.length - 1].d > base) out.pop();
-          for (let q = 0; q < line.pts.length; q++) out.push({ x: line.pts[q].x, z: line.pts[q].z, d: base + line.acc[q] });
+          for (let q = 0; q < line.pts.length; q++) out.push({ x: line.pts[q].x, y: line.pts[q].y, z: line.pts[q].z, d: base + line.acc[q] });
           road = this.net.roads.get(plan.to.road)!;
           dir = plan.to.dir;
           off = plan.offOut;

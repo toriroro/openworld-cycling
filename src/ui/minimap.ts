@@ -36,6 +36,10 @@ export interface MinimapInput {
   route?: number[] | null;
   /** 巡回しているパトカー（赤い☆。円の中だけ描く。2026-12-03） */
   police?: readonly { x: number; z: number }[];
+  /** 今走っているほかの人（島で一緒に走る草案 O10）。所属の業者の色の小さな丸 */
+  others?: readonly { x: number; z: number; color: string }[];
+  /** 島にいる人数（自分を含む） */
+  online?: number;
 }
 
 /** 小地図の半径 (m) の段（配達の草案 27 章）。＋で近く、－で遠く */
@@ -294,6 +298,18 @@ export class Minimap {
       ctx.lineWidth = 2 * dpr;
       ctx.stroke();
     }
+    // ほかの人: 業者の色の小さな丸に濃い縁（自分の矢印・パトカーより下に）
+    for (const o of m.others ?? []) {
+      const [sx, sy] = toScreen(o.x, o.z);
+      if ((sx - R) ** 2 + (sy - R) ** 2 > (R - 5 * dpr) ** 2) continue;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 3.6 * dpr, 0, Math.PI * 2);
+      ctx.fillStyle = o.color;
+      ctx.fill();
+      ctx.strokeStyle = "#101418";
+      ctx.lineWidth = 1.4 * dpr;
+      ctx.stroke();
+    }
     // パトカー: 赤い☆に白い縁（道や印に埋もれないよう、行き先の前に描く）
     for (const c of m.police ?? []) {
       const [sx, sy] = toScreen(c.x, c.z);
@@ -388,6 +404,21 @@ export class Minimap {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("N", px, py + 0.5 * dpr);
+    }
+    // 島にいる人数（自分を含む。ほかに人がいる時だけ。島で一緒に走る草案 O10）
+    if ((m.online ?? 0) > 1) {
+      const text = L(`島に ${m.online} 人`, `${m.online} on island`);
+      ctx.font = `700 ${9.5 * dpr}px system-ui, sans-serif`;
+      const w = ctx.measureText(text).width + 10 * dpr;
+      const y = R * 2 - 12 * dpr;
+      ctx.fillStyle = "rgba(16,20,18,0.85)";
+      ctx.beginPath();
+      ctx.roundRect(R - w / 2, y - 7 * dpr, w, 14 * dpr, 7 * dpr);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, R, y + 0.5 * dpr);
     }
   }
 }
