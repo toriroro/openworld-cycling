@@ -1,0 +1,135 @@
+# iOS アプリのビルド（docs/ios-release.md）。GitHub の macOS 環境（クラウドの Mac）で動くので、Windows で開発していても iOS 版を作れる。
+# keirin-3D の .github/workflows/ios.yml を写して直した（確認用のサーバーの切り替えは持たない）。
+# GitHub の Actions タブ →「iOS」→「Run workflow」で手動で実行する（このファイルが main にある時だけボタンが出る）。
+# 非公開リポジトリだと macOS の実行時間は 10 倍で数えられるので、push のたびには動かさない。
+#
+#   check      … シミュレーター向けにビルドして、Xcode でコンパイルが通るかを確かめる（Apple のアカウントは不要）
+#   testflight … 署名して App Store Connect（TestFlight）へアップロードする。先に docs/ios-release.md の「準備」を済ませる
+#
+# アプリには画面と処理だけ（dist-app）を入れ、素材は公開サイトから読む（scripts/build-app.mjs、アプリの奪い合いの草案 16 章）。
+# 公開サイトに、アプリと同じ版かそれより新しい素材が出ていること（先に npm run deploy）。
+name: iOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "check＝ビルドの確認だけ / testflight＝TestFlight へアップロード"
+        type: choice
+        options: [check, testflight]
+        default: check
+  pull_request:
+    paths:
+      - ".github/workflows/ios.yml"
+      - "ios/**"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # macos-26（既定で Xcode 26。2026-04-28 から Xcode 26・iOS 26 SDK で作った物しか上げられない。App Store の草案 1 章）
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ inputs.target || 'check' }}
+      # App Store Connect へ送るたびに増やす必要がある番号（Xcode の Build）。バージョンは package.json から入る
+      BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: アプリの殻（画面と処理）をビルドして iOS プロジェクトへ入れる
+        run: npm run ios:sync
+
+      - name: Xcode の版
+        run: xcodebuild -version
+
+      - name: ビルドの確認（シミュレーター・署名なし）
+        if: env.TARGET == 'check'
+        working-directory: ios/App
+        run: |
+          xcodebuild build -quiet \
+            -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+          echo "ビルド成功（v$(node -p "require('../../package.json').version") / Build $BUILD_NUMBER）" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: App Store Connect の API キーを用意する
+        if: env.TARGET == 'testflight'
+        env:
+          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          if [ -z "$TEAM_ID" ] || [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_PRIVATE_KEY" ]; then
+            echo "::error::APPLE_TEAM_ID（Variables）と ASC_KEY_ID・ASC_ISSUER_ID・ASC_PRIVATE_KEY（Secrets）を登録してください（docs/ios-release.md）"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/asc/AuthKey.p8"
+
+      - name: API キーを確かめる（値は表示しない）
+        if: env.TARGET == 'testflight'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: ASC_KEY_PATH="$RUNNER_TEMP/asc/AuthKey.p8" node scripts/asc-check.mjs
+
+      # アーカイブは署名なしで作り、次の書き出しで配布用に署名する
+      # （Xcode の自動署名でアーカイブすると開発用のプロファイルを作ろうとして、端末の登録が要るため）
+      - name: アーカイブ（署名なし）
+        if: env.TARGET == 'testflight'
+        working-directory: ios/App
+        env:
+          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          xcodebuild archive -quiet \
+            -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGNING_ALLOWED=NO \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+      # 配布用の証明書と App Store 用のプロファイルは、Xcode が API キーで自動的に作る（クラウド署名）
+      - name: 署名して TestFlight へアップロード
+        if: env.TARGET == 'testflight'
+        env:
+          TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cp ios/ExportOptions.plist "$RUNNER_TEMP/ExportOptions.plist"
+          /usr/libexec/PlistBuddy -c "Add :teamID string $TEAM_ID" "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          echo "TestFlight へ送りました（v$(node -p "require('./package.json').version") / Build $BUILD_NUMBER）。App Store Connect での処理に十数分かかります" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: API キーを消す
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

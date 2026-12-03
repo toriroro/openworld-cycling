@@ -1,4 +1,4 @@
-// App Store の草案 6 章の確認: ホーム・設定の画面と、2 つの遊び方（戦国デリバリー・サイクリング）の行き来、
+// App Store の草案 6 章の確認: ホーム・設定の画面と、2 つの遊び方（デリバリーライバルズ・サイクリング）の行き来、
 // サイクリングのチェックポイント（名所のそばを通る）・ワープ・NPC の配達員。
 // 縦 402×680 と横 874×342（左右の安全領域 61px）。保存の無い新しい端末として開く。開発サーバーが動いている前提（MAP_BASE、既定 5183）。
 // node scripts/home-check.mjs。結果は artifacts/home。
@@ -58,7 +58,7 @@ for (const [name, vp] of [
       scroll: document.querySelector(".title-screen").scrollHeight > innerHeight + 1,
     }));
   };
-  // 1. 新しい端末で開く: ホーム（既定は戦国デリバリー）
+  // 1. 新しい端末で開く: ホーム（既定はデリバリーライバルズ）
   await page.goto(`${base}/?${q}`);
   r.home1 = await home();
   await snap("1-home");
@@ -72,7 +72,7 @@ for (const [name, vp] of [
   }));
   await snap("2-settings");
   await page.locator(".settings-panel .stamp-head .btn").click();
-  // 3. 戦国デリバリーを始める
+  // 3. デリバリーライバルズを始める
   await page.locator(".home-mode-delivery").click();
   await page.locator(".mode-detail .btn", { hasText: "はじめる" }).click();
   await page.waitForFunction(() => window.__dev?.game.ride?.road && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
@@ -97,7 +97,7 @@ for (const [name, vp] of [
   await page.waitForFunction(() => window.__dev?.game?.mode === "cycling" && window.__dev.game.ride?.road && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });
   r.cycling = await page.evaluate(() => ({ mode: window.__dev.game.mode, url: location.search, titleVisible: window.__dev.game.title.visible, paused: window.__dev.game.paused }));
   await style();
-  // 5. NPC の配達員（戦国デリバリーのほかの人）が島の町を走るか
+  // 5. NPC の配達員（デリバリーライバルズのほかの人）が島の町を走るか
   await page.waitForTimeout(4000);
   r.couriers = await page.evaluate(() => window.__dev.game.traffic.vehicles.filter((v) => v.type === "courier").length);
   // 6. チェックポイント: 名所の近くの道へワープして通り過ぎる（止まらない）

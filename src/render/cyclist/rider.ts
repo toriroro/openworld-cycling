@@ -14,6 +14,7 @@ import type { BodyType, HelmetShape } from "../../shared/outfit.ts";
 import { type PaletteMaterial, SLOT } from "./palette.ts";
 import type { Lod } from "./road-bike.ts";
 import { v3, type V3 } from "./shapes.ts";
+import { res } from "../../res.ts";
 
 type Bind = { bone: THREE.Bone; head: V3; direction: V3; rotation: THREE.Quaternion; local: THREE.Quaternion; localPosition: V3; length: number };
 type RigData = { bones: Record<string, { head: number[]; tail: number[]; length: number }>; helmetCenter?: number[]; scale?: number };
@@ -26,7 +27,7 @@ const ASSETS = new Map<BodyType, Promise<{ scene: THREE.Object3D; data: RigData 
 function riderAsset(body: BodyType) {
   let p = ASSETS.get(body);
   if (!p) {
-    const base = import.meta.env?.BASE_URL ?? "/";
+    const base = res("");
     const suffix = body === "man" ? "" : `-${body}`;
     p = Promise.all([
       new GLTFLoader().loadAsync(`${base}assets/rider/cyclist-v2${suffix}.glb`),

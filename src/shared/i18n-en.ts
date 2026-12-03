@@ -9,7 +9,7 @@ import { EN_PEOPLE } from "./i18n-en/people.ts";
 
 const CORE: Readonly<Record<string, string>> = {
   // 題・ホーム
-  戦国デリバリー: "Sengoku Delivery",
+  デリバリーライバルズ: "Delivery Rivals",
   サイクリング: "Cycling",
   "配達・経営シミュレーション": "Delivery & business sim",
   読み込み中: "Loading",
@@ -44,7 +44,7 @@ const CORE: Readonly<Record<string, string>> = {
   "稼いで業者に入る・業者を興す。地区の丁目を取り合う": "Earn money, join or start a company, and compete for blocks",
   "届けた件数で走れる地区が増える。全地区でシェア 1 位が目標": "More deliveries open more districts. Goal: No. 1 share in every district",
   "配達なしで島を走る。名所のチェックポイント・喫茶店のスタンプ": "Ride the island without deliveries. Landmark checkpoints and café stamps",
-  走れるのは戦国デリバリーで開いた地区だけ: "You can ride only the districts opened in Sengoku Delivery",
+  走れるのはデリバリーライバルズで開いた地区だけ: "You can ride only the districts opened in Delivery Rivals",
   "取ったチェックポイントへワープできる。眺める（自動で走る）もある": "Warp to checkpoints you have reached, or watch (auto ride)",
   "記録を消して冒険ではじめる（運動の記録で広がる）": "Erase and start in adventure mode (workouts open roads)",
   "冒険ではじめる（運動の記録で広がる）": "Start in adventure mode (workouts open roads)",

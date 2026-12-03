@@ -1,10 +1,11 @@
 // オープニング（題の画面。App Store の草案 3.4 の「題の画面」と 6.1 の「起動」）。
 // 起動するとすぐ出し、読み込みの間は「読み込み中」、読み終えたら「画面に触れてはじめる」。触れるとホームへ（短い主題が鳴る）。
 // 触れることで音を鳴らせるようになる（ブラウザ・WebView の自動再生の制限）。
-// 絵はアプリのアイコン（2026-12-01 にユーザーが外部の画像生成 AI で作った絵に替えた。assets-source/icon/README.md）。前に出すのは配達の遊び方「戦国デリバリー」（2026-11-30 のユーザーの指定。
+// 絵はアプリのアイコン（2026-12-01 にユーザーが外部の画像生成 AI で作った絵に替えた。assets-source/icon/README.md）。前に出すのは配達の遊び方「デリバリーライバルズ」（2026-11-30 のユーザーの指定。
 // 島の名前は出さない）。ゲームの名前は未定（App Store の草案 4.2）なので、決まったら差し替える。
 
 import { tr } from "../shared/i18n.ts";
+import { res } from "../res.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -18,7 +19,7 @@ const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = ""
 function emblem(): HTMLImageElement {
   const img = document.createElement("img");
   img.className = "opening-emblem";
-  img.src = `${import.meta.env.BASE_URL}assets/icon/app-icon-512.webp`;
+  img.src = res("assets/icon/app-icon-512.webp");
   img.width = 180;
   img.height = 180;
   img.alt = "";
@@ -40,7 +41,7 @@ export class Opening {
     this.root.setAttribute("aria-label", tr("はじめる"));
     const center = h("div", "opening-center", "", this.root);
     center.appendChild(emblem());
-    h("h1", "opening-name", "戦国デリバリー", center);
+    h("h1", "opening-name", "デリバリーライバルズ", center);
     h("div", "opening-modes", "配達・経営シミュレーション", center);
     this.status = h("div", "opening-status", "読み込み中", this.root);
     h("div", "opening-version", `${tr("版")} ${version}`, this.root);

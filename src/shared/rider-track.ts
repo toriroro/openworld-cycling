@@ -50,7 +50,7 @@ export interface RiderTrack {
   mode: TrackMode;
   vehicle: TrackVehicle;
   outfit: Outfit;
-  /** 自分の業者（戦国デリバリーで開業している時。造語の名前と色） */
+  /** 自分の業者（デリバリーライバルズで開業している時。造語の名前と色） */
   company: { name: string; color: string } | null;
   /** 最初の点の時刻（UNIX ミリ秒） */
   start: number;

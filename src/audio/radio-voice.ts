@@ -8,6 +8,7 @@
 import type { RadioBreak } from "./radio-synth.ts";
 import { type RadioInfo, STATIONS, type StationId, gapAfter, radioAt, radioClock } from "./radio.ts";
 import { type BreakMemo, type RadioScript, type VoiceCue, newMemo, pickTrivia, planBreak } from "./radio-script.ts";
+import { res } from "../res.ts";
 
 interface Manifest {
   version: number;
@@ -15,7 +16,7 @@ interface Manifest {
   items: Record<string, { dur: number }>;
 }
 
-const BASE = `${import.meta.env?.BASE_URL ?? "/"}radio/voice/`;
+const BASE = res("radio/voice/");
 /** 同時に読み込む数 */
 const PARALLEL = 4;
 /** 声の大きさ（曲と釣り合わせる。BGM の系統の中で） */

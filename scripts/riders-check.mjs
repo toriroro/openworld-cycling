@@ -1,5 +1,5 @@
 // 島でほかの人と走る（影。島でほかの人と走る草案 3 章）の確認: 2 つの端末（ブラウザの文脈 A・B）で、
-// A（戦国デリバリー）でログインして島を走り、記録を送る → B（サイクリング）でログインして読むと、A の走りが影で走る。
+// A（デリバリーライバルズ）でログインして島を走り、記録を送る → B（サイクリング）でログインして読むと、A の走りが影で走る。
 // 再生の遅れ（本来 4 分半）は確かめのために 20 秒に縮める。
 // 先に: npm run build、npm run db:migrate:local、wrangler dev（.claude/launch.json の worker、8791）。node scripts/riders-check.mjs。結果は artifacts/online/riders。
 
@@ -41,7 +41,7 @@ async function register(page, id) {
   await ready(page);
 }
 
-// A: 戦国デリバリーで島を走る
+// A: デリバリーライバルズで島を走る
 const A = await device("A");
 await A.goto(`${base}/?notitle=1&play=delivery&time=11&weather=clear`);
 await ready(A);

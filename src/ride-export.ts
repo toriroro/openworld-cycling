@@ -29,5 +29,5 @@ export function recorderToFit(rec: RideRecorder, created = Date.now()): Uint8Arr
 export function fitFileName(rec: RideRecorder): string {
   const d = new Date((rec.startedAt ?? Date.now() / 1000) * 1000);
   const p = (n: number) => String(n).padStart(2, "0");
-  return `openworld-cycling-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.fit`;
+  return `delivery-rivals-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.fit`;
 }

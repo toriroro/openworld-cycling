@@ -32,7 +32,7 @@ npm run preview
 
 ## 公開
 
-試作の公開先: https://openworld-cycling.kaerukun-dev.workers.dev/ （Cloudflare Workers の静的ファイル配信。設定は `wrangler.jsonc`）
+試作の公開先: https://delivery-rivals.kaerukun-dev.workers.dev/ （Cloudflare Workers の静的ファイル配信。設定は `wrangler.jsonc`）
 
 ```bash
 npm run deploy

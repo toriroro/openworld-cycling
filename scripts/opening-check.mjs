@@ -88,7 +88,7 @@ for (const [name, vp] of [
     return seen;
   });
   await page.locator(".settings-panel .stamp-head .btn", { hasText: "閉じる" }).click();
-  // 5. 戦国デリバリーを始める → 注文を待つ → 受注（効果音・BGM の層が変わる）
+  // 5. デリバリーライバルズを始める → 注文を待つ → 受注（効果音・BGM の層が変わる）
   await page.locator(".home-mode-delivery").click();
   await page.locator(".mode-detail .title-buttons .btn").first().click();
   await page.waitForFunction(() => window.__dev?.game?.ride?.road, null, { timeout: 120000 });

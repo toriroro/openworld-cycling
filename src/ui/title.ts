@@ -1,6 +1,6 @@
 // ホーム画面と操作の説明（App Store の草案 6 章）。文言は操作・状態・事実情報だけ（CLAUDE.md）。
 // ホーム（2026-12-02 に作り直した。ユーザーの指定「ホームに 2 モードの記録や説明を雑に載せず、各モードのボタンを押したら詳細と進むかを問う画面」）:
-// 見出し（戦国デリバリー）、メインの戦国デリバリーとサブのサイクリングの 2 つのボタン、下に設定・操作・アカウント。
+// 見出し（デリバリーライバルズ）、メインのデリバリーライバルズとサブのサイクリングの 2 つのボタン、下に設定・操作・アカウント。
 // モードのボタンを押すと、そのモードの詳細（中身・記録）と「進む／戻る」の画面に替わる。進むとフィールドへ。
 // 世界の選択は出さない（札幌などは開発のビルドの ?world= だけ）。今読み込んでいない遊び方は onMode で読み込み直してから始める（main.ts の ?start=）。
 
@@ -9,6 +9,7 @@ import { isLandmarkStamp } from "../shared/world/landmarks.ts";
 import { PLAY_LABELS, type PlayMode, type WorldChoice } from "../world-choice.ts";
 import { creditLine } from "./credit.ts";
 import { L, nm, tr, yen } from "../shared/i18n.ts";
+import { res } from "../res.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -37,7 +38,7 @@ const MODE_TEXT: Record<PlayMode, { kind: string; sub: string; points: string[] 
   cycling: {
     kind: "サブ",
     sub: "島を巡る",
-    points: ["配達なしで島を走る。名所のチェックポイント・喫茶店のスタンプ", "走れるのは戦国デリバリーで開いた地区だけ", "取ったチェックポイントへワープできる。眺める（自動で走る）もある"],
+    points: ["配達なしで島を走る。名所のチェックポイント・喫茶店のスタンプ", "走れるのはデリバリーライバルズで開いた地区だけ", "取ったチェックポイントへワープできる。眺める（自動で走る）もある"],
   },
 };
 
@@ -86,7 +87,7 @@ export class TitleScreen {
     const island = !world || world.id === "island";
     const emblem = document.createElement("img");
     emblem.className = "home-emblem";
-    emblem.src = `${import.meta.env.BASE_URL}assets/icon/app-icon-512.webp`;
+    emblem.src = res("assets/icon/app-icon-512.webp");
     emblem.alt = "";
     emblem.decoding = "async";
     head.appendChild(emblem);
@@ -98,7 +99,7 @@ export class TitleScreen {
     this.live = h("div", "home-live hidden", "", panel);
     const modes = h("div", "home-modes", "", panel);
     for (const m of ["delivery", "cycling"] as PlayMode[]) {
-      // 配達のできない世界（開発用の生成の世界）では戦国デリバリーを出さない
+      // 配達のできない世界（開発用の生成の世界）ではデリバリーライバルズを出さない
       if (m === "delivery" && !world?.delivery) continue;
       const b = btn("", modes, `home-mode home-mode-${m}`);
       h("span", "home-mode-kind", MODE_TEXT[m].kind, b);
@@ -198,7 +199,7 @@ export class TitleScreen {
     h("span", "title-val", v, r);
   }
 
-  /** 戦国デリバリー: 所持金・届けた件数・業者・開いた地区・最後に遊んだ日。はじめからは仕事の記録（所持金・届けた件数・業者）を消す */
+  /** デリバリーライバルズ: 所持金・届けた件数・業者・開いた地区・最後に遊んだ日。はじめからは仕事の記録（所持金・届けた件数・業者）を消す */
   private showDelivery(info: HTMLElement, box: HTMLElement) {
     const save = this.save;
     const w = save?.work ?? null;
@@ -231,7 +232,7 @@ export class TitleScreen {
     if (a) {
       row("走れる地区", `${a.open} / ${a.total}`);
       const names = a.names.map((n) => tr(n));
-      h("div", "title-note", a.open < a.total ? L(`${names.join("・")}。ほかの地区は戦国デリバリーで配達すると開く`, `${names.join(", ")}. Deliver in Sengoku Delivery to open more`) : "全部の地区を走れる", info);
+      h("div", "title-note", a.open < a.total ? L(`${names.join("・")}。ほかの地区はデリバリーライバルズで配達すると開く`, `${names.join(", ")}. Deliver in Delivery Rivals to open more`) : "全部の地区を走れる", info);
     }
     if (save && hasProgress) {
       row("総距離", `${(save.odometer / 1000).toFixed(1)} km`);
@@ -240,7 +241,7 @@ export class TitleScreen {
       row("スタンプ", L(`${save.stamps.filter((s) => !isLandmarkStamp(s.poi)).length} 個`, `${save.stamps.filter((s) => !isLandmarkStamp(s.poi)).length}`));
       if (save.adventure?.mode === "adventure") row("冒険の残り", `${(save.adventure.balance / 1000).toFixed(1)} km`);
     }
-    // 戦国デリバリーで走った距離も総距離に入るので、続きからは記録があればいつも出す
+    // デリバリーライバルズで走った距離も総距離に入るので、続きからは記録があればいつも出す
     btn(hasProgress ? "続きから" : "はじめる", box, "primary").addEventListener("click", () => this.choose("cycling", "continue"));
     // はじめから: 押すと「自由」と「冒険」を選ぶ（冒険の草案 2 章）。選ぶ方のボタンが記録を消す
     if (hasProgress) {

@@ -6,6 +6,7 @@ import { fieldSeed, fieldShader } from "./farm/fields.ts";
 import { SkyDome } from "./sky-dome.ts";
 import { weatherSurface } from "./weather-surface.ts";
 import { Precipitation } from "./precipitation.ts";
+import { res } from "../res.ts";
 
 export interface SunState {
   dir: THREE.Vector3;
@@ -340,7 +341,7 @@ export function terrainMaterial(detail: THREE.Texture, seed: number): THREE.Mesh
 }
 
 export function loadTexture(loader: THREE.TextureLoader, name: string, color: boolean, anisotropy: number): THREE.Texture {
-  const t = loader.load(`${import.meta.env.BASE_URL}assets/nature/${name}.jpg`);
+  const t = loader.load(res(`assets/nature/${name}.jpg`));
   t.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = anisotropy;

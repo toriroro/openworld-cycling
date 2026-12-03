@@ -1,12 +1,14 @@
 // ウェブ版の公開設定。Worker（worker/index.ts）が /api（アカウント・セーブ・影。配達の草案 23.3）を振り分け、ほかは静的ファイルを渡す。
 // サイトのパスワードの門は 2026-12-03 に撤廃した（ユーザーの指定。worker/site.ts）。
+// 2026-12-03 に名前を openworld-cycling から delivery-rivals に改めた（アプリ名「デリバリーライバルズ」。ユーザーの指定）。
+// 別の Worker になるので、秘密（PASSWORD_PEPPER）は新しい名前の側へ入れ直す。D1 は同じ物を使う。
 // 公開: npm run deploy
 // 秘密（設定ファイルには書かない）:
 //   npx wrangler secret put PASSWORD_PEPPER（アカウントのログイン鍵に混ぜる秘密、32 文字以上。一度決めたら変えない）
 //   止める時だけ: npx wrangler secret put ONLINE_STOP（riders = 影だけ、all = /api すべて）。戻す: npx wrangler secret delete ONLINE_STOP
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "openworld-cycling",
+  "name": "delivery-rivals",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-13",
   "assets": {

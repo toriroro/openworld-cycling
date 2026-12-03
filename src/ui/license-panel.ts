@@ -6,6 +6,7 @@
 
 import threeLicense from "../../node_modules/three/LICENSE?raw";
 import { L, tr } from "../shared/i18n.ts";
+import { res } from "../res.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -54,14 +55,14 @@ export class LicensePanel {
     this.root.classList.remove("hidden");
     if (this.loaded) return;
     this.loaded = true;
-    fetch(`${import.meta.env.BASE_URL}assets/LICENSES.txt`)
+    fetch(res("assets/LICENSES.txt"))
       .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
       .then((t) => (this.assets.textContent = t.trim()))
       .catch(() => {
         this.loaded = false;
         this.assets.textContent = tr("読み込めなかった");
       });
-    fetch(`${import.meta.env.BASE_URL}radio/voice/manifest.json`)
+    fetch(res("radio/voice/manifest.json"))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((m: { credits?: string[] }) => (this.voices.textContent = (m.credits ?? []).join("\n")))
       .catch(() => (this.voices.textContent = tr("読み込めなかった")));

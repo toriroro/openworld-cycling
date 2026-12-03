@@ -306,7 +306,7 @@ export class Hud {
       { capture: true },
     );
     // 選ぶ行（遊び方の欄の出力・配達の案内など）と設定の行は、設定の画面（settings-panel.ts。App Store の草案 6.2）へ移して並べる。
-    // 遊び方の行は設定の画面の「戦国デリバリー」「サイクリング」の見出しの下（44 章の 100）
+    // 遊び方の行は設定の画面の「デリバリーライバルズ」「サイクリング」の見出しの下（44 章の 100）
     this.settingsRows = h("div", "settings-rows");
     const generalRows = h("div", "menu-rows", "", this.settingsRows);
     const modeBox = h("div", "menu-section settings-mode", "", this.settingsRows);

@@ -1,0 +1,49 @@
+{
+  "errors": [],
+  "apps": [
+    {
+      "name": "ひぐま出前",
+      "style": "city",
+      "city": 67,
+      "errand": 0,
+      "far": 0,
+      "island": 0,
+      "none": 13,
+      "made": 80,
+      "meanDistance": 1212
+    },
+    {
+      "name": "じゃがいもデリ",
+      "style": "island",
+      "city": 17,
+      "errand": 9,
+      "far": 11,
+      "island": 30,
+      "none": 13,
+      "made": 80,
+      "meanDistance": 1575
+    },
+    {
+      "name": "ラッコ出前",
+      "style": "errand",
+      "city": 23,
+      "errand": 37,
+      "far": 0,
+      "island": 7,
+      "none": 13,
+      "made": 80,
+      "meanDistance": 1194
+    },
+    {
+      "name": "しまごはん",
+      "style": "far",
+      "city": 11,
+      "errand": 0,
+      "far": 42,
+      "island": 14,
+      "none": 13,
+      "made": 80,
+      "meanDistance": 1810
+    }
+  ]
+}

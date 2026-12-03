@@ -7,6 +7,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Towns } from "../towns.ts";
 import type { P2 } from "./geom.ts";
 import { type DistrictLayout, type LotUse, Y_LOT, Y_STREET, Y_WALK } from "./layout.ts";
+import { res } from "../../res.ts";
 
 type Rgb = [number, number, number];
 type V3 = [number, number, number];
@@ -197,7 +198,7 @@ export class DistrictMeshes {
     this.asphalt.polygonOffsetUnits = -1;
     this.ground = new THREE.MeshStandardMaterial({ vertexColors: true, map: speckleTexture(aniso), roughness: 0.95 });
     this.walk = new THREE.MeshStandardMaterial({ vertexColors: true, map: paverTexture(aniso), roughness: 0.9 });
-    const tex = new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}assets/nature/tree_small_02_billboard.png`);
+    const tex = new THREE.TextureLoader().load(res("assets/nature/tree_small_02_billboard.png"));
     tex.colorSpace = THREE.SRGBColorSpace;
     this.treeMat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.42, side: THREE.DoubleSide, color: "#c9d6c0" });
     const a = new THREE.PlaneGeometry(4.92128, 4.92128).translate(0, 2.27837, 0);

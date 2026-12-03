@@ -29,6 +29,12 @@ function versionFile(info: { id: string; time: number }): Plugin {
   };
 }
 
+/**
+ * iOS アプリの殻のビルド（scripts/build-app.mjs が APP_SHELL=1 で呼ぶ）: 画面と処理（index.html・JS・CSS）だけを dist-app に出し、
+ * public/ の素材は写さない（素材は公開サイトから読む。src/res.ts、アプリの奪い合いの草案 16 章）。開発用の地図の頁も入れない
+ */
+const APP_SHELL = process.env.APP_SHELL === "1";
+
 export default defineConfig(({ command }) => {
   const info = buildInfo(command);
   return {
@@ -38,11 +44,12 @@ export default defineConfig(({ command }) => {
     build: {
       target: ["es2022", "safari16"],
       chunkSizeWarningLimit: 1200,
+      ...(APP_SHELL ? { outDir: "dist-app", copyPublicDir: false } : {}),
       rollupOptions: {
         input: {
           main: resolve(import.meta.dirname, "index.html"),
-          map: resolve(import.meta.dirname, "map.html"),
-        },
+          ...(APP_SHELL ? {} : { map: resolve(import.meta.dirname, "map.html") }),
+        } as Record<string, string>,
       },
     },
     worker: { format: "es" },

@@ -14,8 +14,9 @@ import { toGeometry } from "./building/to-geometry.ts";
 import { type BuildingKind, SURFACE_TEX } from "./city-build.ts";
 import type { Building, Cafe } from "./town-layout.ts";
 import type { Towns } from "./towns.ts";
+import { res } from "../res.ts";
 
-const BASE = `${import.meta.env.BASE_URL}assets/buildings/`;
+const BASE = res("assets/buildings/");
 
 /**
  * 影を落とす材質か。窓の絵と、細部の部品（頂点色の材質: 庇の縁・ベランダ・手すり・看板・タンクなど）は落とさない。

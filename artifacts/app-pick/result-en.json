@@ -1,0 +1,35 @@
+{
+  "errors": [],
+  "before": {
+    "card": true,
+    "text": "Which delivery app will you ride for? Your deliveries count toward that app's share of the island.",
+    "choices": [
+      "Potato DeliLarge · Speed",
+      "Brown Bear DeliveryLarge · Coverage",
+      "Island MealsMid-size · Speed",
+      "Sea Otter DeliveryMid-size · Coverage"
+    ],
+    "apps": [
+      "ひぐま出前",
+      "じゃがいもデリ",
+      "ラッコ出前",
+      "しまごはん"
+    ],
+    "target": 4,
+    "stage": 0,
+    "box": {
+      "top": 34,
+      "bottom": 308,
+      "left": 215,
+      "right": 659,
+      "vw": 874,
+      "vh": 342
+    }
+  },
+  "after": {
+    "card": false,
+    "company": "c1",
+    "name": "じゃがいもデリ",
+    "joinAnswered": true
+  }
+}

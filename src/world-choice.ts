@@ -3,6 +3,7 @@
 import { SAVE_KEY } from "./shared/save.ts";
 import { GENERATOR_VERSION, ORIGIN } from "./shared/world/constants.ts";
 import { HOKKAIDO_BASE, HOKKAIDO_GENERATOR, type HokkaidoWorld } from "./shared/world/hokkaido.ts";
+import { res } from "./res.ts";
 import { ISLAND_BASE, ISLAND_DELIVERY_BOX, ISLAND_DELIVERY_TEXT, ISLAND_FREIGHT, ISLAND_GENERATOR, ISLAND_HOME, ISLAND_INDUSTRY, ISLAND_ORIGIN, islandCrowd } from "./shared/world/island.ts";
 import { D0_STREET_BOX } from "./shared/world/address.ts";
 import { type AreaRules, ISLAND_AREA_RULES, SAPPORO_AREA_RULES } from "./shared/areas.ts";
@@ -34,12 +35,12 @@ export interface DeliveryPlace {
 }
 
 /**
- * 遊び方（配達の草案 28 章、App Store の草案 6 章）: メインの戦国デリバリー（配達して成り上がる。配達の範囲のある世界だけ）と、
- * サブのサイクリング（島を巡る。チェックポイント・ワープ・スタンプ・冒険・トレーナー・眺める）。既定は戦国デリバリー
+ * 遊び方（配達の草案 28 章、App Store の草案 6 章）: メインのデリバリーライバルズ（配達して成り上がる。配達の範囲のある世界だけ）と、
+ * サブのサイクリング（島を巡る。チェックポイント・ワープ・スタンプ・冒険・トレーナー・眺める）。既定はデリバリーライバルズ
  */
 export type PlayMode = "delivery" | "cycling";
 export const PLAY_KEY = "play";
-export const PLAY_LABELS: Record<PlayMode, string> = { delivery: "戦国デリバリー", cycling: "サイクリング" };
+export const PLAY_LABELS: Record<PlayMode, string> = { delivery: "デリバリーライバルズ", cycling: "サイクリング" };
 
 /** 最後に選んだ世界を覚える保存の鍵 */
 export const WORLD_KEY = "world";
@@ -81,7 +82,7 @@ export function generatedWorld(seed: number): WorldChoice {
 }
 
 /** 北海道の世界（変換データを読む。読めなければ例外） */
-export async function hokkaidoWorld(seed: number, base = HOKKAIDO_BASE): Promise<WorldChoice> {
+export async function hokkaidoWorld(seed: number, base = res(HOKKAIDO_BASE)): Promise<WorldChoice> {
   const local = await loadHokkaidoWorld(base, seed, true);
   // 起点の周りの頁を先に読む（続きからの位置は、描く側が動いた先で読む）
   await local.ensureAround(240, 40);
@@ -109,7 +110,7 @@ export async function hokkaidoWorld(seed: number, base = HOKKAIDO_BASE): Promise
 }
 
 /** 初期の島（島の草案。変換データを読む。読めなければ例外）。データは自作なので出典は無い */
-export async function islandWorld(seed: number, base = ISLAND_BASE): Promise<WorldChoice> {
+export async function islandWorld(seed: number, base = res(ISLAND_BASE)): Promise<WorldChoice> {
   const local = await loadHokkaidoWorld(base, seed, true);
   await local.ensureAround(ISLAND_ORIGIN.x, ISLAND_ORIGIN.z);
   return {

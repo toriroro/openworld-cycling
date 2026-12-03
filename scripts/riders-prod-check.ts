@@ -10,7 +10,7 @@ import { DEFAULT_OUTFIT } from "../src/shared/outfit.ts";
 import { decodeTrack, encodeTrack, type RiderTrack, TRACK_STEP, trackPoseAt } from "../src/shared/rider-track.ts";
 import { ISLAND_GENERATOR } from "../src/shared/world/island.ts";
 
-const base = process.env.API_BASE || "https://openworld-cycling.kaerukun-dev.workers.dev";
+const base = process.env.API_BASE || "https://delivery-rivals.kaerukun-dev.workers.dev";
 const APP = "capacitor://localhost";
 
 let failed = 0;
@@ -58,7 +58,7 @@ try {
   const now = Date.now();
   const company = { name: COMPANY_NAMES[0], color: COMPANY_COLORS[0] };
   const pa = await call("PUT", "/api/island/track", { token: a.token, body: { track: track(now - 60_000, 40, { mode: "delivery", company }) } });
-  check("A（戦国デリバリー）の記録を送れる", pa.status === 200 && typeof pa.body.rid === "string", { status: pa.status, error: pa.body.error });
+  check("A（デリバリーライバルズ）の記録を送れる", pa.status === 200 && typeof pa.body.rid === "string", { status: pa.status, error: pa.body.error });
   a.rid = pa.body.rid as string;
   const pb = await call("PUT", "/api/island/track", { token: b.token, body: { track: track(now - 50_000, 60, {}) } });
   check("B（サイクリング）の記録を送れる", pb.status === 200 && pb.body.rid !== a.rid, { status: pb.status, error: pb.body.error });

@@ -1,5 +1,5 @@
 // ゲーム内ラジオの確認（App Store の草案 7.13）。数値と画面写真だけで、音を聞いての確認ではない。
-// 戦国デリバリーで: BGM が鳴っている → スマートフォンのホーム画面 → ラジオのアプリ → 3 局を順に点ける（BGM が止まり、局の層の音が置かれる）
+// デリバリーライバルズで: BGM が鳴っている → スマートフォンのホーム画面 → ラジオのアプリ → 3 局を順に点ける（BGM が止まり、局の層の音が置かれる）
 // → 曲の終わりが近い局で、曲の間（合図・知らせ）と次の曲を待つ → 車に乗ってカーオーディオで局を替える・切る（BGM に戻る）
 // → BGM の音量「切」とほかのアプリの音楽でラジオも消える → 読み直しても同じ局 → 縦の画面 → サイクリングではラジオのアプリだけ → 雪の日の音色。
 // 頁を開いておく前提（MAP_BASE、既定 5183）。node scripts/radio-check.mjs。結果は artifacts/radio/result.json と画面写真。
@@ -69,7 +69,7 @@ const drive = async (page) => {
   }
 };
 
-// ---- 戦国デリバリー（横） ----
+// ---- デリバリーライバルズ（横） ----
 {
   const page = await open("play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1");
   await page.evaluate(() => window.__dev.game.radioApp.set(null));

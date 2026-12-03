@@ -3,6 +3,7 @@
 // 曲のファイルが無い・読めない時は鳴らさない（ゲームは止めない）。最初に鳴らす時に読み込む（起動の読み込みを重くしない）。
 // 音は WebAudio だけ（sound.ts の決まり。audio 要素は使わない）。
 
+import { res } from "../res.ts";
 /** 曲の置き場（public/ の下） */
 export const HOME_MUSIC_URL = "audio/home.m4a";
 /** ホームの曲の大きさ（主音量に掛ける）【初期値】 */
@@ -23,7 +24,7 @@ export class HomeMusic {
 
   constructor(
     private ctx: AudioContext,
-    private url = `${import.meta.env.BASE_URL}${HOME_MUSIC_URL}`,
+    private url = res(HOME_MUSIC_URL),
   ) {
     this.out = ctx.createGain();
     this.out.gain.value = 0;

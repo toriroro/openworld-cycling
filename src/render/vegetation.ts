@@ -10,8 +10,9 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { VEG_BALE, VEG_CROP_CORN, VEG_CROP_LEAF, VEG_CROP_RICE, VEG_CROP_STALK, VEG_GRASS, VEG_ROCK, VEG_SHRUB, VEG_STRIDE, VEG_TREE } from "../workers/vegetation-place.ts";
 import { cropTexture, type CropTuft, TUFT_SIZE } from "./farm/crop-textures.ts";
 import type { TerrainStreamer } from "./terrain-streamer.ts";
+import { res } from "../res.ts";
 
-const BASE = `${import.meta.env.BASE_URL}assets/nature/`;
+const BASE = res("assets/nature/");
 
 interface Limits {
   shrubs: number;

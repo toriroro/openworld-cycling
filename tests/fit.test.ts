@@ -185,6 +185,6 @@ describe("走行の記録", () => {
     const rg = ofType(decodeFit(recorderToFit(g, T0 * 1000)), MESG.record)[0].fields;
     expect(rg.has(0)).toBe(false);
     expect(PROJ_ORIGIN.lat).toBe(43.06);
-    expect(fitFileName(h)).toMatch(/^openworld-cycling-\d{8}-\d{4}\.fit$/);
+    expect(fitFileName(h)).toMatch(/^delivery-rivals-\d{8}-\d{4}\.fit$/);
   });
 });

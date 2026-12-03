@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-app/
 .vite/
 .wrangler/
 # ローカルで wrangler dev を動かす時の秘密（.dev.vars.example を写して作る）

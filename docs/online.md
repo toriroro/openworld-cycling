@@ -91,7 +91,7 @@ Vite の開発サーバー（5180）には API が無い。ゲストのままな
 
 本番の D1 `openworld-cycling`（APAC）は 2026-11-29 に作った。`PASSWORD_PEPPER` も置いた（写しは無い。Worker を消すとアカウントにログインできなくなる）。
 
-- 公開: `npm run deploy`（`https://openworld-cycling.kaerukun-dev.workers.dev`）
+- 公開: `npm run deploy`（`https://delivery-rivals.kaerukun-dev.workers.dev`）
 - 表を足した時: `npm run db:migrate`（本番の D1 に当てる）
 - 問い合わせを読む: `npm run support:list`（新しい 50 件）
 - 止める: `npx wrangler secret put ONLINE_STOP` に `riders`（影だけ）か `all`（`/api` すべて）。戻す: `npx wrangler secret delete ONLINE_STOP`

@@ -1,5 +1,5 @@
 {
-  "name": "openworld-cycling",
+  "name": "delivery-rivals",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,6 +10,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
+    "build:app": "node scripts/build-app.mjs",
+    "ios:sync": "node scripts/build-app.mjs && node scripts/ios-version.mjs && cap sync ios",
     "db:migrate:local": "wrangler d1 migrations apply openworld-cycling --local",
     "db:migrate": "wrangler d1 migrations apply openworld-cycling --remote",
     "support:list": "wrangler d1 execute openworld-cycling --remote --command \"SELECT id, datetime(created_at / 1000, 'unixepoch', '+9 hours') AS jst, kind, reply_to, app_info, body FROM support_messages ORDER BY id DESC LIMIT 50\"",
@@ -17,9 +19,14 @@
     "world:origins": "tsx scripts/find-origins.ts"
   },
   "dependencies": {
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/preferences": "^8.0.1",
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@playwright/test": "1.64.0",
     "@types/node": "^22.0.0",
     "@types/three": "^0.186.0",

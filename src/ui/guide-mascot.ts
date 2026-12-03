@@ -3,6 +3,7 @@
 // 絵は scripts/guide-render.mjs が assets-source/guide/sheet-source.webp から public/assets/guide/<id>.webp に書き出す。
 // 読めなかった時は、前の SVG（2026-11-27 に 3 案から選んだ A）を出す。
 
+import { res } from "../res.ts";
 /** 差分の id（説明役の草案 4 章） */
 export type GuideFace = "normal" | "point" | "explain" | "worry" | "happy" | "surprise" | "think";
 
@@ -26,7 +27,7 @@ export function guideFaceOf(stepId: string): GuideFace {
   return FACE_OF_STEP[stepId] ?? "normal";
 }
 
-const url = (face: GuideFace) => `${import.meta.env.BASE_URL}assets/guide/${face}.webp`;
+const url = (face: GuideFace) => res(`assets/guide/${face}.webp`);
 
 /** 案内で使う差分を先に読んでおく（最初の吹き出しで絵が遅れて出ないように） */
 export function preloadGuideFaces() {

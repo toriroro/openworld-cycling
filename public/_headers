@@ -1,3 +1,14 @@
 # 試作の間は検索エンジンに載せない。正式公開の時に外す。
 /*
   X-Robots-Tag: noindex
+
+# iOS アプリは素材（assets・data・audio・radio）を公開サイトから読む（src/res.ts）。アプリの WebView（capacitor://localhost）から読めるようにする。
+# 中身は誰でも開ける素材なので、送り元は限らない
+/assets/*
+  Access-Control-Allow-Origin: *
+/data/*
+  Access-Control-Allow-Origin: *
+/audio/*
+  Access-Control-Allow-Origin: *
+/radio/*
+  Access-Control-Allow-Origin: *

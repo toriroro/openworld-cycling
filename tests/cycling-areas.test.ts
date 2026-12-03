@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AREA_AT, cyclingAreas, ISLAND_AREA_RULES } from "../src/shared/areas.ts";
 
-// サイクリングは戦国デリバリーで開いた地区だけ走れる（App Store の草案 6.6、2026-12-02 ユーザーの指定）
+// サイクリングはデリバリーライバルズで開いた地区だけ走れる（App Store の草案 6.6、2026-12-02 ユーザーの指定）
 describe("cyclingAreas", () => {
   const R = ISLAND_AREA_RULES;
   const order = R.areas.map((a) => a.id);

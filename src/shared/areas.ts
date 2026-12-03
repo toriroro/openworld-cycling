@@ -106,7 +106,7 @@ export function areasFromJSON(v: unknown, delivered: number, rules: AreaRules = 
 
 /**
  * サイクリングで走れる地区（App Store の草案 6.6。2026-12-02 ユーザーの指定「メインモードで開放したエリアだけサイクリングできる」）:
- * 戦国デリバリーの保存で開いた地区に、届けた件数でもう開いてよい地区（配達でまだ見張りが開けていない分）を足したもの。並びは rules.areas の順
+ * デリバリーライバルズの保存で開いた地区に、届けた件数でもう開いてよい地区（配達でまだ見張りが開けていない分）を足したもの。並びは rules.areas の順
  */
 export function cyclingAreas(v: unknown, delivered: number, rules: AreaRules = SAPPORO_AREA_RULES): AreaId[] {
   const open = new Set(areasFromJSON(v, delivered, rules));

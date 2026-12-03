@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import type { Walker } from "../sim/pedestrians.ts";
 import { type RealPerson, RealPedestrians } from "./pedestrian-real.ts";
+import { res } from "../res.ts";
 
 const CAPACITY = 280;
 const CARRIED = 16;
@@ -150,7 +151,7 @@ export class PedestrianView {
     this.bodies.setColorAt(0, this.c.set("#ffffff"));
     this.legs.setColorAt(0, this.c.set("#ffffff"));
     this.group.add(this.real.group);
-    void this.real.load(import.meta.env?.BASE_URL ?? "/");
+    void this.real.load(res(""));
   }
 
   setQuality(light: boolean) {

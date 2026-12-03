@@ -180,4 +180,62 @@ function webPlatform(): Platform {
   };
 }
 
-export const platform: Platform = webPlatform();
+/**
+ * iOS アプリ（Capacitor）の差し替え（App Store の草案 1 章・3.6）:
+ * - 保存: WebView の保存（localStorage）に加え、ネイティブの保存（@capacitor/preferences = UserDefaults）にも書く。
+ *   iOS が WebView のデータを消した時は、ネイティブの側から読む（概要仕様 9.3）
+ * - 振動: WebView に navigator.vibrate が無いので、Taptic Engine（@capacitor/haptics）
+ * ほかはウェブのまま。ウェブ版では Capacitor のプラグインを読まない
+ */
+function nativePlatform(web: Platform): Platform {
+  const prefs = import("@capacitor/preferences").then((m) => m.Preferences);
+  const haptics = import("@capacitor/haptics");
+  const storage: KeyValueStore = {
+    async load(key) {
+      const v = await web.storage.load(key);
+      if (v !== null) return v;
+      try {
+        return (await (await prefs).get({ key: PREFIX + key })).value ?? null;
+      } catch {
+        return null;
+      }
+    },
+    async save(key, value) {
+      await web.storage.save(key, value);
+      try {
+        await (await prefs).set({ key: PREFIX + key, value });
+      } catch {
+        /* ネイティブに書けなくても遊びは止めない */
+      }
+    },
+    async remove(key) {
+      await web.storage.remove(key);
+      try {
+        await (await prefs).remove({ key: PREFIX + key });
+      } catch {
+        /* 同上 */
+      }
+    },
+  };
+  return {
+    storage,
+    keepAwake: (on) => web.keepAwake(on),
+    get awake() {
+      return web.awake;
+    },
+    vibrate(ms) {
+      void haptics.then((h) => h.Haptics.impact({ style: ms >= 40 ? h.ImpactStyle.Heavy : ms >= 20 ? h.ImpactStyle.Medium : h.ImpactStyle.Light })).catch(() => undefined);
+    },
+    openExternal: (url) => web.openExternal(url),
+    bluetooth: web.bluetooth,
+    saveFile: (name, bytes, type) => web.saveFile(name, bytes, type),
+    otherAudio: web.otherAudio,
+    prepareAudio: () => web.prepareAudio(),
+    apiBase: web.apiBase,
+  };
+}
+
+/** Capacitor の殻の中か（ネイティブのブリッジがある） */
+const isNativeApp = (): boolean => !!(globalThis as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
+
+export const platform: Platform = isNativeApp() ? nativePlatform(webPlatform()) : webPlatform();

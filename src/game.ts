@@ -719,7 +719,7 @@ export class Game {
     this.offerCard.onSkip = () => this.skipCardOffer();
     if (this.mode === "delivery") this.setupDelivery();
     else if (view.world.delivery) {
-      // サイクリングでも、戦国デリバリーの配達員が配達の範囲の町を走る（App Store の草案 6.3。1.0 は一人用なので NPC）
+      // サイクリングでも、デリバリーライバルズの配達員が配達の範囲の町を走る（App Store の草案 6.3。1.0 は一人用なので NPC）
       const b = view.world.delivery.box;
       this.traffic.couriers = (x, z) => (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 ? 1 : 0);
       this.loadCyclingAddresses();
@@ -3637,7 +3637,7 @@ export class Game {
 
   /**
    * 今の走行に付ける通れない所（まだ開いていない地区がある時だけ。?unlock=all では付けない）。
-   * サイクリングも、戦国デリバリーで開いた地区だけ走れる（App Store の草案 6.6、2026-12-02 ユーザーの指定）
+   * サイクリングも、デリバリーライバルズで開いた地区だけ走れる（App Store の草案 6.6、2026-12-02 ユーザーの指定）
    */
   private areaGate(): ((x: number, z: number) => boolean) | null {
     if (!this.view.world.delivery || this.unlockAll || this.areas.size >= this.areaRules.areas.length) return null;
@@ -3678,7 +3678,7 @@ export class Game {
   private closedWarpNote(x: number, z: number): string {
     const id = this.areaAt(x, z);
     const a = id && this.areaRules.areas.find((r) => r.id === id);
-    return a ? L(`${a.name}はまだ走れない。戦国デリバリーで配達すると開く`, `${tr(a.name)} is not open yet. Deliver in Sengoku Delivery to open it`) : L("まだ走れない地区", "Not open yet");
+    return a ? L(`${a.name}はまだ走れない。デリバリーライバルズで配達すると開く`, `${tr(a.name)} is not open yet. Deliver in Delivery Rivals to open it`) : L("まだ走れない地区", "Not open yet");
   }
 
   /** 通れない所に当たったら、どこの地区で、あと何件で通れるかを短く知らせる（6 秒に 1 回まで） */
@@ -3697,7 +3697,7 @@ export class Game {
     const left = at === null ? null : at - this.delivered;
     const text =
       this.mode === "cycling"
-        ? L(`この先は${a.name}。戦国デリバリーで配達すると通れる`, `${tr(a.name)} ahead. Deliver in Sengoku Delivery to open it`)
+        ? L(`この先は${a.name}。デリバリーライバルズで配達すると通れる`, `${tr(a.name)} ahead. Deliver in Delivery Rivals to open it`)
         : next?.id === a.id && left !== null
         ? L(`この先は${a.name}。あと ${left} 件届けると通れる`, `${tr(a.name)} ahead. Deliver ${left} more to get through`)
         : L(`この先は${a.name}。配達を続けると通れるようになる`, `${tr(a.name)} ahead. Keep delivering to open it`);
