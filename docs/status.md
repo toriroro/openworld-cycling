@@ -179,3 +179,10 @@
 - その作業ツリーで単体の検査 567 件と型の確かめが通った。D1 の表の変更は無い。`wrangler deploy` の版は `2bf9f5c1`。
 - 本番で確かめたこと: `/`・`/index.html`・`/data/island/main/world.json`・ラジオの目録・ホームの曲はパスワード無しで 401、legal の 6 頁（日本語・英語）は 200。
 - 確かめていないこと: 光の柱が建物に隠れ、建物より上は見えることを画面で確かめていない（確かめのスクリプトが注文を受ける所で頁ごと落ち、ユーザーの判断で確かめずに出した）。走行の音を耳で聞くこと、iPhone の実機。作業ツリーはつなぎを先に外してから片付けた。
+
+### デプロイの記録（2026-12-03、16 回目。新しい Worker `delivery-rivals` の初回。ユーザーの指定「コミットとデプロイ」）
+
+- `805b7a6`（名前をデリバリーライバルズに、iOS の薄い殻）。Worker の名前を変えたので、新しい Worker https://delivery-rivals.kaerukun-dev.workers.dev ができた。D1 は同じ `openworld-cycling`。D1 の表の変更は無い。古い Worker `openworld-cycling`（パスワードの門のある版）は残っている。
+- **誤り**: 1 回目（版 `1a9e98ba`）は本体の作業ツリーから組み立てたので、git の外にある北海道のデータ（`public/data/hokkaido`、約 360MB）が入って公開された。約 5 分後、`dist/data/hokkaido` を消して版の一覧を書き直し、出し直した（版 `bf950268`、dist は 87MB）。今は `/data/hokkaido/…` は 404、`manifest.json` にも無い。その間に取られたかは分からない。次からは前と同じく、きれいな作業ツリーで島のデータを作り直して組み立てる。
+- 本番で確かめたこと: `/`・`/version.json`・`/api/config`・島のデータ・ホームの曲・legal は 200。素材に `Access-Control-Allow-Origin: *` が付く。本番向けの殻（`npm run build:app`）を別のオリジンから開き、オープニング・ホーム・島で走り出すまで、素材を本番から読めた（`scripts/app-shell-check.mjs`、画面の誤りは殻のファビコンの 404 だけ）。
+- まだのこと: 新しい Worker に `PASSWORD_PEPPER` が無いので、アカウントの API は止まっている（ユーザーが前と同じ値を入れる）。iPhone の実機、Actions でのビルド。
