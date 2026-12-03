@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { POLICE, policeSees, ranRed } from "../src/shared/police.ts";
+import { blockEnds, policeSees, ranRed } from "../src/shared/police.ts";
 import { CAR } from "../src/shared/world/signal.ts";
 
 describe("パトカーと信号無視（2026-12-03 のユーザーの指定）", () => {
@@ -11,12 +11,14 @@ describe("パトカーと信号無視（2026-12-03 のユーザーの指定）",
     expect(ranRed(null, null)).toBe(false);
   });
 
-  it("見られるのは接続点から sight の中のパトカーだけ", () => {
-    const cars = [
-      { type: "sedan", x: 0, z: 10 },
-      { type: "police", x: POLICE.sight + 5, z: 0 },
-    ];
-    expect(policeSees(0, 0, cars)).toBe(false);
-    expect(policeSees(10, 0, cars)).toBe(true);
+  it("見られるのは、パトカーのいる 1 区画の両端の接続点だけ", () => {
+    const on = (road: string) => (road === "A" ? [0, 100, 200, 300].map((s, i) => ({ junction: { id: `j${i}` }, s })) : []);
+    expect(blockEnds(150, on("A"))).toEqual(["j1", "j2"]);
+    expect(blockEnds(320, on("A"))).toEqual(["j3"]);
+    const police = [{ road: "A", s: 150 }];
+    expect(policeSees("j1", police, on)).toBe(true);
+    expect(policeSees("j2", police, on)).toBe(true);
+    expect(policeSees("j0", police, on)).toBe(false);
+    expect(policeSees("j3", police, on)).toBe(false);
   });
 });

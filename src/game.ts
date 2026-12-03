@@ -40,7 +40,7 @@ import type { Cafe } from "./render/town-layout.ts";
 import { Minimap } from "./ui/minimap.ts";
 import { Coach, type CoachStep } from "./ui/coach.ts";
 import { JoinCard } from "./ui/join-card.ts";
-import { StageGuide, type StageGuideDef, stageGuides } from "./ui/stage-guide.ts";
+import { CAR_GUIDE, StageGuide, type StageGuideDef, stageGuides } from "./ui/stage-guide.ts";
 import { ALL_FEATURES, featuresAt, type Features, nextStage, STAGE, STAGE_NOTICE, stageFromLegacy } from "./shared/unlock.ts";
 import type { MapLayerKey } from "./ui/world-map.ts";
 import { TalkToast } from "./ui/talk-view.ts";
@@ -82,6 +82,7 @@ import { type Walker, walkersNear } from "./sim/pedestrians.ts";
 import { DeliveryPanel, DeliveryStrip, OfferCard, placeName } from "./ui/delivery-panel.ts";
 import { L, nm, tr, yen } from "./shared/i18n.ts";
 import { POLICE, policeSees, ranRed } from "./shared/police.ts";
+import { CAR } from "./shared/world/signal.ts";
 import { OrderPhone } from "./ui/order-phone.ts";
 import { RadioApp } from "./ui/radio-app.ts";
 import type { RadioInfo } from "./audio/radio.ts";
@@ -469,7 +470,7 @@ export class Game {
    */
   /** 信号無視で反則金を取られた時刻（performance.now。続けて取らない） */
   private finedAt = -1e9;
-  private carErrand: { t0: number; ms: number; from: { x: number; y: number; z: number }; door: { x: number; z: number }; out: boolean } | null = null;
+  private carErrand: { t0: number; ms: number; from: { x: number; y: number; z: number }; door: { x: number; z: number }; speed: number; out: boolean } | null = null;
   /** 車に当たった時刻（同じ車で続けて減らさない） */
   private carHits = new Map<number, number>();
   /** 「横」で押した回数（配達員ごと。相手の一言を選ぶ。配達の草案 39 章） */
@@ -540,6 +541,8 @@ export class Game {
   private resultToast!: ResultToast;
   /** 段が開いた時の説明（開放の草案 7 章）。pending は知らせた段と、出してよくなる時 */
   private stageGuide: StageGuide | null = null;
+  /** 初めて車に乗った時の説明を出したか（保存する） */
+  private carGuideSeen = false;
   private stageGuidePending: { stage: number; at: number; until: number } | null = null;
   /** 受け取り・受け渡し・店の人の言葉（配達の草案 38.2） */
   private talkToast: TalkToast | null = null;
@@ -1094,7 +1097,7 @@ export class Game {
       outfit: this.outfit,
       watching: this.watching,
       adventure: this.adventure?.toJSON() ?? this.keptAdventure ?? null,
-      work: { money: this.wallet, delivered: this.delivered, onTime: this.onTime, stamina: this.stamina.toJSON(), guide: this.deliveryGuide, routeStyle: this.routeStyle, app: this.appOn, regulars: this.regulars, economy: this.market?.state ?? this.economySaved, gear: this.gear, bike: { ...this.care }, day: { ...this.dayStats }, days: this.dayLog, areas: [...this.areas], areaVisit: [...this.areaVisit], ownCar: this.ownCar ? { drive: this.ownDrive } : null, car: { ...this.carCare }, carMods: { ...this.carMods }, record: { fast: this.record.fast, perfectDays: this.record.perfectDays, perfectDay: this.record.perfectDay, places: [...this.record.places], landmarks: [...this.record.landmarks] }, unlock: { stage: this.unlockStage, joinAnswered: this.joinAnswered } },
+      work: { money: this.wallet, delivered: this.delivered, onTime: this.onTime, stamina: this.stamina.toJSON(), guide: this.deliveryGuide, routeStyle: this.routeStyle, app: this.appOn, regulars: this.regulars, economy: this.market?.state ?? this.economySaved, gear: this.gear, bike: { ...this.care }, day: { ...this.dayStats }, days: this.dayLog, areas: [...this.areas], areaVisit: [...this.areaVisit], ownCar: this.ownCar ? { drive: this.ownDrive } : null, car: { ...this.carCare }, carMods: { ...this.carMods }, record: { fast: this.record.fast, perfectDays: this.record.perfectDays, perfectDay: this.record.perfectDay, places: [...this.record.places], landmarks: [...this.record.landmarks] }, unlock: { stage: this.unlockStage, joinAnswered: this.joinAnswered, carGuide: this.carGuideSeen } },
     };
   }
 
@@ -2180,6 +2183,7 @@ export class Game {
     this.ownDrive = !!w?.ownCar?.drive;
     this.unlockStage = w?.unlock?.stage ?? STAGE.deliver;
     this.joinAnswered = w?.unlock?.joinAnswered ?? false;
+    this.carGuideSeen = w?.unlock?.carGuide ?? false;
     this.unlockLegacy = !!w && !w.unlock;
     this.joinCard?.hide();
     this.openPts = null;
@@ -2267,6 +2271,7 @@ export class Game {
     this.checkUnlock();
     this.checkCareer();
     this.updateStageGuide();
+    this.updateMenuBack();
     this.updateGuide();
     {
       const m = Math.floor((((this.view.env.hour % 24) + 24) % 24) * 60);
@@ -3148,7 +3153,8 @@ export class Game {
       if (errand) this.carErrand = { ...errand, out: r !== "picked" };
       // 車は駐めて歩いた分の時間を、受け取った・渡したの知らせに添える（人の多い地区では長い）
       const parked = walk === undefined ? "" : L(`　駐めて歩いた +${walk} 秒`, `  parked, walked +${walk} s`);
-      if (z)
+      // 荷が柱と自転車の間を飛ぶ動きは自転車だけ。車は人が荷を抱えて歩く（2026-12-03 のユーザーの指定）
+      if (z && !this.driving)
         this.view.handoff.play(r === "picked" ? "pickup" : "dropoff", { x: z.px, y: z.py, z: z.pz }, { x: z.zone.x, y: z.y, z: z.zone.z }, () => this.ride?.pose() ?? pose);
       if (this.steeredToZone) {
         ride.laneShift = 0;
@@ -3277,8 +3283,9 @@ export class Game {
   }
 
   /**
-   * 車から建物まで歩く道筋と長さ（2026-12-03）: 車の建物の側の脇から、円の外（建物の側の道の端から 4m 先、建物がもっと近ければ建物）へ。
-   * 速めに歩いて 1.8m/s、建物で 2.5 秒。長くても 25 秒
+   * 車から建物まで歩く道筋と長さ（2026-12-03）: 車の建物の側の脇から、光の柱の立つ建物の手前 0.8m へまっすぐ歩く
+   * （前は道の端から 4m 先で止めていて、建物の方へ向かっていなかった）。
+   * 速めに歩いて 1.8m/s、建物で 2.5 秒。長くても 10 秒（遠ければ小走り。2026-12-03 のユーザーの指定）
    */
   private errandOf(z: { zone: HandoffZone; y: number; road: string; px: number; pz: number }, pose: { x: number; y: number; z: number; dx: number; dz: number }) {
     const road = this.roads.net.roads.get(z.road);
@@ -3289,32 +3296,71 @@ export class Game {
     const rz = pose.dx;
     const side = (z.zone.x - pose.x) * rx + (z.zone.z - pose.z) * rz >= 0 ? 1 : -1;
     const from = { x: pose.x + rx * side * (car.width / 2 + 0.4), y: pose.y, z: pose.z + rz * side * (car.width / 2 + 0.4) };
-    const ex = z.zone.x + rx * side * 5.5;
-    const ez = z.zone.z + rz * side * 5.5;
-    const toBuilding = Math.hypot(z.px - z.zone.x, z.pz - z.zone.z);
-    const door = toBuilding < 5.5 ? { x: z.px, z: z.pz } : { x: ex, z: ez };
+    const far = Math.hypot(z.px - from.x, z.pz - from.z);
+    const k = far > 1.6 ? (far - 0.8) / far : 0.5;
+    const door = { x: from.x + (z.px - from.x) * k, z: from.z + (z.pz - from.z) * k };
     const dist = Math.hypot(door.x - from.x, door.z - from.z);
-    const ms = Math.min(25_000, ((2 * dist) / 1.8 + 2.5) * 1000);
-    return { t0: performance.now(), ms, from, door };
+    const speed = Math.max(1.8, (2 * dist) / 7.5);
+    const ms = ((2 * dist) / speed + 2.5) * 1000;
+    return { t0: performance.now(), ms, from, door, speed };
   }
 
   /**
    * 自分の車が接続点へ入った時（2026-12-03）: 赤信号で入り、近くにパトカーがいれば、その場で反則金を払う。
    * 自動運転は信号で止まらないので、止まるのは遊ぶ人が「止まる」を押した時だけ
    */
-  private passedJunction = (j: { x: number; z: number }, dx: number, dz: number) => {
+  private passedJunction = (j: { id: string; x: number; z: number }, dx: number, dz: number) => {
     const signs = this.view.realSigns;
     if (!this.driving || !signs || this.watching) return;
     const t = Date.now() / 1000;
     const now = signs.carLightFacing(j.x, j.z, dx, dz, t, 35);
     if (!ranRed(now, signs.carLightFacing(j.x, j.z, dx, dz, t - POLICE.graceS, 35))) return;
     const at = performance.now();
-    if (at - this.finedAt < POLICE.cooldownS * 1000 || !policeSees(j.x, j.z, this.traffic.vehicles)) return;
+    if (at - this.finedAt < POLICE.cooldownS * 1000 || !policeSees(j.id, this.policeSpots(), (r) => this.roads.net.junctionsOn(r))) return;
     this.finedAt = at;
     const fee = Math.min(POLICE.fine, this.money);
     this.money = this.money - fee;
     this.hud.flash(L(`信号無視をパトカーに見られた（反則金 ${fee} 円）`, `Ran a red light in front of the police (fine ${yen(fee)})`), "hit");
   };
+
+  /** パトカーを見つけて、自動運転が信号を守っているか（知らせを一度だけ出す） */
+  private policeWatch = false;
+
+  /**
+   * 自動運転の車は、パトカーが近く（POLICE.spotM の中）にいる間、赤信号の交差点の口の手前で止まる（2026-12-03 のユーザーの指定）。
+   * 黄は 3m/s² で口の手前に止まれる時だけ止まる。いない時は今までどおり信号で止まらない
+   */
+  private signalBrake(): boolean {
+    const ride = this.ride;
+    const signs = this.view.realSigns;
+    if (!this.driving || !ride?.road || ride.turn || !signs || this.watching || this.mode !== "delivery") return false;
+    const p = ride.pose();
+    const spot = POLICE.spotM * POLICE.spotM;
+    const near = this.traffic.vehicles.some((v) => v.type === "police" && (v.x - p.x) ** 2 + (v.z - p.z) ** 2 <= spot);
+    if (near !== this.policeWatch) {
+      this.policeWatch = near;
+      if (near) this.hud.flash(L("パトカーが近い　信号を守って走る", "Patrol car nearby: obeying signals"), "ok");
+    }
+    const u = ride.upcoming;
+    if (!near || !u) return false;
+    const road = ride.road;
+    const inArm = junctionShape(this.roads.net, u.junction).arms.find((a) => a.arm.road === road.id && a.arm.dir === -ride.pos.dir && Math.abs(a.arm.s - u.s) < 0.5);
+    const mouth = inArm ? inArm.mouthS : u.s - ride.pos.dir * 6;
+    const car = CAR_SPEC[this.driving];
+    const dist = (mouth - ride.pos.s) * ride.pos.dir - car.length / 2;
+    if (dist < -0.5 || dist > 80) return false;
+    const light = signs.carLightFacing(u.junction.x, u.junction.z, p.dx, p.dz, Date.now() / 1000, 35);
+    if (light === null || light === CAR.green) return false;
+    if (light === CAR.yellow && dist < (ride.speed * ride.speed) / 6) return false;
+    // 口まで 2.5m/s² で止まれる速さを超えたら掛け、口の近くでは止まるまで掛ける
+    // 止まった後は、青になるまで止めたまま（離すと口へ這い寄って、掛けては離すを繰り返していた）
+    return dist < 3 || ride.speed < 0.5 || ride.speed > Math.sqrt(2 * 2.5 * Math.max(0, dist - 1)) + 0.3;
+  }
+
+  /** 巡回しているパトカーの道路の上の位置（曲がっている途中は出る先の道路） */
+  private policeSpots() {
+    return this.traffic.vehicles.filter((v) => v.type === "police").map((v) => (v.turn ? { road: v.turn.to.road, s: v.turn.to.s } : { road: v.pos.road, s: v.pos.s }));
+  }
 
   /** 人が車から歩いて受け渡している間（車を止めておく）。終われば消す */
   private errandOn(): boolean {
@@ -3332,7 +3378,7 @@ export class Game {
       return null;
     }
     const dist = Math.hypot(e.door.x - e.from.x, e.door.z - e.from.z);
-    const leg = dist / 1.8 / (e.ms / 1000);
+    const leg = dist / e.speed / (e.ms / 1000);
     let f: number;
     let back = false;
     if (k < leg) f = k / leg;
@@ -3586,6 +3632,13 @@ export class Game {
   /** 業者の「自分で乗る車」と、走り・見た目・画面を合わせる（毎フレーム。変わった時だけ切り替える） */
   private syncDrive() {
     const k = this.driveKind();
+    // 初めて車に乗った時は、説明役が車の受け渡し・信号とパトカー・体力を話す（2026-12-03 のユーザーの指定）
+    if (k && this.mode === "delivery" && !this.carGuideSeen && this.loaded) {
+      this.carGuideSeen = true;
+      const now = performance.now();
+      this.stageGuidePending = { stage: CAR_GUIDE, at: now + 600, until: now + 60000 };
+      void this.save();
+    }
     const ride = this.ride;
     if (ride) {
       const spec = k ? CAR_SPEC[k] : null;
@@ -4159,10 +4212,41 @@ export class Game {
     this.offerJoin();
   }
 
+  /** メニューから開ける画面と、その閉じ方 */
+  private menuPanels(): { open: boolean; close: () => void }[] {
+    return [
+      { open: this.deliveryPanel.isOpen, close: () => this.deliveryPanel.hide() },
+      { open: this.companyPanel.isOpen, close: () => this.companyPanel.close() },
+      { open: this.rankingPanel.isOpen, close: () => this.rankingPanel.close() },
+      { open: this.myPage.isOpen, close: () => this.myPage.close() },
+      { open: !!this.stageGuide?.isOpen, close: () => this.stageGuide?.hide() },
+      { open: this.mapOverlay.isOpen, close: () => this.mapOverlay.close() },
+    ];
+  }
+
+  /**
+   * メニューから開いた画面の間は「メニューへ戻る」を出す。押すと画面を閉じてメニューを開く（2026-12-03 のユーザーの指定。
+   * 前は画面を閉じるとメニューも閉じていて、続けてほかの項目を見るのに開き直していた）
+   */
+  private updateMenuBack() {
+    const hud = this.hud;
+    hud.onMenuBack ??= () => {
+      for (const p of this.menuPanels()) if (p.open) p.close();
+      hud.openedFromMenu = null;
+      hud.showMenuBack(false);
+      hud.toggleMenu(true);
+    };
+    const at = hud.openedFromMenu;
+    const open = this.menuPanels().some((p) => p.open);
+    // 画面が閉じたら終わり（押してすぐは画面の開く前のことがあるので 0.5 秒待つ）
+    if (at !== null && !open && (hud.menuOpen || performance.now() - at > 500)) hud.openedFromMenu = null;
+    hud.showMenuBack(hud.openedFromMenu !== null && open && !hud.menuOpen);
+  }
+
   /** 段の説明の中身（開放の草案 7 章） */
   private guideDefs(): StageGuideDef[] {
     return stageGuides(
-      { areaBonus: AREA_BONUS, dailyBonus: DAILY_BONUS, carrierCost: CARRIER_COST, openMoney: OPEN_MONEY, openDelivered: OPEN_DELIVERED },
+      { areaBonus: AREA_BONUS, dailyBonus: DAILY_BONUS, carrierCost: CARRIER_COST, openMoney: OPEN_MONEY, openDelivered: OPEN_DELIVERED, policeFine: POLICE.fine },
       { menu: (label) => this.menuTarget(label), minimap: () => this.minimap.root, phoneTip: () => {
           // 配達アプリを畳んでいる時は、帯が一覧ごと隠れているので見出しを光らせる
           const tip = this.hud.root.querySelector<HTMLElement>(".phone-tip:not(.hidden)");
@@ -4201,7 +4285,7 @@ export class Game {
   /** メニューの「遊び方」: 開いた段の説明を選んで見る */
   private openStageGuides() {
     this.hud.toggleMenu(false);
-    const defs = this.guideDefs().filter((d) => this.unlockAll || d.stage <= this.unlockStage);
+    const defs = this.guideDefs().filter((d) => this.unlockAll || (d.stage === CAR_GUIDE ? this.carGuideSeen : d.stage <= this.unlockStage));
     if (!defs.length) return;
     (this.stageGuide ??= new StageGuide(this.hud.root)).show(defs, defs.length - 1);
   }
@@ -4432,7 +4516,8 @@ export class Game {
 
   /** 画面を押した所に体力を戻す所の円があれば、そこへ向かう（配達の草案 30 章） */
   tapAt(ndcX: number, ndcY: number): boolean {
-    if (this.mode !== "delivery" || this.watching || this.paused || this.restAction) return false;
+    // 車では画面を押しても向かわない（押した所の自販機へ勝手に向かって止まっていた。2026-12-03。休む時は「休む」）
+    if (this.mode !== "delivery" || this.watching || this.paused || this.restAction || this.driving) return false;
     const id = this.view.restStops.pick(ndcX, ndcY, this.view.camera);
     const st = id ? this.restStops.find((s) => s.id === id) : null;
     if (!st || !this.ride) return false;
@@ -4596,6 +4681,9 @@ export class Game {
     if (!p || rg || card.isOpen || ride.speed > 0.5 || this.watching || this.stop || this.joinCard?.isOpen || this.stageGuide?.isOpen) return;
     const at = restStopAt(this.restStops, p.x, p.z);
     if (!at || at.id === this.restDismissed) return;
+    // 車では、信号待ち・受け渡しで止まった所の自販機・店の札を出さない（勝手に休んでいるように見えた。2026-12-03 のユーザーの指定）。
+    // 休む時は「休む」か、店の円を押す。車の整備の所は今までどおり出す
+    if (this.driving && isFood(at.kind)) return;
     this.showRest(at, "");
   }
 
@@ -5488,7 +5576,7 @@ export class Game {
     if (lane && ride && !this.paused && performance.now() - this.input.laneSince > LANE_HOLD_MS) ride.shiftLane(lane * LANE_SPEED * dt);
     // 自転車店から出る間は止めておく（配達の草案 40 章）
     if (this.shopOut) this.manual.pedal = false;
-    this.manual.brake = this.shopOut || this.stageGuide?.isOpen || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.zoneHold || this.errandOn() || this.carAheadBrake() ? 1 : 0;
+    this.manual.brake = this.shopOut || this.stageGuide?.isOpen || this.input.brake || this.arriving || this.restBrake() || this.zoneBrake() || this.zoneHold || this.errandOn() || this.signalBrake() || this.carAheadBrake() ? 1 : 0;
     this.trainer.power.brake = this.manual.brake;
     this.updateTrainer();
     // 冒険の距離はトレーナー以外で走る時だけ使う（冒険の草案 0 章の 7）
@@ -5710,6 +5798,8 @@ export class Game {
         route: this.routeLine(),
         rests: this.restStops.filter((r) => on(r.kind === "vending" ? "vending" : "shop")),
         plants: on("plant") ? this.plantMarks() : [],
+        // パトカー（赤い☆。2026-12-03 のユーザーの指定）。配達で、絞り込みに関わらず出す
+        police: this.mode === "delivery" ? this.traffic.vehicles.filter((v) => v.type === "police") : [],
       });
       this.warnLowEnergy(pose);
       this.warnCare(pose);

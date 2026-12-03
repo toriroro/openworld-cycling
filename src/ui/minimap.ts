@@ -34,6 +34,8 @@ export interface MinimapInput {
   targets?: { x: number; z: number; kind: "pickup" | "dropoff"; active: boolean; preview?: boolean }[];
   /** 行き先までの経路の線（世界座標 x, z の交互の並び） */
   route?: number[] | null;
+  /** 巡回しているパトカー（赤い☆。円の中だけ描く。2026-12-03） */
+  police?: readonly { x: number; z: number }[];
 }
 
 /** 小地図の半径 (m) の段（配達の草案 27 章）。＋で近く、－で遠く */
@@ -292,7 +294,28 @@ export class Minimap {
       ctx.lineWidth = 2 * dpr;
       ctx.stroke();
     }
-    // 配達の行き先: 円の中なら大きめの丸、外なら縁に（いま向かっている方を後に描いて上に）
+    // パトカー: 赤い☆に白い縁（道や印に埋もれないよう、行き先の前に描く）
+    for (const c of m.police ?? []) {
+      const [sx, sy] = toScreen(c.x, c.z);
+      if ((sx - R) ** 2 + (sy - R) ** 2 > (R - 6 * dpr) ** 2) continue;
+      const ro = 6.5 * dpr;
+      const ri = ro * 0.45;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const r = i % 2 ? ri : ro;
+        if (i) ctx.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r);
+        else ctx.moveTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "#ff2a2a";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.3 * dpr;
+      ctx.stroke();
+    }
+    // 配達の行き先: 円の中なら丸、外なら縁に（いま向かっている方を後に描いて上に）。
+    // 2026-12-03 に小さくした（丸が大きく、ほかの印が埋もれていた）
     for (const g of [...(m.targets ?? [])].sort((a, b) => Number(a.active) - Number(b.active))) {
       let [gx, gy] = toScreen(g.x, g.z);
       const ddx = gx - R, ddy = gy - R;
@@ -305,22 +328,22 @@ export class Minimap {
       // 配達アプリで選んだ注文（受ける前）: 白い地に色の太い輪（2026-12-02）
       if (g.preview) {
         ctx.beginPath();
-        ctx.arc(gx, gy, 6 * dpr, 0, Math.PI * 2);
+        ctx.arc(gx, gy, 4.5 * dpr, 0, Math.PI * 2);
         ctx.fillStyle = "#ffffff";
         ctx.fill();
         ctx.strokeStyle = TARGET_COLORS[g.kind];
-        ctx.lineWidth = 3 * dpr;
+        ctx.lineWidth = 2.2 * dpr;
         ctx.stroke();
         continue;
       }
       ctx.beginPath();
-      ctx.arc(gx, gy, (g.active ? 7 : 5) * dpr, 0, Math.PI * 2);
+      ctx.arc(gx, gy, (g.active ? 5 : 3.6) * dpr, 0, Math.PI * 2);
       ctx.fillStyle = TARGET_COLORS[g.kind];
       ctx.globalAlpha = g.active ? 1 : 0.6;
       ctx.fill();
       ctx.globalAlpha = 1;
       ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2 * dpr;
+      ctx.lineWidth = 1.5 * dpr;
       ctx.stroke();
     }
     // 自分（中心の矢印）。北が上の時は進む向きへ回す

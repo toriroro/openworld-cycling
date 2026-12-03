@@ -98,6 +98,13 @@ html, body {
   top: calc(var(--safe-t) + 10px);
   left: calc(var(--safe-l) + 10px);
 }
+/* メニューから開いた画面（経営・装備など）の上の「メニューへ戻る」（hud.ts showMenuBack。2026-12-03）。画面（〜60）より前 */
+.menu-back {
+  position: fixed;
+  top: calc(var(--safe-t) + 10px);
+  left: calc(var(--safe-l) + 10px);
+  z-index: 70;
+}
 .menu {
   position: fixed;
   top: calc(var(--safe-t) + 62px);
@@ -2092,15 +2099,16 @@ html, body {
   .hud-root.has-touch .branch {
     top: calc(var(--safe-t) + 58px);
   }
+  /* 小地図は 92px から 104px に（2026-12-03 のユーザーの指定「気持ち大きく」）。畳んだアプリはその下へ */
   .hud-root.has-touch .minimap-wrap {
     top: calc(var(--safe-t) + 58px);
     bottom: auto;
     right: calc(var(--safe-r) + 10px);
-    width: 92px;
-    height: 92px;
+    width: 104px;
+    height: 104px;
   }
   .hud-root.has-touch .phone {
-    top: calc(var(--safe-t) + 158px);
+    top: calc(var(--safe-t) + 170px);
     right: calc(var(--safe-r) + 10px);
     width: 230px;
   }

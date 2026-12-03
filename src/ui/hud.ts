@@ -545,8 +545,34 @@ export class Hud {
   addButton(label: string, onClick: () => void, place: MenuPlace = "mode"): HTMLButtonElement {
     const item = MENU_ITEMS[label];
     const b = this.mkTile(label, item ? this.menuGroups[item.group] : this.buttonBoxes[place]);
-    b.addEventListener("click", onClick);
+    b.addEventListener("click", () => {
+      // メニューから開いた画面には「メニューへ戻る」を出す（2026-12-03 のユーザーの指定）
+      if (this.menuOpen) this.openedFromMenu = performance.now();
+      onClick();
+    });
     return b;
+  }
+
+  /** メニューの項目を押した時刻（その画面を閉じるまで。null ならメニューから開いていない） */
+  openedFromMenu: number | null = null;
+  /** 「メニューへ戻る」を押した時（Game が開いている画面を閉じてメニューを開く） */
+  onMenuBack: (() => void) | null = null;
+  private backBtn: HTMLButtonElement | null = null;
+
+  /**
+   * メニューから開いた画面の上に「メニューへ戻る」を出す・消す。画面（経営・装備など）は body の上の層にあるので、
+   * ボタンも body に置いて、メニューの釦の所に重ねる
+   */
+  showMenuBack(on: boolean) {
+    if (on && !this.backBtn) {
+      const b = h("button", "btn menu-back", L("‹ メニュー", "‹ Menu"), document.body) as HTMLButtonElement;
+      b.type = "button";
+      b.addEventListener("click", () => this.onMenuBack?.());
+      this.backBtn = b;
+    }
+    this.backBtn?.classList.toggle("hidden", !on);
+    // 下のメニューの釦と字が重なって見えるので、出している間は隠す
+    this.menuBtn.style.visibility = on ? "hidden" : "";
   }
 
   toggleMenu(open = !this.menuOpen) {
@@ -671,9 +697,8 @@ export class Hud {
     const main = nm(st.address ?? st.roadName);
     if (this.whereMain.textContent !== main) this.whereMain.textContent = main;
     const hd = st.heading ?? 0;
-    const dir8 = COMPASS_8[((Math.round(hd / 45) % 8) + 8) % 8];
-    const dirText = L(`${dir8}へ`, `→ ${tr(dir8)}`);
-    if (this.whereDir.textContent !== dirText) this.whereDir.textContent = dirText;
+    // 「東へ」などの進む方角は出さない（方位磁針で分かる。2026-12-03 のユーザーの指定）
+    if (this.whereDir.textContent !== "") this.whereDir.textContent = "";
     // 上が進む向きなので、北は −heading の向き（1° 以上変わった時だけ動かす）
     // 角度は前の表示から近い方へ続けて足す（359° → 1° で CSS の transition が一周しないように）
     const first = Number.isNaN(this.headingShown);
@@ -686,7 +711,7 @@ export class Hud {
     // 2 行目は道の名前・持ち主の業者・行き先までと、知らせだけ（標高・時刻・天候は詳しい数字の方へ。配達の草案 27.6）
     const goal = st.goalDistance != null ? `${(st.goalDistance / 1000).toFixed(1)} km` : "";
     const goalTo = goal ? L(`  ${st.goalName ?? "行き先"}まで ${goal}`, `  ${tr(st.goalName ?? "行き先")} ${goal}`) : "";
-    const sub = `${st.address && st.roadName ? nm(st.roadName) : ""}${st.owner ? `  ${nm(st.owner)}` : ""}${goalTo}${st.watching ? `  ${tr("眺める")}` : ""}${st.autoBrake ? `  ${tr("自動減速")}` : ""}${st.trainerNote ? `  ${tr(st.trainerNote)}` : ""}${st.adventureNote ? `  ${tr(st.adventureNote)}` : ""}`;
+    const sub = `${st.address && st.roadName ? nm(st.roadName) : ""}${st.owner ? `  ${nm(st.owner)}` : ""}${goalTo}${st.watching ? `  ${tr("眺める")}` : ""}${st.trainerNote ? `  ${tr(st.trainerNote)}` : ""}${st.adventureNote ? `  ${tr(st.adventureNote)}` : ""}`;
     if (this.whereSub.textContent !== sub) this.whereSub.textContent = sub;
     this.pauseEl.classList.toggle("hidden", !st.paused);
     // ペースで漕ぐ間は「漕ぐ」を出さない（タッチの操作を減らす。配達の草案 27.6）
@@ -874,9 +899,6 @@ export class Hud {
   /** 候補を押した時の番号（Game が取り出す） */
   chosen: number | null = null;
 }
-
-/** 8 方位（北から時計回り） */
-const COMPASS_8 = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"] as const;
 
 function fmtHour(hh: number) {
   const total = Math.floor(hh * 60 + 1e-6) % (24 * 60);

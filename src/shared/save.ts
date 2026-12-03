@@ -109,7 +109,7 @@ export interface WorkSave {
   /** 実績の記録（島の草案 6 章）: 期限の半分で届けた件数、遅れ 0 の日の数と最後のその日、届けた丁目・番地、寄った名所 */
   record?: { fast: number; perfectDays: number; perfectDay: number; places: string[]; landmarks: string[] };
   /** 段で開く仕組み（開放の草案）: 届いた段と、所属の問いかけに答えたか。前の保存には無い（今の状態から決める。stageFromLegacy） */
-  unlock?: { stage: number; joinAnswered: boolean };
+  unlock?: { stage: number; joinAnswered: boolean; carGuide?: boolean };
 }
 
 /** 仕事を始めた時の所持金 (円)【初期値】（最初から喫茶店で食べられるように） */
@@ -149,7 +149,7 @@ export function sanitizeWork(value: unknown): WorkSave {
     bike: careFromJSON(w.bike),
     day: sanitizeDay(w.day),
     ownCar: w.ownCar && typeof w.ownCar === "object" ? { drive: rec(w.ownCar).drive === true } : undefined,
-    unlock: w.unlock && typeof w.unlock === "object" ? { stage: clampStage(Number(rec(w.unlock).stage)), joinAnswered: rec(w.unlock).joinAnswered === true } : undefined,
+    unlock: w.unlock && typeof w.unlock === "object" ? { stage: clampStage(Number(rec(w.unlock).stage)), joinAnswered: rec(w.unlock).joinAnswered === true, carGuide: rec(w.unlock).carGuide === true } : undefined,
     areas: Array.isArray(w.areas) ? w.areas.filter((x): x is string => typeof x === "string").slice(0, 16) : undefined,
     areaVisit: Array.isArray(w.areaVisit) ? w.areaVisit.filter((x): x is string => typeof x === "string").slice(0, 16) : undefined,
     days: Array.isArray(w.days)

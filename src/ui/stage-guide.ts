@@ -7,7 +7,7 @@ import { guideFaceImg, type GuideFace } from "./guide-mascot.ts";
 import { L, yen } from "../shared/i18n.ts";
 
 /** 印の見本（小地図・地図・町で描いている物と同じ形と色。src/ui/minimap.ts・world-map.ts・src/render/pedestrians.ts） */
-export type GuideMark = "errand" | "flag" | "vending" | "food" | "bike" | "car" | "locked" | "turf" | "courier" | "plant" | "news";
+export type GuideMark = "errand" | "flag" | "vending" | "food" | "bike" | "car" | "locked" | "turf" | "courier" | "plant" | "news" | "police";
 
 export interface GuidePage {
   face: GuideFace;
@@ -32,7 +32,12 @@ export interface GuideNumbers {
   carrierCost: number;
   openMoney: number;
   openDelivered: number;
+  /** パトカーの反則金 (円) */
+  policeFine: number;
 }
+
+/** 初めて車を運転した時の説明（段の番号の代わり。段の数より大きい番号。2026-12-03 のユーザーの指定） */
+export const CAR_GUIDE = 90;
 
 /** 画面の所を引く道具（game.ts から渡す） */
 export interface GuideTargets {
@@ -163,6 +168,25 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
         },
       ],
     },
+    {
+      stage: CAR_GUIDE,
+      title: L("車の運転", "Driving"),
+      pages: [
+        { face: "happy", text: L("車は速いし、注文も多く持てるよ。ただ、受け渡しは車を自分の車線に駐めて、歩いて行き来するよ。", "Cars are fast and carry more. But for each handoff you park in your lane and walk over.") },
+        {
+          face: "explain",
+          text: L(`パトカーの前後の区画で、赤信号の交差点に入ると、その場で反則金 ${yen(n.policeFine)}。`, `Run a red at a junction on a patrol car's block and you pay ${yen(n.policeFine)} on the spot.`),
+          marks: [{ mark: "police", label: L("パトカー", "Patrol car") }],
+        },
+        {
+          face: "point",
+          text: L("小地図の赤い☆がパトカー。自動で走る車は、ふだん信号で止まらないけど、パトカーが近い間は赤で止まるよ。", "Red stars on the minimap are patrol cars. Autopilot usually ignores lights, but stops at reds while one is near."),
+          marks: [{ mark: "police", label: L("パトカー", "Patrol car") }],
+          target: t.minimap,
+        },
+        { face: "explain", text: L("運転していても体力は少しずつ減るよ。「休む」で自販機や食事に寄れるよ。", "Driving still wears you out a little. Use Rest to stop for drinks or a meal.") },
+      ],
+    },
   ];
 }
 
@@ -190,6 +214,8 @@ function markSvg(m: GuideMark): string {
       return s(`<circle cx="9" cy="5" r="2.6" fill="#2b3442"/><path d="M6 9 H12 V16 H6 Z" fill="#2b3442"/><rect x="11" y="6.5" width="8" height="8" rx="1.2" fill="#3f7fd6" stroke="#18304f" stroke-width="1"/><circle cx="6" cy="18.5" r="2.6" fill="none" stroke="#2b3442" stroke-width="1.4"/><circle cx="16" cy="18.5" r="2.6" fill="none" stroke="#2b3442" stroke-width="1.4"/>`);
     case "plant":
       return s(`<rect x="2.5" y="4" width="17" height="14" rx="4" fill="#7b5bd6" stroke="#fff" stroke-width="1.4"/><path d="M6 14 V10 L9 8 V10 L12 8 V10 L15 8 V14 Z" fill="#fff"/>`);
+    case "police":
+      return s(`<path d="M11 1.5 L13.4 7.9 L20.2 8.2 L14.9 12.4 L16.7 19 L11 15.2 L5.3 19 L7.1 12.4 L1.8 8.2 L8.6 7.9 Z" fill="#ff2a2a" stroke="#fff" stroke-width="1.3"/>`);
     case "news":
       return s(`<rect x="1.5" y="5" width="19" height="12" rx="3" fill="#1f2a24"/><path d="M5 11 H17" stroke="#ffd84a" stroke-width="2.4" stroke-linecap="round"/>`);
   }

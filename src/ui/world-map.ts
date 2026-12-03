@@ -863,11 +863,8 @@ export class WorldMap {
         const reveal = game.reveal?.() ?? null;
         if (reveal === null) unridden(ctx);
         else this.drawRevealed(ctx, unridden, reveal, game.player());
-        ctx.strokeStyle = "rgba(30,14,0,0.8)";
-        // 走った道は道幅の半分ほどの筋（拡大しても道の白が両脇に見えるように）
-        const rw = Math.max(5.5 * zoomK * this.mpp, (this.clsWidth[2] ?? 0) * 0.45);
-        ctx.lineWidth = rw + 2 * this.mpp;
-        ctx.stroke(this.riddenPath!);
+        // 走った道は、地図の道（一般道の白い線）と同じ太さで塗る（縁取りなし。太くて地図が見づらかった。2026-12-03 のユーザーの指定）
+        const rw = lw(2, CLASS_PX[2] * zoomK * 0.55);
         ctx.strokeStyle = "#ff8a1f";
         ctx.lineWidth = rw;
         ctx.stroke(this.riddenPath!);

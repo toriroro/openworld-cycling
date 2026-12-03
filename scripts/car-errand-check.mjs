@@ -22,6 +22,7 @@ await p.waitForFunction(() => !window.__dev.game.shopOut, null, { timeout: 30000
 await g(() => {
   const gm = window.__dev.game;
   gm.coach?.setOff(true);
+  gm.carGuideSeen = true;
   gm.ownCar = true;
   gm.ownDrive = true;
   gm.deliveryGuide = "route";
@@ -55,9 +56,13 @@ for (let n = 0; n < 2; n++) {
     const gm = window.__dev.game;
     const r = gm.ride.road;
     const e = gm.carErrand;
-    return { offset: +gm.ride.offset.toFixed(2), width: r?.width, ms: Math.round(e.ms), out: e.out, speed: +gm.ride.speed.toFixed(2), phase: gm.deliveries.map((d) => d.phase).join(",") };
+    const d = gm.deliveries[0];
+    const z = d ? null : null;
+    const pillars = gm.view.handoff ? null : null;
+    void z; void pillars;
+    return { offset: +gm.ride.offset.toFixed(2), width: r?.width, ms: Math.round(e.ms), out: e.out, speed: +gm.ride.speed.toFixed(2), walk: +Math.hypot(e.door.x - e.from.x, e.door.z - e.from.z).toFixed(1), phase: gm.deliveries.map((d) => d.phase).join(",") };
   });
-  await p.waitForTimeout(1800);
+  await p.waitForTimeout(Number(process.env.SHOT_MS ?? 2500));
   await p.screenshot({ path: `${out}/${n + 1}-walk.png` });
   const held = await g(() => window.__dev.game.ride.speed);
   shots.push({ ...info, heldSpeed: +held.toFixed(2) });
@@ -91,19 +96,20 @@ const fine = await g(() => {
       if (now === 2 && before === 2) {
         const pc = gm.traffic.vehicles.find((v) => v.type === "police");
         if (!pc) return { junction: j.id, light: now, police: false };
-        const keep = { x: pc.x, z: pc.z };
-        pc.x = j.x + 20;
-        pc.z = j.z;
+        // パトカーをその接続点に接する区画へ置く（区画の端の接続点で見られる）
+        const arm = j.arms.find((x) => gm.roads.net.roads.has(x.road));
+        const keep = { ...pc.pos };
+        pc.pos = { road: arm.road, s: arm.s + arm.dir * 8, dir: arm.dir };
         gm.finedAt = -1e9;
         const m0 = gm.money;
         gm.passedJunction(j, dx, dz);
         const m1 = gm.money;
-        pc.x = keep.x;
-        pc.z = keep.z;
-        // パトカーが遠ければ取られない
+        pc.pos = keep;
+        gm.money = m0;
+        // パトカーが別の区画なら取られない
         gm.finedAt = -1e9;
         gm.passedJunction(j, dx, dz);
-        return { junction: j.id, before: m0, after: m1, farAfter: gm.money, flash: document.querySelector(".hud-flash, .flash")?.textContent ?? null };
+        return { junction: j.id, before: m0, after: m1, otherBlock: gm.money, flash: document.querySelector(".hud-flash, .flash")?.textContent ?? null };
       }
     }
   }
@@ -112,5 +118,25 @@ const fine = await g(() => {
 console.log("fine", JSON.stringify(fine));
 await p.waitForTimeout(400);
 await p.screenshot({ path: `${out}/3-fine.png` });
+// パトカーが近い間は、自動運転が赤で止まる: パトカーを自分の 30m 後ろに置き続けて 90 秒走り、赤の口の手前で止まった回数と反則金を数える
+await g(() => { const gm = window.__dev.game; gm.timeScale = 1; gm.setPace(3); gm.money = 50_000; gm.finedAt = -1e9; });
+let stops = 0, wasStopped = false, redRun = 0;
+for (let i = 0; i < 180; i++) {
+  const r = await g(() => {
+    const gm = window.__dev.game;
+    const ride = gm.ride;
+    const pc = gm.traffic.vehicles.find((v) => v.type === "police");
+    if (pc && ride.road && !ride.turn) { pc.pos = { road: ride.pos.road, s: Math.max(1, Math.min(ride.road.length - 1, ride.pos.s - ride.pos.dir * 30)), dir: ride.pos.dir }; pc.turn = null; pc.speed = ride.speed; }
+    if (gm.manual.pace === 0) gm.setPace(3);
+    return { speed: ride.speed, sig: gm.signalBrake(), money: gm.money, watch: gm.policeWatch };
+  });
+  const stopped = r.speed < 0.3 && r.sig;
+  if (stopped && !wasStopped) stops++;
+  wasStopped = stopped;
+  if (r.money < 50_000) redRun++;
+  if (i === 60) await p.screenshot({ path: `${out}/4-police-near.png` });
+  await p.waitForTimeout(500);
+}
+console.log("signal brake", JSON.stringify({ stopsAtRed: stops, fined: redRun > 0 }));
 console.log(JSON.stringify({ errors }));
 await b.close();
