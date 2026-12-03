@@ -5,8 +5,6 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 
 const path = new URL("../.dev.vars", import.meta.url);
 const values = {
-  SITE_PASSWORD: () => randomBytes(18).toString("base64url"),
-  SESSION_SECRET: () => randomBytes(32).toString("hex"),
   PASSWORD_PEPPER: () => randomBytes(32).toString("hex"),
 };
 const have = existsSync(path) ? readFileSync(path, "utf8") : "";

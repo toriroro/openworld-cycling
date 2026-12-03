@@ -1,5 +1,5 @@
-// Worker の入口。中身は auth.ts（このモジュールはハンドラ以外を export できない）。
-import { handle, type Env } from "./auth.ts";
+// Worker の入口。中身は site.ts（このモジュールはハンドラ以外を export できない）。
+import { handle, type Env } from "./site.ts";
 
 export default {
   fetch(request: Request, env: Env): Promise<Response> {

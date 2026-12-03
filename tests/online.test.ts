@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { cleanCloudDoc, deriveLoginKey, loginIdProblem, MAX_DOC_CHARS, passwordProblem } from "../src/shared/online.ts";
 import { LIMITS, MAX_SESSIONS } from "../worker/account.ts";
 import { handleApi, serveApi } from "../worker/api.ts";
-import { handle, type Env } from "../worker/auth.ts";
+import { handle, type Env } from "../worker/site.ts";
 import { memoryD1 } from "./d1-shim.ts";
 
 const ORIGIN = "https://example.test";
@@ -159,25 +159,24 @@ describe("/api", () => {
     expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first()).toEqual({ n: 0 });
   });
 
-  it("/api はサイトのパスワードの門の外（島でほかの人と走る草案 R5）。静的ファイルは門の内側のまま", async () => {
+  it("/api は API が答え、ほかは静的ファイルをそのまま渡す（サイトのパスワードの門は 2026-12-03 に撤廃）", async () => {
     const served: string[] = [];
     const env: Env = {
       ASSETS: { fetch: async (r: Request) => (served.push(new URL(r.url).pathname), new Response("asset")) },
-      SITE_PASSWORD: "test-password-for-unit-tests",
-      SESSION_SECRET: "0123456789abcdef0123456789abcdef0123456789abcdef",
       ...makeEnv(),
     };
-    // Cookie なしで API に届く（トークンが無いので 401 だが、中身は API の応答）
+    // トークンが無いので 401 だが、中身は API の応答
     const me = await handle(new Request(ORIGIN + "/api/me"), env, NOW);
     expect(me.status).toBe(401);
     expect(((await me.json()) as { error: string }).error).toBe("unauthorized");
     expect((await handle(new Request(ORIGIN + "/api/island/riders?gen=3"), env, NOW)).status).toBe(200);
-    // サイトの秘密が無くても API は動く
-    expect((await handle(new Request(ORIGIN + "/api/island/riders?gen=3"), { ...env, SITE_PASSWORD: undefined }, NOW)).status).toBe(200);
-    // 静的ファイルは Cookie が無ければ渡さない
-    expect((await handle(new Request(ORIGIN + "/index.html"), env, NOW)).status).toBe(401);
-    expect((await handle(new Request(ORIGIN + "/apifoo.js"), env, NOW)).status).toBe(401);
-    expect(served).toEqual([]);
+    expect((await handle(new Request(ORIGIN + "/index.html"), env, NOW)).status).toBe(200);
+    expect((await handle(new Request(ORIGIN + "/apifoo.js"), env, NOW)).status).toBe(200);
+    expect(served).toEqual(["/index.html", "/apifoo.js"]);
+    // 前の門のログインの道はトップへ送る
+    const old = await handle(new Request(ORIGIN + "/__auth/login"), env, NOW);
+    expect(old.status).toBe(303);
+    expect(old.headers.get("Location")).toBe("/");
   });
 
   it("CORS はアプリのオリジンにだけ付ける", async () => {

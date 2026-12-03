@@ -4,17 +4,11 @@
 // 先に: npm run build、npm run db:migrate:local、wrangler dev（.claude/launch.json の worker、8791）。node scripts/riders-check.mjs。結果は artifacts/online/riders。
 
 import { chromium } from "@playwright/test";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const base = process.env.API_BASE || "http://localhost:8791";
 const out = process.env.OUT || "artifacts/online/riders";
 mkdirSync(out, { recursive: true });
-const vars = Object.fromEntries(
-  readFileSync(new URL("../.dev.vars", import.meta.url), "utf8")
-    .split(/\r?\n/)
-    .filter((l) => l.includes("="))
-    .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]),
-);
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const errors = [];
 const result = { errors };
@@ -27,9 +21,6 @@ async function device(name, vp = { width: 1280, height: 720 }) {
   const page = await context.newPage();
   page.on("pageerror", (e) => errors.push(`${name}: ${e}`));
   page.on("console", (m) => m.type() === "error" && !/status of 40[19]|Failed to load resource/.test(m.text()) && errors.push(`${name}: ${m.text()}`));
-  await page.goto(`${base}/`);
-  await page.fill("input[name=password]", vars.SITE_PASSWORD);
-  await Promise.all([page.waitForNavigation(), page.press("input[name=password]", "Enter")]);
   return page;
 }
 const ready = (page) => page.waitForFunction(() => window.__dev?.game?.loaded && window.__dev.game.ride?.road && window.__dev.state().settled, null, { timeout: 240000, polling: 250 });

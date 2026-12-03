@@ -40,20 +40,11 @@ npm run deploy
 
 本番ビルドをしてから `wrangler deploy` を実行する。公開先は 1 ファイル 25MiB までなので、ビルドの最後（`scripts/split-large-assets.mjs`）で大きいファイル（北海道の `roads.bin`）を分け、今は読まない北海道の H0 のデータを除く。先に `npx wrangler login` で Cloudflare にログインしておく。試作の間は `public/_headers` で検索エンジンに載せない指定を付けている。
 
-### パスワード
+### 入口
 
-公開先はパスワードを知っている人だけが開ける。照合は Worker（`worker/auth.ts`）の中で行い、通るまではゲームの HTML・スクリプト・素材を返さない。ブラウザへ送るコードにパスワードは入らない。
+サイトのパスワードの門は 2026-12-03 に撤廃した（札幌の地図を配信しなくなったため）。Worker（`worker/site.ts`）は `/api/*` を振り分け、ほかは静的ファイルをそのまま渡す。
 
-- パスワードを決める・変える（12 文字以上。入力は画面に出ない）:
-
-  ```bash
-  npx wrangler secret put SITE_PASSWORD
-  ```
-
-  変えると、それまでにログインした人は全員入れ直しになる。12 文字未満や未登録の時は誰も開けない。
-- `SESSION_SECRET` は Cookie の署名に使う乱数（32 文字以上）。人に伝える物ではない。登録し直すと全員が入れ直しになる。
-- ログインは 30 日間有効。試行は同じ接続元から 1 分に 5 回、全体で 1 分に 30 回まで（Cloudflare の拠点ごとの概数）。
-- 版ごとの URL（`preview_urls`）は切ってある。入れると認証の無い古い版が開ける。
+- 版ごとの URL（`preview_urls`）は切ったまま。
 - ローカルで Worker ごと動かす時は `node scripts/make-dev-vars.mjs` で確認用の秘密（`.dev.vars`）を作り、`npm run build` の後に `npx wrangler dev` を実行する。
 
 ## 遊び方

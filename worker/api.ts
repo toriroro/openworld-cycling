@@ -1,5 +1,5 @@
 // /api/* の振り分け（配達の草案 23.3・23.11、D6a）。
-// サイトのパスワードの門（worker/auth.ts）の外に置く（島でほかの人と走る草案 R5。アプリから使うため）。
+// アプリからも使う（島でほかの人と走る草案 R5）。サイトのパスワードの門は 2026-12-03 に撤廃した。
 // 守りはアカウント（Bearer のトークン）・試行の回数（account.ts）・接続元ごとの回数の上限（ここ）。
 // Durable Object は使わない（Worker と D1 だけ。23 章、2026-11-25 のユーザーの考え）。
 
@@ -11,7 +11,7 @@ import { getRiders, putTrack } from "./riders.ts";
 import { getSave, putSave } from "./save.ts";
 import { postSupport } from "./support.ts";
 
-import type { RateLimiter } from "./auth.ts";
+import type { RateLimiter } from "./site.ts";
 
 export interface ApiEnv {
   DB: D1Like;
@@ -62,7 +62,7 @@ function corsHeaders(origin: string): Record<string, string> {
   return { "Access-Control-Allow-Origin": origin, "Access-Control-Expose-Headers": "Retry-After", Vary: "Origin" };
 }
 
-/** 門の外の入口（worker/auth.ts から、サイトのパスワードより先に呼ぶ） */
+/** API の入口（worker/site.ts から呼ぶ） */
 export async function serveApi(req: Request, env: ApiGateEnv, now: number): Promise<Response> {
   const origin = req.headers.get("Origin");
   const cors = origin !== null && APP_ORIGINS.includes(origin) ? corsHeaders(origin) : null;

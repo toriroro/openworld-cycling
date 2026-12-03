@@ -2443,15 +2443,15 @@ export class Game {
     return [...sw.errands.map((e) => ({ x: e.roadX, z: e.roadZ, name: labels ? "頼み事" : "" })), ...sw.flags.map((f) => ({ x: f.spot.x, z: f.spot.z, name: labels ? "家からの発送" : "" }))];
   }
 
-  /** 近くを歩く人の多さ 0〜1（雑踏の音。drawPeople で求める） */
+  /** 近くを歩く人の多さ 0〜1（人の多い所で小鳥を控える。drawPeople で求める） */
   private crowdNear = 0;
 
   /**
-   * 足した環境音の材料（2026-12-02 ユーザーの指定）: 雑踏、歩行者信号の誘導音（6〜21 時。向きの組 0 はカッコー、1 はピヨ）、
-   * 小鳥（5〜17 時、降っていない、車・人の少ない所）。車に乗っている間は雑踏と誘導音を小さく・鳴らさない
+   * 足した環境音の材料（2026-12-02 ユーザーの指定）: 歩行者信号の誘導音（6〜21 時。向きの組 0 はカッコー、1 はピヨ）、
+   * 小鳥（5〜17 時、降っていない、車・人の少ない所）。車に乗っている間は誘導音を鳴らさない。雑踏の音は 2026-12-03 に無くした（ユーザーの指定）
    */
-  private ambience(quiet: boolean): { crowd: number; pedSignal: { kind: "piyo" | "kakko"; dist: number } | null; birds: number } {
-    if (quiet) return { crowd: 0, pedSignal: null, birds: 0 };
+  private ambience(quiet: boolean): { pedSignal: { kind: "piyo" | "kakko"; dist: number } | null; birds: number } {
+    if (quiet) return { pedSignal: null, birds: 0 };
     const hour = this.view.env.hour;
     const p = this.anchor;
     const car = !!this.driving;
@@ -2459,7 +2459,7 @@ export class Game {
     const wet = Math.max(this.view.env.rain, this.view.env.snow);
     const day = hour >= 5 && hour < 17 ? 1 : 0;
     const birds = car ? 0 : day * Math.max(0, 1 - wet * 3) * Math.max(0, 1 - this.trafficLoudness() * 2) * Math.max(0, 1 - this.crowdNear * 1.5);
-    return { crowd: this.crowdNear * (car ? 0.3 : 1), pedSignal: sig && { kind: sig.axis === 0 ? "kakko" : "piyo", dist: sig.dist }, birds };
+    return { pedSignal: sig && { kind: sig.axis === 0 ? "kakko" : "piyo", dist: sig.dist }, birds };
   }
 
   /** 歩く人・頼み事の人・旗を描く（配達の範囲の中だけ） */
@@ -2500,7 +2500,7 @@ export class Game {
       lane: (k, x, z, nx, nz, half) => view.walkLane(k, x, z, nx, nz, half),
     });
     for (const w of walkers) people.push(w);
-    // 雑踏の大きさ（近くを歩く人。15m で 1 人分の半分）
+    // 近くを歩く人の多さ（15m で 1 人分の半分）
     let crowd = 0;
     for (const w of people) crowd += 1 / (1 + (Math.hypot(w.x - pose.x, w.z - pose.z) / 15) ** 2);
     this.crowdNear = Math.min(1, crowd / 6);

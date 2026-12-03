@@ -175,7 +175,7 @@ if (q.get("mode") === "m2" && devTools) {
     showLive();
   };
   void live.start();
-  // ライセンス・サポート・プライバシー（App Store の草案 4.3・5 章）。頁はサイトのパスワードの門の外（worker/auth.ts）
+  // ライセンス・サポート・プライバシー（App Store の草案 4.3・5 章）。頁は worker/site.ts がそのまま渡す
   const licenses = new LicensePanel();
   game.settingsPanel.addButton("ライセンス", () => licenses.open());
   const site = platform.apiBase || location.origin;

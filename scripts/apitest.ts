@@ -1,17 +1,10 @@
 // /api（アカウントとセーブ。配達の草案 23.3、D6a）を、wrangler dev の本物に近い D1 に流して確かめる。
-// 先に: npm run db:migrate:local と、wrangler dev（.claude/launch.json の worker、ポート 8791）。.dev.vars の値を使う（画面に出さない）。
+// 先に: npm run db:migrate:local と、wrangler dev（.claude/launch.json の worker、ポート 8791）。
 // npx tsx scripts/apitest.ts。毎回ちがうユーザー ID で登録し、最後に消す。
 
-import { readFileSync } from "node:fs";
 import { deriveLoginKey } from "../src/shared/online.ts";
 
 const base = process.env.API_BASE || "http://127.0.0.1:8791";
-const vars = Object.fromEntries(
-  readFileSync(new URL("../.dev.vars", import.meta.url), "utf8")
-    .split(/\r?\n/)
-    .filter((l) => l.includes("="))
-    .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]),
-);
 
 let failed = 0;
 const check = (name: string, ok: boolean, detail: unknown = "") => {
@@ -19,21 +12,11 @@ const check = (name: string, ok: boolean, detail: unknown = "") => {
   console.log(`${ok ? "ok  " : "NG  "} ${name}${ok ? "" : ` ${JSON.stringify(detail)}`}`);
 };
 
-// サイトのパスワードの門を通る
-const gate = await fetch(`${base}/__auth/login`, {
-  method: "POST",
-  redirect: "manual",
-  headers: { "Content-Type": "application/x-www-form-urlencoded", "Sec-Fetch-Site": "same-origin" },
-  body: new URLSearchParams({ password: vars.SITE_PASSWORD, next: "/" }).toString(),
-});
-const cookie = (gate.headers.get("set-cookie") ?? "").split(";")[0];
-check("門を通る", gate.status === 303 && cookie.startsWith("__Host-owc="), gate.status);
-
-const noGate = await fetch(`${base}/api/me`);
-check("門の Cookie が無い /api は 401", noGate.status === 401, noGate.status);
+const noToken = await fetch(`${base}/api/me`);
+check("トークンが無い /api/me は 401", noToken.status === 401, noToken.status);
 
 async function call(method: string, path: string, opts: { token?: string; body?: unknown } = {}) {
-  const headers: Record<string, string> = { Cookie: cookie };
+  const headers: Record<string, string> = {};
   if (opts.token) headers.Authorization = `Bearer ${opts.token}`;
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   const res = await fetch(base + path, { method, headers, body: opts.body === undefined ? undefined : JSON.stringify(opts.body) });

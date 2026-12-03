@@ -1,20 +1,14 @@
 // アカウントとセーブの同期の画面の確認（配達の草案 23.3、D6a）。
-// 2 つの端末（ブラウザの文脈 A・B）で: 門を通る → A でゲストの保存を作る → 登録してゲストの保存を移す → B でログインすると同じ保存 →
+// 2 つの端末（ブラウザの文脈 A・B）で: A でゲストの保存を作る → 登録してゲストの保存を移す → B でログインすると同じ保存 →
 // B で進めて送る → A で進めると食い違い → サーバーの保存で読み込み直す → ログアウトでゲストに戻る → B でアカウントを消す。縦画面。
 // 先に: npm run build、npm run db:migrate:local、wrangler dev（.claude/launch.json の worker、8791）。node scripts/account-check.mjs。結果は artifacts/online/d6a。
 
 import { chromium } from "@playwright/test";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const base = process.env.API_BASE || "http://localhost:8791";
 const out = process.env.OUT || "artifacts/online/d6a";
 mkdirSync(out, { recursive: true });
-const vars = Object.fromEntries(
-  readFileSync(new URL("../.dev.vars", import.meta.url), "utf8")
-    .split(/\r?\n/)
-    .filter((l) => l.includes("="))
-    .map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]),
-);
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const errors = [];
 const result = { errors };
@@ -28,10 +22,6 @@ async function device(name) {
   page.on("pageerror", (e) => errors.push(`${name}: ${e}`));
   if (process.env.TRACE) page.on("response", (r) => r.url().includes("/api/") && console.log(name, r.request().method(), new URL(r.url()).pathname, r.status()));
   page.on("console", (m) => m.type() === "error" && !/status of 40[19]/.test(m.text()) && errors.push(`${name}: ${m.text()}`));
-  // サイトのパスワードの門
-  await page.goto(`${base}/`);
-  await page.fill("input[name=password]", vars.SITE_PASSWORD);
-  await Promise.all([page.waitForNavigation(), page.press("input[name=password]", "Enter")]);
   return page;
 }
 const ready = (page) => page.waitForFunction(() => window.__dev?.game?.loaded && window.__dev.state().ready, null, { timeout: 180000, polling: 250 });

@@ -14,6 +14,7 @@
 // - 2026-12-02（ユーザーの指定）: ラジオを切っている時の BGM をやめ、環境音だけにする（music.ts は鳴らさない）。環境音を足す:
 //   雑踏（近くを歩く人の多さで大きさを変える、ざわめき）、歩行者信号の誘導音（近くの信号の歩行者の灯が青の間。向きの組でピヨ・カッコー）、
 //   小鳥のさえずり（昼の、雨でない静かな所でまばらに）
+// - 2026-12-03（ユーザーの指定）: 雑踏のざわめきを無くす（耳障りなため）。人の多さは小鳥を控えるのにだけ使う
 // - 2026-12-02（ユーザーの指定）: ホームの BGM（home-music.ts。外部の曲）。ホームにいる間だけ、ほかの系統とは別に主音量の出口へ流す
 
 import { HomeMusic } from "./home-music.ts";
@@ -50,56 +51,10 @@ export interface SoundState {
   traffic?: number;
   /** 雨の量 0〜1 */
   rain?: number;
-  /** 近くを歩く人の多さ 0〜1（雑踏） */
-  crowd?: number;
   /** 歩行者の灯が青の、いちばん近い信号（誘導音）。無ければ null */
   pedSignal?: { kind: "piyo" | "kakko"; dist: number } | null;
   /** 小鳥のさえずりの多さ 0〜1 */
   birds?: number;
-}
-
-/**
- * 雑踏の素材: 何人かの話し声らしいざわめき。人ごとに、音節（0.1〜0.25 秒）ごとに母音の響き（共振の高さ）と大きさを替えた雑音を重ね、
- * ときどき息つぎの間を入れる。言葉には聞こえないよう、共振は弱め。終わりの 0.2 秒を頭に重ねて、繰り返しの継ぎ目を消す
- */
-function crowdBuffer(ctx: AudioContext, seconds: number, voices: number): AudioBuffer {
-  const sr = ctx.sampleRate;
-  const fade = Math.floor(sr * 0.2);
-  const n = Math.floor(sr * seconds);
-  const d = new Float32Array(n + fade);
-  for (let v = 0; v < voices; v++) {
-    // 声の高さの違い（共振の高さに掛ける）
-    const pitch = 0.8 + Math.random() * 0.5;
-    let i = 0;
-    // 2 次の共振（帯域通過）の状態
-    let y1 = 0;
-    let y2 = 0;
-    while (i < d.length) {
-      const len = Math.floor(sr * (0.1 + Math.random() * 0.15));
-      const pause = Math.random() < 0.18;
-      const f = (350 + Math.random() * 650) * pitch;
-      const r = 0.985;
-      const c1 = 2 * r * Math.cos((2 * Math.PI * f) / sr);
-      const c2 = -r * r;
-      const amp = pause ? 0 : 0.3 + Math.random() * 0.7;
-      for (let k = 0; k < len && i < d.length; k++, i++) {
-        // 音節の頭と終わりをなだらかに
-        const env = Math.min(1, k / (sr * 0.03), (len - k) / (sr * 0.04));
-        const y = (Math.random() * 2 - 1) * 0.06 + c1 * y1 + c2 * y2;
-        y2 = y1;
-        y1 = y;
-        d[i] += y * amp * env * 0.5;
-      }
-    }
-  }
-  const buf = ctx.createBuffer(1, n, sr);
-  const out = buf.getChannelData(0);
-  out.set(d.subarray(0, n));
-  for (let k = 0; k < fade; k++) {
-    const a = k / fade;
-    out[k] = d[k] * a + d[n + k] * (1 - a);
-  }
-  return buf;
 }
 
 /** 雑音の素材（ブラウン雑音に近い、ゆっくり変わる雑音） */
@@ -140,7 +95,6 @@ export class SoundSystem {
   private paved: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private gravel: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private cars: { gain: GainNode; filter: BiquadFilterNode } | null = null;
-  private crowd: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   /** 誘導音・さえずりを次に鳴らす時刻（AudioContext の秒） */
   private pedNext = 0;
   private pedKind: "piyo" | "kakko" | null = null;
@@ -289,8 +243,6 @@ export class SoundSystem {
     // 雨: さあっという音（中高域の雑音）と、粒の当たる音（まばらなはじける音の高域）
     this.rainHiss = loop(noiseBuffer(ctx, 3, 0.35, 1.2), "bandpass", 1800, 0.4);
     this.rainPatter = loop(gravelBuffer(ctx, 3), "highpass", 2500, 0.5);
-    // 雑踏: ざわめき（中域だけ残す）
-    this.crowd = loop(crowdBuffer(ctx, 6, 7), "bandpass", 900, 0.5);
   }
 
   setVolume(volume: number, muted: boolean) {
@@ -526,7 +478,6 @@ export class SoundSystem {
       this.rainHiss.gain.gain.setTargetAtTime(0.045 * r, now, 0.5);
       this.rainPatter.gain.gain.setTargetAtTime(0.03 * r, now, 0.5);
     }
-    if (this.crowd) this.crowd.gain.gain.setTargetAtTime(0.055 * clamp01(s.crowd ?? 0), now, 0.8);
     this.pedTick(now, s.pedSignal ?? null);
     this.birdTick(now, clamp01(s.birds ?? 0));
   }
