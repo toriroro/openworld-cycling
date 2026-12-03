@@ -114,8 +114,8 @@ export const ALL_FEATURES: Features = featuresAt(STAGE_MAX);
 export const STAGE_NOTICE: Record<Exclude<Stage, 0 | 6>, { title: string; text: string; titleEn: string; textEn: string }> = {
   1: { title: "町の頼み事・店", text: "旗の家の頼み事を受けられる。自転車店で修理、食べる店で体力が戻る", titleEn: "Requests and shops", textEn: "Take requests at flagged houses. Repair at the bike shop, eat to restore energy" },
   2: { title: "配達圏を広げる", text: "届けた件数で地区が開く。開いた地区へ通れて、注文も来る", titleEn: "Wider delivery area", textEn: "Deliveries open new areas. You can ride there and get orders there" },
-  3: { title: "商圏", text: "島の業者が丁目を取り合っている。メニューの「順位」で見られる", titleEn: "Market areas", textEn: "Island carriers compete for blocks. See Rankings in the menu" },
-  4: { title: "所属", text: "業者に入るか、一人で続けるかを選べる", titleEn: "Affiliation", textEn: "Join a carrier or stay independent" },
+  3: { title: "商圏", text: "島の出前アプリが丁目を取り合っている。メニューの「順位」で見られる", titleEn: "Market areas", textEn: "Island delivery apps compete for blocks. See Rankings in the menu" },
+  4: { title: "所属", text: "配達する出前アプリを選べる", titleEn: "Affiliation", textEn: "Choose the delivery app you ride for" },
   5: { title: "運送業", text: "開業して業者を興せる。メニューの「経営」に条件がある", titleEn: "Carrier business", textEn: "Start your own carrier. Conditions are under Business in the menu" },
   7: { title: "業態", text: "島内の運輸・長距離の便を始められる", titleEn: "Business lines", textEn: "Island freight and long-haul runs are open" },
 };

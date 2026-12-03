@@ -59,8 +59,8 @@ export function careerSteps(i: CareerInput): CareerStep[] {
     {
       id: "car",
       title: tr("自分の車"),
-      // 開業の前は個人の中古の軽自動車（同時に 2 件）、開業の後は業者の軽自動車・軽バン（36.8 の 74）
-      unlocks: c ? tr("業者の軽自動車・軽バンに自分で乗る。同時に 3〜4 件。車の注文") : L(`中古の軽自動車（${USED_KEI.price / 10_000} 万円）。同時に ${USED_KEI.carry} 件。車の注文`, `Used kei car (${yen(USED_KEI.price)}). ${USED_KEI.carry} orders at once. Car orders`),
+      // 開業の前は個人の中古の軽自動車（同時に 3 件）、開業の後は業者の軽自動車・軽バン（36.8 の 74）
+      unlocks: c ? tr("業者の軽自動車・軽バンに自分で乗る。同時に 3〜5 件。車の注文") : L(`中古の軽自動車（${USED_KEI.price / 10_000} 万円）。同時に ${USED_KEI.carry} 件。車の注文`, `Used kei car (${yen(USED_KEI.price)}). ${USED_KEI.carry} orders at once. Car orders`),
       done: has("kei") || has("van") || !!i.ownCar,
       rows: [c ? { label: tr("業者の資金"), now: cash, goal: VEHICLES.kei.price, unit: "yen" } : { label: tr("所持金"), now: i.money, goal: USED_KEI.price, unit: "yen" }],
     },

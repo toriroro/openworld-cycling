@@ -4,8 +4,23 @@
 
 import type { SHOP_SIGNS } from "./work-places.ts";
 
-/** 業者の名前（src/shared/economy.ts の COMPANY_NAMES。後ろの語: 配送 Delivery・便 Courier・急便 Express・運輸 Transport・急送 Rush） */
+/**
+ * 業者の名前。出前アプリ（src/shared/economy.ts の COMPANY_NAMES。後ろの語: デリ Deli・出前 Delivery）と、
+ * 前の業者の名前（2026-12-03 まで。保存に残る。後ろの語: 配送 Delivery・便 Courier・急便 Express・運輸 Transport・急送 Rush）
+ */
 export const COMPANY_NAMES_EN: Readonly<Record<string, string>> = {
+  かもめデリ: "Gull Deli",
+  ラッコ出前: "Sea Otter Delivery",
+  しまごはん: "Island Meals",
+  こんぶデリ: "Kelp Deli",
+  ゆきうさぎ出前: "Snow Hare Delivery",
+  シマフクロウ出前: "Fish Owl Delivery",
+  ほたてデリ: "Scallop Deli",
+  あおぞらデリ: "Blue Sky Deli",
+  まりもデリ: "Marimo Deli",
+  ひぐま出前: "Brown Bear Delivery",
+  じゃがいもデリ: "Potato Deli",
+  ほしぞら出前: "Starry Sky Delivery",
   すずらん配送: "Lily Bell Delivery",
   はまなす便: "Beach Rose Courier",
   ななかまど急便: "Rowan Express",

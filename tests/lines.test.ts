@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advance, Arena, type Company, createEconomy, haulCtx, kindOf, LINE_HANDS, LINE_RULES, sanitizeEconomy, territory } from "../src/shared/economy.ts";
+import { advance, Arena, type Company, createEconomy, haulCtx, kindOf, LINE_HANDS, LINE_RULES, sanitizeEconomy, territory, OLD_LINEUP } from "../src/shared/economy.ts";
 import { HAUL, haulDay, idleTrucks } from "../src/shared/hauls.ts";
 import { bidRatioOf, bidResult, focusOf, lineCap, nextFocus, START_FOCUS } from "../src/shared/lines.ts";
 import { AddressBook, type AddressPoint } from "../src/shared/world/address.ts";
@@ -18,10 +18,10 @@ const npcs = (s: ReturnType<typeof createEconomy>) => s.companies.filter((c) => 
 
 describe("NPC の業態（業態の草案 B-3）", () => {
   it("始めの 8 社は、大手 2 社が総合、中堅が運輸 2・長距離 1、個人が町の配達。運輸は軽バン、長距離は 2 トンを持って始める", () => {
-    const s = createEconomy(arena, 7, TODAY - 200);
+    const s = createEconomy(arena, 7, TODAY - 200, OLD_LINEUP);
     // 作った時（進める前）の得意は START_FOCUS の順
     expect(s.companies.slice(0, 8).map((c) => c.focus)).toEqual(START_FOCUS.slice(0, s.companies.slice(0, 8).length));
-    const now = createEconomy(arena, 7, TODAY);
+    const now = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     for (const c of npcs(now)) {
       const f = focusOf(c);
       // 町の配達が得意の NPC は便も運輸の車も持たない
@@ -50,7 +50,7 @@ describe("NPC の業態（業態の草案 B-3）", () => {
   });
 
   it("新しく出る業者は足りない得意に寄せる。前の保存の業者は持っている物から得意を決める", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     for (const c of s.companies) c.focus = "town";
     expect(nextFocus(s)).toBe("island");
     s.companies[0].focus = "island";
@@ -76,7 +76,7 @@ describe("NPC の業態（業態の草案 B-3）", () => {
   });
 
   it("長距離: 空いた 2 トンを 1 台は売らずに持っておく", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const c = npcs(s).find((x) => focusOf(x) === "long") ?? npcs(s)[0];
     c.focus = "long";
     delete c.hauls;
@@ -89,7 +89,7 @@ describe("NPC の業態（業態の草案 B-3）", () => {
   it("運輸・長距離が得意の NPC は、町の配達の取り分が低くても廃業しない。運輸が得意の NPC は荷主の近くに営業所を出す", () => {
     const was = LINE_HANDS.reach;
     LINE_HANDS.reach = 1;
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     expect((s.news ?? []).some((n) => /の近くの.+に営業所（運輸）/.test(n.text))).toBe(true);
     advance(arena, s, TODAY + 40);
     LINE_HANDS.reach = was;
@@ -101,7 +101,7 @@ describe("NPC の業態（業態の草案 B-3）", () => {
   });
 
   it("得意と入札の割合・運べる数を超えた日は保存して読み直せる", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const c = npcs(s)[0];
     c.bidRatio = 0.9;
     c.isleFull = 2;

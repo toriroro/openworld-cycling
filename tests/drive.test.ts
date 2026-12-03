@@ -53,7 +53,8 @@ describe("業者の車を自分で乗る（D7a）", () => {
     setDrive(c, null);
     expect(sellVehicle(c, "kei")).toBe(true);
     expect(DRIVE_CARRY.kei).toBe(3);
-    expect(DRIVE_CARRY.van).toBe(4);
+    expect(DRIVE_CARRY.van).toBe(5);
+    expect(DRIVE_CARRY.truck).toBe(10);
   });
 });
 

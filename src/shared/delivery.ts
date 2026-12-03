@@ -243,7 +243,7 @@ function finish(no: number, source: OrderSource, kind: OrderKind, pickup: Place,
  * 配達アプリ・常連の店の注文（出前）を作る。candidates は届け先にしてよい丁目。
  * pickups を渡せば受け取りはその中（店の前）から、無ければ丁目から選ぶ。条件に合う場所が無ければ null
  */
-export function makeOrder(candidates: Place[], x: number, z: number, no: number, seed: number, opts: { pickups?: Place[]; source?: "app" | "regular"; pickupRange?: [number, number]; dropRange?: [number, number]; kind?: "meal" | "cargo" | "moving" } = {}): DeliveryOrder | null {
+export function makeOrder(candidates: Place[], x: number, z: number, no: number, seed: number, opts: { pickups?: Place[]; source?: "app" | "regular"; pickupRange?: [number, number]; dropRange?: [number, number]; kind?: Exclude<OrderKind, "supply"> } = {}): DeliveryOrder | null {
   const here = { x, z };
   const pick = <T>(list: T[], k: number) => (list.length ? list[hash(seed, no, k) % list.length] : null);
   const pickups = (opts.pickups ?? candidates).filter((p) => within(p, here, opts.pickupRange ?? PICKUP_RANGE));

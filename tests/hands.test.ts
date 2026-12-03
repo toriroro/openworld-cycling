@@ -28,6 +28,7 @@ import {
   type Snap,
   stepDay,
   vacantList,
+  OLD_LINEUP,
 } from "../src/shared/economy.ts";
 import { closeMask } from "../src/shared/news.ts";
 import { RIVAL, TEMPER_RULES } from "../src/shared/rivals.ts";
@@ -52,7 +53,7 @@ function freeChome(s: EconomyState, list = ["c15_15", "c14_15", "c15_14", "c16_1
 
 /** 開業して、応募から n 人雇う（7 人で中堅） */
 function opened(n = 0) {
-  const s = createEconomy(arena, 7, TODAY);
+  const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
   const c = openCompany(arena, s, TODAY, freeChome(s), nameChoices(s, TODAY)[0], 2_000_000)!;
   for (let d = 0; d < 4 && (c.crew?.length ?? 0) < n; d++) for (const a of applicants(s, c, TODAY - d)) if ((c.crew?.length ?? 0) < n) hire(s, c, TODAY - d, a.id) || c.crew?.push({ ...a, no: 99 });
   c.staff = c.crew?.length ?? 0;
@@ -173,7 +174,7 @@ describe("プレイヤーの手（経営と縄張り争いの草案 5 章、R-3�
   });
 
   it("NPC の値下げは押されている営業所だけ。業者の値段は動かさず、下限より下げない", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const base = new Map(s.companies.map((c) => [c.id, c.price]));
     let cuts = 0;
     for (let d = TODAY; d <= TODAY + 120; d++) {
@@ -189,7 +190,7 @@ describe("プレイヤーの手（経営と縄張り争いの草案 5 章、R-3�
   });
 
   it("配達アプリの接戦の印: 接戦の丁目で、自分の業者が持ち主か 2 番手の時だけ", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     advance(arena, s, TODAY + 20);
     const m = new Market(arena, 7, TODAY + 21, s);
     const close = closeMask(m.now);
@@ -214,7 +215,7 @@ describe("プレイヤーの手（経営と縄張り争いの草案 5 章、R-3�
       // NPC の配達員の上限（B-4 で 30 人）は外して見る
       const staff0 = BALANCE.npcStaffMax;
       BALANCE.npcStaffMax = Infinity;
-      const s = createEconomy(arena, 7, TODAY);
+      const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
       // 町の配達の争いだけを見る（NPC はみな町の配達が得意にし、便・運輸の車を外す。業態の草案 B-1〜B-3）
       for (const x of s.companies) {
         x.focus = "town";

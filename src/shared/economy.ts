@@ -15,6 +15,7 @@ import { type Award, awardOf, HAUL, HAUL_TEMPER, type Haul, type HaulCtx, haulDa
 import { DAY_MS } from "./world/weather.ts";
 import { AREAS, ISLAND_AREAS } from "./areas.ts";
 import { ISLE, type IsleCar, isleCarsOf, type IsleCtx, isleDay, type IsleDay, shipperNear } from "./isle.ts";
+import { type AppStyle, isAppStyle, LINEUP_STYLES, nextStyle } from "./app-style.ts";
 import { bidRatioOf, bidResult, type Focus, focusOf, LINE_RULES, lineCap, lineStep, nextFocus, npcSize, START_FOCUS } from "./lines.ts";
 
 export { HANDS, priceOf };
@@ -38,7 +39,7 @@ const WAGE = 7000;
 const DEPOT_COST = 4000;
 const DIST_COST = 30;
 export const BASE_PRICE = 520;
-/** 業者の数の目安と上限（6.7）、廃業の基準（17.1）【初期値】 */
+/** 業者の数の目安と上限（6.7）、廃業の基準（17.1）【初期値】。目安は始めの並び（EconomyState.target）があればその数（出前アプリは 4） */
 const TARGET_COMPANIES = 8;
 const MAX_COMPANIES = 12;
 const LOW_SHARE = 0.005;
@@ -57,11 +58,12 @@ export type Policy = "cheap" | "fast" | "wide";
 export const KIND_LABELS: Record<CompanyKind, string> = { large: "大手", mid: "中堅", solo: "個人" };
 export const POLICY_LABELS: Record<Policy, string> = { cheap: "安さ", fast: "速さ", wide: "広さ" };
 
-/** 業者の名前（架空。北海道の草花・生き物の名前と「便」「配送」などを組み合わせた造語）と色 */
-export const COMPANY_NAMES: readonly string[] = [
-  "すずらん配送", "はまなす便", "ななかまど急便", "えぞりす運輸", "しらかば便", "こぶし配送", "ハスカップ便", "雪あかり便",
-  "ルピナス配送", "きたきつね急送", "オオワシ便", "ふきのとう配送", "ライラック便", "えぞまつ運輸", "シマエナガ便", "流氷急便",
-];
+/**
+ * 業者の名前と色。2026-12-03 から業者を島の出前アプリとして見せる（アプリの奪い合いの草案 A-0）ので、新しく作る経済はアプリの名前にする
+ * （架空。島の生き物・食べ物と「デリ」「出前」などを組み合わせた造語。実在のアプリの名前は使わない）。
+ * 前の業者の名前（すずらん配送など）は保存に残っていることがあるので、英語の表（names-en.ts）には残す
+ */
+export const COMPANY_NAMES: readonly string[] = ["かもめデリ", "ラッコ出前", "しまごはん", "こんぶデリ", "ゆきうさぎ出前", "シマフクロウ出前", "ほたてデリ", "あおぞらデリ", "まりもデリ", "ひぐま出前", "じゃがいもデリ", "ほしぞら出前"];
 /** 地図で見分けやすい 12 色（開いている業者どうしで重ならないように選ぶ） */
 export const COMPANY_COLORS: readonly string[] = ["#e6194b", "#3c78d8", "#f2c200", "#3cb44b", "#911eb4", "#f58231", "#42d4f4", "#f032e6", "#8b5a2b", "#bfef45", "#000075", "#469990"];
 
@@ -109,6 +111,8 @@ export interface Company {
   freightAt?: number;
   /** NPC の気質・値下げの前の値段・押されなかった日数・営業所ごとの取り分の低い日数（経営と縄張り争いの草案 3 章。rivals.ts） */
   temper?: Temper;
+  /** 出前アプリの得意（アプリの奪い合いの草案 13 章。app-style.ts）。前の保存の業者には無い（注文は今までどおり） */
+  style?: AppStyle;
   basePrice?: number;
   /** 最後に値段を動かした日 */
   priced?: number;
@@ -223,8 +227,11 @@ export type Fleet = Partial<Record<Vehicle, number>>;
 /** 経営者が自分で乗れる車（D7a。配達の草案 29.5 の 68・33 章）。truck は 2 トン（便に付けていない物。36.8 の 75） */
 export type DriveKind = "kei" | "van" | "truck";
 export const DRIVE_KINDS: DriveKind[] = ["kei", "van", "truck"];
-/** 自分で乗る時に同時に持てる注文の数【初期値】。2 トンは大きい荷だけを運ぶ */
-export const DRIVE_CARRY: Record<DriveKind, number> = { kei: 3, van: 4, truck: 2 };
+/**
+ * 自分で乗る時に同時に持てる注文の数【初期値】。2 トンは大きい荷だけを運ぶ。
+ * 2026-12-03（ユーザーの指定）: 大きい車ほど多く、軽 3・軽バン 5・2 トン 10（前は軽 3・軽バン 4・2 トン 2）
+ */
+export const DRIVE_CARRY: Record<DriveKind, number> = { kei: 3, van: 5, truck: 10 };
 
 /** 自分で乗れるか。乗れなければ理由 */
 export function driveCheck(c: Company, v: DriveKind): string | null {
@@ -307,6 +314,8 @@ export interface PlayerDay {
   ontime?: Record<string, number>;
   /** 自分で運んだ運輸の荷（配達アプリの大きい荷・家具・家電）の売上（業者の id → 円。業態の草案 B-2）。丁目の件数には入れない */
   isle?: Record<string, number>;
+  /** 届けた注文の種類ごとの件数（得意 → 件数。独立した自分のアプリの得意を決める。アプリの奪い合いの草案 13 章。app-style.ts） */
+  styles?: Partial<Record<AppStyle, number>>;
 }
 
 export interface EconomyState {
@@ -321,6 +330,8 @@ export interface EconomyState {
   /** 直近 1 か月の日ごとの業者の形（縄張り・順位を計算し直すため） */
   history: HistoryDay[];
   player: { company: string | null; days: PlayerDay[] };
+  /** 業者の数の目安（無ければ TARGET_COMPANIES。出前アプリの並びで作った経済は 4。アプリの奪い合いの草案 A-0） */
+  target?: number;
   /** 速報（直近 28 日。経営と縄張り争いの草案 4.2。news.ts） */
   news?: News[];
   /** 空き営業所（廃業した業者の跡。7 日。3.4） */
@@ -649,7 +660,7 @@ function closeCompany(s: EconomyState, c: Company, day: number) {
   leaveVacant(s, c, day);
 }
 
-function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKind, focus: Focus = "town"): Company | null {
+function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKind, focus: Focus = "town", style?: AppStyle): Company | null {
   const used = new Set(active(s).map((c) => c.name));
   const usedColors = new Set(active(s).map((c) => c.color));
   const serial = s.serial++;
@@ -685,6 +696,7 @@ function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKin
     lowDays: 0,
     temper,
     focus,
+    ...(style ? { style } : {}),
   };
   // 得意の業態の元手（業態の草案 B-3）: 運輸は軽バン、長距離は 2 トン
   const k = kind === "large" ? 2 : kind === "mid" ? 1 : 0;
@@ -697,13 +709,27 @@ function newCompany(arena: Arena, s: EconomyState, day: number, kind: CompanyKin
   return c.depots.length ? c : null;
 }
 
+/**
+ * 始めの並び: 島の出前アプリ 4 つ（大手 2・中堅 2。大手は総合、中堅は町の配達。アプリの奪い合いの草案 A-0。2026-12-03）。
+ * 得意は大手が都心の出前・島全般、中堅が個人の頼み事・遠距離（13 章。app-style.ts の LINEUP_STYLES）
+ */
+export const APP_LINEUP: readonly { kind: CompanyKind; focus: Focus; style?: AppStyle }[] = [
+  { kind: "large", focus: "mixed", style: LINEUP_STYLES[0] },
+  { kind: "large", focus: "mixed", style: LINEUP_STYLES[1] },
+  { kind: "mid", focus: "town", style: LINEUP_STYLES[2] },
+  { kind: "mid", focus: "town", style: LINEUP_STYLES[3] },
+];
+/** 前の並び: 8 社（大手 2・中堅 3・個人 3。得意は lines.ts の START_FOCUS）。仕組みの検査で使う */
+export const OLD_LINEUP: readonly { kind: CompanyKind; focus: Focus }[] = (["large", "large", "mid", "mid", "mid", "solo", "solo", "solo"] as CompanyKind[]).map((kind, i) => ({ kind, focus: START_FOCUS[i] }));
+
 /** 新しい経済を作る。始めの日の 1 か月前から進めて、始めから縄張りがある状態にする */
-export function createEconomy(arena: Arena, seed: number, today: number): EconomyState {
+export function createEconomy(arena: Arena, seed: number, today: number, lineup: readonly { kind: CompanyKind; focus: Focus; style?: AppStyle }[] = APP_LINEUP): EconomyState {
   const s: EconomyState = { v: 1, seed, day: today - MONTH - 1, serial: 0, lastOpen: -1e9, companies: [], history: [], player: { company: null, days: [] } };
-  (["large", "large", "mid", "mid", "mid", "solo", "solo", "solo"] as CompanyKind[]).forEach((kind, i) => {
-    const c = newCompany(arena, s, s.day, kind, START_FOCUS[i]);
+  if (lineup.length !== OLD_LINEUP.length) s.target = lineup.length;
+  for (const { kind, focus, style } of lineup) {
+    const c = newCompany(arena, s, s.day, kind, focus, style);
     if (c) s.companies.push(c);
-  });
+  }
   advance(arena, s, today - 1);
   return s;
 }
@@ -908,8 +934,9 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
   }
   // 新しい業者（数が目安より少なく、前の開業から 2 週あいていれば。場の運べる量が注文の 1.3 倍を超えていれば出さない）
   const capAll = active(s).reduce((p, c) => p + (c.player ? (snaps.find((x) => x.id === c.id)?.cap ?? 0) : c.staff * PER_STAFF), 0);
-  if (!frozen && capAll < 1.3 * a.demand && active(s).length < Math.min(MAX_COMPANIES, TARGET_COMPANIES) && day - s.lastOpen >= 2 * WEEK && hashUnit(s.seed ^ 0x0be, day) < 0.3) {
-    const c = newCompany(arena, s, day, "solo", nextFocus(s));
+  if (!frozen && capAll < 1.3 * a.demand && active(s).length < Math.min(MAX_COMPANIES, s.target ?? TARGET_COMPANIES) && day - s.lastOpen >= 2 * WEEK && hashUnit(s.seed ^ 0x0be, day) < 0.3) {
+    // 出前アプリの経済（target がある）では、開いているアプリに無い得意で出す（13 章）
+    const c = newCompany(arena, s, day, "solo", nextFocus(s), s.target ? nextStyle(active(s).map((x) => x.style), s.serial) : undefined);
     if (c) {
       s.companies.push(c);
       s.lastOpen = day;
@@ -940,6 +967,27 @@ export function advance(arena: Arena, s: EconomyState, until: number, before?: (
 // ---- プレイヤーの配達 ----
 
 /** プレイヤーが届けた（届け先の丁目・報酬）を記録する。所属・経営の業者があれば、期限内なら信頼が少し上がり、遅れると下がる（21.2） */
+/** 届けた注文の種類を数える（独立した自分のアプリの得意。アプリの奪い合いの草案 13 章）。cls は app-style.ts の classifyOrder */
+export function recordStyle(s: EconomyState, day: number, cls: AppStyle) {
+  let d = s.player.days.find((x) => x.day === day);
+  if (!d) {
+    d = { day, counts: {}, sales: {} };
+    s.player.days.push(d);
+    s.player.days.sort((a, b) => a.day - b.day);
+    while (s.player.days.length && s.player.days[0].day <= day - MONTH) s.player.days.shift();
+  }
+  const st = (d.styles ??= {});
+  st[cls] = (st[cls] ?? 0) + 1;
+}
+
+/** 直近 1 か月に届けた注文の種類ごとの件数 */
+export function styleCountsOf(s: EconomyState, day: number): Partial<Record<AppStyle, number>> {
+  const out: Partial<Record<AppStyle, number>> = {};
+  for (const d of s.player.days)
+    if (d.day > day - MONTH && d.day <= day && d.styles) for (const [k, n] of Object.entries(d.styles) as [AppStyle, number][]) out[k] = (out[k] ?? 0) + n;
+  return out;
+}
+
 export function recordPlayer(s: EconomyState, day: number, chome: string, reward: number, late = false, isle?: { arena: Arena; from: { x: number; z: number } }) {
   let d = s.player.days.find((x) => x.day === day);
   if (!d) {
@@ -1609,6 +1657,13 @@ const str = (v: unknown, d: string) => (typeof v === "string" && v.length < 80 ?
 const strs = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.length < 80).slice(0, 40) : []);
 const obj = (v: unknown): Record<string, unknown> => (typeof v === "object" && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 const pol = (v: unknown): Policy => (v === "cheap" || v === "fast" || v === "wide" ? v : "fast");
+/** 得意ごとの件数（得意の鍵だけ残す） */
+const styleCounts = (v: unknown): Partial<Record<AppStyle, number>> => {
+  const c = counts(v);
+  const out: Partial<Record<AppStyle, number>> = {};
+  for (const k of Object.keys(c)) if (isAppStyle(k)) out[k] = c[k];
+  return out;
+};
 const counts = (v: unknown) => {
   const o: Record<string, number> = {};
   for (const [k, x] of Object.entries(obj(v))) if (k.length < 120 && typeof x === "number" && Number.isFinite(x) && x > 0) o[k] = x;
@@ -1735,6 +1790,7 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
     const co = companies[companies.length - 1];
     if (typeof c.reason === "string") co.reason = str(c.reason, "");
     if (c.temper === "attack" || c.temper === "defend" || c.temper === "cheap" || c.temper === "steady") co.temper = c.temper;
+    if (isAppStyle(c.style)) co.style = c.style;
     if (typeof c.basePrice === "number") co.basePrice = num(c.basePrice, BASE_PRICE);
     if (typeof c.priced === "number") co.priced = num(c.priced, 0);
     if (typeof c.calm === "number") co.calm = Math.max(0, Math.round(num(c.calm, 0)));
@@ -1823,7 +1879,7 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
   const days = (Array.isArray(p.days) ? p.days : [])
     .map((d) => {
       const x = obj(d);
-      return typeof x.day === "number" ? { day: x.day, counts: counts(x.counts), sales: counts(x.sales), ...(x.ontime && typeof x.ontime === "object" ? { ontime: counts(x.ontime) } : {}), ...(x.isle && typeof x.isle === "object" ? { isle: counts(x.isle) } : {}) } : null;
+      return typeof x.day === "number" ? { day: x.day, counts: counts(x.counts), sales: counts(x.sales), ...(x.ontime && typeof x.ontime === "object" ? { ontime: counts(x.ontime) } : {}), ...(x.isle && typeof x.isle === "object" ? { isle: counts(x.isle) } : {}), ...(x.styles && typeof x.styles === "object" ? { styles: styleCounts(x.styles) } : {}) } : null;
     })
     .filter((d): d is PlayerDay => !!d)
     .slice(-MONTH);
@@ -1836,6 +1892,7 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
     companies,
     history,
     player: { company: typeof p.company === "string" ? p.company : null, days },
+    ...(typeof o.target === "number" && o.target >= 1 && o.target <= MAX_COMPANIES ? { target: Math.round(o.target) } : {}),
     news: sanitizeNews(o.news, o.day),
     ...(Array.isArray(o.vacant)
       ? {

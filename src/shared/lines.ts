@@ -26,7 +26,10 @@ export const LINE_RULES: Record<Focus, { hauls: [number, number, number]; isle: 
   mixed: { hauls: [0, 1, 2], isle: [0, 1, 2], startTrucks: [0, 0, 0], startCars: [0, 0, 0], staffMax: Infinity, depotMax: 8, lowShare: true },
 };
 
-/** 始めの 8 社（大手 2・中堅 3・個人 3 の順）の得意: 大手 2 社は総合、中堅は運輸 2・長距離 1、個人は町の配達（草案 5 章） */
+/**
+ * 前の始めの 8 社（大手 2・中堅 3・個人 3 の順）の得意: 大手 2 社は総合、中堅は運輸 2・長距離 1、個人は町の配達（草案 5 章）。
+ * 2026-12-03 から新しい経済は出前アプリ 4 つで始める（economy.ts の APP_LINEUP）。この並びは economy.ts の OLD_LINEUP に残す
+ */
 export const START_FOCUS: Focus[] = ["mixed", "mixed", "island", "island", "long", "town", "town", "town"];
 /** 新しく出る業者は、この数に足りない得意に寄せる（総合は町の配達に数える） */
 export const FOCUS_TARGET: Record<Exclude<Focus, "mixed">, number> = { town: 5, island: 2, long: 1 };

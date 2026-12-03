@@ -3,7 +3,8 @@
 // 道路 ID（文字列）と交差点の曲がりの線を持たずに済むよう、道の上の位置ではなく世界の座標で持つ（草案 3.1 を改めた。7 章）。
 // ほかの人に見える物は、装い（選んだ色と形）・遊び方・乗り物・造語の業者名と色だけ。自由に入力した文字は入れない（草案 3.6）。
 
-import { COMPANY_COLORS, COMPANY_NAMES } from "./economy.ts";
+import { COMPANY_COLORS } from "./economy.ts";
+import { COMPANY_NAMES_EN } from "./names-en.ts";
 import { type Outfit, sanitizeOutfit } from "./outfit.ts";
 
 export const TRACK_VERSION = 1;
@@ -156,7 +157,7 @@ export function decodeTrack(value: unknown, problem?: (why: string) => void): Ri
   if (w.company !== null && w.company !== undefined) {
     const c = rec(w.company);
     // 業者の名前と色は決まった候補の中だけ（自由に入力した文字を通さない）
-    if (typeof c.name !== "string" || !COMPANY_NAMES.includes(c.name)) return fail("company");
+    if (typeof c.name !== "string" || !Object.hasOwn(COMPANY_NAMES_EN, c.name)) return fail("company");
     if (typeof c.color !== "string" || !COMPANY_COLORS.includes(c.color)) return fail("company");
     company = { name: c.name, color: c.color };
   }

@@ -3799,7 +3799,7 @@ html, body {
   }
 }
 
-/* 所属の問いかけ（開放の草案）: 説明役の吹き出しに、業者を選ぶ釦を並べる */
+/* 出前アプリを選ぶ札（アプリの奪い合いの草案 A-0。前は所属の問いかけ）: 説明役の吹き出しに、アプリを選ぶ釦を並べる */
 .hud-root .join-card {
   position: fixed;
   z-index: 52;
@@ -3844,6 +3844,11 @@ html, body {
 .hud-root .join-card .join-choice.solo {
   background: #2fbf71;
   color: #fff;
+}
+.hud-root .join-card .join-choice .join-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: #5b6b62;
 }
 .join-card .join-dot {
   width: 12px;

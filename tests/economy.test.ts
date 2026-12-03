@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advance, allocate, Arena, CATCHUP_FULL, createEconomy, MONTH, recordPlayer, sanitizeEconomy, SELF, stepDay, territory } from "../src/shared/economy.ts";
+import { advance, allocate, Arena, CATCHUP_FULL, createEconomy, MONTH, recordPlayer, sanitizeEconomy, SELF, stepDay, territory, OLD_LINEUP, COMPANY_NAMES, kindOf } from "../src/shared/economy.ts";
 import { AddressBook, type AddressPoint } from "../src/shared/world/address.ts";
 import { Market } from "../src/sim/market.ts";
 
@@ -26,9 +26,22 @@ describe("経済の場（配達の草案 18 章）", () => {
     expect(mid.base).toBeGreaterThan(edge.base);
   });
 
+  it("新しい経済は島の出前アプリ 4 つ（大手 2・中堅 2）で始まり、数の目安 4 を保存に持つ（アプリの奪い合いの草案 A-0）", () => {
+    const s = createEconomy(arena, 7, TODAY);
+    const open = s.companies.filter((c) => c.closed === null);
+    expect(open).toHaveLength(4);
+    for (const c of open) expect(COMPANY_NAMES).toContain(c.name);
+    expect(open.filter((c) => kindOf(c.staff) === "large").length).toBeGreaterThanOrEqual(1);
+    expect(s.target).toBe(4);
+    expect(sanitizeEconomy(JSON.parse(JSON.stringify(s)))?.target).toBe(4);
+    // 半年進めても、開いているアプリは 4 つを超えて増えない（新しいアプリは減った時だけ）
+    advance(arena, s, TODAY + 6 * MONTH);
+    expect(s.companies.filter((c) => c.closed === null && !c.player).length).toBeLessThanOrEqual(4);
+  });
+
   it("同じ種なら同じ経済。始めから 8 社と 1 か月分の記録がある", () => {
-    const a = createEconomy(arena, 7, TODAY);
-    const b = createEconomy(arena, 7, TODAY);
+    const a = createEconomy(arena, 7, TODAY, OLD_LINEUP);
+    const b = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
     expect(a.day).toBe(TODAY - 1);
     expect(a.history).toHaveLength(MONTH);
@@ -56,13 +69,13 @@ describe("経済の場（配達の草案 18 章）", () => {
   });
 
   it("縄張り: 丁目ごとに直近 1 か月の件数が最多の業者が持つ。売上は 1 週 ≤ 1 か月", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const t = territory(arena, s, TODAY, new Map());
     const owned = t.entities.reduce((n, e) => n + e.chomes, 0);
     expect(owned).toBeGreaterThan(800);
     for (const e of t.entities) expect(e.salesWeek).toBeLessThanOrEqual(e.salesMonth);
     // 同じ条件の 2 社なら、それぞれの営業所の周りをそれぞれが持つ
-    const two = createEconomy(arena, 7, TODAY);
+    const two = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const snap = (id: string, depot: string) => ({ id, depots: [depot], staff: 10, trust: 1, price: 520, policy: "fast" as const });
     two.companies = two.companies.slice(0, 2);
     two.companies[0].depots = ["c5_15"];
@@ -77,7 +90,7 @@ describe("経済の場（配達の草案 18 章）", () => {
   });
 
   it("プレイヤーの配達は所属の業者の件数に入る。個人でも 1 か所に多く届ければその丁目を持つ", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const name = "c0_29";
     for (let i = 0; i < 400; i++) recordPlayer(s, TODAY, name, 500);
     let t = territory(arena, s, TODAY, new Map());
@@ -96,7 +109,7 @@ describe("経済の場（配達の草案 18 章）", () => {
   });
 
   it("資金がマイナスのまま 1 か月で廃業し（その前に営業所を売り切れば身売りで）、業者が減ると新しい業者が開業する", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const victim = s.companies.find((c) => c.closed === null)!;
     victim.cash = -1e12;
     let day = 0;
@@ -115,7 +128,7 @@ describe("経済の場（配達の草案 18 章）", () => {
   });
 
   it("長く閉じていた分は、上限より前を営業所・配達員を変えずに進める", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const before = JSON.stringify(s.companies.map((c) => [c.depots, c.staff]));
     // 上限より前の日だけ進める（凍結）
     for (let i = 0; i < 20; i++) stepDay(arena, s, true);
@@ -129,7 +142,7 @@ describe("経済の場（配達の草案 18 章）", () => {
   });
 
   it("保存して読み直すと同じ。市場は読み直した経済から同じ縄張りを出す", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     recordPlayer(s, TODAY, "c3_3", 640);
     const back = sanitizeEconomy(JSON.parse(JSON.stringify(s)))!;
     expect(back).toEqual(s);

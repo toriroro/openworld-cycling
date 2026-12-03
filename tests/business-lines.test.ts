@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Arena, createEconomy, type Ledger, lineOf, MONTH, sanitizeEconomy, territory } from "../src/shared/economy.ts";
+import { Arena, createEconomy, type Ledger, lineOf, MONTH, sanitizeEconomy, territory, OLD_LINEUP } from "../src/shared/economy.ts";
 import { nextRival, rivalLine, salesOrder } from "../src/shared/news.ts";
 import { AddressBook, type AddressPoint } from "../src/shared/world/address.ts";
 
@@ -26,7 +26,7 @@ describe("業態ごとの売上（業態の草案 B-0）", () => {
   });
 
   it("順位の売上に便の運賃（締めた日の収支と、締める前の今日の分）が入る。窓の外の日は入らない", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     // NPC の便（B-1）は外して、収支の運賃だけを見る
     for (const x of s.companies) delete x.hauled;
     const t0 = territory(arena, s, TODAY, new Map());
@@ -49,7 +49,7 @@ describe("業態ごとの売上（業態の草案 B-0）", () => {
   });
 
   it("便で売上が大きい業者は業態が長距離になり、順位・次に抜く相手も全体の売上で数える", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const t0 = territory(arena, s, TODAY, new Map());
     const order0 = salesOrder(t0);
     const last = t0.entities[order0.filter((i) => t0.entities[i].kind !== "player").at(-1)!];
@@ -72,7 +72,7 @@ describe("業態ごとの売上（業態の草案 B-0）", () => {
   });
 
   it("収支は 1 か月残り、保存して読み直せる。前の保存（14 日）も読める", () => {
-    const s = createEconomy(arena, 7, TODAY);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const c = s.companies.find((x) => x.closed === null)!;
     c.player = true;
     c.ledger = Array.from({ length: MONTH + 5 }, (_, i) => row(TODAY - MONTH - 5 + i, 1000 + i));

@@ -160,7 +160,7 @@ export const EN_BUSINESS: Readonly<Record<string, string>> = {
   "背負い鞄で 1 件ずつ。配達アプリで注文を受ける": "One order at a time with a backpack. Take orders in the delivery app",
   "同時に 2 件。大きめの小包": "2 orders at once. Larger parcels",
   業者の資金: "Company funds",
-  "業者の軽自動車・軽バンに自分で乗る。同時に 3〜4 件。車の注文": "Drive the company kei car or kei van. 3–4 orders at once. Car orders",
+  "業者の軽自動車・軽バンに自分で乗る。同時に 3〜5 件。車の注文": "Drive the company kei car or kei van. 3–5 orders at once. Car orders",
   "営業所を開き、配達員を雇う": "Open depots and hire couriers",
   長距離の便: "Long-haul freight",
   "8 トンまでの荷の便": "Freight runs with loads up to 8 t",

@@ -9,12 +9,13 @@ const JA = /[぀-ヿ㐀-鿿＀-￯]/;
 const json = <T>(p: string): T => JSON.parse(readFileSync(new URL(`../public/data/island/${p}`, import.meta.url), "utf-8"));
 
 describe("英語の名前の表（英語の名前の草案）", () => {
-  it("業者 16 社にどれも英語の名前があり、重ならない", () => {
+  it("出前アプリ 12 と前の業者 16 社にどれも英語の名前があり、重ならない", () => {
     const en = COMPANY_NAMES.map((n) => COMPANY_NAMES_EN[n]);
     expect(en.every((e) => e && !JA.test(e))).toBe(true);
-    expect(new Set(en).size).toBe(COMPANY_NAMES.length);
-    expect(Object.keys(COMPANY_NAMES_EN).length).toBe(COMPANY_NAMES.length);
-    expect(Math.max(...en.map((e) => e.length))).toBeLessThanOrEqual(22);
+    const all = Object.values(COMPANY_NAMES_EN);
+    expect(new Set(all).size).toBe(all.length);
+    expect(all.length).toBe(COMPANY_NAMES.length + 16);
+    expect(Math.max(...all.map((e) => e.length))).toBeLessThanOrEqual(22);
   });
 
   it("店の種類 32 種にどれも英語の名前がある", () => {

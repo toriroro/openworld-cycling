@@ -5,7 +5,7 @@
 ## 最初に読むもの
 
 - 開発状況のまとめ（できている物・公開までに残っていること）: `docs/status.md`
-- いまの方向: `docs/history/specs/2026-11-24-delivery-draft.md`（D0 から順に進める）
+- いまの方向: `docs/history/specs/2026-12-03-app-rivalry-draft.md`（出前アプリを選んで育て、島の頂点を取る。2026-12-03 のユーザーの新しい仕様。A-0 から順に進める）。土台は配達の草案 `docs/history/specs/2026-11-24-delivery-draft.md`。前の版はブランチ `hold/delivery-2026-12-03` に保留
 - 1.0 の舞台: `docs/history/specs/2026-11-28-island-draft.md`（架空の初期の島。札幌の配達は後の拡張。2026-11-28 の決定）と、公開の準備 `docs/history/specs/2026-11-28-app-store-draft.md`（App Store だけで出す。ホーム・設定・戦国デリバリーとサイクリングは 6 章、オープニング・BGM・効果音・サポートの頁は 7 章）
 - 全体の仕様（土台の技術・iOS の規則・運用）: `docs/history/specs/2026-11-13-openworld-cycling-overview.md`
 - モックの仕様: `docs/history/specs/2026-11-13-mock.md`
