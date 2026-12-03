@@ -113,6 +113,12 @@ export class OrderPhone {
   onAccept: (no: number) => void = () => {};
   /** 配達中のタブで「向かう」を押した（注文の番号） */
   onFocus: (no: number) => void = () => {};
+  /** 受けた注文をやめる（罰金。聞いてから決める） */
+  onCancel: (no: number) => void = () => {};
+  /** やめる罰金（表示用） */
+  cancelFee: (reward: number) => number = () => 0;
+  /** やめるかを聞いている注文と、その期限 */
+  private cancelAsk: { no: number; until: number } | null = null;
   /** 注文のカードを押して選んだ・選び直した（null で選んでいない）。地図と小地図に受け取りと届け先の印を出すのに使う（2026-12-02） */
   onSelect: (no: number | null) => void = () => {};
   /** 選んでいる注文の番号 */
@@ -278,7 +284,8 @@ export class OrderPhone {
     const n = info.active.length;
     ab.dataset.badge = n ? String(n) : "";
     if (this.tab === "orders" || !this.open) return;
-    const key = this.tab === "active" ? JSON.stringify(info.active.map((a) => [a.no, a.phase, a.heading, Math.floor(a.remaining)])) : JSON.stringify([info.today, info.total, Math.round(info.money)]);
+    const ask = this.cancelAsk && performance.now() < this.cancelAsk.until ? this.cancelAsk.no : null;
+    const key = this.tab === "active" ? JSON.stringify([ask, info.active.map((a) => [a.no, a.phase, a.heading, Math.floor(a.remaining)])]) : JSON.stringify([info.today, info.total, Math.round(info.money)]);
     if (key === this.paneKey) return;
     this.paneKey = key;
     const p = this.pane;
@@ -301,6 +308,38 @@ export class OrderPhone {
           go.type = "button";
           go.addEventListener("click", () => this.onFocus(a.no));
         } else el("div", "phone-line phone-limit", tr("向かっている"), card);
+        // やめる（罰金）。押すと「罰金を払ってやめるか」を聞き、「やめる」「続ける」から選ぶ（2026-12-03 のユーザーの指定。
+        // 前は「もう一度押すとやめる」で、意味が伝わりにくかった）。10 秒選ばなければ元に戻る
+        const fee = this.cancelFee(a.reward);
+        const feeText = L(`${fee.toLocaleString("ja-JP")} 円`, yen(fee));
+        const redraw = () => {
+          this.paneKey = "";
+          this.setInfo(info);
+        };
+        if (ask === a.no) {
+          const box = el("div", "phone-cancel-ask", "", card);
+          el("div", "phone-cancel-q", L(`罰金 ${feeText} を払って、この注文をやめる？`, `Pay a ${feeText} fee and cancel this order?`), box);
+          const row = el("div", "phone-cancel-row", "", box);
+          const yes = el("button", "btn phone-cancel-yes", L("やめる", "Cancel order"), row);
+          yes.type = "button";
+          yes.addEventListener("click", () => {
+            this.cancelAsk = null;
+            this.onCancel(a.no);
+          });
+          const no = el("button", "btn phone-cancel-no", L("続ける", "Keep"), row);
+          no.type = "button";
+          no.addEventListener("click", () => {
+            this.cancelAsk = null;
+            redraw();
+          });
+        } else {
+          const cancel = el("button", "btn phone-cancel", L(`注文をやめる（罰金 ${feeText}）`, `Cancel order (fee ${feeText})`), card);
+          cancel.type = "button";
+          cancel.addEventListener("click", () => {
+            this.cancelAsk = { no: a.no, until: performance.now() + 10000 };
+            redraw();
+          });
+        }
       }
     } else {
       const k = kpis(p);

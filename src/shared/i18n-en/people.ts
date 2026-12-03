@@ -13,7 +13,7 @@ export const EN_PEOPLE: Readonly<Record<string, string>> = {
   "ここを押すと、地区の寄る所へ向かいます。寄ると地区が開いて、そこの注文も来ます。": "Tap here to head for the district's stop. Visit it and the district opens up, orders and all.",
   "次の分岐の向きです。経路と違う向きを押すと、そちらへ曲がって経路を引き直します。": "That's your next turn. Tap a different direction to turn that way, and I'll redo the route.",
   "リアキャリアが買えます。メニューの「装備」で買うと、同時に 2 件持てます。": "You can buy a rear rack now! Get it under “Gear” in the menu to carry 2 orders at once.",
-  "中古の軽自動車が買えます。メニューの「装備」から。車で 2 件、車の注文も受けられます。": "You can afford a used kei car! It's under “Gear” in the menu. It carries 2 orders and gets you car jobs too.",
+  "中古の軽自動車が買えます。メニューの「装備」から。車で 3 件、車の注文も受けられます。": "You can afford a used kei car! It's under “Gear” in the menu. It carries 3 orders and gets you car jobs too.",
   "開業できます。メニューの「経営」で営業所を開くと、配達員を雇えます。": "You can start a company! Open an office under “Business” in the menu to hire couriers.",
 
   // マイページ

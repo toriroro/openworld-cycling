@@ -40,6 +40,15 @@ export const SPOT_REACH = 30;
 /** 常連の店から直接頼まれた時の報酬の倍率（アプリの取り分が無い）【初期値】 */
 export const REGULAR_BONUS = 1.3;
 
+/**
+ * 受けた注文をやめた時の罰金（2026-12-03 のユーザーの指定「キャンセルしたら一定のペナルティ」。額は同日にユーザーが「この額でよい」）: 報酬の 2 割、少なくとも 100 円（10 円単位）。
+ * 受け取った後でも同じ
+ */
+export const CANCEL_FEE = { share: 0.2, min: 100 } as const;
+export function cancelFee(reward: number): number {
+  return Math.max(CANCEL_FEE.min, Math.round((reward * CANCEL_FEE.share) / 10) * 10);
+}
+
 export type PlaceKind = "chome" | "shop" | "house" | "person";
 
 /** 受け取り・届け先の場所。丁目のほかは (x, z) が止まる所（道の上の点） */

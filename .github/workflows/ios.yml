@@ -18,6 +18,10 @@ on:
         type: choice
         options: [check, testflight]
         default: check
+      remote:
+        description: "試し用: 画面と処理も毎回公開サイトから読む（デプロイだけで届く。内部テスト専用。App Store に出す版では外す）"
+        type: boolean
+        default: false
   pull_request:
     paths:
       - ".github/workflows/ios.yml"
@@ -43,6 +47,8 @@ jobs:
       TARGET: ${{ inputs.target || 'check' }}
       # App Store Connect へ送るたびに増やす必要がある番号（Xcode の Build）。バージョンは package.json から入る
       BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+      # 試し用（capacitor.config.ts の REMOTE）。cap sync の時に読む
+      APP_REMOTE: ${{ inputs.remote && '1' || '' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -55,6 +61,12 @@ jobs:
 
       - name: アプリの殻（画面と処理）をビルドして iOS プロジェクトへ入れる
         run: npm run ios:sync
+
+      - name: 試し用なら、読み先が入ったかを確かめる
+        if: env.APP_REMOTE == '1'
+        run: |
+          grep -q '"url"' ios/App/App/capacitor.config.json || { echo "::error::試し用なのに server.url が入っていない"; exit 1; }
+          echo "試し用: $(node -p "require('./ios/App/App/capacitor.config.json').server.url") を読む" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Xcode の版
         run: xcodebuild -version
@@ -128,7 +140,7 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-          echo "TestFlight へ送りました（v$(node -p "require('./package.json').version") / Build $BUILD_NUMBER）。App Store Connect での処理に十数分かかります" >> "$GITHUB_STEP_SUMMARY"
+          echo "TestFlight へ送りました（v$(node -p "require('./package.json').version") / Build $BUILD_NUMBER${APP_REMOTE:+・試し用＝公開サイトを読む}）。App Store Connect での処理に十数分かかります" >> "$GITHUB_STEP_SUMMARY"
 
       - name: API キーを消す
         if: always()

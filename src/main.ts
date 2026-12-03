@@ -136,6 +136,7 @@ if (q.get("mode") === "m2" && devTools) {
   opening?.setStage("アカウント");
   await Promise.race([account.initAccount().catch((e) => console.error("account", e)), new Promise((r) => setTimeout(r, 8000))]);
   account.markStarted();
+  const guestSaveKey = world.saveKey;
   world.saveKey += account.scopeSuffix();
   opening?.setStage("保存");
   const game = new Game(view, roads, { x: startX, z: startZ }, { resume, title, dev: !!devTools, mode: playMode, start: startChoice ?? undefined });
@@ -143,7 +144,18 @@ if (q.get("mode") === "m2" && devTools) {
   accountPanel.onSaveNow = () => game.save();
   accountPanel.onReload = (save) => {
     if (!save) game.blockSave = true;
-    location.reload();
+    // ログインしてサーバーの保存を読む時は、ホームを通さずに続きから（2026-12-03 のユーザーの指定）
+    if (account.isLoggedIn()) {
+      const u = new URL(location.href);
+      u.searchParams.set("start", "continue");
+      location.href = u.toString();
+    } else location.reload();
+  };
+  // ゲストの保存を移した・アカウントの保存がまだ無い: 保存先をアカウントの物に替えて、そのまま続ける
+  accountPanel.onKeep = () => {
+    world.saveKey = guestSaveKey + account.scopeSuffix();
+    void game.save();
+    accountLabel();
   };
   // 走っている間は 10 秒ごとに保存する。送るのは 60 秒に 1 回まで（account.ts）。裏に回る時はすぐ送る
   game.onSaved = async () => {

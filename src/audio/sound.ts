@@ -15,6 +15,8 @@
 //   雑踏（近くを歩く人の多さで大きさを変える、ざわめき）、歩行者信号の誘導音（近くの信号の歩行者の灯が青の間。向きの組でピヨ・カッコー）、
 //   小鳥のさえずり（昼の、雨でない静かな所でまばらに）
 // - 2026-12-03（ユーザーの指定）: 雑踏のざわめきを無くす（耳障りなため）。人の多さは小鳥を控えるのにだけ使う
+// - 2026-12-03（ユーザーの指定「無音すぎて臨場感が弱い」）: 控えめな走行音。前の路面のうなり（110Hz より下）はスマホのスピーカーでは
+//   ほぼ聞こえないので、中域のタイヤの音（自転車）と、ロードノイズとエンジンのこもった音（自分の車）を足す
 // - 2026-12-02（ユーザーの指定）: ホームの BGM（home-music.ts。外部の曲）。ホームにいる間だけ、ほかの系統とは別に主音量の出口へ流す
 
 import { HomeMusic } from "./home-music.ts";
@@ -51,6 +53,8 @@ export interface SoundState {
   traffic?: number;
   /** 雨の量 0〜1 */
   rain?: number;
+  /** 自分の乗り物（車は走行音を車の物に替える） */
+  vehicle?: "bike" | "car";
   /** 歩行者の灯が青の、いちばん近い信号（誘導音）。無ければ null */
   pedSignal?: { kind: "piyo" | "kakko"; dist: number } | null;
   /** 小鳥のさえずりの多さ 0〜1 */
@@ -95,6 +99,12 @@ export class SoundSystem {
   private paved: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private gravel: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private cars: { gain: GainNode; filter: BiquadFilterNode } | null = null;
+  /** 自転車のタイヤが路面を転がる音（中域） */
+  private tire: { gain: GainNode; filter: BiquadFilterNode } | null = null;
+  /** 自分の車のロードノイズ（こもった中低域） */
+  private carRoad: { gain: GainNode; filter: BiquadFilterNode } | null = null;
+  /** 自分の車のエンジン（のこぎり波を低域だけ残す） */
+  private engine: { osc: OscillatorNode; gain: GainNode } | null = null;
   /** 誘導音・さえずりを次に鳴らす時刻（AudioContext の秒） */
   private pedNext = 0;
   private pedKind: "piyo" | "kakko" | null = null;
@@ -243,6 +253,25 @@ export class SoundSystem {
     // 雨: さあっという音（中高域の雑音）と、粒の当たる音（まばらなはじける音の高域）
     this.rainHiss = loop(noiseBuffer(ctx, 3, 0.35, 1.2), "bandpass", 1800, 0.4);
     this.rainPatter = loop(gravelBuffer(ctx, 3), "highpass", 2500, 0.5);
+    // 走行音（控えめ）: 自転車のタイヤは中域の細い雑音、車はこもったロードノイズとエンジン
+    this.tire = loop(noiseBuffer(ctx, 2.5, 0.5, 1.5), "bandpass", 420, 0.9);
+    this.carRoad = loop(noiseBuffer(ctx, 3, 0.75, 2), "lowpass", 380, 0.6);
+    {
+      const osc = ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.value = 38;
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 320;
+      lp.Q.value = 0.5;
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
+      osc.connect(lp);
+      lp.connect(gain);
+      gain.connect(env);
+      osc.start();
+      this.engine = { osc, gain };
+    }
   }
 
   setVolume(volume: number, muted: boolean) {
@@ -263,7 +292,10 @@ export class SoundSystem {
     // ほかのアプリの音楽が流れている間は BGM だけ 1 秒ほどで消す（環境音と効果音は重ねる）
     this.buses.get("bgm")?.gain.setTargetAtTime(this.otherAudio ? 0 : this.busVol.bgm * 0.55, t, bgmTc);
     this.buses.get("sfx")?.gain.setTargetAtTime(this.busVol.sfx, t, 0.05);
-    this.buses.get("env")?.gain.setTargetAtTime(this.busVol.env, t, 0.05);
+    // ホームにいる間は、走っている時の音（ラジオ・環境音）を止める（2026-12-03 のユーザーの指定。ホームの曲と押した音は鳴らす）
+    const home = this.musicState.scene === "home";
+    this.buses.get("env")?.gain.setTargetAtTime(home ? 0 : this.busVol.env, t, home ? 0.08 : 0.3);
+    this.radioBus?.gain.setTargetAtTime(home ? 0 : this.radioVol, t, home ? 0.08 : 0.3);
   }
 
   /** ホームの曲を鳴らせるか（start の後に呼ぶ。曲のファイルが無ければ false） */
@@ -277,6 +309,11 @@ export class SoundSystem {
     this.musicState = s;
     this.music?.set(s);
     this.home?.set(s.scene === "home");
+    if ((prev.scene === "home") !== (s.scene === "home")) {
+      this.applyBuses();
+      // ホームでは話し手の声を止める（戻ったら次の曲の間から）
+      if (s.scene === "home") this.voice?.stop();
+    }
     if (this.radio && (prev.night !== s.night || prev.dim !== s.dim || (prev.rain ?? 0) !== (s.rain ?? 0) || (prev.snow ?? 0) !== (s.snow ?? 0))) this.radio.setTone(weatherTone(s).cut);
   }
 
@@ -301,7 +338,7 @@ export class SoundSystem {
   /** ラジオの音量（0〜1。BGM の音量に掛ける） */
   setRadioVolume(v: number) {
     this.radioVol = clamp01(v);
-    if (this.ctx && this.radioBus) this.radioBus.gain.setTargetAtTime(this.radioVol, this.ctx.currentTime, 0.05);
+    if (this.ctx && this.radioBus) this.radioBus.gain.setTargetAtTime(this.musicState.scene === "home" ? 0 : this.radioVol, this.ctx.currentTime, 0.05);
   }
 
   get radioVolume(): number {
@@ -464,10 +501,27 @@ export class SoundSystem {
     // 路面（2026-12-03 ユーザーの指定「走行音のノイズが大きくて不快」で前の 約 4〜5 割に）
     const roll = Math.min(1, v / 12);
     const onPaved = s.surface === "paved";
-    this.paved.gain.gain.setTargetAtTime(onPaved ? 0.011 * roll : 0, now, tc);
+    this.paved.gain.gain.setTargetAtTime(onPaved && s.vehicle !== "car" ? 0.011 * roll : 0, now, tc);
     this.paved.filter.frequency.setTargetAtTime(80 + v * 4, now, 0.3);
-    this.gravel.gain.gain.setTargetAtTime(onPaved ? 0 : 0.013 * Math.min(1, v / 6), now, tc);
+    this.gravel.gain.gain.setTargetAtTime(onPaved ? 0 : (s.vehicle === "car" ? 0.02 : 0.013) * Math.min(1, v / 6), now, tc);
     this.gravel.filter.frequency.setTargetAtTime(1000 + v * 30, now, 0.3);
+    // 走行音（2026-12-03）。自転車は 15km/h で約 6 割、30km/h で満ちる。車はアイドリングでもエンジンを小さく鳴らす
+    const inCar = s.vehicle === "car";
+    if (this.tire) {
+      const k = inCar ? 0 : Math.min(1, v / 8.5);
+      this.tire.gain.gain.setTargetAtTime(onPaved ? 0.016 * k : 0.006 * k, now, tc);
+      this.tire.filter.frequency.setTargetAtTime(300 + v * 18, now, 0.3);
+    }
+    if (this.carRoad && this.engine) {
+      const k = inCar ? Math.min(1, v / 16) : 0;
+      this.carRoad.gain.gain.setTargetAtTime(0.03 * k, now, tc);
+      this.carRoad.filter.frequency.setTargetAtTime(240 + v * 9, now, 0.3);
+      const idle = inCar && s.riding ? 1 : 0;
+      this.engine.gain.gain.setTargetAtTime(idle * (0.006 + 0.008 * k), now, 0.25);
+      // 段を変えたように、回転を速さの中で上げ下げする（4 段）
+      const gearV = v - Math.floor(v / 7) * 7;
+      this.engine.osc.frequency.setTargetAtTime(32 + gearV * 7 + Math.min(v, 28) * 0.6, now, 0.25);
+    }
     if (this.cars) {
       const k = Math.max(0, Math.min(1, s.traffic ?? 0));
       this.cars.gain.gain.setTargetAtTime(0.05 * k, now, 0.15);

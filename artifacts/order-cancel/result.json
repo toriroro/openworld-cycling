@@ -1,0 +1,25 @@
+{
+  "reach": {
+    "res": {
+      "北3条東9丁目": false,
+      "北5条東9丁目": false,
+      "北7条東9丁目": false,
+      "北5条東8丁目": true
+    },
+    "leftInOpenPoints": [],
+    "made": 200,
+    "toEast9": 0
+  },
+  "before": {
+    "money": 1000,
+    "held": 1,
+    "reward": 420
+  },
+  "askText": "罰金 100 円 を払って、この注文をやめる？\nやめる\n続ける",
+  "keptHeld": 1,
+  "after": {
+    "money": 900,
+    "held": 0
+  },
+  "errors": []
+}

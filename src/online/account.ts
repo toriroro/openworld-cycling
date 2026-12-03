@@ -372,6 +372,10 @@ export async function initAccount(): Promise<void> {
 }
 
 /** ゲストの保存（このアカウントへ移せる物）がこの端末にあるか */
+/** ログインしたアカウントの保存が、この端末にあるか（無ければ、今のゲームをそのまま続けてよい） */
+export async function accountHasLocal(): Promise<boolean> {
+  return hasData(await localDoc());
+}
 export async function guestHasData(): Promise<boolean> {
   return hasData(await localDoc(""));
 }

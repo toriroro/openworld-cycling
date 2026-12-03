@@ -201,6 +201,9 @@ export class Hud {
       if (unit) h("span", "stat-unit", unit, box);
       this.stats[key] = v;
     }
+    // 上の真ん中の時計（世界の時刻と曜日。2026-12-03 のユーザーの指定）
+    this.topClock = h("div", "hud-clock hidden", "", this.root);
+    this.topClock.setAttribute("aria-label", tr("時刻"));
     // 今いる所（配達の草案 27 章）: 方位磁針（上が進む向き、赤い印が北）、丁目と進む方角、2 行目に道の名前・標高など
     this.roadEl = h("div", "road-name", "", this.root);
     const comp = h("div", "where-compass", "", this.roadEl);
@@ -579,12 +582,19 @@ export class Hud {
     this.root.classList.toggle("faded", !v);
   }
 
+  private topClock!: HTMLElement;
+
   update(st: HudState) {
     this.stats.speed.textContent = (st.speed * 3.6).toFixed(1);
     const kmh = String(Math.round(st.speed * 3.6));
     if (this.statusSpeed.textContent !== kmh) this.statusSpeed.textContent = kmh;
     this.stats.elev.textContent = String(Math.round(st.elevation));
     this.stats.clock.parentElement!.classList.toggle("hidden", st.hour === undefined);
+    this.topClock.classList.toggle("hidden", st.hour === undefined);
+    if (st.hour !== undefined) {
+      const t = `${st.weekday ? `${tr(st.weekday)} ` : ""}${fmtHour(st.hour)}`;
+      if (this.topClock.textContent !== t) this.topClock.textContent = t;
+    }
     if (st.hour !== undefined) this.stats.clock.textContent = `${st.weekday ? `${tr(st.weekday)} ` : ""}${fmtHour(st.hour)}${st.weather ? ` ${tr(st.weather)}` : ""}`;
     this.stats.watts.textContent = String(Math.round(st.watts));
     this.stats.grade.textContent = (st.grade * 100).toFixed(1);
@@ -740,6 +750,11 @@ export class Hud {
   }
 
   /** カットイン（約 1.2 秒。押せない）。main は大きな字、sub は下の小さな行 */
+  /** カットインを出している */
+  get cutInShowing(): boolean {
+    return !!this.cutEl && !this.cutEl.classList.contains("hidden");
+  }
+
   cutIn(main: string, sub: string) {
     this.cutMain.textContent = tr(main);
     this.cutSub.textContent = tr(sub);

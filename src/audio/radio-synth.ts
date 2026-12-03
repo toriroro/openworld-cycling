@@ -148,7 +148,7 @@ export class RadioPlayer {
       this.timer = null;
       return;
     }
-    g.setTargetAtTime(1, now, 0.05);
+    g.setTargetAtTime(STATIONS[id].musicLevel ?? 1, now, 0.05);
     this.static(now);
     this.sync(now + TUNE_S, true);
     if (!this.timer) this.timer = setInterval(() => this.pump(), 50);

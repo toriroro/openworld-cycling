@@ -11,6 +11,8 @@ export interface JoinChoice {
   color: string;
   /** 名前の下の短い説明（例: 大手・速さ） */
   note?: string;
+  /** 今のアプリ（替える時に印を付ける） */
+  current?: boolean;
 }
 
 export class JoinCard {
@@ -23,7 +25,7 @@ export class JoinCard {
   }
 
   /** 出す。選んだら onPick（id はアプリ、null は一人で続ける。solo が false なら一人で続ける釦を出さない） */
-  show(choices: readonly JoinChoice[], onPick: (id: string | null) => void, solo = false) {
+  show(choices: readonly JoinChoice[], onPick: (id: string | null) => void, solo = false, change = false) {
     this.hide();
     const root = document.createElement("div");
     root.className = "join-card";
@@ -36,17 +38,19 @@ export class JoinCard {
     face.append(guideFaceImg("think"));
     const text = document.createElement("span");
     text.className = "coach-text";
-    text.textContent = L(
-      "どの出前アプリで配達する？ 届けた件数がそのアプリの分になって、島のシェアの順位に入るよ。",
-      "Which delivery app will you ride for? Your deliveries count toward that app's share of the island.",
-    );
+    text.textContent = change
+      ? L("どのアプリに替える？ これから届ける分が、替えた先のアプリの件数になるよ。", "Switch to which app? Deliveries from now on count for the new app.")
+      : L(
+          "どの出前アプリで配達する？ 届けた件数がそのアプリの分になって、島のシェアの順位に入るよ。",
+          "Which delivery app will you ride for? Your deliveries count toward that app's share of the island.",
+        );
     head.append(face, text);
     const list = document.createElement("div");
     list.className = "join-choices";
     for (const c of choices) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "btn join-choice";
+      b.className = `btn join-choice${c.current ? " current" : ""}`;
       const dot = document.createElement("span");
       dot.className = "join-dot";
       dot.style.background = c.color;
@@ -75,6 +79,14 @@ export class JoinCard {
         this.hide();
         onPick(null);
       });
+      list.append(b);
+    }
+    if (change) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn join-choice solo";
+      b.textContent = tr("替えない");
+      b.addEventListener("click", () => this.hide());
       list.append(b);
     }
     root.append(head, list);

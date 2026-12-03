@@ -46,11 +46,12 @@ const lerp = THREE.MathUtils.lerp;
  * 夜の見やすさ（2026-11-30。夜のフィールドが暗くて道・建物・人・車が見えにくかったため）。
  * 空の色・星・街灯・窓の明かりは そのままに、物を照らす光と露出だけを夜の分だけ上げる。
  * 昼（day = 1）では どれも効かない。
+ * 2026-12-03: iPhone で見てまだ暗かったので、もう一段上げた（半球光 0.75→1.15、月 2→2.4、光を受けない材質 0.42→0.5、露出 0.2→0.32。ユーザーの指定）
  */
 /** 夜に足す半球光の強さ（昼 0.45 + 0.85 の所へ、夜は 0.45 → 1.2） */
-const NIGHT_HEMI_ADD = 0.75;
+const NIGHT_HEMI_ADD = 1.15;
 /** 月の光の強さ（0.8 → 2）と、曇り・霧で弱める割合（0.7 → 0.5） */
-const MOON = 2;
+const MOON = 2.4;
 /** 月の高さ（向きの上の成分。水平の成分は 1 前後）。0.75（約 37°）→ 3（約 72°）で、屋根と道の面に光を回す */
 const MOON_UP = 3;
 const MOON_DIM = 0.5;
@@ -58,9 +59,9 @@ const MOON_DIM = 0.5;
 const MOON_FROM = 0.0;
 const MOON_TO = 0.2;
 /** 光を受けない材質の夜の明るさ（0.22 → 0.42） */
-const UNLIT_NIGHT = 0.42;
+const UNLIT_NIGHT = 0.5;
 /** 夜の露出（1.0 → 1.2） */
-const NIGHT_EXPOSURE = 0.2;
+const NIGHT_EXPOSURE = 0.32;
 /** 曇り・霧の夜の霞の明るさ（昼の色に掛ける割合。曇り 0.12 → 0.2、霧 0.1 → 0.18） */
 const OVERCAST_NIGHT = 0.2;
 const MIST_NIGHT = 0.18;

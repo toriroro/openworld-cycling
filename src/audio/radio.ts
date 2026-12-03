@@ -30,6 +30,10 @@ export interface StationDef {
   program: Program;
   /** 曲の間の長さ（秒） */
   gap: number;
+  /** 曲の大きさの倍率（省くと 1） */
+  musicLevel?: number;
+  /** 声の大きさの倍率（省くと 1） */
+  voiceLevel?: number;
   /**
    * 語りが中心の局（雑学。2026-12-03 ユーザーの指定）。曲は本と本の間の短い間奏（アイキャッチ。8 小節・約 11 秒）で、
    * 曲の題名は知らせない。語っている間は局の性格の下地をうっすら鳴らす。語りの途中で点けたら、今の本の次の段落から読む
@@ -166,6 +170,9 @@ export const STATIONS: Record<StationId, StationDef> = {
     program: "chill",
     // 曲の間（7 秒）は合図だけ。3 回に 1 回、話し手が小声で名乗る
     gap: 7,
+    // 静かな曲に対して時報などの声が大きく聞こえるので、曲を上げて声を下げる（2026-12-03 のユーザーの指定。iPhone で聞いて）
+    musicLevel: 1.3,
+    voiceLevel: 0.6,
     bpm: [60, 72],
     keys: [57, 60, 62, 55],
     progs: [

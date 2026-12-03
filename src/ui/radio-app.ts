@@ -166,12 +166,12 @@ export class RadioApp {
     }
     sound.onRadioCues = (id, cues, names) => {
       this.clearTimers();
-      // 雑学の本: 語り始めから語り終えるまで、語り手と題を出しておく（題は日本語だけなので、英語の画面は語り手の名前だけ）
+      // 雑学の本: 語り始めから語り終えるまで、題を出しておく（題は日本語だけなので、英語の画面は「Trivia」）
       const first = cues[0];
       if (first?.topic) {
         const last = cues[cues.length - 1];
-        const who = names?.[first.speaker];
-        const text = who ? L(`${who.ja}「${first.topic}」`, `${who.en} — Trivia`) : L(`雑学「${first.topic}」`, "Trivia");
+        // 話し手の名前は出さず、題だけ（2026-12-03 のユーザーの指定）
+        const text = L(`「${first.topic}」`, "Trivia");
         // 語りが中心の局（雑学）は、曲の行に今の本の題を出しておく（間奏まで）
         this.topic = { station: id, text: L(`「${first.topic}」`, "Trivia") };
         this.timers.push(setTimeout(() => this.station === id && this.say(text, last.at + last.dur - first.at + 0.4), first.at * 1000));

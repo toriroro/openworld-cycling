@@ -18,10 +18,10 @@
     "target": 4,
     "stage": 0,
     "box": {
-      "top": 84,
-      "bottom": 258,
-      "left": 215,
-      "right": 659,
+      "top": 78.859375,
+      "bottom": 263.140625,
+      "left": 195,
+      "right": 679,
       "vw": 874,
       "vh": 342
     }

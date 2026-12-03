@@ -49,6 +49,8 @@ export class AccountPanel {
   private asking = false;
   /** 読み込み直す。save: 今の状態を保存してから（false なら保存せずに。サーバーの保存を手元に入れた後） */
   onReload: (save: boolean) => void = () => {};
+  /** 読み込み直さずに、今のゲームをログインしたアカウントの保存として続ける（ゲストの保存を移した時・アカウントの保存がまだ無い時） */
+  onKeep: () => void = () => {};
   /** 今の状態をすぐ保存する（ログイン・ログアウトの前） */
   onSaveNow: () => Promise<void> = async () => {};
 
@@ -150,8 +152,12 @@ export class AccountPanel {
           const res = kind === "login" ? await api.login(loginId, pw.value) : await api.register(loginId, pw.value);
           const r = await acc.signIn(res);
           if (r.canTakeGuest) this.renderTakeGuest();
-          else if (r.check !== "conflict") this.onReload(false);
-          else await this.render();
+          else if (r.check === "conflict") await this.render();
+          else if (r.check !== "updated" && !(await acc.accountHasLocal())) {
+            // アカウントの保存がまだ無い: 読み込み直さずにそのまま続ける（2026-12-03 のユーザーの指定）
+            this.onKeep();
+            await this.render();
+          } else this.onReload(false);
         } catch (e) {
           err.textContent = tr(e instanceof ApiError ? e.message : "ログインできなかった");
         }
@@ -169,7 +175,10 @@ export class AccountPanel {
     const actions = h("div", "account-actions", "", this.body);
     btn("このアカウントへ移す", actions, "primary").addEventListener("click", () => void this.run(async () => {
       await acc.takeGuestData();
-      this.onReload(false);
+      // 移した保存は今のゲームと同じなので、読み込み直さずにそのまま続ける
+      this.asking = false;
+      this.onKeep();
+      await this.render();
     }));
     btn("移さない", actions).addEventListener("click", () => this.onReload(false));
   }

@@ -142,6 +142,7 @@ export class RadioVoice {
   /** 曲の間が来た: 台詞を選び、声を置く。字幕に使う台詞を返す（台本がまだ無ければ空） */
   onBreak(station: StationId, b: RadioBreak, info: RadioInfo): VoiceCue[] {
     if (!this.script) return [];
+    this.out.gain.setValueAtTime(VOICE_GAIN * (STATIONS[station].voiceLevel ?? 1), this.ctx.currentTime);
     const items = this.manifest?.items ?? {};
     const r = planBreak({
       script: this.script,

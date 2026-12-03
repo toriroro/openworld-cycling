@@ -1,0 +1,16 @@
+{
+  "rmsPlaying": 0.017363084923299462,
+  "toHomeMs": 19,
+  "titleVisible": true,
+  "shown": true,
+  "rmsHome": 0.03433153838068001,
+  "gains": {
+    "radio": 0,
+    "env": 0
+  },
+  "gainsBack": {
+    "radio": 0.497,
+    "env": 0.993
+  },
+  "errors": []
+}

@@ -2,6 +2,8 @@
 // 描画と画面は sim の状態を読むだけ（モック仕様 3.3）。
 // 保存（モック仕様 7.3）: 現在地・総距離・獲得標高・走行時間・走った区間・スタンプ・設定・装いを platform の保存に残し、起動時は続きから始める。
 
+import { ResultToast } from "./ui/result-toast.ts";
+import { DragPlace, resetPlaces } from "./ui/drag-place.ts";
 import { SoundSystem } from "./audio/sound.ts";
 import { MoneyToast } from "./ui/money-toast.ts";
 import { OmakaseReport } from "./ui/omakase-report.ts";
@@ -46,7 +48,7 @@ import { type Talk, talkHash, talkLine, talkLook, type TalkLook } from "./shared
 import { compass, LandmarkBook } from "./ui/landmark-book.ts";
 import { arrivedAt, isLandmarkStamp, type LandmarkData, landmarkStampId } from "./shared/world/landmarks.ts";
 import { achievements, isFast, isPerfectDay } from "./shared/achievements.ts";
-import { nearestOnNetwork } from "./sim/route-plan.ts";
+import { nearestOnNetwork, planRoute } from "./sim/route-plan.ts";
 import type { RoadClient } from "./workers/road-client.ts";
 import { type BleDevice, DEFAULT_CW, type DeviceRole, TrainerLink } from "./sim/trainer/link.ts";
 import { smoothedGrade, trainerGrade } from "./sim/trainer/grade.ts";
@@ -61,7 +63,7 @@ import { JOURNEY_MAX_S, JourneySim } from "./sim/journey.ts";
 import { JourneyPanel } from "./ui/journey-panel.ts";
 import { AddressBook, type AddressPoint, banchiAt, shortAddress } from "./shared/world/address.ts";
 import type { Junction } from "./shared/world/types.ts";
-import { CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
+import { cancelFee, CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
 import { closeMask, closeReasonEn, mineId, newsLines, newsText, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
@@ -347,7 +349,7 @@ export class Game {
   /** 通れない所に当たった知らせを最後に出した時と、その時の当たりの番号 */
   private gateNoteAt = -1e9;
   private gateSeen = 0;
-  private openPts: { n: number; list: AddressPoint[] } | null = null;
+  private openPts: { n: string; list: AddressPoint[] } | null = null;
   /** 配達の範囲の丁目ごとの止まる所（道路の全部から。面した走れる道の無い丁目は無い。配達の草案 24.4） */
   private spots: Map<string, RoadSpot> | null = null;
   /** 車で止まれる所（自転車道を除いた道路から。配達の草案 36.13） */
@@ -525,8 +527,10 @@ export class Game {
   /** 開発の確かめで全部を出す（?unlock=all） */
   private readonly unlockAll = typeof location !== "undefined" && new URLSearchParams(location.search).get("unlock") === "all";
   /** 段で出し分けるメニューのボタン */
-  private stageBtns: { gear?: HTMLButtonElement; ranking?: HTMLButtonElement; company?: HTMLButtonElement; guide?: HTMLButtonElement } = {};
+  private stageBtns: { gear?: HTMLButtonElement; ranking?: HTMLButtonElement; app?: HTMLButtonElement; company?: HTMLButtonElement; guide?: HTMLButtonElement } = {};
   private joinCard: JoinCard | null = null;
+  /** 届けた時の左下の知らせ（押すと届けた画面） */
+  private resultToast!: ResultToast;
   /** 段が開いた時の説明（開放の草案 7 章）。pending は知らせた段と、出してよくなる時 */
   private stageGuide: StageGuide | null = null;
   private stageGuidePending: { stage: number; at: number; until: number } | null = null;
@@ -565,6 +569,13 @@ export class Game {
     this.hud.onRest = (k) => this.restNearest(k);
     // 小地図と世界地図（モック仕様 7.4）
     this.minimap = new Minimap(this.hud.root, () => this.toggleMap());
+    // 小地図とスマホは指で引いて画面の好きな所へ（2026-12-03 のユーザーの指定。drag-place.ts）
+    {
+      const w = this.minimap.wrap;
+      const drag = new DragPlace(w, "minimap");
+      // 画面の左寄りでは、＋－を円の右に出す（画面の外へはみ出さないように）
+      drag.onPlace = (r) => w.classList.toggle("zoom-right", r.left < 50);
+    }
     this.mapOverlay = new MapOverlay(roads.seed, view.world);
     this.mapOverlay.onClearGoal = () => {
       this.goalLandmark = null;
@@ -692,7 +703,9 @@ export class Game {
     // 配達（北海道の世界。配達の草案 13 章、D0）
     this.deliveryStrip = new DeliveryStrip(this.hud.root);
     this.offerCard = new OfferCard(this.hud.root);
+    this.resultToast = new ResultToast(this.hud.root);
     this.phone = new OrderPhone(this.hud.root);
+    new DragPlace(this.phone.root, "phone", (t) => !t.closest(".phone-list"));
     this.talkToast = new TalkToast(this.hud.root);
     this.phone.onAccept = (no) => this.acceptFromPhone(no);
     this.radioApp = new RadioApp(this.phone, this.hud.root, this.sound, () => this.radioInfo());
@@ -888,6 +901,7 @@ export class Game {
       },
       "other",
     );
+    this.settingsPanel.addButton("小地図とスマホを元の場所へ", () => resetPlaces());
     this.hud.addButton("ホームへ", () => this.showTitle(), "other");
     if (opts.start) {
       // ホームで、読み込んでいなかった遊び方を選んだ後（main.ts の ?start=）: ホームを通さずに始める
@@ -1335,7 +1349,9 @@ export class Game {
     this.paused = true;
     if (this.mapOverlay.isOpen) this.mapOverlay.close();
     this.hud.root.classList.add("hidden");
-    void this.save().then(() => this.showHome(this.snapshot()));
+    // 先にホームを出し、保存は次の描画の後に（前は保存を待ってから出していて、アプリでは端末への書き込みを待つ間 数秒止まって見えた。2026-12-03）
+    this.showHome(this.snapshot());
+    requestAnimationFrame(() => setTimeout(() => void this.save(), 0));
   }
 
   /** 送る影の記録の頭: 遊び方・乗り物・装い・自分の業者（造語の名前と色） */
@@ -1856,11 +1872,11 @@ export class Game {
     this.deliveryPanel.onCancel = (i) => {
       const d = this.deliveries[i];
       if (!d) return;
-      this.deliveries = this.deliveries.filter((x) => x !== d);
-      if (d.order.no === this.waitingNo) this.waitingPerson = null;
       this.deliveryPanel.hide();
-      if (i === 0 && this.delivery) this.guideTo(this.delivery.target);
+      this.cancelDelivery(d.order.no);
     };
+    this.phone.onCancel = (no) => this.cancelDelivery(no);
+    this.phone.cancelFee = cancelFee;
     this.deliveryPanel.onFocus = (i) => {
       const d = this.deliveries[i];
       if (!d) return;
@@ -1908,6 +1924,11 @@ export class Game {
     this.hud.addButton("配達", () => {
       this.hud.toggleMenu(false);
       this.openDelivery();
+    });
+    // 出前アプリを途中で替える（2026-12-03 のユーザーの指定。始めに選んだ後でも）
+    this.stageBtns.app = this.hud.addButton("アプリを替える", () => {
+      this.hud.toggleMenu(false);
+      this.switchApp();
     });
     this.stageBtns.ranking = this.hud.addButton("順位", () => {
       this.hud.toggleMenu(false);
@@ -2008,18 +2029,8 @@ export class Game {
       },
       "mode",
     );
-    this.hud.addSelect(
-      "閉じている間",
-      [
-        ["on", "おまかせで配達"],
-        ["off", "何もしない"],
-      ],
-      this.settings.omakase ? "on" : "off",
-      (v) => {
-        this.settings.omakase = v === "on";
-        void this.save();
-      },      "mode",
-    );
+    // 「閉じている間 おまかせで配達」の選択は出さない（2026-12-03 のユーザーの決定: 自動の配達はアプリを独立させてから。
+    // A-5 で、ホームへ戻る時に「裏で配達を回しておくか」を聞く形で作る。アプリの奪い合いの草案 7.1）
   }
 
   /**
@@ -2030,6 +2041,8 @@ export class Game {
     this.hiddenAt = 0;
     if (this.mode !== "delivery" || !this.settings.omakase || !Number.isFinite(from) || this.omakaseReport.isOpen) return null;
     if ((this.market?.state ?? this.economySaved)?.player.company) return null;
+    // アプリを独立させるまでは自動の配達は無し（2026-12-03 のユーザーの決定。草案 7.1）。独立の後は A-5 で作る
+    if (!this.market?.own()) return null;
     const seed = omakaseSeed(this.view.world.saveKey);
     const r = runOmakase({ seed, from, to: Date.now(), gear: this.gear, energy: this.stamina.energyShare * 100 });
     if (!r.slots) return null;
@@ -2267,7 +2280,14 @@ export class Game {
         (no) => {
           const seed = orderSeed(this.worldUnix());
           const regular = hasRegular && this.streetWork && (!this.appOn || hash(seed, no, 0x7e9) % 3 === 0) ? this.streetWork.regularPlaces(p.x, p.z, 800, this.regulars) : [];
-          const o = regular.length ? makeOrder(this.openPoints(), p.x, p.z, no, seed, { pickups: regular.filter((r) => this.inOpenArea(r.x, r.z)), source: "regular" }) : this.appOn ? this.appOrder(p.x, p.z, no, seed) : null;
+          // 受け取り・届け先へ経路が引けない注文は作らない（開いた地区の丁目でも、止まる道が閉じた地区の側にある所。2026-12-03 のユーザーの指摘）。
+          // 引けなかった所は覚えて候補から外し、作り直す
+          let o: DeliveryOrder | null = null;
+          for (let k = 0; k < 4; k++) {
+            o = regular.length ? makeOrder(this.openPoints(), p.x, p.z, no, seed, { pickups: this.reachableOnly(regular.filter((r) => this.inOpenArea(r.x, r.z))), source: "regular" }) : this.appOn ? this.appOrder(p.x, p.z, no, seed) : null;
+            if (!o || this.orderReachable(o)) break;
+            o = null;
+          }
           // 雨の日は報酬が上がる（2026-12-01）
           if (o) o.reward = rainReward(o.reward, this.weatherNow.kind === "rain");
           // 独立した自分のアプリの得意に合う注文は報酬が上がる（アプリの奪い合いの草案 13 章）
@@ -2368,7 +2388,7 @@ export class Game {
       const o = makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: CAR_DROP_RANGE }) ?? (this.driving ? makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: CAR_NEAR_DROP }) : null);
       if (o) return o;
     }
-    let open = shops.filter((s) => this.inOpenArea(s.x, s.z));
+    let open = this.reachableOnly(shops.filter((s) => this.inOpenArea(s.x, s.z)));
     let points: Place[] = this.openPoints();
     // 所属のアプリの得意で注文の混ざり方を変える（アプリの奪い合いの草案 13 章。app-style.ts）
     const style = this.joinedStyle();
@@ -2463,7 +2483,7 @@ export class Game {
     const ask = sw.askAt(p.x, p.z);
     if (!ask) return;
     const order = sw.orderFor(ask, this.openPoints(), ++this.orderNo, orderSeed(this.worldUnix()));
-    if (!order) {
+    if (!order || !this.orderReachable(order)) {
       // 届け先が作れない所（範囲の端など）。同じ人・家にはもう頼まれない
       sw.used.add(ask.kind === "errand" ? ask.errand.id : ask.flag.id);
       return;
@@ -3520,10 +3540,76 @@ export class Game {
   private openPoints(): AddressPoint[] {
     const all = this.deliveryArea?.points ?? [];
     // 車で乗っている時は、車で止まれる所のある丁目だけ（配達の草案 36.13）
-    const n = this.areas.size * 2 + (this.driving ? 1 : 0);
+    const n = `${[...this.areas].join()}|${this.driving ? 1 : 0}|${this.unreachable.names.size}`;
     const car = this.driving ? this.carSpots : null;
-    if (this.openPts?.n !== n) this.openPts = { n, list: all.filter((p) => this.areas.has(this.areaRules.areaOf(p)) && (!car || car.has(p.name))) };
+    if (this.openPts?.n !== n) this.openPts = { n, list: this.reachableOnly(all.filter((p) => this.areas.has(this.areaRules.areaOf(p)) && (!car || car.has(p.name)))) };
     return this.openPts.list;
+  }
+
+  /** 経路が引けなかった所（開いた地区・乗り物が替わったら忘れる） */
+  private unreachable: { key: string; names: Set<string>; ok: Set<string> } = { key: "", names: new Set(), ok: new Set() };
+
+  private reachKey(p: Place) {
+    return `${p.name}|${Math.round(p.x)}|${Math.round(p.z)}`;
+  }
+
+  private reachState() {
+    const key = `${[...this.areas].join()}|${this.driving ? 1 : 0}`;
+    if (this.unreachable.key !== key) this.unreachable = { key, names: new Set(), ok: new Set() };
+    return this.unreachable;
+  }
+
+  /** 経路が引けないと分かっている所を除く */
+  private reachableOnly<T extends Place>(list: T[]): T[] {
+    const st = this.reachState();
+    return st.names.size ? list.filter((p) => !st.names.has(this.reachKey(p))) : list;
+  }
+
+  /** 今いる所から p の止まる所へ、通れない所を避けて経路が引けるか（結果は覚える） */
+  private placeReachable(p: Place): boolean {
+    const ride = this.ride;
+    const gate = this.areaGate();
+    if (!ride?.road || !gate) return true;
+    const st = this.reachState();
+    const k = this.reachKey(p);
+    if (st.ok.has(k)) return true;
+    if (st.names.has(k)) return false;
+    const spot = this.spotOf(p);
+    const at = spot ?? p;
+    const pos = ride.pos;
+    const ok = !!(planRoute(this.roads.net, { ...pos, dir: 1 }, at.x, at.z, "short", !!this.driving, gate) ?? planRoute(this.roads.net, { ...pos, dir: -1 }, at.x, at.z, "short", !!this.driving, gate));
+    (ok ? st.ok : st.names).add(k);
+    return ok;
+  }
+
+  /**
+   * 受けた注文をやめる（2026-12-03 のユーザーの指定）。罰金（cancelFee。報酬の 2 割、少なくとも 100 円）を払い、残りの注文へ向かう。
+   * 所持金が足りなくても払う（0 より下にはしない）
+   */
+  private cancelDelivery(no: number) {
+    const d = this.deliveries.find((x) => x.order.no === no);
+    if (!d) return;
+    const wasFirst = d === this.deliveries[0];
+    const fee = cancelFee(d.order.reward);
+    this.money = Math.max(0, this.money - fee);
+    this.deliveries = this.deliveries.filter((x) => x !== d);
+    if (d.order.no === this.waitingNo) this.waitingPerson = null;
+    this.deliveryNote = null;
+    if (wasFirst) {
+      const next = this.delivery;
+      if (next) this.guideTo(next.target);
+      else {
+        this.ride?.setGoal(null);
+        this.setPace(0);
+      }
+    }
+    this.hud.flash(L(`注文をやめた（罰金 ${fee.toLocaleString("ja-JP")} 円）`, `Order canceled (fee ${yen(fee)})`), "hit");
+    void this.save();
+  }
+
+  /** 注文の受け取りと届け先の両方へ経路が引けるか */
+  private orderReachable(o: DeliveryOrder): boolean {
+    return this.placeReachable(o.pickup) && this.placeReachable(o.dropoff);
   }
 
   /** 開いて寄る所にまだ寄っていない地区 */
@@ -3827,6 +3913,15 @@ export class Game {
         done: () => !head || head.phase !== "pickup" || !this.deliveries.includes(head),
       },
       {
+        // ラジオの紹介（2026-12-03 のユーザーの指定）: 初めて届け終えて、次の注文を受ける前。右上の印からラジオのアプリを開ける
+        id: "radio",
+        when: () => this.delivered >= 1 && !this.deliveries.length && !this.radioApp.station,
+        text: L("ラジオも聞けるよ！ 右上の印からラジオを開くと、曲・ニュース・雑学の局を選べるよ。", "You can listen to the radio too! Open Radio from the icon at the top right to pick music, news or trivia."),
+        target: () => root.querySelector<HTMLElement>(".phone-apps-btn"),
+        done: () => !!this.radioApp.station,
+        seconds: 15,
+      },
+      {
         id: "legs",
         when: () => !this.driving && this.stamina.legsShare < 0.5,
         text: "脚は急ぐ・上り坂で減り、ゆっくり走ると戻ります。尽きると速さが落ちます。",
@@ -3872,7 +3967,7 @@ export class Game {
       {
         id: "car",
         when: () => !own && !this.ownCar && this.gear === "carrier" && this.wallet >= USED_KEI.price && this.feat.company,
-        text: "中古の軽自動車が買えます。メニューの「装備」から。車で 2 件、車の注文も受けられます。",
+        text: "中古の軽自動車が買えます。メニューの「装備」から。車で 3 件、車の注文も受けられます。",
         target: () => this.menuTarget("装備"),
         closeOnPress: false,
         done: () => this.deliveryPanel.isOpen || this.ownCar,
@@ -3951,6 +4046,8 @@ export class Game {
     this.stageBtns.gear?.classList.toggle("hidden", !f.shops);
     this.stageBtns.ranking?.classList.toggle("hidden", !f.turf);
     this.stageBtns.company?.classList.toggle("hidden", !f.company);
+    // 自分のアプリを興した後は出さない（所属を替えると自分のアプリが宙に浮く）
+    this.stageBtns.app?.classList.toggle("hidden", !this.market || !!this.market.own() || this.unlockAll);
     this.offerJoin();
   }
 
@@ -4011,15 +4108,8 @@ export class Game {
     if (this.joinCard?.isOpen || this.coach?.showing || this.stageGuide?.isOpen || this.stageGuidePending || this.watching || this.paused) return;
     if (this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.rankingPanel.isOpen || this.mapOverlay.isOpen) return;
     if ((this.ride?.speed ?? 0) > 0.5) return;
-    // 縄張りの広い順に 4 つまで（島の出前アプリ。APP_LINEUP）。説明は大手か中堅かと得意（13 章。得意の無い前の業者は方針）
-    const choices = m.state.companies
-      .filter((c) => !c.player && c.closed === null)
-      .map((c) => ({ c, area: m.now.entities.find((e) => e.id === c.id)?.area ?? 0 }))
-      .sort((a, b) => b.area - a.area)
-      .slice(0, 4)
-      .map(({ c }) => ({ id: c.id, name: c.name, color: c.color, note: `${tr(KIND_LABELS[kindOf(c.staff)])}${L("・", " · ")}${c.style ? L(APP_STYLE_LABELS[c.style].ja, APP_STYLE_LABELS[c.style].en) : tr(POLICY_LABELS[c.policy])}` }));
     const card = (this.joinCard ??= new JoinCard(this.hud.root));
-    card.show(choices, (id) => {
+    card.show(this.appChoices(), (id) => {
       if (id) this.joinCompany(id);
       else {
         this.joinAnswered = true;
@@ -4027,6 +4117,40 @@ export class Game {
       }
       this.unlockCheckAt = 0;
     });
+  }
+
+  /** 選べる出前アプリ: 縄張りの広い順に 4 つまで（島の出前アプリ。APP_LINEUP）。説明は大手か中堅かと得意（13 章。得意の無い前の業者は方針） */
+  private appChoices() {
+    const m = this.market;
+    if (!m) return [];
+    const now = m.state.player.company;
+    return m.state.companies
+      .filter((c) => !c.player && c.closed === null)
+      .map((c) => ({ c, area: m.now.entities.find((e) => e.id === c.id)?.area ?? 0 }))
+      .sort((a, b) => b.area - a.area)
+      .slice(0, 4)
+      .map(({ c }) => ({
+        id: c.id,
+        name: c.name,
+        color: c.color,
+        note: `${c.id === now ? L("今のアプリ・", "Current · ") : ""}${tr(KIND_LABELS[kindOf(c.staff)])}${L("・", " · ")}${c.style ? L(APP_STYLE_LABELS[c.style].ja, APP_STYLE_LABELS[c.style].en) : tr(POLICY_LABELS[c.policy])}`,
+        current: c.id === now,
+      }));
+  }
+
+  /** 出前アプリを替える（メニューから。手持ちの注文はそのまま届けられる） */
+  private switchApp() {
+    const m = this.market;
+    if (!m || m.own()) return;
+    const card = (this.joinCard ??= new JoinCard(this.hud.root));
+    card.show(
+      this.appChoices(),
+      (id) => {
+        if (id && id !== m.state.player.company) this.joinCompany(id);
+      },
+      false,
+      true,
+    );
   }
 
   /** 段の道筋（配達の草案 36 章 D8b） */
@@ -4815,7 +4939,13 @@ export class Game {
       const lateMin = r.late ? Math.max(1, Math.ceil((r.elapsed - r.order.limit) / 60)) : 0;
       this.say(talkLine({ scene: "dropoff", seed, share: r.elapsed / r.order.limit, lateMin }), seed);
     }
-    this.deliveryPanel.showResult(r, this.money, this.delivered, this.onTime, extra);
+    // 届けた画面は押した時だけ。まず左下に概要を出す（カットインが済んでから。2026-12-03 のユーザーの指定）
+    const money = this.money, count = this.delivered, onTime = this.onTime;
+    this.resultToast.onOpen = () => this.deliveryPanel.showResult(r, money, count, onTime, extra);
+    this.resultToast.show(
+      { badge: r.late ? "遅れ" : r.bonus > 0 ? "早着" : "期限内", reward: r.reward, elapsed: r.elapsed, ridden: r.ridden, today: ds.delivered },
+      () => this.hud.cutInShowing,
+    );
     void this.save();
   }
 
@@ -5237,6 +5367,7 @@ export class Game {
       riding: !!this.ride && !this.paused && !this.stop && !document.hidden,
       traffic: this.paused || document.hidden ? 0 : this.trafficLoudness(),
       rain: document.hidden ? 0 : this.view.env.rain,
+      vehicle: this.driving ? "car" : "bike",
       ...this.ambience(this.paused || document.hidden),
     });
     const ride = this.ride;

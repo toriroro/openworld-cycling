@@ -1,6 +1,7 @@
 // 北海道の世界の電柱・電線と街灯（北海道の草案 26 章）。置き場所は変換で決める（scripts/hokkaido/poles.ts）。
 // 範囲の電柱・変圧器・防犯灯・街灯を 1 つの形に焼き込み（影を落とす近くの分と遠くの分の 2 つ）、電線は 1 つの線の集まりにする（描画命令 3）。
 // 灯りは夜と霧で光らせる（道を照らす光源は作らない。車の灯火と同じ）。
+// 夜は灯りの下の地面に、加算で淡い光の輪を重ねて、照らされているように見せる（2026-12-03 のユーザーの指定。iPhone で夜が暗かったため）。
 
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -72,6 +73,44 @@ function glowMaterial(lights: { value: number }): THREE.MeshStandardMaterial {
   return m;
 }
 
+/** 光の輪: 灯具の真下（局所座標）と半径 (m)、強さ【初期値】 */
+const POOL = { street: { x: 2.2, z: 0, r: 12 }, lamp: { x: 0, z: 1.45, r: 8 } } as const;
+const POOL_STRENGTH = 0.32;
+const POOL_COLOR = new THREE.Color("#ffd9a0");
+/** 光の輪を地面から浮かせる高さ (m) */
+const POOL_LIFT = 0.25;
+
+/** 光の輪の材質: 四角の真ん中ほど明るく、縁で 0。加算で重ね、遠くは薄くする */
+function poolMaterial(lights: { value: number }): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: { uLights: lights, uColor: { value: POOL_COLOR }, uStrength: { value: POOL_STRENGTH } },
+    vertexShader: `
+      varying vec2 vUv;
+      varying float vDist;
+      void main() {
+        vUv = uv;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vDist = distance(wp.xyz, cameraPosition);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }`,
+    fragmentShader: `
+      uniform float uLights;
+      uniform vec3 uColor;
+      uniform float uStrength;
+      varying vec2 vUv;
+      varying float vDist;
+      void main() {
+        float d = length(vUv);
+        float a = 1.0 - smoothstep(0.0, 1.0, d);
+        a = a * a * uLights * uStrength * (1.0 - smoothstep(160.0, 320.0, vDist));
+        gl_FragColor = vec4(uColor * a, 1.0);
+      }`,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+}
+
 type Kind = "pole" | "transformer" | "lamp" | "street";
 
 export class RealPoles {
@@ -81,6 +120,7 @@ export class RealPoles {
   shadowRange = 220;
   private readonly lights = { value: 0 };
   readonly material: THREE.MeshStandardMaterial;
+  private readonly poolMat: THREE.ShaderMaterial;
   private readonly wireMat = new THREE.LineBasicMaterial({ color: "#26282a", transparent: true, opacity: 0.6 });
   private readonly geos = shapes();
   private objects: (THREE.Mesh | THREE.LineSegments)[] = [];
@@ -103,6 +143,7 @@ export class RealPoles {
   ) {
     this.group.name = "real-poles";
     this.material = glowMaterial(this.lights);
+    this.poolMat = poolMaterial(this.lights);
   }
 
   setQuality(light: boolean) {
@@ -115,6 +156,7 @@ export class RealPoles {
   /** 灯りの明るさ（0 = 昼、夜と霧で上げる） */
   setLights(v: number) {
     this.lights.value = v;
+    for (const o of this.objects) if (o.name === "real-poles:pools") o.visible = v > 0.01;
   }
 
   setOrigin(x: number, z: number) {
@@ -167,6 +209,11 @@ export class RealPoles {
     const yOf = (o: number) => (Number.isNaN(D[o + 1]) ? this.heights.height(D[o], D[o + 2]) : D[o + 1]);
     const inst: Record<Kind, number[]> = { pole: [], transformer: [], lamp: [], street: [] };
     const wires: number[] = [];
+    const pools: number[] = [];
+    const pool = (rec: number[], at: { x: number; z: number; r: number }) => {
+      const ca = Math.cos(rec[3]), sa = Math.sin(rec[3]);
+      pools.push(rec[0] + at.x * ca + at.z * sa, rec[1], rec[2] - at.x * sa + at.z * ca, at.r);
+    };
     let poles = 0, streetlights = 0, spans = 0;
     for (const [off, count] of this.data.index.poles[k]) {
       let prev = -1;
@@ -180,11 +227,15 @@ export class RealPoles {
           const rec = [D[o] - bx, y, D[o + 2] - bz, Math.atan2(-D[o + 4], D[o + 3])];
           if (f & POLE_FLAGS.streetlight) {
             inst.street.push(...rec);
+            pool(rec, POOL.street);
             streetlights++;
           } else {
             inst.pole.push(...rec);
             if (f & POLE_FLAGS.transformer) inst.transformer.push(...rec);
-            if (f & POLE_FLAGS.lamp) inst.lamp.push(...rec);
+            if (f & POLE_FLAGS.lamp) {
+              inst.lamp.push(...rec);
+              pool(rec, POOL.lamp);
+            }
             poles++;
           }
         }
@@ -242,7 +293,7 @@ export class RealPoles {
         }
       }
     }
-    const b: CellBake = { bx, bz, P, N, C: Cl, G, W: Float32Array.from(wires), poles, streetlights, spans, provisional };
+    const b: CellBake = { bx, bz, P, N, C: Cl, G, W: Float32Array.from(wires), L: Float32Array.from(pools), poles, streetlights, spans, provisional };
     this.cellCache.delete(k);
     this.cellCache.set(k, b);
     // 古い区画を忘れる（頁は捨てないので、また来たら焼き直す）
@@ -317,6 +368,34 @@ export class RealPoles {
       l.name = "real-poles:wires";
       this.objects.push(l);
     }
+    // 光の輪（1 つの形。影は落とさない）
+    let nl = 0;
+    for (const { b } of bakes) nl += b.L.length / 4;
+    if (nl) {
+      const P = new Float32Array(nl * 12), U = new Float32Array(nl * 8), I = new Uint32Array(nl * 6);
+      let q = 0;
+      for (const { b } of bakes) {
+        const dx = b.bx - ox, dz = b.bz - oz;
+        for (let i = 0; i < b.L.length; i += 4, q++) {
+          const x = b.L[i] + dx, y = b.L[i + 1] + POOL_LIFT, z = b.L[i + 2] + dz, r = b.L[i + 3];
+          P.set([x - r, y, z - r, x + r, y, z - r, x + r, y, z + r, x - r, y, z + r], q * 12);
+          U.set([-1, -1, 1, -1, 1, 1, -1, 1], q * 8);
+          const v = q * 4;
+          I.set([v, v + 2, v + 1, v, v + 3, v + 2], q * 6);
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(P, 3));
+      g.setAttribute("uv", new THREE.BufferAttribute(U, 2));
+      g.setIndex(new THREE.BufferAttribute(I, 1));
+      g.computeBoundingSphere();
+      const m = new THREE.Mesh(g, this.poolMat);
+      m.name = "real-poles:pools";
+      // 昼は描かない（setLights で切り替える）
+      m.visible = this.lights.value > 0.01;
+      m.renderOrder = 2;
+      this.objects.push(m);
+    }
     let poles = 0, streetlights = 0, spans = 0;
     for (const { b } of bakes) {
       poles += b.poles;
@@ -344,6 +423,8 @@ interface CellBake {
   G: Float32Array;
   /** 電線の線分の点 */
   W: Float32Array;
+  /** 光の輪（x, y, z, 半径） */
+  L: Float32Array;
   poles: number;
   streetlights: number;
   spans: number;
