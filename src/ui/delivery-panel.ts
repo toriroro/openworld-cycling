@@ -3,7 +3,7 @@
 
 import { type DeliveryOrder, type DeliveryResult, ORDER_KIND_LABELS, ORDER_SOURCE_LABELS } from "../shared/delivery.ts";
 import { countUp } from "./count-up.ts";
-import { type GearBikeState, gearBikeSvg } from "./gear-bike.ts";
+import { type GearBikeState, gearBikeSvg, type GearCarState, gearCarSvg } from "./gear-bike.ts";
 import { L, lang, nm, tr, yen } from "../shared/i18n.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
@@ -57,6 +57,8 @@ export class DeliveryPanel {
   /** 個人の中古の軽自動車を買う・乗る・降りる（配達の草案 36.8 の 74） */
   onBuyCar: () => void = () => {};
   onRideCar: (on: boolean) => void = () => {};
+  /** 車の装備から、いちばん近い燃料店へ */
+  onGoCarShop: () => void = () => {};
 
   constructor() {
     this.root = h("div", "stop-panel delivery-panel hidden");
@@ -148,6 +150,28 @@ export class DeliveryPanel {
     if (g.shop) this.button("近くの自転車店へ", () => this.onGoShop(), !g.bike.carrier);
     if (car && !car.has) this.button(L(`中古の軽自動車を買う ${car.price.toLocaleString("ja-JP")} 円`, `Buy used kei car ${yen(car.price)}`), () => this.onBuyCar(), g.bike.carrier, g.money < car.price);
     if (car?.has) this.button(car.driving ? "自転車に戻る" : "軽自動車に乗る", () => this.onRideCar(!car.driving), true);
+    this.button("閉じる", () => this.onClose(), !this.buttons.querySelector(".delivery-primary"));
+  }
+
+  /**
+   * 車に乗っている時の装備（2026-12-04 ユーザーの指定「車に乗り始めても装備が自転車のまま」）: 車の絵で燃料・オイル・ブレーキ・
+   * タイヤの空気を見せる。shop は「近くの燃料店へ」を出すか、note は自転車に戻れない理由など
+   */
+  showCarGear(g: { name: string; car: GearCarState; carry: number; rangeKm: number; winter: boolean; shelf: boolean; money: number; shop: boolean; note: string }) {
+    this.fill("装備", [
+      ["今の乗り物", g.name],
+      ["同時に持てる注文", L(`${g.carry} 件${g.shelf ? "（棚あり）" : ""}`, `${g.carry}${g.shelf ? " (shelf)" : ""}`)],
+      ["燃料で走れる", L(`あと約 ${Math.round(g.rangeKm)} km`, `About ${Math.round(g.rangeKm)} km left`)],
+      ["冬タイヤ", g.winter ? "付いている" : "無し"],
+      ...(g.note ? ([["", g.note]] as [string, string][]) : []),
+      ["所持金", L(`${g.money} 円`, yen(g.money))],
+    ]);
+    this.root.classList.add("gear");
+    const pic = h("div", "gear-bike");
+    pic.innerHTML = gearCarSvg(g.car);
+    this.rows.before(pic);
+    if (g.shop) this.button("近くの燃料店へ", () => this.onGoCarShop(), g.car.fuel < 0.25 || Math.min(g.car.tire, g.car.oil, g.car.brake) < 0.3);
+    this.button("自転車に戻る", () => this.onRideCar(false));
     this.button("閉じる", () => this.onClose(), !this.buttons.querySelector(".delivery-primary"));
   }
 

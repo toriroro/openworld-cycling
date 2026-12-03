@@ -1087,6 +1087,11 @@ export interface Territory {
   day: number;
   /** 丁目ごとの持ち主（entities の番号。−1 は無し） */
   owner: Int16Array;
+  /**
+   * 丁目ごとの、自分（所属・経営の業者。個人の時は無し）の件数の取り分（0〜1。直近 1 か月に件数の無い丁目は NaN）と、
+   * 件数のある丁目のならし。配達アプリに自分のアプリの注文が来る割合に使う（app-orders.ts。アプリの奪い合いの草案 19 章）
+   */
+  mine?: { share: Float32Array; avg: number };
   /** 丁目ごとの 2 番手（entities の番号。−1 は無し）と、1 番・2 番の件数（直近 1 か月。接戦を見る。news.ts） */
   runner: Int16Array;
   lead: Float32Array;
@@ -1169,6 +1174,23 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
       if (r.day > end - WEEK) ents[e].byLine.island.week += r.sales;
     }
   }
+  // 自分のアプリの丁目ごとの取り分（個人の時は作らない）
+  let mine: Territory["mine"];
+  const me = s.player.company ? at.get(s.player.company) : undefined;
+  if (me !== undefined) {
+    const share = new Float32Array(C).fill(NaN);
+    let sum = 0;
+    let n = 0;
+    for (let c = 0; c < C; c++) {
+      let all = 0;
+      for (let e = 0; e < E; e++) all += count[c * E + e];
+      if (all <= 0) continue;
+      share[c] = count[c * E + me] / all;
+      sum += share[c];
+      n++;
+    }
+    mine = { share, avg: n ? sum / n : 0 };
+  }
   const owner = new Int16Array(C).fill(-1);
   const runner = new Int16Array(C).fill(-1);
   const lead = new Float32Array(C);
@@ -1208,7 +1230,7 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
     e.salesMonth = LINES.reduce((p, l) => p + e.byLine[l].month, 0);
     e.line = lineOf(e.byLine);
   }
-  return { day: end, owner, runner, lead, second, entities: ents };
+  return { day: end, owner, mine, runner, lead, second, entities: ents };
 }
 
 // ---- プレイヤーの業者（D4。配達の草案 21 章） ----

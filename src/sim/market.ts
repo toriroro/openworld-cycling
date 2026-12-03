@@ -100,6 +100,13 @@ export class Market {
     return n;
   }
 
+  /** 縄張りを計算し直す（所属を替えた時。自分のアプリの丁目の取り分が替わる。app-orders.ts） */
+  recompute(today: number) {
+    this.now = this.compute(today);
+    this.yesterday = this.compute(today - 1);
+    this.version++;
+  }
+
   /** プレイヤーが届けた。届け先の丁目が場の中なら件数に入れ、縄張りを計算し直す。isleFrom は運輸の荷の受け取りの位置 */
   record(today: number, chome: string, reward: number, late = false, isleFrom?: { x: number; z: number }, bike = false): boolean {
     if (!this.arena.index.has(chome)) return false;
@@ -127,6 +134,20 @@ export class Market {
     if (i === undefined) return null;
     const e = this.now.owner[i];
     return e >= 0 ? this.now.entities[e] : null;
+  }
+
+  /** 丁目での自分のアプリの取り分と、自分のアプリの丁目のならし（個人の時は null。app-orders.ts） */
+  myShare(chome: string): { share: number | null; avg: number } | null {
+    const m = this.now.mine;
+    if (!m) return null;
+    const i = this.arena.index.get(chome);
+    return { share: i === undefined ? null : m.share[i], avg: m.avg };
+  }
+
+  /** 丁目の持ち主が自分（所属・経営の業者）か */
+  mineOwns(chome: string): boolean {
+    const o = this.ownerOf(chome);
+    return !!o && !!this.state.player.company && o.id === this.state.player.company;
   }
 
   /** 接戦の丁目で、自分（所属・経営の業者、無ければ個人）が持ち主か 2 番手（配達アプリの印。草案 5.3） */

@@ -708,10 +708,11 @@ export class Hud {
       this.headingShown += step;
       this.needle.style.transform = `rotate(${-this.headingShown}deg)`;
     }
-    // 2 行目は道の名前・持ち主の業者・行き先までと、知らせだけ（標高・時刻・天候は詳しい数字の方へ。配達の草案 27.6）
+    // 2 行目は道の名前・行き先までと、知らせだけ（標高・時刻・天候は詳しい数字の方へ。配達の草案 27.6）。
+    // その丁目の持ち主の業者は出さない（何の名前か分かりにくい。2026-12-04 のユーザーの指定）
     const goal = st.goalDistance != null ? `${(st.goalDistance / 1000).toFixed(1)} km` : "";
     const goalTo = goal ? L(`  ${st.goalName ?? "行き先"}まで ${goal}`, `  ${tr(st.goalName ?? "行き先")} ${goal}`) : "";
-    const sub = `${st.address && st.roadName ? nm(st.roadName) : ""}${st.owner ? `  ${nm(st.owner)}` : ""}${goalTo}${st.watching ? `  ${tr("眺める")}` : ""}${st.trainerNote ? `  ${tr(st.trainerNote)}` : ""}${st.adventureNote ? `  ${tr(st.adventureNote)}` : ""}`;
+    const sub = `${st.address && st.roadName ? nm(st.roadName) : ""}${goalTo}${st.watching ? `  ${tr("眺める")}` : ""}${st.trainerNote ? `  ${tr(st.trainerNote)}` : ""}${st.adventureNote ? `  ${tr(st.adventureNote)}` : ""}`;
     if (this.whereSub.textContent !== sub) this.whereSub.textContent = sub;
     this.pauseEl.classList.toggle("hidden", !st.paused);
     // ペースで漕ぐ間は「漕ぐ」を出さない（タッチの操作を減らす。配達の草案 27.6）

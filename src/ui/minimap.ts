@@ -131,15 +131,22 @@ export class Minimap {
     const dpr = Math.min(2, devicePixelRatio || 1);
     const W = Math.round(r.width * dpr);
     // 高さも見る（canvas の既定は 300×150 なので、幅がたまたま 300 の時に高さが 150 のまま残っていた）
-    if (this.canvas.width !== W || this.canvas.height !== W) {
-      this.canvas.width = W;
-      this.canvas.height = W;
+    // 円の外に MINIMAP_PAD の余白を取る（円の外の行き先の印を縁の線の上に置いた時、外へはみ出す半分が切れないように。
+    // CSS で canvas を上下左右に 6px ずつ広げてある）。描く座標は円の左上を 0 にしたまま
+    // 余白は canvas と円の幅の差から取る（HUD が縮められていても合う）
+    const cw = this.canvas.getBoundingClientRect().width;
+    const pad = Math.max(0, ((cw - r.width) / 2) * dpr);
+    const P = Math.round(W + 2 * pad);
+    if (this.canvas.width !== P || this.canvas.height !== P) {
+      this.canvas.width = P;
+      this.canvas.height = P;
     }
     const ctx = this.ctx;
     const R = W / 2;
     const k = R / this.radiusM;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, W, W);
+    ctx.clearRect(0, 0, P, P);
+    ctx.setTransform(1, 0, 0, 1, pad, pad);
     ctx.save();
     ctx.beginPath();
     ctx.arc(R, R, R - 1, 0, Math.PI * 2);
@@ -280,12 +287,19 @@ export class Minimap {
       ctx.stroke();
     }
     ctx.restore();
-    // 行き先: 円の中なら印、外なら縁に向きの印
+    // 縁。円の外の行き先の印を縁の線に重ねて描くので、印より先に描く（2026-12-04 のユーザーの指定。前は印の後で、印が縁の内側に見えた）
+    ctx.beginPath();
+    ctx.arc(R, R, R - 1, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,255,255,0.55)";
+    ctx.lineWidth = 2 * dpr;
+    ctx.stroke();
+    // 行き先: 円の中なら印、外なら縁の線に重ねて
     if (m.goal) {
       let [gx, gy] = toScreen(m.goal.x, m.goal.z);
       const ddx = gx - R, ddy = gy - R;
       const d = Math.sqrt(ddx * ddx + ddy * ddy);
-      const lim = R - 8 * dpr;
+      // 円の外: 縁の線の上（内側にあると円の中の行き先と紛らわしい）
+      const lim = R - 1;
       if (d > lim) {
         gx = R + (ddx / d) * lim;
         gy = R + (ddy / d) * lim;
@@ -336,7 +350,8 @@ export class Minimap {
       let [gx, gy] = toScreen(g.x, g.z);
       const ddx = gx - R, ddy = gy - R;
       const d = Math.sqrt(ddx * ddx + ddy * ddy);
-      const lim = R - 9 * dpr;
+      // 円の外: 縁の線の上（上の行き先と同じ。2026-12-04）
+      const lim = R - 1;
       if (d > lim) {
         gx = R + (ddx / d) * lim;
         gy = R + (ddy / d) * lim;
@@ -379,12 +394,6 @@ export class Minimap {
     ctx.lineWidth = 1.5 * dpr;
     ctx.stroke();
     ctx.restore();
-    // 縁
-    ctx.beginPath();
-    ctx.arc(R, R, R - 1, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(255,255,255,0.55)";
-    ctx.lineWidth = 2 * dpr;
-    ctx.stroke();
     // 進む向きが上の時は、縁の北の所に N（字は立てたまま）
     if (heading) {
       const [nx, ny] = toScreen(m.x, m.z - this.radiusM);

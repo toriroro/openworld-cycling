@@ -9,6 +9,7 @@ import { fmtDuration, placeName } from "./delivery-panel.ts";
 import { L, nm, tr, yen } from "../shared/i18n.ts";
 import type { Talk, TalkLook } from "../shared/talk.ts";
 import { talkRow } from "./talk-view.ts";
+import { PHONE_THEME_VARS, type PhoneBrand, phoneTheme } from "./app-theme.ts";
 import { chip, el, kpi, kpis, line, yen as wyen } from "./widgets.ts";
 
 /** アプリの下のタブ（配達の草案 32 章）: 注文（届いた物の一覧）・配達中（持っている注文）・記録（今日と合わせての数） */
@@ -61,6 +62,8 @@ export interface PhoneItem {
   sameWay?: boolean;
   /** 届け先が接戦の丁目（自分が持ち主か 2 番手。経営と縄張り争いの草案 5.3） */
   contested?: boolean;
+  /** 届け先が自分のアプリの商圏（持ち主の丁目。アプリの奪い合いの草案 19 章） */
+  home?: boolean;
   /** 頼む人の言葉（目の前の頼み事・家からの発送。配達の草案 38.2） */
   talk?: { talk: Talk; look: TalkLook } | null;
 }
@@ -71,6 +74,7 @@ interface Row {
   remain: HTMLElement;
   way: HTMLElement;
   fight: HTMLElement;
+  home: HTMLElement;
   from: HTMLElement;
   fromKm: HTMLElement;
   ok: HTMLButtonElement;
@@ -250,6 +254,32 @@ export class OrderPhone {
     this.ticker.classList.toggle("hidden", !text);
   }
 
+  /** 所属・独立した出前アプリ（個人は null） */
+  private brand: PhoneBrand | null = null;
+  private brandKey = "";
+
+  /**
+   * 配達アプリを、所属・独立した出前アプリの名前と見た目にする（null で「配達アプリ」の見た目。アプリの奪い合いの草案 19.3）。
+   * 毎フレーム呼んでよい（変わった時だけ替える）
+   */
+  setBrand(b: PhoneBrand | null) {
+    const key = b ? `${b.name}|${b.color}|${b.style ?? ""}` : "";
+    if (key === this.brandKey) return;
+    this.brandKey = key;
+    this.brand = b;
+    const st = this.root.style;
+    for (const k of PHONE_THEME_VARS) st.removeProperty(k);
+    const t = b ? phoneTheme(b) : null;
+    if (t) for (const [k, v] of Object.entries(t.vars)) st.setProperty(k, v);
+    this.root.classList.toggle("ph-dark", !!t?.dark);
+    for (const s of ["city", "errand", "far", "island"]) this.root.classList.toggle(`ph-${s}`, b?.style === s);
+    const name = this.homeDelivery.querySelector<HTMLElement>(".phone-app-name");
+    if (name) name.textContent = b ? nm(b.name) : tr("配達アプリ");
+    this.homeDelivery.style.setProperty("--ph-accent", b?.color ?? "");
+    this.homeDelivery.classList.toggle("branded", !!b);
+    this.layout();
+  }
+
   /** アプリ・ホーム画面に合わせて、見える物を替える */
   private layout() {
     const d = this.app === "delivery" && !this.home;
@@ -257,7 +287,9 @@ export class OrderPhone {
     this.root.classList.toggle("app-radio", this.app === "radio");
     this.root.classList.toggle("on-home", this.home);
     this.icon.classList.toggle("radio", this.app === "radio");
-    const title = this.home ? L("ホーム", "Home") : this.app === "radio" ? L("ラジオ", "Radio") : tr("配達アプリ");
+    // 出前アプリの見た目は配達アプリを出している時だけ（ラジオ・ホーム画面は今までの見た目）
+    this.root.classList.toggle("branded", d && !!this.brand);
+    const title = this.home ? L("ホーム", "Home") : this.app === "radio" ? L("ラジオ", "Radio") : this.brand ? nm(this.brand.name) : tr("配達アプリ");
     if (this.title.textContent !== title) this.title.textContent = title;
     this.state.classList.toggle("hidden", !d);
     this.tabBar.classList.toggle("hidden", !d);
@@ -426,6 +458,7 @@ export class OrderPhone {
       r.root.classList.toggle("taken", !!it.taken);
       r.way.classList.toggle("hidden", !it.sameWay);
       r.fight.classList.toggle("hidden", !it.contested);
+      r.home.classList.toggle("hidden", !it.home || !!it.contested);
       const from = it.order.pickedAtStart ? L("その場で受け取り", "Pickup here") : placeName(it.order.pickup.name);
       if (r.from.textContent !== from) r.from.textContent = from;
       const fromKm = it.order.pickedAtStart ? "" : km(it.fromHere);
@@ -448,6 +481,7 @@ export class OrderPhone {
     if (o.car) h("span", "phone-kind car-only", "車", top);
     const way = h("span", "phone-kind same-way hidden", "同じ方面", top);
     const fight = h("span", "phone-kind contested hidden", "接戦", top);
+    const home = h("span", "phone-kind turf-home hidden", "商圏", top);
     // 2026-12-02 カードを詰めた（ユーザーの指定）: 報酬と札と届ける期限 / 受け取り / 届け先 / 受付の残りの帯と時間
     h("span", "phone-due", L(`期限 ${fmtDuration(o.limit)}`, `Limit ${fmtDuration(o.limit)}`), top);
     // 受け取りと届け先を 1 行ずつ。頭の点は地図・小地図の印と同じ色（受け取りは桃、届け先は緑）。名前は長いと「…」で切り、距離はいつも見せる
@@ -474,6 +508,6 @@ export class OrderPhone {
       for (const [no, r] of this.rows) r.root.classList.toggle("open", this.selected === no);
       this.onSelect(this.selected);
     });
-    return { root, bar, remain, way, fight, from, fromKm, ok, why, gone: false };
+    return { root, bar, remain, way, fight, home, from, fromKm, ok, why, gone: false };
   }
 }

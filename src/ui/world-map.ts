@@ -191,8 +191,10 @@ export const ROUTE_COLOR = "#2fd0ff";
 export const TARGET_COLORS = { pickup: "#ff4fa3", dropoff: "#35e08a" } as const;
 const TARGET_LABELS = { pickup: "受け取り", dropoff: "届け先" } as const;
 
-/** 縄張りを塗る縮尺の上限 (m/px) */
-const TERRITORY_MPP = 40;
+/** 縄張りを塗る縮尺 (m/px): これより引いた時だけ塗り、TERRITORY_FULL_MPP で塗りきる。
+ * 寄った時（走る道を見る時）は塗らない（道と重なって見づらい。2026-12-04 のユーザーの指定）。前は逆に 40m/px より寄った時だけ塗っていた */
+const TERRITORY_MPP = 6;
+const TERRITORY_FULL_MPP = 9;
 
 /** 丁目の名前を描く縮尺の上限 (m/px): 短い形（北3西4）と、正式の形（北3条西4丁目） */
 const ADDRESS_SHORT_MPP = 2.6;
@@ -794,12 +796,12 @@ export class WorldMap {
 
     // 縄張り（業者の色で丁目を塗る。配達の草案 18 章）
     const on = (k: MapLayerKey) => this.layers.has(k);
-    const terr = on("turf") && this.mpp <= TERRITORY_MPP ? this.opts.game?.territory?.() : null;
+    const terr = on("turf") && this.mpp >= TERRITORY_MPP ? this.opts.game?.territory?.() : null;
     if (terr) {
       const [ax, ay] = [(terr.x0 - v.x0) / this.mpp, (terr.z0 - v.z0) / this.mpp];
       ctx.save();
-      // 濃さは絵の中で決める（自分の商圏は濃く、ほかの業者は薄く。game.ts の territoryLayer）
-      ctx.globalAlpha = 1;
+      // 濃さは絵の中で決める（自分の商圏は濃く、ほかの業者は少し薄く。game.ts の territoryLayer）。引き始めは薄く入れる
+      ctx.globalAlpha = Math.min(1, (this.mpp - TERRITORY_MPP) / (TERRITORY_FULL_MPP - TERRITORY_MPP));
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(terr.image, ax, ay, (terr.x1 - terr.x0) / this.mpp, (terr.z1 - terr.z0) / this.mpp);
       ctx.restore();

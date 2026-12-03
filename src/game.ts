@@ -64,6 +64,8 @@ import { JourneyPanel } from "./ui/journey-panel.ts";
 import { AddressBook, type AddressPoint, banchiAt, shortAddress } from "./shared/world/address.ts";
 import type { Junction } from "./shared/world/types.ts";
 import { raceGapFactor, raceShare } from "./shared/order-race.ts";
+import { APP_ORDERS, isMyAppOrder } from "./shared/app-orders.ts";
+import type { PhoneBrand } from "./ui/app-theme.ts";
 import { handoverWalk, REGULAR_BIKE_STEP, cancelFee, CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
 import { closeMask, closeReasonEn, mineId, newsLines, newsText, rivalLine } from "./shared/news.ts";
@@ -107,7 +109,7 @@ import type { PhoneInfo } from "./ui/order-phone.ts";
 import { KIND_LABELS, kindOf, POLICY_LABELS, DRIVE_CARRY, type DriveKind, driveCheck, setDrive, VEHICLES } from "./shared/economy.ts";
 import { PlayerCar } from "./render/player-car.ts";
 import { applyMod, type CarMods, type ModId, modBlock, modCost, NO_MODS, PAINT, PAINT_CHOICES, SHELF, USED_KEI, WINTER } from "./shared/car-care.ts";
-import { CAR_PART_LABELS, CAR_PARTS, type CarCare, carEffects, type CarService, carServiceBlock, carServicePrice, CAR_SERVICES, driveWear, freshCar, RESCUE, rescueCar, serviceCar, SNOW_CAR, snowCarEffects, TANK, worstCarPart } from "./shared/car-care.ts";
+import { CAR_PART_LABELS, CAR_PARTS, type CarCare, carEffects, type CarService, carServiceBlock, carServicePrice, CAR_SERVICES, driveWear, freshCar, RESCUE, rescueCar, serviceCar, SNOW_CAR, snowCarEffects, TANK, KM_PER_L, worstCarPart } from "./shared/car-care.ts";
 import { PACE_LABELS } from "./shared/stamina.ts";
 
 /** 段の知らせ（カットイン）から説明を出すまで (ms)【初期値】 */
@@ -1926,8 +1928,22 @@ export class Game {
       this.openGear();
     };
     this.deliveryPanel.onRideCar = (on) => {
-      this.gearNote = this.ridePersonal(on) ?? "";
+      // 業者の車は経営の「自分で乗る車」を外す。個人の中古の軽自動車は乗り降り
+      this.gearNote = (!on && this.market?.own() ? this.chooseDrive(null) : this.ridePersonal(on)) ?? "";
       this.openGear();
+    };
+    // 車の装備から、いちばん近い燃料店（3km 以内）へ
+    this.deliveryPanel.onGoCarShop = () => {
+      this.deliveryPanel.hide();
+      const ride = this.ride;
+      if (!ride?.road || this.watching || this.restAction || this.shopOut) return;
+      const p = ride.pose();
+      const d = (s: RestStop) => Math.hypot(s.roadX - p.x, s.roadZ - p.z);
+      const st = this.restsForMap()
+        .filter((s) => s.kind === "car" && this.roads.net.roads.has(s.road) && d(s) < 3000)
+        .sort((a, b) => d(a) - d(b))[0];
+      if (st) this.goToRest(st);
+      else this.hud.flash(L("3km 以内に燃料店が無い", "No fuel dealer within 3 km"), "hit");
     };
     // リアキャリアは自転車店で買う（2026-12-03 ユーザーの指定）。装備の札からはいちばん近い自転車店へ向かう
     this.deliveryPanel.onGoShop = () => {
@@ -2289,6 +2305,7 @@ export class Game {
     // サイクリングでもスマートフォンを出す（ラジオのアプリだけ。App Store の草案 7.13）
     this.phone.show((!!area || this.mode === "cycling") && !this.watching && !this.restCard.isOpen);
     this.phone.setDeliveryOn(!!area);
+    this.phone.setBrand(this.phoneBrand());
     this.radioApp.update(!!this.driving && !this.watching);
     if (area && ride) this.phone.setInfo(this.phoneInfo(time));
     this.checkUnlock();
@@ -2333,11 +2350,13 @@ export class Game {
           if (o) o.reward = rainReward(o.reward, this.weatherNow.kind === "rain");
           // 独立した自分のアプリの得意に合う注文は報酬が上がる（アプリの奪い合いの草案 13 章）
           if (o) o.reward = styleReward(o.reward, this.ownStyle(), this.orderClass(o));
+          // 届くのは自分のアプリの注文だけ。届け先の丁目の取り分が多いほど来やすい（アプリの奪い合いの草案 19 章。常連の店は別）
+          if (o && o.source !== "regular" && !this.myAppOrder(o, seed, no)) return null;
           return o;
         },
         // 雨の日は注文が増える（間隔が短い。2026-12-01）。所属のアプリの得意で間隔が変わる（13 章）
         // ほかの配達員に取られる分は、届く間隔を縮めて補う（取り合い。order-race.ts）
-        feedGapFactor(this.areas.size, this.areaRules.areas.length) * (this.weatherNow.kind === "rain" ? RAIN_ORDERS.gap : 1) * (this.joinedStyle() ? APP_STYLE_RULES[this.joinedStyle()!].gap : 1) * raceGapFactor(raceShare(this.delivered)),
+        feedGapFactor(this.areas.size, this.areaRules.areas.length) * (this.weatherNow.kind === "rain" ? RAIN_ORDERS.gap : 1) * (this.joinedStyle() ? APP_STYLE_RULES[this.joinedStyle()!].gap : 1) * raceGapFactor(raceShare(this.delivered)) * (this.market?.state.player.company ? APP_ORDERS.gap : 1),
         raceShare(this.delivered),
       );
     const limit = this.carry();
@@ -2351,12 +2370,37 @@ export class Game {
       here: false,
       sameWay: this.deliveries.length > 0 && sameWay(it.order, this.deliveries),
       contested: this.contestedDrop(it.order),
+      home: this.homeDrop(it.order),
       talk: null as { talk: Talk; look: TalkLook } | null,
     }));
     // 目の前の頼み事・家からの発送も配達アプリの一覧の先頭に出す（受ける所をアプリにそろえる。30 章）
     const c = this.cardOffer;
-    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? L(`持てるのは ${limit} 件まで`, `Up to ${limit} orders`) : this.blockOf(c.order), taken: false, here: true, sameWay: false, contested: this.contestedDrop(c.order), talk: this.requestTalk(c.order) });
+    if (c) items.unshift({ order: c.order, remain: 1, life: 1, fromHere: Math.hypot(c.order.pickup.x - p.x, c.order.pickup.z - p.z), block: this.full ? L(`持てるのは ${limit} 件まで`, `Up to ${limit} orders`) : this.blockOf(c.order), taken: false, here: true, sameWay: false, contested: this.contestedDrop(c.order), home: this.homeDrop(c.order), talk: this.requestTalk(c.order) });
     this.phone.update(items, "");
+  }
+
+  /** 配達アプリの名前と見た目: 所属・独立した出前アプリ（個人は null。アプリの奪い合いの草案 19.3） */
+  private phoneBrand(): PhoneBrand | null {
+    const m = this.market;
+    const id = m?.state.player.company;
+    const c = id ? m!.state.companies.find((x) => x.id === id && x.closed === null) : null;
+    if (!c) return null;
+    return { name: c.name, color: c.color, style: c.player ? this.ownStyle() : (c.style ?? null) };
+  }
+
+  /** 自分のアプリの注文か（個人の時はいつも。アプリの奪い合いの草案 19 章） */
+  private myAppOrder(o: DeliveryOrder, seed: number, no: number): boolean {
+    const m = this.market;
+    if (!m?.state.player.company) return true;
+    const at = this.addresses?.at(o.dropoff.x, o.dropoff.z);
+    const sh = at ? m.myShare(at.name) : null;
+    return isMyAppOrder(sh?.share ?? null, sh?.avg ?? 0, seed, no);
+  }
+
+  /** 届け先が自分のアプリの商圏（持ち主の丁目）か */
+  private homeDrop(o: DeliveryOrder): boolean {
+    const at = this.market && this.addresses ? this.addresses.at(o.dropoff.x, o.dropoff.z) : null;
+    return !!at && !!this.market?.mineOwns(at.name);
   }
 
   /** 届け先が接戦の丁目か（経営と縄張り争いの草案 5.3） */
@@ -2910,7 +2954,7 @@ export class Game {
       const ctx = canvas.getContext("2d")!;
       const data = ctx.createImageData(r.nx, r.nz);
       const rgb = m.now.entities.map((e) => [parseInt(e.color.slice(1, 3), 16), parseInt(e.color.slice(3, 5), 16), parseInt(e.color.slice(5, 7), 16)]);
-      // 自分（所属・経営の業者、無ければ個人）の商圏は濃く塗って白で縁取り、ほかの業者は灰に寄せて薄くする（自分の商圏が埋もれないように）
+      // 自分（所属・経営の業者、無ければ個人）の商圏は濃く塗って白で縁取り、ほかの業者は少し薄くする（自分の商圏が埋もれないように）
       const me = m.now.entities.findIndex((e) => e.id === mineId(m.state));
       // 接戦の丁目は、持ち主と 2 番手の色の斜めの縞（経営と縄張り争いの草案 4.2）
       const close = closeMask(m.now);
@@ -2931,8 +2975,8 @@ export class Game {
             edge = x - k < 0 || x + k >= r.nx || z - k < 0 || z + k >= r.nz || ownerAt(i - k) !== me || ownerAt(i + k) !== me || ownerAt(i - k * r.nx) !== me || ownerAt(i + k * r.nx) !== me;
           data.data.set(edge ? [255, 255, 255, 255] : [cr, cg, cb, 215], i * 4);
         } else {
-          const g = (cr + cg + cb) / 3;
-          data.data.set([Math.round((cr + g) / 2), Math.round((cg + g) / 2), Math.round((cb + g) / 2), 70], i * 4);
+          // 引いた縮尺だけで塗る（2026-12-04）ので、ほかの業者も自分の色のまま、少し薄く（前は灰に寄せて 70）
+          data.data.set([cr, cg, cb, 140], i * 4);
         }
       }
       ctx.putImageData(data, 0, 0);
@@ -3024,6 +3068,24 @@ export class Game {
 
   /** 装備の画面（配達の草案 22.6 の 49） */
   openGear() {
+    const k = this.driving;
+    if (k) {
+      const c = this.carNow(k);
+      const mods = this.modsNow(k);
+      const shop = this.mode === "delivery" && !this.shopOut && !!this.ride?.road;
+      this.deliveryPanel.showCarGear({
+        name: VEHICLES[k].label,
+        car: { kind: k, color: this.carColor(k), fuel: c.fuel / TANK[k], liters: c.fuel, tire: c.tire, oil: c.oil, brake: c.brake },
+        carry: this.carry(),
+        rangeKm: c.fuel * KM_PER_L[k],
+        winter: mods.winter,
+        shelf: mods.shelf,
+        money: Math.round(this.money),
+        shop,
+        note: this.gearNote,
+      });
+      return;
+    }
     const car = this.market?.own() || !this.feat.company ? null : { has: this.ownCar, driving: this.ownDrive, price: USED_KEI.price, carry: USED_KEI.carry, note: this.gearNote };
     const shop = this.mode === "delivery" && this.feat.shops && !this.driving && !this.shopOut && !!this.ride?.road;
     this.deliveryPanel.showGear({ gear: GEAR_LABELS[this.gear], carry: this.carry(), money: Math.round(this.money), bike: { ...this.care, carrier: this.gear === "carrier" }, shop, car });
@@ -4106,6 +4168,18 @@ export class Game {
         seconds: 15,
       },
       {
+        // 商圏と注文の来やすさ（アプリの奪い合いの草案 19 章。2026-12-04 のユーザーの指定）: アプリに入っていて、
+        // 商圏の札の付いた注文が出た時か、8 件届けた後。一度だけ
+        id: "turf-orders",
+        when: () => !!this.market?.state.player.company && !this.deliveries.length && (!!root.querySelector(".phone-kind.turf-home:not(.hidden)") || this.delivered >= 8),
+        text: L(
+          "届けた件数の多い丁目ほど、うちのアプリに注文がよく来るよ。いちばん多い丁目は「商圏」の札が付くよ。",
+          "The more you deliver to a block, the more orders our app gets there. Blocks where we lead get the “Territory” tag.",
+        ),
+        target: () => root.querySelector<HTMLElement>(".phone-kind.turf-home:not(.hidden)")?.closest<HTMLElement>(".phone-item") ?? root.querySelector<HTMLElement>(".phone-head"),
+        seconds: 15,
+      },
+      {
         id: "legs",
         when: () => !this.driving && this.stamina.legsShare < 0.5,
         text: "脚は急ぐ・上り坂で減り、ゆっくり走ると戻ります。尽きると速さが落ちます。",
@@ -4177,9 +4251,11 @@ export class Game {
   private joinCompany(id: string | null) {
     const m = this.market;
     if (!m) return;
+    // アプリを替えたら、前のアプリの注文は一覧から消す（届くのは自分のアプリの注文だけ。アプリの奪い合いの草案 19 章）
+    if (m.state.player.company !== id) this.feed.clear(this.ride?.time ?? 0);
     m.state.player.company = id;
     m.update(this.worldToday(), this.nowMs());
-    m.version++;
+    m.recompute(this.worldToday());
     this.joinAnswered = true;
     void this.save();
   }
