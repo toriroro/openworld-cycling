@@ -186,3 +186,9 @@
 - **誤り**: 1 回目（版 `1a9e98ba`）は本体の作業ツリーから組み立てたので、git の外にある北海道のデータ（`public/data/hokkaido`、約 360MB）が入って公開された。約 5 分後、`dist/data/hokkaido` を消して版の一覧を書き直し、出し直した（版 `bf950268`、dist は 87MB）。今は `/data/hokkaido/…` は 404、`manifest.json` にも無い。その間に取られたかは分からない。次からは前と同じく、きれいな作業ツリーで島のデータを作り直して組み立てる。
 - 本番で確かめたこと: `/`・`/version.json`・`/api/config`・島のデータ・ホームの曲・legal は 200。素材に `Access-Control-Allow-Origin: *` が付く。本番向けの殻（`npm run build:app`）を別のオリジンから開き、オープニング・ホーム・島で走り出すまで、素材を本番から読めた（`scripts/app-shell-check.mjs`、画面の誤りは殻のファビコンの 404 だけ）。
 - まだのこと: 新しい Worker に `PASSWORD_PEPPER` が無いので、アカウントの API は止まっている（ユーザーが前と同じ値を入れる）。iPhone の実機、Actions でのビルド。
+
+### デプロイの記録（2026-12-03、17 回目。ユーザーの指定「全部進めて」）
+
+- `3ba08f0`（オープニングに読み込みの量と段・止まった時の手がかり、素材に Timing-Allow-Origin）。16 回目の誤りを繰り返さないよう、きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。dist は 87MB。D1 の表の変更は無い。`wrangler deploy` の版は `ebc064e6`。
+- 本番で確かめたこと: `/data/hokkaido/…` は 404、島のデータと `version.json` は 200、素材に `Timing-Allow-Origin: *` と `Access-Control-Allow-Origin: *`。作業ツリーはつなぎを先に外してから片付けた。
+- 確かめていないこと: iPhone のアプリで「読み込み中」から進まない原因（新しいビルドの画面で見る）。
