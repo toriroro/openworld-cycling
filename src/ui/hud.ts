@@ -856,7 +856,10 @@ export class Hud {
         });
       });
     }
-    (this.branch.firstChild as HTMLElement).textContent = L(`分岐まで ${Math.round(u.distance)} m`, `Turn in ${Math.round(u.distance)} m`);
+    // 「分岐まで」と距離を分けて置く（ペースの列の上では 2 行にして、U ターンの幅に収める。2026-12-05 のユーザーの報告「枠からはみ出している」）
+    const dist = this.branch.firstChild as HTMLElement;
+    const m = Math.round(u.distance);
+    dist.replaceChildren(h("span", "branch-dist-label", L("分岐まで", "Turn in")), " ", h("span", "branch-dist-m", `${m} m`));
     [...this.branch.querySelectorAll(".choice")].forEach((el, i) => el.classList.toggle("selected", i === active));
   }
 

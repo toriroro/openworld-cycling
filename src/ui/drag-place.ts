@@ -24,6 +24,9 @@ const store = () => void platform.storage.save(KEY, JSON.stringify(places));
 
 const all = new Set<DragPlace>();
 
+/** その部品を動かしたことがあるか（はじめの案内を閉じる時に見る） */
+export const isPlaced = (id: string): boolean => !!places[id];
+
 /** 動かした部品を、全部もとの置き場所（CSS）へ戻す */
 export function resetPlaces() {
   places = {};

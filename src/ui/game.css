@@ -2953,8 +2953,8 @@ html, body {
 }
 /* 届け先が自分のアプリの商圏（アプリの奪い合いの草案 19 章）。色はアプリの色 */
 .phone-kind.turf-home {
-  background: var(--ph-accent-soft, #d8f5e6);
-  color: var(--ph-accent-ink, #0b6b3a);
+  background: #d8f5e6;
+  color: #0b6b3a;
   font-weight: 700;
 }
 .phone-kind.turf-home.hidden {
@@ -3719,19 +3719,23 @@ html, body {
     gap: 3px;
     max-width: none;
   }
+  /* 「分岐まで」と距離は 2 行にする（1 行では U ターンだけの幅に収まらず、枠からはみ出した。2026-12-05 のユーザーの報告） */
   .hud-root.has-touch .branch.docked .branch-dist {
     order: 2;
     flex: none;
     width: var(--dist-w, auto);
+    min-width: 3.4em;
     box-sizing: border-box;
     justify-content: center;
     max-width: none;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    padding: 0 6px;
+    padding: 0 3px;
     border-radius: 8px;
     font-size: 10px;
-    line-height: 1.1;
+    line-height: 1.15;
+    text-align: center;
     white-space: nowrap;
   }
   .hud-root.has-touch .branch.docked .branch-row {
@@ -3982,9 +3986,6 @@ html, body {
 }
 .hud-root.has-touch .phone:not(.folded) .phone-stop .phone-due {
   font-size: 10.5px;
-}
-.phone.branded .phone-stop .phone-due {
-  color: var(--ph-text);
 }
 .phone-tags {
   display: flex;
@@ -4319,44 +4320,18 @@ html, body {
   }
 }
 
-/* ---- 出前アプリごとの配達アプリの見た目（アプリの奪い合いの草案 19.3。2026-12-04 のユーザーの指定）----
-   色は app-theme.ts の変数。配達アプリを出している時だけ（.branded。ラジオ・ホーム画面は今までの見た目） */
-.phone.branded .phone-screen {
-  background: var(--ph-screen);
-}
-.phone.branded .phone-status {
-  color: var(--ph-ink);
-}
-.phone.branded.ph-dark .phone-signal i,
-.phone.branded.ph-dark .phone-battery::before,
-.phone.branded.ph-dark .phone-battery::after,
-.phone.branded.ph-dark .phone-home {
-  background: #e9ecf1;
-}
-.phone.branded.ph-dark .phone-battery {
-  border-color: #e9ecf1;
-}
-.phone.branded .phone-head {
-  margin: 0 -3px 3px;
-  padding: 5px 7px 6px;
-  border-radius: calc(var(--ph-radius) * 0.6);
-  background: var(--ph-head-bg);
-  color: var(--ph-head-ink);
-  box-shadow: inset 0 -3px 0 var(--ph-head-line);
-}
-.phone.branded .phone-head .phone-state {
-  color: inherit;
-  opacity: 0.75;
-}
+/* ---- 出前アプリごとの配達アプリの見た目（アプリの奪い合いの草案 19.3）----
+   2026-12-05 のユーザーの指定「色味が強くて見づらい。アプリ内部の色はアプリごとで統一したい。アプリ名のフォントを変えるとかで差を出す」:
+   中の色（地・カード・残り時間の棒・釦・札）は全部のアプリで配達アプリと同じ。アプリの色は印（アイコン）だけ（app-theme.ts の --ph-accent）。
+   差は名前の書体で出す（得意ごと。端末にある書体だけを使い、無ければ近い物）。ホーム画面の印の名前も同じ書体 */
 .phone.branded .phone-app-icon,
 .phone-app-tile.branded .phone-app-icon {
   background: var(--ph-accent);
 }
-.phone.branded.ph-island .phone-app-icon {
-  box-shadow: 0 0 0 1.5px var(--ph-on-accent);
-}
 .phone.branded .phone-app-icon::before,
-.phone.branded .phone-app-icon::after {
+.phone.branded .phone-app-icon::after,
+.phone-app-tile.branded .phone-app-icon::before,
+.phone-app-tile.branded .phone-app-icon::after {
   border-color: var(--ph-on-accent);
 }
 .phone.branded .phone-title {
@@ -4373,101 +4348,34 @@ html, body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.phone.branded.ph-far .phone-title {
-  letter-spacing: 0.08em;
+/* 都心の出前: 太く、前へ傾けて速さを出す */
+.phone.branded.ph-city .phone-title,
+.phone.ph-city .phone-app-tile.branded .phone-app-name {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
 }
-.phone.branded .phone-empty,
-.phone.branded .phone-remain,
-.phone.branded .phone-limit,
-.phone.branded .phone-km,
-.phone.branded .phone-kpis .w-kpi-label,
-.phone.branded .phone-kpis .w-kpi-sub,
-.phone.branded .phone-record .w-line-label {
-  color: var(--ph-sub);
+/* 島全般: 丸ゴシック */
+.phone.branded.ph-island .phone-title,
+.phone.ph-island .phone-app-tile.branded .phone-app-name {
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Kosugi Maru", "BIZ UDPGothic", "Yu Gothic", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
-.phone.branded .phone-item,
-.phone.branded .phone-kpis .w-kpi {
-  border-radius: var(--ph-radius);
-  background: var(--ph-card);
+/* 個人の頼み事: 明朝（手書きの品書きのような柔らかさ） */
+.phone.branded.ph-errand .phone-title,
+.phone.ph-errand .phone-app-tile.branded .phone-app-name {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "BIZ UDPMincho", serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
-.phone.branded.ph-dark .phone-item,
-.phone.branded.ph-dark .phone-kpis .w-kpi {
-  box-shadow: 0 0 0 1px var(--ph-line);
-}
-.phone.branded .phone-item.open {
-  box-shadow:
-    0 0 0 2px var(--ph-accent),
-    0 2px 6px rgba(15, 20, 30, 0.18);
-}
-.phone.branded .phone-item.here {
-  background: var(--ph-here);
-}
-.phone.branded .phone-reward,
-.phone.branded .phone-kpis .w-kpi-value,
-.phone.branded .phone-record .w-line-value {
-  color: var(--ph-ink);
-}
-.phone.branded .phone-line,
-.phone.branded .phone-top .phone-due {
-  color: var(--ph-text);
-}
-.phone.branded .phone-kind:not(.same-way):not(.contested):not(.car-only):not(.turf-home) {
-  background: var(--ph-chip);
-  color: var(--ph-chip-ink);
-}
-.phone.branded.ph-errand .phone-kind,
-.phone.branded.ph-island .phone-kind {
-  border-radius: 999px;
-}
-.phone.branded.ph-far .phone-kind {
-  border-radius: 2px;
-}
-.phone.branded .phone-track {
-  background: var(--ph-line);
-}
-.phone.branded .phone-item:not(.soon) .phone-bar {
-  background: var(--ph-accent);
-}
-.phone.branded .btn.phone-ok {
-  border-radius: var(--ph-btn-radius);
-}
-.phone.branded .btn.phone-ok:not(:disabled) {
-  background: var(--ph-accent);
-  color: var(--ph-on-accent);
-}
-.phone.branded.ph-dark .btn.phone-ok:disabled {
-  background: #3a3e48;
-  color: #8f97a3;
-}
-.phone.branded .phone-tabs {
-  border-top-color: var(--ph-line);
-}
-.phone.branded .phone-tab {
-  color: var(--ph-sub);
-}
-.phone.branded .phone-tab.selected {
-  color: var(--ph-accent-text);
-}
-.phone.branded .phone-tip:not(.tappable),
-.phone.branded .phone-talk {
-  background: var(--ph-chip);
-  color: var(--ph-text);
-}
-.phone.branded .phone-record .w-line {
-  border-bottom-color: var(--ph-line);
-}
-.phone.branded.ph-dark .btn.phone-cancel,
-.phone.branded.ph-dark .btn.phone-cancel-no {
-  border-color: var(--ph-line);
-  background: transparent;
-  color: var(--ph-text);
-}
-/* 見出しの帯を塗るアプリ（島全般・遠距離）は、右上のアプリを選ぶ印も帯の字の色に */
-.phone.branded.ph-island .phone-apps-btn i,
-.phone.branded.ph-far .phone-apps-btn i,
-.phone.branded.ph-dark .phone-apps-btn i {
-  background: var(--ph-head-ink);
-  opacity: 0.8;
+/* 遠距離: 細めで字間を広げた、物流の看板のような名前 */
+.phone.branded.ph-far .phone-title,
+.phone.ph-far .phone-app-tile.branded .phone-app-name {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.14em;
 }
 
 /* 配達員の顔と名前（2026-12-04 のユーザーの指定。src/ui/crew-face.ts） */

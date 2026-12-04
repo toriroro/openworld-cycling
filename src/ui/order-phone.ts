@@ -271,7 +271,6 @@ export class OrderPhone {
     for (const k of PHONE_THEME_VARS) st.removeProperty(k);
     const t = b ? phoneTheme(b) : null;
     if (t) for (const [k, v] of Object.entries(t.vars)) st.setProperty(k, v);
-    this.root.classList.toggle("ph-dark", !!t?.dark);
     for (const s of ["city", "errand", "far", "island"]) this.root.classList.toggle(`ph-${s}`, b?.style === s);
     const name = this.homeDelivery.querySelector<HTMLElement>(".phone-app-name");
     if (name) name.textContent = b ? nm(b.name) : tr("配達アプリ");

@@ -3,7 +3,7 @@
 // 保存（モック仕様 7.3）: 現在地・総距離・獲得標高・走行時間・走った区間・スタンプ・設定・装いを platform の保存に残し、起動時は続きから始める。
 
 import { ResultToast } from "./ui/result-toast.ts";
-import { DragPlace, resetPlaces } from "./ui/drag-place.ts";
+import { DragPlace, isPlaced, resetPlaces } from "./ui/drag-place.ts";
 import { PED_SIGNAL_RANGE, SoundSystem } from "./audio/sound.ts";
 import { MoneyToast } from "./ui/money-toast.ts";
 import { OmakaseReport } from "./ui/omakase-report.ts";
@@ -4220,6 +4220,25 @@ export class Game {
           "The more you deliver to a block, the more orders our app gets there. Blocks where we lead get the “Territory” tag.",
         ),
         target: () => root.querySelector<HTMLElement>(".phone-kind.turf-home:not(.hidden)")?.closest<HTMLElement>(".phone-item") ?? root.querySelector<HTMLElement>(".phone-head"),
+        seconds: 15,
+      },
+      {
+        // 小地図とスマホは動かせる（2026-12-05 のユーザーの指定「チュートリアルに追加しておきたい」）。2 件・3 件届けた後の、注文を受ける前
+        id: "move-minimap",
+        when: () => this.delivered >= 2 && !this.deliveries.length && !isPlaced("minimap"),
+        text: L("小地図は押したまま引くと、画面の好きな所へ動かせるよ。元に戻すのは設定から。", "Press and drag the minimap to move it anywhere on screen. Reset it from Settings."),
+        target: () => this.minimap.wrap,
+        done: () => isPlaced("minimap"),
+        closeOnPress: false,
+        seconds: 15,
+      },
+      {
+        id: "move-phone",
+        when: () => this.delivered >= 3 && !this.deliveries.length && !isPlaced("phone") && !this.phone.root.classList.contains("hidden"),
+        text: L("スマホも、注文の一覧の外（時計の所など）を押したまま引くと動かせるよ。", "You can move the phone too: press and drag outside the order list, like the clock bar."),
+        target: () => this.phone.root,
+        done: () => isPlaced("phone"),
+        closeOnPress: false,
         seconds: 15,
       },
       {
