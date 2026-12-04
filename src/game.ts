@@ -4,7 +4,7 @@
 
 import { ResultToast } from "./ui/result-toast.ts";
 import { DragPlace, resetPlaces } from "./ui/drag-place.ts";
-import { SoundSystem } from "./audio/sound.ts";
+import { PED_SIGNAL_RANGE, SoundSystem } from "./audio/sound.ts";
 import { MoneyToast } from "./ui/money-toast.ts";
 import { OmakaseReport } from "./ui/omakase-report.ts";
 import { OMAKASE_MIN_MS, type OmakaseEnd, omakaseEnd, omakaseNet, omakaseSeed, runOmakase } from "./shared/omakase.ts";
@@ -579,7 +579,7 @@ export class Game {
     // 出典（北海道の世界は走っている間も見える所に出す。北海道の草案 3.1・3.2）
     this.traffic = new Traffic(roads.net, (Date.now() & 0x7fffffff) | 1, (x, z) => view.heights.height(x, z));
     this.traffic.options = view.quality === "light" ? TRAFFIC_LIGHT : TRAFFIC_STANDARD;
-    this.traffic.police = view.quality === "light" ? POLICE.nearLight : POLICE.near;
+    this.traffic.police = view.quality === "light" ? POLICE.fleetLight : POLICE.fleet;
     // 交通の車は赤信号で止まる（2026-12-03 のユーザーの指定）
     this.traffic.signalAt = (x, z, dx, dz) => view.realSigns?.signalCodeFacing(x, z, dx, dz, 35) ?? null;
     const st = this.settings;
@@ -1024,7 +1024,7 @@ export class Game {
     if (s.quality) {
       view.setQuality(s.quality);
       this.traffic.options = s.quality === "light" ? TRAFFIC_LIGHT : TRAFFIC_STANDARD;
-      this.traffic.police = s.quality === "light" ? POLICE.nearLight : POLICE.near;
+      this.traffic.police = s.quality === "light" ? POLICE.fleetLight : POLICE.fleet;
       this.player.setLod(s.quality === "light" ? "low" : "high");
       // 画質は選んだ時だけ残す（選んでいなければ端末に合わせた既定）
       if (fromUser) this.settings.quality = s.quality;
@@ -2622,18 +2622,20 @@ export class Game {
 
   /**
    * 足した環境音の材料（2026-12-02 ユーザーの指定）: 歩行者信号の誘導音（6〜21 時。カッコーだけ。前は向きの組 1 がピヨだった。2026-12-03 のユーザーの指定でカッコーにそろえた）、
-   * 小鳥（5〜17 時、降っていない、車・人の少ない所）。車に乗っている間は誘導音を鳴らさない。雑踏の音は 2026-12-03 に無くした（ユーザーの指定）
+   * 小鳥（5〜17 時、降っていない、車・人の少ない所）。雑踏の音は 2026-12-03 に無くした（ユーザーの指定）。
+   * 誘導音は 55m の内（前は 40m）、車に乗っている間もこもった小さな音で鳴らす（前は車では鳴らさなかった。島の信号は 43 か所と少なく、
+   * 聞こえる所が限られて「無くなった」と思われたため。2026-12-04 のユーザーの指摘「カッコウの音は残して欲しい」）
    */
-  private ambience(quiet: boolean): { pedSignal: { kind: "kakko"; dist: number } | null; birds: number } {
+  private ambience(quiet: boolean): { pedSignal: { kind: "kakko"; dist: number; muffled: boolean } | null; birds: number } {
     if (quiet) return { pedSignal: null, birds: 0 };
     const hour = this.view.env.hour;
     const p = this.anchor;
     const car = !!this.driving;
-    const sig = !car && hour >= 6 && hour < 21 ? (this.view.realSigns?.nearestPedGreen(p.x, p.z, Date.now() / 1000, 40) ?? null) : null;
+    const sig = hour >= 6 && hour < 21 ? (this.view.realSigns?.nearestPedGreen(p.x, p.z, Date.now() / 1000, PED_SIGNAL_RANGE) ?? null) : null;
     const wet = Math.max(this.view.env.rain, this.view.env.snow);
     const day = hour >= 5 && hour < 17 ? 1 : 0;
     const birds = car ? 0 : day * Math.max(0, 1 - wet * 3) * Math.max(0, 1 - this.trafficLoudness() * 2) * Math.max(0, 1 - this.crowdNear * 1.5);
-    return { pedSignal: sig && { kind: "kakko", dist: sig.dist }, birds };
+    return { pedSignal: sig && { kind: "kakko", dist: sig.dist, muffled: car }, birds };
   }
 
   /** 歩く人・頼み事の人・旗を描く（配達の範囲の中だけ） */

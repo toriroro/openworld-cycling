@@ -27,6 +27,9 @@ import type { RadioScript, VoiceCue } from "./radio-script.ts";
 import { type RadioInfo, type RadioSong, type StationId, radioJumpTo } from "./radio.ts";
 import { platform } from "../platform/index.ts";
 
+/** 歩行者信号の誘導音が聞こえる距離 (m)。前は 40（2026-12-04） */
+export const PED_SIGNAL_RANGE = 55;
+
 export type Surface = "paved" | "gravel";
 
 /** ラジオの音量の既定（小さめ。ユーザー 2026-12-01「基本は小さ目でよい」） */
@@ -56,7 +59,8 @@ export interface SoundState {
   /** 自分の乗り物（車は走行音を車の物に替える） */
   vehicle?: "bike" | "car";
   /** 歩行者の灯が青の、いちばん近い信号（誘導音）。無ければ null */
-  pedSignal?: { kind: "kakko"; dist: number } | null;
+  /** muffled: 車の中で聞く（小さく、こもった音） */
+  pedSignal?: { kind: "kakko"; dist: number; muffled?: boolean } | null;
   /** 小鳥のさえずりの多さ 0〜1 */
   birds?: number;
 }
@@ -401,8 +405,8 @@ export class SoundSystem {
    * 歩行者信号の誘導音: 青の間、カッコー（高い音と低い音）を繰り返す（ピヨは 2026-12-03 のユーザーの指定で無くした）。
    * 遠いほど小さく（12m で半分ほど、40m より先は鳴らさない）
    */
-  private pedTick(now: number, sig: { kind: "kakko"; dist: number } | null) {
-    if (!sig || sig.dist > 40) {
+  private pedTick(now: number, sig: { kind: "kakko"; dist: number; muffled?: boolean } | null) {
+    if (!sig || sig.dist > PED_SIGNAL_RANGE) {
       this.pedKind = null;
       return;
     }
@@ -413,9 +417,11 @@ export class SoundSystem {
     }
     if (now < this.pedNext - 0.1) return;
     const at = Math.max(now + 0.02, this.pedNext);
-    const vol = 0.07 / (1 + (sig.dist / 12) ** 2);
-    this.beepTone(at, 1050, 0.13, vol);
-    this.beepTone(at + 0.2, 830, 0.32, vol);
+    // 車の中は窓越しに小さく、高い音を少し下げてこもらせる（2026-12-04）
+    const vol = (0.07 / (1 + (sig.dist / 12) ** 2)) * (sig.muffled ? 0.45 : 1);
+    const f = sig.muffled ? 0.92 : 1;
+    this.beepTone(at, 1050 * f, 0.13, vol);
+    this.beepTone(at + 0.2, 830 * f, 0.32, vol);
     this.pedNext = at + 1.5;
   }
 

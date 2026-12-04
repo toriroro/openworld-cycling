@@ -3959,6 +3959,49 @@ html, body {
   color: #374151;
   font-variant-numeric: tabular-nums;
 }
+/* 報酬は折り返さない。札は報酬の右の枠で横に並べ、入りきらない時は枠の中で次の行へ（2026-12-04 のユーザーの指摘。
+   前は札が 1 字ずつ縦に伸び、報酬も「円」で折れてカードが縦長になった） */
+.phone-top {
+  align-items: flex-start;
+}
+.phone-top .phone-reward {
+  flex: none;
+  white-space: nowrap;
+  line-height: 20px;
+}
+/* 届ける期限は届け先の行の右 */
+.phone-stop .phone-due {
+  flex: none;
+  margin-left: auto;
+  padding-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #374151;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hud-root.has-touch .phone:not(.folded) .phone-stop .phone-due {
+  font-size: 10.5px;
+}
+.phone.branded .phone-stop .phone-due {
+  color: var(--ph-text);
+}
+.phone-tags {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 4px;
+  min-width: 0;
+  padding-top: 2px;
+}
+.phone-tags .phone-kind {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 /* 受け取り・届け先の行: 頭に地図の印と同じ色の点 */
 .phone-stop {
   display: flex;

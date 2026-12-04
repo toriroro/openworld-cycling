@@ -21,8 +21,11 @@ const PLATE_W = 1.6;
 const PLATE_H = 0.6;
 /** 板の厚み (m) */
 const PLATE_T = 0.03;
-/** 字の画像を覚えておく数 */
-const CACHE = 160;
+/**
+ * 字の画像を覚えておく数（描く数 SLOTS より少し多く）。1 枚は 256×96 で縮小の段を含め約 130KB。
+ * 前は 160（約 21MB）で、町を長く走ると GPU にそれだけ残った（2026-12-04。iPhone の WebView の記憶の上限を考えて減らした）
+ */
+const CACHE = 64;
 
 function plateTexture(label: string): THREE.CanvasTexture {
   const c = document.createElement("canvas");

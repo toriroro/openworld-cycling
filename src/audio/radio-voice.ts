@@ -22,13 +22,24 @@ const PARALLEL = 4;
 /** 声の大きさ（曲と釣り合わせる。BGM の系統の中で） */
 const VOICE_GAIN = 0.9;
 
+/** 開いた声を持っておく長さ (s)【初期値】（1 回の曲の間の語りが入る長さ。約 35MB） */
+const DECODED_KEEP_S = 180;
+
 export class RadioVoice {
   readonly out: GainNode;
   /** 声を流す（設定の「ラジオの声」） */
   enabled = true;
   script: RadioScript | null = null;
   manifest: Manifest | null = null;
+  /**
+   * 読み込んだ声は圧縮したまま（m4a のバイト）持ち、鳴らす前に開く（2026-12-04）。前は読み込んだ声を全部開いて（1 秒 192KB）持ち続け、
+   * ニュースの局だけで約 250MB、潮風で約 185MB になり、長く遊ぶと iPhone でアプリが落ちる元になっていた（ユーザーの報告「30 分〜1 時間でホーム画面に飛ばされる」）
+   */
+  private bytes = new Map<string, ArrayBuffer>();
+  /** 開いた声（鳴らす分だけ。DECODED_KEEP_S 秒を超えたら古い物から捨てる） */
   private buffers = new Map<string, AudioBuffer>();
+  /** 開いている途中の声 */
+  private decoding = new Map<string, Promise<AudioBuffer | null>>();
   private wanted = new Set<StationId>();
   private memo = new Map<StationId, BreakMemo>();
   private playing: AudioBufferSourceNode[] = [];
@@ -51,7 +62,49 @@ export class RadioVoice {
 
   /** 読み込んだ声の数 */
   get loaded(): number {
-    return this.buffers.size;
+    return this.bytes.size;
+  }
+
+  /** 確認用: 開いて持っている声の長さ (s) */
+  get decodedSeconds(): number {
+    let t = 0;
+    for (const b of this.buffers.values()) t += b.duration;
+    return t;
+  }
+
+  /** 声を開く（開いた物は覚える。古い物から捨てて DECODED_KEEP_S 秒までにする） */
+  private decode(key: string): Promise<AudioBuffer | null> {
+    const have = this.buffers.get(key);
+    if (have) {
+      // 使った物を新しい側へ
+      this.buffers.delete(key);
+      this.buffers.set(key, have);
+      return Promise.resolve(have);
+    }
+    const busy = this.decoding.get(key);
+    if (busy) return busy;
+    const raw = this.bytes.get(key);
+    if (!raw) return Promise.resolve(null);
+    // decodeAudioData はバイトを手放す（detach）ので、写しを渡す
+    const p = this.ctx
+      .decodeAudioData(raw.slice(0))
+      .then((b) => {
+        this.buffers.set(key, b);
+        let total = this.decodedSeconds;
+        for (const [k, v] of this.buffers) {
+          if (total <= DECODED_KEEP_S || k === key) break;
+          this.buffers.delete(k);
+          total -= v.duration;
+        }
+        return b;
+      })
+      .catch(() => {
+        this.count.failed++;
+        return null;
+      })
+      .finally(() => this.decoding.delete(key));
+    this.decoding.set(key, p);
+    return p;
   }
 
   /** 台本と目録を読む（1 回だけ） */
@@ -91,7 +144,7 @@ export class RadioVoice {
       const i = radioAt(station, radioClock()).song.index;
       return this.fetchTrivia(station, [i, i + 1]);
     }
-    const keys = Object.keys(this.manifest?.items ?? {}).filter((k) => k.startsWith(`${station}.`) && !this.buffers.has(`${station}/${k}`));
+    const keys = Object.keys(this.manifest?.items ?? {}).filter((k) => k.startsWith(`${station}.`) && !this.bytes.has(`${station}/${k}`));
     return this.fetchKeys(station, keys);
   }
 
@@ -104,9 +157,10 @@ export class RadioVoice {
     const ids = indexes.map((i) => pickTrivia(this.script!, i, gapAfter(station, i), info, dur)).filter((t) => !!t);
     const keep = new Set(ids.flatMap((t) => t.parts.map((_, n) => `${station}/${t.id}.${n + 1}`)));
     this.triviaKeep = keep;
+    for (const k of [...this.bytes.keys()]) if (k.startsWith(`${station}/`) && !keep.has(k)) this.bytes.delete(k);
     for (const k of [...this.buffers.keys()]) if (k.startsWith(`${station}/`) && !keep.has(k)) this.buffers.delete(k);
     this.triviaLoaded = ids.map((t) => t.id);
-    const keys = [...keep].map((k) => k.slice(station.length + 1)).filter((k) => items[k] && !this.buffers.has(`${station}/${k}`));
+    const keys = [...keep].map((k) => k.slice(station.length + 1)).filter((k) => items[k] && !this.bytes.has(`${station}/${k}`));
     return this.fetchKeys(station, keys);
   }
 
@@ -120,10 +174,11 @@ export class RadioVoice {
             if (!r.ok) throw new Error(String(r.status));
             return r.arrayBuffer();
           });
-          const decoded = await this.ctx.decodeAudioData(buf);
           if (STATIONS[station].program === "trivia" && !this.triviaKeep?.has(`${station}/${k}`)) continue;
-          this.buffers.set(`${station}/${k}`, decoded);
-          this.late(`${station}/${k}`, decoded);
+          const key = `${station}/${k}`;
+          this.bytes.set(key, buf);
+          // 待っている台詞があれば、開いて置く
+          if (this.waiting.some((w) => w.key === key)) void this.decode(key).then((b) => b && this.late(key, b));
         } catch {
           this.count.failed++;
         }
@@ -167,9 +222,15 @@ export class RadioVoice {
           this.count.skipped++;
           continue;
         }
-        // まだ読めていない声は、読めた時に間に合えば置く
-        if (!buf) this.waiting.push({ key: c.key, at });
-        else this.play(buf, at);
+        if (buf) {
+          this.play(buf, at);
+          continue;
+        }
+        // 開いていない声は、開けた時に間に合えば置く（最初の台詞は曲の間の 2 秒後なので、開くのは間に合う）。
+        // まだ読めていない声は、読めた時に開いて置く
+        this.waiting.push({ key: c.key, at });
+        const key = c.key;
+        if (this.bytes.has(key)) void this.decode(key).then((d) => d && this.late(key, d));
       }
     }
     return r.cues;

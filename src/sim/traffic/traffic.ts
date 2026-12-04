@@ -167,6 +167,9 @@ export interface TrafficOptions {
 export const TRAFFIC_STANDARD: TrafficOptions = { radius: 500, max: 150 };
 export const TRAFFIC_LIGHT: TrafficOptions = { radius: 320, max: 50 };
 
+/** 範囲の外を巡回するパトカーの速さ (m/s)【初期値】（約 40km/h） */
+const PATROL_SPEED = 11;
+
 /** 横切ってくるプレイヤーを、何秒先の位置まで見て止まるか【初期値】 */
 const CROSS_AHEAD = 1.5;
 
@@ -178,8 +181,14 @@ export class Traffic {
   paint: ((x: number, z: number, type: VehicleType, u: number) => string | null) | null = null;
   /** 自転車の配達員の 1km あたりの数（場所で決める。配達の範囲の外は 0。配達の草案 28 章）。null なら出さない */
   couriers: ((x: number, z: number) => number) | null = null;
-  /** 範囲の中に出しておくパトカーの台数（幹線・一般道に出す。2026-12-03）。0 なら出さない */
+  /**
+   * 島を巡回するパトカーの台数（2026-12-04 のユーザーの指定「突然出現するのではなく、島内を巡回してほしい」）。0 なら出さない。
+   * 前は「範囲の中に police 台」を保つよう、範囲の端に出していた（足りなくなるとすぐ近くに現れた）。
+   * 今は台数を決めて島の道路に置き、範囲の外でも道路をたどって走り続ける。範囲に入った時だけ車として出し、出たら巡回に戻す
+   */
   police = 0;
+  /** 巡回しているパトカー（live は車として出している時の車の id） */
+  readonly patrols: { road: string; s: number; dir: 1 | -1; live: number | null }[] = [];
   /**
    * 接続点 (x, z) へ向き (dx, dz) で入る車に向いた信号の番号（signalCode）。無ければ null（2026-12-03 のユーザーの指定で、
    * 車が赤信号で止まる）。null の関数なら信号を見ない
@@ -215,6 +224,7 @@ export class Traffic {
   /** 全部消して出し直す（場所を移した時） */
   reset() {
     this.vehicles.length = 0;
+    for (const p of this.patrols) p.live = null;
     this.filled = false;
     this.fillRounds = 0;
     this.overlapping.clear();
@@ -244,6 +254,7 @@ export class Traffic {
     this.t += dt;
     this.spawnT -= dt;
     const R = this.options.radius;
+    this.patrol(dt, cx, cz, R);
     if (this.spawnT <= 0) {
       this.spawnT = 0.5;
       this.scanRoads(cx, cz, R * 1.1);
@@ -319,7 +330,8 @@ export class Traffic {
     const want = this.target();
     // 交通量を減らした時は遠い車から消す
     if (this.vehicles.length > want + 2) {
-      const sorted = [...this.vehicles].sort((a, b) => Math.hypot(b.x - cx, b.z - cz) - Math.hypot(a.x - cx, a.z - cz));
+      // パトカーは巡回の車なので、交通量では減らさない
+      const sorted = this.vehicles.filter((v) => v.type !== "police").sort((a, b) => Math.hypot(b.x - cx, b.z - cz) - Math.hypot(a.x - cx, a.z - cz));
       for (const v of sorted.slice(0, this.vehicles.length - want)) {
         if (Math.hypot(v.x - cx, v.z - cz) < 200 && this.level !== "off") break;
         this.vehicles.splice(this.vehicles.indexOf(v), 1);
@@ -355,12 +367,131 @@ export class Traffic {
       if (this.vehicles.some((o) => Math.hypot(o.x - p.x, o.z - p.z) < 25)) continue;
       // 乱数は配達員を出す道でだけ引く（出さない世界では今までと同じ並び）
       const isCourier = courier > 0 && this.rand() < courier;
-      const police = !isCourier && this.police > 0 && road.cls <= 1 && this.vehicles.filter((v) => v.type === "police").length < this.police;
-      this.vehicles.push(this.makeVehicle(road, s, dir, isCourier, police));
+      this.vehicles.push(this.makeVehicle(road, s, dir, isCourier));
       this.stats.spawned++;
       budget--;
     }
     if (this.nearby.length && (this.vehicles.length >= want * 0.8 || ++this.fillRounds >= 4)) this.filled = true;
+  }
+
+  // ---- 巡回のパトカー（2026-12-04） ----
+
+  /**
+   * 巡回のパトカーを進める: 範囲の外にいる物は、道路の上を巡回の速さで進め、接続点では等級の高い道へ曲がりやすく選ぶ（車として出していない間）。
+   * 範囲（R）に入ったら車として出し、車が消えたら（範囲の外へ出た）最後の位置から巡回に戻す
+   */
+  private patrol(dt: number, cx: number, cz: number, R: number) {
+    if (this.police <= 0) {
+      this.patrols.length = 0;
+      return;
+    }
+    // 台数に合わせて置く（島の幹線・一般道の上に）
+    for (let tries = 0; this.patrols.length < this.police && tries < 40; tries++) {
+      const site = this.patrolSite();
+      if (!site) break;
+      this.patrols.push({ ...site, live: null });
+    }
+    if (this.patrols.length > this.police) this.patrols.length = this.police;
+    for (const p of this.patrols) {
+      if (p.live !== null) {
+        const v = this.vehicles.find((x) => x.id === p.live);
+        if (v) {
+          // 車として走っている間は、その位置を覚えておく（曲がっている途中は曲がった先）
+          const at = v.turn ? v.turn.to : v.pos;
+          p.road = at.road;
+          p.s = at.s;
+          p.dir = at.dir;
+          continue;
+        }
+        p.live = null;
+      }
+      let road = this.net.roads.get(p.road);
+      if (!road) {
+        // 走っていた道路が読み込みの外で捨てられた: 範囲の外の、読み込んである幹線・一般道へ移す（範囲の中に急に出ないように）
+        const site = this.patrolSite(cx, cz, R * 1.2);
+        if (!site) continue;
+        Object.assign(p, site);
+        road = this.net.roads.get(p.road)!;
+      }
+      const here = sampleRoad(road, p.s);
+      if (Math.hypot(here.x - cx, here.z - cz) < R && p.s > 1 && p.s < road.length - 1 && !this.vehicles.some((o) => Math.hypot(o.x - here.x, o.z - here.z) < 20)) {
+        const v = this.makeVehicle(road, p.s, p.dir, false, true);
+        this.vehicles.push(v);
+        this.stats.spawned++;
+        p.live = v.id;
+        continue;
+      }
+      this.patrolStep(p, PATROL_SPEED * dt);
+    }
+  }
+
+  /** 巡回のパトカーを置く所: 島の幹線・一般道から、長さで重みを付けて選ぶ。away を渡すと (cx, cz) から away m より遠い道路だけ */
+  private patrolSite(cx = 0, cz = 0, away = 0): { road: string; s: number; dir: 1 | -1 } | null {
+    const far = (r: Road) => {
+      if (away <= 0) return true;
+      const m = sampleRoad(r, r.length / 2);
+      return Math.hypot(m.x - cx, m.z - cz) > away + r.length / 2;
+    };
+    const roads = [...this.net.roads.values()].filter((r) => r.cls <= 1 && r.kind !== "cycleway" && r.length > 60 && far(r));
+    if (!roads.length) return null;
+    let sum = 0;
+    for (const r of roads) sum += r.length;
+    let x = this.rand() * sum;
+    for (const r of roads) {
+      x -= r.length;
+      if (x <= 0) return { road: r.id, s: 30 + (r.length - 60) * this.rand(), dir: this.rand() < 0.5 ? 1 : -1 };
+    }
+    return null;
+  }
+
+  /** 巡回のパトカーを道路の上で ds 進める。接続点では出る腕を選び、行き止まりでは向きを返す */
+  private patrolStep(p: { road: string; s: number; dir: 1 | -1 }, ds: number) {
+    let left = ds;
+    for (let guard = 0; guard < 4 && left > 1e-6; guard++) {
+      const road = this.net.roads.get(p.road);
+      if (!road) return;
+      const list = this.net.junctionsOn(p.road);
+      let next: { junction: Junction; s: number } | null = null;
+      if (p.dir > 0) {
+        for (const j of list) if (j.s > p.s + 1e-6) {
+          next = j;
+          break;
+        }
+      } else for (let i = list.length - 1; i >= 0; i--) if (list[i].s < p.s - 1e-6) {
+        next = list[i];
+        break;
+      }
+      const end = next ? next.s : p.dir > 0 ? road.length : 0;
+      const remain = (end - p.s) * p.dir;
+      if (left < remain) {
+        p.s += left * p.dir;
+        return;
+      }
+      left -= Math.max(0, remain);
+      if (!next) {
+        // 行き止まり: 向きを返す
+        p.s = end;
+        p.dir = p.dir > 0 ? -1 : 1;
+        continue;
+      }
+      const arms = next.junction.arms.filter((a) => {
+        const r = this.net.roads.get(a.road);
+        if (!r || r.kind === "cycleway" || this.densityOf(r) <= 0) return false;
+        return !(a.road === road.id && a.dir === -p.dir && Math.abs(a.s - next!.s) < 0.5);
+      });
+      if (!arms.length) {
+        p.s = next.s;
+        p.dir = p.dir > 0 ? -1 : 1;
+        continue;
+      }
+      const arm = pickWeighted(
+        arms.map((a) => [a, ([1, 0.7, 0.15, 0.02][this.net.roads.get(a.road)!.cls] ?? 0.01) * (a.road === road.id ? 2 : 1)] as [(typeof arms)[number], number]),
+        this.rand(),
+      );
+      p.road = arm.road;
+      p.s = arm.s + arm.dir * 0.01;
+      p.dir = arm.dir;
+    }
   }
 
   private pickSite(): { road: Road; s: number; dir: 1 | -1; courier: number } | null {

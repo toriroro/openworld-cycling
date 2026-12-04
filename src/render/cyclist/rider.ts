@@ -92,6 +92,16 @@ interface Part {
 const FINGERS = ["index", "middle", "ring", "pinky"];
 const REQUIRED = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "head", "thigh_l", "calf_l", "foot_l", "hand_l", "upperarm_l", "lowerarm_l", "clavicle_l", "thigh_r", "calf_r", "foot_r", "hand_r", "upperarm_r", "lowerarm_r", "clavicle_r"];
 
+/**
+ * 外した形の骨の画像（Skeleton.boneTexture。16×16 の float）を捨てる。形（geometry）は元の型と分け合っているので捨てない。
+ * 前は体を替えるたびに骨の画像が GPU に残り、配達員の多い所を長く走ると増え続けた（2026-12-04。scripts/texture-leak-check.mjs）
+ */
+function disposeSkeletons(model: THREE.Object3D) {
+  model.traverse((o) => {
+    if ((o as THREE.SkinnedMesh).isSkinnedMesh) (o as THREE.SkinnedMesh).skeleton.dispose();
+  });
+}
+
 export class Rider {
   readonly group = new THREE.Group();
   private model?: THREE.Object3D;
@@ -130,6 +140,7 @@ export class Rider {
         if (token !== this.loading) return;
         if (this.model) {
           this.group.remove(this.model);
+          disposeSkeletons(this.model);
           this.model = undefined;
         }
         this.bindings.clear();
@@ -220,6 +231,12 @@ export class Rider {
   /** 簡略版の形状があるか（無ければ軽量画質でも詳しい形状を使う） */
   private hasLod1() {
     return this.parts.some((p) => p.lod1);
+  }
+
+  /** 骨の画像を捨てる（形は元の型と分け合っているので残す） */
+  dispose() {
+    this.loading++;
+    if (this.model) disposeSkeletons(this.model);
   }
 
   stats() {

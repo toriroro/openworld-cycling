@@ -476,14 +476,15 @@ export class OrderPhone {
     if (talk) root.append(talkRow(talk.talk, talk.look, "talk-row phone-talk"));
     const top = h("div", "phone-top", "", root);
     h("span", "phone-reward", L(`${o.reward} 円`, yen(o.reward)), top);
-    h("span", "phone-kind", o.source === "app" ? ORDER_KIND_LABELS[o.kind] : L(`${ORDER_KIND_LABELS[o.kind]}・${ORDER_SOURCE_LABELS[o.source]}`, `${tr(ORDER_KIND_LABELS[o.kind])} · ${tr(ORDER_SOURCE_LABELS[o.source])}`), top);
-    if (o.big) h("span", "phone-kind", "大きめ", top);
-    if (o.car) h("span", "phone-kind car-only", "車", top);
-    const way = h("span", "phone-kind same-way hidden", "同じ方面", top);
-    const fight = h("span", "phone-kind contested hidden", "接戦", top);
-    const home = h("span", "phone-kind turf-home hidden", "商圏", top);
-    // 2026-12-02 カードを詰めた（ユーザーの指定）: 報酬と札と届ける期限 / 受け取り / 届け先 / 受付の残りの帯と時間
-    h("span", "phone-due", L(`期限 ${fmtDuration(o.limit)}`, `Limit ${fmtDuration(o.limit)}`), top);
+    // 札は報酬と期限の間の枠に入れ、入りきらなければ枠の中で横に折り返す（前は札が 1 字ずつ縦に伸びて、カードが縦長になった。2026-12-04 のユーザーの指摘）
+    const tags = h("span", "phone-tags", "", top);
+    h("span", "phone-kind", o.source === "app" ? ORDER_KIND_LABELS[o.kind] : L(`${ORDER_KIND_LABELS[o.kind]}・${ORDER_SOURCE_LABELS[o.source]}`, `${tr(ORDER_KIND_LABELS[o.kind])} · ${tr(ORDER_SOURCE_LABELS[o.source])}`), tags);
+    if (o.big) h("span", "phone-kind", "大きめ", tags);
+    if (o.car) h("span", "phone-kind car-only", "車", tags);
+    const way = h("span", "phone-kind same-way hidden", "同じ方面", tags);
+    const fight = h("span", "phone-kind contested hidden", "接戦", tags);
+    const home = h("span", "phone-kind turf-home hidden", "商圏", tags);
+    // 2026-12-02 カードを詰めた（ユーザーの指定）: 報酬と札 / 受け取り / 届け先と届ける期限 / 受付の残りの帯と時間
     // 受け取りと届け先を 1 行ずつ。頭の点は地図・小地図の印と同じ色（受け取りは桃、届け先は緑）。名前は長いと「…」で切り、距離はいつも見せる
     const pick = h("div", "phone-line phone-stop pickup", "", root);
     const from = h("span", "phone-place", "", pick);
@@ -491,6 +492,8 @@ export class OrderPhone {
     const drop = h("div", "phone-line phone-stop dropoff", "", root);
     h("span", "phone-place", placeName(o.dropoff.name), drop);
     h("span", "phone-km", km(o.distance), drop);
+    // 届ける期限は届け先の行の右（2026-12-04。前は 1 行目の右で、札の入る幅が狭く、札が折り返してカードが縦に伸びた）
+    h("span", "phone-due", L(`期限 ${fmtDuration(o.limit)}`, `Limit ${fmtDuration(o.limit)}`), drop);
     const foot = h("div", "phone-foot", "", root);
     const track = h("div", "phone-track", "", foot);
     const bar = h("div", "phone-bar", "", track);

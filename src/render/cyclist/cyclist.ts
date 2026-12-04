@@ -358,5 +358,6 @@ export class CyclistModel {
     this.bike.dispose();
     this.material.dispose();
     this.cargo.dispose();
+    this.rider.dispose();
   }
 }
