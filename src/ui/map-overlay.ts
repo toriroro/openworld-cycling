@@ -34,6 +34,8 @@ export class MapOverlay {
   readonly root: HTMLElement;
   private canvas: HTMLCanvasElement;
   private info: HTMLElement;
+  /** 下のボタンの帯（縄張りの凡例をこの左端に揃える） */
+  private bar: HTMLElement;
   private clearBtn: HTMLButtonElement;
   private warpBtn: HTMLButtonElement;
   /** 次に地図を押した所へワープする（地図を閉じると戻る） */
@@ -85,7 +87,7 @@ export class MapOverlay {
     this.applyLayers();
     // 出典（北海道の世界。地図を出している間は見える所に置く。北海道の草案 3.1・3.2）
     if (world?.attribution.length) this.root.appendChild(creditLine(world, "map-credit"));
-    const bar = h("div", "map-bar", "", this.root);
+    const bar = (this.bar = h("div", "map-bar", "", this.root));
     this.info = h("div", "map-info", "", bar);
     this.clearBtn = h("button", "btn", "行き先を消す", bar);
     this.clearBtn.type = "button";
@@ -117,8 +119,16 @@ export class MapOverlay {
   open(x: number, z: number, layer: GameMapLayer) {
     if (this.map) return;
     this.root.classList.remove("hidden");
-    this.map = new WorldMap(this.canvas, { seed: this.seed, world: this.world?.local ? "hokkaido" : undefined, base: this.world?.local ? this.world.base : undefined, x, z, mpp: this.mpp, game: layer });
+    this.map = new WorldMap(this.canvas, { seed: this.seed, world: this.world?.local ? "hokkaido" : undefined, base: this.world?.local ? this.world.base : undefined, x, z, mpp: this.mpp, game: layer, legendAt: () => this.legendAt() });
     this.applyLayers();
+  }
+
+  /** 縄張りの凡例の置き所（地図のキャンバスの中の座標）: 左端は下のボタンの帯の左端、下端は帯の上端 */
+  private legendAt() {
+    const c = this.canvas.getBoundingClientRect();
+    const b = this.bar.getBoundingClientRect();
+    if (!b.width) return null;
+    return { left: b.left - c.left, bottom: b.top - c.top };
   }
 
   close() {

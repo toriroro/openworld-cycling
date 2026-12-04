@@ -12,6 +12,7 @@ import { type AddressBook, shortAddress } from "../shared/world/address.ts";
 import { L, lang, nm, tr } from "../shared/i18n.ts";
 import { TILE_PX } from "../workers/map-tile.ts";
 import { fmtDuration } from "./delivery-panel.ts";
+import type { NearTurf, NearTurfEdges } from "./turf-near.ts";
 import type { RegionPayload, WorldRequest, WorldResponse } from "../workers/world-protocol.ts";
 
 export const GRADE_STEPS = [0.03, 0.05, 0.07, 0.09, 0.11];
@@ -50,6 +51,8 @@ export interface MapOptions {
   onSelect?: (road: Road | null) => void;
   onStatus?: (s: MapStatus) => void;
   game?: GameMapLayer;
+  /** 縄張りの凡例を置く所（画面の左端と、凡例の下端。下のボタンの帯に揃える）。省くと左下の決まった所 */
+  legendAt?: () => { left: number; bottom: number } | null;
 }
 
 /** ゲーム内の世界地図に重ねるもの */
@@ -87,7 +90,8 @@ export interface GameMapLayer {
   /** 行き先までの経路の線（世界座標 x, z の交互の並び。配達の草案 26 章） */
   route?: () => number[] | null;
   /** 縄張り: 丁目ごとに持ち主の業者の色を塗った画像と、それが覆う世界の範囲（配達の草案 18 章） */
-  territory?: () => { image: CanvasImageSource; x0: number; z0: number; x1: number; z1: number } | null;
+  /** near: 寄った縮尺の薄い塗りと境の線（turf-near.ts）。寄った時だけ呼ぶ */
+  territory?: () => { image: CanvasImageSource; near?: () => NearTurf; x0: number; z0: number; x1: number; z1: number } | null;
   /** まだ開いていない地区を薄く塗った画像（灰: まだ開けない、黄: 寄れば開く。配達の草案 36.7） */
   areaShade?: () => { image: CanvasImageSource; x0: number; z0: number; x1: number; z1: number } | null;
   /** 業者の営業所 */
@@ -194,8 +198,9 @@ export const ROUTE_COLOR = "#2fd0ff";
 export const TARGET_COLORS = { pickup: "#ff4fa3", dropoff: "#35e08a" } as const;
 const TARGET_LABELS = { pickup: "受け取り", dropoff: "届け先" } as const;
 
-/** 縄張りを塗る縮尺 (m/px): これより引いた時だけ塗り、TERRITORY_FULL_MPP で塗りきる。
- * 寄った時（走る道を見る時）は塗らない（道と重なって見づらい。2026-12-04 のユーザーの指定）。前は逆に 40m/px より寄った時だけ塗っていた */
+/** 縄張りの見せ方を切り替える縮尺 (m/px): TERRITORY_FULL_MPP より引いた時は丁目を濃く塗り、TERRITORY_MPP より寄った時は
+ * 薄い塗りと縄張りの境の線にする（間は混ぜる）。寄った時も道・店の印が見えるように薄くする（2026-12-04 のユーザーの指定。
+ * その前の同じ日は寄った時に塗らず、さらに前は 40m/px より寄った時だけ塗っていた） */
 const TERRITORY_MPP = 6;
 const TERRITORY_FULL_MPP = 9;
 
@@ -749,6 +754,32 @@ export class WorldMap {
     return t;
   }
 
+  /** 寄った縮尺の縄張りの境の線。画面上で一定の太さにし、持ち主の側へ寄せて引く（隣の業者の線と重ならない）。自分の商圏は外側に白を添える */
+  private drawTurfEdges(ctx: CanvasRenderingContext2D, edges: NearTurfEdges[], v: { x0: number; z0: number; x1: number; z1: number }) {
+    const m = this.mpp;
+    const pad = 8 * m;
+    const stroke = (s: Float32Array, off: number, width: number, color: string) => {
+      ctx.beginPath();
+      for (let i = 0; i < s.length; i += 6) {
+        const [x0, z0, x1, z1] = [s[i], s[i + 1], s[i + 2], s[i + 3]];
+        if (Math.max(x0, x1) < v.x0 - pad || Math.min(x0, x1) > v.x1 + pad || Math.max(z0, z1) < v.z0 - pad || Math.min(z0, z1) > v.z1 + pad) continue;
+        const [ox, oy] = [s[i + 4] * off, s[i + 5] * off];
+        ctx.moveTo((x0 - v.x0) / m + ox, (z0 - v.z0) / m + oy);
+        ctx.lineTo((x1 - v.x0) / m + ox, (z1 - v.z0) / m + oy);
+      }
+      ctx.lineWidth = width;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    };
+    ctx.lineCap = "square";
+    for (const e of edges) {
+      if (e.mine) {
+        stroke(e.seg, 1, 2, "#ffffff");
+        stroke(e.seg, 3.5, 3, e.color);
+      } else stroke(e.seg, 1.5, 3, e.color);
+    }
+  }
+
   private evictTiles() {
     if (this.tiles.size < 400) return;
     const list = [...this.tiles.entries()].filter(([, t]) => !t.pending).sort((a, b) => a[1].used - b[1].used);
@@ -799,14 +830,25 @@ export class WorldMap {
 
     // 縄張り（業者の色で丁目を塗る。配達の草案 18 章）
     const on = (k: MapLayerKey) => this.layers.has(k);
-    const terr = on("turf") && this.mpp >= TERRITORY_MPP ? this.opts.game?.territory?.() : null;
+    const terr = on("turf") ? this.opts.game?.territory?.() : null;
     if (terr) {
       const [ax, ay] = [(terr.x0 - v.x0) / this.mpp, (terr.z0 - v.z0) / this.mpp];
+      const [aw, ah] = [(terr.x1 - terr.x0) / this.mpp, (terr.z1 - terr.z0) / this.mpp];
+      // far: 引いた縮尺の濃い塗りの割合（TERRITORY_MPP〜TERRITORY_FULL_MPP で寄った見せ方と混ぜる）
+      const far = Math.max(0, Math.min(1, (this.mpp - TERRITORY_MPP) / (TERRITORY_FULL_MPP - TERRITORY_MPP)));
       ctx.save();
-      // 濃さは絵の中で決める（自分の商圏は濃く、ほかの業者は少し薄く。game.ts の territoryLayer）。引き始めは薄く入れる
-      ctx.globalAlpha = Math.min(1, (this.mpp - TERRITORY_MPP) / (TERRITORY_FULL_MPP - TERRITORY_MPP));
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(terr.image, ax, ay, (terr.x1 - terr.x0) / this.mpp, (terr.z1 - terr.z0) / this.mpp);
+      if (far > 0) {
+        // 濃さは絵の中で決める（自分の商圏は濃く、ほかの業者は少し薄く。game.ts の territoryLayer）
+        ctx.globalAlpha = far;
+        ctx.drawImage(terr.image, ax, ay, aw, ah);
+      }
+      const near = far < 1 ? terr.near?.() : null;
+      if (near) {
+        ctx.globalAlpha = 1 - far;
+        ctx.drawImage(near.image, ax, ay, aw, ah);
+        this.drawTurfEdges(ctx, near.edges, v);
+      }
       ctx.restore();
     }
 
@@ -1163,8 +1205,10 @@ export class WorldMap {
     const leg = terr ? (this.opts.game?.legend?.() ?? []) : [];
     if (leg.length) {
       const rows = leg.slice(0, 8);
-      const x = 10;
-      let y = H - 62 - rows.length * 18;
+      // 枠の左端を下のボタンの帯の左端に、枠の下端を帯の 8px 上に揃える（ノッチに掛からないように）
+      const at = this.opts.legendAt?.();
+      const x = (at?.left ?? 6) + 4;
+      let y = (at ? at.bottom - 8 : H - 68) - rows.length * 18 + 6;
       ctx.fillStyle = "rgba(20,24,30,0.72)";
       ctx.fillRect(x - 4, y - 14, 170, rows.length * 18 + 8);
       for (const r of rows) {

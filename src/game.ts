@@ -84,6 +84,7 @@ import { TogetherLink, type TogetherPose, type TogetherSelf } from "./online/tog
 import { TogetherView } from "./render/together-view.ts";
 import { aheadLength, type Look as TogetherLook } from "./shared/together.ts";
 import { CompanyPanel, type CompanyTab } from "./ui/company-panel.ts";
+import { buildNearTurf, type NearTurf } from "./ui/turf-near.ts";
 import { crewFaceImage } from "./ui/crew-face.ts";
 import { crewName } from "./shared/crew-looks.ts";
 import { crewSpots } from "./shared/crew-work.ts";
@@ -468,7 +469,7 @@ export class Game {
   private marketT = 0;
   private freightT = 0;
   /** 縄張りを塗った画像（地図に重ねる） */
-  private territoryImg: { canvas: HTMLCanvasElement; version: number } | null = null;
+  private territoryImg: { canvas: HTMLCanvasElement; version: number; near?: NearTurf } | null = null;
   private deliveryStrip: DeliveryStrip;
   /** 受け取った・届けた直後の短い知らせ */
   private deliveryNote: { text: string; until: number } | null = null;
@@ -3054,7 +3055,9 @@ export class Game {
       ctx.putImageData(data, 0, 0);
       img = this.territoryImg = { canvas, version: m.version };
     }
-    return { image: img.canvas, x0: r.x0, z0: r.z0, x1: r.x0 + r.nx * r.cell, z1: r.z0 + r.nz * r.cell };
+    // 寄った縮尺の薄い塗りと境の線（turf-near.ts）。地図が寄った時に初めて作る
+    const near = () => (img.near ??= buildNearTurf(r, m.now.owner, m.now.entities.map((e) => e.color), m.now.entities.findIndex((e) => e.id === mineId(m.state))));
+    return { image: img.canvas, near, x0: r.x0, z0: r.z0, x1: r.x0 + r.nx * r.cell, z1: r.z0 + r.nz * r.cell };
   }
 
   /** 経営していた業者が廃業していたら、個人に戻して知らせる（配達の草案 21.1 の 37） */
