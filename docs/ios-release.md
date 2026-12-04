@@ -102,7 +102,7 @@ npm run ios:sync
 
 1. きれいな作業ツリーで `npm run deploy:dev`（新しい Worker `delivery-rivals-dev` ができる）。
 2. `npx wrangler secret put PASSWORD_PEPPER --env dev` で **本番と同じ値** を入れる（D1 が同じなので、違う値だと同じアカウントでログインできない）。
-3. Actions → iOS で `testflight`・`site: dev` を流し、試し用のアプリを入れ直す（今の試し用のアプリ Build 3.1 は本番を読んでいる）。
+3. Actions → iOS で `testflight`・`site: dev` を流し、試し用のアプリを入れ直す（2026-12-04 に済み。Build 4.1 が試し用のサイトを読む。前の Build 3.1 は本番を読む）。
 
 ## ウェブとアプリを並べて出す時の決まり
 
