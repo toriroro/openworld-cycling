@@ -201,7 +201,10 @@ export function restRing(st: RestStop): { x: number; z: number } {
   return { x: st.x - st.fx * 1.3, z: st.z - st.fz * 1.3 };
 }
 
-/** 円を押した時に自動で頼む品（店はいちばん安い物、自販機はスポーツドリンク）。買える物が無ければ null */
+/**
+ * 円を押した時に自動で頼む品（店はいちばん安い物、自販機はスポーツドリンク）。買える物が無ければ null。
+ * 自販機は 2026-12-04 から自動で頼まず、品書きを出して選ばせる（ゲームは店にだけ使う）
+ */
 export function autoItem(kind: FoodKind, money: number, energyShare: number, legsShare: number): RestItem | null {
   const order: Record<FoodKind, string[]> = { vending: ["sports", "coffee", "water"], gyudon: ["nami", "set", "omori"], teishoku: ["daily", "saba", "karaage"] };
   for (const id of order[kind]) {

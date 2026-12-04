@@ -505,10 +505,13 @@ export class Game {
   /** 体力が少ない知らせを出した段（0.3・0.15） */
   private lowWarned = 1;
   private wasExhausted = false;
-  /** 円を押して向かっている所（着いたら自動で頼む。配達の草案 30 章） */
+  /** 円を押して向かっている所（着いたら、店は自動で頼む・自販機は品書きを出す。配達の草案 30 章） */
   private restGoal: RestStop | null = null;
-  /** 自動で頼んだ時の演出（自販機は飲む 3 秒、店は入店して出てくる 5 秒）。終わった時に払って体力を戻す */
-  restAction: { stop: RestStop; item: RestItem; t0: number; ms: number; bike: { x: number; y: number; z: number } } | null = null;
+  /**
+   * 頼んだ時の演出（自販機は飲む 3 秒、店は入店して出てくる 5 秒）。終わった時に払って体力を戻す。
+   * keep: 品書きから選んだ（自販機）。終わった後も品書きを開いたままにする
+   */
+  restAction: { stop: RestStop; item: RestItem; t0: number; ms: number; bike: { x: number; y: number; z: number }; keep?: boolean } | null = null;
   /** 自転車の傷み（配達の草案 29 章）と、傷みの知らせを出した段（0.5・0.25）、傷めた所までの走った距離 */
   care: BikeCare = { ...FRESH_CARE };
   private careWarned = 1;
@@ -1331,14 +1334,17 @@ export class Game {
         this.goalLandmark = null;
         // 頼み事の人・旗の家の近くを押したら、その前を行き先にして着いたら止まる（配達の草案 16 章）
         // 体力を戻す所の近くを押したら、その前を行き先にして止まる（配達の草案 28 章）
-        const rest = this.restsForMap().find((r) => Math.hypot(r.x - x, r.z - z) < 30) ?? null;
-        // 食べ物・飲み物の所は、着いたら自動で頼む（30 章）
+        let rest = this.restsForMap().find((r) => Math.hypot(r.x - x, r.z - z) < 30) ?? null;
+        // 頼み事の人・旗の家の方が押した所に近ければ、そちらを先にする（頼み事の人のそばの自販機へ向かい、勝手に飲んでいた。2026-12-04 のユーザーの報告）
+        const errand = this.full ? null : (this.streetWork?.snap(x, z) ?? null);
+        if (rest && errand && Math.hypot(errand.x - x, errand.z - z) < Math.hypot(rest.x - x, rest.z - z)) rest = null;
+        // 店は着いたら自動で頼む。自販機は着いたら品書きを出して選ばせる（30 章。2026-12-04 のユーザーの指定）
         if (rest && isFood(rest.kind)) {
           this.goToRest(rest);
           this.mapNote = { text: L(`${rest.name}へ経路を引いた`, `Route set to ${tr(rest.name)}`), until: performance.now() + 4000 };
           return;
         }
-        const snap = rest ? { x: rest.roadX, z: rest.roadZ } : this.full ? null : (this.streetWork?.snap(x, z) ?? null);
+        const snap = rest ? { x: rest.roadX, z: rest.roadZ } : errand;
         this.stopAtGoal = !!snap;
         this.ride?.setGoal(snap?.x ?? x, snap?.z ?? z);
         if (rest) this.mapNote = { text: L(`${rest.name}へ経路を引いた`, `Route set to ${tr(rest.name)}`), until: performance.now() + 4000 };
@@ -4172,7 +4178,8 @@ export class Game {
     if (!coach || !ride || this.watching || !this.deliveryArea) return;
     coach.tick();
     const now = performance.now();
-    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.shopOut || this.stageGuide?.isOpen || this.stageGuidePending || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.joinCard?.isOpen) return;
+    // カットイン（「受注！」など）の間は出さない（注文を受けてすぐ出る矢印の案内に、受注のカットインが重なっていた。2026-12-04）
+    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.shopOut || this.hud.cutInShowing || this.stageGuide?.isOpen || this.stageGuidePending || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.joinCard?.isOpen) return;
     this.guideCheckAt = now;
     const root = this.hud.root;
     const own = this.market?.own() ?? null;
@@ -4200,6 +4207,21 @@ export class Game {
         text: this.driving ? "受け取り・届け先の円の中で止まると、降りて渡します。小地図の印が行き先です。" : "受け取り・届け先の円に入ると、減速して受け渡しをします。小地図の印が行き先です。",
         target: () => this.minimap.root,
         done: () => !head || head.phase !== "pickup" || !this.deliveries.includes(head),
+      },
+      {
+        // 矢印のパネルで交差点の右左折を選べる（2026-12-04 のユーザーの指定「初期のチュートリアルに追加」）。
+        // 前は「branch」の名で、地区・リアキャリアの後ろの順に置いていた。注文を受けて経路が出てから、交差点の手前で候補が 2 つ以上出た時に 1 回。
+        // 受け渡しの案内より後ろの順（受け取りの円に近い時は受け渡しを先に）
+        id: "turn-arrows",
+        when: () => !this.driving && this.deliveries.length > 0 && root.querySelectorAll(".branch .choice").length >= 2,
+        text: L(
+          "交差点の手前に出る矢印を押すと、そこで右や左に曲がれるよ。経路と違う向きなら、曲がった先から経路を引き直すよ。",
+          "Tap an arrow shown before a junction to turn left or right there. If it's off the route, the route is redrawn from there.",
+        ),
+        target: () => root.querySelector<HTMLElement>(".branch"),
+        // 交差点を過ぎたら閉じる（次の交差点で選べる向きが 2 つ未満、または消えた）
+        done: () => root.querySelectorAll(".branch .choice").length < 2 || !!root.querySelector(".branch.hidden"),
+        seconds: 15,
       },
       {
         // ラジオの紹介（2026-12-03 のユーザーの指定）: 初めて届け終えて、次の注文を受ける前。右上の印からラジオのアプリを開ける
@@ -4265,15 +4287,6 @@ export class Game {
         text: "ここを押すと、開いた地区の寄る所へ向かいます。寄ると手当が出ます。",
         target: () => root.querySelector<HTMLElement>(".phone-tip.tappable"),
         done: () => this.areas.size > this.guideAreas,
-      },
-      {
-        id: "branch",
-        when: () => !this.driving && root.querySelectorAll(".branch .choice").length >= 2,
-        text: "次の分岐の向きです。経路と違う向きを押すと、そちらへ曲がって経路を引き直します。",
-        target: () => root.querySelector<HTMLElement>(".branch"),
-        // 分岐を過ぎたら閉じる（次の分岐で選べる向きが 2 つ未満、または消えた）
-        done: () => root.querySelectorAll(".branch .choice").length < 2 || !!root.querySelector(".branch.hidden"),
-        seconds: 15,
       },
       {
         // リアキャリアは自転車店で買う（2026-12-03 ユーザーの指定）。小地図の緑の丸が自転車店
@@ -4707,7 +4720,7 @@ export class Game {
     this.goToRest(st);
   }
 
-  /** 体力を戻す所へ向かい、着いたら自動で頼む。もう前にいればすぐ頼む */
+  /** 体力を戻す所へ向かい、着いたら頼む（店は自動、自販機は品書きを出す）。もう前にいればすぐ */
   goToRest(st: RestStop) {
     const ride = this.ride;
     if (!ride?.road) return;
@@ -4745,12 +4758,15 @@ export class Game {
     return d < (r.speed * r.speed) / 4 + 3 && r.speed > 0.3;
   }
 
-  /** 自動で頼む: 品を決めて演出を始める。買える物が無ければ札を出す */
+  /**
+   * 着いた所で頼む。店は品を決めて演出を始め、買える物が無ければ札を出す。
+   * 自販機は勝手に飲まず、品書きの札を出して何を飲むか選ばせる（2026-12-04 のユーザーの指定。選んだら drinkAt）
+   */
   private startRestAction(st: RestStop) {
     this.restGoal = null;
     const ride = this.ride;
     if (!ride?.road || !isFood(st.kind)) return;
-    const it = autoItem(st.kind as FoodKind, this.money, this.stamina.energyShare, this.stamina.legsShare);
+    const it = st.kind === "vending" ? null : autoItem(st.kind as FoodKind, this.money, this.stamina.energyShare, this.stamina.legsShare);
     if (!it) {
       this.setPace(0);
       this.showRest(st, "");
@@ -4764,6 +4780,16 @@ export class Game {
       const seed = talkHash(Math.round(st.roadX), Math.round(st.roadZ));
       this.say(talkLine({ scene: "rest", seed, item: it.name, price: it.price }), seed);
     }
+  }
+
+  /** 自販機の品書きで選んだ物を飲む（手を上げて飲む 3 秒の後に払う。札は飲んでいる間だけ閉じ、飲み終えたら開き直す） */
+  private drinkAt(st: RestStop, it: RestItem) {
+    const ride = this.ride;
+    if (!ride?.road || this.restAction || restBlock(it, this.money, this.stamina.energyShare, this.stamina.legsShare)) return;
+    const p = ride.pose();
+    this.setPace(0);
+    this.restCard.hide();
+    this.restAction = { stop: st, item: it, t0: performance.now(), ms: 3000, bike: { x: p.x, y: p.y, z: p.z }, keep: true };
   }
 
   /** 演出を進める。終わったら払って体力を戻す */
@@ -4789,6 +4815,7 @@ export class Game {
     rider.visible = true;
     this.restCard.stop = a.stop;
     this.buyRest(a.item);
+    if (a.keep) return;
     this.restCard.hide();
     this.restDismissed = a.stop.id;
   }
@@ -4830,7 +4857,7 @@ export class Game {
     const d = this.restDismissed ? this.restStops.find((s) => s.id === this.restDismissed) : null;
     if (this.restDismissed && (!d || !p || Math.hypot(d.roadX - p.x, d.roadZ - p.z) > REST_STOP_RANGE[d.kind] + 4)) this.restDismissed = null;
     if (this.restAction) return;
-    // 円を押して向かった所に着いたら、自動で頼む（すぐ横に別の所があっても、向かった所で）
+    // 円を押して向かった所に着いたら、頼む（店は自動、自販機は品書き。すぐ横に別の所があっても、向かった所で）
     const rg = this.restGoal;
     if (p && rg && ride.speed < 1 && Math.hypot(rg.roadX - p.x, rg.roadZ - p.z) <= REST_STOP_RANGE[rg.kind]) {
       this.startRestAction(rg);
@@ -4857,7 +4884,7 @@ export class Game {
         price: `${it.price} 円`,
         gain: L(`体力 +${Math.round(it.energy * 100)}%${it.legs ? "・脚" : ""}  ${fmtSeconds(it.seconds)}`, `Energy +${Math.round(it.energy * 100)}%${it.legs ? ", legs" : ""}  ${fmtSeconds(it.seconds)}`),
         why: restBlock(it, this.money, this.stamina.energyShare, this.stamina.legsShare),
-        onClick: () => this.buyRest(it),
+        onClick: () => (st.kind === "vending" ? this.drinkAt(st, it) : this.buyRest(it)),
       }));
       this.restCard.show(st, L(`体力 ${Math.round(this.stamina.energyShare * 100)}%  ${money}`, `Energy ${Math.round(this.stamina.energyShare * 100)}%  ${money}`), [], entries, note);
       return;
