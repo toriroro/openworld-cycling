@@ -227,6 +227,25 @@
 - App Store に出すアプリを本番のサイトを読む形にした（ユーザーの決定「直してから出す」。`docs/ios-release.md`「サイトを読む形」）のに合わせ、試し用の読み先 `delivery-rivals-dev`（https://delivery-rivals-dev.kaerukun-dev.workers.dev、`wrangler.jsonc` の `env.dev`）を初めて出した。中身は `2c39755`（本番の 23 回目と同じ）。きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。`wrangler deploy --env dev` の版は `833dbf22`。
 - 確かめたこと: `/data/hokkaido/…` は 404、頁・`version.json`（`2c39755-mx8ma1pn`）・`radio/voice/script.json`・`/api/config`・`/legal/privacy` は 200。ログインは `not_configured`（秘密 `PASSWORD_PEPPER` がまだ無い。ユーザーが本番と同じ値を入れる）。作業ツリーはつなぎを先に外してから片付けた。
 
+### デプロイの記録（2026-12-05、27 回目。町並み・店で買う・縄張り・自販機と案内。ユーザーの指定「チュートリアルと自販機の仕様修正の内容も含めて併せて本番へ」）
+
+- `d02ce3b` まで。中身は次のとおり。
+  - `5c89d52`: 町並み（家と歩道の隙間を無くす、世界の日で建て替わる町並み、マンション・オフィスビルの造形、規模で移る会社の事務所と看板）
+  - `a4fdff9` と、それを入れ直した `8f18625`: 自販機は品書きから選ぶ、地図で頼み事の人を優先、交差点の矢印の案内、ラジオの見出しの件数を出さない
+  - `8f18625`・`1bd1983`・`d02ce3b`: 自転車店・整備工場で買う、店の中の 3D の部屋
+  - `d1b8e90`: 寄った地図でも縄張りを見せる
+- 組み立て方は 26 回目と同じで、きれいな作業ツリーを使った。
+  - 島のデータは `scripts/hokkaido/build.ts island` で作り直した。本体の物とは `builtAt` だけが違う。
+  - ホームの曲は本体から写した。
+  - `dist/data/hokkaido` は無い。dist は 87.7MiB、1,043 ファイル。
+- 型の確かめと、単体の検査 623 件が通った。D1 の表の変更は無い。`wrangler deploy` の版は `c4035f56`。
+- 本番で確かめたこと:
+  - 200 を返した物: `version.json`（`d02ce3b-mx95jg21`）、頁、`radio/voice/script.json`、`/api/config`、`/legal/privacy`、`/legal/support`、`/legal/en/support`、`/data/island/main/world.json`。
+  - 404 を返した物: `/data/hokkaido/h0/overview.bin`、`/data/hokkaido/landmarks-h2.json`。
+  - 配った main の JS に、次の文言が入っている: 「本社ビル 新築工事」、交差点の矢印の案内の文、整備工場、縄張り。
+- 本番の画面と iPhone では確かめていない。審査中の 1.0.0 (5.1) もこの版を読む。
+- 作業ツリーは、つなぎを先に外してから片付けた。
+
 ### デプロイの記録（2026-12-05、26 回目。地図の町の名前の重なり。ユーザーの指定「コミットして出す」）
 
 - `d4b61e8`（地図の町・村の名前を営業所・配達員の印より後に描く。「はまなす島」の「す」が営業所の印で欠けていた）。25 回目と同じ形で、きれいな作業ツリーで組み立てた（島のデータは `scripts/hokkaido/build.ts island` で作り直し、ホームの曲は本体から写した。`dist/data/hokkaido` は無い）。単体の検査 599 件と型の確かめが通った。D1 の表の変更は無い。`wrangler deploy` の版は `837f6fc7`。
