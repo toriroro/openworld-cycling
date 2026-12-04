@@ -7,6 +7,7 @@ import { POWER_MAX, POWER_MIN } from "../sim/power.ts";
 import { AdventureLedger } from "../sim/adventure.ts";
 import { type EconomyState, sanitizeEconomy } from "./economy.ts";
 import { type BikeCare, careFromJSON } from "./bike-care.ts";
+import { type BikeGarage, garageFromJSON } from "./bike-shop.ts";
 import { type CarCare, carFromJSON, type CarMods, modsFromJSON } from "./car-care.ts";
 import type { DriveKind } from "./economy.ts";
 import { DAILY_KINDS, type DailyKind } from "./daily-goals.ts";
@@ -91,6 +92,8 @@ export interface WorkSave {
   gear: "bag" | "carrier";
   /** 自転車の傷み（配達の草案 29 章）。前の保存には無い（整備したてとして読む） */
   bike?: BikeCare;
+  /** 持っている自転車と手を入れる物（自転車・車を店で買う草案 S1）。前の保存には無い（初めの自転車だけ） */
+  garage?: BikeGarage;
   /** 世界の今日の数（マイページ・配達アプリの記録。配達の草案 32 章）。日が変わると 0 から */
   /** 今日の数。newPlaces・paid は今日の目当て（daily-goals.ts）の初めての届け先の数と、手当を払った目当て */
   day?: { day: number; delivered: number; earned: number; onTime: number; newPlaces?: number; paid?: DailyKind[] };
@@ -147,6 +150,7 @@ export function sanitizeWork(value: unknown): WorkSave {
     economy: w.economy ? sanitizeEconomy(w.economy) : null,
     gear: w.gear === "carrier" ? "carrier" : "bag",
     bike: careFromJSON(w.bike),
+    garage: w.garage ? garageFromJSON(w.garage) : undefined,
     day: sanitizeDay(w.day),
     ownCar: w.ownCar && typeof w.ownCar === "object" ? { drive: rec(w.ownCar).drive === true } : undefined,
     unlock: w.unlock && typeof w.unlock === "object" ? { stage: clampStage(Number(rec(w.unlock).stage)), joinAnswered: rec(w.unlock).joinAnswered === true, carGuide: rec(w.unlock).carGuide === true } : undefined,

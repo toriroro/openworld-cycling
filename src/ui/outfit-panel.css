@@ -72,6 +72,12 @@
   color: rgba(244, 244, 242, 0.75);
   font-size: 13px;
 }
+/* 配達で自転車店の物に決まる行（フレーム・リム・ヘルメットの形）は、選ばせずに字で出す */
+.of-locked {
+  color: #f4f4f2;
+  font-size: 14px;
+  line-height: 1.4;
+}
 .of-choices,
 .of-swatches {
   display: flex;

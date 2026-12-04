@@ -291,6 +291,9 @@ export class OrderPhone {
     const title = this.home ? L("ホーム", "Home") : this.app === "radio" ? L("ラジオ", "Radio") : this.brand ? nm(this.brand.name) : tr("配達アプリ");
     if (this.title.textContent !== title) this.title.textContent = title;
     this.state.classList.toggle("hidden", !d);
+    // 見出しの「7 件」（受けられる注文の数）は配達アプリの時だけ。ラジオ・ホームの名前の横に出ると紛らわしい（2026-12-04 のユーザーの指定）。
+    // ホームの配達アプリの印の数（homeBadge）は残す
+    this.count.classList.toggle("hidden", !d);
     this.tabBar.classList.toggle("hidden", !d);
     this.list.classList.toggle("hidden", !d || this.tab !== "orders");
     this.pane.classList.toggle("hidden", !d || this.tab === "orders");

@@ -13,6 +13,8 @@ export const SOCK_LENGTHS = ["short", "long"] as const;
 export const BODY_TYPES = ["man", "woman", "youth", "senior", "senior-woman"] as const;
 
 export type FrameShape = (typeof FRAME_SHAPES)[number];
+/** 描くフレームの形。電動（ebike）は装いでは選べず、配達で自転車店の電動に乗っている時だけ（src/shared/bike-shop.ts） */
+export type BikeFrame = FrameShape | "ebike";
 export type RimDepth = (typeof RIM_DEPTHS)[number];
 export type TireWall = (typeof TIRE_WALLS)[number];
 export type JerseyPattern = (typeof JERSEY_PATTERNS)[number];
@@ -23,7 +25,7 @@ export type BodyType = (typeof BODY_TYPES)[number];
 export const BODY_NAMES: Record<BodyType, string> = { man: "男性", woman: "女性", youth: "若者", senior: "年配の男性", "senior-woman": "年配の女性" };
 
 export interface BikeOutfit {
-  frame: FrameShape;
+  frame: BikeFrame;
   frameColor: string;
   accentColor: string;
   wheels: RimDepth;

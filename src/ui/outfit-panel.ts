@@ -81,6 +81,11 @@ export class OutfitPanel {
   onClose: () => void = () => {};
   /** 籠の「業者の色」の見本に塗る色（業者に入っていなければ橙） */
   companyColor: () => string = () => "#d8642a";
+  /**
+   * 選ばせずに字で出す行（配達ではフレーム・リム・ヘルメットの形を自転車店で買った物で描く。自転車・車を店で買う草案 S1）。
+   * 行の鍵 → 出す字。null なら今までどおり選ばせる
+   */
+  lockNote: (key: string) => string | null = () => null;
 
   constructor(parent: HTMLElement, outfit: Outfit) {
     this.outfit = outfit;
@@ -155,6 +160,11 @@ export class OutfitPanel {
   private row<K extends string>(r: Row<K>, current: string, pick: (v: string) => void) {
     const row = el("div", "of-row", "", this.body);
     el("div", "of-label", r.label, row);
+    const note = this.lockNote(r.key);
+    if (note) {
+      el("div", "of-locked", note, row);
+      return;
+    }
     const box = el("div", "choices" in r ? "of-choices" : "of-swatches", "", row);
     box.setAttribute("role", "radiogroup");
     box.setAttribute("aria-label", tr(r.label));

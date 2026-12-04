@@ -42,6 +42,8 @@ interface Shape {
   disc: boolean;
   steel: boolean;
   aero: boolean;
+  /** 電動アシスト（太いダウンチューブに電池、BB の下にモーター。自転車・車を店で買う草案 2.1） */
+  ebike: boolean;
   seg: number;
   wheelSeg: number;
   spokes: number;
@@ -55,6 +57,7 @@ function shapeOf(b: BikeOutfit, lod: Lod): Shape {
     disc: b.frame !== "steel",
     steel: b.frame === "steel",
     aero: b.frame === "aero",
+    ebike: b.frame === "ebike",
     seg: high ? 12 : 6,
     wheelSeg: high ? 72 : 32,
     spokes: high ? (b.wheels === "deep" ? 20 : 24) : 12,
@@ -274,9 +277,9 @@ function buildFrame(s: Shape, lod: Lod): THREE.BufferGeometry {
   // ダウンチューブ（中ほどに差し色の帯）
   const dt = (t0: number, t1: number, slot: number) =>
     tube(along(dtFront, bb, t0), along(dtFront, bb, t1), slot, {
-      r0: s.steel ? 0.0159 : s.aero ? 0.016 : 0.023,
-      r1: s.steel ? 0.0159 : s.aero ? 0.018 : 0.024,
-      aspect: s.aero ? 2.5 : s.steel ? 1 : 1.12,
+      r0: s.steel ? 0.0159 : s.aero ? 0.016 : s.ebike ? 0.03 : 0.023,
+      r1: s.steel ? 0.0159 : s.aero ? 0.018 : s.ebike ? 0.034 : 0.024,
+      aspect: s.aero ? 2.5 : s.steel ? 1 : s.ebike ? 1.25 : 1.12,
       aspect1: s.aero ? 2.1 : undefined,
       seg,
       caps: false,
@@ -335,8 +338,18 @@ function buildFrame(s: Shape, lod: Lod): THREE.BufferGeometry {
   }
   // チェーン
   P.add(...chain(high));
-  // ボトルケージとボトル（ダウンチューブの上）
-  {
+  // 電動: ダウンチューブの上に電池（ボトルの代わり）、BB の下にモーター
+  if (s.ebike) {
+    const d = bb.clone().sub(dtFront).normalize();
+    const up = new THREE.Vector3().crossVectors(v3(1, 0, 0), d).normalize();
+    if (up.y < 0) up.negate();
+    const tilt = new THREE.Euler(Math.atan2(-d.y, d.z), 0, 0);
+    P.add(box(along(dtFront, bb, 0.52).addScaledVector(up, 0.05), v3(0.07, 0.06, 0.34), SLOT.CARBON, tilt));
+    P.add(box(along(dtFront, bb, 0.52).addScaledVector(up, 0.082), v3(0.05, 0.008, 0.3), SLOT.ACCENT, tilt));
+    P.add(box(bb.clone().add(v3(0, -0.035, 0.035)), v3(0.095, 0.085, 0.12), SLOT.CARBON));
+  }
+  // ボトルケージとボトル（ダウンチューブの上。電動は電池があるので無し）
+  if (!s.ebike) {
     const c = along(dtFront, bb, 0.5);
     const up = new THREE.Vector3().crossVectors(v3(1, 0, 0), bb.clone().sub(dtFront).normalize()).normalize();
     if (up.y < 0) up.negate();
