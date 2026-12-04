@@ -79,7 +79,7 @@ export interface GameMapLayer {
   /** remaining: 受けた注文の届ける期限までの残り秒。limit: 受ける前の注文の届ける期限（秒）。どちらも届け先の札に出す */
   marks?: () => { x: number; z: number; name: string; kind?: "pickup" | "dropoff"; active?: boolean; id?: number; preview?: boolean; remaining?: number; limit?: number }[];
   /** 体力を戻す所（配達の草案 28 章）。拡大した時に名前 */
-  rests?: () => { x: number; z: number; kind: "vending" | "gyudon" | "teishoku" | "bike" | "car"; name: string }[];
+  rests?: () => { x: number; z: number; kind: "vending" | "gyudon" | "teishoku" | "bike" | "car" | "garage"; name: string }[];
   /** 工場・倉庫（店の仕入れの受け取り。業態の草案 16 章）。拡大した時に名前 */
   plants?: () => { x: number; z: number; name: string; kind: "factory" | "warehouse" }[];
   /** 受け取り・届け先の印を押した時（id は marks の id）。押した所が印でなければ onTap（配達の草案 27 章） */
@@ -147,11 +147,11 @@ export function migrateMapLayers(old: string | null): Set<MapLayerKey> | null {
 }
 
 /** 体力を戻す所の色（小地図と世界地図。配達の草案 28 章） */
-export const REST_COLORS = { vending: "#4cc3ff", shop: "#e2771e", bike: "#2a9d5a", car: "#5c6670" };
+export const REST_COLORS = { vending: "#4cc3ff", shop: "#e2771e", bike: "#2a9d5a", car: "#5c6670", garage: "#8a4fc2" };
 /** 世界地図の丸の中の字（自販機は字なし） */
-const REST_MARK: Record<string, string> = { gyudon: "食", teishoku: "食", bike: "自", car: "車" };
+const REST_MARK: Record<string, string> = { gyudon: "食", teishoku: "食", bike: "自", car: "燃", garage: "車" };
 /** 英語の時の丸の中の字（F = 食べる所、B = 自転車店、C = 燃料店） */
-const REST_MARK_EN: Record<string, string> = { gyudon: "F", teishoku: "F", bike: "B", car: "C" };
+const REST_MARK_EN: Record<string, string> = { gyudon: "F", teishoku: "F", bike: "B", car: "G", garage: "C" };
 
 /** 工場・倉庫の印の色（小地図と世界地図。業態の草案 16 章） */
 export const PLANT_COLOR = "#6a5c9c";
@@ -1016,7 +1016,7 @@ export class WorldMap {
       const [sx, sy] = toScreen(r.x, r.z);
       ctx.beginPath();
       ctx.arc(sx, sy, r.kind === "vending" ? 4 : 8, 0, Math.PI * 2);
-      ctx.fillStyle = r.kind === "vending" ? REST_COLORS.vending : r.kind === "bike" ? REST_COLORS.bike : r.kind === "car" ? REST_COLORS.car : REST_COLORS.shop;
+      ctx.fillStyle = r.kind === "vending" ? REST_COLORS.vending : r.kind === "bike" || r.kind === "car" || r.kind === "garage" ? REST_COLORS[r.kind] : REST_COLORS.shop;
       ctx.fill();
       ctx.lineWidth = 1.5;
       ctx.strokeStyle = "#ffffff";

@@ -103,6 +103,8 @@ export const EN_BUSINESS: Readonly<Record<string, string>> = {
 
   // できない理由（economy.ts）
   "持っていない（便のタブで買う）": "None owned (buy in Freight)",
+  "持っていない（便のタブか整備工場で買う）": "None owned (buy in Freight or at a garage)",
+  "持っていない（乗り物のタブか整備工場で買う）": "None owned (buy in Vehicles or at a garage)",
   "持っていない（乗り物のタブで買う）": "None owned (buy in Vehicles)",
   "2 トンはどれも便に付けている": "All 2-ton trucks are on freight runs",
   経営中: "Already running a company",

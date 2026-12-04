@@ -15,6 +15,7 @@ import { HANDS, isVacant, leaveVacant, newTemper, priceOf, RIVAL, rivalStep, typ
 import { type Award, awardOf, HAUL, HAUL_TEMPER, type Haul, type HaulCtx, haulDay, type HaulDay, npcBids, npcTake, offerBase, pushAward } from "./hauls.ts";
 import { DAY_MS } from "./world/weather.ts";
 import { AREAS, ISLAND_AREAS } from "./areas.ts";
+import { mineResale } from "./car-shop.ts";
 import { ISLE, type IsleCar, isleCarsOf, type IsleCtx, isleDay, type IsleDay, shipperNear } from "./isle.ts";
 import { type AppStyle, isAppStyle, LINEUP_STYLES, nextStyle } from "./app-style.ts";
 import { bidRatioOf, bidResult, type Focus, focusOf, LINE_RULES, lineCap, lineStep, nextFocus, npcSize, START_FOCUS } from "./lines.ts";
@@ -106,6 +107,11 @@ export interface Company {
   contracts?: Contract[];
   /** 経営者が自分で乗っている車（D7a。配達の草案 33 章）。その 1 台は配達員に割り当てない */
   drive?: DriveKind | null;
+  /**
+   * 経営者が整備工場で中古で買った自分の車（自転車・車を店で買う草案 S2。2026-12-04）。業者の乗り物（fleet）とは別で、
+   * 配達員・運輸・便には回さず、1 日の費用も掛からない。前の保存には無い
+   */
+  mine?: DriveKind[];
   /** 全体指示: 配達員の働く辺り（丁目の名前）。個別の指示（Crew.area）の無い配達員はここで働く。無ければ営業所の周り（2026-12-04） */
   area?: string;
   /** 事務所の段と入っている建物（町並みの草案 5 章。company-office.ts）。前の保存には無い（次に見た時に決める） */
@@ -240,9 +246,15 @@ export const DRIVE_KINDS: DriveKind[] = ["kei", "van", "truck"];
  */
 export const DRIVE_CARRY: Record<DriveKind, number> = { kei: 3, van: 5, truck: 10 };
 
+/** 自分で乗っている車が業者の乗り物の 1 台か（整備工場で買った自分の車に乗っていれば false。配達員・便に回す数から引かない） */
+export function drivesFleet(c: Company, v: Vehicle): boolean {
+  return c.drive === v && !c.mine?.includes(v);
+}
+
 /** 自分で乗れるか。乗れなければ理由 */
 export function driveCheck(c: Company, v: DriveKind): string | null {
-  if (!(c.fleet?.[v] ?? 0)) return tr(v === "truck" ? "持っていない（便のタブで買う）" : "持っていない（乗り物のタブで買う）");
+  if (c.mine?.includes(v)) return null;
+  if (!(c.fleet?.[v] ?? 0)) return tr(v === "truck" ? "持っていない（便のタブか整備工場で買う）" : v === "van" ? "持っていない（乗り物のタブか整備工場で買う）" : "持っていない（乗り物のタブで買う）");
   if (v === "truck" && (c.fleet?.truck ?? 0) <= runsOfKind(c, "truck")) return tr("2 トンはどれも便に付けている");
   return null;
 }
@@ -858,7 +870,7 @@ export function isleCheck(c: Company): string | null {
 /** 運輸に回す車の数を決める（空いた車と、運転手に回せる配達員の数まで。業態の草案 B-2）。減らすのはいつでもできる */
 export function setIsleCars(c: Company, v: IsleCar, n: number): boolean {
   if (n > (c.isleCars?.[v] ?? 0) && isleCheck(c)) return false;
-  const spare = (c.fleet?.[v] ?? 0) - (c.drive === v ? 1 : 0);
+  const spare = (c.fleet?.[v] ?? 0) - (drivesFleet(c, v) ? 1 : 0);
   const other = isleCarsOf(c) - (c.isleCars?.[v] ?? 0);
   const crew = Math.max(0, (c.crew?.length ?? 0) - runsOf(c) - other);
   const k = Math.max(0, Math.min(n, spare, crew));
@@ -1389,7 +1401,7 @@ export function crewPlan(c: Company, day: number): { slots: CrewSlot[]; drivers:
   const drivers = all.slice(all.length - nd);
   const left: Record<Vehicle, number> = { ebike: c.fleet?.ebike ?? 0, moto: c.fleet?.moto ?? 0, kei: c.fleet?.kei ?? 0, van: c.fleet?.van ?? 0, truck: 0, t3: 0, t10: 0 };
   // 経営者が自分で乗っている車は配達員に割り当てない（33 章）
-  if (c.drive && left[c.drive] > 0) left[c.drive]--;
+  if (c.drive && drivesFleet(c, c.drive) && left[c.drive] > 0) left[c.drive]--;
   // 運輸に回した車も町の配達に割り当てない
   for (const v of ["kei", "van"] as const) left[v] = Math.max(0, left[v] - (c.isleCars?.[v] ?? 0));
   const slots: CrewSlot[] = crew.map((m) => {
@@ -1574,7 +1586,7 @@ export const runsOfKind = (c: Company, v: Vehicle) => (c.contracts ?? []).reduce
 /** 乗り物を売る（半値）。便に付けているトラックは売らない */
 export function sellVehicle(c: Company, v: Vehicle): boolean {
   // 便に付けているトラックと、自分で乗っている車は売らない
-  const inUse = runsOfKind(c, v) + (c.drive === v ? 1 : 0);
+  const inUse = runsOfKind(c, v) + (drivesFleet(c, v) ? 1 : 0);
   if (!(c.fleet?.[v] ?? 0) || (c.fleet?.[v] ?? 0) <= inUse) return false;
   c.cash += VEHICLES[v].price / 2;
   c.fleet = { ...c.fleet, [v]: (c.fleet?.[v] ?? 0) - 1 };
@@ -1717,6 +1729,9 @@ export function windUp(s: EconomyState, c: Company, day: number, reason = "畳�
   c.contracts = [];
   c.drive = null;
   for (const v of ALL_VEHICLES) while (sellVehicle(c, v));
+  // 整備工場で買った自分の車も半値で売る（自転車・車を店で買う草案 S2）
+  c.cash += mineResale(c);
+  c.mine = [];
   if (c.closed === null) {
     c.closed = day;
     c.reason = reason;
@@ -1992,7 +2007,8 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
       if (Array.isArray(c.contracts)) co.contracts = sanitizeContracts(c.contracts);
       if (Array.isArray(c.freight)) co.freight = sanitizeFreight(c.freight);
       if (typeof c.freightAt === "number") co.freightAt = num(c.freightAt, 0);
-      if ((c.drive === "kei" || c.drive === "van" || c.drive === "truck") && (co.fleet[c.drive] ?? 0) > 0) co.drive = c.drive;
+      if (Array.isArray(c.mine)) co.mine = DRIVE_KINDS.filter((k) => (c.mine as unknown[]).includes(k));
+      if ((c.drive === "kei" || c.drive === "van" || c.drive === "truck") && ((co.fleet[c.drive] ?? 0) > 0 || co.mine?.includes(c.drive))) co.drive = c.drive;
       if (typeof c.area === "string" && c.area.length > 0 && c.area.length < 80) co.area = c.area;
       const ofc = obj(c.office);
       if ((ofc.stage === "home" || ofc.stage === "floor" || ofc.stage === "floors" || ofc.stage === "tower") && typeof ofc.x === "number" && typeof ofc.z === "number" && Number.isFinite(ofc.x) && Number.isFinite(ofc.z))

@@ -1,8 +1,9 @@
-// 町の立ち寄る所（配達の草案 28・29 章）: 体力を戻す所（自販機と、チェーンの牛丼屋・定食屋）と、自転車店・車の整備（燃料店）。名前は架空（CLAUDE.md）。
+// 町の立ち寄る所（配達の草案 28・29 章）: 体力を戻す所（自販機と、チェーンの牛丼屋・定食屋）と、自転車店・燃料店・整備工場（中古車）。名前は架空（CLAUDE.md）。
 // どれも建物の記録と走る道から決まる（同じ所を見れば同じ物が出る。後でサーバーでも同じ計算をする）。
 // 値段・戻る量・かかる時間もここに置く（お金の計算は src/shared の純粋な関数。配達の草案 7.1）。
 // DOM・Three.js に依存しない。分岐に関わる計算は加減乗除と sqrt・floor だけ（モック 4.2）。
 
+import { isGarage } from "./car-shop.ts";
 import { hash, hashUnit } from "./world/hash.ts";
 import { BUILDING_REC, BUILDING_STYLES, type HokkaidoBuildings } from "./world/hokkaido.ts";
 import type { Road } from "./world/types.ts";
@@ -10,15 +11,15 @@ import { roadSpot, signOf } from "./work-places.ts";
 
 /** 体力を戻す所 */
 export type FoodKind = "vending" | "gyudon" | "teishoku";
-/** 整備の店（自転車店・車の整備） */
-export type ServiceKind = "bike" | "car";
+/** 整備の店（自転車店・燃料店・整備工場）。car は燃料店（給油・空気）、garage は整備工場・中古車（自転車・車を店で買う草案 S2） */
+export type ServiceKind = "bike" | "car" | "garage";
 export type RestKind = FoodKind | ServiceKind;
 export type ChainKind = Exclude<FoodKind, "vending">;
 export const isFood = (k: RestKind): k is FoodKind => k === "vending" || k === "gyudon" || k === "teishoku";
 
 /** チェーンの名前（架空） */
 export const CHAIN_NAMES: Record<ChainKind, string> = { gyudon: "牛丼 たつ屋", teishoku: "定食 まんぷく亭" };
-export const REST_LABELS: Record<RestKind, string> = { vending: "自販機", gyudon: CHAIN_NAMES.gyudon, teishoku: CHAIN_NAMES.teishoku, bike: "自転車店", car: "燃料店・車の整備" };
+export const REST_LABELS: Record<RestKind, string> = { vending: "自販機", gyudon: CHAIN_NAMES.gyudon, teishoku: CHAIN_NAMES.teishoku, bike: "自転車店", car: "燃料店", garage: "整備工場・中古車" };
 
 export interface RestItem {
   id: string;
@@ -61,7 +62,7 @@ export const VENDING_SHARE = 0.035;
 /** 店・自販機から走る道までの距離の上限 (m) */
 export const REST_REACH = 30;
 /** 止まって買える距離 (m): 道の上の止まる所から。自販機・店【初期値】 */
-export const REST_STOP_RANGE: Record<RestKind, number> = { vending: 9, gyudon: 14, teishoku: 14, bike: 14, car: 16 };
+export const REST_STOP_RANGE: Record<RestKind, number> = { vending: 9, gyudon: 14, teishoku: 14, bike: 14, car: 16, garage: 16 };
 /** 歩道に置く時の、道の端からの間 (m) */
 const SIDEWALK = 0.9;
 
@@ -115,7 +116,8 @@ function candidate(style: number, seed: number, flags: number): RestKind | null 
     if (c) return c;
     const sign = signOf(seed);
     if (sign === BIKE_SIGN) return "bike";
-    if (sign === CAR_SIGN) return "car";
+    // 看板が燃料店の建物を、種で燃料店と整備工場（3 割）に分ける（草案 3.1。看板の業種を足すと町の割り振りが全部ずれる）
+    if (sign === CAR_SIGN) return isGarage(seed) ? "garage" : "car";
   }
   return hasVending(seed) ? "vending" : null;
 }

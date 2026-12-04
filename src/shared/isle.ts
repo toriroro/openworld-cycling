@@ -161,7 +161,7 @@ export function isleCap(c: Company, ctx: IsleCtx): number {
   let drivers = c.player ? ctx.freeCrew(c) : Infinity;
   for (const v of ISLE_CARS) {
     // プレイヤーは持っている車（自分で乗る 1 台を除く）まで。NPC は車の数をそのまま持つ
-    const own = c.player ? (c.fleet?.[v] ?? 0) - (c.drive === v ? 1 : 0) : Infinity;
+    const own = c.player ? (c.fleet?.[v] ?? 0) - (c.drive === v && !c.mine?.includes(v) ? 1 : 0) : Infinity;
     const k = Math.max(0, Math.min(c.isleCars?.[v] ?? 0, own, drivers));
     drivers -= k;
     n += k * ISLE.perCar[v];

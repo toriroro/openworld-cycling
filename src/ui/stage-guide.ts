@@ -7,7 +7,7 @@ import { guideFaceImg, type GuideFace } from "./guide-mascot.ts";
 import { L, yen } from "../shared/i18n.ts";
 
 /** 印の見本（小地図・地図・町で描いている物と同じ形と色。src/ui/minimap.ts・world-map.ts・src/render/pedestrians.ts） */
-export type GuideMark = "errand" | "flag" | "vending" | "food" | "bike" | "car" | "locked" | "turf" | "courier" | "plant" | "news" | "police";
+export type GuideMark = "errand" | "flag" | "vending" | "food" | "bike" | "car" | "garage" | "locked" | "turf" | "courier" | "plant" | "news" | "police";
 
 export interface GuidePage {
   face: GuideFace;
@@ -30,6 +30,8 @@ export interface GuideNumbers {
   areaBonus: number;
   dailyBonus: number;
   carrierCost: number;
+  /** 初めの中古の軽（整備工場で譲ってもらう）の値段 */
+  usedKei: number;
   openMoney: number;
   openDelivered: number;
   /** パトカーの反則金 (円) */
@@ -69,7 +71,8 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
             { mark: "vending", label: L("自販機", "Vending") },
             { mark: "food", label: L("食べる店", "Food") },
             { mark: "bike", label: L("自転車店", "Bike shop") },
-            { mark: "car", label: L("車の整備", "Car service") },
+            { mark: "car", label: L("燃料店", "Fuel") },
+            { mark: "garage", label: L("整備工場・中古車", "Garage, used cars") },
           ],
           target: t.minimap,
         },
@@ -140,8 +143,10 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
         },
         {
           face: "explain",
-          text: L("「装備」では、中古の軽自動車も買えるよ。車なら注文を 2 件まで持てるし、車向けの注文も受けられるよ。", "A used kei car is under Gear. By car you can carry 2 orders and take car orders."),
-          target: () => t.menu("装備"),
+          // 初めの軽は整備工場で譲ってもらう（自転車・車を店で買う草案 S2。2026-12-04）
+          text: L(`整備工場で、乗らなくなった軽自動車を譲ってもらえるよ！ 島の配達の補助金が出るから、${yen(n.usedKei)}で手に入るんだ。`, `A garage will hand down an old kei car! The island's delivery subsidy brings it to ${yen(n.usedKei)}.`),
+          marks: [{ mark: "garage", label: L("整備工場・中古車", "Garage, used cars") }],
+          target: t.minimap,
         },
         {
           face: "point",
@@ -206,6 +211,8 @@ function markSvg(m: GuideMark): string {
       return s(`<circle cx="11" cy="11" r="6" fill="#2a9d5a" stroke="#fff" stroke-width="2"/>`);
     case "car":
       return s(`<circle cx="11" cy="11" r="6" fill="#5c6670" stroke="#fff" stroke-width="2"/>`);
+    case "garage":
+      return s(`<circle cx="11" cy="11" r="6" fill="#8a4fc2" stroke="#fff" stroke-width="2"/>`);
     case "locked":
       return s(`<rect x="1" y="1" width="20" height="20" rx="3" fill="#8fae7a"/><path d="M1 1 H21 V21 H9 L1 13 Z" fill="#1d2420" opacity="0.72"/>`);
     case "turf":

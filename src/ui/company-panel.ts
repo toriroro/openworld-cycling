@@ -27,6 +27,7 @@ import {
   type Crew,
   crewPlan,
   DRIVE_CARRY,
+  drivesFleet,
   type DriveKind,
   DEPOT_OPEN,
   depotCheck,
@@ -716,7 +717,7 @@ export class CompanyPanel {
   private renderVehicles(ctx: CompanyContext, c: Company) {
     const plan = crewPlan(c, ctx.today);
     // 自分で乗る車（D7a）
-    const me = this.item(c.drive ? L(`自分で乗っている: ${VEHICLES[c.drive].label}`, `You drive: ${tr(VEHICLES[c.drive].label)}`) : "自分は自転車", [this.driveNote, "軽自動車・軽バン・2 トン（便に付けていない物）を持っていれば、1 台を自分で乗れる。その 1 台は配達員・便に割り当てない。2 トンは大きい荷だけを運ぶ。止まっている時だけ乗り換える"], undefined, {
+    const me = this.item(c.drive ? L(`自分で乗っている: ${VEHICLES[c.drive].label}`, `You drive: ${tr(VEHICLES[c.drive].label)}`) : "自分は自転車", [this.driveNote, "軽自動車・軽バン・2 トン（便に付けていない物）を持っていれば、1 台を自分で乗れる。その 1 台は配達員・便に割り当てない。2 トンは大きい荷だけを運ぶ。止まっている時だけ乗り換える", ...(c.mine?.length ? [L(`整備工場で買った自分の車: ${c.mine.map((k) => VEHICLES[k].label).join("・")}（配達員・便には回さない）`, `Your own cars from the garage: ${c.mine.map((k) => tr(VEHICLES[k].label)).join(", ")} (not used by couriers or runs)`)] : [])], undefined, {
       right: c.drive ? L(`同時に ${this.carryNow() || DRIVE_CARRY[c.drive]} 件`, `${this.carryNow() || DRIVE_CARRY[c.drive]} at once`) : "",
       chips: c.drive ? [["円の中で止まって歩いて渡す", "warn"], ["体力を使わない", "good"]] : [],
     });
@@ -724,7 +725,10 @@ export class CompanyPanel {
       this.driveNote = this.onDrive(k) ?? "";
       this.changed();
     };
-    for (const k of ["kei", "van", "truck"] as DriveKind[]) if (c.drive !== k && (k !== "truck" || (c.fleet?.truck ?? 0) > 0)) this.button(me, L(`${VEHICLES[k].label}に乗る`, `Drive ${tr(VEHICLES[k].label)}`), () => drive(k), !(c.fleet?.[k] ?? 0));
+    for (const k of ["kei", "van", "truck"] as DriveKind[]) {
+      const has = (c.fleet?.[k] ?? 0) > 0 || !!c.mine?.includes(k);
+      if (c.drive !== k && (k !== "truck" || has)) this.button(me, L(`${VEHICLES[k].label}に乗る`, `Drive ${tr(VEHICLES[k].label)}`), () => drive(k), !has);
+    }
     if (c.drive) this.button(me, "自転車に戻る", () => drive(null));
     this.sub(L(`乗り物の費用 1 日 ${yen(plan.vehicles)}  届く距離 ${plan.reach.toFixed(2)} 倍（配達員の平均）`, `Vehicle costs ${yen(plan.vehicles)}/day  Reach ×${plan.reach.toFixed(2)} (courier average)`));
     for (const k of VEHICLE_KINDS) {
@@ -733,7 +737,7 @@ export class CompanyPanel {
       const used = plan.slots.filter((sl) => sl.vehicle === k).length;
       const act = this.item(v.label, [L(`買う ${yen(v.price)}  維持 1 日 ${yen(v.daily)}`, `Buy ${yen(v.price)}  Upkeep ${yen(v.daily)}/day`)], undefined, {
         right: L(`${n} 台`, `${n} owned`),
-        chips: [[L(`割り当て ${used} 台`, `Assigned ${used}`), used ? "accent" : "plain"], ...(c.drive === k ? [["自分で 1 台", "warn"] as [string, Tone]] : []), [L(`1 人 1 日 ${v.cap} 件`, `${v.cap}/courier/day`)], [L(`届く距離 ${v.reach.toFixed(2)} 倍`, `Reach ×${v.reach.toFixed(2)}`)]],
+        chips: [[L(`割り当て ${used} 台`, `Assigned ${used}`), used ? "accent" : "plain"], ...(drivesFleet(c, k) ? [["自分で 1 台", "warn"] as [string, Tone]] : []), [L(`1 人 1 日 ${v.cap} 件`, `${v.cap}/courier/day`)], [L(`届く距離 ${v.reach.toFixed(2)} 倍`, `Reach ×${v.reach.toFixed(2)}`)]],
       });
       this.button(act, "買う", () => {
         buyVehicle(c, k);

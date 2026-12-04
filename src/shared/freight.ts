@@ -3,7 +3,7 @@
 // 便の結果は荷の番号と契約から決まるハッシュと、行き先の天候で決まり、閉じていた間もまとめて同じ結果になる。
 // 分岐に関わる計算は加減乗除と floor・min・max だけ（モック 4.2）。
 
-import { BALANCE, type Company, type Contract, type EconomyState, type FreightDay, haulCtx, kindOf, MONTH, ownCompany, runsOf, runsOfKind, TRUCK_KINDS, type TruckKind, VEHICLES, WEEK } from "./economy.ts";
+import { BALANCE, type Company, type Contract, drivesFleet, type EconomyState, type FreightDay, haulCtx, kindOf, MONTH, ownCompany, runsOf, runsOfKind, TRUCK_KINDS, type TruckKind, VEHICLES, WEEK } from "./economy.ts";
 import { isleCarsOf } from "./isle.ts";
 import { awardOf, type Bid, bigCheck, bidScore, HAUL, npcBids, offerBase, ontimeOf, pushAward, rateOf } from "./hauls.ts";
 import { L, tr } from "./i18n.ts";
@@ -181,7 +181,7 @@ export const truckFor = (tons: number): TruckKind | null => TRUCK_KINDS.find((v)
 /** 空いている（便に付けていない）トラックのうち、荷の量を積めるいちばん小さい段 */
 export function freeTruckFor(c: Company, tons: number): TruckKind | null {
   // 自分で乗っている 2 トンは便に付けない（配達の草案 36.8 の 75）
-  return TRUCK_KINDS.find((v) => (VEHICLES[v].tons ?? 0) >= tons && (c.fleet?.[v] ?? 0) - (c.drive === v ? 1 : 0) > runsOfKind(c, v)) ?? null;
+  return TRUCK_KINDS.find((v) => (VEHICLES[v].tons ?? 0) >= tons && (c.fleet?.[v] ?? 0) - (drivesFleet(c, v) ? 1 : 0) > runsOfKind(c, v)) ?? null;
 }
 
 /** トラックを付けられるか（できなければ理由） */

@@ -54,7 +54,7 @@ export class DeliveryPanel {
   onFocus: (i: number) => void = () => {};
   /** 近くの自転車店へ向かう（リアキャリアは自転車店で買う。2026-12-03） */
   onGoShop: () => void = () => {};
-  /** 個人の中古の軽自動車を買う・乗る・降りる（配達の草案 36.8 の 74） */
+  /** 個人の中古の軽自動車: いちばん近い整備工場へ向かう（譲ってもらうのは整備工場。自転車・車を店で買う草案 S2） */
   onBuyCar: () => void = () => {};
   onRideCar: (on: boolean) => void = () => {};
   /** 車の装備から、いちばん近い燃料店へ */
@@ -139,7 +139,7 @@ export class DeliveryPanel {
       ["今の装備", g.gear],
       ["同時に持てる注文", L(`${g.carry} 件`, `${g.carry}`)],
       ["大きめの小包", g.bike.carrier ? "運べる" : "運べない"],
-      ...(car ? ([["中古の軽自動車", car.has ? (car.driving ? "乗っている" : "持っている") : L(`${car.price.toLocaleString("ja-JP")} 円・同時に ${car.carry} 件・車の注文`, `${yen(car.price)}, ${car.carry} at once, car orders`)]] as [string, string][]) : []),
+      ...(car ? ([["中古の軽自動車", car.has ? (car.driving ? "乗っている" : "持っている") : L(`整備工場で譲ってもらえる ${car.price.toLocaleString("ja-JP")} 円・同時に ${car.carry} 件`, `From a garage, ${yen(car.price)}, ${car.carry} at once`)]] as [string, string][]) : []),
       ...(car?.note ? ([["", car.note]] as [string, string][]) : []),
       ["所持金", L(`${g.money} 円`, yen(g.money))],
     ]);
@@ -148,7 +148,7 @@ export class DeliveryPanel {
     pic.innerHTML = gearBikeSvg(g.bike);
     this.rows.before(pic);
     if (g.shop) this.button("近くの自転車店へ", () => this.onGoShop(), !g.bike.carrier);
-    if (car && !car.has) this.button(L(`中古の軽自動車を買う ${car.price.toLocaleString("ja-JP")} 円`, `Buy used kei car ${yen(car.price)}`), () => this.onBuyCar(), g.bike.carrier, g.money < car.price);
+    if (car && !car.has && g.shop) this.button(L("近くの整備工場へ", "Nearest garage"), () => this.onBuyCar(), g.bike.carrier);
     if (car?.has) this.button(car.driving ? "自転車に戻る" : "軽自動車に乗る", () => this.onRideCar(!car.driving), true);
     this.button("閉じる", () => this.onClose(), !this.buttons.querySelector(".delivery-primary"));
   }

@@ -28,7 +28,7 @@ export interface MinimapInput {
   /** 仕事の印（道端の頼み事の人・旗の家。配達の草案 16 章）。円の中だけ描く */
   work?: { x: number; z: number }[];
   /** 体力を戻す所（配達の草案 28 章）: 自販機は水色の小さな点、店は橙の丸に白い縁 */
-  rests?: { x: number; z: number; kind: "vending" | "gyudon" | "teishoku" | "bike" | "car" }[];
+  rests?: { x: number; z: number; kind: "vending" | "gyudon" | "teishoku" | "bike" | "car" | "garage" }[];
   /** 工場・倉庫（店の仕入れの受け取り。業態の草案 16 章）: 紫の角の丸い四角 */
   plants?: { x: number; z: number }[];
   /** 配達の行き先（受け取り・届け先）。円の外なら縁に出す（配達の草案 26 章） */
@@ -255,7 +255,7 @@ export class Minimap {
       if ((sx - R) ** 2 + (sy - R) ** 2 > (R - 6 * dpr) ** 2) continue;
       ctx.beginPath();
       ctx.arc(sx, sy, (r.kind === "vending" ? 2.2 : 3.6) * dpr, 0, Math.PI * 2);
-      ctx.fillStyle = r.kind === "vending" ? REST_COLORS.vending : r.kind === "bike" ? REST_COLORS.bike : r.kind === "car" ? REST_COLORS.car : REST_COLORS.shop;
+      ctx.fillStyle = r.kind === "vending" ? REST_COLORS.vending : r.kind === "bike" || r.kind === "car" || r.kind === "garage" ? REST_COLORS[r.kind] : REST_COLORS.shop;
       ctx.fill();
       if (r.kind !== "vending") {
         ctx.lineWidth = 1.2 * dpr;

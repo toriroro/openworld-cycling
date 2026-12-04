@@ -41,6 +41,7 @@ import { Minimap } from "./ui/minimap.ts";
 import { Coach, type CoachStep } from "./ui/coach.ts";
 import { JoinCard } from "./ui/join-card.ts";
 import { CAR_GUIDE, StageGuide, type StageGuideDef, stageGuides } from "./ui/stage-guide.ts";
+import { addMine, type CarShopState, USED_CAR_KINDS, USED_CARS, usedCarBlock, usedCarShown } from "./shared/car-shop.ts";
 import { ALL_FEATURES, featuresAt, type Features, nextStage, STAGE, STAGE_NOTICE, stageFromLegacy } from "./shared/unlock.ts";
 import type { MapLayerKey } from "./ui/world-map.ts";
 import { TalkToast } from "./ui/talk-view.ts";
@@ -1361,7 +1362,10 @@ export class Game {
           this.mapNote = { text: L(`${rest.name}へ経路を引いた`, `Route set to ${tr(rest.name)}`), until: performance.now() + 4000 };
           return;
         }
-        this.stopAtGoal = !!errand;
+        // 前に押した店・自販機へ向かうのをやめる（残っていると、押した所に着いた後でその店へ経路を引き直していた。2026-12-04 のユーザーの報告）
+        this.restGoal = null;
+        // 注文を受けていなければ、押した所に着いたら止まる（何も無い所でも。2026-12-04 のユーザーの指定）
+        this.stopAtGoal = !!errand || !this.deliveries.length;
         this.ride?.setGoal(errand?.x ?? x, errand?.z ?? z);
         // 半オート: 止まっていれば「ふつう」で漕ぎ出す（配達の草案 14.1）
         if (this.manual.pace === 0) this.setPace(2);
@@ -1969,9 +1973,10 @@ export class Game {
       this.deliveryPanel.hide();
       this.guideTo(d.target);
     };
+    // 中古の軽自動車は整備工場で譲ってもらう（自転車・車を店で買う草案 S2）。装備の札からはいちばん近い整備工場へ
     this.deliveryPanel.onBuyCar = () => {
-      this.gearNote = this.buyUsedCar() ?? "";
-      this.openGear();
+      this.deliveryPanel.hide();
+      this.goNearestShop(["garage"], 3, L("3km 以内に整備工場が無い", "No garage within 3 km"));
     };
     this.deliveryPanel.onRideCar = (on) => {
       // 業者の車は経営の「自分で乗る車」を外す。個人の中古の軽自動車は乗り降り
@@ -1979,17 +1984,13 @@ export class Game {
       this.openGear();
     };
     // 車の装備から、いちばん近い燃料店（3km 以内）へ
+    // 給油は燃料店でも整備工場でもできる。オイル・ブレーキが減っていれば整備工場へ（S2）
     this.deliveryPanel.onGoCarShop = () => {
       this.deliveryPanel.hide();
-      const ride = this.ride;
-      if (!ride?.road || this.watching || this.restAction || this.shopOut) return;
-      const p = ride.pose();
-      const d = (s: RestStop) => Math.hypot(s.roadX - p.x, s.roadZ - p.z);
-      const st = this.restsForMap()
-        .filter((s) => s.kind === "car" && this.roads.net.roads.has(s.road) && d(s) < 3000)
-        .sort((a, b) => d(a) - d(b))[0];
-      if (st) this.goToRest(st);
-      else this.hud.flash(L("3km 以内に燃料店が無い", "No fuel dealer within 3 km"), "hit");
+      const k = this.driving;
+      const c = k ? this.carNow(k) : null;
+      if (c && Math.min(c.oil, c.brake) < 0.3) this.goNearestShop(["garage"], 3, L("3km 以内に整備工場が無い", "No garage within 3 km"));
+      else this.goNearestShop(["car", "garage"], 3, L("3km 以内に燃料店が無い", "No fuel station within 3 km"));
     };
     // リアキャリアは自転車店で買う（2026-12-03 ユーザーの指定）。装備の札からはいちばん近い自転車店へ向かう
     this.deliveryPanel.onGoShop = () => {
@@ -3231,6 +3232,9 @@ export class Game {
     // 注文を受けたら、いつも行き先へ経路を引いて漕ぎ出す（ユーザーの指定 2026-11-26。配達の草案 30 章）
     // 丁目は、道の脇がその丁目になる所へ引く（店・家・人は止まる所そのもの）
     const spot = this.spotOf(p);
+    // 受け取り・届け先は円に入れば済むので止めない（空いた所を押して向かう途中で注文を受けた時も）
+    this.restGoal = null;
+    this.stopAtGoal = false;
     ride.setGoal(spot?.x ?? p.x, spot?.z ?? p.z);
     if (this.manual.pace === 0) this.setPace(2);
   }
@@ -4141,6 +4145,7 @@ export class Game {
     const st = a && this.areaStop(a);
     if (!st || !this.ride) return;
     this.goalLandmark = st.landmark;
+    this.restGoal = null;
     this.stopAtGoal = true;
     this.ride.setGoal(st.x, st.z);
     if (this.manual.pace === 0) this.setPace(2);
@@ -4336,12 +4341,13 @@ export class Game {
         seconds: 15,
       },
       {
+        // 初めの中古の軽は整備工場で譲ってもらう（自転車・車を店で買う草案 S2。説明役が補助金の設定を話す。2026-12-04 のユーザーの指定）
         id: "car",
         when: () => !own && !this.ownCar && this.gear === "carrier" && this.wallet >= USED_KEI.price && this.feat.company,
-        text: "中古の軽自動車が買えます。メニューの「装備」から。車で 3 件、車の注文も受けられます。",
-        target: () => this.menuTarget("装備"),
-        closeOnPress: false,
-        done: () => this.deliveryPanel.isOpen || this.ownCar,
+        text: L(`整備工場（小地図の紫の丸）で、乗らなくなった軽自動車を譲ってもらえるよ！ 島の配達の補助金が出るから、${USED_KEI.price / 10_000} 万円で手に入るんだ。`, `A garage (purple circle on the minimap) will hand down an old kei car! The island's delivery subsidy brings it to ${yen(USED_KEI.price)}.`),
+        target: () => this.minimap.root,
+        done: () => this.ownCar || this.restCard.stop?.kind === "garage",
+        seconds: 15,
       },
       {
         id: "open",
@@ -4458,7 +4464,7 @@ export class Game {
   /** 段の説明の中身（開放の草案 7 章） */
   private guideDefs(): StageGuideDef[] {
     return stageGuides(
-      { areaBonus: AREA_BONUS, dailyBonus: DAILY_BONUS, carrierCost: CARRIER_COST, openMoney: OPEN_MONEY, openDelivered: OPEN_DELIVERED, policeFine: POLICE.fine },
+      { areaBonus: AREA_BONUS, dailyBonus: DAILY_BONUS, carrierCost: CARRIER_COST, usedKei: USED_KEI.price, openMoney: OPEN_MONEY, openDelivered: OPEN_DELIVERED, policeFine: POLICE.fine },
       { menu: (label) => this.menuTarget(label), minimap: () => this.minimap.root, phoneTip: () => {
           // 配達アプリを畳んでいる時は、帯が一覧ごと隠れているので見出しを光らせる
           const tip = this.hud.root.querySelector<HTMLElement>(".phone-tip:not(.hidden)");
@@ -4942,7 +4948,7 @@ export class Game {
   }
 
   /** 札を出す・出し直す: 食べ物の所は品書き、自転車店は傷みと整備とリアキャリア、車の整備は空気入れ（配達の草案 28・29 章） */
-  private showRest(st: RestStop, note: string, page: "service" | "mods" | "bikes" | "parts" = "service") {
+  private showRest(st: RestStop, note: string, page: "service" | "mods" | "bikes" | "parts" | "cars" = "service") {
     const money = L(`所持金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Money ${yen(Math.round(this.money))}`);
     if (isFood(st.kind)) {
       const entries: CardEntry[] = REST_MENU[st.kind].map((it) => ({
@@ -4955,9 +4961,17 @@ export class Game {
       this.restCard.show(st, L(`体力 ${Math.round(this.stamina.energyShare * 100)}%  ${money}`, `Energy ${Math.round(this.stamina.energyShare * 100)}%  ${money}`), [], entries, note);
       return;
     }
-    // 自分の車で燃料店に来た: 給油・空気・オイル・ブレーキ・まとめて点検（D7b。配達の草案 34 章）
     const k = this.driving;
-    if (st.kind === "car" && k && page === "mods") {
+    // 整備工場の中古車の頁（自転車・車を店で買う草案 S2）。自転車でも車でも
+    if (st.kind === "garage" && page === "cars") {
+      const entries = this.usedCarEntries(st);
+      entries.push({ name: L(k ? "給油・整備に戻る" : "空気入れに戻る", k ? "Back to service" : "Back to air"), price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "service") });
+      const head = this.market?.own() ? L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`) : money;
+      this.restCard.show(st, head, this.carShopRows(), entries, note);
+      return;
+    }
+    // 自分の車で燃料店・整備工場に来た（D7b。配達の草案 34 章）。燃料店は給油・空気、整備工場はオイル・ブレーキ・まとめて点検と付け替え・中古車も（S2）
+    if (st.kind === "garage" && k && page === "mods") {
       // 付け替えの頁（D7c。配達の草案 35 章）
       const m = this.modsNow(k);
       const cur = PAINT_CHOICES.find((p) => p.color === m.paint)?.name ?? "業者の色";
@@ -4978,10 +4992,10 @@ export class Game {
       this.restCard.show(st, L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`), rows, entries, note);
       return;
     }
-    if (st.kind === "car" && k) {
+    if ((st.kind === "car" || st.kind === "garage") && k) {
       const c = this.carNow(k);
       const rows: [string, string][] = [["燃料", `${c.fuel.toFixed(1)} / ${TANK[k]} L`], ...CAR_PARTS.map((p) => [CAR_PART_LABELS[p], `${Math.round(c[p] * 100)}%`] as [string, string])];
-      const entries: CardEntry[] = CAR_SERVICES.map((s) => {
+      const entries: CardEntry[] = CAR_SERVICES.filter((s) => st.kind === "garage" || s.id === "fuel" || s.id === "air").map((s) => {
         const price = carServicePrice(s, c, k);
         return {
           name: s.name,
@@ -4991,7 +5005,12 @@ export class Game {
           onClick: () => this.buyCarService(s),
         };
       });
-      entries.push({ name: "付け替え（荷室の棚・冬タイヤ・塗装）", price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "mods") });
+      if (st.kind === "garage")
+        entries.push(
+          { name: "付け替え（荷室の棚・冬タイヤ・塗装）", price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "mods") },
+          { name: L("中古車を買う", "Buy a used car"), price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "cars") },
+        );
+      else rows.push([L("オイル・ブレーキ", "Oil, brakes"), L("整備工場で", "At a garage")]);
       this.restCard.show(st, L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`), rows, entries, note);
       return;
     }
@@ -5021,7 +5040,9 @@ export class Game {
           void this.save();
         },
       });
-    else rows.push(["車", this.market?.own() ? "乗っていない（経営の乗り物のタブで乗る）" : "持っていない"]);
+    else rows.push(["車", this.market?.own() ? "乗っていない（経営の乗り物のタブで乗る）" : this.ownCar ? "乗っていない（装備で乗る）" : "持っていない"]);
+    // 自転車で整備工場に来た時は、空気入れと中古車の頁（S2）
+    if (st.kind === "garage") entries.push({ name: L("中古車を買う", "Buy a used car"), price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "cars") });
     // 配達の自転車店では、自転車を買う・乗り換える頁と、手を入れる（ヘルメット・ホイール）頁へも行ける（自転車・車を店で買う草案 S1）
     const shopPages = st.kind === "bike" && this.mode === "delivery" && !this.driving;
     if (shopPages && (page === "bikes" || page === "parts")) {
@@ -5038,6 +5059,72 @@ export class Game {
     const inShop = st.kind === "bike" && !this.driving;
     if (inShop && this.shopOut?.st.id !== st.id) this.shopOut = { st, phase: "wait", t: 0, path: null, walked: 0, eye: null };
     this.restCard.show(st, money, rows, entries, note, inShop ? (this.mode === "delivery" ? "配達に戻る" : "道路に出る") : "閉じる");
+  }
+
+  /** 整備工場で中古の車を買えるかの元（段は出し分けから決める。開発の ?unlock=all でも合う） */
+  private carShopState(): CarShopState {
+    const f = this.feat;
+    return { stage: f.lines ? STAGE.lines : f.company ? STAGE.rise : STAGE.deliver, company: this.market?.own() ?? null, ownKei: this.ownCar, money: this.money };
+  }
+
+  /** 整備工場の中古車の頁の行: 今の乗り物と持っている車 */
+  private carShopRows(): [string, string][] {
+    const c = this.market?.own();
+    const k = this.driving;
+    const have = c ? (c.mine ?? []).map((x) => L(VEHICLES[x].label, tr(VEHICLES[x].label))) : this.ownCar ? [L("軽自動車", "Kei car")] : [];
+    return [
+      [L("今の乗り物", "Riding"), k ? L(VEHICLES[k].label, tr(VEHICLES[k].label)) : L("自転車", "Bike")],
+      [L(c ? "自分の車" : "持っている車", c ? "Your own cars" : "Cars owned"), have.length ? have.join(L("・", ", ")) : L("無し", "None")],
+      [L(c ? "資金" : "所持金", c ? "Funds" : "Money"), `${Math.round(this.money).toLocaleString("ja-JP")} 円`],
+    ];
+  }
+
+  /** 整備工場の中古車: 開業の前は譲ってもらう軽、開業の後は自分で乗る軽バン・2 トン（S2。2026-12-04 のユーザーの決定） */
+  private usedCarEntries(st: RestStop): CardEntry[] {
+    const s = this.carShopState();
+    return USED_CAR_KINDS.filter((k) => usedCarShown(s, k)).map((k) => {
+      const u = USED_CARS[k];
+      const why = usedCarBlock(s, k);
+      return {
+        name: L(u.name, u.nameEn),
+        price: why === "持っている" ? L("持っている", "Owned") : `${u.price.toLocaleString("ja-JP")} 円`,
+        gain: L(u.note, u.noteEn),
+        why,
+        onClick: () => this.buyUsedCarAt(st, k),
+      };
+    });
+  }
+
+  /** 中古の車を買って乗る。開業の前は個人の軽、開業の後は業者の資金で自分の車（mine）に足す */
+  private buyUsedCarAt(st: RestStop, k: DriveKind) {
+    if (usedCarBlock(this.carShopState(), k)) return;
+    const u = USED_CARS[k];
+    const c = this.market?.own();
+    this.money -= u.price;
+    if (c) {
+      addMine(c, k);
+      this.market!.touch(this.worldToday());
+    } else this.ownCar = true;
+    this.carCare[k] = freshCar(k);
+    const got = k === "kei" ? L(`軽自動車を譲ってもらった　−${u.price.toLocaleString("ja-JP")} 円`, `Got the kei car  −${yen(u.price)}`) : L(`${u.name}を買った　−${u.price.toLocaleString("ja-JP")} 円`, `Bought the ${u.nameEn}  −${yen(u.price)}`);
+    // 買った車に乗る。乗れなければ理由を添える（自転車のまま）
+    const why = c ? this.chooseDrive(k) : this.ridePersonal(true);
+    this.hud.flash(got, "ok");
+    this.showRest(st, why ? `${got}　${L("乗れない", "Can't drive")}: ${why}` : got, "cars");
+    void this.save();
+  }
+
+  /** いちばん近い kinds の店（km 以内）へ向かう。無ければ知らせる */
+  private goNearestShop(kinds: readonly RestStop["kind"][], km: number, none: string) {
+    const ride = this.ride;
+    if (!ride?.road || this.watching || this.restAction || this.shopOut) return;
+    const p = ride.pose();
+    const d = (s: RestStop) => Math.hypot(s.roadX - p.x, s.roadZ - p.z);
+    const st = this.restsForMap()
+      .filter((s) => kinds.includes(s.kind) && this.roads.net.roads.has(s.road) && d(s) < km * 1000)
+      .sort((a, b) => d(a) - d(b))[0];
+    if (st) this.goToRest(st);
+    else this.hud.flash(none, "hit");
   }
 
   /** 自転車店の札の、乗っている自転車と付けている物の行 */
@@ -5213,7 +5300,7 @@ export class Game {
       if (share >= th || this.fuelWarned <= th || !pose) continue;
       this.fuelWarned = th;
       let best: RestStop | null = null;
-      for (const s of this.restStops) if (s.kind === "car" && (!best || Math.hypot(s.roadX - pose.x, s.roadZ - pose.z) < Math.hypot(best.roadX - pose.x, best.roadZ - pose.z))) best = s;
+      for (const s of this.restStops) if ((s.kind === "car" || s.kind === "garage") && (!best || Math.hypot(s.roadX - pose.x, s.roadZ - pose.z) < Math.hypot(best.roadX - pose.x, best.roadZ - pose.z))) best = s;
       this.hud.flash(L(`燃料 ${Math.round(th * 100)}%${best ? `　近くの燃料店 ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m` : ""}`, `Fuel ${Math.round(th * 100)}%${best ? `  Fuel dealer ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m` : ""}`), "hit");
       break;
     }
@@ -5317,7 +5404,7 @@ export class Game {
       if (w.share >= th || this.careWarned <= th) continue;
       this.careWarned = th;
       // 空気だけなら燃料店でも入れられる
-      const shops = this.restStops.filter((s) => s.kind === "bike" || (w.part === "tire" && s.kind === "car"));
+      const shops = this.restStops.filter((s) => s.kind === "bike" || (w.part === "tire" && (s.kind === "car" || s.kind === "garage")));
       let best: RestStop | null = null;
       for (const s of shops) if (!best || Math.hypot(s.roadX - pose.x, s.roadZ - pose.z) < Math.hypot(best.roadX - pose.x, best.roadZ - pose.z)) best = s;
       const where = best ? L(`　近くの${best.name} ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m`, `  ${tr(best.name)} ${Math.round(Math.hypot(best.roadX - pose.x, best.roadZ - pose.z) / 10) * 10}m`) : "";
@@ -5561,6 +5648,7 @@ export class Game {
   /** 名所を行き先にする（経路は地図で選んだ行き先と同じに探す） */
   goToLandmark(lm: LandmarkData): boolean {
     this.goalLandmark = lm;
+    this.restGoal = null;
     return this.ride?.setGoal(lm.x, lm.z) ?? false;
   }
 
