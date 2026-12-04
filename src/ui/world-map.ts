@@ -1056,7 +1056,8 @@ export class WorldMap {
     };
     if (!fog) drawLandmarks(null);
 
-    // 結節点（島の名前など。霧の時は霧の上に描く）
+    // 結節点（島の名前など。霧の時は霧の上に描く）。名前は営業所・配達員の印より後に描く（印が字を欠かないように。2026-12-05 のユーザーの指定）
+    const nodeLabels: (() => void)[] = [];
     const drawNodes = () => {
     for (const n of this.nodes.values()) {
       if (n.x < v.x0 || n.x > v.x1 || n.z < v.z0 || n.z > v.z1) continue;
@@ -1070,7 +1071,7 @@ export class WorldMap {
       ctx.strokeStyle = "#202020";
       ctx.stroke();
       if ((n.kind === "town" && this.mpp <= 60) || (n.kind === "village" && this.mpp <= 20))
-        label(ctx, n.name, sx + r + 3, sy - r - 1, n.kind === "town" ? 14 : 12, "#111");
+        nodeLabels.push(() => label(ctx, n.name, sx + r + 3, sy - r - 1, n.kind === "town" ? 14 : 12, "#111"));
     }
     };
     if (!fog) drawNodes();
@@ -1129,6 +1130,7 @@ export class WorldMap {
       drawCrewMark(ctx, sx, sy, 9, c.img, c.color, 2.5);
       if (this.mpp <= 2.6) label(ctx, c.name, sx + 13, sy + 4, 12, "#202020");
     }
+    for (const f of nodeLabels) f();
     // 長距離の便: 経路の線、行き先の名前、トラック（向かう = 塗り、戻る = 白抜き）
     for (const f of this.opts.game?.freight?.() ?? []) {
       ctx.beginPath();
