@@ -81,8 +81,12 @@ export interface AuthResponse {
   account: Account;
 }
 
-/** 同期する世界（world-choice.ts の WorldId と同じ） */
-export const CLOUD_WORLDS = ["generated", "hokkaido"] as const;
+/**
+ * 同期する世界（world-choice.ts の WorldId と同じ）。島（island）は 2026-12-04 に足した（1.0 の舞台なのに入っておらず、
+ * 島の保存がサーバーへ届いていなかった。ユーザーの報告「ログインしたらデータがリセットされて初期からスタートする」）。
+ * 前の版の端末は island の入ったセーブ一式を読めない（cleanCloudDoc が null）ので、サーバーの物を手元に入れない
+ */
+export const CLOUD_WORLDS = ["generated", "hokkaido", "island"] as const;
 export type CloudWorld = (typeof CLOUD_WORLDS)[number];
 
 /**

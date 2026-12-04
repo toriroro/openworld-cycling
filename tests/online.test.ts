@@ -58,6 +58,8 @@ describe("決まり", () => {
     expect(cleanCloudDoc({ v: 1, worlds: { generated: null } })).toEqual({ v: 1, worlds: {} });
     expect(cleanCloudDoc({ v: 2, worlds: {} })).toBeNull();
     expect(cleanCloudDoc({ v: 1, worlds: { mars: {} } })).toBeNull();
+    // 島（1.0 の舞台）も同期する（2026-12-04 まで入っておらず、島の保存がサーバーへ届いていなかった）
+    expect(cleanCloudDoc({ v: 1, worlds: { island: { work: { money: 1 } } } })).toEqual({ v: 1, worlds: { island: { work: { money: 1 } } } });
     expect(cleanCloudDoc({ v: 1, worlds: { hokkaido: [] } })).toBeNull();
     expect(cleanCloudDoc([])).toBeNull();
   });

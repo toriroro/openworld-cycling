@@ -382,8 +382,13 @@ export async function guestHasData(): Promise<boolean> {
 
 export interface SignInResult {
   check: CheckResult;
-  /** サーバーにも手元にもアカウントの保存が無く、ゲストの保存がある（移すか聞く） */
+  /**
+   * ゲストの保存がある（移すか聞く）。アカウントの保存が無い時に加え、アカウントの保存と中身が違う時も聞く
+   * （2026-12-04: ゲストで遊んだ後にログインすると、空のアカウントの保存で読み込み直して初めからになった。ユーザーの報告）
+   */
   canTakeGuest: boolean;
+  /** アカウントの保存もある（移すとアカウントの保存を上書きする） */
+  accountToo: boolean;
 }
 
 /** ログイン・登録が通った後 */
@@ -394,11 +399,14 @@ export async function signIn(res: AuthResponse): Promise<SignInResult> {
   scope = scopeOf(res.account);
   setState((await readMeta())?.dirty ? "pending" : "synced");
   const check = await checkRemote({ force: true, apply: true });
-  const canTakeGuest = check !== "conflict" && !hasData(await localDoc()) && (await guestHasData());
-  return { check, canTakeGuest };
+  const mine = await localDoc();
+  const guest = await localDoc("");
+  const accountToo = hasData(mine);
+  const canTakeGuest = check !== "conflict" && hasData(guest) && (!accountToo || docHash(guest) !== docHash(mine));
+  return { check, canTakeGuest, accountToo };
 }
 
-/** ゲストの保存をこのアカウントへ移す（同じ記録が二つにならないよう、ゲストの方は消す） */
+/** ゲストの保存をこのアカウントへ移す（同じ記録が二つにならないよう、ゲストの方は消す。アカウントの保存があれば上書きする） */
 export async function takeGuestData() {
   for (const w of CLOUD_WORLDS) {
     const v = await platform.storage.load(SAVE_KEYS[w]);

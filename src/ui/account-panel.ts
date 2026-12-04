@@ -161,7 +161,7 @@ export class AccountPanel {
           const r = await acc.signIn(res);
           err.classList.remove("working");
           submit.textContent = tr(kind === "login" ? "ログイン" : "作ってログイン");
-          if (r.canTakeGuest) this.renderTakeGuest();
+          if (r.canTakeGuest) await this.renderTakeGuest(r.accountToo);
           else if (r.check === "conflict") await this.render();
           else if (r.check !== "updated" && !(await acc.accountHasLocal())) {
             // アカウントの保存がまだ無い: 読み込み直さずにそのまま続ける（2026-12-03 のユーザーの指定）
@@ -177,13 +177,22 @@ export class AccountPanel {
     });
   }
 
-  /** ゲストの保存を、作った（入った）アカウントへ移すか */
-  private async renderTakeGuest() {
+  /**
+   * ゲストの保存を、作った（入った）アカウントへ移すか。accountToo: アカウントの保存もある（どちらで続けるかを選ぶ。
+   * 移すとアカウントの保存を上書きする。2026-12-04 のユーザーの報告で足した）
+   */
+  private async renderTakeGuest(accountToo: boolean) {
     this.asking = true;
+    const guest = docLines(await acc.guestSnapshot());
+    const mine = accountToo ? docLines(await acc.localSnapshot()) : [];
     this.body.replaceChildren();
     this.section("この端末のゲストの保存");
-    for (const l of docLines(await acc.guestSnapshot())) h("div", "account-note", l, this.body);
-    h("div", "account-note", "このアカウントへ移すと、ゲストの方からは消える。", this.body);
+    for (const l of guest) h("div", "account-note", l, this.body);
+    if (accountToo) {
+      this.section("このアカウントの保存");
+      for (const l of mine) h("div", "account-note", l, this.body);
+      h("div", "account-note", "移すと、アカウントの保存はゲストの保存で上書きされ、ゲストの方からは消える。戻せない。", this.body);
+    } else h("div", "account-note", "このアカウントへ移すと、ゲストの方からは消える。", this.body);
     const actions = h("div", "account-actions", "", this.body);
     btn("このアカウントへ移す", actions, "primary").addEventListener("click", () => void this.run(async () => {
       await acc.takeGuestData();
@@ -192,7 +201,7 @@ export class AccountPanel {
       this.onKeep();
       await this.render();
     }));
-    btn("移さない", actions).addEventListener("click", () => this.onReload(false));
+    btn(accountToo ? "アカウントの保存で続ける" : "移さない", actions).addEventListener("click", () => this.onReload(false));
   }
 
   private renderSignedIn() {
