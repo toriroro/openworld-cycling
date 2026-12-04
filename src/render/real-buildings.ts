@@ -4,11 +4,14 @@
 // どちらも 1 組のメッシュ（近くは材質の数、遠くは 1 つの描画命令）。作っている間は古い組を出しておく。
 
 import * as THREE from "three";
-import { BUILDING_REC, type HokkaidoBuildings } from "../shared/world/hokkaido.ts";
+import { BUILDING_REC, type HokkaidoBuildings, LOT_REC } from "../shared/world/hokkaido.ts";
 import type { Rect } from "../shared/world/world.ts";
 import { toGeometry } from "./building/to-geometry.ts";
 import type { BuildingMeshes } from "./buildings.ts";
-import { BUILDING_KINDS } from "./city-build.ts";
+import { BUILDING_KINDS, type TownAt, townBuilding } from "./city-build.ts";
+import { type OfficeLook, officeSigns } from "./company-office.ts";
+import { type CompanyOffice, findLot } from "../shared/company-office.ts";
+import type { Building } from "./town-layout.ts";
 import type { CityClient } from "./city-client.ts";
 
 interface Layer {
@@ -19,6 +22,9 @@ interface Layer {
   triangles: number;
   buildings: number;
 }
+
+/** 開発用: 町並みだけを N 日先にする（URL の townday） */
+const TOWN_SHIFT = typeof location !== "undefined" ? Number(new URLSearchParams(location.search).get("townday") ?? 0) || 0 : 0;
 
 export class RealBuildings {
   readonly group = new THREE.Group();
@@ -39,7 +45,7 @@ export class RealBuildings {
   readonly cell: number;
 
   constructor(
-    private data: HokkaidoBuildings,
+    readonly data: HokkaidoBuildings,
     private kit: BuildingMeshes,
     private client: CityClient,
   ) {
@@ -93,6 +99,7 @@ export class RealBuildings {
     this.originX = x;
     this.originZ = z;
     for (const l of [this.near, this.far]) if (l) this.place(l);
+    this.placeSignAt();
   }
 
   private place(l: Layer) {
@@ -112,6 +119,82 @@ export class RealBuildings {
       far: this.far ? { buildings: this.far.buildings, triangles: this.far.triangles } : null,
       pending: this.pending,
     };
+  }
+
+  /**
+   * 町並みの世界の日（町並みの草案 3 章）と、経営している会社の事務所（5 章）。日・事務所が替わると近く・遠くの組を頼み直す
+   * （建て替え・工事の進み具合が変わるため）。確かめる時は URL の townday=N で N 日先の町並みにできる（開発用）
+   */
+  private town: TownAt | null = null;
+  private officeLook: (OfficeLook & { office: CompanyOffice }) | null = null;
+  private sign: { key: string; group: THREE.Group; dispose: () => void; glow: (v: number) => void; x: number; z: number } | null = null;
+  setTown(day: number | null, office: (OfficeLook & { office: CompanyOffice }) | null = null) {
+    const d = day === null ? null : day + TOWN_SHIFT;
+    const o = office?.office ?? null;
+    const same = (a: CompanyOffice | null, b: CompanyOffice | null) => a === b || (!!a && !!b && a.stage === b.stage && a.x === b.x && a.z === b.z && a.since === b.since);
+    const lookKey = office ? `${office.name}|${office.color}` : "";
+    const prevKey = this.officeLook ? `${this.officeLook.name}|${this.officeLook.color}` : "";
+    this.officeLook = office;
+    if (d === (this.town?.day ?? null) && same(o, this.town?.office ?? null)) {
+      if (lookKey !== prevKey) this.placeSign();
+      return;
+    }
+    this.town = d === null ? null : { day: d, office: o };
+    this.client.setTown(this.town);
+    this.refresh();
+    this.placeSign();
+  }
+  get day(): number | null {
+    return this.town?.day ?? null;
+  }
+  /** 記録 k の今の建物（確かめる用。町並みの草案 3 章） */
+  now(k: number): Building {
+    return townBuilding(this.data, k, this.town);
+  }
+
+  /** 事務所の看板を置き直す（建物の形が替わった時・頁が読めた時。町並みの草案 5 章） */
+  private placeSign() {
+    const look = this.officeLook;
+    const town = this.town;
+    const k = look && town ? findLot(this.data.data, look.office) : -1;
+    if (!look || !town || k < 0) {
+      this.dropSign();
+      return;
+    }
+    const b = townBuilding(this.data, k, town);
+    const key = `${look.name}|${look.color}|${look.office.stage}|${b.site === undefined ? "built" : "site"}|${b.x}|${b.z}|${b.w}|${b.d}|${b.h}`;
+    if (this.sign?.key === key) return;
+    this.dropSign();
+    const s = officeSigns(b, look);
+    const ca = Math.cos(b.angle), sa = Math.sin(b.angle);
+    // 正面の向き F と幅の向き U（styles.ts の buildBuilding と同じ）。U × 上 = F の右手系
+    const F = new THREE.Vector3(-sa * b.front, 0, ca * b.front);
+    const U = new THREE.Vector3(F.z, 0, -F.x);
+    s.group.matrixAutoUpdate = false;
+    const basis = new THREE.Matrix4().makeBasis(U, new THREE.Vector3(0, 1, 0), F);
+    s.group.userData.basis = basis;
+    this.sign = { key, ...s, x: b.x, z: b.z };
+    s.group.userData.y = b.top;
+    this.placeSignAt();
+    this.group.add(s.group);
+  }
+  private placeSignAt() {
+    const s = this.sign;
+    if (!s) return;
+    const m = (s.group.userData.basis as THREE.Matrix4).clone();
+    m.setPosition(s.x - this.originX, s.group.userData.y as number, s.z - this.originZ);
+    s.group.matrix.copy(m);
+    s.group.matrixWorldNeedsUpdate = true;
+  }
+  private dropSign() {
+    if (!this.sign) return;
+    this.group.remove(this.sign.group);
+    this.sign.dispose();
+    this.sign = null;
+  }
+  /** 看板の夜の明かり（0〜1） */
+  setSignGlow(v: number) {
+    this.sign?.glow(v);
   }
 
   /** 描かない建物が変わった時: 次の update で近く・遠くの組を頼み直す */
@@ -170,6 +253,7 @@ export class RealBuildings {
     if (kind === "near") this.near = l;
     else this.far = l;
     for (const m of l.meshes) this.group.add(m);
+    if (kind === "near" && this.officeLook && !this.sign) this.placeSign();
   }
 
   /** 矩形にかかる建物の敷地（植生を置かない円）を、矩形の左上からの相対で [x, z, r, ...] */
@@ -183,6 +267,19 @@ export class RealBuildings {
         if (!c) continue;
         for (let k = c[0]; k < c[0] + c[1]; k++) {
           const o = k * BUILDING_REC;
+          // 敷地の記録があれば（島）、敷地いっぱいに置かない（建て替えで建物が敷地の中で動くため。町並みの草案 2 章）
+          const q = k * LOT_REC;
+          const Lt = this.data.lots;
+          if (q + LOT_REC <= Lt.length && !Number.isNaN(Lt[q])) {
+            const a = D[o + 5], zs = D[o + 10] > 0 ? 1 : -1;
+            const ux = Math.cos(a), uz = Math.sin(a), fx = -Math.sin(a) * zs, fz = Math.cos(a) * zs;
+            const du = (Lt[q + 1] - Lt[q]) / 2, dv = (Lt[q + 2] - Lt[q + 3]) / 2;
+            const lx = D[o] + ux * du + fx * dv, lz = D[o + 1] + uz * du + fz * dv;
+            const lr = Math.hypot(D[o + 2] + Lt[q] + Lt[q + 1], D[o + 3] + Lt[q + 2] + Lt[q + 3]) / 2;
+            if (lx + lr < r.x0 || lx - lr > r.x1 || lz + lr < r.z0 || lz - lr > r.z1) continue;
+            out.push(lx - r.x0, lz - r.z0, lr);
+            continue;
+          }
           const rad = Math.hypot(D[o + 2], D[o + 3]) / 2 + 1;
           if (D[o] + rad < r.x0 || D[o] - rad > r.x1 || D[o + 1] + rad < r.z0 || D[o + 1] - rad > r.z1) continue;
           out.push(D[o] - r.x0, D[o + 1] - r.z0, rad);

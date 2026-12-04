@@ -2,7 +2,7 @@
 // メインスレッドで作ると 1 フレームに 10〜50ms かかったため。結果は転送できる配列で返す（概要仕様 9.5 #3）。
 
 import { HOKKAIDO_BASE, type HokkaidoBuildings, type HokkaidoSidewalks, type HokkaidoStreets, type HokkaidoTerrain, rectOfCells, type StreetPiece } from "../shared/world/hokkaido.ts";
-import { buildFar, buildNear, buildStreets, withoutExcluded } from "../render/city-build.ts";
+import { buildFar, buildNear, buildStreets, type TownAt, withoutExcluded } from "../render/city-build.ts";
 import type { MeshArrays } from "../render/building/mesher.ts";
 import { cityStores, loadHokkaidoTerrain, loadTerrainMeta, pageLoader } from "./hokkaido-load.ts";
 
@@ -10,6 +10,8 @@ export type CityRequest =
   | { type: "init"; base?: string; seed: number }
   /** 描かない建物（名所の模型で置き換える外形。世界座標の [x, z, ...]） */
   | { type: "exclude"; polys: number[][] }
+  /** 町並みの世界の日と会社の事務所（町並みの草案 3・5 章。null なら建物は記録のまま）。次に頼む組から効く */
+  | { type: "town"; town: TownAt | null }
   /** subCells: 狭い方の区画。走らない道では幹線の歩道を描く区画、近くの建物では細部まで作る区画 */
   | { type: "near" | "far" | "streets"; id: number; cells: string[]; subCells?: string[]; ox: number; oz: number };
 
@@ -25,6 +27,7 @@ let sidewalks: HokkaidoSidewalks | null = null;
 let terrain: HokkaidoTerrain | null = null;
 let ready: Promise<void> = Promise.resolve();
 let excluded: number[][] = [];
+let town: TownAt | null = null;
 
 const post = (msg: CityResponse, transfer: Transferable[] = []) => (self as unknown as Worker).postMessage(msg, transfer);
 const buffers = (list: (MeshArrays | null)[]) => list.flatMap((a) => (a ? [a.pos.buffer, a.nor.buffer, a.uv.buffer, a.col.buffer, a.idx.buffer, ...(a.lit ? [a.lit.buffer] : [])] : []));
@@ -46,11 +49,15 @@ self.onmessage = (ev: MessageEvent<CityRequest>) => {
     excluded = req.polys;
     return;
   }
+  if (req.type === "town") {
+    town = req.town;
+    return;
+  }
   void ready.then(() => prepare(req)).then(() => handle(req));
 };
 
 /** 依頼の区画の頁（建物・道・歩道・地形）を読む（北海道の草案 20 章）。地形の頁は 60 枚（約 15MB）まで持つ */
-async function prepare(req: Exclude<CityRequest, { type: "init" | "exclude" }>) {
+async function prepare(req: Exclude<CityRequest, { type: "init" | "exclude" | "town" }>) {
   const cells = [...req.cells, ...(req.subCells ?? [])];
   if (!cells.length || !terrain) return;
   const r = rectOfCells(cells, 250);
@@ -74,7 +81,7 @@ function detailOf(data: HokkaidoBuildings, cells: string[] | undefined): Set<num
   return out;
 }
 
-function handle(req: Exclude<CityRequest, { type: "init" | "exclude" }>) {
+function handle(req: Exclude<CityRequest, { type: "init" | "exclude" | "town" }>) {
   const t0 = performance.now();
   try {
     if (!terrain) throw new Error("地形を読めていない");
@@ -96,10 +103,10 @@ function handle(req: Exclude<CityRequest, { type: "init" | "exclude" }>) {
     }
     if (excluded.length) list = withoutExcluded(buildings, list, excluded);
     if (req.type === "near") {
-      const r = buildNear(buildings, terrain, list, req.ox, req.oz, detailOf(buildings, req.subCells));
+      const r = buildNear(buildings, terrain, list, req.ox, req.oz, detailOf(buildings, req.subCells), town);
       post({ type: "near", id: req.id, kinds: r.kinds, triangles: r.triangles, buildings: list.length, ms: performance.now() - t0 }, buffers(r.kinds));
     } else {
-      const r = buildFar(buildings, terrain, list, req.ox, req.oz);
+      const r = buildFar(buildings, terrain, list, req.ox, req.oz, undefined, town);
       post({ type: "far", id: req.id, meshes: r.meshes, triangles: r.triangles, buildings: list.length, ms: performance.now() - t0 }, buffers(r.meshes));
     }
   } catch (e) {

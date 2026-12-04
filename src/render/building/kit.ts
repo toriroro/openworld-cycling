@@ -2,7 +2,7 @@
 // 建物ごとの座標は Fr（中心 c、間口の向き U、道路の向き F）。面（Face）の上では、左端からの距離 a と高さ y で位置を言う。
 
 import type { AtlasLayout } from "./atlas-layout.ts";
-import { add, hex, type Mesher, neg, type Rect, type Rgb, UP, type V3, v3, WHITE } from "./mesher.ts";
+import { add, hex, type Mesher, neg, type Rect, type Rgb, shade, UP, type V3, v3, WHITE } from "./mesher.ts";
 
 export type WallKind = "siding" | "plaster" | "cedar" | "metal" | "mortar" | "tilewall" | "lap";
 export type RoofKind = "tile" | "seam" | "metal";
@@ -186,10 +186,20 @@ export function pent(k: Kit, fc: Face, a0: number, a1: number, yTop: number, dep
   k.out.trim.wall(on(fc, a0, depth, yTop - drop - 0.1), fc.n, a1 - a0, 0.1, C_ROOF_EDGE, 1);
 }
 
-/** ベランダ: 床と、腰の高さの壁（solid）か手すり（rail） */
-export function balcony(k: Kit, fc: Face, a0: number, a1: number, y: number, depth: number, col: Rgb, kind: "solid" | "rail") {
+/** ガラスの手すり（すりガラスに空が映る色）と、その上の笠木 */
+export const C_GLASSRAIL = hex("#9fb2bd");
+/** ベランダ: 床と、腰の高さの壁（solid）か手すり（rail）か、ガラスの手すりと笠木（glass） */
+export function balcony(k: Kit, fc: Face, a0: number, a1: number, y: number, depth: number, col: Rgb, kind: "solid" | "rail" | "glass") {
   const m = k.out.trim;
   fbox(m, fc, a0, a1, y - 0.12, y, 0, depth, C_SLAB, true);
+  if (kind === "glass") {
+    const g = shade(col, 1);
+    fbox(m, fc, a0, a1, y + 0.08, y + 1.0, depth - 0.05, depth, g);
+    fbox(m, fc, a0, a1, y + 1.0, y + 1.08, depth - 0.08, depth + 0.02, C_ALUMI, true);
+    fbox(m, fc, a0, a0 + 0.05, y, y + 1.0, 0, depth - 0.05, g);
+    fbox(m, fc, a1 - 0.05, a1, y, y + 1.0, 0, depth - 0.05, g);
+    return;
+  }
   const y0 = kind === "solid" ? y : y + 0.1, h = 1.05;
   const c = kind === "solid" ? col : C_RAIL;
   fbox(m, fc, a0, a1, y0, y + h, depth - 0.07, depth, c, kind === "rail");

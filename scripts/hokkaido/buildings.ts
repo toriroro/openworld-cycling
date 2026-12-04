@@ -3,7 +3,7 @@
 // 札は「building=yes」がほとんど（H0 で 97%）なので、型と階数は札・面積・中心からの距離で決める。高さの札があればそれを使う。
 
 import type { BuildingStyle } from "../../src/render/town-layout.ts";
-import { BUILDING_REC, BUILDING_STYLES, type HokkaidoBuildingIndex } from "../../src/shared/world/hokkaido.ts";
+import { BUILDING_REC, BUILDING_STYLES, type HokkaidoBuildingIndex, LOT_REC, LOT_ZONES, type LotZone } from "../../src/shared/world/hokkaido.ts";
 import { type Grid, gridAt } from "./dem.ts";
 
 /** 描く地形が走る道の高さへならす幅（道の端から）と戻す幅、路面の下の深さ。src/workers/terrain-tile.ts の ROAD_FLAT・ROAD_BLEND・ROAD_CLEAR と同じ値 */
@@ -334,7 +334,7 @@ function plateauPick(usage: string, fa: number, storeys: number, height: number,
 export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cell: number) {
   const idx = new SegIndex(segs);
   const st: BuildingStats = { input: raw.length, kept: 0, tooSmall: 0, onRoad: 0, skipped: 0, byStyle: {}, withLevels: 0, plateau: 0, plateauSheds: 0, shrunk: 0, cleared: 0 };
-  const recs: { key: string; v: number[] }[] = [];
+  const recs: { key: string; v: number[]; lot: number[] | null }[] = [];
   for (const b of raw) {
     const tag = b.tags.building ?? "yes";
     if (SKIP.has(tag)) {
@@ -588,17 +588,55 @@ export function convertBuildings(raw: RawBuilding[], dem: Grid, segs: Seg[], cel
     st.byStyle[style] = (st.byStyle[style] ?? 0) + 1;
     const flags = (tile ? 1 : 0) | (plaster ? 2 : 0) | (shop ? 4 : 0);
     const v16 = [cx, cz, w, d, h, angle, lo - 0.3, hi + 0.15, roadY + 0.1, gap, front, floors, BUILDING_STYLES.indexOf(style), roof, flags, seed];
-    recs.push({ key: `${Math.floor(cx / cell)},${Math.floor(cz / cell)}`, v: v16 });
+    recs.push({ key: `${Math.floor(cx / cell)},${Math.floor(cz / cell)}`, v: v16, lot: lotRecord(b.tags, cx, cz, w, d, angle, front) });
     st.kept++;
   }
   recs.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
   const data = new Float32Array(recs.length * BUILDING_REC);
-  const index: HokkaidoBuildingIndex = { cell, rec: BUILDING_REC, cells: {} };
+  const withLots = recs.some((r) => r.lot);
+  const lots = withLots ? new Float32Array(recs.length * LOT_REC).fill(Number.NaN) : undefined;
+  const index: HokkaidoBuildingIndex = withLots ? { cell, rec: BUILDING_REC, cells: {}, lot: LOT_REC } : { cell, rec: BUILDING_REC, cells: {} };
   recs.forEach((r, i) => {
     data.set(r.v, i * BUILDING_REC);
+    if (lots && r.lot) lots.set(r.lot, i * LOT_REC);
     const c = index.cells[r.key];
     if (c) c[1]++;
     else index.cells[r.key] = [i, 1];
   });
-  return { data, index, stats: st };
+  return { data, index, lots, stats: st };
+}
+
+/**
+ * 敷地の記録（LOT_REC。町並みの草案 2 章）: 島の生成が渡す敷地の多角形（island:lot）を、建物の向き（幅の向き X、正面 F）で測る。
+ * 各向きの広がりは、その向きにいちばん出ている 2 つの角のうち内側の方まで（斜めの敷地でも敷地の外へ出ない）。
+ * 通りに面した辺（island:streets の辺の番号）は、外向きの法線にいちばん近い向きの印にする
+ */
+export function lotRecord(tags: Record<string, string>, cx: number, cz: number, w: number, d: number, angle: number, front: 1 | -1): number[] | null {
+  const ring = tags["island:lot"]?.split(",").map(Number);
+  if (!ring || ring.length < 6 || ring.some((v) => !Number.isFinite(v))) return null;
+  const X = [Math.cos(angle), Math.sin(angle)];
+  const F = [-Math.sin(angle) * front, Math.cos(angle) * front];
+  const n = ring.length / 2;
+  const reach = (dir: number[]) => {
+    const p: number[] = [];
+    for (let i = 0; i < n; i++) p.push((ring[i * 2] - cx) * dir[0] + (ring[i * 2 + 1] - cz) * dir[1]);
+    p.sort((a, b) => b - a);
+    return p[1];
+  };
+  const r = (v: number) => Math.round(Math.max(0, v) * 100) / 100;
+  const ext = [r(reach([-X[0], -X[1]]) - w / 2), r(reach(X) - w / 2), r(reach(F) - d / 2), r(reach([-F[0], -F[1]]) - d / 2)];
+  // 外向きの法線は、多角形の回る向き（面積の符号）から
+  let area = 0;
+  for (let i = 0; i < n; i++) area += ring[i * 2] * ring[((i + 1) % n) * 2 + 1] - ring[((i + 1) % n) * 2] * ring[i * 2 + 1];
+  let mask = 0;
+  for (const e of (tags["island:streets"] ?? "").split(",").filter(Boolean).map(Number)) {
+    const ax = ring[e * 2], az = ring[e * 2 + 1], bx = ring[((e + 1) % n) * 2], bz = ring[((e + 1) % n) * 2 + 1];
+    // 辺の右の法線 (dz, −dx)。左回り（面積が正、x 右・z 下の座標）の多角形では外向き
+    let nx = bz - az, nz = -(bx - ax);
+    if (area < 0) [nx, nz] = [-nx, -nz];
+    const dots = [-(nx * X[0] + nz * X[1]), nx * X[0] + nz * X[1], nx * F[0] + nz * F[1], -(nx * F[0] + nz * F[1])];
+    mask |= 1 << dots.indexOf(Math.max(...dots));
+  }
+  const zone = LOT_ZONES.indexOf((tags["island:zone"] ?? "") as LotZone);
+  return [...ext, Math.max(0, zone), mask];
 }

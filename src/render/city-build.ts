@@ -3,12 +3,14 @@
 
 import { insidePolygon } from "../shared/world/landmarks.ts";
 import { signOf } from "../shared/work-places.ts";
-import { BUILDING_REC, BUILDING_ROOFS, BUILDING_STYLES, type HokkaidoBuildings, type HokkaidoSidewalks, type HokkaidoStreets, type StreetPiece } from "../shared/world/hokkaido.ts";
+import { BUILDING_REC, BUILDING_ROOFS, BUILDING_STYLES, type HokkaidoBuildings, type HokkaidoSidewalks, type HokkaidoStreets, LOT_REC, LOT_ZONES, type StreetPiece } from "../shared/world/hokkaido.ts";
+import { type CompanyOffice, officeLotNow, sameLot } from "../shared/company-office.ts";
+import { lotNow } from "../shared/townscape.ts";
 import type { TerrainLike } from "../shared/world/terrain.ts";
 import { atlasLayout } from "./building/atlas-layout.ts";
 import type { Kit, Out, SurfaceKind } from "./building/kit.ts";
 import { boundingSphere, hex, Mesher, type MeshArrays, type Rgb, v3 } from "./building/mesher.ts";
-import { buildBuilding } from "./building/styles.ts";
+import { buildBuilding, siteHeight } from "./building/styles.ts";
 import type { Building, BuildingStyle } from "./town-layout.ts";
 
 /** 細部のある建物の材質の並び（buildings.ts の材質と同じ順） */
@@ -27,6 +29,7 @@ const WALL: Record<BuildingStyle, Rgb[]> = {
   tenant: ["#b8b5af", "#a8a49d", "#c6c2ba", "#93908b", "#d0ccc4"].map(hex),
   strip: ["#d0ccc3", "#bebab1", "#c8c8c4"].map(hex),
   office: ["#5f7480", "#c9c4ba", "#8a9298", "#d6d2ca", "#4f6470"].map(hex),
+  tower: ["#d8d5ce", "#c9c6c0", "#b9b6b0", "#e2dfd8"].map(hex),
 };
 /** 家の金属の屋根（青・赤茶・緑・灰）と、陸屋根の灰 */
 const ROOF_HOME = ["#3d4e60", "#5e3a32", "#33503f", "#4b4b4b", "#6b6a66"].map(hex);
@@ -34,6 +37,11 @@ const ROOF_FLAT = ["#7d7c78", "#6e6d6a", "#8a8884"].map(hex);
 /** 敷地: 庭（砂利・芝・コンクリート）と、正面の駐車場（アスファルト・コンクリート） */
 const YARD = ["#8e897e", "#857f73", "#6d7650", "#77805a", "#9a978e"].map(hex);
 const APRON = ["#5d5d5a", "#666663", "#a19f98", "#8f8d86"].map(hex);
+/** ビル・店の周りの舗装（コンクリート・タイル） */
+const PAVED = ["#a3a199", "#9b978d", "#b0aca2", "#8f8c85"].map(hex);
+/** 空き地（砕石を敷いた更地）と、遠くの工事中の箱（足場の養生シートの色） */
+const VACANT = hex("#8b8478");
+const C_SITE = hex("#9fb3a4");
 /** 敷地を地面より浮かせる高さ (m)。隣の敷地と重なってちらつかないよう、建物ごとに少しずらす */
 const PAD_LIFT = 0.07;
 /**
@@ -44,17 +52,14 @@ const FOUNDATION = 3;
 const C_FOUNDATION: Rgb = hex("#8a8780");
 
 /** 近くの建物の基礎（土台の下の 4 面。上は建物の壁が始まる高さ） */
-function foundation(m: Mesher, data: HokkaidoBuildings, k: number, ox: number, oz: number) {
-  const D = data.data;
-  const o = k * BUILDING_REC;
-  const a = D[o + 5];
-  const X = v3(Math.cos(a), 0, Math.sin(a));
+function foundation(m: Mesher, b: Building, ox: number, oz: number) {
+  const X = v3(Math.cos(b.angle), 0, Math.sin(b.angle));
   const Z = v3(-X.z, 0, X.x);
-  const cx = D[o] - ox;
-  const cz = D[o + 1] - oz;
-  const hw = D[o + 2] / 2;
-  const hd = D[o + 3] / 2;
-  const y0 = D[o + 6] - FOUNDATION;
+  const cx = b.x - ox;
+  const cz = b.z - oz;
+  const hw = b.w / 2;
+  const hd = b.d / 2;
+  const y0 = b.base - FOUNDATION;
   const at = (p: number, q: number) => v3(cx + X.x * p + Z.x * q, y0, cz + X.z * p + Z.z * q);
   m.wall(at(-hw, hd), Z, 2 * hw, FOUNDATION, C_FOUNDATION, 1);
   m.wall(at(hw, -hd), v3(-Z.x, 0, -Z.z), 2 * hw, FOUNDATION, C_FOUNDATION, 1);
@@ -93,70 +98,145 @@ export function recordBuilding(data: HokkaidoBuildings, k: number): Building {
   };
 }
 
+/** 通りに面した敷地の辺を、歩道の下まで延ばす長さ (m)。敷地の境は路面の端から 3.3m、歩道は 2.4m か 3m（scripts/island/town.ts の WALK） */
+const WALK_UNDER = 1.1;
+
+/** 町並みの日と、経営している会社の事務所（町並みの草案 3・5 章） */
+export interface TownAt {
+  day: number;
+  office: CompanyOffice | null;
+}
+
+/**
+ * 記録 → 今（町並みの日 town.day）建っている建物（町並みの草案 3 章）。敷地の記録の無い建物（札幌）と town が null の時は記録のまま。事務所の敷地は company-office.ts（5 章）
+ * 建て替えた建物は敷地の中で中心・大きさ・型・階数が変わる。看板の業種は元の建物のまま（同じ店が建て替えて続ける）
+ */
+export function townBuilding(data: HokkaidoBuildings, k: number, town: TownAt | null): Building {
+  const b = recordBuilding(data, k);
+  const L = data.lots;
+  const o = k * LOT_REC;
+  if (o + LOT_REC > L.length || Number.isNaN(L[o])) return b;
+  const ext: [number, number, number, number] = [L[o], L[o + 1], L[o + 2], L[o + 3]];
+  const mask = L[o + 5];
+  const zone = LOT_ZONES[L[o + 4]] ?? "";
+  // 敷地（建物の中心から。幅の向きの負の側 = −u、正面 = +v）
+  const lot = { u0: -b.w / 2 - ext[0], u1: b.w / 2 + ext[1], v0: -b.d / 2 - ext[3], v1: b.d / 2 + ext[2], walk: mask };
+  if (town === null || !b.style) return { ...b, lot };
+  const base = { seed: b.seed, x: b.x, z: b.z, style: b.style as never, floors: b.floors, w: b.w, d: b.d, roof: b.roof, shop: !!b.shop, zone, ext };
+  const office = town.office && sameLot(b, town.office) ? town.office : null;
+  const now = office ? officeLotNow(base, office, town.day) : lotNow(base, town.day);
+  if (now.gen === -1) return { ...b, lot };
+  const ca = Math.cos(b.angle), sa = Math.sin(b.angle);
+  const fs = b.front;
+  // 幅の向き (cos, sin)、正面の向き front·(−sin, cos)
+  const x = b.x + ca * now.du - sa * fs * now.dv;
+  const z = b.z + sa * now.du + ca * fs * now.dv;
+  const frontShift = now.dv + now.d / 2 - b.d / 2;
+  return {
+    ...b,
+    x,
+    z,
+    w: now.w,
+    d: now.d,
+    h: now.vacant ? 0 : now.h,
+    floors: now.floors,
+    style: now.style,
+    roof: now.roof,
+    shop: now.shop,
+    seed: now.seed,
+    tone: now.seed % 7,
+    gap: Math.max(0.3, b.gap - frontShift),
+    site: now.site,
+    vacant: now.vacant || undefined,
+    lot: { u0: lot.u0 - now.du, u1: lot.u1 - now.du, v0: lot.v0 - now.dv, v1: lot.v1 - now.dv, walk: mask },
+  };
+}
+
 /**
  * 建物の敷地の地面。建物の周り（横と裏）を庭、正面から道路の手前までを駐車場にする。
  * 雪の多い土地の家は正面に車を止める舗装の場所を取ることが多い。店・集合住宅は正面を広い駐車場にする。
+ * 敷地の記録があれば（島）、敷地いっぱいに敷き、通りに面した辺は歩道の下まで延ばす（歩道と家の間に地形が見えないように。町並みの草案 2 章）
  */
-function pad(m: Mesher, data: HokkaidoBuildings, heights: TerrainLike, k: number, ox: number, oz: number) {
-  const D = data.data;
-  const o = k * BUILDING_REC;
-  const style = BUILDING_STYLES[D[o + 12]];
-  const seed = D[o + 15] >>> 0;
+function pad(m: Mesher, b: Building, heights: TerrainLike, ox: number, oz: number) {
+  const style = b.style ?? "house";
+  const seed = b.seed;
   const home = style === "house" || style === "oldhouse";
-  const a = D[o + 5];
-  const X = v3(Math.cos(a), 0, Math.sin(a));
-  const Zs = D[o + 10] > 0 ? 1 : -1;
+  const X = v3(Math.cos(b.angle), 0, Math.sin(b.angle));
+  const Zs = b.front;
   const F = v3(-X.z * Zs, 0, X.x * Zs);
-  const cx = D[o];
-  const cz = D[o + 1];
-  const hw = D[o + 2] / 2;
-  const hd = D[o + 3] / 2;
-  const side = home ? 1.2 : 2;
-  const back = home ? 1 : 2;
-  const front = Math.max(0, Math.min(D[o + 9] - 0.6, home ? 7 : style === "strip" ? 14 : 9));
+  const cx = b.x;
+  const cz = b.z;
+  const hw = b.w / 2;
+  const hd = b.d / 2;
   const lift = PAD_LIFT + (seed % 5) * 0.012;
   // 道の高さ（記録は道の最寄りの点の地面 + 0.1）より少し上までに抑える。歩道（路面 + 縁石 0.15）より上に出ると、
   // 角の敷地の横の庭などが歩道を覆って、歩道が途切れて見えた（町の見た目の草案 4 章）。坂（0.6m 以上高い所）はそのまま
-  const cap = D[o + 8] - 0.02;
+  const cap = b.roadY - 0.02;
   const at = (u: number, v: number) => {
     const x = cx + X.x * u + F.x * v;
     const z = cz + X.z * u + F.z * v;
     const y = heights.height(x, z) + lift;
     return v3(x - ox, y > cap && y < cap + 0.6 ? cap : y, z - oz);
   };
-  const yard = YARD[(seed >>> 4) % YARD.length];
+  // 家・古い家・アパートの庭は砂利か芝、ほかの建物（店・ビル・マンション）の周りは舗装
+  const garden = home || style === "apartment" || (style === "mansion" && b.floors <= 4);
+  const yard = b.vacant ? VACANT : garden ? YARD[(seed >>> 4) % YARD.length] : PAVED[(seed >>> 4) % PAVED.length];
+  const apron = b.vacant ? VACANT : APRON[(seed >>> 7) % APRON.length];
   // 上から見て反時計回りにする（X × F は道路の側によって上向き・下向きが変わる）
+  // 広い敷地は地形の格子（8m）より細かく分ける（1 枚の四角だと、真ん中で地形が上に出た）
   const quad = (u0: number, u1: number, v0: number, v1: number, c: Rgb) => {
-    const p = [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)];
-    m.quad(Zs > 0 ? p.reverse() : p, [[0, 0], [1, 0], [1, 1], [0, 1]], c);
+    if (u1 - u0 < 0.05 || v1 - v0 < 0.05) return;
+    const nu = Math.max(1, Math.ceil((u1 - u0) / 6)), nv = Math.max(1, Math.ceil((v1 - v0) / 6));
+    for (let i = 0; i < nu; i++)
+      for (let j = 0; j < nv; j++) {
+        const a0 = u0 + ((u1 - u0) * i) / nu, a1 = u0 + ((u1 - u0) * (i + 1)) / nu;
+        const b0 = v0 + ((v1 - v0) * j) / nv, b1 = v0 + ((v1 - v0) * (j + 1)) / nv;
+        const p = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)];
+        m.quad(Zs > 0 ? p.reverse() : p, [[0, 0], [1, 0], [1, 1], [0, 1]], c);
+      }
   };
+  const L = b.lot;
+  if (L) {
+    // 敷地いっぱい。正面の線（建物の正面、空き地は敷地の真ん中）より前を駐車場、後ろを庭
+    const vf = b.vacant ? (L.v0 + L.v1) / 2 : Math.min(L.v1, hd);
+    quad(L.u0, L.u1, L.v0, vf, yard);
+    quad(L.u0, L.u1, vf, L.v1, apron);
+    // 通りに面した辺を歩道の下まで（角の四角は延ばさない。交差点の丸い歩道の外へ出ないように）
+    if (L.walk & 4) quad(L.u0, L.u1, L.v1, L.v1 + WALK_UNDER, apron);
+    if (L.walk & 8) quad(L.u0, L.u1, L.v0 - WALK_UNDER, L.v0, yard);
+    if (L.walk & 1) quad(L.u0 - WALK_UNDER, L.u0, L.v0, L.v1, yard);
+    if (L.walk & 2) quad(L.u1, L.u1 + WALK_UNDER, L.v0, L.v1, yard);
+    return;
+  }
+  const side = home ? 1.2 : 2;
+  const back = home ? 1 : 2;
+  const front = Math.max(0, Math.min(b.gap - 0.6, home ? 7 : style === "strip" ? 14 : 9));
   // 横と裏（建物の下を含む。建物が上に立つ）
   quad(-hw - side, hw + side, -hd - back, hd, yard);
-  if (front > 0.5) quad(-hw - side, hw + side, hd, hd + front, APRON[(seed >>> 7) % APRON.length]);
+  if (front > 0.5) quad(-hw - side, hw + side, hd, hd + front, apron);
 }
 
-/** 遠くの建物: 壁と屋根の色の付いた箱（三角形 10） */
-function box(m: Mesher, data: HokkaidoBuildings, k: number, ox: number, oz: number) {
-  const D = data.data;
-  const o = k * BUILDING_REC;
-  const style = BUILDING_STYLES[D[o + 12]];
-  const seed = D[o + 15] >>> 0;
+/** 遠くの建物: 壁と屋根の色の付いた箱（三角形 10）。工事中は足場の色の箱（今の高さまで） */
+function box(m: Mesher, b: Building, ox: number, oz: number) {
+  if (b.vacant) return;
+  const style = b.style ?? "house";
+  const seed = b.seed;
   const walls = WALL[style];
-  const wall = walls[seed % walls.length];
+  const site = b.site !== undefined;
+  const wall = site ? C_SITE : walls[seed % walls.length];
   const home = style === "house" || style === "oldhouse";
-  const flat = BUILDING_ROOFS[D[o + 13]] === "flat";
-  const roof = home && !flat ? ROOF_HOME[(seed >>> 3) % ROOF_HOME.length] : ROOF_FLAT[(seed >>> 3) % ROOF_FLAT.length];
-  const a = D[o + 5];
-  const X = v3(Math.cos(a), 0, Math.sin(a));
+  const flat = b.roof === "flat";
+  const roof = site ? C_SITE : home && !flat ? ROOF_HOME[(seed >>> 3) % ROOF_HOME.length] : ROOF_FLAT[(seed >>> 3) % ROOF_FLAT.length];
+  const X = v3(Math.cos(b.angle), 0, Math.sin(b.angle));
   const Z = v3(-X.z, 0, X.x);
-  const cx = D[o] - ox;
-  const cz = D[o + 1] - oz;
-  const hw = D[o + 2] / 2;
-  const hd = D[o + 3] / 2;
+  const cx = b.x - ox;
+  const cz = b.z - oz;
+  const hw = b.w / 2;
+  const hd = b.d / 2;
   // 地中へ基礎の分だけ伸ばす（FOUNDATION）
-  const y0 = D[o + 6] - FOUNDATION;
+  const y0 = b.base - FOUNDATION;
   // 三角屋根は壁の上に屋根の半分の高さを足して箱にする（遠くでは形を出さない）
-  const y1 = D[o + 7] + D[o + 4] + (home && !flat ? 1.2 : 0.3);
+  const y1 = site ? b.top + Math.max(2.5, b.h * siteHeight(b.site!)) : b.top + b.h + (home && !flat ? 1.2 : 0.3);
   const at = (p: number, q: number, y: number) => v3(cx + X.x * p + Z.x * q, y, cz + X.z * p + Z.z * q);
   const H = y1 - y0;
   m.wall(at(-hw, hd, y0), Z, 2 * hw, H, wall, 1);
@@ -198,19 +278,19 @@ const MID_PART = 0.3;
  * 近くの建物（細部まで）と敷地。材質ごとの配列（BUILDING_KINDS の順）。
  * detail を渡すと、その中の建物だけ細部まで作り、他は細い部品を省く
  */
-export function buildNear(data: HokkaidoBuildings, heights: TerrainLike, list: number[], ox: number, oz: number, detail?: Set<number>): { kinds: (MeshArrays | null)[]; triangles: number } {
+export function buildNear(data: HokkaidoBuildings, heights: TerrainLike, list: number[], ox: number, oz: number, detail?: Set<number>, town: TownAt | null = null): { kinds: (MeshArrays | null)[]; triangles: number } {
   layout ??= atlasLayout();
   const out = Object.fromEntries(BUILDING_KINDS.map((k) => [k, new Mesher()])) as Out;
   const kit: Kit = { out, tex: SURFACE_TEX, atlas: layout };
   for (const k of list) {
     kit.mid = !!detail && !detail.has(k);
     out.trim.minPart = kit.mid ? MID_PART : 0;
-    const b = recordBuilding(data, k);
-    buildBuilding(kit, b, v3(b.x - ox, 0, b.z - oz));
+    const b = townBuilding(data, k, town);
+    if (!b.vacant) buildBuilding(kit, b, v3(b.x - ox, 0, b.z - oz));
     out.trim.minPart = 0;
     kit.mid = false;
-    foundation(out.trim, data, k, ox, oz);
-    pad(out.trim, data, heights, k, ox, oz);
+    if (!b.vacant && b.site === undefined) foundation(out.trim, b, ox, oz);
+    pad(out.trim, b, heights, ox, oz);
   }
   let triangles = 0;
   const kinds = BUILDING_KINDS.map((k) => {
@@ -229,7 +309,7 @@ const FAR_BLOCK_MIN = 1500;
  * 遠くの建物（箱）と敷地。FAR_BLOCK 四方のまとまりごとに 1 つの配列にする（1 つにすると視野の外の分も描くため）。
  * 敷地は (ox, oz) から padRange 以内の建物だけ（遠くでは見えない。北海道の草案 24 章）
  */
-export function buildFar(data: HokkaidoBuildings, heights: TerrainLike, list: number[], ox: number, oz: number, padRange = 600): { meshes: MeshArrays[]; triangles: number } {
+export function buildFar(data: HokkaidoBuildings, heights: TerrainLike, list: number[], ox: number, oz: number, padRange = 600, town: TownAt | null = null): { meshes: MeshArrays[]; triangles: number } {
   const D = data.data;
   const blocks = new Map<string, Mesher>();
   for (const k of list) {
@@ -237,8 +317,9 @@ export function buildFar(data: HokkaidoBuildings, heights: TerrainLike, list: nu
     const key = `${Math.floor(x / FAR_BLOCK)},${Math.floor(z / FAR_BLOCK)}`;
     let m = blocks.get(key);
     if (!m) blocks.set(key, (m = new Mesher()));
-    box(m, data, k, ox, oz);
-    if ((x - ox) * (x - ox) + (z - oz) * (z - oz) < padRange * padRange) pad(m, data, heights, k, ox, oz);
+    const b = townBuilding(data, k, town);
+    box(m, b, ox, oz);
+    if ((x - ox) * (x - ox) + (z - oz) * (z - oz) < padRange * padRange) pad(m, b, heights, ox, oz);
   }
   // 小さなまとまりは 1 つにまとめる
   const rest = new Mesher();

@@ -582,8 +582,19 @@ export const BUILDING_REC = 16;
  * 11 階数, 12 型（BUILDING_STYLES の番号）, 13 屋根（BUILDING_ROOFS の番号）, 14 印（1 瓦, 2 塗り壁, 4 1 階が店）, 15 種
  */
 /** 型の番号は記録に入るので、足す時は後ろに足す（office は島のオフィス街。島の草案 15.26） */
-export const BUILDING_STYLES = ["house", "oldhouse", "apartment", "mansion", "shop", "oldshop", "tenant", "strip", "office"] as const;
+/** tower は高層のマンション（建て替えで建つ。町並みの草案 4 章） */
+export const BUILDING_STYLES = ["house", "oldhouse", "apartment", "mansion", "shop", "oldshop", "tenant", "strip", "office", "tower"] as const;
 export const BUILDING_ROOFS = ["gable", "hip", "shed", "flat"] as const;
+
+/**
+ * 敷地の記録（町並みの草案 2 章。島の建物だけ。札幌の建物には無く、読むと NaN）。1 棟 LOT_REC 個で、建物の記録と同じ並び:
+ * 0 幅の向きの負の側（建物の辺から敷地の境まで m）, 1 幅の向きの正の側, 2 正面（道路の側）, 3 裏,
+ * 4 用途（LOT_ZONES の番号）, 5 通りに面した辺（1 負の側, 2 正の側, 4 正面, 8 裏）
+ */
+export const LOT_REC = 6;
+/** 敷地の用途（建て替えの段の並びを決める。src/shared/townscape.ts）。番号は記録に入るので、足す時は後ろに足す */
+export const LOT_ZONES = ["", "home", "shop", "commercial", "flats", "office", "store", "industry"] as const;
+export type LotZone = (typeof LOT_ZONES)[number];
 
 export interface HokkaidoBuildingIndex {
   /** 区画の一辺 (m) */
@@ -591,12 +602,15 @@ export interface HokkaidoBuildingIndex {
   rec: number;
   /** "cx,cz" → [最初の記録の番号, 数] */
   cells: Record<string, [number, number]>;
+  /** 敷地の記録の長さ（LOT_REC）。あれば頁の Float32 の並びは、建物の記録の後ろに敷地の記録が続く */
+  lot?: number;
 }
 
 /** 建物の記録を区画ごとに引く（描画の側で town-layout の Building に直す） */
 export class HokkaidoBuildings extends PagedStore {
   readonly index: HokkaidoBuildingIndex;
   private readonly arena = new Arena();
+  private readonly lotArena = new Arena();
   constructor(cell: number, grid: HokkaidoGrid, pages: HokkaidoPages, load: HokkaidoPageLoader) {
     super("buildings", grid, pages.size, pages.buildings, load);
     this.index = { cell, rec: BUILDING_REC, cells: {} };
@@ -605,12 +619,22 @@ export class HokkaidoBuildings extends PagedStore {
   get data(): Float32Array {
     return this.arena.data;
   }
+  /** 敷地の記録（data と同じ番号。無い建物は NaN） */
+  get lots(): Float32Array {
+    return this.lotArena.data;
+  }
   get count(): number {
     return this.arena.used / BUILDING_REC;
   }
   protected addPage(index: unknown, floats: Float32Array) {
-    const at = this.arena.push(floats) / BUILDING_REC;
-    for (const [k, [start, n]] of Object.entries((index as HokkaidoBuildingIndex).cells)) this.index.cells[k] = [start + at, n];
+    const ix = index as HokkaidoBuildingIndex;
+    let n = 0;
+    for (const [, c] of Object.values(ix.cells)) n += c;
+    const recs = ix.lot ? floats.subarray(0, n * BUILDING_REC) : floats;
+    const at = this.arena.push(recs) / BUILDING_REC;
+    const lots = ix.lot === LOT_REC ? floats.subarray(n * BUILDING_REC, n * (BUILDING_REC + LOT_REC)) : new Float32Array((recs.length / BUILDING_REC) * LOT_REC).fill(Number.NaN);
+    this.lotArena.push(lots);
+    for (const [k, [start, cnt]] of Object.entries(ix.cells)) this.index.cells[k] = [start + at, cnt];
   }
   /** 区画 (cx, cz) の記録の範囲 */
   cell(cx: number, cz: number): [number, number] | null {

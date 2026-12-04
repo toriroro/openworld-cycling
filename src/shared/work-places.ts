@@ -3,6 +3,7 @@
 // DOM・Three.js に依存しない。分岐に関わる計算は加減乗除と sqrt・floor だけ（モック 4.2）。
 
 import { hash, hashString, hashUnit } from "./world/hash.ts";
+import { lotBaseAt, lotClosed } from "./townscape.ts";
 import { BUILDING_REC, BUILDING_STYLES, type HokkaidoBuildings } from "./world/hokkaido.ts";
 import type { Road } from "./world/types.ts";
 
@@ -67,7 +68,11 @@ export function signOf(seed: number): number {
 const RARE_SIGNS: ReadonlySet<number> = new Set([27, 29]);
 const RARE_KEEP = 5;
 
-function scan(b: HokkaidoBuildings, cx: number, cz: number, r: number, keep: (style: number, seed: number) => number | null, inside?: (x: number, z: number) => boolean): WorkBuilding[] {
+/**
+ * day（世界の日）を渡すと、その日に工事中・空き地の敷地の建物を除く（町並みの草案 3 章。建て替えの間は店も家も出さない）。
+ * 建て替えた後の建物も、元の記録の位置・種・業種のまま出す（同じ店が建て替えて続ける）
+ */
+function scan(b: HokkaidoBuildings, cx: number, cz: number, r: number, keep: (style: number, seed: number) => number | null, inside?: (x: number, z: number) => boolean, day?: number): WorkBuilding[] {
   const cell = b.index.cell;
   const out: WorkBuilding[] = [];
   const D = b.data;
@@ -85,6 +90,10 @@ function scan(b: HokkaidoBuildings, cx: number, cz: number, r: number, keep: (st
         const seed = D[o + 15] >>> 0;
         const sign = keep(D[o + 12], seed);
         if (sign === null) continue;
+        if (day !== undefined && b.lots) {
+          const lb = lotBaseAt(D, b.lots, k);
+          if (lb && lotClosed(lb, day)) continue;
+        }
         out.push({ id: String(seed), seed, x, z, sign });
       }
     }
@@ -94,9 +103,9 @@ function scan(b: HokkaidoBuildings, cx: number, cz: number, r: number, keep: (st
 }
 
 /** (x, z) から r 以内の店のうち、看板の業種が signs に入る物 */
-export function shopsNear(b: HokkaidoBuildings, x: number, z: number, r: number, signs: readonly number[], inside?: (x: number, z: number) => boolean): WorkBuilding[] {
+export function shopsNear(b: HokkaidoBuildings, x: number, z: number, r: number, signs: readonly number[], inside?: (x: number, z: number) => boolean, day?: number): WorkBuilding[] {
   const want = new Set(signs);
-  return scan(b, x, z, r, (style, seed) => ((style === STYLE_SHOP || style === STYLE_OLDSHOP) && want.has(signOf(seed)) ? signOf(seed) : null), inside);
+  return scan(b, x, z, r, (style, seed) => ((style === STYLE_SHOP || style === STYLE_OLDSHOP) && want.has(signOf(seed)) ? signOf(seed) : null), inside, day);
 }
 
 const STYLE_STRIP = BUILDING_STYLES.indexOf("strip");
@@ -118,9 +127,9 @@ export const DEPOT_KINDS: readonly { name: string; signs: readonly number[] }[] 
 export const depotKindOf = (seed: number): number => hash(0xde90, seed) % DEPOT_KINDS.length;
 
 /** (x, z) から r 以内で、zone の中にある工場・倉庫（「strip」型の建物。島の東の工業地帯。業態の草案 16 章）。sign は DEPOT_KINDS の番号 */
-export function depotsNear(b: HokkaidoBuildings, x: number, z: number, r: number, zone: Rect, inside?: (x: number, z: number) => boolean): WorkBuilding[] {
+export function depotsNear(b: HokkaidoBuildings, x: number, z: number, r: number, zone: Rect, inside?: (x: number, z: number) => boolean, day?: number): WorkBuilding[] {
   const inZone = (px: number, pz: number) => px >= zone.x0 && px <= zone.x1 && pz >= zone.z0 && pz <= zone.z1 && (!inside || inside(px, pz));
-  return scan(b, x, z, r, (style, seed) => (style === STYLE_STRIP ? depotKindOf(seed) : null), inZone);
+  return scan(b, x, z, r, (style, seed) => (style === STYLE_STRIP ? depotKindOf(seed) : null), inZone, day);
 }
 
 /**
@@ -145,8 +154,8 @@ export function* supplyPairs(depots: readonly WorkBuilding[], shopsOf: (depot: W
 }
 
 /** (x, z) から r 以内の家（一戸建て） */
-export function housesNear(b: HokkaidoBuildings, x: number, z: number, r: number, inside?: (x: number, z: number) => boolean): WorkBuilding[] {
-  return scan(b, x, z, r, (style) => (style === STYLE_HOUSE || style === STYLE_OLDHOUSE ? -1 : null), inside);
+export function housesNear(b: HokkaidoBuildings, x: number, z: number, r: number, inside?: (x: number, z: number) => boolean, day?: number): WorkBuilding[] {
+  return scan(b, x, z, r, (style) => (style === STYLE_HOUSE || style === STYLE_OLDHOUSE ? -1 : null), inside, day);
 }
 
 // ---- 走る道の上の止まる所 ----

@@ -545,6 +545,10 @@ export function buildOutskirts(seed: number, town: Pick<Town, "outline" | "ends"
       tags["island:style"] = "strip";
       tags["building:levels"] = l.use === "factory" && u(i, 93) < 0.5 ? "2" : "1";
     }
+    // 敷地（町並みの草案 2 章）。辺 0（poly[0] → poly[1]）が道に面する
+    tags["island:lot"] = l.poly.flat().map((v) => Math.round(v * 10) / 10).join(",");
+    tags["island:streets"] = "0";
+    tags["island:zone"] = l.use === "house" ? "home" : l.use === "shop" ? "shop" : "industry";
     buildings.push({ id: `o${i}`, ring: l.bld.flat(), tags });
   });
 

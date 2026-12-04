@@ -42,10 +42,19 @@ export interface Building {
   style?: BuildingStyle;
   /** 店の業種の番号（看板の文字） */
   sign?: number;
+  /** 工事中なら進み具合（0〜1。町並みの草案 3 章）。仮囲い・足場・クレーンを描き、建物は描かない */
+  site?: number;
+  /** 空き地（建物を描かず、敷地の地面だけ） */
+  vacant?: boolean;
+  /**
+   * 敷地（建物の中心から、幅の向き u・正面の向き v の範囲。walk は通りに面した辺の印 1 −u, 2 +u, 4 +v, 8 −v）。
+   * あれば敷地の地面を敷地いっぱいに敷き、通りに面した辺は歩道の下まで延ばす（町並みの草案 2 章）
+   */
+  lot?: { u0: number; u1: number; v0: number; v1: number; walk: number };
 }
 
 /** 建物の型（形は src/render/building/styles.ts） */
-export type BuildingStyle = "house" | "oldhouse" | "apartment" | "mansion" | "shop" | "oldshop" | "tenant" | "strip" | "office";
+export type BuildingStyle = "house" | "oldhouse" | "apartment" | "mansion" | "shop" | "oldshop" | "tenant" | "strip" | "office" | "tower";
 
 export interface Cafe {
   poi: Poi;

@@ -183,6 +183,18 @@ export interface Block {
 
 export type LotUse = "house" | "shop" | "tenant" | "apartment" | "civic" | "store" | "parking" | "green" | "vacant" | "field" | "factory" | "plant" | "office";
 
+/** 敷地の用途 → 建て替えの段の並び（src/shared/townscape.ts の LOT_ZONES の名前） */
+export function lotZone(use: LotUse, zone: Zone): string {
+  if (use === "house") return "home";
+  if (use === "shop") return "shop";
+  if (use === "tenant") return "commercial";
+  if (use === "apartment") return zone === "commercial" ? "commercial" : "flats";
+  if (use === "office") return "office";
+  if (use === "store") return "store";
+  if (use === "factory" || use === "plant") return "industry";
+  return "";
+}
+
 export interface Lot {
   block: number;
   rect: Rect;
@@ -811,6 +823,12 @@ export function buildTown(seed: number): Town {
     z0 = Math.ceil(z0 * 10) / 10;
     x1 = Math.floor(x1 * 10) / 10;
     z1 = Math.floor(z1 * 10) / 10;
+    // 敷地（町並みの草案 2 章）: 敷地の地面を敷地いっぱいに敷き、建て替えでは敷地の中で建物の大きさを変える。
+    // 角の順は北西・北東・南東・南西で、辺の番号は 0 北・1 東・2 南・3 西。通りに面した辺は歩道の下まで地面を延ばす
+    const edge: Record<Side, number> = { n: 0, e: 1, s: 2, w: 3 };
+    tags["island:lot"] = [r.x0, r.z0, r.x1, r.z0, r.x1, r.z1, r.x0, r.z1].map((v) => Math.round(v * 10) / 10).join(",");
+    tags["island:streets"] = [lot.front, lot.corner].filter((s): s is Side => !!s).map((s) => edge[s]).join(",");
+    tags["island:zone"] = lotZone(lot.use, blocks[lot.block].zone);
     buildings.push({ id: `g${li}`, ring: [x0, z0, x1, z0, x1, z1, x0, z1], tags });
   });
 

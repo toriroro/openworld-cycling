@@ -8,6 +8,7 @@
 //   4. 業者が少なければ新しい個人業者が開業する（6.7 のスリザリオの形。上限あり）
 // 縄張り: 丁目ごとに、直近 1 か月の配達の件数がいちばん多い業者が持つ（14.5・17.2）。プレイヤーの配達は所属の業者（無ければ「個人」）の件数に入る。
 
+import type { CompanyOffice, OfficeStage } from "./company-office.ts";
 import { L, nm, tr, yen } from "./i18n.ts";
 import { type News, NEWS_DAYS, pushNews } from "./news.ts";
 import { HANDS, isVacant, leaveVacant, newTemper, priceOf, RIVAL, rivalStep, type Temper, temperOf } from "./rivals.ts";
@@ -107,6 +108,8 @@ export interface Company {
   drive?: DriveKind | null;
   /** 全体指示: 配達員の働く辺り（丁目の名前）。個別の指示（Crew.area）の無い配達員はここで働く。無ければ営業所の周り（2026-12-04） */
   area?: string;
+  /** 事務所の段と入っている建物（町並みの草案 5 章。company-office.ts）。前の保存には無い（次に見た時に決める） */
+  office?: CompanyOffice;
   /** 便の日ごとの結果（締める前の分。締めると収支へ移す） */
   freight?: FreightDay[];
   /** 便を最後に進めた時刻（Unix ミリ秒） */
@@ -1991,6 +1994,9 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
       if (typeof c.freightAt === "number") co.freightAt = num(c.freightAt, 0);
       if ((c.drive === "kei" || c.drive === "van" || c.drive === "truck") && (co.fleet[c.drive] ?? 0) > 0) co.drive = c.drive;
       if (typeof c.area === "string" && c.area.length > 0 && c.area.length < 80) co.area = c.area;
+      const ofc = obj(c.office);
+      if ((ofc.stage === "home" || ofc.stage === "floor" || ofc.stage === "floors" || ofc.stage === "tower") && typeof ofc.x === "number" && typeof ofc.z === "number" && Number.isFinite(ofc.x) && Number.isFinite(ofc.z))
+        co.office = { stage: ofc.stage as OfficeStage, x: ofc.x, z: ofc.z, since: Math.round(num(ofc.since, o.day)) };
     }
   }
   const history = (Array.isArray(o.history) ? o.history : [])

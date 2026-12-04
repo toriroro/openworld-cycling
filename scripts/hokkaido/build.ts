@@ -540,7 +540,7 @@ const roadMeta = built.roads.map((r) => {
 writeFileSync(`${OUT}/roads.bin`, new Uint8Array(all.buffer));
 const streetPages = writeStreetPages(OUT, gridInfo, streetOut.pts, streetOut.index);
 const sidewalkPages = writeSidewalkPages(OUT, gridInfo, sidewalkOut.pts, sidewalkOut.trees, sidewalkOut.index, poleOut, signOut);
-const buildingPages = buildingOut ? writeBuildingPages(OUT, gridInfo, buildingOut.data, buildingOut.index) : { pages: [], MB: 0 };
+const buildingPages = buildingOut ? writeBuildingPages(OUT, gridInfo, buildingOut.data, buildingOut.index, buildingOut.lots) : { pages: [], MB: 0 };
 const meta: HokkaidoMeta = {
   version: 2,
   area: AREA,

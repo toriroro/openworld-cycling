@@ -7,6 +7,7 @@ import { hash } from "../shared/world/hash.ts";
 import type { HokkaidoBuildings } from "../shared/world/hokkaido.ts";
 import type { Road } from "../shared/world/types.ts";
 import { CHAIN_NAMES, chainOf } from "../shared/rest-stops.ts";
+import { worldDay } from "../shared/world/weather.ts";
 import { DEPOT_KINDS, depotsNear, type Errand, errandsNear, GOODS_SIGNS, houseFlag, housesNear, MEAL_SIGNS, type Rect, roadSpot, type RoadSpot, SHOP_SIGNS, shopsNear, supplyPairs, type WorkBuilding } from "../shared/work-places.ts";
 
 /** 頼み事の人・旗の家を拾う範囲 (m)、拾い直す間隔 (s)【初期値】 */
@@ -47,6 +48,8 @@ export class StreetWork {
   readonly used = new Set<string>();
   private refreshT = -Infinity;
   private spots = new Map<string, RoadSpot | null>();
+  /** 世界の日（工事中・空き地の敷地の店と家を出さない。町並みの草案 3 章）。refresh で替わる */
+  private day: number | undefined = undefined;
 
   constructor(
     private net: { roads: Map<string, Road> },
@@ -59,10 +62,11 @@ export class StreetWork {
   refresh(x: number, z: number, t: number, unix: number) {
     if (t - this.refreshT < REFRESH_S && t >= this.refreshT) return;
     this.refreshT = t;
+    this.day = worldDay(unix).day;
     this.errands = errandsNear(this.roads(), x, z, ERRAND_RANGE, unix, this.inside).filter((e) => !this.used.has(e.id));
     const flags: FlaggedHouse[] = [];
     if (this.buildings)
-      for (const h of housesNear(this.buildings, x, z, FLAG_RANGE, this.inside)) {
+      for (const h of housesNear(this.buildings, x, z, FLAG_RANGE, this.inside, this.day)) {
         const w = houseFlag(h.seed, unix);
         if (w === null) continue;
         const id = `${h.id}@${w}`;
@@ -143,7 +147,7 @@ export class StreetWork {
   shopPlaces(x: number, z: number, r: number, signs: readonly number[]): Place[] {
     if (!this.buildings) return [];
     const out: Place[] = [];
-    for (const s of shopsNear(this.buildings, x, z, r, signs, this.inside)) {
+    for (const s of shopsNear(this.buildings, x, z, r, signs, this.inside, this.day)) {
       const spot = this.spotOf(s);
       if (!spot) continue;
       // チェーンの牛丼屋・定食屋は、店の名前で出す（配達の草案 28 章）
@@ -160,8 +164,8 @@ export class StreetWork {
   supplyOrder(x: number, z: number, no: number, seed: number, zone: Rect, depotOk: (x: number, z: number) => boolean, shopOk: (x: number, z: number) => boolean): DeliveryOrder | null {
     const b = this.buildings;
     if (!b) return null;
-    const depots = depotsNear(b, x, z, SUPPLY_PICKUP_RANGE[1], zone, (dx, dz) => this.inside(dx, dz) && depotOk(dx, dz));
-    const shopsOf = (d: WorkBuilding) => shopsNear(b, d.x, d.z, SUPPLY_DROP_RANGE[1], DEPOT_KINDS[d.sign].signs, (sx, sz) => this.inside(sx, sz) && shopOk(sx, sz));
+    const depots = depotsNear(b, x, z, SUPPLY_PICKUP_RANGE[1], zone, (dx, dz) => this.inside(dx, dz) && depotOk(dx, dz), this.day);
+    const shopsOf = (d: WorkBuilding) => shopsNear(b, d.x, d.z, SUPPLY_DROP_RANGE[1], DEPOT_KINDS[d.sign].signs, (sx, sz) => this.inside(sx, sz) && shopOk(sx, sz), this.day);
     for (const [depot, shop] of supplyPairs(depots, shopsOf, x, z, no, seed, SUPPLY_PICKUP_RANGE, SUPPLY_DROP_RANGE)) {
       const ds = this.spotOf(depot);
       const ss = this.spotOf(shop);

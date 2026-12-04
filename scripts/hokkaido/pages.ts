@@ -120,21 +120,25 @@ function writeAll(dir: string, kind: string, files: Map<string, Uint8Array>) {
   return { pages: [...files.keys()], MB: +(bytes / 1e6).toFixed(1) };
 }
 
-export function writeBuildingPages(dir: string, g: GridInfo, data: Float32Array, index: HokkaidoBuildingIndex) {
+/** lots: 敷地の記録（建物と同じ並び、1 棟 index.lot 個。町並みの草案 2 章）。あれば頁の建物の記録の後ろに続ける */
+export function writeBuildingPages(dir: string, g: GridInfo, data: Float32Array, index: HokkaidoBuildingIndex, lots?: Float32Array) {
   const files = new Map<string, Uint8Array>();
+  const L = lots && index.lot ? index.lot : 0;
   for (const [p, keys] of groupCells(index.cells, index.cell, g)) {
     let n = 0;
     for (const k of keys) n += index.cells[k][1];
     const out = new Float32Array(n * index.rec);
+    const lotOut = new Float32Array(n * L);
     const cells: Record<string, [number, number]> = {};
     let o = 0;
     for (const k of keys) {
       const [start, count] = index.cells[k];
       out.set(data.subarray(start * index.rec, (start + count) * index.rec), o * index.rec);
+      if (L && lots) lotOut.set(lots.subarray(start * L, (start + count) * L), o * L);
       cells[k] = [o, count];
       o += count;
     }
-    files.set(p, container({ cell: index.cell, rec: index.rec, cells }, [out]));
+    files.set(p, container(L ? { cell: index.cell, rec: index.rec, cells, lot: L } : { cell: index.cell, rec: index.rec, cells }, L ? [out, lotOut] : [out]));
   }
   return writeAll(dir, "buildings", files);
 }

@@ -4,7 +4,7 @@
 
 import type { HokkaidoBuildings, HokkaidoStreets, HokkaidoTerrain, StreetPiece } from "../shared/world/hokkaido.ts";
 import type { CityRequest, CityResponse } from "../workers/city.worker.ts";
-import { buildFar, buildNear, buildStreets, withoutExcluded } from "./city-build.ts";
+import { buildFar, buildNear, buildStreets, type TownAt, withoutExcluded } from "./city-build.ts";
 
 type Kind = "near" | "far" | "streets";
 export type CityResult<K extends Kind> = Extract<CityResponse, { type: K }>;
@@ -50,6 +50,13 @@ export class CityClient {
   setExcluded(polys: number[][]) {
     this.excluded = polys;
     this.worker?.postMessage({ type: "exclude", polys } satisfies CityRequest);
+  }
+
+  /** 町並みの世界の日と会社の事務所（町並みの草案 3・5 章）。次に頼む組から効く */
+  private town: TownAt | null = null;
+  setTown(town: TownAt | null) {
+    this.town = town;
+    this.worker?.postMessage({ type: "town", town } satisfies CityRequest);
   }
 
   /** 種類ごとの受け取り口 */
@@ -99,8 +106,8 @@ export class CityClient {
       if (c) for (let i = c[0]; i < c[0] + c[1]; i++) list.push(i);
     }
     if (this.excluded.length && buildings) list = withoutExcluded(buildings, list, this.excluded);
-    if (kind === "near") return { type: "near", id, ...buildNear(buildings!, terrain, list, ox, oz), buildings: list.length, ms: performance.now() - t0 };
-    return { type: "far", id, ...buildFar(buildings!, terrain, list, ox, oz), buildings: list.length, ms: performance.now() - t0 };
+    if (kind === "near") return { type: "near", id, ...buildNear(buildings!, terrain, list, ox, oz, undefined, this.town), buildings: list.length, ms: performance.now() - t0 };
+    return { type: "far", id, ...buildFar(buildings!, terrain, list, ox, oz, undefined, this.town), buildings: list.length, ms: performance.now() - t0 };
   }
 
   private onMessage(r: CityResponse) {
