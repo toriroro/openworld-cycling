@@ -226,6 +226,12 @@
 - App Store に出すアプリを本番のサイトを読む形にした（ユーザーの決定「直してから出す」。`docs/ios-release.md`「サイトを読む形」）のに合わせ、試し用の読み先 `delivery-rivals-dev`（https://delivery-rivals-dev.kaerukun-dev.workers.dev、`wrangler.jsonc` の `env.dev`）を初めて出した。中身は `2c39755`（本番の 23 回目と同じ）。きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。`wrangler deploy --env dev` の版は `833dbf22`。
 - 確かめたこと: `/data/hokkaido/…` は 404、頁・`version.json`（`2c39755-mx8ma1pn`）・`radio/voice/script.json`・`/api/config`・`/legal/privacy` は 200。ログインは `not_configured`（秘密 `PASSWORD_PEPPER` がまだ無い。ユーザーが本番と同じ値を入れる）。作業ツリーはつなぎを先に外してから片付けた。
 
+### デプロイの記録（2026-12-05、26 回目。地図の町の名前の重なり。ユーザーの指定「コミットして出す」）
+
+- `d4b61e8`（地図の町・村の名前を営業所・配達員の印より後に描く。「はまなす島」の「す」が営業所の印で欠けていた）。25 回目と同じ形で、きれいな作業ツリーで組み立てた（島のデータは `scripts/hokkaido/build.ts island` で作り直し、ホームの曲は本体から写した。`dist/data/hokkaido` は無い）。単体の検査 599 件と型の確かめが通った。D1 の表の変更は無い。`wrangler deploy` の版は `837f6fc7`。
+- 本番で確かめたこと: `version.json`（`d4b61e8-mx8wbso2`）・頁・`radio/voice/script.json`・`/api/config`・`/legal/privacy`・`/legal/support`・`/legal/en/support` は 200、`/data/hokkaido/h0/overview.bin` と `/data/hokkaido/landmarks-h2.json` は 404。地図の見た目は手元の撮影（App Store の 5 枚目）で確かめた。本番の画面と iPhone では確かめていない。作業ツリーはつなぎを先に外してから片付けた。
+- App Store の 1.0.0 (5.1) は、5 枚目を差し替えるため一度提出をキャンセルし、出し直して「審査待ち」（`docs/app-store-1.0.md` 9 章の 22）。
+
 ### デプロイの記録（2026-12-05、25 回目。版 1.0.0 とサポートの頁の「今後の予定」。ユーザーの指定「本番へ出す」）
 
 - `99fc3b5`（`APP_VERSION` を 0.1.0 → 1.0.0。オープニングの版の表示と問い合わせの `?v=`。サポートの頁（日本語・英語）の「よくある質問」の前に、オンラインのモードを足す予定の 1 節）。24 回目と同じ形で、きれいな作業ツリーで組み立てた（`dist/data/hokkaido` は無い。dist 87.4MiB、1,043 ファイル）。D1 の表の変更は無い。`wrangler deploy` の版は `b2417bc9`。
