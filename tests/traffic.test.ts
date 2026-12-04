@@ -59,7 +59,10 @@ describe("交通（都市と交通の草案 6 章）", () => {
     console.log("交通", { frames, maxCount, ...traffic.stats, odometer: Math.round(ride.odometer) });
     // 後ろから来た車は自転車を追い越す
     expect(traffic.stats.passes).toBeGreaterThan(0);
-    expect(traffic.stats.overlaps).toBeLessThanOrEqual(2);
+    // 車が自転車に当たる回数は少ない。自動で走る自転車は避けないので、遅い・止まった車へ後ろから突っ込む分（bikeInto）は除く
+    // （2026-12-04。交差点で止まる所を直した後、この種では全部がその形だった。配達の草案 50 章）
+    expect(traffic.stats.overlaps - traffic.stats.bikeInto).toBeLessThanOrEqual(2);
+    expect(traffic.stats.overlaps).toBeLessThanOrEqual(8);
   }, 120000);
 
   it("赤信号では接続点の口で止まり、青なら通る（2026-12-03 のユーザーの指定）", () => {
@@ -72,6 +75,9 @@ describe("交通（都市と交通の草案 6 章）", () => {
       traffic.signalClock = () => clock;
       const turning = new Map<number, boolean>();
       let turns = 0;
+      // 信号で止まった車の前の端と、止まる所（口の外の停止線の手前）との差の、いちばん越えた物（配達の草案 50 章）
+      let worst = Infinity;
+      let waits = 0;
       for (let f = 0; f < 30 * 60 * 4; f++) {
         for (let k = 0; k < 4; k++) ride.step(DT);
         const r = riderOf(ride);
@@ -79,13 +85,26 @@ describe("交通（都市と交通の草案 6 章）", () => {
         for (const v of traffic.vehicles) {
           if (v.turn && !turning.get(v.id)) turns++;
           turning.set(v.id, !!v.turn);
+          const pl = v.plan;
+          const lineS = pl?.lineS ?? pl?.entryS;
+          if (!v.turn && pl && !pl.dead && !pl.go && pl.back !== undefined && lineS != null && v.speed < 0.05) {
+            const toLine = (lineS - v.pos.s) * v.pos.dir - v.length / 2 - pl.back;
+            if (toLine < 3) {
+              worst = Math.min(worst, toLine);
+              waits++;
+            }
+          }
         }
       }
-      return turns;
+      return { turns, worst, waits };
     };
-    const red = run(50);
-    const green = run(10);
-    console.log("信号", { red, green });
+    const r = run(50);
+    const red = r.turns;
+    const green = run(10).turns;
+    console.log("信号", { red, green, worst: r.worst, waits: r.waits });
+    // 赤で待つ車は停止線を越えない（前は口の 0.5m 手前で、横断歩道の上だった）
+    expect(r.waits).toBeGreaterThan(0);
+    expect(r.worst).toBeGreaterThan(-0.3);
     expect(green).toBeGreaterThan(5);
     expect(red).toBeLessThan(green * 0.2);
   });

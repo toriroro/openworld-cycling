@@ -8,7 +8,7 @@
 
 import { CAR, carLight } from "../../shared/world/signal.ts";
 import type { Junction, Road } from "../../shared/world/types.ts";
-import { cornerCurve, junctionShape, type Vec3 } from "../junction-shape.ts";
+import { type ArmShape, CROSSWALK_TO, cornerCurve, junctionShape, stopBack, type Vec3 } from "../junction-shape.ts";
 import { type RoadNetwork, type RoadPosition, sampleRoad } from "../road-network.ts";
 import { type BusStop, busStopsOn } from "./bus-stops.ts";
 import {
@@ -76,7 +76,35 @@ interface JunctionPlan {
   sig?: number | null;
   /** 信号で止まる線（今の道路での接続点の口の道のり） */
   lineS?: number;
+  /**
+   * 前の端を止める所: 口から外へ (m)。横断歩道のある腕は停止線の手前、無い腕は口の外の停止線の手前（2026-12-04。前は口の 0.5m 手前で、
+   * 横断歩道の上に止まっていた。配達の草案 50 章）
+   */
+  back?: number;
+  /** 出る腕の口（先が詰まっていたら、止まる所で待って交差点へ入らない。配達の草案 50 章） */
+  exit?: ExitMouth | null;
+  /** 止まる所を越えた（交差点へ入ると決めた） */
+  go?: boolean;
+  /** 左へ曲がる（左の自転車を巻き込まないよう待つ。配達の草案 50 章） */
+  left?: boolean;
 }
+
+/** 接続点の出る腕の口: 口の中心、外向き、半幅、中心から口までの道のり、口の外に横断歩道の終わるところ (m) */
+interface ExitMouth {
+  key: string;
+  x: number;
+  z: number;
+  ox: number;
+  oz: number;
+  hw: number;
+  t: number;
+  cw: number;
+}
+
+/** 交差点の先に、車 1 台が横断歩道を空けて止まれるだけの空きが要る: 前の車との隙間 (m)【初期値】 */
+const EXIT_GAP = 2.5;
+/** これより遅い車を「詰まっている」と見る (m/s)【初期値】 */
+const EXIT_QUEUE_SPEED = 1.5;
 
 export interface Vehicle {
   id: number;
@@ -95,6 +123,8 @@ export interface Vehicle {
   plan: JunctionPlan | null;
   /** 追い越し中の相手（-1 は自転車） */
   passing: { target: number; offset: number } | null;
+  /** 追い越しを終えて（やめて）車線へ戻っている */
+  returning: boolean;
   waitT: number;
   /** 遅い相手の後ろについている時間 (s) */
   followT: number;
@@ -198,13 +228,15 @@ export class Traffic {
   signalClock: () => number = () => Date.now() / 1000;
   /** 世界の時刻（時） */
   hour = 12;
-  /** 確かめる用の数 */
-  readonly stats = { spawned: 0, removed: 0, overlaps: 0, passes: 0, busStops: 0, yields: 0 };
+  /** 確かめる用の数。bikeInto は overlaps のうち、自転車が同じ向きの遅い（止まった）車へ後ろから突っ込んだ回数（車のせいではない） */
+  readonly stats = { spawned: 0, removed: 0, overlaps: 0, bikeInto: 0, passes: 0, busStops: 0, yields: 0 };
   private rand: () => number;
   private nextId = 1;
   private t = 0;
   private spawnT = 0;
   private overlapping = new Set<number>();
+  /** この回の update のプレイヤー（対向車として見る） */
+  private rider: Rider | null = null;
   private stopCache = new Map<string, BusStop[]>();
   private stopVersion = -1;
   /** 範囲の中の道路の長さ（台数の目標と、出す場所を選ぶのに使う） */
@@ -254,6 +286,7 @@ export class Traffic {
     this.t += dt;
     this.spawnT -= dt;
     const R = this.options.radius;
+    this.rider = rider;
     this.patrol(dt, cx, cz, R);
     if (this.spawnT <= 0) {
       this.spawnT = 0.5;
@@ -538,6 +571,7 @@ export class Traffic {
       turn: null,
       plan: null,
       passing: null,
+      returning: false,
       waitT: 0,
       followT: 0,
       blockedT: 0,
@@ -640,15 +674,28 @@ export class Traffic {
       const dist = (plan.entryS ?? plan.s) * v.pos.dir - v.pos.s * v.pos.dir;
       if (plan.dead) stopAt = Math.min(stopAt, Math.abs(plan.s - v.pos.s) - 4);
       if (plan.entryS !== null && dist > 0) vmax = Math.min(vmax, Math.sqrt(6.5 * 6.5 + 2 * 2 * dist));
+      // 止まる所（停止線の手前）までの前の端の距離。越えたら交差点へ入ると決める
+      const line = this.stopLineDistance(v, plan);
+      if (line < -0.5) plan.go = true;
       if (plan.yieldFirst && !plan.cleared) {
-        if (dist < 4 && v.speed < 0.6) {
+        if (line < 1.5 && v.speed < 0.6) {
           v.waitT += dt;
           if (v.waitT > 1.2 && this.junctionClear(v, plan, rider)) {
             plan.cleared = true;
             this.stats.yields++;
           }
         }
-        if (!plan.cleared) stopAt = Math.min(stopAt, Math.max(0, dist - 1));
+        if (!plan.cleared) stopAt = Math.min(stopAt, Math.max(0, line));
+      }
+      // 交差点の先（出る口の横断歩道の外）が詰まっていたら、止まる所で待つ（横断歩道・交差点の中で止まらない）。
+      // 楽に止まれない近さ（5m/s² 超）まで来ていたらそのまま入る
+      if (!plan.dead && !plan.go && plan.exit && line > -0.5 && line >= (v.speed * v.speed) / 10 && this.exitBlocked(v, plan.exit, rider)) {
+        stopAt = Math.min(stopAt, Math.max(0, line));
+      }
+      // 左へ曲がる時、左の自転車（プレイヤー）が横・前にいて曲がる所を過ぎていなければ、曲がり始めずに待つ（巻き込み）
+      if (plan.left && plan.entryS !== null && dist > 0) {
+        const toMouth = dist - v.length / 2;
+        if (toMouth < 60 && this.bikeOnLeft(v, toMouth, rider)) stopAt = Math.min(stopAt, line >= 0 ? line : Math.max(0, toMouth - 0.5));
       }
     }
     if (!v.turn && plan && !plan.dead) {
@@ -722,7 +769,7 @@ export class Traffic {
     if (!this.signalAt || !plan.junction) return Infinity;
     const lineS = plan.lineS ?? plan.entryS;
     if (lineS === null || lineS === undefined) return Infinity;
-    const dist = (lineS - v.pos.s) * v.pos.dir - v.length / 2;
+    const dist = this.stopLineDistance(v, plan);
     if (dist < -0.5) return Infinity;
     if (plan.sig === undefined) {
       if (dist > 80) return Infinity;
@@ -735,7 +782,80 @@ export class Traffic {
     const light = carLight(this.signalClock(), plan.sig);
     if (light === CAR.green) return Infinity;
     if (light === CAR.yellow && dist < (v.speed * v.speed) / 6) return Infinity;
-    return Math.max(0, dist - 0.5);
+    return Math.max(0, dist);
+  }
+
+  /**
+   * 前の端から止まる所（入る腕の口の外 plan.back m、停止線の手前）までの距離 (m)。越えていれば負。行き止まりの計画では Infinity。
+   * 口の分からない計画では、前と同じく車の中ほどから接続点の 1m 手前まで（配達の草案 50 章）
+   */
+  private stopLineDistance(v: Vehicle, plan: JunctionPlan): number {
+    if (plan.dead) return Infinity;
+    const lineS = plan.lineS ?? plan.entryS;
+    // 接続点の形が作れなかった計画: 前と同じく、車の中ほどを接続点の 1m 手前に
+    if (lineS === null || lineS === undefined) return (plan.s - v.pos.s) * v.pos.dir - 1;
+    return (lineS - v.pos.s) * v.pos.dir - v.length / 2 - (plan.back ?? 0);
+  }
+
+  /**
+   * 出る口の先が詰まっていて、v が横断歩道の外に収まらないか（配達の草案 50 章）。
+   * 出る車線で一番近い止まりかけの車（EXIT_QUEUE_SPEED 未満）の後ろの端までの空きから、その手前を走る車と、同じ口へ入ると決めた車の分を引く
+   */
+  private exitBlocked(v: Vehicle, e: ExitMouth, rider: Rider | null): boolean {
+    type Body = { lon: number; len: number; speed: number };
+    const lane: Body[] = [];
+    const counted = new Set<Vehicle>();
+    const put = (x: number, z: number, dx: number, dz: number, len: number, speed: number) => {
+      const rx = x - e.x;
+      const rz = z - e.z;
+      const lon = rx * e.ox + rz * e.oz;
+      if (lon + len / 2 < -e.t || lon - len / 2 > 70) return false;
+      if (dx * e.ox + dz * e.oz < 0.7) return false;
+      if (Math.abs(-rx * e.oz + rz * e.ox) > e.hw + 0.5) return false;
+      lane.push({ lon, len, speed });
+      return true;
+    };
+    for (const o of this.vehicles) {
+      if (o === v) continue;
+      if (put(o.x, o.z, o.dx, o.dz, o.length, o.speed)) counted.add(o);
+    }
+    // 自分の車で走るプレイヤーも、出る車線で止まっていれば詰まりとして見る
+    if (rider?.car) put(rider.x, rider.z, rider.dx, rider.dz, rider.car.length, rider.speed);
+    let queue: Body | null = null;
+    for (const b of lane) if (b.speed < EXIT_QUEUE_SPEED && (!queue || b.lon < queue.lon)) queue = b;
+    if (!queue) return false;
+    let room = queue.lon - queue.len / 2 - (e.cw + 0.3);
+    for (const b of lane) if (b !== queue && b.lon < queue.lon) room -= b.len + EXIT_GAP;
+    // 同じ口へ入ると決めた車（曲がっている途中・止まる所を越えた）
+    for (const o of this.vehicles) {
+      if (o === v || counted.has(o) || !o.plan?.exit || o.plan.exit.key !== e.key) continue;
+      if (o.turn || o.plan.go) room -= o.length + EXIT_GAP;
+    }
+    return room < v.length + EXIT_GAP;
+  }
+
+  /**
+   * 左へ曲がる v の左に、同じ向きへ走る自転車（プレイヤー）がいて、曲がる所（前の端から toMouth m 先の口）をまだ過ぎていないか。
+   * 後ろから来る自転車は 2.5 秒で横に並ぶ所まで見る（配達の草案 50 章）
+   */
+  private bikeOnLeft(v: Vehicle, toMouth: number, rider: Rider | null): boolean {
+    if (!rider || rider.car || rider.speed < 1) return false;
+    if (rider.dx * v.dx + rider.dz * v.dz < 0.5) return false;
+    const rx = rider.x - v.x;
+    const rz = rider.z - v.z;
+    const lon = rx * v.dx + rz * v.dz;
+    const lat = -rx * v.dz + rz * v.dx;
+    if (lat > 0.5 || lat < -6) return false;
+    // 自転車の後ろの端が口の 4m 先を越えたら曲がってよい
+    if (lon - BIKE_LENGTH / 2 > v.length / 2 + toMouth + 4) return false;
+    const behind = -(lon + BIKE_LENGTH / 2 - (-v.length / 2));
+    return behind < 3 + Math.max(0, rider.speed - v.speed) * 2.5;
+  }
+
+  /** 接続点 j の腕 a の出る口（a の外に横断歩道があれば、その終わりまでを口の外の空きから除く） */
+  private exitMouth(j: Junction, a: ArmShape): ExitMouth {
+    const marked = !!j.cross?.[j.arms.indexOf(a.arm)];
+    return { key: `${j.id}|${a.arm.road}|${a.arm.dir}|${Math.round(a.arm.s)}`, x: a.mouth.x, z: a.mouth.z, ox: a.ox, oz: a.oz, hw: a.hw, t: a.t, cw: marked ? CROSSWALK_TO : 0 };
   }
 
   /** Intelligent Driver Model の加速度。gap は前の相手までの隙間 (m)、lv は相手の速さ */
@@ -775,6 +895,16 @@ export class Traffic {
     let best = { gap: Infinity, speed: 0, bike: false, id: 0, lat: 0, width: 0, length: 0, cross: false };
     const ignoreCross = this.t < v.ignoreCrossUntil;
     const look = 90;
+    // 追い越しをやめて車線へ戻っている間は、戻る先の位置でも前の相手を見る（戻りながら自転車に寄せて当たっていた。配達の草案 50 章）
+    let shift = 0;
+    if (v.returning && !v.turn) {
+      const road = this.net.roads.get(v.pos.road);
+      if (road) {
+        const s = this.laneOffset(road, v.width, v.type === "courier") - v.offset;
+        if (Math.abs(s) > 0.2) shift = s;
+        else v.returning = false;
+      }
+    }
     const consider = (id: number, x: number, z: number, hx: number, hz: number, speed: number, len: number, wid: number, bike: boolean, predict = false) => {
       const rx = x - v.x;
       const rz = z - v.z;
@@ -784,7 +914,10 @@ export class Traffic {
       const same = hx * v.dx + hz * v.dz;
       if (same <= 0.3 && ignoreCross && !bike) return;
       const margin = same > 0.3 ? 0.3 : 0.12;
-      if (Math.abs(lat) > (v.width + wid) / 2 + margin) {
+      const near = (v.width + wid) / 2 + margin;
+      // 戻る先（shift だけ横へ動いた所）で重なる、または戻る途中で横切る同じ向きの相手は前の相手
+      const sweep = shift !== 0 && same > 0.3 && lon < 40 && (Math.abs(lat - shift) <= near || Math.sign(lat) !== Math.sign(lat - shift));
+      if (Math.abs(lat) > near && !sweep) {
         // プレイヤーが横切ってくる時は、CROSS_AHEAD 秒先に通り道へ入るなら前の相手として見る（交差点で横から当たっていた。配達の草案 36.12）
         if (!predict || Math.abs(same) > 0.7 || lon > 30) return;
         const ahead = CROSS_AHEAD * speed;
@@ -838,18 +971,19 @@ export class Traffic {
     v.passing = null;
   }
 
-  /** 対向車が前 dist m 以内にいるか（道路の幅の中） */
+  /** 対向車が前 dist m 以内にいるか（道路の幅の中）。向かってくるプレイヤー（自転車・車）も数える（追い越しで正面から当たっていた。配達の草案 50 章） */
   private oncomingNear(v: Vehicle, dist: number): boolean {
-    for (const o of this.vehicles) {
-      if (o === v) continue;
-      if (o.dx * v.dx + o.dz * v.dz > -0.3) continue;
-      const rx = o.x - v.x;
-      const rz = o.z - v.z;
+    const toward = (x: number, z: number, dx: number, dz: number) => {
+      if (dx * v.dx + dz * v.dz > -0.3) return false;
+      const rx = x - v.x;
+      const rz = z - v.z;
       const lon = rx * v.dx + rz * v.dz;
       const lat = -rx * v.dz + rz * v.dx;
-      if (lon > -5 && lon < dist && Math.abs(lat) < 8) return true;
-    }
-    return false;
+      return lon > -5 && lon < dist && Math.abs(lat) < 8;
+    };
+    for (const o of this.vehicles) if (o !== v && toward(o.x, o.z, o.dx, o.dz)) return true;
+    const r = this.rider;
+    return !!r && r.speed > 0.5 && toward(r.x, r.z, r.dx, r.dz);
   }
 
   private considerPassing(v: Vehicle, road: Road, lead: ReturnType<Traffic["leader"]>, rider: Rider | null) {
@@ -869,6 +1003,7 @@ export class Traffic {
       if (rel < -(v.length + tl) / 2 - 7) v.passing = null;
       // 対向車が来たらやめる。ただし相手の横に並びかけていたら抜き切る（並んだまま車線へ戻ると相手に重なる）
       else if (rel > (v.length + tl) / 2 + 3 && this.oncomingNear(v, 60 + v.speed * 3)) v.passing = null;
+      if (!v.passing) v.returning = true;
       return;
     }
     if (lead.gap === Infinity || lead.gap > 45) return;
@@ -965,12 +1100,15 @@ export class Traffic {
     const yieldFirst = arm.road !== road.id && others.length > 0 && Math.min(...others) < road.cls;
     const shape = junctionShape(this.net, j);
     const inArm = shape.arms.find((a) => a.arm.road === road.id && a.arm.dir === -v.pos.dir && Math.abs(a.arm.s - next.s) < 0.5);
+    const outArm = shape.arms.find((a) => a.arm.road === arm.road && a.arm.dir === arm.dir && Math.abs(a.arm.s - arm.s) < 0.5);
+    // 止まる所は停止線の手前（入る腕に横断歩道があればその外）。出る口は先の空きを見るのに使う（配達の草案 50 章）
+    const back = inArm ? stopBack(!!j.cross?.[j.arms.indexOf(inArm.arm)]) : 0;
+    const exit = inArm && outArm ? this.exitMouth(j, outArm) : null;
     if (arm.road === road.id && arm.dir === v.pos.dir) {
       // まっすぐ進む: 信号で止まる線は入る腕の口
-      v.plan = { junction: j.id, s: next.s, entryS: null, to: null, offOut: v.offset, yieldFirst: false, cleared: true, dead: false, lineS: inArm?.mouthS };
+      v.plan = { junction: j.id, s: next.s, entryS: null, to: null, offOut: v.offset, yieldFirst: false, cleared: true, dead: false, lineS: inArm?.mouthS, back, exit };
       return;
     }
-    const outArm = shape.arms.find((a) => a.arm.road === arm.road && a.arm.dir === arm.dir && Math.abs(a.arm.s - arm.s) < 0.5);
     const out = this.net.roads.get(arm.road)!;
     if (!inArm || !outArm) {
       v.plan = { junction: j.id, s: next.s, entryS: null, to: { road: arm.road, s: arm.s, dir: arm.dir }, offOut: this.laneOffset(out, v.width, v.type === "courier"), yieldFirst, cleared: !yieldFirst, dead: false };
@@ -979,18 +1117,22 @@ export class Traffic {
     // もう口を過ぎていたら（出したばかりの車など）、そのまま進む
     const entryS = inArm.mouthS;
     if ((entryS - v.pos.s) * v.pos.dir < 0) {
-      v.plan = { junction: j.id, s: next.s, entryS: null, to: { road: arm.road, s: arm.s, dir: arm.dir }, offOut: this.laneOffset(out, v.width, v.type === "courier"), yieldFirst: false, cleared: true, dead: false, lineS: entryS };
+      v.plan = { junction: j.id, s: next.s, entryS: null, to: { road: arm.road, s: arm.s, dir: arm.dir }, offOut: this.laneOffset(out, v.width, v.type === "courier"), yieldFirst: false, cleared: true, dead: false, lineS: entryS, go: true };
       return;
     }
     v.plan = {
       junction: j.id,
       s: next.s,
       entryS,
+      // 出る腕の外向きが、入る向きの左（右向き (−hz, hx) の成分が負）なら左へ曲がる
+      left: -hz * outArm.ox + hx * outArm.oz < -0.3,
       to: { road: out.id, s: outArm.mouthS, dir: arm.dir },
       offOut: this.laneOffset(out, v.width, v.type === "courier"),
       yieldFirst,
       cleared: !yieldFirst,
       dead: false,
+      back,
+      exit,
     };
   }
 
@@ -1175,6 +1317,7 @@ export class Traffic {
       if (hit && !this.overlapping.has(v.id)) {
         this.overlapping.add(v.id);
         this.stats.overlaps++;
+        if (lon < 0 && rider.dx * v.dx + rider.dz * v.dz > 0.7 && rider.speed > v.speed) this.stats.bikeInto++;
       } else if (!hit) this.overlapping.delete(v.id);
     }
   }

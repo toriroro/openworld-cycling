@@ -7,7 +7,8 @@ import * as THREE from "three";
 import type { TerrainLike } from "../shared/world/terrain.ts";
 import type { Junction, Road } from "../shared/world/types.ts";
 import { hashString } from "../shared/world/hash.ts";
-import { junctionShape, type JunctionShape, roadFrame, type Vec3 } from "../sim/junction-shape.ts";
+// 横断歩道の口からの位置（口の外 CROSSWALK_FROM〜CROSSWALK_TO に帯を引き、その間の区画線を切る）は交通と同じ数を使う
+import { CROSSWALK_FROM, CROSSWALK_TO, junctionShape, type JunctionShape, roadFrame, type Vec3 } from "../sim/junction-shape.ts";
 import { sampleRoad } from "../sim/road-network.ts";
 import { rectDist, type RoadClient } from "../workers/road-client.ts";
 import { buildAsphaltSurface } from "./asphalt-profile.ts";
@@ -84,9 +85,6 @@ interface Gap {
   rail?: number;
 }
 
-/** 横断歩道の口からの位置 (m)。口の外 CROSSWALK_FROM〜CROSSWALK_TO に帯を引き、その間の区画線を切る */
-const CROSSWALK_FROM = 0.8;
-const CROSSWALK_TO = CROSSWALK_FROM + 4;
 
 /** [i0, i1] の点のうち切れ目の内側にない点の連続（2点以上） */
 function runsOf(cut: boolean[]): [number, number][] {

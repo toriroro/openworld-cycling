@@ -11,6 +11,18 @@ const CORNER_RADIUS = [9, 7, 5, 5, 4];
 /** 口までの距離の上限 (m) */
 const MAX_MOUTH = 30;
 
+/** 横断歩道の口からの位置 (m)。口の外 CROSSWALK_FROM〜CROSSWALK_TO に帯を引く（描画と交通で同じ数を使う。北海道の草案 26 章） */
+export const CROSSWALK_FROM = 0.8;
+export const CROSSWALK_TO = CROSSWALK_FROM + 4;
+
+/**
+ * 接続点へ入る車が前の端を止める所（口から外へ m。配達の草案 50 章）: 停止線の外の端。
+ * 停止線は、横断歩道のある腕では横断歩道の外 1.5〜1.95m（road-meshes.ts）、無い腕では口の外 1.5m を中ほどに幅 0.45m（scripts/hokkaido/signs.ts）
+ */
+export function stopBack(crosswalk: boolean): number {
+  return crosswalk ? CROSSWALK_TO + 1.95 : 1.5 + 0.225;
+}
+
 export interface Vec3 {
   x: number;
   y: number;
