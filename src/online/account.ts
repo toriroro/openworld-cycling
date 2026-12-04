@@ -119,6 +119,9 @@ const saveAuth = () => platform.storage.save(AUTH_KEY, JSON.stringify(auth));
 const readMeta = async (): Promise<SyncMeta | null> => parse<SyncMeta | null>(await platform.storage.load(SYNC_KEY + scope), null);
 const writeMeta = (m: SyncMeta) => platform.storage.save(SYNC_KEY + scope, JSON.stringify(m));
 
+/** サーバーへ最後に送れた時刻（ms。まだなら 0） */
+export const lastSyncedAt = async (): Promise<number> => (await readMeta())?.syncedAt ?? 0;
+
 /** 手元のセーブ一式（scope の保存） */
 async function localDoc(sc = scope): Promise<CloudDoc> {
   const worlds: CloudDoc["worlds"] = {};

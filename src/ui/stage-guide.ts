@@ -53,10 +53,10 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
       stage: 1,
       title: L("町の頼み事・店", "Requests and shops"),
       pages: [
-        { face: "happy", text: L("配達に慣れてきたね。町の人の頼み事と、店が使えるようになったよ。", "You're getting the hang of it. Town requests and shops are open now.") },
+        { face: "happy", text: L("配達に慣れてきたね！これからは、町の人の頼み事を受けたり、お店を使ったりできるよ。", "You're getting the hang of it. Town requests and shops are open now.") },
         {
           face: "point",
-          text: L("頭の上に橙の菱形が浮かぶ人と、橙の旗が立つ家が頼み事。そばで止まると受けられるよ。", "People with an orange diamond overhead and houses with an orange flag have requests. Stop nearby to take one."),
+          text: L("頭の上に橙の菱形が出ている人や、橙の旗が立っている家は、頼み事があるしるし。近くで止まれば受けられるよ。", "People with an orange diamond overhead and houses with an orange flag have requests. Stop nearby to take one."),
           marks: [
             { mark: "errand", label: L("頼み事の人", "Request") },
             { mark: "flag", label: L("旗の家", "Flagged house") },
@@ -64,7 +64,7 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
         },
         {
           face: "explain",
-          text: L("小地図と地図では、店は丸の色で分かるよ。店の前で止まると札が出るよ。", "On the minimap and map, shops are colored dots. Stop in front of one to see its menu."),
+          text: L("お店は、小地図と地図に色つきの丸で出ているよ。お店の前で止まると、買える物が出てくるよ。", "On the minimap and map, shops are colored dots. Stop in front of one to see its menu."),
           marks: [
             { mark: "vending", label: L("自販機", "Vending") },
             { mark: "food", label: L("食べる店", "Food") },
@@ -75,7 +75,7 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
         },
         {
           face: "point",
-          text: L(`食事をとると体力が戻るよ。自転車店では修理と、リアキャリア（${yen(n.carrierCost)}）が買えるよ。`, `Eating restores energy. The bike shop does repairs and sells the rear rack (${yen(n.carrierCost)}).`),
+          text: L(`ご飯を食べると体力が戻るよ。自転車店では修理ができて、リアキャリア（${yen(n.carrierCost)}）も買えるよ。`, `Eating restores energy. The bike shop does repairs and sells the rear rack (${yen(n.carrierCost)}).`),
           marks: [{ mark: "bike", label: L("自転車店", "Bike shop") }],
           target: t.minimap,
         },
@@ -85,21 +85,21 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
       stage: 2,
       title: L("配達圏を広げる", "Wider delivery area"),
       pages: [
-        { face: "happy", text: L("届けた件数で、島の地区が順に開いていくよ。", "Island areas open one by one as you make deliveries.") },
+        { face: "happy", text: L("たくさん届けるほど、島の新しい地区が 1 つずつ開いていくよ。", "Island areas open one by one as you make deliveries.") },
         {
           face: "explain",
-          text: L("地図で暗く塗られているのが、まだ開いていない地区。開くまでは、その先へ通れないよ。", "Areas shaded dark on the map aren't open yet. You can't ride into them until they open."),
+          text: L("地図で暗くなっているのは、まだ開いていない地区。開くまでは、そこへは入れないよ。", "Areas shaded dark on the map aren't open yet. You can't ride into them until they open."),
           marks: [{ mark: "locked", label: L("開いていない地区", "Closed area") }],
           target: () => t.menu("地図"),
         },
         {
           face: "point",
-          text: L(`配達アプリを開くと、一覧のいちばん上に次の地区まであと何件かが出るよ。開いた地区の寄る所へ行くと手当 ${yen(n.areaBonus)}。`, `Open the delivery app to see, at the top of the list, how many more deliveries open the next area. Visit the new area's stop for a ${yen(n.areaBonus)} bonus.`),
+          text: L(`配達アプリの一覧のいちばん上に、次の地区が開くまであと何件届ければいいかが出ているよ。新しく開いた地区では、決まった名所や喫茶店に寄ると、${yen(n.areaBonus)}の手当がもらえるよ。`, `Open the delivery app to see, at the top of the list, how many more deliveries open the next area. Visit the new area's stop for a ${yen(n.areaBonus)} bonus.`),
           target: t.phoneTip,
         },
         {
           face: "point",
-          text: L(`今日の目当ても始まるよ。1 つ済むごとに手当 ${yen(n.dailyBonus)}。マイページで見られるよ。`, `Today's goals start too: ${yen(n.dailyBonus)} for each one done. See them in My Page.`),
+          text: L(`「今日の目当て」も始まるよ。毎日 3 つ出てきて、1 つ達成するたびに手当 ${yen(n.dailyBonus)}。中身はマイページで見てね。`, `Today's goals start too: ${yen(n.dailyBonus)} for each one done. See them in My Page.`),
           target: () => t.menu("マイページ"),
         },
       ],
@@ -108,22 +108,22 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
       stage: 3,
       title: L("商圏", "Market areas"),
       pages: [
-        { face: "surprise", text: L("島の業者が、丁目ごとに届けた件数を競っているんだ。", "The island's carriers compete block by block on deliveries.") },
+        { face: "surprise", text: L("島の配達業者たちは、丁目ごとにどれだけ届けたかを競い合っているんだ。", "The island's carriers compete block by block on deliveries.") },
         {
           face: "explain",
-          text: L("町を走る配達員の荷物の色は、その業者の色。メニューの「順位」で業者の順位を見られるよ。", "A courier's bag shows their carrier's color. See carrier rankings under Rankings in the menu."),
+          text: L("配達員の荷物の色を見れば、どこの業者か分かるよ。業者の順位は、メニューの「順位」で見られるよ。", "A courier's bag shows their carrier's color. See carrier rankings under Rankings in the menu."),
           marks: [{ mark: "courier", label: L("配達員の荷物", "Courier bag") }],
           target: () => t.menu("順位"),
         },
         {
           face: "point",
-          text: L("地図の絞り込みで「縄張り」を選ぶと、丁目が持ち主の業者の色で塗られるよ。", "Pick Territory in the map filter to color each block by the carrier that holds it."),
+          text: L("地図の絞り込みで「縄張り」を選ぶと、丁目ごとに、そこを押さえている業者の色で塗り分けられるよ。", "Pick Territory in the map filter to color each block by the carrier that holds it."),
           marks: [{ mark: "turf", label: L("縄張り", "Territory") }],
           target: () => t.menu("地図"),
         },
         {
           face: "explain",
-          text: L("順位や縄張りが動くと速報が出るよ。ニュースの局でも景況を読むよ。", "Rank and territory changes show up as bulletins. The news station covers them too."),
+          text: L("順位や縄張りが入れ替わると、速報が出るよ。ニュースの局でも、景気の様子を伝えているよ。", "Rank and territory changes show up as bulletins. The news station covers them too."),
           marks: [{ mark: "news", label: L("速報", "Bulletin") }],
         },
       ],
@@ -132,20 +132,20 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
       stage: 5,
       title: L("運送業", "Carrier business"),
       pages: [
-        { face: "happy", text: L("自分の業者を開けるようになったよ。", "You can now start your own carrier.") },
+        { face: "happy", text: L("いよいよ、自分の配達業者を立ち上げられるようになったよ！", "You can now start your own carrier.") },
         {
           face: "point",
-          text: L(`所持金 ${yen(n.openMoney)}・届けた件数 ${n.openDelivered} 件で開業できるよ。メニューの「経営」に進み具合が出ているよ。`, `Open with ${yen(n.openMoney)} and ${n.openDelivered} deliveries. Business in the menu shows your progress.`),
+          text: L(`所持金が ${yen(n.openMoney)}、届けた件数が ${n.openDelivered} 件になったら開業できるよ。今どこまで来ているかは、メニューの「経営」で見られるよ。`, `Open with ${yen(n.openMoney)} and ${n.openDelivered} deliveries. Business in the menu shows your progress.`),
           target: () => t.menu("経営"),
         },
         {
           face: "explain",
-          text: L("中古の軽自動車も「装備」で買えるよ。車なら 2 件持てて、車の注文も受けられるよ。", "A used kei car is under Gear. By car you can carry 2 orders and take car orders."),
+          text: L("「装備」では、中古の軽自動車も買えるよ。車なら注文を 2 件まで持てるし、車向けの注文も受けられるよ。", "A used kei car is under Gear. By car you can carry 2 orders and take car orders."),
           target: () => t.menu("装備"),
         },
         {
           face: "point",
-          text: L("段の道筋と実績はマイページに出るよ。次の段の条件もそこで見られるよ。", "Your career path and achievements are in My Page, with the next step's conditions."),
+          text: L("これまでの歩みと実績は、マイページにまとまっているよ。次の段に進む条件も、そこで確かめられるよ。", "Your career path and achievements are in My Page, with the next step's conditions."),
           target: () => t.menu("マイページ"),
         },
       ],
@@ -154,16 +154,16 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
       stage: 7,
       title: L("業態", "Business lines"),
       pages: [
-        { face: "happy", text: L("島内の運輸と、長距離の便を始められるよ。", "Island freight and long-haul runs are open now.") },
+        { face: "happy", text: L("島の中の運送と、遠くまで運ぶ長距離の便を始められるようになったよ。", "Island freight and long-haul runs are open now.") },
         {
           face: "explain",
-          text: L("地図の紫の角の丸い四角が工場・倉庫。店の仕入れの荷を受け取る所だよ。", "Purple rounded squares on the map are factories and warehouses, where shop supplies are picked up."),
+          text: L("地図の紫の角丸の四角が、工場や倉庫。お店が仕入れる荷物は、ここで受け取るよ。", "Purple rounded squares on the map are factories and warehouses, where shop supplies are picked up."),
           marks: [{ mark: "plant", label: L("工場・倉庫", "Factory / warehouse") }],
           target: () => t.menu("地図"),
         },
         {
           face: "point",
-          text: L("経営の画面の「運輸」「便」のタブから始めるよ。", "Start them from the Transport and Freight tabs on the Business screen."),
+          text: L("どちらも、経営の画面の「運輸」「便」のタブから始められるよ。", "Start them from the Transport and Freight tabs on the Business screen."),
           target: () => t.menu("経営"),
         },
       ],
@@ -172,19 +172,19 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
       stage: CAR_GUIDE,
       title: L("車の運転", "Driving"),
       pages: [
-        { face: "happy", text: L("車は速いし、注文も多く持てるよ。ただ、受け渡しは車を自分の車線に駐めて、歩いて行き来するよ。", "Cars are fast and carry more. But for each handoff you park in your lane and walk over.") },
+        { face: "happy", text: L("車は速いし、注文もたくさん持てるよ。でも受け渡しのときは、自分の車線に車を止めて、歩いて行き来するんだ。", "Cars are fast and carry more. But for each handoff you park in your lane and walk over.") },
         {
           face: "explain",
-          text: L(`パトカーの前後の区画で、赤信号の交差点に入ると、その場で反則金 ${yen(n.policeFine)}。`, `Run a red at a junction on a patrol car's block and you pay ${yen(n.policeFine)} on the spot.`),
+          text: L(`パトカーがいる区画とその前後で、赤信号の交差点に入ると、その場で反則金 ${yen(n.policeFine)} を取られるよ。`, `Run a red at a junction on a patrol car's block and you pay ${yen(n.policeFine)} on the spot.`),
           marks: [{ mark: "police", label: L("パトカー", "Patrol car") }],
         },
         {
           face: "point",
-          text: L("小地図の赤い☆がパトカー。自動で走る車は、ふだん信号で止まらないけど、パトカーが近い間は赤で止まるよ。", "Red stars on the minimap are patrol cars. Autopilot usually ignores lights, but stops at reds while one is near."),
+          text: L("小地図の赤い☆がパトカーだよ。自動で走らせている間はふだん信号を気にせず進むけど、パトカーが近くにいると赤信号で止まるよ。", "Red stars on the minimap are patrol cars. Autopilot usually ignores lights, but stops at reds while one is near."),
           marks: [{ mark: "police", label: L("パトカー", "Patrol car") }],
           target: t.minimap,
         },
-        { face: "explain", text: L("運転していても体力は少しずつ減るよ。「休む」で自販機や食事に寄れるよ。", "Driving still wears you out a little. Use Rest to stop for drinks or a meal.") },
+        { face: "explain", text: L("運転中も、体力は少しずつ減っていくよ。「休む」を押せば、自販機やご飯の店に寄れるよ。", "Driving still wears you out a little. Use Rest to stop for drinks or a meal.") },
       ],
     },
   ];

@@ -91,6 +91,8 @@ export const EN_PEOPLE: Readonly<Record<string, string>> = {
   同期済み: "Synced",
   送る前: "Not sent yet",
   送っている: "Sending…",
+  "送っている…": "Sending…",
+  最後に送った: "Last sent",
   "サーバーにつながらない（つながったら送る）": "Offline (will send when connected)",
   ほかの端末の保存と食い違っている: "Conflicts with another device's save",
   ほかの端末で進んだ保存がある: "Newer save from another device",

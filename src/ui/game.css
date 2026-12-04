@@ -1446,6 +1446,9 @@ html, body {
   text-align: right;
   overflow-wrap: anywhere;
 }
+.account-val.working {
+  animation: account-working 1.2s ease-in-out infinite;
+}
 .account-form {
   display: grid;
   gap: 8px;

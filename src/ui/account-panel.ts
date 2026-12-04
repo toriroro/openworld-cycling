@@ -88,7 +88,7 @@ export class AccountPanel {
   private row(k: string, v: string) {
     const r = h("div", "account-row", "", this.body);
     h("span", "account-key", k, r);
-    h("span", "account-val", v, r);
+    return h("span", "account-val", v, r);
   }
 
   private async render() {
@@ -96,7 +96,7 @@ export class AccountPanel {
     const remote = acc.remoteDoc();
     if (remote) return this.renderRemote(remote);
     const a = acc.currentAccount();
-    if (a) return this.renderSignedIn();
+    if (a) return await this.renderSignedIn();
     const expired = acc.expiredAccount();
     if (expired) {
       h("div", "account-note", L(`${expired.loginId} のログインの期限が切れた。ログインし直すと、この端末で進めた分を送る。`, `${expired.loginId}: sign-in expired. Sign in again to send the progress made on this device.`), this.body);
@@ -204,15 +204,26 @@ export class AccountPanel {
     btn(accountToo ? "アカウントの保存で続ける" : "移さない", actions).addEventListener("click", () => this.onReload(false));
   }
 
-  private renderSignedIn() {
+  private async renderSignedIn() {
     const a = acc.currentAccount()!;
+    const sent = await acc.lastSyncedAt();
+    // 読んでいる間にほかの描き直しが入っても、二重にならないように
+    this.body.replaceChildren();
     this.row("ユーザー ID", a.loginId);
     this.row("登録番号", String(a.regNo));
-    this.row("同期", acc.SYNC_LABELS[acc.syncState()]);
+    const sync = this.row("同期", acc.SYNC_LABELS[acc.syncState()]);
+    this.row("最後に送った", when(sent));
+    h("div", "account-note", L("遊んでいる間は自動で送る（保存のあと、1 分に 1 回まで）。アプリを閉じる時も送る。", "Sent automatically while you play (after saving, at most once a minute) and when you leave the app."), this.body);
     const actions = h("div", "account-actions", "", this.body);
-    btn("今すぐ送る", actions).addEventListener("click", () => void this.run(async () => {
+    const send = btn("今すぐ送る", actions);
+    send.addEventListener("click", () => void this.run(async () => {
+      // 押したらすぐ、送っていると分かるように（保存と送るのに数秒かかることがある）
+      send.textContent = tr("送っている…");
+      sync.textContent = tr(acc.SYNC_LABELS.syncing);
+      sync.classList.add("working");
       await this.onSaveNow();
       await acc.pushNow();
+      this.stale = true;
     }));
     btn("ログアウト", actions).addEventListener("click", () => void this.run(async () => {
       await this.onSaveNow();

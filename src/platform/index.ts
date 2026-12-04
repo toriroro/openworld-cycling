@@ -194,34 +194,39 @@ const within = <T>(p: Promise<T>, fallback: T): Promise<T> => Promise.race([p, n
 function nativePlatform(web: Platform): Platform {
   const prefs = import("@capacitor/preferences").then((m) => m.Preferences);
   const haptics = import("@capacitor/haptics");
+  // 2026-12-04: 「今すぐ送る」が遅い（ユーザーの報告）。保存と送る間に、この保存の読み書きが十回ほど続き、
+  // ネイティブの呼び出しを 1 回ずつ待っていた。ネイティブの側は控えなので、書くのは待たずに頼むだけにし（頼んだ順に届く）、
+  // ネイティブにも無いと分かった鍵は、書くまで聞き直さない。
+  const absent = new Set<string>();
+  const behind = (f: (p: Awaited<typeof prefs>) => Promise<unknown>) => {
+    void within(prefs.then(f), undefined).catch(() => {
+      /* ネイティブに書けなくても遊びは止めない */
+    });
+  };
   const storage: KeyValueStore = {
     async load(key) {
       const v = await web.storage.load(key);
-      if (v !== null) return v;
+      if (v !== null || absent.has(key)) return v;
       try {
-        return await within(
+        const n = await within(
           prefs.then((p) => p.get({ key: PREFIX + key })).then((r) => r.value ?? null),
-          null,
+          undefined,
         );
+        if (n === null) absent.add(key);
+        return n ?? null;
       } catch {
         return null;
       }
     },
     async save(key, value) {
       await web.storage.save(key, value);
-      try {
-        await within(prefs.then((p) => p.set({ key: PREFIX + key, value })), undefined);
-      } catch {
-        /* ネイティブに書けなくても遊びは止めない */
-      }
+      absent.delete(key);
+      behind((p) => p.set({ key: PREFIX + key, value }));
     },
     async remove(key) {
       await web.storage.remove(key);
-      try {
-        await within(prefs.then((p) => p.remove({ key: PREFIX + key })), undefined);
-      } catch {
-        /* 同上 */
-      }
+      absent.add(key);
+      behind((p) => p.remove({ key: PREFIX + key }));
     },
   };
   return {
