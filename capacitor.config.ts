@@ -1,9 +1,11 @@
-// iOS アプリ版（Capacitor）の設定。画面と処理だけの殻（dist-app。scripts/build-app.mjs）を同梱し、素材は公開サイトから読む
+// iOS アプリ版（Capacitor）の設定。APP_REMOTE が無ければ、遊びに要る物を全部入れた一式（dist-app。scripts/build-app.mjs）を同梱する
 // （アプリの奪い合いの草案 16 章。2026-12-03 のユーザーの決定）。
 //
-// 試し用（APP_REMOTE=1。2026-12-03 のユーザーの決定）: 画面と処理も毎回公開サイトから読む。デプロイすれば、ビルドし直さずに
-// TestFlight のアプリにも届く（アプリを完全に終えて開き直した時）。審査の無い内部テスト（TestFlight の内部テスター）にだけ使う。
-// App Store・外部テスターに出す版は使わない（サイトを包んだだけに見える・審査の後で中身が替わる、で断られうる。指針 4.2・2.5.2）。
+// 公開サイトを読む形（APP_REMOTE=1。2026-12-03 に試し用として作り、2026-12-04 のユーザーの決定「いちど、この殻のアプリで審査に出してみたい」
+// 「直してから出す」で App Store に出す版もこの形にした。却下されたら直す）: 画面と処理も毎回 APP_SITE から読む。デプロイすれば、
+// ビルドし直さずにアプリにも届く（アプリを完全に終えて開き直した時）。読み先は 2 つ（docs/ios-release.md）:
+//   本番 https://delivery-rivals.….workers.dev（App Store に出す版）・試し用 https://delivery-rivals-dev.….workers.dev（TestFlight の内部テスト）
+// サイトが読めない時（電波が無い・サーバーが落ちた）は、アプリに入れた offline.html（scripts/app-offline.html）を出す。
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const REMOTE = process.env.APP_REMOTE === "1";
@@ -22,7 +24,7 @@ const config: CapacitorConfig = {
     scrollEnabled: false,
     backgroundColor: "#14181c",
   },
-  ...(REMOTE ? { server: { url: `${SITE}/` } } : {}),
+  ...(REMOTE ? { server: { url: `${SITE}/`, errorPath: "offline.html" } } : {}),
 };
 
 export default config;

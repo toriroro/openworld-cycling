@@ -6,8 +6,9 @@
 #   check      … シミュレーター向けにビルドして、Xcode でコンパイルが通るかを確かめる（Apple のアカウントは不要）
 #   testflight … 署名して App Store Connect（TestFlight）へアップロードする。先に docs/ios-release.md の「準備」を済ませる
 #
-# アプリには画面と処理だけ（dist-app）を入れ、素材は公開サイトから読む（scripts/build-app.mjs、アプリの奪い合いの草案 16 章）。
-# 公開サイトに、アプリと同じ版かそれより新しい素材が出ていること（先に npm run deploy）。
+# 読み先（site）: prod＝本番のサイトを毎回読む（App Store に出す版。2026-12-04 のユーザーの決定「直してから出す」）、
+# dev＝試し用のサイト（delivery-rivals-dev）を毎回読む（TestFlight の内部テスト）、bundle＝遊びに要る物を全部アプリに入れる（電波が無くても遊べる）。
+# どれも、読み先のサイトに今の版が出ていること（先に npm run deploy・npm run deploy:dev）。docs/ios-release.md
 name: iOS
 
 on:
@@ -18,10 +19,11 @@ on:
         type: choice
         options: [check, testflight]
         default: check
-      remote:
-        description: "試し用: 画面と処理も毎回公開サイトから読む（デプロイだけで届く。内部テスト専用。App Store に出す版では外す）"
-        type: boolean
-        default: false
+      site:
+        description: "読み先: prod＝本番のサイト（App Store に出す版）/ dev＝試し用のサイト（内部テスト）/ bundle＝全部アプリに入れる"
+        type: choice
+        options: [prod, dev, bundle]
+        default: prod
   pull_request:
     paths:
       - ".github/workflows/ios.yml"
@@ -47,8 +49,9 @@ jobs:
       TARGET: ${{ inputs.target || 'check' }}
       # App Store Connect へ送るたびに増やす必要がある番号（Xcode の Build）。バージョンは package.json から入る
       BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
-      # 試し用（capacitor.config.ts の REMOTE）。cap sync の時に読む
-      APP_REMOTE: ${{ inputs.remote && '1' || '' }}
+      # 読み先（capacitor.config.ts の REMOTE・SITE、scripts/build-app.mjs）。cap sync の時に読む。pull_request の確かめは bundle
+      APP_REMOTE: ${{ (inputs.site || 'bundle') != 'bundle' && '1' || '' }}
+      APP_SITE: ${{ inputs.site == 'dev' && 'https://delivery-rivals-dev.kaerukun-dev.workers.dev' || 'https://delivery-rivals.kaerukun-dev.workers.dev' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -62,11 +65,14 @@ jobs:
       - name: アプリの殻（画面と処理）をビルドして iOS プロジェクトへ入れる
         run: npm run ios:sync
 
-      - name: 試し用なら、読み先が入ったかを確かめる
+      - name: サイトを読む形なら、読み先とつながらない時の頁が入ったかを確かめる
         if: env.APP_REMOTE == '1'
         run: |
-          grep -q '"url"' ios/App/App/capacitor.config.json || { echo "::error::試し用なのに server.url が入っていない"; exit 1; }
-          echo "試し用: $(node -p "require('./ios/App/App/capacitor.config.json').server.url") を読む" >> "$GITHUB_STEP_SUMMARY"
+          url="$(node -p "(require('./ios/App/App/capacitor.config.json').server||{}).url||''")"
+          [ "$url" = "$APP_SITE/" ] || { echo "::error::server.url が $APP_SITE/ でない（$url）"; exit 1; }
+          [ "$(node -p "require('./ios/App/App/capacitor.config.json').server.errorPath")" = "offline.html" ] || { echo "::error::server.errorPath が無い"; exit 1; }
+          grep -qF "\"$APP_SITE\"" ios/App/App/public/offline.html || { echo "::error::offline.html の読み先が $APP_SITE でない"; exit 1; }
+          echo "読み先: $url（つながらない時は offline.html）" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Xcode の版
         run: xcodebuild -version
@@ -140,7 +146,7 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
-          echo "TestFlight へ送りました（v$(node -p "require('./package.json').version") / Build $BUILD_NUMBER${APP_REMOTE:+・試し用＝公開サイトを読む}）。App Store Connect での処理に十数分かかります" >> "$GITHUB_STEP_SUMMARY"
+          echo "TestFlight へ送りました（v$(node -p "require('./package.json').version") / Build $BUILD_NUMBER${APP_REMOTE:+・$APP_SITE を読む}）。App Store Connect での処理に十数分かかります" >> "$GITHUB_STEP_SUMMARY"
 
       - name: API キーを消す
         if: always()

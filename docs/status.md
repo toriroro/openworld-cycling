@@ -216,6 +216,11 @@
 - `b5635e8`（審査に出すアプリの形: 素材をアプリに入れるビルド、版 1.0.0、プライバシーの頁に今走っている時の動き）。アプリのビルドは公開サイトの目録から素材と出典の頁を入れるので、アプリより先に出した。21 回目と同じ形で組み立てた。D1 の表の変更は無い。`wrangler deploy` の版は `52e48059`。
 - 本番で確かめたこと: `/data/hokkaido/…` は 404、`version.json`（`b5635e8-mx7p3tc8`）・`radio/voice/script.json`・`/legal/privacy`・`/legal/en/privacy` は 200、プライバシーの頁に「今走っている時の動き」が出ている。この版の目録で `node scripts/build-app.mjs` が通った（素材 85 ファイル、37.7MiB）。
 
+### 試し用の Worker を初めて出した（2026-12-04。ユーザーの指定「出してよい」）
+
+- App Store に出すアプリを本番のサイトを読む形にした（ユーザーの決定「直してから出す」。`docs/ios-release.md`「サイトを読む形」）のに合わせ、試し用の読み先 `delivery-rivals-dev`（https://delivery-rivals-dev.kaerukun-dev.workers.dev、`wrangler.jsonc` の `env.dev`）を初めて出した。中身は `2c39755`（本番の 23 回目と同じ）。きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。`wrangler deploy --env dev` の版は `833dbf22`。
+- 確かめたこと: `/data/hokkaido/…` は 404、頁・`version.json`（`2c39755-mx8ma1pn`）・`radio/voice/script.json`・`/api/config`・`/legal/privacy` は 200。ログインは `not_configured`（秘密 `PASSWORD_PEPPER` がまだ無い。ユーザーが本番と同じ値を入れる）。作業ツリーはつなぎを先に外してから片付けた。
+
 ### デプロイの記録（2026-12-04、23 回目。ユーザーの指定「ウェブ版をデプロイしてください」）
 
 - `e64f504`（交通の車が横断歩道の上で止まらない: 停止線の手前で止まり、交差点の先の空きを見てから入る）と `89b8023`（経営の画面: 配達員の顔と名前・値段ごとの見込み・配達員の位置と働く辺りの指示・動かせる画面・順位表からのスカウト）。21 回目と同じ形で組み立てた（dist 87.4MiB）。D1 の表の変更は無い。`wrangler deploy` の版は `4fba637e`。

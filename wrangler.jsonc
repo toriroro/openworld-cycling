@@ -2,7 +2,7 @@
 // サイトのパスワードの門は 2026-12-03 に撤廃した（ユーザーの指定。worker/site.ts）。
 // 2026-12-03 に名前を openworld-cycling から delivery-rivals に改めた（アプリ名「デリバリーライバルズ」。ユーザーの指定）。
 // 別の Worker になるので、秘密（PASSWORD_PEPPER）は新しい名前の側へ入れ直す。D1 は同じ物を使う。
-// 公開: npm run deploy
+// 公開: npm run deploy（本番。App Store のアプリもここを読む）、npm run deploy:dev（試し用の delivery-rivals-dev。下の env.dev）
 // 秘密（設定ファイルには書かない）:
 //   npx wrangler secret put PASSWORD_PEPPER（アカウントのログイン鍵に混ぜる秘密、32 文字以上。一度決めたら変えない）
 //   止める時だけ: npx wrangler secret put ONLINE_STOP（riders = 影だけ、together = 一緒に走る部屋だけ、all = /api すべて）。戻す: npx wrangler secret delete ONLINE_STOP
@@ -35,5 +35,23 @@
   "ratelimits": [
     // 同じ接続元からの /api の要求
     { "name": "API_LIMIT_IP", "namespace_id": "4103", "simple": { "limit": 120, "period": 60 } }
-  ]
+  ],
+  // 試し用の読み先（2026-12-04 のユーザーの決定「直してから出す」。docs/ios-release.md）。別の Worker（delivery-rivals-dev）として出す。
+  // App Store のアプリは本番を毎回読むので、試しの直しはまずここへ出し、TestFlight の試し用のアプリで確かめてから本番へ出す。
+  // D1 は本番と同じ物（同じアカウント・セーブで試せる。表を壊す直しを試す時は気を付ける）。部屋（Durable Object）は別になる。
+  // 秘密は Worker ごとなので、本番と同じ PASSWORD_PEPPER を入れる: npx wrangler secret put PASSWORD_PEPPER --env dev
+  "env": {
+    "dev": {
+      "d1_databases": [
+        { "binding": "DB", "database_name": "openworld-cycling", "database_id": "58d9d73c-c31b-42d5-951f-cfdbb6b6fca6", "migrations_dir": "migrations" }
+      ],
+      "durable_objects": {
+        "bindings": [{ "name": "TOGETHER", "class_name": "TogetherRoom" }]
+      },
+      "migrations": [{ "tag": "together-v1", "new_sqlite_classes": ["TogetherRoom"] }],
+      "ratelimits": [
+        { "name": "API_LIMIT_IP", "namespace_id": "4104", "simple": { "limit": 120, "period": 60 } }
+      ]
+    }
+  }
 }

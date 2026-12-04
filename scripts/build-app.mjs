@@ -9,14 +9,17 @@
 //   無ければ（Actions では島のデータと音は git に無い）公開サイトから取る。アプリとサーバーの素材の版がそろう。
 //
 // APP_THIN=1: 前の「薄い殻」（2026-12-03 の初めの決定）。画面と処理だけを入れ、素材はすべて公開サイトから読む。
-// 試し用（APP_REMOTE=1、capacitor.config.ts）は画面と処理も公開サイトから読むので、ここで作る中身は使われない。
+// APP_REMOTE=1（公開サイトを読む形、capacitor.config.ts）: 画面と処理も毎回 APP_SITE から読むので、ここで作る中身は使われない。
+//   薄い殻と同じに小さく作り、サイトが読めない時の頁（offline.html、元は scripts/app-offline.html）を入れる。
+//   2026-12-04 のユーザーの決定「いちど、この殻のアプリで審査に出してみたい」「直してから出す」で、App Store に出す版もこの形。
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const site = (process.env.APP_SITE || "https://delivery-rivals.kaerukun-dev.workers.dev").replace(/\/+$/, "");
-const thin = process.env.APP_THIN === "1";
+const remote = process.env.APP_REMOTE === "1";
+const thin = process.env.APP_THIN === "1" || remote;
 /** 入れる素材の道の頭 */
 const BUNDLE = ["assets/", "audio/", "data/island/", "legal/"];
 
@@ -66,6 +69,11 @@ if (!thin) {
   console.log(`素材: ${want.length} ファイル（手元 ${local}・公開サイト ${fetched}。目録の版 ${manifest.bundle}）`);
 }
 
+// サイトが読めない時の頁（capacitor.config.ts の server.errorPath）。読み先を書き入れる
+const offline = readFileSync("scripts/app-offline.html", "utf8");
+if (!offline.includes("__SITE__")) throw new Error("scripts/app-offline.html に __SITE__ が無い");
+writeFileSync(join("dist-app", "offline.html"), offline.replaceAll("__SITE__", site));
+
 // 入っていてはいけない物を確かめ、大きさを出す
 const forbidden = thin ? ["data", "audio", "radio", "legal", "assets/buildings"] : ["radio", "data/hokkaido", "data/generated"];
 for (const d of forbidden) if (existsSync(join("dist-app", d))) throw new Error(`dist-app/${d} が入っている`);
@@ -83,4 +91,4 @@ const walk = (dir) => {
   }
 };
 walk("dist-app");
-console.log(`dist-app: ${files} ファイル、${(bytes / 1024 / 1024).toFixed(1)}MiB（${thin ? `素材は ${site}/ から読む` : `ラジオと API は ${site}/`}）`);
+console.log(`dist-app: ${files} ファイル、${(bytes / 1024 / 1024).toFixed(1)}MiB（${remote ? `画面と処理も ${site}/ から読む` : thin ? `素材は ${site}/ から読む` : `ラジオと API は ${site}/`}）`);

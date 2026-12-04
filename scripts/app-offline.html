@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+  アプリ（公開サイトを読む形。capacitor.config.ts の server.url）で、サイトが読めなかった時に出す頁（server.errorPath）。
+  scripts/build-app.mjs が __SITE__ を読み先に置き換えて dist-app/offline.html に入れる。2026-12-04 のユーザーの決定「直してから出す」。
+  電波が戻ったら（online の知らせ）・ボタンを押したら、サイトを読み直す。
+-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>デリバリーライバルズ</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #14181c;
+        color: #e8edf1;
+        font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        overflow: hidden;
+      }
+      main {
+        box-sizing: border-box;
+        height: 100%;
+        padding: env(safe-area-inset-top) calc(env(safe-area-inset-right) + 16px) env(safe-area-inset-bottom) calc(env(safe-area-inset-left) + 16px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #b7c2cb;
+      }
+      button {
+        margin-top: 8px;
+        min-width: 180px;
+        min-height: 44px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 22px;
+        background: #f2c230;
+        color: #1b1f23;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      button:active {
+        filter: brightness(0.9);
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">サーバーにつながりません</h1>
+      <p id="body">遊ぶにはインターネットへの接続が要ります。<br />電波のある所で、もう一度読み込んでください。</p>
+      <button id="retry" type="button">読み込み直す</button>
+    </main>
+    <script>
+      (function () {
+        var SITE = "__SITE__";
+        var en = !/^ja\b/i.test(navigator.language || "ja");
+        if (en) {
+          document.documentElement.lang = "en";
+          document.getElementById("title").textContent = "Can't reach the server";
+          document.getElementById("body").innerHTML = "An internet connection is required to play.<br />Connect and try again.";
+          document.getElementById("retry").textContent = "Try again";
+        }
+        var btn = document.getElementById("retry");
+        var going = false;
+        function retry() {
+          if (going) return;
+          going = true;
+          btn.disabled = true;
+          btn.textContent = en ? "Loading…" : "読み込み中…";
+          // 読めなければ、アプリがまたこの頁を出す
+          location.replace(SITE + "/");
+        }
+        btn.addEventListener("click", retry);
+        window.addEventListener("online", retry);
+      })();
+    </script>
+  </body>
+</html>

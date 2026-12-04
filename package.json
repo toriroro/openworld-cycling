@@ -10,6 +10,7 @@
     "test": "vitest run",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
+    "deploy:dev": "npm run build && wrangler deploy --env dev",
     "build:app": "node scripts/build-app.mjs",
     "ios:sync": "node scripts/build-app.mjs && node scripts/ios-version.mjs && cap sync ios",
     "db:migrate:local": "wrangler d1 migrations apply openworld-cycling --local",
