@@ -1,16 +1,20 @@
 // App Store のスクリーンショット（2026-12-03 のユーザーの指定）: iPhone 6.9 型の横向き 2868×1320（956×440 の 3 倍）。
 // 左右の安全域 62px（Dynamic Island の側）。開発の頁・数値は出さない。
 // MAP_BASE（既定 5180）。node scripts/store-shots.mjs [番号…]。結果は artifacts/store/
+// STORE_SIZE=6.3 で中型（Dynamic Island 搭載 iPhone の中型。横 2622×1206 = 874×402 の 3 倍）を artifacts/store/6.3/ へ。
+// App Store Connect が必須にしているのは中型（2026-12-05 に提出の確かめで分かった）。
 import { chromium } from "@playwright/test";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 const base = process.env.MAP_BASE ?? "http://localhost:5180";
-const out = "artifacts/store";
+const SIZES = { "6.9": { w: 956, h: 440, dir: "artifacts/store" }, "6.3": { w: 874, h: 402, dir: "artifacts/store/6.3" } };
+const size = SIZES[process.env.STORE_SIZE ?? "6.9"];
+const out = size.dir;
 mkdirSync(out, { recursive: true });
 const only = process.argv.slice(2).map(Number);
 const b = await chromium.launch({ channel: "chrome" });
 
-async function start(time, extra = "") {
-  const p = await (await b.newContext({ viewport: { width: 956, height: 440 }, deviceScaleFactor: 3, hasTouch: true })).newPage();
+async function start(time, extra = "", dpr = 3) {
+  const p = await (await b.newContext({ viewport: { width: size.w, height: size.h }, deviceScaleFactor: dpr, hasTouch: true })).newPage();
   await p.routeWebSocket(/.*/, () => {});
   await p.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=${time}&weather=clear&touch=1${extra}`);
   await p.addStyleTag({ content: ":root{--safe-l:62px !important;--safe-r:62px !important;--safe-b:10px !important}" });
@@ -83,19 +87,27 @@ const shots = {
     await clean(p);
     await p.screenshot({ path: `${out}/4-night.png` });
   },
-  // 5. 地図（縄張り）
+  // 5. 地図（縄張り）。町の真ん中だけを寄せて写す（島全体は写さない。2026-12-05 のユーザーの指定。範囲は丁目が横に 14 ほど）
+  // 縄張りを塗るのは 9 m/px より引いた時だけ（world-map.ts の TERRITORY_FULL_MPP）。それより寄せると色が消えるので、
+  // 9 m/px のまま 8 倍で描き、真ん中を横 MAP_CROP_W（css px）で切り抜いて寄せる。凡例・上の札・下のボタンは切り抜きの外
   5: async () => {
-    const p = await start(11);
+    const p = await start(11, "", 8);
     await g(p, () => { const gm = window.__dev.game; gm.phone.setOpen(false, false); gm.toggleMap(); });
     await p.waitForTimeout(2500);
-    for (const t of ["頼み事", "縄張り"]) {
+    for (const t of ["住所", "頼み事", "縄張り"]) {
       const c = p.getByText(t, { exact: true }).first();
       if (await c.isVisible().catch(() => false)) await c.click();
       await p.waitForTimeout(300);
     }
-    await p.waitForTimeout(1500);
+    // 町の中心の印（自分の位置より少し上）を真ん中に
+    const cw = Number(process.env.MAP_CROP_W ?? 270), ch = (cw * size.h) / size.w;
+    await g(p, ([mpp, dx, dy]) => { const m = window.__dev.game.mapOverlay.map; m.setView(m.cx + dx * mpp, m.cz - dy * mpp, mpp); }, [9, 8, 34]);
+    await p.waitForTimeout(2000);
     await clean(p);
-    await p.screenshot({ path: `${out}/5-map.png` });
+    await p.screenshot({ path: `${out}/5-map.png`, clip: { x: (size.w - cw) / 2, y: (size.h - ch) / 2, width: cw, height: ch } });
+    // 絵に重ねる数字（store-frame.mjs が読む）: 業者ごとの商圏と丁目の数、接戦の丁目の数
+    const stat = await g(p, () => { const m = window.__dev.game.market; return { entities: m.now.entities.map((e) => ({ name: e.name, color: e.color, area: e.area, chomes: e.chomes })), close: m.now.owner.length }; });
+    writeFileSync(`${out}/5-map.json`, JSON.stringify(stat, null, 1));
   },
   // 6. 島のシェアの順位（経営は開いたばかりだと数字が 0 なので、順位にした）
   6: async () => {
@@ -104,6 +116,14 @@ const shots = {
     await p.waitForTimeout(2500);
     await clean(p);
     await p.screenshot({ path: `${out}/6-ranking.png` });
+  },
+  // 7. スマホのラジオ（局の一覧と今の曲。2026-12-05 のユーザーの指定で足した）
+  7: async () => {
+    const p = await start(17);
+    await g(p, (st) => { const gm = window.__dev.game; gm.phone.setOpen(true, false); gm.phone.setApp("radio"); gm.radioApp.set(st, false); gm.setPace(3); }, process.env.RADIO_STATION ?? "shiokaze");
+    await p.waitForTimeout(6000);
+    await clean(p);
+    await p.screenshot({ path: `${out}/7-radio.png` });
   },
 };
 for (const [k, fn] of Object.entries(shots)) {

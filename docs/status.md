@@ -226,6 +226,17 @@
 - App Store に出すアプリを本番のサイトを読む形にした（ユーザーの決定「直してから出す」。`docs/ios-release.md`「サイトを読む形」）のに合わせ、試し用の読み先 `delivery-rivals-dev`（https://delivery-rivals-dev.kaerukun-dev.workers.dev、`wrangler.jsonc` の `env.dev`）を初めて出した。中身は `2c39755`（本番の 23 回目と同じ）。きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。`wrangler deploy --env dev` の版は `833dbf22`。
 - 確かめたこと: `/data/hokkaido/…` は 404、頁・`version.json`（`2c39755-mx8ma1pn`）・`radio/voice/script.json`・`/api/config`・`/legal/privacy` は 200。ログインは `not_configured`（秘密 `PASSWORD_PEPPER` がまだ無い。ユーザーが本番と同じ値を入れる）。作業ツリーはつなぎを先に外してから片付けた。
 
+### デプロイの記録（2026-12-05、25 回目。版 1.0.0 とサポートの頁の「今後の予定」。ユーザーの指定「本番へ出す」）
+
+- `99fc3b5`（`APP_VERSION` を 0.1.0 → 1.0.0。オープニングの版の表示と問い合わせの `?v=`。サポートの頁（日本語・英語）の「よくある質問」の前に、オンラインのモードを足す予定の 1 節）。24 回目と同じ形で、きれいな作業ツリーで組み立てた（`dist/data/hokkaido` は無い。dist 87.4MiB、1,043 ファイル）。D1 の表の変更は無い。`wrangler deploy` の版は `b2417bc9`。
+- 本番で確かめたこと: `version.json`（`99fc3b5-mx8rmeci`）・頁・`radio/voice/script.json`・`/api/config`・`/legal/privacy`・`/legal/support`・`/legal/en/support` は 200、`/data/hokkaido/h0/overview.bin` と `/data/hokkaido/landmarks-h2.json` は 404。配った main の JS に `1.0.0`、サポートの頁に「今後の予定」「Planned」がある。作業ツリーはつなぎを先に外してから片付けた。審査に出したビルド 5.1 はこの版を読むはず（iPhone では確かめていない）。
+
+### デプロイの記録（2026-12-05、24 回目。App Store の審査に出す版。ユーザーの指定「直しを待って出す」）
+
+- `431493b`（`25fc91b` ログインすると初めからになる不具合の直し、`14284df` 分岐までの表示・小地図とスマホの案内・出前アプリの色と書体、`431493b` 解説役の文言・「今すぐ送る」の手応え・ネイティブの保存の待ち）。きれいな作業ツリー（`git worktree add --detach`）で組み立てた（島のデータとホームの曲は本体から写した。`dist/data/hokkaido` は無い。dist 87.4MiB、1,043 ファイル）。D1 の表の変更は無い。`wrangler deploy` の版は `ce177db7`。
+- 本番で確かめたこと: `version.json`（`431493b-mx8p8di6`）・頁・`radio/voice/script.json`・`/api/config`・`/legal/privacy`・`/legal/support` は 200、`/data/hokkaido/h0/overview.bin` と `/data/hokkaido/landmarks-h2.json` は 404。作業ツリーはつなぎを先に外してから片付けた。
+- この後、審査に出す prod のビルド（Actions の実行 47294676923。`site: prod`）を流した。殻のファイル（`ios/`・`capacitor.config.ts`・`scripts/app-offline.html`）は GitHub の main（流した時は `25fc91b`）と同じなので、push を待たずに流した。`431493b` はその後 push した（ユーザーの指定「push する」）。iPhone ではまだ確かめていない。
+
 ### デプロイの記録（2026-12-04、23 回目。ユーザーの指定「ウェブ版をデプロイしてください」）
 
 - `e64f504`（交通の車が横断歩道の上で止まらない: 停止線の手前で止まり、交差点の先の空きを見てから入る）と `89b8023`（経営の画面: 配達員の顔と名前・値段ごとの見込み・配達員の位置と働く辺りの指示・動かせる画面・順位表からのスカウト）。21 回目と同じ形で組み立てた（dist 87.4MiB）。D1 の表の変更は無い。`wrangler deploy` の版は `4fba637e`。
