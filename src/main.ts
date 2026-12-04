@@ -27,7 +27,7 @@ import { installPanelDrag } from "./ui/panel-drag.ts";
 import { L, lang, missingEn, tr } from "./shared/i18n.ts";
 
 /** アプリの版（package.json の version と合わせる） */
-const APP_VERSION = "0.1.0";
+const APP_VERSION = "1.0.0";
 
 const q = new URLSearchParams(location.search);
 const devTools = import.meta.env.DEV || q.get("dev") === "1" || navigator.webdriver;
