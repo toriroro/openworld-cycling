@@ -3,6 +3,7 @@
 // 押すと世界地図を開く。sim の状態は読むだけ。
 
 import type { Poi, Road } from "../shared/world/types.ts";
+import { drawCrewMark } from "./crew-face.ts";
 import type { RiddenLog } from "../sim/ridden.ts";
 import { platform } from "../platform/index.ts";
 import { drawLandmark, drawPlant, REST_COLORS, ROUTE_COLOR, spaced, TARGET_COLORS } from "./world-map.ts";
@@ -36,6 +37,8 @@ export interface MinimapInput {
   route?: number[] | null;
   /** 巡回しているパトカー（赤い☆。円の中だけ描く。2026-12-03） */
   police?: readonly { x: number; z: number }[];
+  /** 雇った配達員（顔の丸。円の中だけ描く。2026-12-04 のユーザーの指定） */
+  crew?: readonly { x: number; z: number; img: HTMLImageElement; color: string }[];
   /** 今走っているほかの人（島で一緒に走る草案 O10）。所属の業者の色の小さな丸 */
   others?: readonly { x: number; z: number; color: string }[];
   /** 島にいる人数（自分を含む） */
@@ -311,6 +314,12 @@ export class Minimap {
       ctx.strokeStyle = "#08202a";
       ctx.lineWidth = 2 * dpr;
       ctx.stroke();
+    }
+    // 雇った配達員: 業者の色の縁の顔の丸
+    for (const c of m.crew ?? []) {
+      const [sx, sy] = toScreen(c.x, c.z);
+      if ((sx - R) ** 2 + (sy - R) ** 2 > (R - 8 * dpr) ** 2) continue;
+      drawCrewMark(ctx, sx, sy, 6 * dpr, c.img, c.color, 1.6 * dpr);
     }
     // ほかの人: 業者の色の小さな丸に濃い縁（自分の矢印・パトカーより下に）
     for (const o of m.others ?? []) {

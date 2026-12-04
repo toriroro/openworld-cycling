@@ -6,6 +6,7 @@
 import { type Entity, KIND_LABELS, LINE_LABELS, POLICY_LABELS, type Policy, SELF } from "../shared/economy.ts";
 import { L, tr } from "../shared/i18n.ts";
 import { SOLO_PREFIX } from "../shared/solo-riders.ts";
+import { crewFaceSvg } from "./crew-face.ts";
 import { chip, el, line, meter } from "./widgets.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
@@ -74,6 +75,10 @@ export interface RankingView {
   lines?: boolean;
   /** 所属の段（開放の草案）。無ければ「入る」を出さない */
   join?: boolean;
+  /** 世界の種（個人配達員の顔を描く） */
+  seed?: number;
+  /** スカウト（経営している時だけ）: 個人配達員の id → 1 か月に来た日の数・日給・できない理由（2026-12-04 のユーザーの指定。solo-riders.ts） */
+  scouts?: Map<string, { days: number; wage: number; why: string | null }>;
 }
 
 const yen = (n: number) => L(`${Math.round(n / 1000).toLocaleString("ja-JP")} 千円`, `¥${Math.round(n / 1000).toLocaleString("en-US")}k`);
@@ -92,6 +97,8 @@ export class RankingPanel {
   /** 開いている行（業者・人の id）。画面を閉じても覚える */
   private opened = new Set<string>();
   onJoin: (id: string | null) => void = () => {};
+  /** 個人配達員をスカウトする（名前 = ID） */
+  onScout: (name: string) => void = () => {};
 
   constructor() {
     this.root = h("div", "stamp-book ranking hidden");
@@ -203,8 +210,9 @@ export class RankingPanel {
         this.render();
       });
       h("span", "ranking-rank", String(i + 1), row);
-      const sw = h("span", "ranking-swatch", "", row);
-      sw.style.background = e.color;
+      // 個人配達員は顔（スカウトして雇っても同じ顔）
+      if (e.id.startsWith(SOLO_PREFIX) && v.seed !== undefined) h("span", "crew-face ranking-face", "", row).innerHTML = crewFaceSvg(v.seed, e.id);
+      else h("span", "ranking-swatch", "", row).style.background = e.color;
       const name = h("span", "ranking-name", "", row);
       // 個人配達員の ID は訳さない
       const nameText = document.createElement("span");
@@ -260,6 +268,16 @@ export class RankingPanel {
       const dArea = prev ? e.area - prev.area : e.area;
       line(box, "商圏", L(`${ha(e.area)}（${e.chomes} 丁目）`, `${ha(e.area)} (${e.chomes} blocks)`));
       line(box, L("昨日から", "Since yesterday"), `${dArea >= 0 ? "+" : "−"}${ha(Math.abs(dArea))}`, dArea > 0 ? "good" : dArea < 0 ? "bad" : "plain");
+    }
+    // スカウト: 見せるのは成績だけ（能力の値は出さない）
+    const sc = v.scouts?.get(e.id);
+    if (sc) {
+      line(box, L("来た日", "Days out"), L(`1 か月に ${sc.days} 日`, `${sc.days} of 28 days`));
+      const b = h("button", "btn ranking-join", L(`スカウトする（日給 ${sc.wage.toLocaleString("ja-JP")} 円）`, `Scout (¥${sc.wage.toLocaleString("en-US")}/day)`), box) as HTMLButtonElement;
+      b.type = "button";
+      b.disabled = !!sc.why;
+      if (sc.why) el("div", "ranking-sub", tr(sc.why), box);
+      b.addEventListener("click", () => this.onScout(e.name));
     }
     if (!solo && !v.owns && v.join !== false) {
       const join = h("button", "btn ranking-join", e.id === v.company ? L("やめる", "Leave") : "入る", box);

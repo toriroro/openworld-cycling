@@ -4,6 +4,7 @@
 // 地図を押すと行き先の指定になる。
 
 import { ROAD_CLASSES } from "../shared/world/constants.ts";
+import { drawCrewMark } from "./crew-face.ts";
 import type { Junction, Poi, RailLine, Road, WorldNode } from "../shared/world/types.ts";
 import type { CrossingInfo, Rect } from "../shared/world/world.ts";
 import type { RiddenLog } from "../sim/ridden.ts";
@@ -91,6 +92,8 @@ export interface GameMapLayer {
   areaShade?: () => { image: CanvasImageSource; x0: number; z0: number; x1: number; z1: number } | null;
   /** 業者の営業所 */
   depots?: () => { x: number; z: number; color: string; company: string }[];
+  /** 雇った配達員（顔の丸。拡大時は名前。2026-12-04 のユーザーの指定） */
+  crew?: () => { x: number; z: number; img: HTMLImageElement; color: string; name: string }[];
   /** 直近 2 日に自分が取った（took）・取られた丁目（経営と縄張り争いの草案 4.2） */
   turfMarks?: () => { x: number; z: number; took: boolean }[];
   /** 縄張りの凡例（商圏の広い順） */
@@ -1119,6 +1122,13 @@ export class WorldMap {
         ctx.strokeRect(sx - 6, sy - 6, 12, 12);
         if (this.mpp <= 2.6) label(ctx, L(`${d.company} 営業所`, `${nm(d.company)} depot`), sx + 9, sy + 4, 12, "#202020");
       }
+    // 雇った配達員（顔の丸。拡大時は名前）
+    for (const c of this.opts.game?.crew?.() ?? []) {
+      if (c.x < v.x0 || c.x > v.x1 || c.z < v.z0 || c.z > v.z1) continue;
+      const [sx, sy] = toScreen(c.x, c.z);
+      drawCrewMark(ctx, sx, sy, 9, c.img, c.color, 2.5);
+      if (this.mpp <= 2.6) label(ctx, c.name, sx + 13, sy + 4, 12, "#202020");
+    }
     // 長距離の便: 経路の線、行き先の名前、トラック（向かう = 塗り、戻る = 白抜き）
     for (const f of this.opts.game?.freight?.() ?? []) {
       ctx.beginPath();

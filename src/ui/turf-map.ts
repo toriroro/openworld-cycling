@@ -3,6 +3,7 @@
 // 世界地図（world-map.ts）と違い Worker を使わず、経済の場の升（Arena.raster）だけで描く。ドラッグ・ピンチ・ホイールで動かし、押すと丁目を選ぶ。
 
 import { type Arena, type Territory } from "../shared/economy.ts";
+import { drawCrewMark } from "./crew-face.ts";
 import { closeMask } from "../shared/news.ts";
 import { nm, tr } from "../shared/i18n.ts";
 
@@ -26,6 +27,10 @@ export interface TurfMapData {
   rings: { x: number; z: number; reach: number; flyer: number }[];
   /** 直近 2 日に取った・取られた丁目 */
   marks: { x: number; z: number; took: boolean }[];
+  /** 雇った配達員（顔の丸。sel は選んでいる人。配達員のタブ。2026-12-04） */
+  crew?: { x: number; z: number; img: HTMLImageElement; color: string; sel: boolean }[];
+  /** 働く辺りの指示（黄色の点線の円と丁目の名前。sel は選んでいる人の物） */
+  areas?: { x: number; z: number; r: number; label: string; sel: boolean }[];
 }
 
 /** 塗った絵（場と縄張りの版と自分の id が同じなら使い回す） */
@@ -151,6 +156,12 @@ export class TurfMap {
       this.resize();
     });
     this.ro.observe(this.canvas);
+  }
+
+  /** 配達員の位置を替えて描き直す（配達員のタブで 2 秒ごと） */
+  setCrew(crew: TurfMapData["crew"]) {
+    this.data = { ...this.data, crew };
+    this.draw();
   }
 
   /** 丁目を選んで、その丁目を真ん中に */
@@ -301,6 +312,29 @@ export class TurfMap {
       ctx.fillRect(x - 4, y - 1, 8, 2);
       if (k.took) ctx.fillRect(x - 1, y - 4, 2, 8);
     }
+    // 働く辺りの指示: 黄色の点線の円（選んでいる人の物は濃く）と人数
+    for (const a of this.data.areas ?? []) {
+      const [x, y] = [sx(a.x), sy(a.z)];
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(8, a.r / v.mpp), 0, Math.PI * 2);
+      ctx.fillStyle = a.sel ? "rgba(255, 210, 63, 0.18)" : "rgba(255, 210, 63, 0.07)";
+      ctx.fill();
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = a.sel ? 2.5 : 1.5;
+      ctx.strokeStyle = a.sel ? "#ffd23f" : "rgba(255, 210, 63, 0.6)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = "600 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#10141a";
+      ctx.strokeText(a.label, x, y - Math.max(8, a.r / v.mpp) - 4);
+      ctx.fillStyle = "#ffd23f";
+      ctx.fillText(a.label, x, y - Math.max(8, a.r / v.mpp) - 4);
+      ctx.textAlign = "start";
+    }
+    // 雇った配達員（選んでいる人は大きく、上に）
+    for (const c of [...(this.data.crew ?? [])].sort((p, q) => Number(p.sel) - Number(q.sel))) drawCrewMark(ctx, sx(c.x), sy(c.z), c.sel ? 10 : 7, c.img, c.sel ? "#ffd23f" : c.color, c.sel ? 2.5 : 1.8);
     // 選んだ丁目: 黄色の輪と名前
     const sel = this.selected !== null ? this.data.arena.chomes[this.selected] : null;
     if (sel) {

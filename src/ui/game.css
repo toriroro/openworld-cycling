@@ -4469,3 +4469,148 @@ html, body {
   background: var(--ph-head-ink);
   opacity: 0.8;
 }
+
+/* 配達員の顔と名前（2026-12-04 のユーザーの指定。src/ui/crew-face.ts） */
+.crew-face {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
+}
+.crew-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.w-card-title .crew-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.62;
+  margin-top: 1px;
+}
+
+/* 値段ごとの今日の見込み（2026-12-04 のユーザーの指摘。company-panel.ts の priceTable） */
+.price-table {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 6px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+.price-row {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 0.8fr 1.3fr 1.3fr;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  text-align: right;
+}
+.price-row > span:first-child {
+  text-align: left;
+  font-weight: 700;
+}
+.price-head {
+  background: none;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 11px;
+  opacity: 0.6;
+}
+button.price-row {
+  cursor: pointer;
+}
+.price-row.now {
+  background: rgba(255, 211, 77, 0.16);
+}
+.price-row.best {
+  border-color: #ffd34d;
+}
+.price-row:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.price-row .tone-good {
+  color: #5fe3a0;
+}
+.price-row .tone-bad {
+  color: #ff8a7a;
+}
+
+/* 働く辺りの指示（2026-12-04 のユーザーの指定。company-panel.ts の renderAreas） */
+.area-who {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: none;
+}
+.area-who-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.area-who-btn:first-child {
+  padding-left: 12px;
+}
+.area-who-btn.on {
+  border-color: #ffd34d;
+  background: rgba(255, 211, 77, 0.18);
+  color: #ffd34d;
+}
+.area-who-btn .crew-face {
+  width: 24px;
+  height: 24px;
+  box-shadow: none;
+}
+.area-note {
+  color: #ffd34d;
+}
+
+/* メニュー系の画面を見出しの帯で動かす（2026-12-04 のユーザーの指定。src/ui/panel-drag.ts）。帯の上に掴む印 */
+.stamp-book > .stamp-head {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+.stamp-book > .stamp-head::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+.stamp-book.moved {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* 順位表の個人配達員の顔（スカウト。2026-12-04） */
+.ranking-row .ranking-face {
+  width: 22px;
+  height: 22px;
+  box-shadow: none;
+}

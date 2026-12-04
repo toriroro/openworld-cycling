@@ -23,6 +23,7 @@ import { LiveUpdate } from "./online/live.ts";
 import { LicensePanel } from "./ui/license-panel.ts";
 import { Opening } from "./ui/opening.ts";
 import { initLang } from "./ui/lang.ts";
+import { installPanelDrag } from "./ui/panel-drag.ts";
 import { L, lang, missingEn, tr } from "./shared/i18n.ts";
 
 /** アプリの版（package.json の version と合わせる） */
@@ -139,6 +140,8 @@ if (q.get("mode") === "m2" && devTools) {
   const guestSaveKey = world.saveKey;
   world.saveKey += account.scopeSuffix();
   opening?.setStage("保存");
+  // メニュー系の画面を見出しの帯で動かせるように（2026-12-04 のユーザーの指定）
+  installPanelDrag();
   const game = new Game(view, roads, { x: startX, z: startZ }, { resume, title, dev: !!devTools, mode: playMode, start: startChoice ?? undefined });
   const accountPanel = new AccountPanel();
   accountPanel.onSaveNow = () => game.save();

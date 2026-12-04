@@ -105,6 +105,8 @@ export interface Company {
   contracts?: Contract[];
   /** 経営者が自分で乗っている車（D7a。配達の草案 33 章）。その 1 台は配達員に割り当てない */
   drive?: DriveKind | null;
+  /** 全体指示: 配達員の働く辺り（丁目の名前）。個別の指示（Crew.area）の無い配達員はここで働く。無ければ営業所の周り（2026-12-04） */
+  area?: string;
   /** 便の日ごとの結果（締める前の分。締めると収支へ移す） */
   freight?: FreightDay[];
   /** 便を最後に進めた時刻（Unix ミリ秒） */
@@ -218,6 +220,8 @@ export interface Crew {
   carrier?: boolean;
   /** 応募だけ: 前に勤めていた業者（廃業した業者の配達員。草案 3.4） */
   from?: string;
+  /** 個別指示: 働く辺り（丁目の名前。2026-12-04） */
+  area?: string;
 }
 
 /** 町: 電動自転車・バイク・軽自動車・軽バン。長距離の便: truck（2 トン）・3 トン・10 トン（22.6 の 50） */
@@ -293,6 +297,8 @@ export interface Snap {
   boost?: string[];
   /** 地元の評判（丁目 → 取りやすさの上乗せ。0.05 なら 1.05 倍。草案 5.3） */
   fame?: Record<string, number>;
+  /** 働く辺りの指示（プレイヤーの業者だけ）: 丁目と、そこで働く配達員の運べる件数の割合（足して 1 以下。残りは営業所の周り） */
+  work?: { at: string; w: number }[];
 }
 
 /**
@@ -439,6 +445,45 @@ const weekdayFactor = (day: number) => {
 /** 方針ごとの届く距離 (m)。乗り物の倍率を掛ける前 */
 export const reachOf = (p: Policy) => (p === "wide" ? 600 : 400);
 
+/**
+ * 配達員の働く辺りの指示（2026-12-04 のユーザーの指定「どのエリア周辺で仕事するようにマップ上を指して指示。個別指示と全体指示」）【初期値】:
+ * - range: 指示できるのは自分の営業所からこの距離 (m) の内の丁目（営業所を開かずに遠くの注文を取る抜け道にしない）
+ * - reach: 指示した辺りの届く距離の倍率（営業所の届く距離に掛ける。一か所に固まって働くので狭め）
+ */
+export const AREA = { range: 1500, reach: 0.8 } as const;
+
+/** その丁目を働く辺りに指示できるか（できなければ理由） */
+export function areaCheck(arena: Arena, c: Company, chome: string): string | null {
+  const p = arena.chomes[arena.index.get(chome) ?? -1];
+  if (!p) return tr("配達の範囲の外");
+  for (const d of c.depots) {
+    const q = arena.chomes[arena.index.get(d) ?? -1];
+    if (q && (q.x - p.x) * (q.x - p.x) + (q.z - p.z) * (q.z - p.z) <= AREA.range * AREA.range) return null;
+  }
+  return L(`営業所から ${(AREA.range / 1000).toFixed(1)}km より遠い`, `More than ${(AREA.range / 1000).toFixed(1)} km from your depots`);
+}
+
+/** 配達員 m の働く辺り（個別の指示、無ければ全体の指示。どちらも無ければ null = 営業所の周り） */
+export function areaOf(c: Company, m: Crew): string | null {
+  return m.area ?? c.area ?? null;
+}
+
+/** 働く辺りを指示する。id が null なら全体の指示（個別の指示は消す）。chome が null なら指示を消す（営業所の周り） */
+export function setArea(arena: Arena, c: Company, id: string | null, chome: string | null): boolean {
+  if (chome !== null && areaCheck(arena, c, chome)) return false;
+  if (id === null) {
+    if (chome) c.area = chome;
+    else delete c.area;
+    for (const m of c.crew ?? []) delete m.area;
+    return true;
+  }
+  const m = c.crew?.find((x) => x.id === id);
+  if (!m) return false;
+  if (chome) m.area = chome;
+  else delete m.area;
+  return true;
+}
+
 /** home は地元の強みの持ち主（HistoryDay.home の形。無ければ地元の強み無し） */
 export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number, home?: string): DayAlloc {
   const C = arena.chomes.length;
@@ -458,6 +503,14 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number,
     }),
   );
   const boostPts = snaps.map((s) => (s.boost ?? []).map((n) => arena.chomes[arena.index.get(n) ?? -1]).filter(Boolean));
+  // 働く辺りの指示（AREA）: その辺りと、そこで働く配達員の割合。割合の残りは営業所の周りで働く
+  const workPts = snaps.map((s) =>
+    (s.work ?? []).flatMap((w) => {
+      const ch = arena.chomes[arena.index.get(w.at) ?? -1];
+      return ch && w.w > 0 ? [{ x: ch.x, z: ch.z, w: w.w }] : [];
+    }),
+  );
+  const workW = workPts.map((l) => Math.min(1, l.reduce((a, p) => a + p.w, 0)));
   const fm2 = HANDS.flyerM * HANDS.flyerM;
   const wk = weekdayFactor(day);
   let demand = 0;
@@ -488,13 +541,35 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number,
       // 地元の強み（前の日の持ち主。草案 19.2）
       if (hk === k) push *= HANDS.homeFactor;
       const dist = Math.sqrt(best);
-      distKm[c * K + k] = dist / 1000;
-      const r = dist / (reachOf(s.policy) * (s.reach ?? 1));
+      const R = reachOf(s.policy) * (s.reach ?? 1);
+      const r = dist / R;
       const pr = BASE_PRICE / price;
       // 配達員の数は 4 乗根で効かせる（大きいほど小回りが利かない。6.7）
       // 近さは距離の 4 乗で落とす（営業所の周りが地元になる）
       const r2 = r * r;
-      const a = s.trust * (1 / (1 + r2 * r2)) * (BALANCE.staffRoot === 2 ? Math.sqrt(s.staff) : Math.sqrt(Math.sqrt(s.staff))) * (BALANCE.priceExp === 2 ? pr * pr : pr * Math.sqrt(pr)) * push;
+      let near = 1 / (1 + r2 * r2);
+      let far = dist;
+      // 働く辺りの指示: 営業所の周りの近さに残りの割合を掛け、指示した辺りの近さ（届く距離は AREA.reach 倍）を割合ずつ足す。
+      // 距離の費用・あふれの順は、いちばん効いている所（営業所か指示した辺り）からの距離
+      const wl = workPts[k];
+      if (wl.length) {
+        const home = (1 - workW[k]) * near;
+        let top = home;
+        near = home;
+        for (const p of wl) {
+          const dw = Math.sqrt((p.x - ch.x) * (p.x - ch.x) + (p.z - ch.z) * (p.z - ch.z));
+          const q = dw / (R * AREA.reach);
+          const q2 = q * q;
+          const g = p.w / (1 + q2 * q2);
+          near += g;
+          if (g > top) {
+            top = g;
+            far = dw;
+          }
+        }
+      }
+      distKm[c * K + k] = far / 1000;
+      const a = s.trust * near * (BALANCE.staffRoot === 2 ? Math.sqrt(s.staff) : Math.sqrt(Math.sqrt(s.staff))) * (BALANCE.priceExp === 2 ? pr * pr : pr * Math.sqrt(pr)) * push;
       served[c * K + k] = a;
       sum += a;
     }
@@ -608,7 +683,17 @@ function snapOf(st: EconomyState, c: Company, day: number): Snap {
   }
   if (!c.player) return s;
   const p = crewPlan(c, day);
-  return { ...s, staff: c.crew?.length ?? 0, cap: Math.round(p.cap * 100) / 100, reach: Math.round(p.reach * 1000) / 1000, daily: p.wages + p.vehicles };
+  const out: Snap = { ...s, staff: c.crew?.length ?? 0, cap: Math.round(p.cap * 100) / 100, reach: Math.round(p.reach * 1000) / 1000, daily: p.wages + p.vehicles };
+  // 働く辺りの指示: 辺りごとに、そこで働く配達員の運べる件数の割合
+  if (p.cap > 0) {
+    const w = new Map<string, number>();
+    for (const sl of p.slots) {
+      const a = areaOf(c, sl.crew);
+      if (a) w.set(a, (w.get(a) ?? 0) + sl.cap / p.cap);
+    }
+    if (w.size) out.work = [...w].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([at, x]) => ({ at, w: Math.round(x * 1000) / 1000 }));
+  }
+  return out;
 }
 const active = (s: EconomyState) => s.companies.filter((c) => c.closed === null);
 
@@ -1246,7 +1331,7 @@ export const PRICE_MIN = 460;
 export const PRICE_MAX = 680;
 export const PRICE_STEP = 20;
 const APPLICANTS = 3;
-const MAX_CREW = 60;
+export const MAX_CREW = 60;
 
 /**
  * 乗り物（21.2・22.6）。own は配達員の自前の自転車。cap・reach は町の配達（1 人 1 日の件数・届く距離）。
@@ -1708,6 +1793,15 @@ function sanitizeSnap(v: unknown): Snap | null {
   if (typeof o.daily === "number") s.daily = Math.max(0, num(o.daily, 0));
   if (Array.isArray(o.prices) && o.prices.length === s.depots.length) s.prices = o.prices.map((x) => Math.min(PRICE_MAX, Math.max(PRICE_MIN, num(x, s.price))));
   if (Array.isArray(o.boost)) s.boost = strs(o.boost);
+  if (Array.isArray(o.work)) {
+    const w = o.work
+      .slice(0, 40)
+      .map(obj)
+      .filter((x) => typeof x.at === "string" && x.at.length < 80)
+      .map((x) => ({ at: x.at as string, w: Math.min(1, Math.max(0, num(x.w, 0))) }))
+      .filter((x) => x.w > 0);
+    if (w.length) s.work = w;
+  }
   if (o.fame && typeof o.fame === "object") {
     const f = counts(o.fame);
     for (const k of Object.keys(f)) f[k] = Math.min(HANDS.fameMax, Math.max(0, f[k]));
@@ -1724,6 +1818,7 @@ function sanitizeCrew(v: unknown): Crew[] {
       if (typeof o.id !== "string" || o.id.length >= 40) return null;
       const m: Crew = { id: o.id, no: Math.round(num(o.no, 0)), speed: Math.min(1.5, Math.max(0.5, num(o.speed, 1))), wage: Math.max(0, Math.round(num(o.wage, WAGE))), since: num(o.since, 0) };
       if (o.carrier === true) m.carrier = true;
+      if (typeof o.area === "string" && o.area.length > 0 && o.area.length < 80) m.area = o.area;
       return m;
     })
     .filter((x): x is Crew => !!x);
@@ -1895,6 +1990,7 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
       if (Array.isArray(c.freight)) co.freight = sanitizeFreight(c.freight);
       if (typeof c.freightAt === "number") co.freightAt = num(c.freightAt, 0);
       if ((c.drive === "kei" || c.drive === "van" || c.drive === "truck") && (co.fleet[c.drive] ?? 0) > 0) co.drive = c.drive;
+      if (typeof c.area === "string" && c.area.length > 0 && c.area.length < 80) co.area = c.area;
     }
   }
   const history = (Array.isArray(o.history) ? o.history : [])

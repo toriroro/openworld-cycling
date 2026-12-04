@@ -24,6 +24,7 @@ import {
   chomeInfo,
   closeDepot,
   type Company,
+  type Crew,
   crewPlan,
   DRIVE_CARRY,
   type DriveKind,
@@ -58,6 +59,10 @@ import {
   isleCheck,
   isleCtx,
   setIsleCars,
+  AREA,
+  areaCheck,
+  areaOf,
+  setArea,
 } from "../shared/economy.ts";
 import {
   addTruck,
@@ -89,6 +94,9 @@ import { DAY_MS, WEEKDAYS, worldDay } from "../shared/world/weather.ts";
 import type { Market } from "../sim/market.ts";
 import { bars, chip, kpi, kpis, meter, progress, section, type Tone } from "./widgets.ts";
 import { TurfMap, type TurfView } from "./turf-map.ts";
+import { crewName } from "../shared/crew-looks.ts";
+import { CREW_WORK, crewSpots } from "../shared/crew-work.ts";
+import { crewFaceImage, crewFaceSvg } from "./crew-face.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -176,6 +184,10 @@ export class CompanyPanel {
   private turfSel: number | null = null;
   /** 商圏のタブに入った（最初の描画で地図の上まで送る） */
   private turfEnter = false;
+  /** 配達員のタブ: 働く辺りを指示する相手（配達員の id、"all" は全員）、地図の見え方、指示の結果の知らせ（2026-12-04） */
+  private areaWho = "all";
+  private crewView: TurfView | null = null;
+  private areaNote = "";
   private shownTab: Tab | null = null;
 
   constructor() {
@@ -246,11 +258,14 @@ export class CompanyPanel {
   }
 
   /** カード: 見出し・右の値・小さな札・補足の行・釦の並び（釦の並びを返す） */
-  private item(name: string, meta: string[], swatch?: string, opt: { right?: string; tone?: Tone; chips?: [string, Tone?][]; parent?: HTMLElement } = {}) {
+  private item(name: string, meta: string[], swatch?: string, opt: { right?: string; tone?: Tone; chips?: [string, Tone?][]; parent?: HTMLElement; face?: string; label?: string } = {}) {
     const card = h("div", "w-card company-card", "", opt.parent ?? this.list);
     const head = h("div", "w-card-head", "", card);
     if (swatch) h("span", "ranking-swatch", "", head).style.background = swatch;
-    h("span", "w-card-title", name, head);
+    // 配達員の顔（SVG。中身は crew-face.ts が作った物だけ）
+    if (opt.face) h("span", "crew-face", "", head).innerHTML = opt.face;
+    const title = h("span", "w-card-title", name, head);
+    if (opt.label) h("span", "crew-label", opt.label, title);
     if (opt.right) h("span", `w-card-right tone-${opt.tone ?? "plain"}`, opt.right, head);
     if (opt.chips?.length) {
       const row = h("div", "company-chips", "", card);
@@ -258,6 +273,166 @@ export class CompanyPanel {
     }
     for (const m of meta) if (m) h("div", "w-note company-meta", m, card);
     return h("div", "w-card-actions", "", card);
+  }
+
+  /**
+   * 値段ごとの今日の見込み（2026-12-04 のユーザーの指摘「1 件あたりの価格がどう効いているか分かりづらい」）。
+   * 今の値段の前後 2 段と、利益のいちばん多い値段を並べる。行を押すとその値段にする。見込みは estimate（1 回 2ms ほど）
+   */
+  private priceTable(ctx: CompanyContext, c: Company, card: HTMLElement) {
+    const m = ctx.market;
+    const rows: { p: number; served: number; lost: number; revenue: number; profit: number }[] = [];
+    for (let p = PRICE_MIN; p <= PRICE_MAX; p += PRICE_STEP) {
+      const e = estimate(m.arena, m.state, c, ctx.today, { ...c, price: p });
+      rows.push({ p, served: e.served, lost: e.lost, revenue: e.revenue, profit: e.revenue - e.cost });
+    }
+    const best = rows.reduce((a, b) => (b.profit > a.profit ? b : a));
+    const at = Math.max(0, rows.findIndex((r) => r.p >= c.price));
+    const from = Math.max(0, Math.min(rows.length - 5, at - 2));
+    const shown = rows.slice(from, from + 5);
+    if (!shown.includes(best)) shown.push(best);
+    shown.sort((a, b) => a.p - b.p);
+    const now = rows[at];
+    const lost = now && now.lost >= 1;
+    h(
+      "div",
+      "w-note company-meta",
+      lost
+        ? L(`今の値段では運びきれない注文が ${Math.round(now.lost)} 件ある。上げても運ぶ件数は減りにくく、1 件の売上が増える`, `${Math.round(now.lost)} orders overflow at this price. Raising it barely lowers deliveries and earns more per order`)
+        : L("配達員に空きがある。下げると取れる注文が増え、上げると減る", "Couriers have spare capacity. Lower price wins more orders, higher wins fewer"),
+      card,
+    );
+    const table = h("div", "price-table", "", card);
+    const head = h("div", "price-row price-head", "", table);
+    for (const t of [L("値段", "Price"), L("運ぶ", "Orders"), L("あふれ", "Overflow"), L("売上", "Sales"), L("利益", "Profit")]) h("span", "", t, head);
+    for (const r of shown) {
+      const row = h("button", `price-row${r.p === c.price ? " now" : ""}${r === best ? " best" : ""}`, "", table) as HTMLButtonElement;
+      h("span", "", yen(r.p), row);
+      h("span", "", cnt(Math.round(r.served)), row);
+      h("span", r.lost >= 1 ? "tone-bad" : "", cnt(Math.round(r.lost)), row);
+      h("span", "", yen(Math.round(r.revenue)), row);
+      h("span", r.profit >= 0 ? "tone-good" : "tone-bad", signed(Math.round(r.profit)), row);
+      row.disabled = r.p === c.price;
+      row.onclick = () => {
+        setPrice(c, r.p);
+        this.changed();
+      };
+    }
+    h("div", "w-note company-meta", L("今日の見込み（今の配達員・乗り物・ほかの業者の値段で）。行を押すとその値段にする。黄色の枠が利益のいちばん多い値段", "Today's estimate with current couriers, vehicles and rival prices. Tap a row to set it. Yellow outline: highest profit"), card);
+  }
+
+  /**
+   * 働く辺りの指示（2026-12-04 のユーザーの指定「配達員にどのエリア周辺で仕事するようにマップ上を指して指示。個別指示と全体指示」）:
+   * 上の札で「全員」か配達員を選び、地図の丁目を押すと、その辺りで働く。指示を変えた時は今日の見込みの変わり方を出す
+   */
+  private renderAreas(ctx: CompanyContext, c: Company, crew: Crew[]) {
+    const m = ctx.market;
+    const s = m.state;
+    if (this.areaWho !== "all" && !crew.some((x) => x.id === this.areaWho)) this.areaWho = "all";
+    this.sub(L("働く辺り", "Work areas"));
+    const who = h("div", "area-who", "", this.list);
+    const pick = (id: string, label: string, face?: string) => {
+      const b = h("button", `area-who-btn${this.areaWho === id ? " on" : ""}`, "", who) as HTMLButtonElement;
+      if (face) h("span", "crew-face", "", b).innerHTML = face;
+      h("span", "", label, b);
+      b.onclick = () => {
+        this.areaWho = id;
+        this.areaNote = "";
+        this.changed();
+      };
+    };
+    pick("all", L("全員", "Everyone"));
+    for (const x of crew) {
+      const n = crewName(s.seed, x.id);
+      pick(x.id, L(n.ja.split(" ")[0], n.en.split(" ")[0]), crewFaceSvg(s.seed, x.id, c.color));
+    }
+    const sel = this.areaWho === "all" ? null : crew.find((x) => x.id === this.areaWho) ?? null;
+    const now = sel ? areaOf(c, sel) : c.area ?? null;
+    const selName = sel ? L(crewName(s.seed, sel.id).ja, crewName(s.seed, sel.id).en) : L("全員", "Everyone");
+    const spots = crewSpots(m.arena, c, ctx.today, ctx.now, s.seed);
+    h(
+      "div",
+      "w-note company-meta",
+      `${spots.some((p) => p.off) ? L(`今は休み（働くのは ${CREW_WORK.from}〜${CREW_WORK.to} 時）。`, `Off duty now (works ${CREW_WORK.from}:00–${CREW_WORK.to}:00). `) : ""}${selName}: ${now ? L(`${now}の辺りで働く`, `works around ${nm(now)}`) : L("営業所の周りで働く", "works around the depots")}${sel && !sel.area && c.area ? L("（全員の指示）", " (everyone's order)") : ""}。${L("地図の丁目を押すとその辺りに指示する", "Tap a block on the map to send them there")}`,
+      this.list,
+    );
+    const plan = crewPlan(c, ctx.today);
+    const reach = reachOf(c.policy) * plan.reach;
+    const at = (n: string) => m.arena.chomes[m.arena.index.get(n) ?? -1];
+    const areas = new Map<string, number>();
+    for (const x of crew) {
+      const a = areaOf(c, x);
+      if (a) areas.set(a, (areas.get(a) ?? 0) + 1);
+    }
+    const map = new TurfMap(
+      this.list,
+      {
+        arena: m.arena,
+        now: m.now,
+        version: m.version,
+        mine: c.id,
+        depots: c.depots.flatMap((d) => {
+          const p = at(d);
+          return p ? [{ x: p.x, z: p.z, color: c.color, mine: true }] : [];
+        }),
+        rings: c.depots.flatMap((d) => {
+          const p = at(d);
+          return p ? [{ x: p.x, z: p.z, reach: AREA.range, flyer: 0 }] : [];
+        }),
+        marks: [],
+        crew: spots.filter((p) => !p.off).map((p) => ({ x: p.x, z: p.z, img: crewFaceImage(s.seed, p.id, c.color), color: c.color, sel: this.areaWho === "all" || p.id === this.areaWho })),
+        areas: [...areas].flatMap(([n, k]) => {
+          const p = at(n);
+          const mine = sel ? areaOf(c, sel) === n : c.area === n;
+          return p ? [{ x: p.x, z: p.z, r: reach * AREA.reach, label: L(`${n}（${k} 人）`, `${nm(n)} (${k})`), sel: mine }] : [];
+        }),
+      },
+      this.crewView,
+    );
+    map.root.classList.add("area-map");
+    // 配達員の位置は時刻で動くので、出している間は 2 秒ごとに描き直す
+    const live = () => {
+      if (!map.root.isConnected) return;
+      const now = (ctx.now ?? Date.now()) + (Date.now() - drawnAt);
+      map.setCrew(crewSpots(m.arena, c, ctx.today, now, s.seed).filter((p) => !p.off).map((p) => ({ x: p.x, z: p.z, img: crewFaceImage(s.seed, p.id, c.color), color: c.color, sel: this.areaWho === "all" || p.id === this.areaWho })));
+      setTimeout(live, 2000);
+    };
+    const drawnAt = Date.now();
+    setTimeout(live, 2000);
+    map.onView = (v) => (this.crewView = v);
+    map.onPick = (i) => {
+      if (i === null) return;
+      const name = m.arena.chomes[i].name;
+      const why = areaCheck(m.arena, c, name);
+      if (why) {
+        this.areaNote = why;
+        this.changed();
+        return;
+      }
+      const before = estimate(m.arena, s, c, ctx.today);
+      setArea(m.arena, c, sel ? sel.id : null, name);
+      this.areaNote = this.areaDelta(before, estimate(m.arena, s, c, ctx.today));
+      this.changed();
+    };
+    h("div", "w-note turf-legend", L(`点線の白: 指示できる範囲（営業所から ${(AREA.range / 1000).toFixed(1)} km）　黄色: 働く辺り`, `White dotted: range you can assign (${(AREA.range / 1000).toFixed(1)} km from depots)  Yellow: work areas`), this.list);
+    if (this.areaNote) h("div", "w-note company-meta area-note", this.areaNote, this.list);
+    const act = h("div", "w-card-actions", "", this.list);
+    this.button(act, L("営業所の周りに戻す", "Back to depots"), () => {
+      const before = estimate(m.arena, s, c, ctx.today);
+      setArea(m.arena, c, sel ? sel.id : null, null);
+      this.areaNote = this.areaDelta(before, estimate(m.arena, s, c, ctx.today));
+      this.changed();
+    }, !now);
+  }
+
+  /** 指示を変えた時の今日の見込みの変わり方 */
+  private areaDelta(a: { served: number; revenue: number; cost: number }, b: { served: number; revenue: number; cost: number }) {
+    const pa = Math.round(a.revenue - a.cost);
+    const pb = Math.round(b.revenue - b.cost);
+    return L(
+      `今日の見込み: 運ぶ ${Math.round(a.served)} → ${Math.round(b.served)} 件、利益 ${signed(pa)} → ${signed(pb)}`,
+      `Today's estimate: orders ${Math.round(a.served)} → ${Math.round(b.served)}, profit ${signed(pa)} → ${signed(pb)}`,
+    );
   }
 
   /** 見出し（小さな欄の題） */
@@ -449,6 +624,7 @@ export class CompanyPanel {
       setPrice(c, c.price + PRICE_STEP);
       this.changed();
     }, c.price >= PRICE_MAX);
+    this.priceTable(ctx, c, pr.parentElement!);
     this.sub("締めた日");
     const ledger = [...(c.ledger ?? [])].reverse().slice(0, 7);
     if (!ledger.length) h("div", "stamp-empty", "締めた日はまだ無い", this.list);
@@ -481,15 +657,19 @@ export class CompanyPanel {
     kpi(ck, L("配達員", "Couriers"), L(`${plan.slots.length} 人`, `${plan.slots.length}`), plan.drivers.length ? L(`便の運転手 ${plan.drivers.length} 人`, `Freight drivers ${plan.drivers.length}`) : "");
     kpi(ck, tr("1 日に運べる"), cnt(Math.round(plan.cap)));
     kpi(ck, tr("給料 1 日"), yen(plan.wages));
+    if (plan.slots.length) this.renderAreas(ctx, c, plan.slots.map((sl) => sl.crew));
     this.sub(L("配達員", "Couriers"));
     if (!plan.slots.length) h("div", "stamp-empty", "配達員がいない", this.list);
     const rows = [...plan.slots.map((sl) => ({ m: sl.crew, sl })), ...plan.drivers.map((m) => ({ m, sl: null }))].sort((a, b) => a.m.no - b.m.no);
     for (const { m, sl } of rows) {
       const bike = sl && (sl.vehicle === "own" || sl.vehicle === "ebike");
       const gear = m.carrier ? L(`リアキャリア${bike ? `（件数 ${CARRIER_FACTOR} 倍）` : ""}`, `Rear rack${bike ? ` (×${CARRIER_FACTOR} orders)` : ""}`) : "背負い鞄";
-      const act = this.item(sl ? L(`配達員 ${m.no}`, `Courier ${m.no}`) : L(`運転手 ${m.no}`, `Driver ${m.no}`), sl ? [L(`1 日 ${Math.round(sl.cap)} 件`, `${Math.round(sl.cap)}/day`)] : [], undefined, {
+      const who = crewName(s.seed, m.id);
+      const act = this.item(L(who.ja, who.en), sl ? [L(`1 日 ${Math.round(sl.cap)} 件`, `${Math.round(sl.cap)}/day`)] : [], undefined, {
+        face: crewFaceSvg(s.seed, m.id, c.color),
+        label: sl ? L(`配達員 ${m.no}`, `Courier ${m.no}`) : L(`運転手 ${m.no}`, `Driver ${m.no}`),
         right: L(`日給 ${yen(m.wage)}`, `${yen(m.wage)}/day`),
-        chips: sl ? [[VEHICLES[sl.vehicle].label, "accent"], [gear], [L(`土地勘 +${Math.round(sl.skill * 100)}%`, `Local knowledge +${Math.round(sl.skill * 100)}%`), sl.skill > 0 ? "good" : "plain"]] : [["便の運転手", "accent"]],
+        chips: sl ? [[VEHICLES[sl.vehicle].label, "accent"], [gear], [L(`土地勘 +${Math.round(sl.skill * 100)}%`, `Local knowledge +${Math.round(sl.skill * 100)}%`), sl.skill > 0 ? "good" : "plain"], [areaOf(c, m) ? L(`働く辺り ${areaOf(c, m)}`, `Area ${nm(areaOf(c, m)!)}`) : L("営業所の周り", "Around depots")]] : [["便の運転手", "accent"]],
       });
       meter(act.parentElement!, tr("速さ"), m.speed / 1.3, L(`${m.speed.toFixed(2)} 倍`, `×${m.speed.toFixed(2)}`), m.speed >= 1 ? "good" : m.speed >= 0.85 ? "accent" : "warn");
       act.parentElement!.appendChild(act);
@@ -509,14 +689,17 @@ export class CompanyPanel {
     for (const a of list) {
       const d = hireDelta(ctx.market.arena, s, c, ctx.today, a);
       const gain = d.revenue - d.cost;
+      const who = crewName(s.seed, a.id);
       const act = this.item(
-        a.from ? L(`応募（元 ${a.from}）`, `Applicant (ex-${nm(a.from)})`) : "応募",
+        L(who.ja, who.en),
         [
           L(`自前の自転車で 1 日 ${Math.round(VEHICLES.own.cap * a.speed)} 件`, `Own bike: ${Math.round(VEHICLES.own.cap * a.speed)}/day`),
           L(`雇うと今日の見込み: 運ぶ件数 ${signedN(d.served)} 件  売上 ${signed(d.revenue)}  費用 ${signed(d.cost)}`, `If hired, today: orders ${signedN(d.served)}  sales ${signed(d.revenue)}  costs ${signed(d.cost)}`),
         ],
         undefined,
         {
+          face: crewFaceSvg(s.seed, a.id),
+          label: a.from ? L(`応募・元 ${a.from}`, `Applicant, ex-${nm(a.from)}`) : L("応募", "Applicant"),
           right: L(`日給 ${yen(a.wage)}`, `${yen(a.wage)}/day`),
           chips: [[L(`雇うと利益 ${signed(gain)}/日`, `Profit if hired ${signed(gain)}/day`), gain >= 0 ? "good" : "bad"]],
         },

@@ -74,7 +74,7 @@ import { Arena, type EconomyState, FOCUS_LABELS, focusOf, OPEN_DELIVERED, OPEN_M
 import { Market } from "./sim/market.ts";
 import { type FreightDest, truckState } from "./shared/freight.ts";
 import { RankingPanel } from "./ui/ranking-panel.ts";
-import { soloRiders } from "./shared/solo-riders.ts";
+import { scout, scoutCheck, scoutOffer, soloRecordOf, soloRiders } from "./shared/solo-riders.ts";
 import { SettingsPanel } from "./ui/settings-panel.ts";
 import { RiderLink, type TrackHead } from "./online/riders.ts";
 import { RemoteRiderView } from "./render/remote-riders.ts";
@@ -82,6 +82,9 @@ import { TogetherLink, type TogetherPose, type TogetherSelf } from "./online/tog
 import { TogetherView } from "./render/together-view.ts";
 import { aheadLength, type Look as TogetherLook } from "./shared/together.ts";
 import { CompanyPanel, type CompanyTab } from "./ui/company-panel.ts";
+import { crewFaceImage } from "./ui/crew-face.ts";
+import { crewName } from "./shared/crew-looks.ts";
+import { crewSpots } from "./shared/crew-work.ts";
 import { type StreetAsk, StreetWork } from "./sim/street-work.ts";
 import { type Walker, walkersNear } from "./sim/pedestrians.ts";
 import { DeliveryPanel, DeliveryStrip, OfferCard, placeName } from "./ui/delivery-panel.ts";
@@ -1356,6 +1359,7 @@ export class Game {
       depots: () => (this.feat.turf ? (this.market?.depots() ?? []) : []),
       turfMarks: () => (this.feat.turf ? (this.market?.marks() ?? []) : []),
       freight: () => this.freightLayer(),
+      crew: () => this.crewMarks(),
       // 経営している業者は先頭に（凡例は 8 行まで）
       legend: () => {
         const mine = this.market?.own()?.id;
@@ -2046,6 +2050,15 @@ export class Game {
       m.touch(this.worldToday());
       void this.save();
       this.openCompany();
+    };
+    // 順位表から個人配達員をスカウトする（2026-12-04 のユーザーの指定）
+    this.rankingPanel.onScout = (name) => {
+      const m = this.market;
+      const c = m?.own();
+      if (!m || !c || !scout(m.state, c, this.worldToday(), name)) return;
+      m.touch(this.worldToday());
+      this.hud.flash(L(`${name}を雇った`, `Hired ${name}`), "ok");
+      this.openRanking();
     };
     this.rankingPanel.onJoin = (id) => {
       if (!this.market) return;
@@ -2773,6 +2786,18 @@ export class Game {
   }
 
   /** 世界地図の便: 経路の線とトラックの位置（配達の草案 22.1 の 47） */
+  /** 雇った配達員の今いる所と顔（地図と小地図。2026-12-04 のユーザーの指定。位置は crew-work.ts が時刻から決める） */
+  private crewMarks() {
+    const m = this.market;
+    const c = m?.own();
+    if (!m || !c || !this.feat.turf) return [];
+    const seed = m.state.seed;
+    return crewSpots(m.arena, c, this.worldToday(), this.nowMs(), seed).filter((p) => !p.off).map((p) => {
+      const who = crewName(seed, p.id);
+      return { x: p.x, z: p.z, img: crewFaceImage(seed, p.id, c.color), color: c.color, name: L(who.ja, who.en) };
+    });
+  }
+
   private freightLayer() {
     const c = this.market?.own();
     if (!c?.contracts?.length) return [];
@@ -3039,7 +3064,9 @@ export class Game {
     this.rankingPanel.open({
       entities: m.now.entities,
       yesterday: m.yesterday.entities,
-      solos: soloRiders(m.state.seed, m.now.day),
+      solos: soloRiders(m.state.seed, m.now.day, new Set((m.own()?.crew ?? []).map((x) => x.id))),
+      seed: m.state.seed,
+      scouts: this.scoutView(),
       info,
       company: m.state.player.company,
       owns: !!m.own(),
@@ -3050,6 +3077,20 @@ export class Game {
       lines: this.feat.lines,
       join: this.feat.join,
     });
+  }
+
+  /** 順位表のスカウト: 経営している時、並んでいる個人配達員ごとの来た日の数・日給・できない理由 */
+  private scoutView() {
+    const m = this.market;
+    const c = m?.own();
+    if (!m || !c) return undefined;
+    const out = new Map<string, { days: number; wage: number; why: string | null }>();
+    for (const e of soloRiders(m.state.seed, m.now.day)) {
+      const o = scoutOffer(m.state.seed, e.name, this.worldToday());
+      if (!o) continue;
+      out.set(e.id, { days: soloRecordOf(m.state.seed, e.name, this.worldToday())?.days ?? 0, wage: o.wage, why: scoutCheck(c, o) });
+    }
+    return out;
   }
 
   /** 配達の画面を開く: 受けている配達があればその様子、無ければ新しい注文 */
@@ -5913,6 +5954,7 @@ export class Game {
         // パトカー（赤い☆。2026-12-03 のユーザーの指定）。配達で、絞り込みに関わらず出す
         police: this.mode === "delivery" ? this.traffic.vehicles.filter((v) => v.type === "police") : [],
         others: this.togetherNow.map((p) => ({ x: p.x, z: p.z, color: p.look.company?.color ?? "#d9dde2" })),
+        crew: this.mode === "delivery" ? this.crewMarks() : [],
         online: this.settings.others ? (this.together?.count() ?? 0) : 0,
       });
       this.warnLowEnergy(pose);
