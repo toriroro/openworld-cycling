@@ -114,6 +114,7 @@ import { MyPage, type MyPageInfo } from "./ui/my-page.ts";
 import type { PhoneInfo } from "./ui/order-phone.ts";
 import { KIND_LABELS, kindOf, POLICY_LABELS, DRIVE_CARRY, type DriveKind, driveCheck, setDrive, VEHICLES } from "./shared/economy.ts";
 import { PlayerCar } from "./render/player-car.ts";
+import { ShopInterior, type ShopRoomKind, type ShopSpot } from "./render/shop-interior.ts";
 import { applyMod, type CarMods, type ModId, modBlock, modCost, NO_MODS, PAINT, PAINT_CHOICES, SHELF, USED_KEI, WINTER } from "./shared/car-care.ts";
 import { CAR_PART_LABELS, CAR_PARTS, type CarCare, carEffects, type CarService, carServiceBlock, carServicePrice, CAR_SERVICES, driveWear, freshCar, RESCUE, rescueCar, serviceCar, SNOW_CAR, snowCarEffects, TANK, KM_PER_L, worstCarPart } from "./shared/car-care.ts";
 import { PACE_LABELS } from "./shared/stamina.ts";
@@ -507,6 +508,17 @@ export class Game {
    * 自転車店から道へ出る（配達の草案 40 章）。札を出している間（wait）は店先に自転車を持って立ち、札を閉じると（walk）道へ押して歩き、
    * 走り出す所で乗る（mount）。その間は走りを止めておく
    */
+  /** 店の中の部屋（自転車・車を店で買う草案 S3）。初めて入った時に作る */
+  private shopRoom: ShopInterior | null = null;
+  /** 前の描画で店の中にいたか */
+  private shopWas: ShopRoomKind | null = null;
+  /** 店の人の吹き出し */
+  private shopBubble: HTMLElement | null = null;
+  private shopBubbleUntil = 0;
+  /** 店の中の札の頁（頁が替わった時だけ視点を寄せ直す） */
+  private shopPage = "";
+  /** 前に「いらっしゃい」と言った店と時刻 */
+  private shopGreeted: { id: string; t: number } | null = null;
   private shopOut: { st: RestStop; phase: "wait" | "walk" | "mount"; t: number; path: ExitPath | null; walked: number; eye: { x: number; y: number; z: number } | null } | null = null;
   /** 体力が少ない知らせを出した段（0.3・0.15） */
   private lowWarned = 1;
@@ -3776,6 +3788,7 @@ export class Game {
     const paint = id === "shelf" || id === "winter" ? "" : (PAINT_CHOICES.find((p) => (p.color ?? "") === id.slice(6))?.name ?? "");
     const name = id === "shelf" ? "荷室の棚" : id === "winter" ? "冬タイヤ" : `塗装（${paint}）`;
     const nameEn = id === "shelf" || id === "winter" ? tr(name) : `Paint (${tr(paint)})`;
+    this.shopTalk(L(`${name}、やっておいたよ。`, `${nameEn} done.`), "lift");
     this.hud.flash(L(`${name}　−${cost.price.toLocaleString("ja-JP")} 円`, `${nameEn}  −${yen(cost.price)}`), "ok");
     this.showRest(st, L(`${name}　${fmtSeconds(cost.seconds)}経った`, `${nameEn}: ${fmtSeconds(cost.seconds)} passed`), "mods");
     void this.save();
@@ -4739,6 +4752,8 @@ export class Game {
   tapAt(ndcX: number, ndcY: number): boolean {
     // 車では画面を押しても向かわない（押した所の自販機へ勝手に向かって止まっていた。2026-12-03。休む時は「休む」）
     if (this.mode !== "delivery" || this.watching || this.paused || this.restAction || this.driving) return false;
+    // 店の中では町の物を押さない（S3）
+    if (this.shopInside()) return false;
     const id = this.view.restStops.pick(ndcX, ndcY, this.view.camera);
     const st = id ? this.restStops.find((s) => s.id === id) : null;
     if (!st || !this.ride) return false;
@@ -4971,6 +4986,7 @@ export class Game {
       entries.push({ name: L(k ? "給油・整備に戻る" : "空気入れに戻る", k ? "Back to service" : "Back to air"), price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "service") });
       const head = this.market?.own() ? L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`) : money;
       this.restCard.show(st, head, this.carShopRows(), entries, note);
+      this.shopShown(st, page);
       return;
     }
     // 自分の車で燃料店・整備工場に来た（D7b。配達の草案 34 章）。燃料店は給油・空気、整備工場はオイル・ブレーキ・まとめて点検と付け替え・中古車も（S2）
@@ -4993,6 +5009,7 @@ export class Game {
         { name: "給油・整備に戻る", price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "service") },
       ];
       this.restCard.show(st, L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`), rows, entries, note);
+      this.shopShown(st, page);
       return;
     }
     if ((st.kind === "car" || st.kind === "garage") && k) {
@@ -5015,6 +5032,7 @@ export class Game {
         );
       else rows.push([L("オイル・ブレーキ", "Oil, brakes"), L("整備工場で", "At a garage")]);
       this.restCard.show(st, L(`資金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(this.money))}`), rows, entries, note);
+      this.shopShown(st, page);
       return;
     }
     const rows: [string, string][] = CARE_PARTS.map((p) => [CARE_LABELS[p], `${Math.round(this.care[p] * 100)}%`]);
@@ -5038,6 +5056,7 @@ export class Game {
           if (this.gear === "carrier" || this.money < CARRIER_COST) return;
           this.money -= CARRIER_COST;
           this.gear = "carrier";
+          this.shopTalk(L("リアキャリア、付けたよ。荷がたくさん積めるね！", "Rear rack's on. You can carry more now!"), "counter");
           this.hud.flash("リアキャリアを付けた", "ok");
           this.showRest(st, "リアキャリアを付けた");
           void this.save();
@@ -5062,6 +5081,7 @@ export class Game {
     const inShop = st.kind === "bike" && !this.driving;
     if (inShop && this.shopOut?.st.id !== st.id) this.shopOut = { st, phase: "wait", t: 0, path: null, walked: 0, eye: null };
     this.restCard.show(st, money, rows, entries, note, inShop ? (this.mode === "delivery" ? "配達に戻る" : "道路に出る") : "閉じる");
+    this.shopShown(st, page);
   }
 
   /** 整備工場で中古の車を買えるかの元（段は出し分けから決める。開発の ?unlock=all でも合う） */
@@ -5109,6 +5129,7 @@ export class Game {
       this.market!.touch(this.worldToday());
     } else this.ownCar = true;
     this.carCare[k] = freshCar(k);
+    this.shopTalk(k === "kei" ? L(`大事に乗ってやってね。補助金で ${u.price / 10_000} 万円にしといたよ！`, `Take good care of it. The subsidy brought it to ${yen(u.price)}!`) : L(`${u.name}だね、毎度あり。気をつけて乗ってね！`, `The ${u.nameEn}—thanks. Drive safe!`), `car:${k}`);
     const got = k === "kei" ? L(`軽自動車を譲ってもらった　−${u.price.toLocaleString("ja-JP")} 円`, `Got the kei car  −${yen(u.price)}`) : L(`${u.name}を買った　−${u.price.toLocaleString("ja-JP")} 円`, `Bought the ${u.nameEn}  −${yen(u.price)}`);
     // 買った車に乗る。乗れなければ理由を添える（自転車のまま）
     const why = c ? this.chooseDrive(k) : this.ridePersonal(true);
@@ -5155,6 +5176,7 @@ export class Game {
         onClick: () => {
           if (own) {
             this.garage = rideBike(this.garage, id);
+            this.shopTalk(L(`${b.name}に乗り換えだね。ほかのは店で預かっておくよ。`, `Switching to the ${b.nameEn}. We'll keep the others here.`), `bike:${id}`);
             this.bikeChanged(st, "bikes", L(`${b.name}に乗り換えた`, `Switched to the ${b.nameEn}`));
             return;
           }
@@ -5162,6 +5184,7 @@ export class Game {
           if (!r.paid) return;
           this.money -= r.paid;
           this.garage = r.garage;
+          this.shopTalk(L(`${b.name}だね、毎度あり！ 調整はしておいたよ。`, `The ${b.nameEn}—thanks! It's all set up.`), `bike:${id}`);
           this.bikeChanged(st, "bikes", L(`${b.name}を買った　−${r.paid.toLocaleString("ja-JP")} 円`, `Bought the ${b.nameEn}  −${yen(r.paid)}`));
         },
       };
@@ -5183,6 +5206,7 @@ export class Game {
         onClick: () => {
           if (own) {
             this.garage = togglePart(this.garage, id);
+            this.shopTalk(worn ? L(`${p.name}、外しておいたよ。`, `Took off the ${p.nameEn}.`) : L(`${p.name}に付け替えたよ。`, `Swapped on the ${p.nameEn}.`), `part:${id}`);
             this.bikeChanged(st, "parts", worn ? L(`${p.name}を外した`, `Removed the ${p.nameEn}`) : L(`${p.name}を付けた`, `Fitted the ${p.nameEn}`));
             return;
           }
@@ -5190,6 +5214,7 @@ export class Game {
           if (!r.paid) return;
           this.money -= r.paid;
           this.garage = r.garage;
+          this.shopTalk(L(`${p.name}、付けておいたよ。毎度あり！`, `Fitted the ${p.nameEn}. Thanks!`), `part:${id}`);
           this.bikeChanged(st, "parts", L(`${p.name}を付けた　−${r.paid.toLocaleString("ja-JP")} 円`, `Fitted the ${p.nameEn}  −${yen(r.paid)}`));
         },
       };
@@ -5202,6 +5227,116 @@ export class Game {
     this.hud.flash(text, "ok");
     this.showRest(st, text, page);
     void this.save();
+  }
+
+  /**
+   * 店の中にいるか（自転車・車を店で買う草案 S3）。自転車店は「店に入る」の後、札を出して店先に立っている間。
+   * 整備工場は止まって札を出している間（自転車でも車でも）。燃料店・食べ物の所には部屋が無い
+   */
+  private shopInside(): ShopRoomKind | null {
+    const st = this.restCard.isOpen ? this.restCard.stop : null;
+    if (!st || this.watching || !this.ride?.road) return null;
+    if (st.kind === "bike") return !this.driving && this.shopOut?.phase === "wait" && this.shopOut.st.id === st.id ? "bike" : null;
+    if (st.kind === "garage") return this.ride.speed < 0.5 ? "garage" : null;
+    return null;
+  }
+
+  /** 店に入った・出た */
+  private shopMoved(inside: ShopRoomKind | null) {
+    this.shopWas = inside;
+    if (!inside) {
+      this.shopBubble?.classList.add("hidden");
+      this.shopPage = "";
+      // 外の視点は今の走りの位置から作り直す
+      this.smoothEye = null;
+      return;
+    }
+    const room = (this.shopRoom ??= new ShopInterior());
+    const st = this.restCard.stop!;
+    room.enter(inside, this.shopSpotFor(st, this.shopPage.split(":")[1] ?? "service"));
+    this.shopRefresh();
+    // 段の案内などで札が一度閉じて戻った時は、言い直さない
+    const again = this.shopGreeted?.id === st.id && performance.now() - this.shopGreeted.t < 60_000;
+    this.shopGreeted = { id: st.id, t: performance.now() };
+    if (!again)
+      this.shopTalk(
+        inside === "bike"
+          ? L("いらっしゃい！ 修理も、自転車の乗り換えもできるよ。", "Welcome! Repairs, or a new bike—whatever you need.")
+          : L("いらっしゃい。給油も整備も、中古車も見ていってね。", "Welcome. Fuel, service, used cars—take a look."),
+        null,
+      );
+  }
+
+  /** 札の頁に合わせて、寄る所 */
+  private shopSpotFor(st: RestStop, page: string): ShopSpot {
+    if (st.kind === "garage") return page === "cars" ? "cars" : "lift";
+    return page === "bikes" ? "bikes" : page === "parts" ? "parts" : "counter";
+  }
+
+  /** 札を出した（出し直した）: 頁が替わった時だけ、その頁の品の所へ視点を寄せ、部屋の自転車・車を今の物にする */
+  private shopShown(st: RestStop, page: string) {
+    const key = `${st.id}:${page}`;
+    if (key !== this.shopPage) {
+      const first = !this.shopPage.startsWith(`${st.id}:`);
+      this.shopPage = key;
+      if (!first) this.shopRoom?.focus(this.shopSpotFor(st, page));
+    }
+    if (this.shopWas) this.shopRefresh();
+  }
+
+  /** 部屋の自転車（カウンターの前の乗っている自転車）と、整備工場のリフトの車・並べた中古車を今の物にする */
+  private shopRefresh() {
+    const room = this.shopRoom;
+    if (!room) return;
+    if (room.room === "bike") {
+      room.setBike({ ride: this.lookOutfit().bike });
+      return;
+    }
+    const k = this.driving;
+    const s = this.carShopState();
+    room.setGarage({ lift: k ? { kind: k, color: this.carColor(k) } : null, sale: USED_CAR_KINDS.filter((x) => usedCarShown(s, x) && usedCarBlock(s, x) !== "持っている") });
+  }
+
+  /** 店の人の一言（人の言葉、1 行）。spot があればその品の所へ視点を寄せる */
+  private shopTalk(text: string, spot: ShopSpot | null) {
+    if (!this.shopWas && !this.shopInside()) return;
+    if (spot) this.shopRoom?.focus(spot);
+    this.shopRoom?.say(2.2);
+    if (!this.shopBubble) {
+      this.shopBubble = document.createElement("div");
+      this.shopBubble.className = "shop-say hidden";
+      this.hud.root.appendChild(this.shopBubble);
+    }
+    this.shopBubble.textContent = text;
+    this.shopBubble.classList.remove("hidden");
+    this.shopBubbleUntil = performance.now() + 4200;
+  }
+
+  /** 店の中を描き、店の人の吹き出しを頭の上に置く */
+  private drawShop(dt: number) {
+    const room = this.shopRoom!;
+    const canvas = this.view.renderer.domElement.getBoundingClientRect();
+    const card = this.restCard.root.getBoundingClientRect();
+    const free = card.width && canvas.width ? (card.left - canvas.left) / canvas.width : 1;
+    room.render(this.view.renderer, this.view.camera.aspect, free, this.paused ? 0 : dt);
+    // 走っていない間も、ほかの人とのつながりは保つ（町の描画の中で回している分）
+    if (this.riderLink) this.riderLink.tick(Date.now(), null, 0, false, this.trackHead());
+    if (this.together) this.together.tick(performance.now(), this.settings.others && !document.hidden, this.togetherLook(), null);
+    const b = this.shopBubble;
+    if (!b || b.classList.contains("hidden")) return;
+    if (performance.now() > this.shopBubbleUntil) {
+      b.classList.add("hidden");
+      return;
+    }
+    // 店の人が画面の外にいる時は、空いている所の下の方（下の釦の上）に尾の無い吹き出しで出す
+    const at = room.clerkOnScreen();
+    b.classList.toggle("off", !at);
+    const w = b.offsetWidth;
+    const maxX = Math.max(w / 2 + 8, free * canvas.width - w / 2 - 8);
+    const x = Math.max(w / 2 + 8, Math.min(maxX, (at?.x ?? free / 2) * canvas.width));
+    const y = Math.max(b.offsetHeight + 8, (at?.y ?? 0.68) * canvas.height - 6);
+    b.style.left = `${Math.round(canvas.left + x)}px`;
+    b.style.top = `${Math.round(canvas.top + y)}px`;
   }
 
   /** 自転車店の札を閉じた: 店先から道へ押して出る（配達の草案 40 章） */
@@ -5273,6 +5408,7 @@ export class Game {
     this.care = serviceCare(s, this.care);
     for (const d of this.deliveries) d.addTime(s.seconds);
     this.careWarned = 1;
+    this.shopTalk(L(`${s.name}、終わったよ。気をつけてね！`, `${tr(s.name)} done. Ride safe!`), "counter");
     this.hud.flash(L(`${s.name}　${fmtSeconds(s.seconds)}`, `${tr(s.name)}  ${fmtSeconds(s.seconds)}`), "ok");
     this.showRest(st, L(`${s.name}　${fmtSeconds(s.seconds)}経った`, `${tr(s.name)}: ${fmtSeconds(s.seconds)} passed`));
     void this.save();
@@ -5348,6 +5484,7 @@ export class Game {
     this.carCare[k] = serviceCar(s, this.carNow(k), k);
     for (const d of this.deliveries) d.addTime(s.seconds);
     this.fuelWarned = 1;
+    if (st.kind === "garage") this.shopTalk(L(`${s.name}、済んだよ！`, `${tr(s.name)} done!`), "lift");
     this.hud.flash(L(`${s.name}　−${price.toLocaleString("ja-JP")} 円`, `${tr(s.name)}  −${yen(price)}`), "ok");
     this.showRest(st, L(`${s.name}　${fmtSeconds(s.seconds)}経った`, `${tr(s.name)}: ${fmtSeconds(s.seconds)} passed`));
     void this.save();
@@ -6137,6 +6274,15 @@ export class Game {
     }
     this.updateSky(dt);
     this.updateTraffic(dt, pose);
+    // 店の中（自転車・車を店で買う草案 S3）: 交通は動かしたまま、町は描かず（読み込みだけ回す）、店の中の部屋を描く
+    const inside = this.shopInside();
+    if (inside !== this.shopWas) this.shopMoved(inside);
+    if (inside) {
+      this.view.frame(eye, target, fov, undefined, false);
+      this.drawShop(dt);
+      this.updateHud(t);
+      return;
+    }
     // 「横」が当たった時の小さい揺れ（配達の草案 39 章。動きを減らす設定では無し）
     const sh = this.view.yoseFx.shake();
     eye = { x: eye.x + sh.x, y: eye.y + sh.y, z: eye.z + sh.z };

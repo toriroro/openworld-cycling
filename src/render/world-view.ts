@@ -307,7 +307,8 @@ export class WorldView {
    * カメラを世界座標で置き、ストリーミングを進めて描く。
    * eye と target は世界座標（倍精度）。描画には原点からの相対で渡す。
    */
-  frame(eye: { x: number; y: number; z: number }, target: { x: number; y: number; z: number }, fov?: number, beforeRender?: () => void) {
+  /** draw が false なら、町の読み込みと位置の更新だけして描かない（店の中を描いている間。自転車・車を店で買う草案 S3） */
+  frame(eye: { x: number; y: number; z: number }, target: { x: number; y: number; z: number }, fov?: number, beforeRender?: () => void, draw = true) {
     if (Math.abs(eye.x - this.originX) > REBASE_DISTANCE || Math.abs(eye.z - this.originZ) > REBASE_DISTANCE) {
       this.originX = Math.round(eye.x / REBASE_UNIT) * REBASE_UNIT;
       this.originZ = Math.round(eye.z / REBASE_UNIT) * REBASE_UNIT;
@@ -366,6 +367,7 @@ export class WorldView {
       // 地面・道・建物に、濡れと積雪の式を足す（人・車・木には足さない）
       for (const g of [this.terrain.group, this.roadMeshes.group, this.buildings.group, this.districts.group, this.restStops.group, this.cutWalls.group, this.realBuildings?.group, this.realStreets?.group, this.landmarks?.group, this.beachProps?.group]) if (g) applyWeatherSurface(g);
     }
+    if (!draw) return;
     beforeRender?.();
     this.renderer.render(this.scene, this.camera);
   }
