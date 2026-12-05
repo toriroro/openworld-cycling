@@ -1382,6 +1382,11 @@ export class Game {
       onTap: (x, z) => {
         if (this.mapOverlay.warping && this.mode === "delivery") {
           // 配達では、押した所にいちばん近い自分の業者の営業所へ（配達の草案 45 章）
+          // 地図を開いている間に荷を受け取った時も、ここで止める
+          if (this.holdingCargo()) {
+            this.mapNote = { text: this.cargoWarpNote(), until: performance.now() + 4000 };
+            return;
+          }
           const d = nearestOf(this.market?.myDepots() ?? [], x, z);
           this.mapOverlay.close();
           if (d) this.warpToDepot(d);
@@ -1582,6 +1587,11 @@ export class Game {
     o.setWarpButton("拠点へ", list.length > 0, L(`地図を押すと、近い営業所へワープ（${list.length} か所）`, `Tap the map to warp to the nearest depot (${list.length})`));
     o.onWarpButton = () => {
       const now = this.market?.myDepots() ?? [];
+      // 荷を持ったまま営業所へ飛んで届け先へ近づけないようにする（2026-12-05 のユーザーの指定「ずるいので」）
+      if (now.length && this.holdingCargo()) {
+        this.mapNote = { text: this.cargoWarpNote(), until: performance.now() + 4000 };
+        return true;
+      }
       if (!now.length) {
         this.mapNote = { text: L("業者に入るか開業すると、営業所へワープできる", "Join or start a company to warp to its depots"), until: performance.now() + 4000 };
         return true;
@@ -1591,6 +1601,15 @@ export class Game {
       this.warpToDepot(now[0]);
       return true;
     };
+  }
+
+  /** 受け取った荷を持っているか（届け先へ向かっている注文がある） */
+  private holdingCargo(): boolean {
+    return this.deliveries.some((d) => d.phase === "dropoff");
+  }
+
+  private cargoWarpNote(): string {
+    return L("荷物を持っている間は、営業所へワープできない", "Can't warp to a depot while carrying an order");
   }
 
   /** 自分の業者の営業所の前の道へ移る */
