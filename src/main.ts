@@ -10,7 +10,7 @@ import { startM2 } from "./dev/m2-camera.ts";
 import { startPerfOverlay } from "./ui/perf-overlay.ts";
 import { Game } from "./game.ts";
 import * as account from "./online/account.ts";
-import { AccountPanel } from "./ui/account-panel.ts";
+import { AccountPanel, when } from "./ui/account-panel.ts";
 import { platform } from "./platform/index.ts";
 import { groundProbe, rayCheck } from "./render/raycheck.ts";
 import { type Quality, WorldView } from "./render/world-view.ts";
@@ -170,9 +170,24 @@ if (q.get("mode") === "m2" && devTools) {
     await account.noteLocalWrite();
     if (document.visibilityState === "hidden") void account.pushNow({ leaving: true });
   };
-  const accountLabel = () => {
+  // ホームのアカウントの行: 同期できている時は「いつまでの保存を同期したか」を出す（2026-12-05 のユーザーの指定。前は「送る前」などの状態の名前）。
+  // まだ送っていない分があっても、出すのは最後に同期した時刻。つながらない・食い違いなどは状態の名前のまま
+  let labelSeq = 0;
+  const accountLabel = async () => {
+    const no = ++labelSeq;
     const a = account.currentAccount() ?? account.expiredAccount();
-    game.title.setAccount(a ? L(`${a.loginId}・${account.SYNC_LABELS[account.syncState()]}`, `${a.loginId} · ${tr(account.SYNC_LABELS[account.syncState()])}`) : "ゲスト（ログインしていない）");
+    if (!a) {
+      game.title.setAccount("ゲスト（ログインしていない）");
+      return;
+    }
+    const s = account.syncState();
+    let text = L(account.SYNC_LABELS[s], tr(account.SYNC_LABELS[s]));
+    if (s === "synced" || s === "pending") {
+      const at = await account.lastSyncedAt();
+      if (no !== labelSeq) return;
+      text = at ? L(`${when(at)} まで同期済み`, `Synced up to ${when(at)}`) : L("まだ同期していない", "Not synced yet");
+    }
+    game.title.setAccount(L(`${a.loginId}・${text}`, `${a.loginId} · ${text}`));
   };
   accountLabel();
   account.onSyncState((s) => {

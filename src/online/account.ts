@@ -37,7 +37,8 @@ export type SyncState = "off" | "synced" | "pending" | "syncing" | "offline" | "
 export const SYNC_LABELS: Record<SyncState, string> = {
   off: "ゲスト（この端末だけ）",
   synced: "同期済み",
-  pending: "送る前",
+  // 「送る前」では伝わりにくかった（2026-12-05 のユーザーの指摘）
+  pending: "新しい分はまだ送っていない（自動で送る）",
   syncing: "送っている",
   offline: "サーバーにつながらない（つながったら送る）",
   conflict: "ほかの端末の保存と食い違っている",

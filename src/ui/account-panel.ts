@@ -21,7 +21,8 @@ const btn = (label: string, parent: HTMLElement, cls = "") => {
   return b;
 };
 
-const when = (ms: number) => (ms ? new Date(ms).toLocaleString(lang() === "en" ? "en-US" : "ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—");
+/** 同期した時刻（「12/5 11:20」の形。0 は「—」）。ホームのアカウントの行でも使う */
+export const when = (ms: number) => (ms ? new Date(ms).toLocaleString(lang() === "en" ? "en-US" : "ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—");
 
 /** 保存一式の中身の要約（世界ごと）。読めない項目は飛ばす */
 export function docLines(d: CloudDoc): string[] {
@@ -212,7 +213,7 @@ export class AccountPanel {
     this.row("ユーザー ID", a.loginId);
     this.row("登録番号", String(a.regNo));
     const sync = this.row("同期", acc.SYNC_LABELS[acc.syncState()]);
-    this.row("最後に送った", when(sent));
+    this.row("最後に同期した", when(sent));
     h("div", "account-note", L("遊んでいる間は自動で送る（保存のあと、1 分に 1 回まで）。アプリを閉じる時も送る。", "Sent automatically while you play (after saving, at most once a minute) and when you leave the app."), this.body);
     const actions = h("div", "account-actions", "", this.body);
     const send = btn("今すぐ送る", actions);

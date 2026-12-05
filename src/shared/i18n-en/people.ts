@@ -89,10 +89,10 @@ export const EN_PEOPLE: Readonly<Record<string, string>> = {
   // 同期の状態（src/online/account.ts の SYNC_LABELS）
   "ゲスト（この端末だけ）": "Guest (this device only)",
   同期済み: "Synced",
-  送る前: "Not sent yet",
+  "新しい分はまだ送っていない（自動で送る）": "Newer progress not sent yet (sends automatically)",
   送っている: "Sending…",
   "送っている…": "Sending…",
-  最後に送った: "Last sent",
+  最後に同期した: "Last synced",
   "サーバーにつながらない（つながったら送る）": "Offline (will send when connected)",
   ほかの端末の保存と食い違っている: "Conflicts with another device's save",
   ほかの端末で進んだ保存がある: "Newer save from another device",
