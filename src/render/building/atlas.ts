@@ -383,7 +383,31 @@ function signCell(c: Ctx, x: number, y: number, w: number, h: number, text: stri
       size -= 2;
       c.font = `700 ${size}px ${family}`;
     }
-    c.fillText(text, x + w / 2, y + h / 2 + 2);
+    const produce = text === "青果店", fish = text === "鮮魚店";
+    if (produce || fish) {
+      c.fillStyle = produce ? "#285647" : "#224f68";
+      c.fillRect(x, y, w, h);
+      c.fillStyle = "#f5ead0";
+      const cx = x + 40, cy = y + h / 2;
+      c.beginPath();
+      if (produce) {
+        c.ellipse(cx, cy + 6, 15, 13, 0, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.ellipse(cx + 7, cy - 12, 10, 5, -0.5, 0, Math.PI * 2);
+      } else {
+        c.ellipse(cx, cy, 17, 9, 0, 0, Math.PI * 2);
+        c.moveTo(cx - 13, cy);
+        c.lineTo(cx - 26, cy - 10);
+        c.lineTo(cx - 26, cy + 10);
+        c.closePath();
+      }
+      c.fill();
+      c.fillRect(x + 4, y + h - 7, w - 8, 3);
+      c.fillText(text, x + w * 0.60, y + h / 2 + 1);
+    } else {
+      c.fillText(text, x + w / 2, y + h / 2 + 2);
+    }
   } else {
     const ch = [...text];
     const size = Math.min(w * 0.7, (h - 26) / ch.length - 4);
@@ -428,14 +452,30 @@ export function makeAtlas(aniso: number): Atlas {
       const gx = x + 9 + i * ((w - 9) / 2), gw = (w - 9) / 2 - 9;
       glass(c, gx, y + 9, gw, h * 0.14, 1);
       glass(c, gx, y + h * 0.14 + 16, gw, h * 0.6, 1);
-      c.fillStyle = "rgba(225,228,226,0.5)";
-      c.fillRect(gx, y + h * 0.14 + 16, gw, h * 0.6);
-      c.fillStyle = "#b4b8ba";
+      const top = y + h * 0.14 + 16, pane = h * 0.6;
+      const lobby = c.createLinearGradient(0, top, 0, top + pane);
+      lobby.addColorStop(0, "rgba(193,207,209,0.66)");
+      lobby.addColorStop(0.55, "rgba(159,151,131,0.48)");
+      lobby.addColorStop(1, "rgba(69,72,70,0.72)");
+      c.fillStyle = lobby;
+      c.fillRect(gx, top, gw, pane);
+      c.fillStyle = "rgba(41,51,55,0.62)";
+      c.fillRect(gx + gw * (i ? 0.69 : 0.18), top + 3, gw * 0.07, pane - 3);
+      c.fillRect(gx, top + 3, gw, pane * 0.09);
+      c.fillStyle = "rgba(220,226,221,0.64)";
+      c.fillRect(gx, top + pane * 0.59, gw, 5);
+      const kick = c.createLinearGradient(gx, 0, gx + gw, 0);
+      kick.addColorStop(0, "#89939a");
+      kick.addColorStop(0.45, "#c4c9c8");
+      kick.addColorStop(1, "#919a9e");
+      c.fillStyle = kick;
       c.fillRect(gx, y + h * 0.74 + 22, gw, h * 0.26 - 26);
       reveal(c, gx, y + h * 0.14 + 16, gw, h * 0.6);
     }
-    c.fillStyle = "#7d8285";
-    c.fillRect(x + w / 2 + 14, y + h * 0.42, 6, h * 0.14);
+    c.fillStyle = "#3e4a4f";
+    c.fillRect(x + w / 2 + 15, y + h * 0.42 + 2, 8, h * 0.18);
+    c.fillStyle = "#d4d7d2";
+    c.fillRect(x + w / 2 + 13, y + h * 0.42, 5, h * 0.18);
   }
   shopFront(c, ...R("shopA"), SILVER, "ppdp", ["#b9a070", "#7f9a8c", "#a8756a", "#d6d0bd"]);
   shopFront(c, ...R("shopB"), BRONZE, "gdg", ["#c7b98f", "#8a8fa3", "#b58a5a"]);
@@ -483,7 +523,11 @@ export function makeAtlas(aniso: number): Atlas {
     const n = 4, m = 8, s = (w - 10) / n, t = (h - 10) / m;
     for (let i = 0; i < n; i++)
       for (let j = 0; j < m; j++) {
-        c.fillStyle = (i + j) % 2 ? "#bcd0d4" : "#a9c1c6";
+        // ガラスブロックの上は空の映り込み、下は奥の踊り場の陰で暗くする。
+        const reflection = c.createLinearGradient(0, y + j * t, 0, y + (j + 1) * t);
+        reflection.addColorStop(0, j < m / 2 ? "#c5d9d9" : "#829b9d");
+        reflection.addColorStop(1, j < m / 2 ? "#94b0b6" : "#657e83");
+        c.fillStyle = reflection;
         c.fillRect(x + 6 + i * s, y + 6 + j * t, s - 3, t - 3);
         lightUp(x + 6 + i * s, y + 6 + j * t, s - 3, t - 3, 0.55);
         c.fillStyle = "rgba(255,255,255,0.3)";
@@ -564,7 +608,26 @@ export function makeAtlas(aniso: number): Atlas {
       c.fillRect(gx - 3, py, 2, ph);
     }
   }
-  woodWin(c, ...R("shopWood"), WOOD, 2, 4, 0.22);
+  {
+    const [x, y, w, h] = R("shopWood");
+    woodWin(c, x, y, w, h, "#765a42", 2, 4, 0.22);
+    const panelY = y + h * 0.77, panelH = h * 0.18;
+    for (let leaf = 0; leaf < 2; leaf++) {
+      const left = x + 16 + leaf * (w / 2 - 12);
+      const boardW = (w / 2 - 20) / 4;
+      for (let board = 0; board < 4; board++) {
+        const tone = ["#82664c", "#947558", "#88694d", "#8c7056"][(board + leaf) % 4];
+        c.fillStyle = tone;
+        c.fillRect(left + board * boardW, panelY, boardW - 2, panelH);
+      }
+      c.fillStyle = "#503e30";
+      c.fillRect(left, panelY, boardW * 4, 4);
+      c.fillStyle = "#a38b6c";
+      c.fillRect(left, panelY - 4, boardW * 4, 3);
+      c.fillStyle = "#443c34";
+      c.fillRect(left + (leaf ? 3 : boardW * 4 - 8), y + h * 0.61, 5, h * 0.12);
+    }
+  }
   // 下半分に目隠しのフィルムを貼った窓（2 階の店）
   {
     slideWin(c, ...R("winFilm"), SILVER, {});

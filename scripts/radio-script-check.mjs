@@ -244,11 +244,13 @@ for (const f of readdirSync(triviaDir).filter((x) => x.endsWith(".json"))) {
   const t0 = JSON.parse(readFileSync(`${triviaDir}/${f}`, "utf8").replace(/^﻿/, ""));
   for (const t of t0.trivia ?? []) {
     const id = t.id ?? `${f}:?`;
-    if (!/^trivia\.[a-z]+\.\d\d$/.test(id)) E(id, "id の形が trivia.{ジャンル}.{2 桁} でない");
+    // 長めの雑学（Codex が作った組。2026-12-05。scripts/radio-longform-import.mjs）は trivia.radio.long.{組}.{2 桁}。ジャンルは本の genre で見る
+    const long = /^trivia\.radio\.long\.[a-z0-9]+\.\d\d$/.test(id);
+    if (!long && !/^trivia\.[a-z]+\.\d\d$/.test(id)) E(id, "id の形が trivia.{ジャンル}.{2 桁} か trivia.radio.long.{組}.{2 桁} でない");
     if (triviaIds.has(id)) E(id, "id が重なっている");
     triviaIds.add(id);
     if (!GENRES.includes(t.genre)) E(id, `ジャンル ${t.genre} を受け持つ語り手が voices.json に無い`);
-    else if (!id.startsWith(`trivia.${t.genre}.`)) E(id, `id とジャンル ${t.genre} が合わない`);
+    else if (!long && !id.startsWith(`trivia.${t.genre}.`)) E(id, `id とジャンル ${t.genre} が合わない`);
     if (!t.title) E(id, "題が無い");
     else if (triviaTitles.has(t.title)) E(id, `題が ${triviaTitles.get(t.title)} と重なっている`);
     else triviaTitles.set(t.title, id);

@@ -4,14 +4,15 @@
 //   2. 声を切って: 段落が字幕で出る
 //   3. 時計を大きく進めて点け直す: 読み込む本が替わり、前の本の声を捨てる
 //   4. 語りの途中で点ける: 次の本まで黙らず、次の段落から読む
-// 使い方: 開発の頁を開いておき（MAP_BASE、既定 5180）、npx tsx scripts/radio-trivia-check.mjs。結果は artifacts/radio-trivia/ に。
+// 使い方: 開発の頁を開いておき（MAP_BASE、既定 5180）、npx tsx scripts/radio-trivia-check.mjs。結果は artifacts/radio-trivia/ に（OUT で替える）。
+// TRIVIA_MATCH=long で長めの雑学（trivia.radio.long.*）だけを選ぶ
 
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { radioAt, cycleSeconds, gapAfter, triviaAt } from "../src/audio/radio.ts";
 
 const base = process.env.MAP_BASE || "http://localhost:5180";
-const out = "artifacts/radio-trivia";
+const out = process.env.OUT || "artifacts/radio-trivia";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const result = { errors: [], cases: [] };
@@ -46,6 +47,8 @@ await setup();
 const radio = () => page.evaluate(() => window.__dev.soundInfo().radio);
 const real = async () => (await page.evaluate(() => Date.now() - window.__dt * 1000)) / 1000;
 
+const MATCH = process.env.TRIVIA_MATCH ?? "";
+
 /** 今から after 秒より先で、次の本の始まりの lead 秒前になる時計のずれ（秒）と、その本の曲の番号。mid なら本の始まりから mid 秒の所 */
 async function nextEnd(lead, after = 0, mid = 0) {
   const r = await real();
@@ -53,7 +56,8 @@ async function nextEnd(lead, after = 0, mid = 0) {
   for (let s = after; s < after + cyc; s += 0.25) {
     const p = radioAt("trivia", r + s + lead);
     const g = p.t - p.song.dur;
-    if (p.gap && g >= 0 && g < 0.3) return { dt: s + (mid ? lead + mid : 0), index: p.song.index };
+    // TRIVIA_MATCH があれば、id にその語を含む本だけを選ぶ（長めの雑学を確かめる時は TRIVIA_MATCH=long。2026-12-05）
+    if (p.gap && g >= 0 && g < 0.3 && (!MATCH || triviaAt(p.song.index)?.id.includes(MATCH))) return { dt: s + (mid ? lead + mid : 0), index: p.song.index };
   }
   throw new Error("見つからない");
 }

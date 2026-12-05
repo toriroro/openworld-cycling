@@ -210,7 +210,8 @@ for (const job of jobs) {
     .slice(0, 12);
   const wavPath = `${WAV}/${job.station}/${job.key}.wav`;
   const outPath = `${OUT}/${job.station}/${job.key}.m4a`;
-  if (!force && items[job.key]?.sig === sig && existsSync(outPath)) {
+  // 外で作って取り込んだ声（目録の src に元の版。radio-longform-import.mjs）は、--force でも作り直さない
+  if ((items[job.key]?.src || (!force && items[job.key]?.sig === sig)) && existsSync(outPath)) {
     kept++;
     continue;
   }

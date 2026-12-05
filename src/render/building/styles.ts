@@ -151,7 +151,21 @@ function house(x: Ctx, old: boolean) {
   }
   const wm = k.out[wk], wt = k.tex[wk];
   walls(wm, f, b.base, yW, wc, wt);
-  for (const face of fc) band(k.out.trim, face, 0, face.len, b.base, y0 + fl - 0.05, 0.02, C_BASE, 1);
+  const foundation = old ? k.out.trim : k.out.mortar;
+  const foundationTex = old ? 1 : k.tex.mortar;
+  const foundationTint = old ? C_BASE : shade(C_BASE, 1.38);
+  const foundationStart = foundation.pos.length;
+  for (const face of fc) band(foundation, face, 0, face.len, b.base, y0 + fl - 0.05, 0.02, foundationTint, foundationTex);
+  if (!old) {
+    // 外壁がかぶさる基礎の上の縁を暗くする（現代の家だけ。基礎はモルタルの面）。
+    for (let i = foundationStart; i < foundation.pos.length; i += 3) {
+      if (foundation.pos[i + 1] > b.base) {
+        foundation.col[i] *= 0.64;
+        foundation.col[i + 1] *= 0.64;
+        foundation.col[i + 2] *= 0.64;
+      }
+    }
+  }
   const left = r(5) < 0.5;
   if (!old && b.floors === 2 && r(2) < 0.3) {
     // 玄関側の外装を角で折り返す。既存の外壁材を使い、縦張りは UV の向きだけで表す。
@@ -196,7 +210,17 @@ function house(x: Ctx, old: boolean) {
   } else {
     // 三角屋根。古い家と一部の家は勾配が急
     const pitch = x.roofKind === "tile" ? 0.5 : old ? 0.55 + 0.3 * r(3) : 0.42 + 0.4 * r(3);
-    gableRoof(k, f.c, longU ? f.U : f.F, longU ? f.hw : f.hd, longU ? f.hd : f.hw, yW, pitch, 0.4, 0.3, x.roofKind, x.roofCol, wallRef);
+    const verticalGable = !old && wk === "siding";
+    const gableWall = verticalGable ? { ...wallRef, col: shade(wc, 0.74) } : wallRef;
+    const gableUvStart = wm.uv.length;
+    gableRoof(k, f.c, longU ? f.U : f.F, longU ? f.hw : f.hd, longU ? f.hd : f.hw, yW, pitch, 0.4, 0.3, x.roofKind, x.roofCol, gableWall);
+    if (verticalGable) {
+      for (let i = gableUvStart; i < wm.uv.length; i += 2) {
+        const u = wm.uv[i];
+        wm.uv[i] = wm.uv[i + 1];
+        wm.uv[i + 1] = -u;
+      }
+    }
     top = yW + Math.min(f.hw, f.hd) * pitch + 0.7;
   }
 
@@ -347,6 +371,12 @@ function mansion(x0: Ctx) {
   if (lowFl) {
     walls(k.out.tilewall, f, b.base, y0 + lowFl * fh, lowCol, k.tex.tilewall);
     walls(wm, f, y0 + lowFl * fh, yMain, wc, wt);
+  } else if (wk === "tilewall" && wc === TILEWALL[2]) {
+    // ベランダの側は砂色のタイル、妻側はアイボリーのタイル。
+    for (const face of fc) {
+      const color = face === fc[0] ? TILEWALL[1] : wc;
+      band(wm, face, 0, face.len, b.base, yMain, 0, color, wt);
+    }
   } else walls(wm, f, b.base, yMain, wc, wt);
   const stairLeft = r(3) < 0.5;
   if (setTop) {
@@ -510,7 +540,7 @@ function deepTurn(x: Ctx): Ctx {
 }
 
 /** 1 階の店の正面（ガラスの面かシャッター）を a0〜a1 に張る */
-function shopGlass(k: Kit, fc: Face, a0: number, a1: number, y: number, seed: number, shut: boolean) {
+function shopGlass(k: Kit, fc: Face, a0: number, a1: number, y: number, seed: number, shut: boolean, singleEntrance = false, frontage?: Rect) {
   const A = k.atlas.cell;
   const w = a1 - a0;
   if (shut) {
@@ -519,7 +549,16 @@ function shopGlass(k: Kit, fc: Face, a0: number, a1: number, y: number, seed: nu
     return;
   }
   const n = w > 7 ? 2 : 1;
-  for (let i = 0; i < n; i++) pic(k, fc, a0 + (w * i) / n, y, w / n, 2.55, unit(seed, 70 + i) < 0.5 ? A.shopA : A.shopB, unit(seed, 72 + i) < 0.5);
+  const displayBay = singleEntrance && n === 2 ? Math.floor(unit(seed, 74) * n) : -1;
+  for (let i = 0; i < n; i++) {
+    let cell = frontage ?? (unit(seed, 70 + i) < 0.5 ? A.shopA : A.shopB);
+    if (i === displayBay) {
+      // shopA の左の 2 区画は陳列の窓、3 区画目が扉。幅の広い店は片方を陳列だけにして、入口を 1 つにする。
+      const [u0, v0, u1, v1] = A.shopA;
+      cell = [u0, v0, (u0 + u1) / 2, v1];
+    }
+    pic(k, fc, a0 + (w * i) / n, y, w / n, 2.55, cell, unit(seed, 72 + i) < 0.5);
+  }
 }
 
 const signOf = (b: Building) => (b.sign ?? b.seed) % 32;
@@ -560,16 +599,20 @@ function shop(x: Ctx) {
   const sign = signOf(b);
   if (b.floors >= 2) {
     // 2 階の窓と、階の境の帯
-    fbox(k.out.trim, front, -0.06, L + 0.06, y0 + 3.5, y0 + 3.62, 0.12, 0.2, capCol, true);
     const cell = r(5) < 0.35 ? A.wood : r(5) < 0.7 ? A.winA : A.bldg;
     const n = Math.max(2, Math.floor(L / 2.5)), step = L / n;
-    for (let i = 0; i < n; i++) pic(k, front, step * (i + 0.5) - 0.65, y0 + 4.15, 1.3, 1.5, cell, i % 2 === 0, off);
+    const sash = b.floors === 2 && cell !== A.bldg;
+    const sillTop = y0 + (sash ? 4.15 : 3.62);
+    const sillColor = sash ? shade(C_STEEL, 0.85) : capCol;
+    fbox(k.out.trim, front, -0.06, L + 0.06, sillTop - (sash ? 0.18 : 0.12), sillTop, 0.12, sash ? 0.32 : 0.2, sillColor, true);
+    const windowWidth = sash ? Math.min(1.95, step * 0.75) : 1.3;
+    for (let i = 0; i < n; i++) pic(k, front, step * (i + 0.5) - windowWidth / 2, y0 + 4.15, windowWidth, 1.5, cell, i % 2 === 0, off);
     signBand(k, front, 0.3, L - 0.3, y0 + 2.75, 0.68, 0.14 + 0.12, sign);
   } else {
     // 平屋: 立ち上げた壁に大きな看板
     signBand(k, front, 0.3, L - 0.3, y0 + 2.9, Math.min(1.0, yTop - y0 - 3.1), 0.14 + 0.12, sign);
   }
-  shopGlass(k, { ...front, p0: on(front, 0, 0.12, 0) }, 0.4, L - 0.4, y0 + 0.08, b.seed, r(6) < 0.16);
+  shopGlass(k, { ...front, p0: on(front, 0, 0.12, 0) }, 0.4, L - 0.4, y0 + 0.08, b.seed, r(6) < 0.16, true);
   if (r(7) < 0.45) tent(k, front, 0.25, L - 0.25, y0 + 2.74, 1.15, pick(TENT, b.seed >> 3));
   if (sign < 16 && r(8) < 0.4 && b.floors >= 2) sideSign(k, front, r(9) < 0.5 ? 0.3 : L - 0.3, y0 + 3.8, y0 + 6.0, 0.55, sign);
   // 横と裏
@@ -588,7 +631,11 @@ function oldShop(x: Ctx) {
   const wk: WallKind = t < 0.45 ? "lap" : t < 0.75 ? "plaster" : "cedar";
   const wc = wk === "lap" ? pick(LAP, b.tone) : wk === "plaster" ? pick(OLD_MORTAR, b.tone) : pick(CEDAR, b.tone);
   const wm = k.out[wk], wt = k.tex[wk];
-  walls(wm, f, b.base, yW, wc, wt);
+  if (wk === "cedar" && b.floors >= 2) {
+    // 2 階建ての杉板の店は、正面を塗り壁にして木の窓枠を見せ、横と裏は杉板のまま。
+    band(k.out.plaster, fc[0], 0, fc[0].len, b.base, yW, 0, pick(OLD_MORTAR, b.tone), k.tex.plaster);
+    for (const face of fc.slice(1)) band(wm, face, 0, face.len, b.base, yW, 0, wc, wt);
+  } else walls(wm, f, b.base, yW, wc, wt);
   const pitch = x.roofKind === "tile" ? 0.5 : 0.45;
   gableRoof(k, f.c, f.U, f.hw, f.hd, yW, pitch, 0.5, 0.2, x.roofKind, x.roofCol, { m: wm, tex: wt, col: wc });
   const [front, right, back, left] = fc;
@@ -624,7 +671,7 @@ function tenant(x: Ctx) {
   const wc = wk === "tilewall" ? pick(TILEWALL, b.tone + 1) : pick(RC, b.tone);
   const wm = k.out[wk], wt = k.tex[wk];
   walls(wm, f, b.base, yW, wc, wt);
-  flatRoof(k, f, yW, 0.6, wm, wt, wc, C_DARK);
+  flatRoof(k, f, yW, 0.6, wm, wt, shade(wc, 0.64), C_ALUMI);
   const stairLeft = r(2) < 0.5;
   rooftop(k, f, yW + 0.6, wm, wt, wc, true, r(3) < 0.5, stairLeft ? -1 : 1);
   const [front, right, back, left] = fc;
@@ -634,7 +681,7 @@ function tenant(x: Ctx) {
   // 1 階: 上の階への入口と、店
   const e0 = stairLeft ? 0.3 : L - 1.5;
   pic(k, front, e0, y0 + 0.08, 1.2, 2.25, A.doorGlass);
-  fbox(k.out.trim, front, e0 - 0.15, e0 + 1.35, y0 + 2.42, y0 + 2.52, 0, 0.7, C_ALUMI, true);
+  fbox(k.out.trim, front, e0 - 0.25, e0 + 1.45, y0 + 2.42, y0 + 2.76, 0, 1.25, C_ALUMI, true);
   const s0 = stairLeft ? 1.8 : 0.35, s1 = stairLeft ? L - 0.35 : L - 1.8;
   shopGlass(k, front, s0, s1, y0 + 0.08, b.seed, r(4) < 0.14);
   signBand(k, front, s0 - 0.1, s1 + 0.1, y0 + 2.8, 0.7, 0.16, sign);
@@ -674,7 +721,8 @@ function strip(x: Ctx) {
   const sign = signOf(b);
   for (let i = 0; i < n; i++) {
     const a = i * uw;
-    shopGlass(k, front, a + 0.35, a + uw - 0.35, y0 + 0.08, b.seed + i * 11, r(10 + i) < 0.15);
+    const frontage = (sign + i) % 2 === 0 ? A.shopA : A.shopB;
+    shopGlass(k, front, a + 0.35, a + uw - 0.35, y0 + 0.08, b.seed + i * 11, r(10 + i) < 0.15, false, frontage);
     signBand(k, front, a + 0.12, a + uw - 0.12, y0 + 2.85, Math.min(0.95, yW - y0 - 2.95), 0.2, (sign + i * 9) % 32);
     pic(k, back, L - a - uw + 0.8, y0 + 0.1, 0.9, 2.05, A.doorApt);
     if (r(20 + i) < 0.7) acUnit(k, back, L - a - uw + 2.6, y0 + 0.05);
@@ -866,11 +914,31 @@ function office(x: Ctx) {
     pic(k, front, e0, y0 + 0.08, 2.0, 2.4, A.doorGlass);
     fbox(k.out.trim, front, e0 - 0.2, e0 + 2.2, y0 + 2.6, y0 + 2.72, 0, 1.2, C_ALUMI, true);
     const s0 = side < 0 ? 3.0 : 0.4, s1 = side < 0 ? L - 0.4 : L - 3.0;
-    shopGlass(k, front, s0, s1, y0 + 0.08, b.seed, r(5) < 0.1);
+    // 長い 1 階の店は、入口を 1 つにして残りを陳列の窓にする。
+    const shopWidth = s1 - s0;
+    const closed = r(5) < 0.1;
+    if (shopWidth >= 18 && !closed) {
+      const split = side < 0 ? s0 + shopWidth * 0.38 : s1 - shopWidth * 0.38;
+      const [u0, v0, u1, v1] = A.shopA;
+      const display: Rect = [u0, v0, (u0 + u1) / 2, v1];
+      pic(k, front, s0, y0 + 0.08, split - s0, 2.55, side < 0 ? A.shopB : display);
+      pic(k, front, split, y0 + 0.08, s1 - split, 2.55, side < 0 ? display : A.shopB);
+    } else {
+      shopGlass(k, front, s0, s1, y0 + 0.08, b.seed, closed);
+    }
     signBand(k, front, s0 - 0.1, s1 + 0.1, y0 + 2.85, 0.7, 0.16, signOf(b));
   } else {
     // ロビー: ガラスを並べ、真ん中に風除室と庇
+    const lobbyPanels = k.out.atlas;
+    const lobbyStart = lobbyPanels.pos.length;
     fill(k, gfront, 0.4, L - 0.4, y0 + 0.08, Math.min(3.4, h1 - 0.7), 1.8, 0.12, A.glassPanel);
+    // ロビーのガラスは、上に明るい空、下に暗い路面を映す（頂点の色だけ）。
+    for (let i = lobbyStart; i < lobbyPanels.pos.length; i += 3) {
+      const upper = lobbyPanels.pos[i + 1] > y0 + 1;
+      lobbyPanels.col[i] *= upper ? 1.35 : 0.45;
+      lobbyPanels.col[i + 1] *= upper ? 1.55 : 0.55;
+      lobbyPanels.col[i + 2] *= upper ? 1.65 : 0.60;
+    }
     vestibule(k, gfront, L / 2, y0, 0.12, 3.2, 1.8);
     if (!deep) fbox(k.out.trim, front, L / 2 - 3.2, L / 2 + 3.2, y0 + h1 - 0.95, y0 + h1 - 0.75, 0, 3.0, C_ALUMI, true);
     // 植え込みの箱
