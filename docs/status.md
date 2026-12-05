@@ -227,6 +227,17 @@
 - App Store に出すアプリを本番のサイトを読む形にした（ユーザーの決定「直してから出す」。`docs/ios-release.md`「サイトを読む形」）のに合わせ、試し用の読み先 `delivery-rivals-dev`（https://delivery-rivals-dev.kaerukun-dev.workers.dev、`wrangler.jsonc` の `env.dev`）を初めて出した。中身は `2c39755`（本番の 23 回目と同じ）。きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。`wrangler deploy --env dev` の版は `833dbf22`。
 - 確かめたこと: `/data/hokkaido/…` は 404、頁・`version.json`（`2c39755-mx8ma1pn`）・`radio/voice/script.json`・`/api/config`・`/legal/privacy` は 200。ログインは `not_configured`（秘密 `PASSWORD_PEPPER` がまだ無い。ユーザーが本番と同じ値を入れる）。作業ツリーはつなぎを先に外してから片付けた。
 
+### デプロイの記録（2026-12-05、31 回目。建物の見た目の手直し・ラジオの長い雑学 67 本。ユーザーの指定「内容を確認してから取り込んでデプロイ」）
+
+- `bf82c20` まで。30 回目からの違いは `bf82c20` だけ（Codex の Dot の受け渡し `G:\CodexAssets\openworld-cycling\handoff-claude`）:
+  - 建物の絵と型の手直し（ロビーのガラス、店の腰板・看板の絵、住宅の基礎、テナントのパラペットと庇など）
+  - 雑学の局に長めの話を 67 本（経済 34・宇宙 33、段落の声 492）。雑学は全部で 127 本、目録の版 19。2026 年の振り返り 33 本は、確かめた中に誤りが 12 本あったので入れていない
+- 英訳はまだ無い。英語にしている人には、この 67 本の字幕が空で出る（声は日本語のまま流れる）。Dot への頼み事は `docs/radio/longform-en-request.md`。届いたら `node scripts/radio-longform-import.mjs --en <英訳の JSON>` で入れ直す。
+- 組み立て方は 30 回目と同じで、きれいな作業ツリーを使った。島のデータは作り直し、本体の物とは `builtAt` だけが違う。ホームの曲は本体から写した。`dist/data/hokkaido` は無い。dist は 122.5MiB、1,535 ファイル。
+- 型の確かめが通った（組み立ての中）。単体の検査は本体で 624 件が通った。長い雑学が局で流れることを開発サーバーで確かめた（`TRIVIA_MATCH=long node scripts/radio-trivia-check.mjs`、失敗 0）。D1 の表の変更は無い。`wrangler deploy` の版は `b3ab556f`。
+- 本番で確かめたこと: 30 回目と同じ物が 200（`version.json` は `bf82c20-mxaayblz`）、`/data/hokkaido/…` の 2 つは 404。`radio/voice/manifest.json` は版 19 で長い話の声 492、`script.json` は雑学 127 本、長い話の声（space.24・econ.34）が 200。配った main の JS に長い話の 67 本が入っている。
+- 本番の画面と iPhone では確かめていない。作業ツリーは、つなぎを先に外してから片付けた。
+
 ### デプロイの記録（2026-12-05、30 回目。荷物を持っている間は営業所へワープできない。ユーザーの指定「デプロイして」）
 
 - `286581b` まで。29 回目からの違いは `286581b` だけ: 受け取った荷物を持っている間は、地図の「拠点へ」で営業所へワープできず「荷物を持っている間は、営業所へワープできない」と出す。
