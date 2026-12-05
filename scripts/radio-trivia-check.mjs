@@ -5,7 +5,7 @@
 //   3. 時計を大きく進めて点け直す: 読み込む本が替わり、前の本の声を捨てる
 //   4. 語りの途中で点ける: 次の本まで黙らず、次の段落から読む
 // 使い方: 開発の頁を開いておき（MAP_BASE、既定 5180）、npx tsx scripts/radio-trivia-check.mjs。結果は artifacts/radio-trivia/ に（OUT で替える）。
-// TRIVIA_MATCH=long で長めの雑学（trivia.radio.long.*）だけを選ぶ
+// TRIVIA_MATCH=long で長めの雑学（trivia.radio.long.*）だけを選ぶ。RADIO_LANG=en で英語の画面にする（声を切った時の英語の字幕を見る）
 
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -41,7 +41,7 @@ async function setup() {
     window.__dev.game.phone.setApp("radio");
   });
 }
-await page.goto(`${base}/?play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1`);
+await page.goto(`${base}/?play=delivery&fresh=1&unlock=all&notitle=1&time=11&weather=clear&touch=1${process.env.RADIO_LANG ? `&lang=${process.env.RADIO_LANG}` : ""}`);
 await setup();
 
 const radio = () => page.evaluate(() => window.__dev.soundInfo().radio);

@@ -9,31 +9,31 @@
       "parts": [
         {
           "text": "駅前のお店で、焼きたての丸パンに値札が付いています。もし小麦粉が一袋安く買えたら、明日からパンも安くなるでしょうか。今日は、値札の数字と、作るのにかかったお金を分けて考えてみます。",
-          "en": ""
+          "en": "At the shop by the station, there's a price tag on a freshly baked roll. If the baker got a sack of flour a little cheaper, would the rolls cost less tomorrow? Let's look at the number on the tag and the money it took to make the roll."
         },
         {
           "text": "島に小さなパン屋があると想像してください。パンを一つ作るには、小麦粉や酵母、包みにする紙を使います。そこに、こねる人の時間、オーブンの電気、机や棚の手入れも加わります。",
-          "en": ""
+          "en": "Imagine a little bakery on the island. Each roll takes flour, yeast and paper for wrapping. Then there's someone's time kneading dough, electricity for the oven, and the upkeep of the worktable and shelves."
         },
         {
           "text": "粉が安くなった日に電気代が上がれば、作るためのお金が全体では減らないこともあります。逆に、同じ電気で焼ける数が増えれば、一つ分の負担を小さくできるかもしれません。",
-          "en": ""
+          "en": "If electricity goes up the day flour gets cheaper, the total cost might not fall at all. On the other hand, if the baker can bake more rolls with the same electricity, each roll might cost less to make."
         },
         {
           "text": "ここで、作るためのお金が「費用」。お客さんに示す金額が「価格」です。費用は店が値段を考える出発点の一つ。実際の価格には、お客さんがいくらなら買うか、近くにどんな店があるか、今日のうちにどれだけ売りたいかも関わります。同じパン屋が、夕方だけ少し値引きするのも、昼に使った粉の量が減るからではありません。",
-          "en": ""
+          "en": "The money spent making a roll is its cost. The amount on the tag is its price. Cost is one starting point for setting a price, along with what customers will pay, what other shops are nearby and how much the baker wants to sell today. And when the same bakery takes a little off in the evening, it isn't because less flour went into the dough at noon."
         },
         {
           "text": "では、材料が安くなっても値段を変えない店は、どこかで余分に取っているのでしょうか。先月は売れ残りが多かったかもしれませんし、次にオーブンを買い替えるお金を残すこともあります。反対に、値段を上げず、扱う品を絞ってしのぐ店もあります。値札一枚から、お店の事情をすべて言い当てることはできません。",
-          "en": ""
+          "en": "If ingredients get cheaper and the shop keeps its price, is it charging more than it needs to? Maybe it had a lot of unsold bread last month, or it's setting money aside for the next oven. Another shop might keep prices steady by baking fewer varieties. A single price tag can't tell you the whole story."
         },
         {
           "text": "たとえば、同じ一枚の天板でも、少ない注文に合わせて一個だけ焼く日と、六個まとめて焼く日では、一個に割り振る電気代は違います。どこまで注文をまとめられるかにも、店の工夫が隠れています。",
-          "en": ""
+          "en": "Take one baking tray. On a quiet day the baker might use it for a single roll, but on another day six can go in together, so the electricity cost per roll differs. Working out which orders can go into the oven together is part of the baker's craft."
         },
         {
           "text": "パンの袋を受け取るとき、その中に入っているのはパン一つです。でも値札が支えているのは、明日も同じ時間に焼き上がるまでの、ひと続きの仕事なのですね。わたしはそれを考えると、開店前のまだ静かな商店街まで、少しにぎやかに見えてきます。",
-          "en": ""
+          "en": "When you take the bag, there's just one roll inside. Yet its price supports all the work it takes to have another batch ready at the same time tomorrow. Thinking of that, I can almost see the shopping street stirring while it's still quiet before opening time."
         }
       ]
     },
@@ -46,31 +46,31 @@
       "parts": [
         {
           "text": "棚に、同じ種類のお茶が二袋あります。一袋は三百円でもう一袋は四百円。どちらがお買い得かと聞かれたら、わたしなら、まず裏側に書いてある量を見ます。今日は、袋の大きさに惑わされない比べ方です。",
-          "en": ""
+          "en": "Two packets of the same tea sit on a shelf. One costs 300 yen and the other 400. Ask me which is the better buy and I'd turn them over to check how much tea is inside. The size of a packet can be misleading."
         },
         {
           "text": "ここからは架空のお店の話です。三百円の袋には茶葉が百グラム、四百円の袋には二百グラム入っていたとしましょう。大きい袋の値段を半分にすると、百グラムあたり二百円。小さい袋は同じ量にそろえると三百円です。一袋の支払いは小さいほうが安く、茶葉の量をそろえた値段では大きいほうが安い。比べるものが違うと、答えが入れ替わります。",
-          "en": ""
+          "en": "Imagine a shop where the 300-yen packet holds 100 grams of tea leaves and the 400-yen packet holds 200 grams. Halve the price of the larger one and you get 200 yen per 100 grams, compared with 300 yen for the same amount in the smaller packet. The small packet costs less to take home, but the large one costs less for the same weight of tea. The answer changes with the question."
         },
         {
           "text": "量をそろえて見た値段を「単位価格」と言います。でも、店先で百グラムあたりの金額が安いと分かっても、大袋がいつも良いとは限りません。飲み切る前に香りが落ちる、一度に払うお金はできるだけ少なくしたい、初めての味なので試してみたい。どれも小さい袋を手に取る、きちんとした理由です。",
-          "en": ""
+          "en": "The price for a standard quantity is called the unit price. Even when the larger packet costs less per 100 grams, it isn't always the better choice. The tea might lose its aroma before you finish it, you might want to spend less today, or you might just want to try a new flavor. Any of those is a good reason to pick the smaller packet."
         },
         {
           "text": "同じ考え方は、値札が変わらなかったときにも使えます。前と同じ大きさの箱に見えて、前より中身が少なければ、一つあたりに払う金額は増えます。",
-          "en": ""
+          "en": "The same comparison works even when the price tag hasn't changed. If the box looks the same size but holds fewer items than before, you're paying more per item."
         },
         {
           "text": "もちろん茶葉とティーバッグのように、使い方が違うものを、重さだけで比べると見落とすこともあります。まず中身をそろえ、次に自分にとっての使い勝手を考える。この順番なら、数字が決めきれない部分も見えてきます。",
-          "en": ""
+          "en": "Weight alone can miss something when products are used differently, as loose tea and tea bags are. Compare equal quantities first, then think about which suits the way you make tea. That's where you can see what the numbers leave open."
         },
         {
           "text": "重さにそろえるほかにも、洗剤なら一回で使う量、飲み物なら一杯作れる量で比べると、選びやすい場合があります。どの品でも同じ単位を使うより、使う場面を思い浮かべて、ものさしを選ぶのがこつです。",
-          "en": ""
+          "en": "Weight isn't the only measure. For detergent, the amount needed for one wash can be a useful basis for comparison, and for a drink, the amount that makes one cup. Rather than using one unit for everything, picture how you'll use it and choose your measure to match."
         },
         {
           "text": "ちなみに、よく使うものを大袋で買う人と、少しずつ別の味を楽しむ人では、同じ棚の前で別の答えになって自然です。値札に一つ、小さなものさしを添えておけば、今日はどっちにしようと迷う時間も、案外楽しいかもしれません。",
-          "en": ""
+          "en": "Someone who regularly uses a lot of one thing and someone who likes to try different flavors a little at a time can reasonably choose different packets from the same shelf. With a little yardstick to go with the price tag, deciding which one to take today might even be enjoyable."
         }
       ]
     },
@@ -83,31 +83,31 @@
       "parts": [
         {
           "text": "今日は、たくさんの値札を一つの数字にまとめる話です。物価が上がったと聞いて、「いつも頼む飲み物は同じ値段だけどな」と思ったことはありませんか。じつは、その二つは矛盾しません。",
-          "en": ""
+          "en": "Today we're putting a whole collection of price tags into a single number. Have you ever heard that prices are up and thought, “But the drink I always order costs the same”? Both can be true."
         },
         {
           "text": "架空の二つの家の買い物を想像してください。一軒では、毎週パンを買い、自転車で出かけます。もう一軒では、家でよくご飯を炊き、出かけるときはバス代がかかります。パンだけが値上がりしたら、同じ島に住んでいても、家計の感じ方は違うでしょう。逆に、バスの運賃が変われば、いつもの出費を大きく見直すのは、もう一軒のほうかもしれません。",
-          "en": ""
+          "en": "Imagine two households on the island. One buys bread every week and gets around by bicycle, while the other often cooks rice at home and pays bus fares. If only bread goes up, the two households will feel it differently even though they live on the same island. If bus fares change instead, it might be the other household that has to rethink its usual spending."
         },
         {
           "text": "そこで、社会全体の目安を作るときには、家計が買う代表的な品やサービスを集めて、一つの大きな買い物かごに見立てます。たくさんのお金が使われるものほど、全体に強く反映させます。",
-          "en": ""
+          "en": "To get a measure for society as a whole, picture a big shopping basket filled with representative goods and services that households buy. The more money households spend on something, the more weight it gets in the overall figure."
         },
         {
           "text": "同じ一割の値上がりでも、年に一度だけ買うものと毎月使うものを、全部同じ一票として数えるわけではありません。こうして値段の動きを追う代表が、消費者物価指数です。",
-          "en": ""
+          "en": "Even if two prices both rise by 10 percent, something bought once a year and something used every month don't automatically get one equal vote each. A familiar measure that tracks price changes this way is the Consumer Price Index."
         },
         {
           "text": "これは、ある家が先月より何円多く使ったかを表す表とは別です。同じ値段のお茶を二袋から三袋に増やせば、支出は増えますが、お茶の値段は変わりません。指数が見ようとしているのは、同じようなものを買うときの値段の変化です。たくさんの家の買い方をもとにした数字なので、ご自分の買い物かごとは、中身も重みも少しずつ違います。",
-          "en": ""
+          "en": "That index serves a different purpose from an account of how many more yen one family spent this month than last. Buy three packets of tea instead of two at the same price and your spending goes up even though tea hasn't become more expensive. The index tracks what it costs to buy comparable things. Since it draws on many households, both the contents of its basket and their weights will differ a little from yours."
         },
         {
           "text": "値段の動きを先月と比べたのか、去年の同じ月と比べたのかでも、数字の意味は違います。冬に暖房を使うような毎年の習慣があるとき、季節をそろえて見ると分かりやすくなることもあります。",
-          "en": ""
+          "en": "The figure also means different things depending on whether prices are compared with last month or the same month last year. For recurring seasonal habits like using the heating in winter, comparing the same season can make the figures easier to understand."
         },
         {
           "text": "わたしは、物価の数字を聞いたら、まず「大きなかごでは、どうだったんだろう」と考えます。それから、自分の小さなかごを見直すと、数字が大きく動いたときも、そうでないときも、自分の暮らしで何が変わったかを落ち着いて考えられます。",
-          "en": ""
+          "en": "When I hear a figure for prices, my first thought is, “What happened to that big basket?” Then I look at my own little one. Whether the figure moved a lot or hardly at all, I can take my time and see what's changed in my own life."
         }
       ]
     },
@@ -120,31 +120,31 @@
       "parts": [
         {
           "text": "お給料の明細に書かれる金額と、その金額で買えるもの。ふだんは一緒に考えがちですが、二つが違う方向へ動くこともあります。今日は、数字と、数字で届く暮らしの話をします。",
-          "en": ""
+          "en": "There's the amount on a payslip, and there's what that money buys. We often think of them together, but they can move in opposite directions. Today we're looking at a number and the kind of life it will pay for."
         },
         {
           "text": "もし、ある人がひと月に受け取るお給料が少し増えたとしましょう。去年も今年も、昼ごはんや移動にかかる値段が同じなら、増えた分で、帰りにもう一つ好きなものを買えるかもしれません。けれど、普段買う品や使うサービスの値段が、お給料より速く上がったらどうでしょう。受け取る金額は増えても、去年と同じ買い方をするため、前より財布のやりくりが難しくなります。",
-          "en": ""
+          "en": "Suppose someone's monthly pay goes up a little. If lunch and travel cost the same as last year, the extra money might buy a little something on the way home. But what if the goods and services they usually buy have gone up faster than their pay? Even with more money coming in, it can take more juggling to afford last year's shopping."
         },
         {
           "text": "明細に載る賃金の金額そのものの動きを見るのが「名目賃金」。そのお金で買える量という見方に寄せたものが「実質賃金」です。統計では、いろいろな品やサービスの値段をまとめた物価の指数を使って、賃金の変化を調整します。名前は少し堅いですが、明細の金額を読んでから、お店の棚を見てみる、と考えると想像しやすくなります。",
-          "en": ""
+          "en": "Nominal wages track the actual amounts on payslips. Real wages look at how much those amounts can buy. To measure them, statisticians adjust wage changes using an index that brings together prices for various goods and services. The terms are a bit formal, but picture reading your payslip and then looking at the shop shelves."
         },
         {
           "text": "街のニュースで使われる実質賃金は、誰か一人の明細を計算し直したものではありません。例えば、架空の島の二人が同じ金額のお給料を受け取っていても、一人はバスを毎日使い、もう一人は徒歩で通うなら、運賃が変わった日の感じ方は異なります。",
-          "en": ""
+          "en": "The real wages you hear about in the news aren't worked out by adjusting one person's payslip. Imagine two people on an island earning the same amount, one taking the bus every day and the other walking to work. A fare change will feel different to each of them."
         },
         {
           "text": "さらに、ひと月の給料は働いた時間や臨時の手当でも動きます。仕事の条件を見比べるときには、何の数字が増えたのかも大切です。",
-          "en": ""
+          "en": "A month's pay can also change with hours worked or a one-off allowance. When comparing working conditions, it matters which figure has gone up."
         },
         {
           "text": "時間で支払われる仕事なら、一時間の給料が変わらなくても、働く時間が増えた月には、明細の額が増えます。給料を生活費と比べるのか、同じ一時間の仕事を比べるのかで、見たい場所も変わってきます。",
-          "en": ""
+          "en": "An hourly worker can see a bigger number on the payslip after working longer hours, even at exactly the same hourly rate. You'd look at different figures to compare pay with living expenses and to compare what one hour of work earns."
         },
         {
           "text": "給料の数字が増えたという話を聞いたら、使い道も一緒に思い出してみてください。同じ金額が昨日より少し遠くまで届くことも、近くで止まってしまうこともある。二つのものさしがあると、その変化を言い分けられます。",
-          "en": ""
+          "en": "When you hear that wages have risen, think about what the money will be spent on, too. The same amount might stretch a little farther than yesterday or run out sooner. Having both measures lets you say which change took place."
         }
       ]
     },
@@ -157,31 +157,31 @@
       "parts": [
         {
           "text": "「値上がりが落ち着いた」と聞いて出かけたら、値札が前より高いまま。話が違うように聞こえますね。今日は、値段の高さと、値段が上がる速さの違いです。",
-          "en": ""
+          "en": "You hear that price rises have eased, then head out and find the price tags are still higher than they used to be. That sounds like a contradiction. The distinction is between how high a price is and how fast it's rising."
         },
         {
           "text": "たとえ話をしましょう。いつも買う飲み物が、最初は百円。次の年には百十円、その次は百十一円だったとします。去年に比べて上がる勢いはずいぶん小さくなりました。",
-          "en": ""
+          "en": "Suppose the drink you usually buy starts out at 100 yen. The next year it's 110 yen, and the year after that it's 111. The price is rising much more slowly than it did the year before."
         },
         {
           "text": "でも、最後の年に付いている百十一円の値札は、三つの中でいちばん高い。買う人が「まだ高いですね」と言い、値上がりの速さを見る人が「上がり方は落ち着きましたね」と言っても、どちらも同じ値札の話をしています。",
-          "en": ""
+          "en": "Yet that final price of 111 yen is the highest of the three. A shopper saying “It's still expensive” and someone tracking the rate saying “The rise has slowed” can both be talking about exactly the same tag."
         },
         {
           "text": "ニュースで使う「インフレ」は、経済全体で、いろいろな品やサービスの値段が持続的に上がることです。さっきの飲み物は、上がる速さを考えるための例で、一品だけを見て世の中全体がインフレだとは決めません。入荷の時期に合わせて安くなった野菜と、料金が上がったサービスが、同じ月にあってもおかしくないのです。",
-          "en": ""
+          "en": "Inflation, as the term is used in the news, means a sustained rise in the prices of a range of goods and services across the economy. The drink illustrates a rate of increase, but one item alone can't tell us that the whole economy is experiencing inflation. Vegetables can get cheaper when supplies come in, even in a month when a service raises its fees."
         },
         {
           "text": "反対に、物価全体が持続的に下がることをデフレと呼びます。安いなら歓迎したいところですが、下がる理由と期間によって話は変わります。売れ行きが弱く、店が値下げを続けて、働く時間や給料が減るようなことが重なると、買い物のしやすさが良くなるとは限りません。品物が一つ安くなったのと、経済全体が長く縮こまるのとは、分けて考えたいところです。",
-          "en": ""
+          "en": "A sustained fall in the overall price level is called deflation. Lower prices may sound welcome, but much depends on why they're falling and for how long. If weak sales lead shops to keep cutting prices while working hours or pay also fall, shopping may get no easier. One item getting cheaper is quite different from a whole economy shrinking for a long time."
         },
         {
           "text": "去年の値上がりが大きかった場合、今年の値段が高いままでも、去年との差は小さく見えます。数字が小さくなった理由を知るには、いつの値段を出発点にしたかも、一緒に確かめると役に立ちます。",
-          "en": ""
+          "en": "After a big price rise last year, this year's price can still be high and the difference from last year look small. To understand why a figure has fallen, it helps to check which price was used as the starting point."
         },
         {
           "text": "坂を上るとき、速度を緩めても、まだ坂の上に向かっています。値上がりの速さが小さくなった、というのもそんな状態です。ちょっと紛らわしい言葉ですが、次に耳にしたら、値札の高さと坂の傾きを分けて思い浮かべてみてください。",
-          "en": ""
+          "en": "Slow down on an uphill ride and you're still heading uphill. That's what a slower rate of price increases is like. Next time you hear the phrase, try picturing the height of the price tag and the slope of the hill separately."
         }
       ]
     },
@@ -194,31 +194,31 @@
       "parts": [
         {
           "text": "もし岬の近くで、かざぐるまを売る屋台を開くなら、どんな日にいくつ用意しましょう。はまなす島の地図の上に、小さな架空の店を置いて、ものを欲しがる人と、用意する人の動きを見てみます。",
-          "en": ""
+          "en": "If you ran a pinwheel stall near the cape, how many would you make, and for what kind of day? Let's put an imaginary stall on the map of Hamanasu Island and watch the people who want pinwheels and the people who make them."
         },
         {
           "text": "気持ちよく回る風の日、岬へ遊びに来た人が足を止めます。同じ値段なら、風のない日に比べて「欲しい」と言う人が増えそうです。これが、需要が増える例です。屋台には朝に作った分しかありません。",
-          "en": ""
+          "en": "On a breezy day the pinwheels spin nicely and visitors to the cape stop to look. At the same price, more people are likely to want one than on a still day. That's an increase in demand. The stall has only the stock made that morning."
         },
         {
           "text": "その場で作って増やせる数も限られます。売り切れてから来た人には、店の人も渡せません。そこで次の週は準備の数を増やす、色の種類を絞って早く作る、もう一軒が並んで売り始める、などの変化が考えられます。",
-          "en": ""
+          "en": "There's a limit to how many more the seller can make on the spot. Once they're sold out, even the seller can't give one to the next visitor. Next week the stall might prepare more, offer fewer colors to speed up production, or another stall might start selling pinwheels next to it."
         },
         {
           "text": "反対に、作り手の都合で変わることもあります。軸に使う部品を安く手に入れられて、同じ値段で前より多くを作れるようになったなら、変化したのは供給のほう。買う人が急に増えたわけではありません。店の棚に残る数が増えるか、値段が変わるかは、買う人の動きと合わせて考える話です。",
-          "en": ""
+          "en": "Things can also change on the maker's side. If cheaper parts for the spindle let the maker offer more pinwheels at the same price, it's supply that has changed. There's been no sudden increase in buyers. Whether more pinwheels stay on the shelf or the price changes depends on what buyers do as well."
         },
         {
           "text": "ここで一つ面白いのは、「値段が上がったら誰も買わない」とも、「欲しい人が増えたら必ず値上がりする」とも言い切れないことです。すぐ作れる品なら、欲しい人が増えても追加で用意できるかもしれません。すぐ作れない品なら、値段を変えなくても早い時間に売り切れます。品切れの札は、値札と違う形で、準備した数と欲しい人のあいだのずれを知らせているのですね。",
-          "en": ""
+          "en": "A price rise needn't drive every buyer away, any more than extra demand guarantees a price rise. If something can be made quickly, the seller may be able to make enough extra to meet demand. If it takes time to make, it may sell out early even at the old price. A sold-out sign tells us something a price tag can't about the gap between the stock prepared and the people who wanted it."
         },
         {
           "text": "それから、同じ風の日でも、色をたくさんそろえれば良いとは限りません。早く売れた色だけを見ていると、最初に用意した数が少なかっただけかもしれません。店を続けて見て、ようやく分かることもあります。",
-          "en": ""
+          "en": "Even on another breezy day, stocking lots of colors isn't necessarily the answer. The first color to sell out might just have been the one the stall had fewest of to begin with. Some things only become clear after watching the stall for a while."
         },
         {
           "text": "屋台の前ですっと回り出すかざぐるまには風が要ります。お店がうまく回るには、買いたい人と用意できる数の両方を見る必要がある。島の風を読みながら商いをするって、こういうことかもしれません。",
-          "en": ""
+          "en": "It takes wind to set the pinwheels spinning out front. To keep the stall running, the seller has to watch both how many people want one and how many can be made. Perhaps that's what reading the island wind means for a shopkeeper."
         }
       ]
     },
@@ -231,31 +231,31 @@
       "parts": [
         {
           "text": "もし、毎朝利用しているバスと、たまに買う焼き菓子が、同じ割合だけ値上がりしたら。どちらの買い方を先に変えそうですか。今日は、品物やサービスによって、値段への反応がどう違うかを考えます。",
-          "en": ""
+          "en": "Suppose the bus you take every morning and a baked treat you buy occasionally both go up by the same percentage. Which purchase would you change first? Today we're looking at why people respond differently to price changes for different goods and services."
         },
         {
           "text": "島を舞台にしたたとえです。ある人は、焼き菓子を一つ買う代わりに、家にある果物を食べることができます。一方、朝のバスには、同じ時間に着ける別の足がありません。すぐに替えのきく楽しみなら値段に合わせて買う回数を変えやすく、替えが見つかりにくい移動手段なら、同じ程度の値上がりでも回数が変わりにくいでしょう。",
-          "en": ""
+          "en": "Imagine someone on the island who could eat fruit at home instead of buying a baked treat. For the morning bus, though, there's no other ride that would get them there at the same time. It's relatively easy to change how often you buy a treat you can readily replace, while the same percentage rise in a fare might barely affect how often you ride."
         },
         {
           "text": "経済では、値段が何割変わったとき、買う量が何割動くかという反応に、「需要の価格弾力性」という名前を付けています。簡単に言えば、値段に対する買い方の動きやすさです。",
-          "en": ""
+          "en": "Economists call this response the price elasticity of demand. It compares the percentage change in the quantity people buy with the percentage change in price. In everyday terms, it's how readily people change their buying habits when prices change."
         },
         {
           "text": "値段が上がれば店の売上も増えると思いがちですが、買う人が大きく減ると、合計の売上はかえって減ることがあります。一つの値札と、一日のお会計の合計は、別の数字なのですね。",
-          "en": ""
+          "en": "A higher price might seem like more money for the shop, but if enough buyers stay away, total sales revenue can actually fall. The price of one item and the day's total at the till are two different figures."
         },
         {
           "text": "しばらくして、新しい時刻の乗り合い便が見つかったらどうでしょう。今までバスをそのまま使っていた人も、別の便を選ぶようになるかもしれません。今日の朝はすぐには変えられない予定も、来月なら組み替えられる。値段への反応は、代わりの選択肢があるか、変える時間がどれだけあるかでも変わります。",
-          "en": ""
+          "en": "What if, after a while, someone discovers a shared ride running at a new time? Even someone who kept taking the bus might switch. A schedule that's fixed this morning may be easy to rearrange next month. The response to a price change depends both on the alternatives and on how much time you have to make a change."
         },
         {
           "text": "同じ人でも、朝に欠かせない一便と、乗って景色を楽しむ午後の便では、値上がりへの反応が違いそうです。同じバスなのに替えがきく度合いが違うのは、運んでいるのが人だけでなく、それぞれの予定だからですね。",
-          "en": ""
+          "en": "Even the same person might respond differently to a fare rise on an indispensable morning trip and an afternoon ride taken for the scenery. It's the same bus, but how easily it can be replaced depends on the plans each passenger brings aboard."
         },
         {
           "text": "値札が変わった日、ある人は買う量を減らし、別の人は買うものを入れ替え、もう一人は前と同じものを選ぶ。そう思うと、買い物かごの中には、値段だけでは見えない一日の事情が、ずいぶん詰まっているものです。",
-          "en": ""
+          "en": "The day a price tag changes, one person buys less, another buys something else, and a third chooses exactly what they did before. Think of it that way and a shopping basket holds quite a bit of someone's day that the prices alone could never tell you."
         }
       ]
     },
@@ -268,31 +268,31 @@
       "parts": [
         {
           "text": "もしお金がなくて、配達のお願いに、代わりに何かを渡すしかなかったら。頼む人と届ける人の間で、話はうまくまとまるでしょうか。今日は、ふだん手にするお金が引き受けている仕事を三つ、ご紹介します。",
-          "en": ""
+          "en": "Suppose you had no money and could only offer something in exchange for a delivery. Could you and the courier reach an agreement? Today we'll look at three jobs done by the money we handle every day."
         },
         {
           "text": "架空の商店街です。本屋さんが荷物を届けてほしくて、お礼に本を一冊渡すとします。でも配達の人がちょうど欲しかったのは雨具です。雨具屋さんは本が欲しいとは限りません。相手の欲しいものと、自分が差し出せるものが同時に合う必要があります。お金なら、本屋さんから受け取って、別のお店で雨具を買えます。やりとりの間に立つのが、一つ目の仕事です。",
-          "en": ""
+          "en": "On an imaginary shopping street, a bookseller offers a book in return for a delivery, but the courier happens to need rain gear. The rainwear shop might not want a book either, so what one person wants and what another can offer have to match at the same time. With money, the courier can take payment from the bookseller and buy rain gear somewhere else. Bringing the two exchanges together is money's first job."
         },
         {
           "text": "二つ目は、値段を同じものさしで表す仕事です。雨具が本何冊分か、食パンなら何個分か、と品物ごとに覚えなくても、どれも円で値段が書いてあれば比べやすくなります。もちろん、値段だけで使い勝手までは分かりません。でも迷ったときに、どちらがいくら高いかを一度で読めるのは助かります。",
-          "en": ""
+          "en": "Its second job is to give prices a common measure. With everything priced in yen, there's no need to remember how many books or loaves of bread a raincoat is worth. A price won't tell you how well something suits your needs. But when you're choosing, it helps to see at a glance how much more one item costs."
         },
         {
           "text": "三つ目は、受け取った価値を、あとで使えるかたちで残すことです。たとえば、今日の配達で受け取ったお金を、次の休みまで取っておけます。お礼にもらった焼きたてのパンなら、同じように置いておくのは難しいですね。",
-          "en": ""
+          "en": "Its third job is to store the value you've received in a form you can use later. You can save today's delivery money until your next day off. A freshly baked loaf given in thanks would be harder to keep that way."
         },
         {
           "text": "ただ、お金を取っておいても、その間に雨具の値段が変われば、同じ額で買えるものは変わります。保存できるというのは、将来も必ず同じ品を買えるという意味ではありません。",
-          "en": ""
+          "en": "If the price of rain gear changes while you're saving, the same money will buy something different. Being able to store value doesn't guarantee you'll still be able to buy the same item."
         },
         {
           "text": "それぞれの店が、受け取ったお金を自分も別の場所で使えると見込むから、品物も次々に動きます。お金が役に立つのは、小銭の材料が珍しいからというより、次に会う人もそれをお金として受け取るからです。",
-          "en": ""
+          "en": "Goods keep moving because each shop expects to be able to spend the money it takes somewhere else. What makes a coin useful has less to do with how rare its material is than with the next person's willingness to accept it as money."
         },
         {
           "text": "やりとりをつなぐ。値段を比べる。あとで使うために残す。小銭入れの中の小さな一枚にも、それだけ仕事があるのですね。わたしは次におつりを受け取ったら、この一枚はどんなお店を回ってきたのかなと、少し想像してしまいそうです。",
-          "en": ""
+          "en": "Linking exchanges, comparing prices and keeping value for later are a lot of jobs for one little coin in a purse. Next time I get change, I think I'll wonder which shops that coin has already visited."
         }
       ]
     },
@@ -305,31 +305,31 @@
       "parts": [
         {
           "text": "売ったお金を預ける場所。お店を始めるお金を借りる場所。遠くへお金を送る場所。今日は、銀行の仕事を、島の商店街に置いた架空のお店から眺めてみます。",
-          "en": ""
+          "en": "Where can you deposit your takings, borrow money to open a shop, or send money somewhere far away? Let's look at a bank's work through an imaginary shop on the island's shopping street."
         },
         {
           "text": "駅の近くの文具店に、毎日の売上を銀行の口座に入れている人がいるとします。現金をぜんぶ店に置かずに、口座の記録を見ながら、仕入れ代と家賃の支払いを考えられます。離れた場所の仕入れ先にも、札を封筒に入れて運ばなくても、振り込みで払えます。預金を預かる仕事と、お金の受け渡しを助ける仕事です。",
-          "en": ""
+          "en": "Suppose someone at a stationery shop near the station deposits the day's sales in a bank account. Instead of keeping all the cash on site, they can plan stock purchases and rent payments from the account records. They can pay a distant supplier by transfer without carrying banknotes in an envelope. Holding deposits and helping payments reach the right people are both jobs a bank does."
         },
         {
           "text": "島の別の通りでは、これから配達の営業所を開きたい人がいます。仕事に使う道具は先に欲しい。でも、届き始めた荷物からお金が入るのは、そのあとです。",
-          "en": ""
+          "en": "On another street, someone wants to open a delivery depot. They need the equipment first. The money from delivering parcels will come in later."
         },
         {
           "text": "銀行は、返せる見込みなどを確かめ、貸せると判断したら、先に使えるお金を用意します。その人は取り決めに従って、借りた額に利息を足して返します。未来に得られそうなお金と、今必要なお金の時期をつなぐ仕事でもあります。",
-          "en": ""
+          "en": "The bank looks at matters such as whether the borrower is likely to repay and, if it decides to lend, makes money available now. The borrower repays the amount borrowed plus interest on the agreed terms. That bridges the gap between when money is needed and when earnings are expected."
         },
         {
           "text": "「預かったお金を貸す」と聞くと、文具店の札束をそのまま手渡すように思うかもしれません。実際は、たくさんの預金や貸し出しを扱いながら、引き出しや支払いにも応じられるようにします。口座の名前が残り続けることと、その紙のお札がどこにあるかは、別の話です。貸す先をよく見たり、使えるお金が足りなくならないようにしたりするのは、預ける人の暮らしにも関わります。",
-          "en": ""
+          "en": "Hearing that banks lend the money people deposit might make you picture the stationery shop's bundle of notes passing straight to the borrower. In practice a bank handles many deposits and loans while making sure it can meet withdrawals and payments. Your name stays on the account regardless of where those particular notes are. Choosing borrowers carefully and keeping enough money available matter to depositors' lives too."
         },
         {
           "text": "貸し出す前に、その会社がどんな仕事で稼ぎ、いつ入金があるかを見るのは、書類を増やすためにするのではありません。返す時刻表と、仕事が回り始める時刻表が、無理なく重なるかを確かめるためです。",
-          "en": ""
+          "en": "When a bank asks how a business earns its money and when it gets paid, the aim goes beyond filling in forms. It needs to see whether the repayment schedule fits the timetable for getting the business up and running."
         },
         {
           "text": "封筒を港から駅へ運ぶ仕事と、数字を口座から口座へ送る仕事。違うようで、どちらも約束どおり相手に届くことが大切ですね。レジの向こう側の商いが回るために、銀行の仕事も、目立たないところでつながっています。",
-          "en": ""
+          "en": "A delivery from the harbor to the station carries an envelope, while a bank transfer moves figures between accounts. In each case what matters is that the delivery reaches the other party as promised. Behind the scenes, banking helps keep the business on the other side of the till running."
         }
       ]
     },
@@ -342,31 +342,31 @@
       "parts": [
         {
           "text": "いま欲しい道具を、貯まるまで待つか、お金を借りて先に手に入れるか。今日は、その間にある「時間」に注目します。",
-          "en": ""
+          "en": "Do you save up for a tool you want or borrow money to get it sooner? Today we'll look at the time between those two choices."
         },
         {
           "text": "島に架空の工房があり、荷物をまとめるための机を買いたいとしましょう。手持ちで払える日まで待てば、借りる費用はかかりません。先に買えば、今日から机を使えます。代わりに、借りた金額だけでなく、取り決めに応じて追加のお金がかかります。これが利息です。借りた金額に対する利息の割合を金利と呼びます。何年分、何か月分の割合かも一緒に見ないと、数字だけでは比べにくいものです。",
-          "en": ""
+          "en": "Imagine an island workshop that needs a table for packing parcels. Waiting until there's cash to pay avoids borrowing costs, while buying now puts the table to work today. Borrowing means paying back the amount borrowed plus whatever extra the agreement requires: interest. Interest as a proportion of the amount borrowed is the interest rate, and comparing rates means checking how many years or months each one covers."
         },
         {
           "text": "数字を小さくした例を一つ。百円に、年ごとに一割の利息が付き、支払いは最後にまとめると仮定します。最初の百円だけを基に毎年利息を数えるなら、一年目も二年目も十円ずつです。",
-          "en": ""
+          "en": "Take a small example. Suppose 100 yen earns 10 percent interest a year, with everything paid at the end. If each year's interest is based only on the original 100 yen, it comes to 10 yen in both the first year and the second."
         },
         {
           "text": "前の年の利息も足した金額を基に数えるなら、二年目は百十円の一割で十一円。利息を計算するもとが違います。前のものを単利、後ろのものを複利と言います。今の例は数え方を見せるためのもので、実際に取引する金利を示したものではありません。",
-          "en": ""
+          "en": "Include the previous year's interest in the calculation and the second year's interest is 10 percent of 110 yen, or 11 yen. The difference is the amount the calculation starts from. The first method is simple interest and the second is compound interest. These figures illustrate the arithmetic and aren't rates for an actual transaction."
         },
         {
           "text": "現実に分割払いをすれば、途中で返したぶん、残っている借入額が減ることがあります。借りた全額を最後まで使う計算とは違いますし、申し込みなどの費用が別にかかる場合もあります。どちらを選ぶかを金利の大小だけで決められないのは、返す日と返し方も違うからです。お金を貸す側にとっても、そのあいだ手元で使えない時間があり、返済されるかを見ています。",
-          "en": ""
+          "en": "With installment payments, the outstanding loan can shrink as you repay it, unlike a calculation in which you keep the entire sum until the end. There may also be separate fees, for instance when you apply. The repayment dates and method can differ, so the rate alone doesn't settle which option to choose. The lender also considers the time the money will be unavailable and the likelihood of getting it back."
         },
         {
           "text": "そもそも、新しい机で仕事を始められても、すぐに注文が生まれるとは限りません。机を使える時期と机の代金を払い終わる時期を、紙に二本の線で書くと、急いで買う理由と待つ理由を、どちらも想像しやすくなります。",
-          "en": ""
+          "en": "Even if the new table lets work begin, orders won't necessarily come in straight away. Draw two lines on paper, one showing when the table can be used and the other when it will be paid off. It's easier then to picture both a reason to buy now and a reason to wait."
         },
         {
           "text": "時計の針は誰にも同じように進みます。でも、工房の机が今日使えるのと来月使えるのとでは、できることが変わります。利息を聞いたときは、その金額と一緒に、どんな時間のやりとりがあるのかも思い出してみてください。",
-          "en": ""
+          "en": "The hands of the clock move at the same pace for everyone. But what the workshop can do depends on whether the table is there today or next month. Next time you hear about interest, think about the time being exchanged along with the money."
         }
       ]
     },
@@ -379,31 +379,31 @@
       "parts": [
         {
           "text": "中央銀行が金利に働きかけた、とニュースから流れてきたとします。商店街の値札と、いったい何の関係があるのでしょう。今日は、遠くで始まった波が、暮らしのそばへ届くまでを見ていきます。",
-          "en": ""
+          "en": "Suppose the news reports that the central bank has taken action on interest rates. What does that have to do with prices on the shopping street? Let's follow a ripple that starts far away and eventually reaches everyday life."
         },
         {
           "text": "想像の話です。港の近くに、荷物の仕分け場を作ろうとしている会社があります。道具を買うためにお金を借りようとしたら、前に計画を立てたときより、利息の負担が大きくなっていました。会社は、今年のうちに始めるか、まず小さく始めるかを改めて考えます。家でも、大きな買い物の分割払いが前より高くつくなら、買う時期を遅らせる人がいるかもしれません。",
-          "en": ""
+          "en": "Imagine a company planning a parcel sorting depot near the harbor. When it goes to borrow for equipment, the interest turns out to be more than it expected when it drew up its plans. It rethinks whether to start this year or start on a smaller scale. At home, too, someone might delay a large purchase if paying in installments now costs more."
         },
         {
           "text": "中央銀行が物価の安定などを目指し、金利などに働きかけるのが金融政策です。その影響は、銀行や金融市場を通じて、会社や家が借りるときの条件などへ伝わります。",
-          "en": ""
+          "en": "Monetary policy is the action a central bank takes to influence interest rates and other financial conditions in pursuit of goals such as stable prices. Through banks and financial markets, its effects reach the terms on which companies and households can borrow."
         },
         {
           "text": "借りる費用が増えて、買い物や設備の注文を控える人が多くなれば、世の中全体の物やサービスへの注文は弱まり、物価の上がる力を抑える方向へ働くことがあります。借りやすくなると、反対方向に作用する場合があります。",
-          "en": ""
+          "en": "If borrowing costs rise and many people postpone purchases or equipment orders, overall demand for goods and services can weaken. That can ease upward pressure on prices. Easier borrowing can have the opposite effect."
         },
         {
           "text": "もちろん、港の仕分け場が今日欲しいなら、利息が変わっても計画を進めるかもしれません。すでに金利が一定の契約で借りていれば、その支払い方はすぐ変わらない場合があります。ものが足りなくて値上がりしているとき、金融政策で店の棚に商品が増えるわけでもありません。波がどこへ、どれくらいの時間で届くかは、景気や契約の状況によって違います。",
-          "en": ""
+          "en": "If the sorting depot is needed today, the company might go ahead even if interest rates change. Someone already borrowing at a fixed rate may see no immediate change in their payments. And when shortages push prices up, monetary policy doesn't put more goods on the shelves. Economic conditions and existing contracts affect where the ripple reaches and how long it takes."
         },
         {
           "text": "一方で、利息が付く預金を持つ人には、受け取る金額が増える場合があります。同じ金利の変化でも、これから借りたい会社と、預けている家とで見え方が違うのは、動いているお金の向きが違うためです。",
-          "en": ""
+          "en": "Meanwhile, someone with an interest-bearing deposit might receive more interest. A company about to borrow and a household with savings can see the same rate change differently because the money is flowing in different directions."
         },
         {
           "text": "遠くから見れば経済全体の動きでも、近くで見れば、一軒の店が机をいつ買うか、家族が大きな買い物をいつするか。金融政策の話には、そうしたたくさんの「いつ」が重なっています。わたしはそこまで想像すると、ニュースの言葉が少し暮らしに近づく気がします。",
-          "en": ""
+          "en": "From a distance this looks like movement across the whole economy. Up close, it's a shop deciding when to buy a table or a family deciding when to make a big purchase. Monetary policy touches many such decisions about timing. When I picture all that, the words on the news feel a little closer to everyday life."
         }
       ]
     },
@@ -416,31 +416,31 @@
       "parts": [
         {
           "text": "ピッ、と音がして、買い物が終わりました。お店にも、その瞬間お金が届いたのでしょうか。今日は、レジで通った合図と、お金が動く時刻の違いです。",
-          "en": ""
+          "en": "A beep, and the purchase is complete. Did the money reach the shop at that very moment? Today we’ll look at the time a payment goes through at the till and the time the money actually moves."
         },
         {
           "text": "例として、島にある架空のお茶スタンドを想像します。お客さんが現金を払ったら、店の手元にはその場で現金が残ります。カードなどで払う場合、端末はまずその支払いが受け付けられたことを知らせます。",
-          "en": ""
+          "en": "Imagine a tea stand on the island. When a customer pays in cash, the stand has the cash in hand straight away. With a card or similar payment method, the first thing the terminal tells the seller is that the payment has been accepted."
         },
         {
           "text": "それを受け、店はお茶を渡します。でも、お会計の金額が実際に店の口座に入るのは、その日のうちとは限りません。いくつかの売上がまとまって、契約で定めたあとから振り込まれることがあります。",
-          "en": ""
+          "en": "At that signal, the seller hands over the tea. The money may reach the shop’s account on a different day. Several sales may be combined into one transfer that arrives later, according to the terms of the shop’s agreement."
         },
         {
           "text": "「現金を使わない支払い」とひとまとめにしても、使うお金がいつ出ていくかは道具によって違います。あらかじめ残高を入れて使うもの、買い物をした時点で口座から引かれるもの、後日まとめて払うもの。お客さんの手元でも、レジを通った時刻と、元の財布や口座に動きが出る時刻が分かれることがあります。この二つの時刻が離れても、買い物の金額が消えたわけではありません。",
-          "en": ""
+          "en": "Even among cashless payments, when the money leaves your hands depends on how you pay. You might load money in advance, have it taken from your account when you buy something, or pay for several purchases together later. For the customer, too, the time at the till may differ from the time money leaves the original wallet or account. The amount you spent hasn’t disappeared in the meantime."
         },
         {
           "text": "お店の側では、お釣りを準備する手間が減ることもあれば、支払いを扱う費用や端末の管理が増えることもあります。通信がつながらなければ、いつも使う方法が通らないこともあります。お茶がよく売れてきょう嬉しい、という感覚と、茶葉の仕入れ代を明日いくら払えるか、という計算を分けているのには、こんな事情もあるのですね。",
-          "en": ""
+          "en": "The shop may spend less time getting change ready, though it may have extra payment processing costs and a terminal to look after. If the connection goes down, the usual way of paying may stop working. That helps explain why a seller can be pleased with today’s tea sales and still have to work out how much they can pay for tea leaves tomorrow."
         },
         {
           "text": "自分で支払った記録を見返すと、同じ日に買ったお茶と文具が、別の方法で払ったために、別々の日に出てくることもあります。店で受け取った時刻と家計に載る時刻を分けると、「あれ、買ったのはいつだっけ」という迷いが減ります。",
-          "en": ""
+          "en": "Look back through your payment records and you might find that tea and stationery bought on the same day show up on different dates because you paid for them in different ways. Keeping track of when you took each purchase home and when it appeared in your household accounts makes it easier to remember when you actually bought it."
         },
         {
           "text": "買い物の記録を見るときは、飲んだ日の欄、口座のほうを見るときは、引かれた日の欄。わたしはその二つを思い浮かべると、レジの短い音の裏で、いろいろな人と口座の間に、目に見えない道が敷かれているように感じます。",
-          "en": ""
+          "en": "When I look up the purchase, I look under the day I drank the tea. When I check my account, I look under the day the money came out. Thinking of those two dates, I can almost trace the invisible paths that link people and accounts behind that little beep at the till."
         }
       ]
     },
@@ -453,35 +453,35 @@
       "parts": [
         {
           "text": "ドアに「今日はお休み」と札を掛けると、お店のお金はどう動くでしょう。売上は入らず、材料もあまり使いません。でも、休んだ日にこそ見えてくる費用があります。",
-          "en": ""
+          "en": "Hang a “Closed today” sign on the door and what happens to the shop's money? No sales come in and hardly any materials get used. Some costs, though, are easiest to see on a day off."
         },
         {
           "text": "架空のはまなす島で、地図やはがきを売る小さな店を考えてみます。棚からはがきが一枚売れるたび、その一枚の仕入れ代が売れた品の費用になります。贈り物にすれば、包み紙やリボンが一組増えます。売る数とともに増えやすいものを、変動費と呼びます。",
-          "en": ""
+          "en": "Picture a little shop on Hamanasu Island selling maps and postcards. Whenever a postcard sells, what the shop paid for that card counts toward the cost of the goods sold. Wrap it as a gift and it takes another set of paper and ribbon. Costs that tend to rise with the number sold are called variable costs."
         },
         {
           "text": "一方で、借りている店舗の家賃は、今日一人も来なくてもかかります。毎月同じ額の道具の貸し出し料も、はがきが一枚売れたから一円増えるわけではありません。仕事の量がふつうの範囲で増えたり減ったりしても、一定期間は大きく動かない費用を、固定費と呼びます。",
-          "en": ""
+          "en": "Rent on the premises is due even if no one comes in today. A flat monthly equipment rental doesn't go up by a yen just because one postcard sells. Costs that change little over a given period as business rises and falls within its normal range are called fixed costs."
         },
         {
           "text": "では、電気代はどちらでしょう。使わなくても払う基本料金があり、明かりを長くつければ使った分も増える契約があります。一枚の請求書に両方の性格が入っているのですね。反対に、家賃も、店がいっぱいになって隣の部屋まで借りるなら、そこから先はひと段高くなります。",
-          "en": ""
+          "en": "Where does electricity fit? Some contracts have a basic charge even if you use nothing, plus a charge for usage that rises if you keep the lights on longer. One bill can contain both kinds of cost. Even rent can go up a step if the shop fills up and you take the room next door as well."
         },
         {
           "text": "途中からお聞きの方へ。お店の費用を、売る数に合わせて動くものと、しばらくは動きにくいものに分けています。急に売れる数が減ったときに、仕入れを絞れば減る費用と、翌月まで払う家賃を別に見ておけば、何が変わって何が残るかが分かります。",
-          "en": ""
+          "en": "If you've just tuned in, we're sorting a shop's costs into those that move with sales and those that stay fairly steady for a while. Suppose sales suddenly fall. Separate the costs you can cut by ordering less stock from the rent you still owe through next month, and you can see what changes and what stays."
         },
         {
           "text": "この区別は、店を大きくしたいときにも役に立ちます。島の例なら、棚をもう一本だけ借りるのか、店の広さを倍にするのかで、売れない日にも払う額が違います。忙しい日だけを眺めるより、静かな日と並べて考えるほうが、無理のない大きさが見えてきます。",
-          "en": ""
+          "en": "The distinction helps when it's time to expand, too. For our island shop, renting just one more shelf and doubling the floor space mean different bills even on days when nothing sells. Put a quiet day beside a busy one and it's easier to see what size the shop can sustain."
         },
         {
           "text": "しばらく家賃が変わらなくても、次の契約では動くことがあります。費用の名札は、いつのことを考えるかと一組です。",
-          "en": ""
+          "en": "Rent that stays put for a while can change when the lease comes up for renewal. The label you give a cost goes hand in hand with the period you're considering."
         },
         {
           "text": "閉まっているお店には、何も起きていないように見えます。でもその日も、棚には次に開く日の場所が取ってある。家賃という言葉を、明日も同じところで開けられるためのお金と言い換えると、ちょっと違った顔に見えてきます。",
-          "en": ""
+          "en": "From outside a closed shop, it looks as though nothing is happening. Yet even today there's a place reserved for the shelves when it next opens. Think of rent as what lets the shop open in the same spot tomorrow, and it takes on a slightly different meaning."
         }
       ]
     },
@@ -494,35 +494,35 @@
       "parts": [
         {
           "text": "小さな店で、一日のお客さんが数えられるとしましょう。何杯売れたら、その日の仕事は黒字になるのでしょうか。いつも「一杯売れれば一杯分もうかる」と聞こえますが、お店に残る金額を、順に追ってみましょう。",
-          "en": ""
+          "en": "Suppose you could count the customers in a little shop over a day. How many cups would it have to sell to turn a profit? It's easy to think that selling one cup means earning a cup's worth. Let's follow the money that actually stays with the shop."
         },
         {
           "text": "たとえば、はまなす島の架空のお茶屋が、一杯を三百円で売ります。茶葉や紙のカップなど、一杯売るたびに増える費用が百円。売上の三百円からそれを引くと、残るのは二百円です。このお金を、まず、売れた数に関係なくかかる場所代などに回します。",
-          "en": ""
+          "en": "Imagine a tea shop on Hamanasu Island selling tea for 300 yen a cup. Tea leaves, a paper cup and other costs incurred with each sale come to 100 yen. Subtract that from the 300 yen and 200 yen remains. That money first goes toward the cost of the space and other expenses due however many cups sell."
         },
         {
           "text": "数字を小さくして、その日の場所代などの費用が二千円だとします。一杯ずつ二百円が残るなら、十杯でちょうど二千円。十杯目を渡したところで、売上と費用の額が並びます。九杯ならまだ赤字で、十一杯なら、ほかの費用が変わらないこの例では、二百円の黒字です。",
-          "en": ""
+          "en": "For a simple example, let those daily costs total 2,000 yen. With 200 yen left per cup, ten cups bring in exactly 2,000 yen toward those costs, so revenue and costs match as the tenth cup changes hands. Nine cups still leave a loss. At eleven, assuming the other costs stay the same, the shop makes a profit of 200 yen."
         },
         {
           "text": "ここまでのお話を言い換えると、十杯までは、開くために先にかかった分を、一杯ずつ取り戻していたのですね。売上と費用が釣り合うところを、損益分岐点と呼びます。実際の店なら場所代だけでなく、人件費なども数えますし、値段や一杯分の費用が変われば、必要な杯数も変わります。",
-          "en": ""
+          "en": "In other words, the first ten cups earned back the cost of opening, one cup at a time. The point where revenue and costs balance is called the break-even point. A real shop would count labor and other costs along with rent, and a change in the price or cost per cup would change the number it needs to sell."
         },
         {
           "text": "では、一杯がよく売れる午後だけ、値下げしたらどうでしょう。一杯から残る金額は減ります。前と同じ杯数なら店に残るお金も減りますが、その値段なら買いたい人が十分に増えるかもしれません。値下げした事実だけでは、釣り合いが良くなったかは判断できません。",
-          "en": ""
+          "en": "What if the shop cuts the price just in the afternoon, when tea sells well? Each cup leaves less money. With the same number of sales the shop would keep less, but the lower price might attract enough extra buyers. The price cut alone can't tell us whether the balance has improved."
         },
         {
           "text": "店が混み合ってきて、一人だけでは同じ時間に十一杯以上いれられないとしたら、人を増やすか、作り方を工夫する必要も出ます。売れる数が変わっても費用の条件がそのまま、というのは、計算を分かりやすくする前提です。",
-          "en": ""
+          "en": "Suppose the shop gets busy and one person can't brew eleven or more cups in the time available. The shop may need another pair of hands or a different way to brew. Assuming costs behave the same way as sales change keeps the arithmetic simple."
         },
         {
           "text": "雨の日だけ場所代が違う契約なら、同じ十杯を目標にしても足りない日があるかもしれません。",
-          "en": ""
+          "en": "If the contract sets a different rate for the space on rainy days, there could be days when aiming for those same ten cups wouldn't be enough."
         },
         {
           "text": "閉店前にカップの数を数えるとき、どの一杯から余裕が生まれたか。そんな目で見れば、「今日も十杯でした」の短い一言に、店の事情がちょっとだけ浮かんできます。",
-          "en": ""
+          "en": "When the shop counts its cups before closing, which one first left a little money to spare? Seen that way, even the short remark “Ten cups again today” tells you something about the business."
         }
       ]
     },
@@ -535,35 +535,35 @@
       "parts": [
         {
           "text": "手帳の上ではもうかったはずなのに、明日の仕入れ代が払えない。そんなことが起こるのでしょうか。今日は、利益と手元のお金を別々に考えます。",
-          "en": ""
+          "en": "The books say you've made a profit, yet you can't pay for tomorrow's supplies. Can both be true? Today we're looking separately at profit and the money on hand."
         },
         {
           "text": "島の文化祭の係が、飾りを刷る架空の印刷屋に注文したとします。店は先に紙を買い、明日受け取る分までまとめて印刷します。飾りを納めた代金は、取り決めで翌月に入ることになっています。材料などの費用より仕事の代金が大きければ、この仕事から利益は出ます。",
-          "en": ""
+          "en": "Imagine an island festival organizer ordering printed decorations from a local print shop. The printer buys paper first and prints the whole batch, including the decorations to be collected tomorrow. By agreement the festival will pay for the delivered work next month. If the price of the job exceeds the cost of the materials and other expenses, the job earns a profit."
         },
         {
           "text": "ところが紙屋への支払いは、先に来ます。預金や現金が少なく、ほかの代金もまだ入っていなければ、利益の出る仕事ばかりしていても、今週払うお金は足りないかもしれません。仕事がもうかるかと、払う日に間に合うか。二つの問いの答えは、同じとは限らないのです。",
-          "en": ""
+          "en": "The paper supplier's bill comes due first. If the printer has little in the bank or till and other payments haven't arrived, even a string of profitable jobs might not cover this week's bills. Will the work pay off, and will the money be there on the day it's due? The answers can differ."
         },
         {
           "text": "反対に、お金を借りて口座の残高が増えれば、今週は払いやすくなります。でも、借りた額がそのままお店の売上や利益になったわけではありません。あとで返すお金が入ってきたから、今の残高が増えたのです。",
-          "en": ""
+          "en": "Borrowing money, on the other hand, raises the account balance and can make this week's bills easier to pay. The amount borrowed doesn't count as sales revenue or profit. The balance has gone up because money has arrived that must later be repaid."
         },
         {
           "text": "入ってくる日と出ていく日を並べて考えるのが、資金繰りです。架空の印刷屋なら、月の売上を一行で足すだけでなく、月曜に紙代を払い、翌月の何日に文化祭の代金が入る、と別々に書きます。月の終わりにぴったり帳尻が合っても、途中のどこかで不足が生まれることがあるからです。",
-          "en": ""
+          "en": "Setting out the dates when money comes in alongside the dates when it goes out is part of managing cash flow. Our printer would do more than add up the month's sales in one line: paper is paid for on Monday, and the festival payment is due on a particular date next month. Even if everything balances at month's end, there can be a shortfall along the way."
         },
         {
           "text": "その表を早めに作ると、同じ仕事でも選べることが増えます。一部だけ先に代金を受け取る相談をする、材料を分けて買う、次の発注は入金のあとにする。利益の出る仕事を取りやめずに、支払いまでの道筋を変えられるかもしれません。",
-          "en": ""
+          "en": "Drawing up that schedule early gives the printer more choices for the very same job. They might ask for part of the payment up front, buy the materials in batches, or wait until payment arrives to place the next order. They might find a different way to cover the bills without turning down profitable work."
         },
         {
           "text": "一週間先を引き直すときは、予定額と確定額を別の印で書けば、まだ来ていないお金も区別できます。",
-          "en": ""
+          "en": "When revising the schedule for the week ahead, using different marks for expected and confirmed amounts helps distinguish money that hasn't arrived yet."
         },
         {
           "text": "配達でいうなら、届け先が合っていても、先方がお待ちの時刻に間に合わないことがあります。お店を回すお金にも、金額のほかに時刻表がある。わたしはそう考えると、月末の帳面が少し読みやすい気がします。",
-          "en": ""
+          "en": "In delivery terms, a parcel can have the right address and still miss the time its recipient is expecting it. The money that keeps a shop going has a timetable as well as an amount. I find the month-end accounts a little easier to read when I think of them that way."
         }
       ]
     },
@@ -576,35 +576,35 @@
       "parts": [
         {
           "text": "値上がりした材料の分は、最後の値札にすぐ乗るのでしょうか。作る人と買う人のあいだには、何軒かの店や会社が入ることがあります。今日は、その途中で、値上がりした分を誰が引き受けるのかを考えます。",
-          "en": ""
+          "en": "When a material gets more expensive, does the extra cost go straight onto the final price tag? Several shops or companies can stand between maker and buyer. Today we'll look at who bears a cost increase along the way."
         },
         {
           "text": "例えば島に、贈り物の箱を作る工房があるとします。使う板紙の代金が上がっても、工房が箱を納める雑貨店との取り決めでは、次の見直しまで価格は変わりません。このまま同じ数を納めるなら、工房が一箱から手元に残せるお金は減ります。",
-          "en": ""
+          "en": "Imagine an island workshop that makes gift boxes. Paperboard has gone up, but the workshop's agreement with the shop that sells the boxes fixes the price until the next review. If it keeps supplying the same number, the workshop will have less money left from each box."
         },
         {
           "text": "見直しの日に工房が雑貨店と相談し、卸す値段を上げられたとしましょう。費用の増加を売る値段に映すことを、価格転嫁と言います。ただし雑貨店がそのまま店頭の値札を変えるとは限りません。近くの店と大きな違いを出せないと考え、しばらくは店で負担することもあります。",
-          "en": ""
+          "en": "Suppose the workshop talks to the shop at the review and they agree on a higher wholesale price. Reflecting a cost increase in the selling price is called passing the cost on. The retailer, though, may decide against changing the price tag straight away. It might bear the extra cost for a while to avoid charging much more than nearby shops."
         },
         {
           "text": "このお話では、板紙を納めるところから箱の工房へ、工房から雑貨店へ、雑貨店から買う人へと、値段が決まる場所が三つあります。どこかで一部が引き受けられ、どこかでは次の月に反映されます。材料一つの値上がりと、最後の値札は、同じ時刻に同じ幅で動くとは限りません。",
-          "en": ""
+          "en": "In this example prices are set at three points: between paperboard supplier and workshop, workshop and retailer, and retailer and shopper. Someone along the way may absorb part of a rise, while someone else may pass some on next month. The cost of a material and the final price tag needn't move at the same time or by the same amount."
         },
         {
           "text": "相談するなら、何でも上がったと言うより、前は板紙をいくらで仕入れ、箱一つにどのくらい使うかを順に示したほうが伝わります。箱を薄くしてよいのか、決まった強さが要るのか、まとめて納めれば運ぶ費用が減るのかなど、金額以外にも一緒に考えられることがあります。",
-          "en": ""
+          "en": "In a discussion, it helps to show what the workshop used to pay for paperboard and how much goes into each box, rather than just saying everything has gone up. There are questions besides the price to work on together. Could the board be thinner, does the box need a specific strength, or could delivering larger batches cut transport costs?"
         },
         {
           "text": "買う側から見れば、小さな値上げの一言でも、その前には、作る側、売る側それぞれの事情があります。一方の事情だけで決まるわけではなく、売れ行きや取引の続き方も関わります。",
-          "en": ""
+          "en": "To the customer it may be a brief announcement of a small increase, but the maker and the seller each have circumstances behind it. Neither side decides the outcome alone. Sales and the prospects for their continuing business relationship matter too."
         },
         {
           "text": "どれだけをいつから反映するかを分けて相談すると、季節で売れる数が変わるような品でも話を続けやすくなります。",
-          "en": ""
+          "en": "Discussing how much to pass on separately from when to start can keep a conversation going, even for goods whose sales vary with the seasons."
         },
         {
           "text": "わたしは、値段を相談する仕事は、ふたの合う箱を作る仕事にもちょっと似ていると思います。中身に無理をさせず、運びやすい形を探す。店先に箱が並ぶまでに、そんな作業がもう一つあるのですね。",
-          "en": ""
+          "en": "I think negotiating a price is a little like making a box with a lid that fits. You're trying to find a shape that's easy to carry without squeezing what's inside. That's another bit of work that happens before the boxes reach the shelf."
         }
       ]
     },
@@ -617,35 +617,35 @@
       "parts": [
         {
           "text": "同じ通りにお店が二軒あったら、安いほうが勝つのでしょうか。そういう日もあれば、遠回りしてもう一軒へ行く日もあるでしょう。今日は、島の小さな競争を見てみます。",
-          "en": ""
+          "en": "If two shops share a street, does the cheaper one win? Some days it might, and other days you might go out of your way to visit the other one. Let's look at a little competition on the island."
         },
         {
           "text": "架空のお話です。駅前と商店街の奥に、自転車の灯りを扱うお店が一軒ずつあります。駅前の店は、帰りのついでに受け取れて、値段も少し安い。奥の店は、夕方まで開いていて、合う部品を迷っていたら相談に乗ってくれます。同じ品があっても、どちらが都合のよい店かは、お客さんの予定で違います。",
-          "en": ""
+          "en": "Imagine two shops selling bicycle lights, one by the station and one farther down the shopping street. The station shop is slightly cheaper and you can pick up a light on your way home. The other stays open into the evening and will help you work out which part fits. Even with the same item in both shops, convenience depends on the customer's plans."
         },
         {
           "text": "選べる店が増えると、店の側も各自で工夫を考えます。値段を見直す、説明を丁寧にする、直すための部品をもう少し置く。相手より安くするだけでなく、ほかの人がまだ満たしていない用事に応えることも、競争の一つです。",
-          "en": ""
+          "en": "As customers gain choices, each shop has reason to try something of its own. It might change a price, explain a product more carefully, or stock a few more spare parts for repairs. Meeting a need nobody else has filled is also a way to compete."
         },
         {
           "text": "ここから耳を傾けた方へ。競争と聞くと値段に目が行きますが、品ぞろえや受け取りやすさにも表れる、という話です。お客さんが別の店を選べるなら、このサービスを変えたら来やすくなるだろうか、と店が考える理由ができます。",
-          "en": ""
+          "en": "If you've just joined us, competition may bring prices to mind first, but it shows up in selection and ease of pickup, too. When customers can go elsewhere, a shop has reason to ask whether changing a service would make it easier for them to come in."
         },
         {
           "text": "ただし、看板が二枚あれば、必ず十分な競争があるとも言えません。二軒とも同じ時間に閉まり、そこ以外では買えない人には、選択肢が少ないかもしれません。反対に、店が遠くても連絡のしかたに工夫があって、帰り道で受け取れるなら、実際の選択は増えます。",
-          "en": ""
+          "en": "Two signs on a street don't by themselves guarantee enough competition. If both shops close at the same time and a customer has nowhere else to buy, their options may be limited. Conversely, even a distant shop can add a genuine option if it offers a convenient way to get in touch and arrange pickup on the way home."
         },
         {
           "text": "それから、二軒が別々に値段を決めるのと、話し合って同じ値段にそろえるのは違います。後者では、店の側が独立して工夫する余地や、買う側が条件を比べる意味が狭まります。値札がたまたま同じというだけで、そのことが分かるわけではありません。",
-          "en": ""
+          "en": "There's also a difference between two shops setting prices independently and agreeing together to charge the same price. An agreement leaves less room for each shop to try its own approach and less point in shoppers comparing terms. Seeing the same number on two price tags doesn't by itself tell you how it got there."
         },
         {
           "text": "品切れを減らす店と、珍しい品を探す店。選べる店が増えたとき、値段以外に、こんな選択も街に生まれます。",
-          "en": ""
+          "en": "One shop might work on keeping things in stock, another on finding unusual items. When more shops are available, those are choices a town can gain alongside differences in price."
         },
         {
           "text": "わたしは店を選ぶとき、品物を買うと同時に、その日どう帰るかも選んでいます。街の競争は、値札のとなりに時刻表や相談窓口まで並べてみると、少し豊かに聞こえてきます。",
-          "en": ""
+          "en": "When I choose a shop, I'm choosing my route home that day as well as the thing I'm buying. Put the opening hours and the chance to ask for advice beside the price tag, and competition on the shopping street takes on a richer meaning."
         }
       ]
     },
@@ -658,31 +658,31 @@
       "parts": [
         {
           "text": "同じ型の自転車が、二台売られているとします。どちらも見た目はきれい。でも、乗ってきた人しか知らない違いもありそうです。今日は、売る人と買う人が知っていることの違いを考えます。",
-          "en": ""
+          "en": "Suppose two bikes of the same model are for sale. Both look good, but there may be differences only the people who rode them would know. Today, we'll look at what sellers know and what buyers know."
         },
         {
           "text": "たとえば島の架空の譲り合い市で、一台には点検した日の記録があり、もう一台にはありません。記録がないことだけで状態が悪いとは言えませんが、買う人には、どんな場所を走って、どんな手入れをしてきたか、見ただけでは分かりません。前の持ち主のほうが、ふだんの乗り心地を詳しく知っています。",
-          "en": ""
+          "en": "At a fictional secondhand market on the island, say one bike comes with a record of when it was checked and the other doesn't. No record doesn't mean the bike is in bad shape, but buyers can't tell just by looking where it's been ridden or how it's been cared for. The previous owner knows more about how it rides day to day."
         },
         {
           "text": "取引で、片方が大切なことをより多く知っている状態を、情報の非対称性と言います。字にすると難しそうですが、自転車のことを知る人の手帳と、初めて見る人の手帳で、埋まっているページ数が違う、ということです。",
-          "en": ""
+          "en": "When one side in a deal knows more about something important, it's called information asymmetry. The name sounds complicated, but think of two notebooks: one belongs to someone who knows the bike, and one to someone seeing it for the first time. One has more pages filled in than the other."
         },
         {
           "text": "もし買う人が、どの自転車も状態を見分けられず、あとで手入れが必要かもしれないと考えて、どの車体にも控えめな金額しか出さなくなったら。手入れに時間をかけた持ち主は、見合う値段が付かず、次から市に出すのをやめるかもしれません。すると、丁寧に手入れされた自転車を探す人も見つけにくくなります。",
-          "en": ""
+          "en": "What if buyers can't tell the bikes apart and offer low prices for all of them because they might need work later? Owners who've spent time taking care of their bikes might stop bringing them to market if they can't get a price that reflects that care. Then well-maintained bikes get harder to find."
         },
         {
           "text": "見えないところを少し見えるようにする工夫があります。いつ何を点検したかの記録、交換した部品の説明、専門の人による確認、条件をはっきりさせた保証。売る人の言葉をすべて疑うことが出発点ではなく、別の人にも確認できる材料を一緒に増やすのが要点です。",
-          "en": ""
+          "en": "There are ways to make some of the hidden details easier to see: a record of what was checked and when, a list of replaced parts, an inspection by a specialist, or a warranty with clear terms. The idea is to give everyone more information they can verify for themselves, rather than starting out by doubting everything the seller says."
         },
         {
           "text": "反対に、全部の情報を知れば買う人全員が同じ一台を選ぶとも限りません。長い坂を走りたい人と、買い物かごの使いやすさを大切にする人では、知ったうえで選ぶものが違います。",
-          "en": ""
+          "en": "Even with all the facts, buyers won't necessarily choose the same bike. Someone who wants to ride on long hills may pick differently from someone who cares most about how easy the shopping basket is to use."
         },
         {
           "text": "札に「よく走ります」とあるなら、どんな道を、いつまで走っていたのかも聞いてみたくなりますね。世の中の売り買いでは、「いくら」と並んで、「何が分かっているか」も、案外大きな道しるべです。",
-          "en": ""
+          "en": "If the tag says, \"Rides well,\" you might ask what roads it's been ridden on and how recently. When we buy and sell things, knowing what information we have can be a surprisingly useful guide alongside the price."
         }
       ]
     },
@@ -695,31 +695,31 @@
       "parts": [
         {
           "text": "港へ向かう道が二つあります。どちらの道にも通行料はかかりません。それでも、本当に同じだけの負担でしょうか。今日は、お金を払わない選択にも、ときには費用がある、という話です。",
-          "en": ""
+          "en": "There are two roads to the harbor, and neither charges a toll. Do they really cost you the same? Today, we're looking at how a choice can have a cost even when you don't pay for it."
         },
         {
           "text": "島を借りたたとえをしましょう。近道なら、配達を終えて、約束していた図書館の本を返す時間があります。海沿いなら遠回りですが、途中で文具店に寄って、切れかけた封筒を受け取れます。閉店までに間に合うのは片方だけ。二つある大事な用事を、一つの時間の中にどう並べるか考えます。",
-          "en": ""
+          "en": "Let's use the island as an example. Take the shortcut after your delivery and you'll have time to return the library book you said you'd bring back. The coastal road is longer, but you can stop at the stationery shop for envelopes you're running low on. You only have time for one before closing, so where do you fit two important errands into the same stretch of time?"
         },
         {
           "text": "ここで海沿いを選んだら、手放すのは、近道でできたはずの用事です。これを経済では、機会費用と呼びます。小銭が減ったかどうかでなく、選ばなかったもののうち、いちばん惜しいものを考えます。図書館の次の返却日がいつでもよければ小さな代わりですし、読みたい人が待っていると分かっていれば、少し重くなります。",
-          "en": ""
+          "en": "If you take the coastal road, you give up the errand you could've done by taking the shortcut. In economics, that's called opportunity cost. What matters isn't whether you spent any money, but which of the things you didn't choose you'd most regret giving up. If the book can go back whenever, it costs you little to wait; if someone's waiting to read it, giving that up matters a little more."
         },
         {
           "text": "お店でも同じです。架空の営業所に空いた棚が一段だけあったとします。そこを大きな荷物の保管に使えば、その場所を使って注文の多い小包を並べることはできません。棚にもうお金を払っているとしても、今どう使うかによって、手放すものは変わります。",
-          "en": ""
+          "en": "The same goes for a business. Imagine a fictional delivery office with just one free shelf. Use it to store big packages, and you can't put the small parcels that are in high demand there. The shelf is already paid for, but what you give up depends on how you use it now."
         },
         {
           "text": "ここで、あきらめたすべての使い道を足し算するわけではありません。同じ一段に、大きな荷物も、小包も、予備の箱も、全部同時には載せられないからです。実際に選べた中で、次に良いのは何か。このひと手間で、選択を大きく見せすぎずに済みます。",
-          "en": ""
+          "en": "You don't add up every use you had to give up. That one shelf couldn't hold the big packages, the small parcels, and the spare boxes all at once. Ask yourself which of the options you had was the next best. That little step keeps you from overstating the cost of the choice."
         },
         {
           "text": "急いで決める日には、全部をお金に直さなくても考えられます。先に片づけたい用事、今日を逃すとしばらくできない用事。何がいちばん惜しいかは、天気や時刻でも変わります。",
-          "en": ""
+          "en": "If you're deciding in a hurry, you don't have to put a price on everything. Think about which errand you want out of the way first, and which one you won't be able to do for a while if you miss it today. What you'd most regret missing can change with the weather or the time of day."
         },
         {
           "text": "海沿いを選ぶ日も、近道を選ぶ日もあるでしょう。わたしは地図で道を追うとき、行き先だけでなく、もう片方の道でできたことも少し想像します。選ぶ理由が言葉になると、遠回りにも納得できます。",
-          "en": ""
+          "en": "Some days you'll take the coastal road, and some days you'll take the shortcut. When I trace a route on a map, I picture where I'm headed and a little of what I could've done on the other road. Once I can say why I picked it, even a detour makes sense."
         }
       ]
     },
@@ -732,31 +732,31 @@
       "parts": [
         {
           "text": "歩幅を広くしなくても、早く着ける日があります。道を迷わなくなったときや、持ち物を探す時間が減ったときです。今日は、仕事の速さを、がんばりの量だけで考えない話です。",
-          "en": ""
+          "en": "Some days you get there sooner without taking bigger steps. Maybe you've stopped losing your way, or you spend less time looking for your things. Today, we're looking at what makes work go faster besides working harder."
         },
         {
           "text": "例として島の架空の集荷場で、二人が同じ時間だけ働き、小包をいくつ仕分けられるか、見ているとします。はじめは荷札が棚の裏を向いているので、一個ずつ持ち上げて読む必要がありました。そこで棚の入口を変え、置いたまま読めるようにします。二人が足を速く動かさなくても、同じ一時間で、行き先まで間違わずに分けられた個数が増えました。",
-          "en": ""
+          "en": "Imagine watching two people work for the same amount of time at a fictional parcel depot on the island to see how many parcels they can sort. At first the labels face the back of the shelves, so each parcel has to be picked up to read it. Then they change which side the shelves are loaded from, so they can read the labels without lifting the parcels. In the same hour, they sort more parcels to the right destinations without moving any faster."
         },
         {
           "text": "使った時間や道具に対して、どれだけの成果を出せたか。それを考えるのが、生産性です。国や仕事全体で労働生産性を比べるときは、働く時間あたり、どれほど新しい経済的な価値が生まれたかを見ることがあります。集荷場の個数は、その考え方を一つの仕事に寄せた、分かりやすい目安です。",
-          "en": ""
+          "en": "Productivity is how much you get done with the time and tools you use. When comparing labor productivity across countries or across a whole line of work, one measure is how much new economic value is created per hour worked. Counting parcels at the depot gives us a simple way to apply that idea to one job."
         },
         {
           "text": "ここで大事なのは、「何を成果として数えたか」です。行き先の確認を抜いて、箱を速く棚へ置けば、当日の個数は増えるかもしれません。けれど間違った棚に入れば次の人が運び直します。前の工程で短くなった三分が、後ろでの長い探しものになっては、本当のうまい段取りとは呼びにくいですね。",
-          "en": ""
+          "en": "The key question is what we counted as getting the job done. Skip checking the destination and you might put more boxes on shelves that day. Put them on the wrong shelves, though, and someone else has to move them. If saving three minutes at one stage leaves the next person hunting for boxes, that's hardly a better way to work."
         },
         {
           "text": "荷札を読みやすくするにも、小さな準備が必要でした。別の色の札を用意する、新しい置き方を伝える。始めた日だけ見ると、かえって時間がかかることがあります。そのあと何度も使う仕組みなら、一日ではなく、続けて使う期間で比べたくなります。",
-          "en": ""
+          "en": "Making the labels easier to read takes a bit of preparation, too: getting labels of a different color and telling people how to place the parcels. On the first day, that can actually take more time. If you'll use the system again and again, it's worth comparing how it works over that whole period instead of just one day."
         },
         {
           "text": "働く人が休憩を取れるか、覚えたばかりの人も間違わずにできるか。こうしたことも、少し長い目で見ると、成果が続くかに関わります。",
-          "en": ""
+          "en": "Can people take breaks, and can someone who's just learned the job do it without mistakes? Over time, things like that help determine whether the improvement lasts."
         },
         {
           "text": "わたしがいいと思う工夫は、作業した人以外にも、前より扱いやすくなったと分かる工夫です。速さを求めるときほど、手を速くする前に、手が迷っている場所を見つけるのが面白いところです。",
-          "en": ""
+          "en": "The changes I like are the ones that make things easier in a way people beyond the person doing the work can see. When you want to speed up, the interesting part is finding where people have to pause and think before asking them to move faster."
         }
       ]
     },
@@ -769,35 +769,35 @@
       "parts": [
         {
           "text": "空っぽの荷台で帰る道と、同じ道で別の荷物を引き取って帰る道。どちらも一度車を走らせるなら、二つの用事を一緒にできないでしょうか。今日は、配達の道を重ね合わせる話です。",
-          "en": ""
+          "en": "You could drive back with an empty truck bed, or you could pick up another load on the same road home. If you're making the trip anyway, could you do both jobs at once? Today, we're looking at how delivery routes can overlap."
         },
         {
           "text": "島の架空の文具店と靴屋が、店から離れた地区に品を届けるとします。二軒がそれぞれ三箱ずつ運ぶと、行き先が近くても、同じ方面への便が二つに分かれます。六箱入る一台に両方を載せ、届ける時刻も合うなら、一台で順に回れるかもしれません。こうした共同配送では、空いていた荷台を活かせます。",
-          "en": ""
+          "en": "Suppose a fictional stationery shop and a shoe store on the island both deliver to a district some distance away. If each takes three boxes on its own, that's two trips in the same direction even if the destinations are close together. If one vehicle holds six boxes and the delivery times line up, it might be able to make both stops on one run. Sharing deliveries like this makes use of space that would've gone empty."
         },
         {
           "text": "ただ、箱の数がぴったりでも、何でも一緒に運べるわけではありません。毎回同じ向きで積みたいものと、横に寝かせてもよいものでは、使う場所が違います。常温の荷物と温度を保つ荷物も、同じ荷室で扱えるとは限りません。数字では余裕があっても、積んでみると足りないことがあります。",
-          "en": ""
+          "en": "Even if the box count is a perfect fit, you can't just ship everything together. A package that has to stay upright takes up space differently from one that can lie on its side. Goods that can travel at room temperature might not share a cargo area with ones that need to stay at a set temperature. You may look like you have room on paper and run out of it when you load up."
         },
         {
           "text": "届け先の希望も関係します。一方が朝の開店前、もう一方が夕方しか受け取れないと、途中で長く待つことになります。反対に、二軒が引き渡しの時刻を少しずらして合わせられたら、遠回りせずに帰ってこられる便になるかもしれません。",
-          "en": ""
+          "en": "When people can take deliveries matters, too. If one wants theirs before opening and the other can only receive it in the evening, you'll have a long wait along the way. If both can shift their handoff times a little to match, you might make the deliveries and get back without a detour."
         },
         {
           "text": "ここまで、別々の荷物の行き先や条件をそろえて、同じ便に載せる話でした。荷物が少ないからといって、どの日も一台に決めてしまうと、品物の多い日には無理が出ます。ふだんは共同の便、忙しい日は別の便という用意も考えられます。",
-          "en": ""
+          "en": "So far, we've looked at putting separate loads on the same run when their destinations and requirements line up. But fixing on one vehicle every day because loads are light leads to trouble on days with more to carry. You could share a run on ordinary days and send separate vehicles on busy ones."
         },
         {
           "text": "さらに、一緒に動けば、費用や遅れたときの連絡先を決めておく必要があります。車を一台減らせたおかげで余裕が生まれても、連絡が毎回やり直しなら、そのぶんの手間を忘れてしまいます。",
-          "en": ""
+          "en": "If you're working together, you'll also need to decide how to handle costs and whom to contact if there's a delay. Taking one vehicle off the road frees up some capacity, but don't forget how much work it takes if you have to coordinate everything from scratch each time."
         },
         {
           "text": "帰り道の便に荷物を足せるなら、出発するときと帰るときで、空いた場所の使い方が変わります。",
-          "en": ""
+          "en": "If you can pick up a load on the way back, you can use the empty space differently on the way out and on the way home."
         },
         {
           "text": "地図の上で、二本の線を一本へまとめるのは簡単です。その一本を気持ちよく走れるように、箱の向きから店の時計まで見ている人がいます。隙間を分け合うのは、荷台の中だけでないのですね。",
-          "en": ""
+          "en": "It's easy to turn two lines on a map into one. Making that route work smoothly takes someone who pays attention to everything from which way the boxes face to when the shops are open. The space you share isn't just in the truck bed."
         }
       ]
     },
@@ -810,31 +810,31 @@
       "parts": [
         {
           "text": "もう近所には着いているはずなのに、荷物が家に着くまで、まだ少し時間がかかる。今日は、荷物が手のひらへ渡るまでの、最後の区間を見てみます。",
-          "en": ""
+          "en": "Your package should already be in the neighborhood, but it still takes a little while to reach your home. Today, we'll look at that last stretch before a parcel reaches your hands."
         },
         {
           "text": "例えば、島の入口まで、五十個の小包が一台で運ばれてきたとします。そこからは、同じ五十個でも、家の入口、学校の窓口、お店の裏口などへ分かれていきます。一軒ずつ停まり、名札を確かめ、受け取る人と会う。まとまっていた荷物が散らばる区間を、物流ではラストワンマイルと呼びます。本当に一マイルという意味ではなく、届け先へつながる最後の部分です。",
-          "en": ""
+          "en": "Suppose one vehicle brings 50 parcels to the island. Those same 50 parcels then go their separate ways to front doors, school offices, the backs of shops, and so on. There's a stop at each address to check the name and meet the person receiving it. In shipping, that stretch where a whole load splits up is called the last mile: it isn't literally a mile, just the final leg to the recipient."
         },
         {
           "text": "この最後の区間では、走る距離のほかに、停まっている時間も積もります。架空の島の坂道を上った先で、相手が用事で留守なら、出直しになります。荷物はもうすぐそこまで来たのに、同じ坂と玄関をもう一度通る。長い距離をまとめて運べても、最後のやりとりには違った段取りが必要です。",
-          "en": ""
+          "en": "On that last leg, time spent stopped adds up along with the distance traveled. On our fictional island, if you make it up a hill only to find the person out on an errand, you have to come back. The parcel was almost there, but now you have to go up the same hill and back to the same door. Even if you can carry everything together over a long distance, the handoff takes a different kind of planning."
         },
         {
           "text": "決めた時間帯に受け取れる人なら、その時間を知らせておくという手があります。家にいる時刻が読めない人には、道の途中で受け取れる店やロッカーが合うかもしれません。受け取り場所を変えられない荷物もありますし、集まる場所まで行きやすいか、置いておける条件があるかも大切です。",
-          "en": ""
+          "en": "If someone can take a delivery during a set window, they can let the delivery service know when. If they aren't sure when they'll be home, a shop or locker they can stop at along the way might suit them better. Some parcels can't be delivered to a different place, and it matters how easy the pickup point is to get to and whether the parcel can be left there."
         },
         {
           "text": "もし島の三軒が、みな帰り道の同じ場所で受け取れるなら、配達する側は、一回止まって三つを渡すような動きを作れます。けれど、そこまで出る交通手段のない人もいます。配達の道を短くする工夫が、受け取る側へ長い道を押しつけていないか、両方から見たいところです。",
-          "en": ""
+          "en": "If three households on the island can all collect their parcels at the same place on their way home, the driver can stop once and hand over all three. But some people have no way to get there. It's worth looking at both sides to see whether shortening the delivery route leaves the recipient with a longer trip."
         },
         {
           "text": "届ける仕事を、移動だけと考えると見えない時間です。立ち止まって相手を探すことも、荷物を正しく渡す手順の一つなのです。",
-          "en": ""
+          "en": "It's time you don't see if you think of delivery as just getting from place to place. Stopping to find the right person is part of making sure the parcel gets to them."
         },
         {
           "text": "地図を広げれば、島へ来た長い航路のほうが目立ちます。でも、荷物にとっての終点は、たいてい地図に印のない玄関です。今日、小包が手元に届いたら、その短い最後の区間も、すこし想像してみてください。",
-          "en": ""
+          "en": "Unfold the map and the long sea route to the island is what stands out. But for the parcel, the destination is usually a front door that isn't marked on the map. If a parcel reaches you today, take a moment to picture that short final leg."
         }
       ]
     },
@@ -847,35 +847,35 @@
       "parts": [
         {
           "text": "見慣れた地図に横線を一本引いたら、向こう側の町が近くなりました。今日は、道を一か所つなぐだけで、遠くの仕事まで変わることがある、というお話です。",
-          "en": ""
+          "en": "Draw one line across a familiar map, and suddenly the town on the other side is closer. Today, we'll look at how joining up roads in one spot can change how people work farther away."
         },
         {
           "text": "架空のはまなす島に、小さな入り江があるとします。戸口から向かいの戸口まで、海の上ではごく近いのに、陸づたいにはぐるっと遠回りします。そこに橋を一つ架けられたら、その周りを歩く人だけでなく、港から駅へ荷物を運ぶ人の経路も変わります。新しい道の長さが短くても、すでにある道同士のつながりが変わるからです。",
-          "en": ""
+          "en": "Imagine a small inlet on the fictional Hamanasu Island. Two front doors are very close across the water, but it's a long way around by land. A bridge there would change the route not only for people walking nearby, but also for people carrying goods from the harbor to the station. Even a short new road can change how the roads already there connect."
         },
         {
           "text": "道の便利さを考えるときは、距離が何メートル減ったかだけでなく、何分早く着く見込みか、予定どおりに着きやすくなるかにも目を向けます。毎日五分の違いがある道なら、一人には小さくても、使う人が多く、長い期間に積み重なると、町には無視できない違いになります。",
-          "en": ""
+          "en": "To see how useful a road is, look at how many meters it saves, how many minutes earlier people can expect to arrive, and how much easier it is to get there on time. Five minutes a day may not seem like much for one person, but if many people use the road and those minutes add up over time, it can make a real difference to a town."
         },
         {
           "text": "別の見方をしましょう。次の荷物が間に合いやすくなって、集荷の締め切りを遅らせられたとします。橋を渡らないで、締め切りだけを使う人にも、便利さが届きます。一方、橋を渡りやすくて車が増え、別の交差点で長く待つなら、その先の変化を一緒に考えたいところです。",
-          "en": ""
+          "en": "Here's another way to look at it. Say the next shipment is more likely to make it on time, so you can move the pickup cutoff later. Even people who never cross the bridge benefit if they use the new cutoff. On the other hand, if the easier crossing brings more cars and a longer wait at another intersection, that's worth factoring in, too."
         },
         {
           "text": "ここから耳を傾けた方へ。道は一本道としてだけでなく、つながったまとまりとして考えると、利益と負担がどこに出るかが見えやすくなります。一方の道が工事で通れない日に、もう一方から回れることも大事な働きです。晴れた日の最短時間だけでは分からない価値ですね。",
-          "en": ""
+          "en": "If you're just tuning in, it helps to think of roads as a network. That makes it easier to see where the benefits and costs turn up, and having another way around matters when one road is closed for work. That's something the shortest travel time on a sunny day won't tell you."
         },
         {
           "text": "橋を一つ維持するには、造るときだけでなく、点検や手入れのお金も要ります。便利になった分と、長く使うための負担。どちらも、実際に誰がいつ渡るかを考えないと分かりません。",
-          "en": ""
+          "en": "A bridge costs money to build, and then it needs inspections and upkeep. How much easier it makes life and what it costs to keep it usable are both hard to judge without thinking about who will cross it and when."
         },
         {
           "text": "荷物の行き先は、橋の通りやすさだけでなく、つながった先の道にも左右されます。",
-          "en": ""
+          "en": "Where goods can go depends on the roads the bridge leads to as well as how easy it is to cross."
         },
         {
           "text": "わたしは地図の線をたどるとき、先に道の名前より、どこで別の道につながるかを見ます。道を選ぶ人が違えば、同じ橋から見える町も、少し違ってくるのですね。",
-          "en": ""
+          "en": "When I trace lines on a map, I look first at where the roads connect, before I look at their names. People taking different routes can see the town a little differently from the very same bridge."
         }
       ]
     },
@@ -888,31 +888,31 @@
       "parts": [
         {
           "text": "朝のバスを一便増やすとしたら、何を見るでしょう。乗りたい人の数はもちろんですが、何時なら日々の用事に使えるかも、同じくらい気になるところです。今日は、地域の足を続けるための話です。",
-          "en": ""
+          "en": "If you were adding one morning bus, what would you look at? Of course you'd count the people who want to ride, but it's just as useful to know when they could take it for their everyday trips. Today, we're looking at how to keep local transit running."
         },
         {
           "text": "島を使ったたとえです。坂の上と駅のあいだに、朝夕に走る乗り合い便があるとしましょう。通学する人は朝早く乗り、買い物へ行く人は昼前に出たい。どちらも同じ道を動きますが、欲しい便は別の時刻にあります。一日何人乗りたいかという数字だけでは、ちょうどよい時刻は決まりません。",
-          "en": ""
+          "en": "Let's use the island as an example and picture a shared bus between the top of the hill and the station, running in the morning and evening. Students ride early, while people going shopping want to leave before noon. They travel along the same road but need rides at different times. The number of people who want a ride each day won't tell you when the bus should run."
         },
         {
           "text": "バスを一便走らせれば、お客さんが一人の日にも、車や運転する人の時間が必要です。反対に、一人ずつ別々の車を出さなくてよいのは、同じ方向の用事をまとめられるからです。人数が少ない時間には、小さな車で予約のあった場所を回るなど、使いやすさを保ちながら費用を抑える考え方もあります。",
-          "en": ""
+          "en": "Every bus run takes a vehicle and a driver's time, even if there's only one passenger. But people headed the same way can ride together instead of needing a separate vehicle each. When few people ride, using a smaller vehicle that stops where people have booked a pickup could keep the service easy to use and cost less."
         },
         {
           "text": "運賃だけで続けるのが難しくても、便があることで外出しやすくなる人がいます。行きたい店や図書館へたどり着ける、自分で行く時刻を決められる。便に乗る当人だけでなく、毎回迎えを頼まれていた人や、来店客を待つお店にも影響が届きます。ただし、その効果の大きさは、実際に使える時刻と行き先になっているかで変わります。",
-          "en": ""
+          "en": "Even if fares aren't enough to keep it running, having the service makes it easier for some people to get out. They can make it to a shop or the library and decide for themselves when to go. That matters to riders, the people who used to pick them up every time, and the shops waiting for customers. How much it helps depends on whether the times and destinations actually work for people."
         },
         {
           "text": "地域の交通を考えるときに、空っぽの便だけを見て「いらない」と決めると、時刻が合わなかった人の声を取りこぼすことがあります。逆に、乗りたい人がどこで待ち、どこへ行くかを知らずに便を増やしても、空いたままかもしれません。",
-          "en": ""
+          "en": "If you see an empty bus and decide nobody needs it, you may miss people who couldn't use it at that time. On the other hand, you can add more runs and still have empty seats if you don't know where people are waiting and where they need to go."
         },
         {
           "text": "坂の上では、停留所から家までの道が長い人もいます。乗車時間だけを短くするより、待つ場所や乗り継ぎを整えるほうが、一日の用事を楽にすることもあります。",
-          "en": ""
+          "en": "At the top of the hill, some people have a long way to walk between the stop and home. A better place to wait or an easier connection may make the day's errands easier than a shorter ride would."
         },
         {
           "text": "わたしが時刻表を見るとき、並んだ数字の先に、店の開く時刻や学校の始まる時刻を想像します。席と人を結ぶだけでなく、それぞれの一日を結ぶのが、地域の足なのですね。",
-          "en": ""
+          "en": "When I look at a timetable, I picture when shops open and when school starts. Local transit does more than match riders with seats. It connects the different parts of their day."
         }
       ]
     },
@@ -925,35 +925,35 @@
       "parts": [
         {
           "text": "夜道を照らす灯りは、一人が使うと次の人の分が減るでしょうか。光は、休憩所に並べた飲み物とは少し違います。今日は、皆で使うものに、どんな特徴があるかを考えます。",
-          "en": ""
+          "en": "When one person uses a light on a dark road, is there less for the next person? Light is a little different from the drinks lined up at a rest stop. Today, we'll look at what makes some things shareable."
         },
         {
           "text": "島の道を使った架空のお話です。岬へ向かう分かれ道に、一つ灯りを付けたとします。配達の人が道の名前を読むそばで、散歩の人も同じ灯りで地面を見られます。二人が一緒に使っても、一人が使い切ったから次の人が暗くなる、ということはふつうありません。",
-          "en": ""
+          "en": "Here's a fictional example from an island road. Say there's a light at the fork leading to the cape. While a delivery worker reads the street name, someone out for a walk can see the ground by that same light. One person doesn't normally use it up and leave the other in the dark."
         },
         {
           "text": "また、その道を通る人のうち、お金を払った人だけに、灯りが届くよう区切るのは難しいですね。他の人の利用を減らしにくく、特定の人を締め出しにくい。この二つの性質を持つものを、経済では公共財と呼びます。道の照明は、性質をイメージしやすい例です。",
-          "en": ""
+          "en": "It's also hard to make the light reach only the people who paid for it. Economists call something a public good when one person's use doesn't take away much from anyone else and it's hard to keep particular people from using it. Street lighting makes those two ideas easy to picture."
         },
         {
           "text": "では、みんなが使いたいなら、自然にお金が集まるでしょうか。誰か一人が灯りを付けてくれれば、頼まなくてもその下を歩けます。みんながそこに期待して、自分は出さずに待っていたら、必要な灯りでも、ずっと付かないかもしれません。買った人にだけ渡せる飲み物とは、費用を集める仕組みを変えたくなります。",
-          "en": ""
+          "en": "If everyone wants to use the light, will the money come in on its own? If someone else puts up a light, you can walk under it without asking. If everyone counts on that and waits for someone else to pay, even a light people need might never go up. Paying for it may take a different approach from selling a drink you can hand only to the person who bought it."
         },
         {
           "text": "ここで注意したいのは、町が用意するものを何でも同じ名前で呼ぶわけではないことです。たとえば図書館の一冊の本は、一人が借りているあいだ、もう一人はその本を借りられません。町の施設として大切でも、一人の利用で次の人に影響するという点では、灯りと違います。",
-          "en": ""
+          "en": "That doesn't mean everything a town provides goes by the same name. If one person has borrowed a library book, someone else can't borrow that copy at the same time. It's still an important thing for the town to provide, but unlike a streetlight, one person's use affects the next person."
         },
         {
           "text": "全員が使う量を一回ずつ測らなくても、地域で費用を集めてつける、近くのお店が協力する、必要な場所を相談する。灯りをどう持つかには、いくつかの方法があります。つけたあとも、電気や手入れが続きます。",
-          "en": ""
+          "en": "You don't need to measure everyone's use each time they pass: the community could pool money for a light, nearby shops could help, or people could discuss where one is needed. There are several ways to provide lighting. Once it's up, it still needs electricity and upkeep."
         },
         {
           "text": "灯りの向きを下へ変えれば、歩く人には使いやすく、近くの窓にとってはまぶしすぎない灯りを考えられます。",
-          "en": ""
+          "en": "Pointing the light down could make it easier for people to see as they walk without shining too brightly into nearby windows."
         },
         {
           "text": "足もとの灯りは、明るいという当たり前の顔をしています。その当たり前が誰の時間やお金で続いているのか。たまに想像すると、夜の道の見え方が少し変わります。",
-          "en": ""
+          "en": "It's easy to take the light at your feet for granted. Whose time and money keep it on? Thinking about that once in a while changes how the road looks at night."
         }
       ]
     },
@@ -966,35 +966,35 @@
       "parts": [
         {
           "text": "新しく店が開いて、通りを歩くのが少し楽しみになりました。その楽しみの分まで、店の会計には載るのでしょうか。今日は、売る人と買う人の外にも届く、商いの影響です。",
-          "en": ""
+          "en": "A new shop opens, and walking down the street is a little nicer. Does that extra enjoyment show up in the shop's accounts? Today, we're looking at how a business can affect people beyond its buyers and sellers."
         },
         {
           "text": "架空の島の文具店が、入口のそばにベンチを置いたとしましょう。紙や鉛筆を買う人のために置いたものですが、通りかかった配達の人が一息ついたり、待ち合わせの人が座ったりします。店がそのたびに代金を受け取らなくても、便利さは周りの人へ流れていきます。",
-          "en": ""
+          "en": "Say a stationery shop on our fictional island puts a bench by its entrance. It's for people buying paper and pencils, but a delivery worker passing by can take a breather there, and someone waiting to meet a friend can sit down. People around the shop benefit, even if the store doesn't collect money each time."
         },
         {
           "text": "反対の例もあります。夜遅くに店の荷ほどきをして、空の箱をまとめる音が長く続くとしましょう。お店は手早く仕事が済み、お客さんは明日の朝品物を買えます。でも、となりに住む人には静かな時間が減ります。この負担は、店とお客さんが交わす代金に、そのまま書かれてはいません。",
-          "en": ""
+          "en": "It can go the other way, too. Suppose a shop unpacks a shipment late at night, and the sound of breaking down empty boxes goes on for a long time. The shop gets the job done quickly, and customers can buy the goods the next morning. But the neighbors lose some quiet time, and that cost doesn't appear in the price the customers pay the shop."
         },
         {
           "text": "このように、やりとりに参加していない人に、値段を通さずに良い影響や負担が届くことを、外部性と言います。値段を付ける側が気づいていない、あるいは値段だけに入れにくいものまで、少し視野を広げるための考え方です。",
-          "en": ""
+          "en": "When a benefit or cost reaches people who aren't part of a transaction, without going through the price, it's called an externality. The idea helps us notice effects that the people setting the price may miss or that the price alone can't easily account for."
         },
         {
           "text": "では、となりの話を聞いた店は、荷ほどきをやめるしかないのでしょうか。時間を少し早める、音の出にくい置き方にする、お互いに都合のよい受け渡しの時刻を相談する。商いを続けながら、値札の外へ出ていた負担を、小さくできることもあります。",
-          "en": ""
+          "en": "If the shop hears from next door, does it have to stop unpacking altogether? It could start a little earlier, stack the boxes more quietly, or agree on a handoff time that works for both sides. Sometimes a business can keep going and still reduce the costs that spill beyond the price tag."
         },
         {
           "text": "一方で、ベンチがあって助かる人がいても、通りが狭くなったら歩く人には不便です。良い話と困る話が、同じベンチから生まれることもあります。「置いた」とだけ聞くより、どこに置いて、誰がどう通るかまで思い出してみてください。",
-          "en": ""
+          "en": "A bench can help some people and still make things harder for pedestrians if it narrows the walkway. The same bench can do good and cause trouble. When you hear that someone put out a bench, picture where it sits and who needs to get past it."
         },
         {
           "text": "困る人が何人いるかを大事にしつつ、毎日に響くほど負担が大きい人の声も聞きたくなります。伝票を見比べるだけでは、そうした違いは表に出にくいからです。",
-          "en": ""
+          "en": "It matters how many people are affected, but it's also worth hearing from people who feel it every day. A stack of receipts won't tell you much about differences like that."
         },
         {
           "text": "お会計が済んでも、影響は店の戸口で止まりません。伝票に書かれていないことの中に、明日も気持ちよく通れるかどうかの、案外大きな手がかりがあるのですね。",
-          "en": ""
+          "en": "The sale may be over, but its effects don't stop at the shop door. What doesn't make it onto the receipt can tell you quite a bit about whether the street will still be a nice place to walk tomorrow."
         }
       ]
     },
@@ -1007,35 +1007,35 @@
       "parts": [
         {
           "text": "道に新しい案内板が立っていました。読む人は、一回ごとにお金を払うわけではありません。では、板の代金や、文字が薄くなったときの手入れは、どうやって払うのでしょう。今日は、みんなのお金を集めて使う話です。",
-          "en": ""
+          "en": "A new sign went up along the road. Nobody pays each time they read it. So how do we pay for the sign and touch it up when the lettering fades? Today, we're looking at how we pool and spend money."
         },
         {
           "text": "島を使った架空の例を考えましょう。分かれ道の案内板は、荷物を届ける人にも、学校へ歩く人にも役に立ちます。通るたびに集金しようとすると使う人を数える仕事が生まれますし、初めて来た人ほど仕組みが分かりません。あらかじめ地域で必要な費用をまとめて用意するやり方があります。",
-          "en": ""
+          "en": "Picture a fork in the road on our fictional island. The sign helps people making deliveries and people walking to school. If you charge everyone who passes, someone has to count the people who use it, and newcomers in particular won't know how it works. One option is for the community to get the money together in advance."
         },
         {
           "text": "社会で使うものの費用を広く集める役割の一つが、税です。実際の予算では、税以外の収入を使うこともあります。反対に税は、目の前の案内板だけで使われるわけではなく、教育など、社会で分け合うさまざまな仕事の財源にもなります。",
-          "en": ""
+          "en": "Taxes are one way to spread the cost of things we use as a society. Actual budgets can draw on other revenue as well. And taxes don't go just to the sign in front of you: they also help fund all sorts of services we share, like education."
         },
         {
           "text": "買い物のお金との違いは、払った人が、そのお金で使えるものを一人で買い取るわけではないことです。今は学校へ通っていない人の払ったお金も、次の世代が学ぶ場所を支えることがあります。だれがどのくらい負担し、どこに回すかは、品物を一つ選ぶより広い話し合いになります。",
-          "en": ""
+          "en": "Unlike buying something at a shop, paying a tax doesn't buy something for your use alone. Money paid by people who aren't in school may help pay for a place where the next generation can learn. Deciding who pays how much and where the money goes takes a wider discussion than picking one item to buy."
         },
         {
           "text": "もう少し島の例を続けます。案内板を増やす案と、坂の途中の道を直す案があり、同じ年には両方に同じだけ払えないとしましょう。先に必要なのは何か。造って終わりではなく、点検や入れ替えに、先々いくらかかりそうか。集める話と、何に使ってどんな変化を期待するかは、セットで考えるところです。",
-          "en": ""
+          "en": "Let's stay on the island a bit longer: suppose there's a plan to add signs and another to repair the road partway up a hill, but you can't fully fund both in the same year. Which needs doing first? Once the work is done, how much will inspections and replacements cost down the road? How you raise the money goes hand in hand with what you buy and what you hope it will change."
         },
         {
           "text": "役に立つ人の数だけでなく、少ない人数でも、その人たちにとって代わりがあるかも見落とせません。誰もが同じものを同じ回数だけ使う町は、なかなかありません。",
-          "en": ""
+          "en": "Look at how many people benefit, but even if it's just a few, don't overlook whether they have an alternative. In most towns, people don't use all the same things the same number of times."
         },
         {
           "text": "目の前の案内板を読まなかった日にも、迷わず運ばれた荷物の中身を受け取ることはあります。",
-          "en": ""
+          "en": "Even on a day you don't read the sign, you might receive the contents of a parcel that got to you because someone found the right way."
         },
         {
           "text": "わたしがお店から受け取るレシートには、買ったものの名が一行ずつ並びます。町全体で分け合う買い物にも、何を選び、誰にどう届いたかを確かめる習慣があるとよいですね。",
-          "en": ""
+          "en": "The receipt I get at a shop lists what I bought, one item per line. It would be nice to get into the habit of checking what we chose to pay for as a town, too, and who benefited and how."
         }
       ]
     },
@@ -1048,31 +1048,31 @@
       "parts": [
         {
           "text": "ひもで結んだ小箱が、店の棚に並んでいます。よく見ると、紙を作る人と、ひもを作る人と、運んでくる人の仕事が、一つに集まった品物です。今日は、品物に先だって、いくつもの仕事がつながる道の話です。",
-          "en": ""
+          "en": "Little boxes tied with string sit on the shop shelves. Look closely, and each one brings together the work of people who make the paper, people who make the string, and people who bring the boxes to the shop. Today, we'll follow how all those jobs link up before a product arrives."
         },
         {
           "text": "たとえば島の架空の紙雑貨店が、包装用の箱を売るとしましょう。紙をすいたところから、厚紙を切る工場へ。そこから、折り目を付けてできた箱を運ぶ便へ。最後に、袋に入れて棚へ並べる店へ。ひと箱が届く前に、材料、加工、運ぶ時間のすべてがそろう必要があります。こうした一連のつながりを、供給網、またはサプライチェーンと呼びます。",
-          "en": ""
+          "en": "Say a fictional paper goods shop on the island sells boxes for wrapping things. The paper goes from where it's made to a factory that cuts the cardboard, then the folded boxes are shipped to a shop that bags them and puts them on the shelves. The materials, the work, and the time to ship them all have to come together before a single box arrives. That whole series of steps is called a supply chain."
         },
         {
           "text": "ここで、紙も箱もたくさん作れたのに、外へ運ぶために必要な結束ひもだけが届かないとしたら。どこか一つの材料や工程が足りないせいで、他を増やしても出荷できない場合があります。一番高価な部分だけが、流れを決めるわけではありません。",
-          "en": ""
+          "en": "What if there's plenty of paper and plenty of boxes, but no delivery of the twine you need to tie them for shipping? One missing material or step can hold up a shipment even if you do more of everything else. The most expensive part isn't the only one that determines whether things keep moving."
         },
         {
           "text": "順調な日は、一か所からまとめて紙を買えば、手間が減り、品質もそろえやすくなります。でも、予備の仕入れ先がまったくなければ、その一か所の都合で届かない日に、行き止まりが長く続きます。別の仕入れ先を見つけておく、代わりの材料が使えるか先に確認する、よく使う分を少し手元に置く。そうした選択肢は、緊急のときだけ急に生まれるものではありません。",
-          "en": ""
+          "en": "When things are going smoothly, buying paper in bulk from one place saves work and makes it easier to keep the quality consistent. But without a backup supplier, a problem at that one place can leave you stuck for a long time. You might find another supplier, check ahead of time whether another material would work, or keep a little of what you use most on hand. Those options don't suddenly appear when there's an emergency."
         },
         {
           "text": "他方、仕入れ先を増やすと、少しずつ届く材料の違いを確かめる仕事や、連絡する先が増えます。全部に同じ余裕を持たせるより、替えが見つかりにくい工程、やり直しに時間がかかるものから気を配るほうが役立つ場合があります。",
-          "en": ""
+          "en": "More suppliers also mean more people to contact and more work checking how materials differ as they come in from each one. Instead of giving every step the same cushion, it can help to start with the steps that are hard to replace or take a long time to redo."
         },
         {
           "text": "待つ日数が長い材料を、必要になる日までまったく考えずにいると、あとから変えられる手段が少なくなります。",
-          "en": ""
+          "en": "If you give no thought to a material with a long wait until the day you need it, you'll have fewer ways to change course."
         },
         {
           "text": "商品が予定どおり届くと、棚の上ではいつも通りに見えます。でもその「いつも」は、道が何本かあり、前もって話をつけておけたからかもしれません。箱の後ろに、細い道が何本も続いていると想像すると、一つの商品が少しにぎやかですね。",
-          "en": ""
+          "en": "When a product arrives on time, everything looks the same as usual on the shelf. That may be because there was more than one way to get it there, and someone arranged things in advance. Picture all the little roads behind a box, and one product starts to look a bit busier."
         }
       ]
     },
@@ -1085,31 +1085,31 @@
       "parts": [
         {
           "text": "棚の最後の一つが売れて、店の人はうれしそうです。ところが次の人が来て、同じものをください、と言いました。足りなかったのは一個。それを前もって置いておくには、何を考えればよいのでしょう。今日は、在庫の話です。",
-          "en": ""
+          "en": "The last item on the shelf sells, and the shopkeeper looks pleased. Then the next customer comes in and asks for the same thing. The shop was one short: how could it have known to keep one more on hand? Today we're talking about inventory."
         },
         {
           "text": "島の架空の文具店が、包み紙を毎日何組か売るとします。ある朝、残りが三組。注文すれば明日に届くなら、無くなりそうなところで頼めます。ところが入荷が三日後なら、明日とあさっての分も、今の棚でつながなければいけません。",
-          "en": ""
+          "en": "Say a fictional stationery shop on the island sells a few packs of wrapping paper a day. One morning, there are three packs left. If stock you order arrives the next day, you can wait until you're nearly out. If it takes three days to come in, the packs on the shelf have to get you through tomorrow and the day after, too."
         },
         {
           "text": "注文してから使えるところに届くまでの時間を、調達のリードタイムと呼びます。いつも三日と分かっていても、買う人の数は毎日同じとは限りません。入荷そのものがずれる商品もあります。そこで、ふだん売れそうな分に少し足して置く考え方があり、その余分を安全在庫と呼びます。",
-          "en": ""
+          "en": "The time from placing an order until it arrives where you can use it is called procurement lead time. Even if you know it always takes three days, the number of customers won't necessarily be the same every day. For some products, deliveries can shift as well. To allow for that, you can keep a little more than you expect to sell, and that extra is called safety stock."
         },
         {
           "text": "多く持てば、棚が空っぽになる日は減ります。でも、ずっと売れない包み紙の代金は、すでに出ていっています。場所も取りますし、新しい柄を並べたいころまで残ることもあります。よく売れるものと、めったに頼まれないものを同じ数だけ置くと、助かる棚と持て余す棚が出ます。",
-          "en": ""
+          "en": "Keep more on hand and the shelves will run empty less often. But you've already spent the money on the wrapping paper that sits there unsold. It takes up space and might still be there when you want to put out new designs. Stock the same number of fast sellers and things people rarely ask for, and some shelves will have a useful buffer while others hold more than you know what to do with."
         },
         {
           "text": "ここまで、届くまでの時間と、その間に売れる数の揺れを見て、棚の残し方を選ぶ話でした。店内の数が同じでも、すでに次の便に積まれた分があるなら、今から重ねて注文する必要はないかもしれません。反対に、発注済みのつもりでも、注文が相手に届いていないなら、明日の品が増えることはありません。",
-          "en": ""
+          "en": "So far, we've looked at how much to keep on the shelf based on how long a delivery takes and how much sales vary in the meantime. Even if the count in the shop hasn't changed, you may not need to place another order if there's already stock on the next shipment. And if you thought you'd placed an order but it never reached the supplier, you won't have any more stock tomorrow."
         },
         {
           "text": "実際の商いでは、棚の数のほか、いつ誰に頼み、いつ届く予定かを照らし合わせます。ほかの色で代わりがきく品もあれば、ちょうどその型だけ欲しい人が来る品もあります。置き方は、買う人の困り方でも変わります。",
-          "en": ""
+          "en": "In an actual shop, you check what's on the shelf against when you ordered, who you ordered from, and when it's due. For some things, another color will do, but a customer might come in looking for just one specific model. What you keep on hand also depends on how much trouble it causes customers to go without."
         },
         {
           "text": "売り切れがうれしい日も、あと一個あればと思う日もあります。どちらかを完全に無くす魔法より、棚の手前と、まだ来ていない荷物の両方を見る目が、頼りになりそうです。",
-          "en": ""
+          "en": "Some days you're happy to sell out, and some days you wish you'd had one more. There's no magic way to do away with either, but it helps to keep an eye on both what's on the shelf and what's still on its way."
         }
       ]
     },
@@ -1122,31 +1122,31 @@
       "parts": [
         {
           "text": "町に、地図を描くのも小箱を折るのも、どちらも上手な人がいたとします。それでも、別の人と仕事を分ける意味はあるのでしょうか。今日は、得意という言葉に、少し違った角度から光を当てます。",
-          "en": ""
+          "en": "Suppose someone in town is good at both drawing maps and folding little boxes. Is there still a reason to split the work with someone else? Today, we'll look at what it means to be good at a job from a slightly different angle."
         },
         {
           "text": "島に住む二人を借りて、数字を小さくした例を考えます。同じ一時間で、一人目は地図を六枚描くか、小箱を三個折れます。もう一人は地図を二枚描くか、小箱を二個折れます。一人目は、どちらを選んでも、その仕事だけを見れば多く作れます。",
-          "en": ""
+          "en": "Let's use two people on the island and some small numbers. In one hour, the first person can draw six maps or fold three boxes. The second can draw two maps or fold two boxes. Looking at either job on its own, the first person can make more."
         },
         {
           "text": "でも、一人目が箱を一個折る時間があれば、地図を二枚描けます。もう一人が箱を一個折る時間に描けるのは、地図一枚です。箱を増やすかわりに手放す地図が少ないのは、二人目のほう。そこで、一人目は地図の仕事を多めに、二人目は箱を多めに引き受けると、地図をいくつもあきらめながら箱を増やすより、二つの仕事を合わせて進めやすくなります。",
-          "en": ""
+          "en": "But in the time the first person takes to fold one box, they could draw two maps. The second person could draw one map in the time it takes them to fold one box. The second person gives up fewer maps to make another box. So if the first person takes on more of the map work and the second makes more boxes, they can get both jobs done more easily than if they gave up lots of maps to make more boxes."
         },
         {
           "text": "このとき見るのは、どちらの人が一番速いかではなく、その仕事のために何をどれだけあきらめるかです。あきらめるものが比較的少ないほうに、その仕事の比較優位がある、と言います。実際に二人が助かるには、できたものを、双方が納得できる条件で交換できることも大切です。",
-          "en": ""
+          "en": "The question is how much each person gives up to do the job rather than who can do it fastest. The person who gives up less has what's called a comparative advantage in that job. For both people to benefit, they also need to be able to trade what they make on terms they both think are fair."
         },
         {
           "text": "遠い土地との貿易でも、何が作れるかに加えて、時間や材料をどこに向けると、ほかの仕事をあきらめずに済むかが関わります。もちろん、運ぶ費用が大きかったり、どちらかに頼り過ぎると困る品があったりすれば、単純に全部を分けるのが良いとは限りません。",
-          "en": ""
+          "en": "The same idea matters when trading with faraway places: think about what you can make and where your time and materials can go without giving up other work. If shipping costs are high or some goods would be risky to depend on one side for, though, it isn't necessarily best to divide up every job."
         },
         {
           "text": "たとえば箱一個と地図一枚半を同じ価値として交換できるなら、一人目は地図二枚分の時間を使わずに箱を得られ、二人目は地図一枚分の時間でそれより多い地図を受け取れます。",
-          "en": ""
+          "en": "Say they agree that one box is worth one and a half maps. The first person gets a box without spending the time it takes to draw two maps. The second spends the time it takes to draw one map and gets more than one in return."
         },
         {
           "text": "二人とも上手なら、一人に何もかもお願いしたくなります。けれど、その人が今、小箱に向かっている間、地図は増えていません。同じ一時間の裏側で、どんなもう一つの仕事が待っているか。そこまで考えると、二人で同じ町に働く面白さが見えてきます。",
-          "en": ""
+          "en": "If both people are good at both jobs, it can be tempting to ask one person to do everything. But while that person folds a box, no new maps get drawn. What other job could they be doing in that same hour? Think about that, and you start to see what makes it interesting to have both people working in the same town."
         }
       ]
     },
@@ -1159,31 +1159,31 @@
       "parts": [
         {
           "text": "海の向こうから、自転車の部品を取り寄せる店があるとします。向こうの店が付けた値札は先月から同じなのに、こちらの仕入れ代が変わりました。今日は、国の違うお金を取り替える値段を見てみます。",
-          "en": ""
+          "en": "Suppose a shop orders bike parts from overseas. The price on the other shop's tag is the same as last month, but the shop here pays a different amount. Today, we'll look at what it costs to exchange one country's money for another's."
         },
         {
           "text": "架空のやりとりです。ある工具の値札が十ドルで、初めは一ドルを百円で手に入れられるとします。工具に必要な十ドルには千円かかります。別の日に一ドルが百二十円になれば、同じ工具、同じ十ドルでも、今度は千二百円が要ります。向こうのお店は値上げしていません。変わったのは、円で十ドルを手に入れるために払う金額です。",
-          "en": ""
+          "en": "Here's a fictional example: a tool costs $10, and at first, you can get $1 for 100 yen. The $10 you need for the tool costs 1,000 yen. If $1 goes up to 120 yen on another day, the same tool still costs $10, but now you need 1,200 yen. The shop overseas hasn't raised the price; the amount you pay in yen to get $10 has changed."
         },
         {
           "text": "この取り替えの割合が為替レートです。一ドルを手に入れるのに必要な円が増えたなら、同じ円で手に入るドルは減っています。ドルに対して円安になった、と言います。反対に、一ドルに必要な円が減れば、ドルに対して円高です。百から百二十に数字が大きくなったのに、円のほうは「安い」と言うのが、最初は少し紛らわしいですね。",
-          "en": ""
+          "en": "That rate is the exchange rate. If it takes more yen to buy $1, the same amount of yen buys fewer dollars, so we say the yen has weakened against the dollar. If it takes fewer yen to buy $1, the yen has strengthened against the dollar. It may seem confusing at first that the number goes up from 100 to 120 while the yen gets weaker."
         },
         {
           "text": "今日は、取り替えの値段が変わる話です。円安になると、例のお店は仕入れの負担が増える方向ですが、いつから店頭の値札に出るかはまた別です。もう円で代金を決めていた分もあれば、前に取り寄せた工具がまだ店に残っている場合もあります。",
-          "en": ""
+          "en": "We're looking at what happens when the price of exchanging money changes. A weaker yen pushes up the shop's purchasing costs in this example, but when that shows up in the price tags is another question. Some prices may already have been set in yen, or the shop may still have tools left from earlier orders."
         },
         {
           "text": "逆に、島の架空の工房が、相手とドルで金額を決めて品物を売るなら、受け取った同じ十ドルを円に替えて、手元の円が増えることもあります。ただ、その工房が使う材料の一部をドルで買っていたら、入るお金と出るお金の両方が動きます。円高、円安の一言で、店の損得が全部決まるわけではありません。",
-          "en": ""
+          "en": "If a fictional workshop on the island agrees to sell its goods in dollars, it may get more yen for the same $10 it receives. But if it also pays for some materials in dollars, both the money coming in and the money going out change. A stronger or weaker yen alone doesn't tell you whether the shop comes out ahead."
         },
         {
           "text": "実際に替えるときには、取り替えのための手数料がかかる場合もあります。ここでは取り替える割合の変化だけを見ました。",
-          "en": ""
+          "en": "When you actually exchange money, there may be a fee. Here, we've only looked at changes in the exchange rate itself."
         },
         {
           "text": "同じ数字の値札でも、向こうとこちらでは、お会計までに橋を一つ渡ります。為替の話を聞いたら、誰がどのお金で受け取り、どのお金で払うのか。その橋のどちらに立っているかを考えると、見通しがよくなります。",
-          "en": ""
+          "en": "Even with the same number on the price tag, there's a bridge to cross between here and the shop overseas before you pay. When you hear about exchange rates, ask who gets paid in which currency and who pays in which currency. It's easier to make sense of it once you know which side of the bridge they're on."
         }
       ]
     },
@@ -1196,31 +1196,31 @@
       "parts": [
         {
           "text": "丸パンを一つ買うと、店の売上が立ちます。その前をたどれば、パン屋に小麦粉を届ける人にも、小麦を挽く人にも売上があります。この仕事を全部数えるとき、同じ小麦を何度も数えないには、どうしたらいいでしょう。",
-          "en": ""
+          "en": "Buy a bread roll and the shop makes a sale. Go back a step and the people who deliver flour to the bakery and the people who mill the wheat make sales too. When we count all this work, how do we avoid counting the same wheat more than once?"
         },
         {
           "text": "数字は小さくした例です。粉屋さんが原料を百円で仕入れ、粉を百五十円で売りました。パン屋さんはその粉を使って、パンを二百五十円で売ります。話を簡単にしてほかの材料は考えないと、粉屋の段階で五十円、パン屋の段階で百円が新たに加わりました。もとになった小麦の価値を百円とすると、百円と五十円と百円で、パンの二百五十円になります。",
-          "en": ""
+          "en": "Here's an example with small numbers: a mill buys wheat for 100 yen and sells the flour for 150 yen. A bakery uses the flour and sells the bread for 250 yen. Leaving out the other ingredients to keep it simple, the mill adds 50 yen of value and the bakery adds 100 yen. Start with 100 yen for the wheat, add 50 yen and then 100 yen, and you get the bread's price of 250 yen."
         },
         {
           "text": "途中で増えた価値を、付加価値と言います。粉とパンの売上を何も引かずに全部足せば、パンの値段に入っている粉の分まで、また足してしまいます。仕事が何段もつながる社会だから、各段階で新しく加えたぶんを合計する見方が役立ちます。",
-          "en": ""
+          "en": "The extra value at each step is called value added. If you add up the flour and bread sales without subtracting anything, you count the flour again even though it's already part of the bread's price. When work is linked across several steps, it helps to add up just the new value at each step."
         },
         {
           "text": "ある期間に国内で生み出した経済的な価値をまとめる代表が、国内総生産、略してジーディーピーです。パンのような品だけでなく、お金を受け取って荷物を届けるなど、サービスの仕事も含まれます。品物の数や料金が違えば、同じ一時間でも、新しく加わる価値は同じとは限りません。",
-          "en": ""
+          "en": "One main measure of the economic value produced within a country over a given period is gross domestic product, or GDP. It includes services, like getting paid to deliver a parcel, as well as goods like bread. If the number of goods or the fees charged differ, an hour of work won't always add the same amount of value."
         },
         {
           "text": "この数字を見ても、一人一人の暮らしの全部は分かりません。たとえば、家で自分用のパンを焼いた時間と、店で売るパンを焼いた時間は、数字の扱いが違います。休みが取れたことや、町を気持ちよく歩けることも、それだけで店の売上と同じように測れるわけではありません。",
-          "en": ""
+          "en": "This number doesn't tell you everything about how people live. Time spent baking bread for yourself at home, for instance, is treated differently from time spent baking bread to sell. Getting a day off or being able to enjoy a walk through town can't be measured the same way as shop sales."
         },
         {
           "text": "同じ数のパンを焼いても、値段だけが変われば、お金で表した大きさは動きます。作られた量の動きと分けて考える見方もあります。",
-          "en": ""
+          "en": "Even if the same number of rolls is baked, a price change still changes the value in money terms. There are ways to look separately at changes in how much was actually made."
         },
         {
           "text": "粉がパンになるまでに、町ではいくつも手が動きます。統計は、その手の数を数える代わりに、どの仕事でどんな価値が加わったかを、決めたものさしで追います。規模を知るときはその数字を、暮らしを知るときはほかのものさしも、わたしは一緒に見たいと思います。",
-          "en": ""
+          "en": "Many hands go to work as flour becomes bread. Rather than counting those hands, statistics use a set yardstick to track what value each job adds. When I want to know the size of the economy, I look at that figure; when I want to know how people live, I look at other measures as well."
         }
       ]
     },
@@ -1233,35 +1233,35 @@
       "parts": [
         {
           "text": "帰り道で文具を一つ買いました。受け取ったお金は、お店にとどまるのでしょうか。少したどってみると、別の店の明日の仕事に回ることがあります。今日は、買い物に使ったお金が、地域の中と外をどう行き来するかの話です。",
-          "en": ""
+          "en": "I bought something at the stationery shop on my way home. Does the money stay at the shop? Follow it a little farther and some of it might pay for work at another shop tomorrow. Today, we'll look at how the money we spend moves into, out of, and around our community."
         },
         {
           "text": "島の架空の文具店から始めます。手帳が売れた代金の一部で、店は店員さんの給料を払います。その人が近所の店でお昼を買えば、その店の売上になり、別の人の仕事につながります。それとは別に、文具店は、島の外にある手帳の作り手にも仕入れ代を払います。一回の買い物が、島内と島外の両方につながっています。",
-          "en": ""
+          "en": "Let's start at a fictional stationery shop on the island. The shop sells a notebook and uses some of that money to pay an employee. If the employee buys lunch nearby, that shop makes a sale and someone else has work. The stationery shop also pays the notebook maker off the island for its stock, so one purchase connects to places both on and off the island."
         },
         {
           "text": "ここで「島のお店で買えば、払った額が全部、島の中に残る」とは言えません。原料や道具を外から取り寄せる費用がありますし、島の人が外へ出かけて買うこともあります。反対に、外から来た人が島で買い物をすれば、外からお金が入ってきます。",
-          "en": ""
+          "en": "Buying from an island shop doesn't mean all the money you spend stays on the island. There are costs for bringing in raw materials and tools, and island residents also go elsewhere to shop. And when visitors buy something on the island, money comes in from outside."
         },
         {
           "text": "地域経済の循環を調べるときには、何を作って稼いだか、稼いだお金が誰にどう届くか、何に使われてどこへ出ていくかを、別々に見ることがあります。一枚のレシートを、売上としてだけでなく、仕入れや給料や次の買い物へ続く矢印として見るわけです。",
-          "en": ""
+          "en": "To see how money moves through a local economy, you can look separately at what people make to earn money, who that money reaches and how, and where it goes when they spend it. Each receipt is more than a sale: it's an arrow pointing toward supplies, wages, and the next purchase."
         },
         {
           "text": "だからといって、外へ払うお金がすべて悪いという話ではありません。島で作れない道具や材料が届くから、島の仕事ができる場合があります。一方、同じ条件で近くから調達できれば、電話一本で急な変更を相談しやすく、運ぶ距離を縮められることもあります。",
-          "en": ""
+          "en": "That doesn't make all spending off the island a bad thing. Some island businesses can only do their work because tools or materials they can't make here come in from elsewhere. On the other hand, when something is available locally on the same terms, a quick call can make last-minute changes easier to arrange, and the goods may not have to travel as far."
         },
         {
           "text": "どこから買うかを考えるとき、値段、品質、かかる時間とあわせて、次にどんな仕事につながるかも見えてくると、地域の経済を立体的に見られます。",
-          "en": ""
+          "en": "When you decide where to buy, price, quality, and time matter. Look at what work that purchase leads to next as well, and you get a fuller picture of the local economy."
         },
         {
           "text": "お金が地図の外へ出た矢印の横に、道具や材料が入ってくる矢印も描いてみると、やりとりは一方通行でないと分かります。",
-          "en": ""
+          "en": "Draw an arrow for tools and materials coming in next to the arrow for money going off the map, and you can see that things don't move just one way."
         },
         {
           "text": "わたしが手帳を開いたとき、白い紙の先に人の行き来を想像することがあります。お金の地図は、地図帳にはなかなか載りませんが、一枚のレシートからでも、たどり始められます。",
-          "en": ""
+          "en": "When I open a notebook, I sometimes picture people coming and going behind those blank pages. You don't often find a map of where money goes in an atlas, but you can start tracing one from a single receipt."
         }
       ]
     },
@@ -1274,35 +1274,35 @@
       "parts": [
         {
           "text": "ふだんは少しずつなら払えても、ある日にまとめて大きなお金が出ていくと困る。そんな揺れに備える仕組みがあります。今日は、保険がどんな仕事をしているのか、架空の配達の町から考えます。",
-          "en": ""
+          "en": "It's possible to pay a little at a time and still be in trouble if a big bill comes all at once. There's a way to prepare for that uncertainty. Today, we'll look at what insurance does in a fictional delivery town."
         },
         {
           "text": "はまなす島の配達店が何軒かあり、仕事で使う荷物箱をそれぞれ持っていたとします。そのうち、ある店だけが箱を直さなくてはならない年があります。修理が要る店は先に分かりません。すべての店が、いちばん大きな出費に備えて十分なお金をいつも手元に置くのは、簡単ではありません。",
-          "en": ""
+          "en": "Suppose there are several delivery shops on Hamanasu Island, each with its own cargo boxes. Some years, one shop is the only one that has to repair a box. Nobody knows in advance which shop will need repairs. It's hard for every shop to always keep enough money on hand to cover its biggest possible bill."
         },
         {
           "text": "そこで決められた額を広く集め、契約で決めた出来事が起きた人の負担を助けることができます。これが保険の基本の考え方です。お金を払った年に自分は受け取らなくても、決まった条件に当てはまれば助けを受けられる約束があり、起きた人に支払いが回るよう、みんなで費用を分けています。",
-          "en": ""
+          "en": "One way to help is to collect a set amount from a group of people, then use it to help those who face an event covered by their policy. That's the basic idea behind insurance. You may pay in and get nothing back that year, but you're promised help if you meet the terms. Everyone shares the cost so payments can go to the people who need them when a covered event happens."
         },
         {
           "text": "保険のお金が返ってくるかどうかだけを見れば、受け取らずに終わると、何も起きなかったように見えます。でも、ふだんの小さな支払いと引き換えに、突発的な出費をどこまで受け止められるかが変わっています。貯めておくお金とは、役割が少し違うのですね。",
-          "en": ""
+          "en": "If all you look at is whether you get money back, ending the year without a payout looks like nothing happened. But in return for small regular payments, you're better able to handle a sudden expense. That's a little different from putting money aside yourself."
         },
         {
           "text": "もちろん、箱に起きたことなら全部、同じように支払われるとは限りません。契約で決めた出来事か、負担の一部を自分が持つのか、いくらまで支払われるかで、実際の助けは違います。はじめの支払い額だけで比べると、必要なときの違いを見落とします。",
-          "en": ""
+          "en": "Of course, not everything that happens to a box will be paid for in the same way. The help you get depends on whether the event is covered, whether you have to pay part of the cost yourself, and how much the policy will pay. Compare only what you pay upfront and you might miss differences that matter when you need it."
         },
         {
           "text": "それに、すべての店が同じ日に同じ理由で困る場合は、一部の店だけに出費が出る場合より、まとめて備える設計が難しくなります。どういう負担を分け合えるか、ばらつき方まで考えるのは、保険をつくる側の仕事です。",
-          "en": ""
+          "en": "It's harder to pool the risk if every shop is hit on the same day for the same reason than if only some shops face the expense. Figuring out which costs can be shared and how they might vary is part of designing insurance."
         },
         {
           "text": "出費が小さく自分で吸収できる場合と、急に大きくなって仕事を続けにくい場合では、分け合うことの意味が違います。",
-          "en": ""
+          "en": "Sharing costs means something different when the bill is small enough to cover yourself than when it suddenly gets so big that it's hard to keep working."
         },
         {
           "text": "ふたを開けた箱が無事なら、それでうれしい一日です。何も起きなかった日の向こうで、大きな負担が一人のところで止まらないように、静かに働いている仕組みがあるのですね。",
-          "en": ""
+          "en": "If you lift the lid and the box is fine, that's a good day. Even on days when nothing happens, there's a system quietly at work to keep any one person from having to shoulder a big expense on their own."
         }
       ]
     }
