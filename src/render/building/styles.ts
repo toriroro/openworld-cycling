@@ -55,6 +55,7 @@ import { hex, neg, type Rect, type Rgb, shade, unit, type V3, v3, WHITE } from "
 
 const SIDING = ["#efe6d0", "#dccfb4", "#d9d9d4", "#f1efe8", "#c9d6c0", "#c3d0d8", "#a08568", "#767b80", "#6b7a8e", "#c29a7c", "#e6dcc6", "#b9b4a8"].map(hex);
 const MORTAR = ["#e9e4d6", "#d9d5cb", "#cfc6b2", "#e6ddc8", "#c4c8c6", "#d6cdbd"].map(hex);
+const ENTRY_CLADDING = ["#805f4a", "#59616a", "#776855", "#565d55"].map(hex);
 const OLD_MORTAR = ["#c9c3b3", "#b9b5a8", "#d3cab4", "#a9a79f"].map(hex);
 const LAP = ["#e8e2d0", "#8a9aa0", "#7d8f7a", "#6b5546", "#b9c7c9", "#9c6a55", "#d8cfb8", "#56605f"].map(hex);
 const TOTAN = ["#6f8794", "#7a8c78", "#8f7a66", "#9a9d9c", "#5d6b78", "#a0705a"].map(hex);
@@ -151,7 +152,24 @@ function house(x: Ctx, old: boolean) {
   const wm = k.out[wk], wt = k.tex[wk];
   walls(wm, f, b.base, yW, wc, wt);
   for (const face of fc) band(k.out.trim, face, 0, face.len, b.base, y0 + fl - 0.05, 0.02, C_BASE, 1);
-  if (!old && b.floors === 2 && r(2) < 0.3) for (const face of fc) band(wm, face, 0, face.len, y0 + fl - 0.05, y0 + 3.25, 0.014, shade(wc, 0.7), wt);
+  const left = r(5) < 0.5;
+  if (!old && b.floors === 2 && r(2) < 0.3) {
+    // 玄関側の外装を角で折り返す。既存の外壁材を使い、縦張りは UV の向きだけで表す。
+    const front = fc[0], side = left ? fc[3] : fc[1];
+    const bay = front.len / Math.max(2, Math.floor((front.len - 1) / 2.7)) + 0.25;
+    const wrap = Math.min(side.len * 0.32, 2.4);
+    const accent = pick(ENTRY_CLADDING, b.tone);
+    const uvStart = wm.uv.length;
+    band(wm, front, left ? 0 : front.len - bay, left ? bay : front.len, y0 + fl - 0.05, yW, 0.014, accent, wt);
+    band(wm, side, left ? side.len - wrap : 0, left ? side.len : wrap, y0 + fl - 0.05, yW, 0.014, accent, wt);
+    if (wk === "siding") {
+      for (let i = uvStart; i < wm.uv.length; i += 2) {
+        const u = wm.uv[i];
+        wm.uv[i] = wm.uv[i + 1];
+        wm.uv[i + 1] = -u;
+      }
+    }
+  }
 
   // 屋根
   const wallRef = { m: wm, tex: wt, col: wc };
@@ -188,7 +206,6 @@ function house(x: Ctx, old: boolean) {
   const front = fc[0], L = front.len;
   const y1 = y0 + fl, y2 = y0 + 3.3;
   // 玄関
-  const left = r(5) < 0.5;
   const aD0 = L < 6.5 ? L * 0.28 : 1.45;
   const aD = left ? aD0 : L - aD0;
   const setback = b.gap - 0.5;
@@ -272,7 +289,15 @@ function apartment(x: Ctx) {
     const n = Math.max(2, Math.round(L / 6)), uw = L / n;
     const yc = y2;
     fbox(k.out.trim, front, 0, L, yc - 0.14, yc, 0, 1.2, C_SLAB, true);
-    fbox(k.out.trim, front, 1.25, L, yc + 0.1, yc + 1.05, 1.14, 1.2, C_RAIL, true);
+    // 腰板は既存の外壁材で両面を張り、上は隙間を空けて金属の笠木を通す。
+    const panelColor = shade(x.roofCol, 0.85);
+    const railStart = 1.25, railWidth = L - railStart;
+    band(wm, front, railStart, L, yc + 0.08, yc + 0.85, 1.20, panelColor, wt);
+    wm.wall(on(front, L, 1.16, yc + 0.08), neg(front.n), railWidth, 0.77, panelColor, wt);
+    const a = on(front, railStart, 1.22, yc + 1.05), bEnd = on(front, L, 1.22, yc + 1.05);
+    const railUV: [number, number][] = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    k.out.trim.quad2([on(front, railStart, 1.22, yc + 0.99), on(front, L, 1.22, yc + 0.99), bEnd, a], railUV, C_STEEL);
+    k.out.trim.quad2([a, bEnd, on(front, L, 1.12, yc + 1.05), on(front, railStart, 1.12, yc + 1.05)], railUV, C_ALUMI);
     fbox(k.out.trim, front, 0, L, yW - 0.1, yW, 0, 1.35, shade(x.roofCol, 0.8), true);
     for (let i = 0; i <= n; i++) {
       const a = Math.min(L - 0.05, Math.max(0.05, i * uw));

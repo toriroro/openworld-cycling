@@ -154,6 +154,35 @@ function woodWin(c: Ctx, x: number, y: number, w: number, h: number, frame: stri
   }
 }
 
+/** 古い住宅の引き違い窓。上段は透明、通りから目に入る下段は型板ガラス。 */
+function houseSash(c: Ctx, x: number, y: number, w: number, h: number) {
+  c.fillStyle = "#594538";
+  c.fillRect(x, y, w, h);
+  const sashWidth = (w - 20) / 2;
+  for (let i = 0; i < 2; i++) {
+    const px = x + 10 + i * sashWidth + 4, py = y + 12;
+    const pw = sashWidth - 8, ph = h - 30, rail = Math.round(ph * 0.53);
+    glass(c, px, py, pw, ph, 1);
+    const frost = c.createLinearGradient(0, py + rail, 0, py + ph);
+    frost.addColorStop(0, "#b4b9af");
+    frost.addColorStop(1, "#82928e");
+    c.fillStyle = frost;
+    c.fillRect(px, py + rail, pw, ph - rail);
+    block(px, py + rail, pw, ph - rail, 0.35);
+    reveal(c, px, py, pw, ph);
+    c.fillStyle = "#594538";
+    c.fillRect(px, py + rail - 3, pw, 7);
+    block(px, py + rail - 3, pw, 7);
+    c.fillStyle = "#a1896b";
+    c.fillRect(px, py + rail - 3, pw, 2);
+    c.fillRect(px - 3, py, 2, ph);
+  }
+  c.fillStyle = "#ac9478";
+  c.fillRect(x + 4, y + h - 12, w - 8, 4);
+  c.fillStyle = "#41372f";
+  c.fillRect(x + 4, y + h - 7, w - 8, 3);
+}
+
 function shutter(c: Ctx, x: number, y: number, w: number, h: number) {
   c.fillStyle = "#b9bdbe";
   c.fillRect(x, y, w, h);
@@ -168,9 +197,26 @@ function shutter(c: Ctx, x: number, y: number, w: number, h: number) {
   c.fillRect(x, y, w, 10);
   c.fillStyle = "#6f7477";
   c.fillRect(x + w / 2 - 10, y + h - 30, 20, 10);
-  // 薄い汚れ
-  c.fillStyle = "rgba(90,70,50,0.06)";
-  for (let i = 0; i < 6; i++) c.fillRect(x + ((i * 53) % w), y + 10, 14, h - 24);
+  // 巻き取り口の落ち影と左右のガイドレール。中央は空の光が広く当たる。
+  const sheen = c.createLinearGradient(x, y, x + w, y);
+  sheen.addColorStop(0, "rgba(35,44,49,0.36)");
+  sheen.addColorStop(0.42, "rgba(218,226,226,0.23)");
+  sheen.addColorStop(1, "rgba(74,83,82,0.26)");
+  c.fillStyle = sheen;
+  c.fillRect(x, y + 10, w, h - 24);
+  const hood = c.createLinearGradient(0, y + 8, 0, y + 42);
+  hood.addColorStop(0, "rgba(30,36,39,0.65)");
+  hood.addColorStop(1, "rgba(30,36,39,0)");
+  c.fillStyle = hood;
+  c.fillRect(x, y + 8, w, 34);
+  for (const edge of [x, x + w - 10]) {
+    c.fillStyle = "#586267";
+    c.fillRect(edge, y, 10, h);
+    c.fillStyle = "#a7afb0";
+    c.fillRect(edge + 2, y, 3, h);
+  }
+  c.fillStyle = "#465054";
+  c.fillRect(x + 10, y + h - 5, w - 20, 5);
 }
 
 /** アルミの枠の店の正面。bays: g = ガラス、d = 扉（両開き）、p = 腰壁つきのガラス */
@@ -193,13 +239,65 @@ function shopFront(c: Ctx, x: number, y: number, w: number, h: number, frame: st
     c.clip();
     c.fillStyle = "rgba(20,24,28,0.35)";
     c.fillRect(gx, top + gh * 0.25, gw, gh);
-    if (k !== "d")
-      for (let s = 0; s < 3; s++) {
-        c.fillStyle = inside[(i + s) % inside.length];
-        c.globalAlpha = 0.5;
-        c.fillRect(gx + 6 + ((gw - 12) * s) / 3, top + gh * (0.5 + 0.12 * ((i + s) % 2)), (gw - 18) / 3, gh * 0.5);
-        c.globalAlpha = 1;
+    if (k === "p") {
+      // 腰壁のあるショーウィンドウ。奥の棚と手前のガラスの映り込みを同じ絵に焼く。
+      const backing = c.createLinearGradient(gx, top, gx + gw * 0.75, top + gh);
+      backing.addColorStop(0, "#35424a");
+      backing.addColorStop(0.5, "#756d5e");
+      backing.addColorStop(1, "#373f40");
+      c.fillStyle = backing;
+      c.fillRect(gx, top, gw, gh);
+      for (let shelf = 0; shelf < 2; shelf++) {
+        const sy = top + gh * (0.52 + 0.33 * shelf);
+        for (let j = 0; j < 4; j++) {
+          const px = gx + gw * (0.08 + 0.22 * j);
+          const ph = gh * (0.09 + ((i + j + shelf) % 3) * 0.035);
+          const pw = gw * (j % 2 ? 0.16 : 0.12);
+          c.fillStyle = inside[(i + j + shelf) % inside.length];
+          c.fillRect(px, sy - ph, pw, ph);
+          c.fillStyle = "rgba(35,28,24,0.32)";
+          c.fillRect(px + pw * 0.72, sy - ph, pw * 0.28, ph);
+          block(px, sy - ph, pw, ph, 0.55);
+        }
+        c.fillStyle = "#bda88b";
+        c.fillRect(gx + 3, sy, gw - 6, 3);
+        c.fillStyle = "#3b3532";
+        c.fillRect(gx + 3, sy + 3, gw - 6, 4);
+        block(gx + 3, sy, gw - 6, 7, 0.85);
       }
+      const sky = c.createLinearGradient(0, top, 0, top + gh * 0.75);
+      sky.addColorStop(0, "rgba(170,202,217,0.45)");
+      sky.addColorStop(1, "rgba(170,202,217,0)");
+      c.fillStyle = sky;
+      c.fillRect(gx, top, gw, gh);
+      c.fillStyle = "#b9c6c9";
+      c.fillRect(gx + gw - 3, top, 2, gh);
+    } else if (k === "g") {
+      const shelf = top + gh * 0.83;
+      for (let group = 0; group < 2; group++) {
+        const left = gx + gw * (0.07 + group * 0.47);
+        const width = gw * 0.39;
+        for (let item = 0; item < 3; item++) {
+          const variant = (group + item + i) % 3;
+          const radius = width * 0.18;
+          const itemTop = shelf - gh * (0.09 + variant * 0.055);
+          const cx = left + radius + width * item * 0.31;
+          c.fillStyle = inside[variant];
+          c.beginPath();
+          c.ellipse(cx, itemTop, radius, radius * 0.8, 0, Math.PI, 2 * Math.PI);
+          c.lineTo(cx + radius * 0.8, shelf);
+          c.lineTo(cx - radius * 0.8, shelf);
+          c.fill();
+          block(cx - radius * 0.8, itemTop, radius * 1.6, shelf - itemTop, 0.65);
+        }
+        c.fillStyle = "#776656";
+        c.fillRect(left, shelf - 2, width, gh * 0.09);
+        block(left, shelf - 2, width, gh * 0.09, 0.85);
+      }
+      c.fillStyle = "#494742";
+      c.fillRect(gx, shelf + gh * 0.09, gw, gh * 0.08);
+      block(gx, shelf + gh * 0.09, gw, gh * 0.08, 0.85);
+    }
     c.restore();
     reveal(c, gx, top, gw, gh);
     if (k === "p") {
@@ -207,11 +305,29 @@ function shopFront(c: Ctx, x: number, y: number, w: number, h: number, frame: st
       c.fillRect(gx, y + h - kick + 3, gw, kick - 3);
     }
     if (k === "d") {
+      const center = gx + gw / 2;
+      const plate = top + gh * 0.86;
+      const metal = c.createLinearGradient(0, plate, 0, top + gh);
+      metal.addColorStop(0, "#adb2ae");
+      metal.addColorStop(0.25, "#828987");
+      metal.addColorStop(1, "#596263");
+      c.fillStyle = metal;
+      c.fillRect(gx, plate, gw, top + gh - plate);
+      block(gx, plate, gw, top + gh - plate, 1);
       c.fillStyle = frame;
-      c.fillRect(gx + gw / 2 - 4, top, 8, gh);
-      c.fillStyle = "#e8e8e6";
-      c.fillRect(gx + gw / 2 - 16, top + gh * 0.42, 5, gh * 0.2);
-      c.fillRect(gx + gw / 2 + 11, top + gh * 0.42, 5, gh * 0.2);
+      c.fillRect(center - 4, top, 8, gh);
+      block(center - 4, top, 8, gh, 1);
+      c.fillStyle = "#a3acab";
+      c.fillRect(center - 4, top, 2, gh);
+      for (const offset of [-16, 11]) {
+        const handleX = center + offset;
+        const handleY = top + gh * 0.42;
+        c.fillStyle = "#495356";
+        c.fillRect(handleX + 2, handleY + 2, 5, gh * 0.2);
+        c.fillStyle = "#c0c6c3";
+        c.fillRect(handleX, handleY, 4, gh * 0.2);
+        block(handleX, handleY, 4, gh * 0.2, 1);
+      }
     }
   }
 }
@@ -301,7 +417,7 @@ export function makeAtlas(aniso: number): Atlas {
   slideWin(c, ...R("tallA"), SILVER, { lace: 0.55, mid: 0.62 });
   slideWin(c, ...R("tallB"), BRONZE, { drape: "#8f9aa5", mid: 0.62 });
   slideWin(c, ...R("small"), SILVER, { frosted: true, bars: true });
-  woodWin(c, ...R("wood"), WOOD, 2, 3);
+  houseSash(c, ...R("wood"));
   shutter(c, ...R("shutter"));
   // 玄関フード（風除室）の正面: アルミの枠、片引きの戸
   {
@@ -424,13 +540,28 @@ export function makeAtlas(aniso: number): Atlas {
     for (let i = 0; i < 3; i++) {
       const gx = x + 8 + (i * (w - 8)) / 3, gw = (w - 8) / 3 - 8;
       glass(c, gx, y + 10, gw, h - 20);
-      const bh = (h - 20) * (i === 1 ? 0.3 : 0.6);
-      block(gx, y + 10, gw, bh, 0.6);
-      c.fillStyle = "#d6d4cc";
-      c.fillRect(gx, y + 10, gw, bh);
-      c.fillStyle = "rgba(0,0,0,0.13)";
-      for (let yy = 4; yy < bh; yy += 6) c.fillRect(gx, y + 10 + yy, gw, 1.5);
-      reveal(c, gx, y + 10, gw, h - 20);
+      const py = y + 10, ph = h - 20;
+      // 三連窓を横断する空の色と向かいの街並みの反射。ブラインドはガラスの奥に透かす。
+      const reflection = c.createLinearGradient(x, py, x + w, py + ph);
+      reflection.addColorStop(0, "#8faebc");
+      reflection.addColorStop(0.46, "#607e8b");
+      reflection.addColorStop(1, "#354953");
+      c.fillStyle = reflection;
+      c.fillRect(gx, py, gw, ph);
+      const skyline = [0.69, 0.63, 0.72][i];
+      c.fillStyle = "rgba(32,47,53,0.38)";
+      c.fillRect(gx, py + ph * skyline, gw * 0.55, ph * (1 - skyline));
+      c.fillRect(gx + gw * 0.55, py + ph * (skyline - 0.06), gw * 0.45, ph * (1.06 - skyline));
+      const bh = ph * [0.48, 0.16, 0.36][i];
+      block(gx, py, gw, bh, 0.6);
+      c.fillStyle = "rgba(215,214,197,0.58)";
+      c.fillRect(gx, py, gw, bh);
+      c.fillStyle = "rgba(40,55,60,0.22)";
+      for (let yy = 5; yy < bh; yy += 8) c.fillRect(gx, py + yy, gw, 2);
+      c.fillRect(gx, py + bh - 3, gw, 3);
+      reveal(c, gx, py, gw, ph);
+      c.fillStyle = "#a7b5b9";
+      c.fillRect(gx - 3, py, 2, ph);
     }
   }
   woodWin(c, ...R("shopWood"), WOOD, 2, 4, 0.22);

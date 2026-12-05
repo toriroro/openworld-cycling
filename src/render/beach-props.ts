@@ -68,9 +68,25 @@ function beachHut(s: number): THREE.BufferGeometry[] {
   for (const [k, x] of [-3.5, 3.5].entries()) {
     const z = D / 2 + 4 + k;
     g.push(box(0.06, 2.3, 0.06, x, 1.15 - 0.3, z, "#e8e8e8"));
-    const cone = new THREE.ConeGeometry(1.4, 0.5, 8, 1, true);
-    cone.translate(x, 2.0, z);
-    g.push(colored(cone, pick(UMBRELLA, s, 10 + k)));
+    const fabric = pick(UMBRELLA, s, 10 + k);
+    const trim = fabric === "#f2f2f2" ? "#508c96" : "#f3e8cd";
+    for (let panel = 0; panel < 8; panel++) {
+      const rim = (angle: number, radius: number, height: number) =>
+        [x + radius * Math.cos(angle), height, z + radius * Math.sin(angle)];
+      const angle = panel * Math.PI / 4;
+      const start = rim(angle, 1.4, 1.75);
+      const middle = rim(angle + Math.PI / 8, 1.34, 1.68);
+      const end = rim(angle + Math.PI / 4, 1.4, 1.75);
+      const crown = rim(angle + Math.PI / 8, 0.72, 2.1);
+      const peak = [x, 2.25, z];
+      const panelGeometry = new THREE.BufferGeometry();
+      panelGeometry.setAttribute("position", new THREE.Float32BufferAttribute([
+        ...peak, ...crown, ...start, ...peak, ...end, ...crown,
+        ...start, ...crown, ...middle, ...middle, ...crown, ...end,
+      ], 3));
+      panelGeometry.computeVertexNormals();
+      g.push(colored(panelGeometry, panel % 2 === 0 ? fabric : trim));
+    }
   }
   return g;
 }

@@ -211,8 +211,13 @@ export function balcony(k: Kit, fc: Face, a0: number, a1: number, y: number, dep
 export function tent(k: Kit, fc: Face, a0: number, a1: number, yTop: number, depth: number, col: Rgb) {
   const m = k.out.trim;
   const low = yTop - 0.35;
-  m.quad2([on(fc, a0, depth, low), on(fc, a1, depth, low), on(fc, a1, 0.04, yTop), on(fc, a0, 0.04, yTop)], [[0, 0], [1, 0], [1, 1], [0, 1]], col);
-  m.wall(on(fc, a0, depth, low - 0.22), fc.n, a1 - a0, 0.22, col, 1);
+  const fabric = [on(fc, a0, depth, low), on(fc, a1, depth, low), on(fc, a1, 0.04, yTop), on(fc, a0, 0.04, yTop)];
+  const uv: [number, number][] = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  // 上面は日に褪せ、裏地と折り返しには元の濃い染め色が残る。
+  const faded: Rgb = [col[0] * 0.86 + 0.085, col[1] * 0.86 + 0.067, col[2] * 0.86 + 0.052];
+  m.quad(fabric, uv, faded);
+  m.quad([fabric[3], fabric[2], fabric[1], fabric[0]], uv, shade(col, 0.68));
+  m.wall(on(fc, a0, depth, low - 0.28), fc.n, a1 - a0, 0.28, col, 1);
 }
 
 /** 看板の帯（箱）と、その上の文字。idx は業種の番号 */
