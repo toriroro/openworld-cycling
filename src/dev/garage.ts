@@ -40,13 +40,13 @@ const cyclist = new CyclistModel(outfit, lod);
 scene.add(cyclist.group);
 if (q.has("norider")) cyclist.rider.group.visible = false;
 
-// ?panel で設定画面を開き、ゲームと同じ視点（showcaseView）で見る
+// ?panel（?panel=rider で装い）で設定画面を開き、ゲームと同じ視点（showcaseView）で見る
 const panel = new OutfitPanel(document.body, outfit);
 panel.onChange = (o) => {
   outfit = o;
   cyclist.setOutfit(o);
 };
-if (q.has("panel")) panel.open(outfit);
+if (q.has("panel")) panel.open(outfit, q.get("panel") === "rider" ? "rider" : "bike");
 
 const view = { yaw: Number(q.get("yaw") ?? 90), pitch: Number(q.get("pitch") ?? 8), dist: Number(q.get("dist") ?? 3.2), ty: Number(q.get("ty") ?? 0.75), tz: Number(q.get("tz") ?? 0), fov: 30 };
 const pose = { phase: 0.6, speed: 8, watts: 180, steer: 0, look: 0, headYaw: 0, firstPerson: false, spin: q.has("spin") };

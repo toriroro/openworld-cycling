@@ -2226,6 +2226,10 @@ html, body {
 .rest-note:empty {
   display: none;
 }
+/* 自転車店で自転車の見た目の画面を開いている間は、札を出したまま隠す */
+.rest-card.aside {
+  display: none;
+}
 /* 札の下の釦（自転車店は「配達に戻る」）は、中を送っても札の下に見えたままにする（配達の草案 40 章） */
 .rest-card .delivery-buttons {
   position: sticky;

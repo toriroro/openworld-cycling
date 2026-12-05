@@ -80,11 +80,12 @@ for (const [quality, w, h] of [["standard", 1440, 900], ["light", 844, 390]]) {
     // メニューから設定画面を開く
     await page.click(".menu-btn");
     await page.waitForTimeout(200);
-    await page.getByRole("button", { name: "自転車と装い" }).click();
+    await page.getByRole("button", { name: "装い" }).click();
     await page.waitForTimeout(1200);
     await page.screenshot({ path: `${out}/outfit-panel.png` });
-    await page.click(".of-row:nth-child(1) .of-choice:nth-child(1)"); // エアロ
-    await page.click(".of-row:nth-child(2) .of-swatch:nth-child(8)");
+    // メニューの「装い」はライダーだけ（2026-12-05）。1 行目は体、3 行目がジャージの色
+    await page.click(".of-row:nth-child(1) .of-choice:nth-child(2)");
+    await page.click(".of-row:nth-child(3) .of-swatch:nth-child(8)");
     await page.waitForTimeout(600);
     await page.screenshot({ path: `${out}/outfit-panel-changed.png` });
     result.outfit = await page.evaluate(() => window.__dev.game.outfit);

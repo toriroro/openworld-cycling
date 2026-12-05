@@ -25,8 +25,9 @@ for (const [w, h] of [[1440, 900], [844, 390], [390, 844], [1024, 768]]) {
       return { inside: panel.left >= 0 && panel.top >= 0 && panel.right <= innerWidth + 0.5 && panel.bottom <= innerHeight + 0.5, small };
     });
   const bike = await check();
-  // ライダーの頁に切り替え、ジャージの色を1つ選ぶ
-  await page.click(".of-tab:nth-child(2)");
+  // ライダーの頁（装い）で開き直し、ジャージの色を1つ選ぶ（2026-12-05 に頁の切り替えをやめた）
+  await page.goto(`${base}/garage.html?panel=rider`);
+  await page.waitForFunction(() => window.__garage?.cyclist.rider.stats().ready, null, { timeout: 60000 });
   // 乗る人の 1 行目は体、2 行目はジャージの柄、3 行目がジャージの色（2026-11-30 に体を足した）
   await page.click(".of-row:nth-child(3) .of-swatch:nth-child(8)");
   await page.waitForTimeout(300);

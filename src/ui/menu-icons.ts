@@ -40,7 +40,7 @@ export const MENU_ITEMS: Record<string, { group: MenuGroup; order: number; icon:
   一時停止: { group: "ride", order: 11, icon: "pause" },
   視点: { group: "ride", order: 12, icon: "camera" },
   眺める: { group: "ride", order: 13, icon: "eye" },
-  自転車と装い: { group: "ride", order: 14, icon: "outfit" },
+  装い: { group: "ride", order: 14, icon: "outfit" },
   設定: { group: "ride", order: 15, icon: "settings" },
   操作: { group: "ride", order: 16, icon: "help" },
   ホームへ: { group: "ride", order: 17, icon: "home" },

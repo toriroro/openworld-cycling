@@ -234,6 +234,8 @@ export class Game {
   /** 画面のドラッグで視点を回す */
   readonly orbit: OrbitDrag;
   private pausedBeforeOutfit = false;
+  /** 自転車の見た目の画面を開いた自転車店（店の札へ戻る。メニューの装いなら null） */
+  private outfitShop: RestStop | null = null;
   camera: CameraMode = "chase";
   /** 時間の倍率（検証用） */
   timeScale = 1;
@@ -299,7 +301,6 @@ export class Game {
   readonly togetherView: TogetherView | null = null;
   private togetherNow: TogetherPose[] = [];
   private othersSel: HTMLSelectElement | null = null;
-  private trafficSel: HTMLSelectElement;
   private minimapSel: HTMLSelectElement;
   /** 音（モック仕様 7.5） */
   readonly sound = new SoundSystem();
@@ -688,21 +689,8 @@ export class Game {
     );
     this.sound.setVolume(this.settings.volume, this.settings.muted);
     this.addSoundSettings();
-    this.trafficSel = this.hud.addSelect(
-      "交通量",
-      [
-        ["normal", "標準"],
-        ["few", "少ない"],
-        ["off", "なし"],
-      ],
-      this.settings.traffic,
-      (v) => {
-        this.settings.traffic = v;
-        this.traffic.level = v;
-        void this.save();
-      },
-    );
-    this.traffic.level = this.settings.traffic;
+    // 交通量は標準で固定し、設定に出さない（2026-12-05 のユーザーの指定）。前に選んだ値が保存に残っていても使わない
+    this.traffic.level = "normal";
     // 小地図の向き（2026-12-03）: 北が上（既定）か、進む向きが上
     this.minimapSel = this.hud.addSelect(
       "小地図の向き",
@@ -926,25 +914,38 @@ export class Game {
     view.scene.add(this.playerCar.group);
     // 軽量画質では自転車とライダーも簡略版
     this.player.setLod(view.quality === "light" ? "low" : "high");
-    // 自転車と装いの設定画面。開いている間は一時停止し、自転車を横から見る
+    // 装い（メニューから、ライダーだけ）と自転車の見た目（自転車店から）の画面。メニューから開いた間は一時停止し、自転車を横から見る
     this.orbit = new OrbitDrag(view.renderer.domElement);
     this.outfitPanel = new OutfitPanel(document.body, this.outfit);
     this.outfitPanel.companyColor = () => this.companyColor();
-    // 配達では、フレーム・リム・ヘルメットの形は自転車店で買った物（自転車・車を店で買う草案 S1）。色は装いで選ぶ
+    // 配達では、フレーム・リム・ヘルメットの形は自転車店で買った物（自転車・車を店で買う草案 S1）。色は選ぶ
     this.outfitPanel.lockNote = (key) => {
       if (this.mode !== "delivery") return null;
       const g = this.garage;
       const part = (id: (typeof PART_IDS)[number] | null) => (id ? L(PARTS[id].name, PARTS[id].nameEn) : L("ふつう", "Standard"));
       const now = key === "frame" ? L(BIKES[g.ride].name, BIKES[g.ride].nameEn) : key === "wheels" ? part(g.wheels) : key === "helmet" ? part(g.helmet) : null;
-      return now === null ? null : L(`${now}（自転車店で買う・替える）`, `${now} (buy or change at a bike shop)`);
+      if (now === null) return null;
+      if (key === "frame") return L(`${now}（自転車を買う・乗り換えるで替わる）`, `${now} (changes when you buy or switch bikes)`);
+      if (key === "wheels") return L(`${now}（手を入れるで替わる）`, `${now} (changes with upgrades)`);
+      return L(`${now}（自転車店で買う・替える）`, `${now} (buy or change at a bike shop)`);
     };
     this.outfitPanel.onChange = (o) => {
       this.outfit = o;
       void this.save();
       this.player.setOutfit(this.lookOutfit());
       this.updateCargo();
+      if (this.shopWas) this.shopRefresh();
     };
     this.outfitPanel.onClose = () => {
+      // 自転車店から開いた時は、店の札へ戻る
+      const st = this.outfitShop;
+      if (st) {
+        this.outfitShop = null;
+        this.restCard.aside(false);
+        this.hud.root.classList.remove("hidden");
+        if (this.restCard.isOpen && this.restCard.stop?.id === st.id) this.showRest(st, "", "service");
+        return;
+      }
       this.paused = this.pausedBeforeOutfit;
       this.hud.root.classList.remove("hidden");
       this.smoothEye = null;
@@ -1139,14 +1140,12 @@ export class Game {
     this.muteSel.value = d.settings.muted ? "on" : "off";
     this.syncSoundSettings();
     this.fpsSel.value = d.settings.fps30 ? "30" : "free";
-    this.trafficSel.value = d.settings.traffic;
     this.minimapSel.value = d.settings.minimapOrient;
     this.minimap.orient = d.settings.minimapOrient;
     if (this.othersSel && this.riderLink) {
       this.othersSel.value = d.settings.others ? "on" : "off";
       this.riderLink.show = d.settings.others;
     }
-    this.traffic.level = d.settings.traffic;
     this.trainerPanel.sync(this.trainerSettings());
     this.keptAdventure = this.mode === "delivery" ? d.adventure : null;
     this.adventure = d.adventure && this.mode === "cycling" ? AdventureLedger.fromJSON(d.adventure) : null;
@@ -5153,6 +5152,9 @@ export class Game {
         { name: L("手を入れる（ヘルメット・ホイール）", "Upgrades (helmet, wheels)"), price: "", gain: "", why: null, onClick: () => this.showRest(st, "", "parts") },
       );
     }
+    // 自転車店では自転車の色を変えられる（装いから移した。2026-12-05 のユーザーの指定）。サイクリングではフレームの形・リムの高さも選ぶ
+    if (st.kind === "bike" && !this.driving && page === "service")
+      entries.push({ name: L("色・見た目を変える", "Change colors and look"), price: "", gain: L("フレーム・リム・バーテープ・サドル・籠", "Frame, rims, bar tape, saddle, basket"), why: null, onClick: () => this.openBikeLook(st) });
     // 自転車店の中では店先に自転車を持って立ち、閉じる釦で道へ出る（配達の草案 40 章）
     const inShop = st.kind === "bike" && !this.driving;
     if (inShop && this.shopOut?.st.id !== st.id) this.shopOut = { st, phase: "wait", t: 0, path: null, walked: 0, eye: null };
@@ -5301,6 +5303,15 @@ export class Game {
     });
   }
 
+  /** 自転車店で自転車の見た目の画面を開く。店の札は見えなくして、店の中の自転車を見ながら選ぶ（閉じると札へ戻る） */
+  private openBikeLook(st: RestStop) {
+    this.outfitShop = st;
+    this.restCard.aside(true);
+    this.hud.root.classList.add("hidden");
+    this.shopRoom?.focus("counter");
+    this.outfitPanel.open(this.outfit, "bike");
+  }
+
   /** 自転車・手を入れる物を変えた: 走りと見た目に移し、知らせて札を出し直して保存する */
   private bikeChanged(st: RestStop, page: "bikes" | "parts", text: string) {
     this.applyBike();
@@ -5396,7 +5407,8 @@ export class Game {
   private drawShop(dt: number) {
     const room = this.shopRoom!;
     const canvas = this.view.renderer.domElement.getBoundingClientRect();
-    const card = this.restCard.root.getBoundingClientRect();
+    // 自転車の見た目の画面を開いている間は、その手前までを空いている所にする
+    const card = (this.outfitPanel.isOpen ? this.outfitPanel.root : this.restCard.root).getBoundingClientRect();
     const free = card.width && canvas.width ? (card.left - canvas.left) / canvas.width : 1;
     room.render(this.view.renderer, this.view.camera.aspect, free, this.paused ? 0 : dt);
     // 走っていない間も、ほかの人とのつながりは保つ（町の描画の中で回している分）
@@ -6246,12 +6258,12 @@ export class Game {
           break;
         case "outfit":
           if (this.outfitPanel.isOpen) this.outfitPanel.close();
-          else {
+          else if (!this.driving) {
             this.pausedBeforeOutfit = this.paused;
             this.paused = true;
             this.hud.toggleMenu(false);
             this.hud.root.classList.add("hidden");
-            this.outfitPanel.open(this.outfit);
+            this.outfitPanel.open(this.outfit, "rider");
           }
           break;
         case "map":
@@ -6586,6 +6598,9 @@ export class Game {
         this.startNote = "";
       }
     }
+    this.hud.showOutfitTile(!this.driving);
+    // 店の札がほかの事で閉じたら、店から開いた自転車の見た目の画面も閉じる
+    if (this.outfitShop && !this.restCard.isOpen) this.outfitPanel.close();
     if (this.mapOverlay.isOpen) {
       this.mapOverlay.setAddButton(this.mode === "delivery", L(`地図か受け取り・届け先の印を押すと、今の行き先の後に足す（${this.waypointCount()} / ${WAYPOINT_MAX}）`, `Tap the map or a pickup/drop-off mark to add it after your destination (${this.waypointCount()} / ${WAYPOINT_MAX})`));
       this.mapOverlay.setInfo(

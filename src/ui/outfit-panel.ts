@@ -1,4 +1,5 @@
-// 自転車と装いの設定画面（メニューから開く）。選ぶとすぐ onChange で新しい設定を渡す。
+// 装いと自転車の見た目の設定画面。選ぶとすぐ onChange で新しい設定を渡す。
+// 2026-12-05 のユーザーの指定で 2 つに分けた: メニューの「装い」はライダーだけ、自転車の色・形は自転車店から開く（open の tab）。
 // 文言は操作・状態・事実だけ（モック仕様 8章）。押す対象は 44px 以上。
 
 import "./outfit-panel.css";
@@ -21,7 +22,9 @@ import {
 } from "../shared/outfit.ts";
 import { tr } from "../shared/i18n.ts";
 
-type Tab = "bike" | "rider";
+export type OutfitTab = "bike" | "rider";
+type Tab = OutfitTab;
+const TITLES: Record<Tab, string> = { bike: "自転車の見た目", rider: "装い" };
 
 interface ChoiceRow<K> {
   key: K;
@@ -74,7 +77,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "
 export class OutfitPanel {
   readonly root: HTMLElement;
   private body: HTMLElement;
-  private tabButtons: Record<Tab, HTMLButtonElement>;
+  private title: HTMLElement;
   private tab: Tab = "bike";
   private outfit: Outfit;
   onChange: (o: Outfit) => void = () => {};
@@ -91,18 +94,8 @@ export class OutfitPanel {
     this.outfit = outfit;
     this.root = el("div", "outfit-panel hidden", "", parent);
     this.root.setAttribute("role", "dialog");
-    this.root.setAttribute("aria-label", tr("自転車と装い"));
     const head = el("div", "of-head", "", this.root);
-    const tabs = el("div", "of-tabs", "", head);
-    tabs.setAttribute("role", "tablist");
-    const mkTab = (t: Tab, label: string) => {
-      const b = el("button", "of-btn of-tab", label, tabs);
-      b.type = "button";
-      b.setAttribute("role", "tab");
-      b.addEventListener("click", () => this.show(t));
-      return b;
-    };
-    this.tabButtons = { bike: mkTab("bike", "自転車"), rider: mkTab("rider", "ライダー") };
+    this.title = el("div", "of-title", "", head);
     const close = el("button", "of-btn of-close", "閉じる", head);
     close.type = "button";
     close.addEventListener("click", () => this.close());
@@ -114,16 +107,21 @@ export class OutfitPanel {
       const keep = this.tab === "bike" ? { rider: this.outfit.rider } : { bike: this.outfit.bike };
       this.set(withOutfit(DEFAULT_OUTFIT, keep));
     });
-    this.show("bike");
+    this.show("rider");
+  }
+
+  /** 開いている頁（自転車の見た目か装いか） */
+  get page(): Tab {
+    return this.tab;
   }
 
   get isOpen() {
     return !this.root.classList.contains("hidden");
   }
 
-  open(outfit?: Outfit) {
-    if (outfit) this.outfit = outfit;
-    this.render();
+  open(outfit: Outfit, tab: Tab) {
+    this.outfit = outfit;
+    this.show(tab);
     this.root.classList.remove("hidden");
   }
 
@@ -141,10 +139,8 @@ export class OutfitPanel {
 
   private show(t: Tab) {
     this.tab = t;
-    for (const [k, b] of Object.entries(this.tabButtons)) {
-      b.classList.toggle("active", k === t);
-      b.setAttribute("aria-selected", String(k === t));
-    }
+    this.title.textContent = tr(TITLES[t]);
+    this.root.setAttribute("aria-label", tr(TITLES[t]));
     this.render();
     this.body.scrollTop = 0;
   }

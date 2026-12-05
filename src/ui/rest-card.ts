@@ -91,7 +91,13 @@ export class RestCard {
     this.root.classList.remove("hidden");
   }
 
+  /** 札を出したまま見えなくする（自転車店で自転車の見た目の画面を開いている間）。isOpen は変えない */
+  aside(on: boolean) {
+    this.root.classList.toggle("aside", on);
+  }
+
   hide() {
+    this.aside(false);
     // 札から出した確認（買う・頼む）も一緒に閉じる（離れた後に払わないように）
     closeConfirm("rest");
     this.stop = null;

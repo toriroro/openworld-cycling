@@ -140,6 +140,7 @@ export class Hud {
   private moreEl!: HTMLElement;
   private paceLabels: HTMLElement[] = [];
   private menuGroups!: Record<"work" | "ride", HTMLElement>;
+  private outfitTile!: HTMLButtonElement;
   private settingsEls: {
     power: HTMLInputElement;
     powerOut: HTMLElement;
@@ -343,7 +344,8 @@ export class Hud {
     mk("一時停止", "pause");
     mk("視点", "camera");
     if (mode === "cycling") mk("眺める", "watch");
-    mk("自転車と装い", "outfit");
+    // ライダーの装いだけ（自転車の色・形は自転車店で。2026-12-05 のユーザーの指定）。車に乗っている間は出さない
+    this.outfitTile = mk("装い", "outfit");
     // 漕ぐ出力と体のぶれはサイクリングの欄に（配達はペースで漕ぐので出さない）
     const rp = row("出力", this.modeRows);
     const power = h("input", "", "", rp);
@@ -575,6 +577,11 @@ export class Hud {
     this.backBtn?.classList.toggle("hidden", !on);
     // 下のメニューの釦と字が重なって見えるので、出している間は隠す
     this.menuBtn.style.visibility = on ? "hidden" : "";
+  }
+
+  /** メニューの「装い」を出すか（車に乗っている間は出さない） */
+  showOutfitTile(on: boolean) {
+    if (this.outfitTile.classList.contains("hidden") === on) this.outfitTile.classList.toggle("hidden", !on);
   }
 
   toggleMenu(open = !this.menuOpen) {

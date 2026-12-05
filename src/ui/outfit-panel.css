@@ -1,4 +1,4 @@
-/* 自転車と装いの設定画面。横画面では右に、縦画面では下半分に置き、自転車を見ながら選ぶ。 */
+/* 装い・自転車の見た目の設定画面。横画面では右に、縦画面では下半分に置き、自転車を見ながら選ぶ。 */
 .outfit-panel {
   position: fixed;
   top: calc(env(safe-area-inset-top) + 10px);
@@ -34,10 +34,11 @@
 .of-foot {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
-.of-tabs {
-  display: flex;
-  gap: 6px;
+.of-title {
   flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  padding-left: 4px;
 }
 .of-btn {
   min-width: 44px;

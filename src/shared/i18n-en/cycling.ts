@@ -57,8 +57,8 @@ export const EN_CYCLING: Readonly<Record<string, string>> = {
   // チェックポイント（src/ui/landmark-book.ts）
   行き先にする: "Set as destination",
 
-  // 自転車と装い（src/ui/outfit-panel.ts、src/shared/outfit.ts）
-  ライダー: "Rider",
+  // 装い・自転車の見た目（src/ui/outfit-panel.ts、src/shared/outfit.ts）
+  自転車の見た目: "Bike look",
   初期設定に戻す: "Reset to default",
   フレーム: "Frame",
   エアロ: "Aero",

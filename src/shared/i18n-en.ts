@@ -183,7 +183,7 @@ const CORE: Readonly<Record<string, string>> = {
   後方: "Behind",
   一人称: "First person",
   ドローン: "Drone",
-  自転車と装い: "Bike & outfit",
+  装い: "Outfit",
   体がぶれ始める出力: "Power where body sway starts",
 
   // 設定
