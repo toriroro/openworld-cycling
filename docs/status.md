@@ -227,6 +227,24 @@
 - App Store に出すアプリを本番のサイトを読む形にした（ユーザーの決定「直してから出す」。`docs/ios-release.md`「サイトを読む形」）のに合わせ、試し用の読み先 `delivery-rivals-dev`（https://delivery-rivals-dev.kaerukun-dev.workers.dev、`wrangler.jsonc` の `env.dev`）を初めて出した。中身は `2c39755`（本番の 23 回目と同じ）。きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。`wrangler deploy --env dev` の版は `833dbf22`。
 - 確かめたこと: `/data/hokkaido/…` は 404、頁・`version.json`（`2c39755-mx8ma1pn`）・`radio/voice/script.json`・`/api/config`・`/legal/privacy` は 200。ログインは `not_configured`（秘密 `PASSWORD_PEPPER` がまだ無い。ユーザーが本番と同じ値を入れる）。作業ツリーはつなぎを先に外してから片付けた。
 
+### デプロイの記録（2026-12-05、28 回目。工事のクレーン・売買の確認・行き先を足す。ユーザーの指定「ゲームのビジュアル強化の内容も含めてデプロイ」）
+
+- `3c4558d` まで。中身は次のとおり。
+  - `e5c7d7f`（ゲームのビジュアル強化）: 工事中のタワークレーンの腕を敷地の中に収める。敷地の左右の向きを直す
+  - `3c4558d`: 買う・売る・営業所を開く・閉じる前の確認の札、牛丼屋・定食屋は品書きから選ぶ、地図の「行き先を足す」（5 か所まで）、料金表の「見込み」の断り、配達の時刻・天候は世界のまま、サイクリングのトレーナー・冒険は公開の版で隠す
+- 作業ツリーの未コミットの `src/render/beach-props.ts` は、どのセッションも済んだと言っていないので入れていない。
+- 組み立て方は 27 回目と同じで、きれいな作業ツリーを使った。
+  - 島のデータは `scripts/hokkaido/build.ts island` で作り直した。本体の物とは `builtAt` だけが違う。
+  - ホームの曲は本体から写した。
+  - `dist/data/hokkaido` は無い。dist は 87.7MiB、1,043 ファイル。
+- 型の確かめが通った（組み立ての中）。単体の検査は本体で 624 件が通った。D1 の表の変更は無い。`wrangler deploy` の版は `40e3f73c`。
+- 本番で確かめたこと:
+  - 200 を返した物: `version.json`（`3c4558d-mx9sgv8f`）、頁、`radio/voice/script.json`、`/api/config`、`/legal/privacy`、`/legal/support`、`/legal/en/support`、`/data/island/main/world.json`。
+  - 404 を返した物: `/data/hokkaido/h0/overview.bin`、`/data/hokkaido/landmarks-h2.json`。
+  - 配った main の JS に、次の文言が入っている: 「行き先を足す」「営業所を開く」「締めた日の結果ではない」。
+- 本番の画面と iPhone では確かめていない。トレーナー・冒険が隠れていることも、本番の画面ではまだ見ていない。
+- 作業ツリーは、つなぎを先に外してから片付けた。
+
 ### デプロイの記録（2026-12-05、27 回目。町並み・店で買う・縄張り・自販機と案内。ユーザーの指定「チュートリアルと自販機の仕様修正の内容も含めて併せて本番へ」）
 
 - `d02ce3b` まで。中身は次のとおり。
