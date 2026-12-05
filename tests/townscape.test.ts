@@ -1,7 +1,8 @@
-// 町並みの移り変わり（町並みの草案 2・3・5 章）: 敷地の記録、建て替えの決め方、会社の事務所
+// 町並みの移り変わり（町並みの草案 2・3・5 章）: 敷地の記録、建て替えの決め方、会社の事務所、工事中のクレーン
 import { describe, expect, it } from "vitest";
 import { lotRecord } from "../scripts/hokkaido/buildings.ts";
 import { OFFICE, officeGoal, officeLotNow, officeStage } from "../src/shared/company-office.ts";
+import { craneLayout } from "../src/render/building/styles.ts";
 import { type LotBase, lotClosed, lotNow, TOWN } from "../src/shared/townscape.ts";
 
 const lot = (seed: number, over: Partial<LotBase> = {}): LotBase => ({
@@ -115,5 +116,30 @@ describe("会社の事務所", () => {
     const o = { stage: "home" as const, x: b.x, z: b.z, since: TOWN.epoch + 50 };
     const was = officeLotNow(b, o, o.since);
     for (const dd of [100, 500, 2000]) expect(officeLotNow(b, o, o.since + dd)).toEqual(was);
+  });
+});
+
+describe("工事中のタワークレーン", () => {
+  // 柱から腕の先・釣り合いの腕の端までが、敷地（建物の中心からの範囲）に収まる
+  it("腕の先も釣り合いの腕も敷地からはみ出さない（道路や隣の上へ出さない）", () => {
+    let n = 0;
+    for (let i = 0; i < 2000; i++) {
+      const h = (k: number) => (((i + 1) * 2654435761 * (k + 3)) >>> 0) / 4294967296;
+      const hw = 4 + h(1) * 16, hd = 4 + h(2) * 14;
+      const L = { u0: -hw - h(3) * 12, u1: hw + h(4) * 12, v0: -hd - h(5) * 30, v1: hd + h(6) * 8 };
+      const c = craneLayout(hw, hd, L, h(7), h(8));
+      const ends = [c.sgn * c.len, -c.sgn * c.back].map((d) => (c.alongU ? { u: c.u + d, v: c.v } : { u: c.u, v: c.v + d }));
+      for (const p of [{ u: c.u, v: c.v }, ...ends]) {
+        expect(p.u).toBeGreaterThanOrEqual(L.u0);
+        expect(p.u).toBeLessThanOrEqual(L.u1);
+        expect(p.v).toBeGreaterThanOrEqual(L.v0);
+        expect(p.v).toBeLessThanOrEqual(L.v1);
+      }
+      // 柱は建物から 4m の内
+      expect(Math.abs(c.u)).toBeLessThanOrEqual(hw + 4);
+      expect(Math.abs(c.v)).toBeLessThanOrEqual(hd + 4);
+      n++;
+    }
+    expect(n).toBe(2000);
   });
 });

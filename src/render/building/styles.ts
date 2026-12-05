@@ -862,6 +862,27 @@ function office(x: Ctx) {
 export const siteHeight = (t: number): number => (t < 0.22 ? 0 : Math.min(1, (t - 0.22) / 0.7));
 
 /**
+ * タワークレーンの置き方（建物の中心から、幅の向き u・正面の向き v。町並みの草案 3 章）。
+ * 建物の周り（4m まで）と敷地の重なる所に柱を立て、腕はその長い方の辺に沿わせる。
+ * 腕の先（柱から sgn の向きへ len）も釣り合いの腕（反対へ back）もその中に収め、道路や隣の上へ出さない
+ */
+export function craneLayout(hw: number, hd: number, L: { u0: number; u1: number; v0: number; v1: number }, r3: number, r4: number) {
+  const gu0 = Math.max(L.u0 + 0.2, -hw - 4), gu1 = Math.min(L.u1 - 0.2, hw + 4);
+  const gv0 = Math.max(L.v0 + 0.2, -hd - 4), gv1 = Math.min(L.v1 - 0.2, hd + 4);
+  const cu = (gu0 + gu1) / 2, cv = (gv0 + gv1) / 2, gw = (gu1 - gu0) / 2, gd = (gv1 - gv0) / 2;
+  const cs = r3 < 0.5 ? -1 : 1;
+  const alongU = gw > gd * 1.2 ? true : gd > gw * 1.2 ? false : r4 < 0.5;
+  const span = 2 * (alongU ? gw : gd);
+  const back = Math.min(9, Math.max(3, span * 0.22));
+  const mast = back + 0.6;
+  const len = Math.min(40, Math.max(4, span - 0.6 - mast));
+  // 腕は、幅の向きなら柱の側の反対へ、奥行きの向きなら道路の側へ
+  return alongU
+    ? { alongU, u: cu + cs * (gw - mast), v: cv - gd + 2.2, sgn: -cs, len, back }
+    : { alongU, u: cu + cs * (gw - 2.2), v: cv - gd + mast, sgn: 1, len, back };
+}
+
+/**
  * 工事中の敷地（町並みの草案 3 章）: 敷地の縁の仮囲い（白い鋼板と色の帯、正面にゲート、工事のお知らせの板）、
  * はじめは解体と基礎（重機と土の山）、その後は養生シートで覆った足場が進み具合の高さまで。5 階以上はタワークレーン
  */
@@ -869,7 +890,9 @@ function site(x: Ctx) {
   const { k, b, f, r, y0 } = x;
   const m = k.out.trim;
   const t = b.site ?? 0;
-  const L = b.lot ?? { u0: -f.hw - 1.5, u1: f.hw + 1.5, v0: -f.hd - 1.5, v1: f.hd + 1.5, walk: 4 };
+  // 敷地の u は (cos, sin) の向き。f.U は正面の側で向きが変わる（front < 0 で逆）ので、f の向きに直す
+  const L0 = b.lot ?? { u0: -f.hw - 1.5, u1: f.hw + 1.5, v0: -f.hd - 1.5, v1: f.hd + 1.5, walk: 4 };
+  const L = b.front < 0 ? { ...L0, u0: -L0.u1, u1: -L0.u0 } : L0;
   const fr: Fr = { ...f, c: at(f, (L.u0 + L.u1) / 2, (L.v0 + L.v1) / 2, 0), hw: (L.u1 - L.u0) / 2 - 0.2, hd: (L.v1 - L.v0) / 2 - 0.2 };
   const stripe = pick(["#2f6b4f", "#2c5a8c", "#c9a227", "#3d4f6b"].map(hex), b.seed);
   const white = hex("#e8e9e4");
@@ -919,22 +942,22 @@ function site(x: Ctx) {
   if (hp < 1) for (const [a, bb] of [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1]]) m.box(at(f, a * (f.hw - 0.5), bb * (f.hd - 0.5), y0 + H - 1.2 + 1.5), f.U, f.F, 0.35, 3.0, 0.35, wood ? hex("#b8925f") : hex("#8a5a3c"));
   // タワークレーン
   if (b.floors >= 5) {
-    const cs = r(3) < 0.5 ? -1 : 1;
-    const base = at(fr, cs * (fr.hw - 2.2), -fr.hd + 2.2, 0);
+    const cr = craneLayout(f.hw, f.hd, L, r(3), r(4));
+    const { alongU, len, back } = cr;
+    const base = at(f, cr.u, cr.v, 0);
     const top = y0 + Math.max(H, b.h * 0.6) + 12;
     const yellow = hex("#e3b52b");
     m.box(v3(base.x, (y0 + top) / 2, base.z), f.U, f.F, 1.6, top - y0, 1.6, yellow);
-    // 腕（運転室から敷地の中へ）。向きは種で
-    const dir = r(4) < 0.5 ? f.U : f.F;
-    const sgn = dir === f.U ? -cs : 1;
-    const len = Math.min(34, Math.max(18, (fr.hw + fr.hd) * 1.1));
-    const jx = base.x + dir.x * sgn * (len / 2 - 2), jz = base.z + dir.z * sgn * (len / 2 - 2);
-    const perp = dir === f.U ? f.F : f.U;
-    m.box(v3(jx, top + 0.6, jz), dir, perp, len, 1.2, 1.2, yellow);
+    // 腕（運転室から敷地の中へ）
+    const dir = alongU ? f.U : f.F;
+    const sgn = cr.sgn;
+    const jx = base.x + dir.x * sgn * (len / 2 - 0.4), jz = base.z + dir.z * sgn * (len / 2 - 0.4);
+    const perp = alongU ? f.F : f.U;
+    m.box(v3(jx, top + 0.6, jz), dir, perp, len + 0.8, 1.2, 1.2, yellow);
     // 釣り合いの腕と重り、運転室
-    const cx = base.x - dir.x * sgn * 5, cz = base.z - dir.z * sgn * 5;
-    m.box(v3(cx, top + 0.6, cz), dir, perp, 9, 1.0, 1.4, yellow);
-    m.box(v3(base.x - dir.x * sgn * 8.5, top - 0.4, base.z - dir.z * sgn * 8.5), dir, perp, 2, 2.4, 2.2, hex("#8d8f8c"));
+    const cx = base.x - dir.x * sgn * (back / 2), cz = base.z - dir.z * sgn * (back / 2);
+    m.box(v3(cx, top + 0.6, cz), dir, perp, back, 1.0, 1.4, yellow);
+    m.box(v3(base.x - dir.x * sgn * (back - 1), top - 0.4, base.z - dir.z * sgn * (back - 1)), dir, perp, 2, 2.4, 2.2, hex("#8d8f8c"));
     m.box(v3(base.x, top + 2.4, base.z), dir, perp, 1.6, 2.4, 1.6, yellow);
     m.box(v3(base.x + perp.x * 1.4, top - 0.8, base.z + perp.z * 1.4), dir, perp, 1.8, 1.8, 1.3, hex("#f0efe8"));
     // 吊り下げのワイヤーと荷
