@@ -36,7 +36,7 @@ import { POLE_FLAGS, POLE_REC } from "../shared/world/hokkaido.ts";
 
 /** 展望広場（landmarks/models.ts の半径 17m）の周りで、地形の植生が木を置かない半径 (m) */
 const VIEWPOINT_CLEAR = 22;
-import { crowdFactor } from "../sim/pedestrians.ts";
+import { CROWD_MAX, crowdFactor } from "../sim/pedestrians.ts";
 import { heightOnRun, type SidewalkRun, sidewalkHeightAt, sidewalkRunAt } from "../sim/walk-surface.ts";
 
 export type Quality = "standard" | "light";
@@ -529,8 +529,8 @@ export class WorldView {
     const h = this.heights as TerrainLike & { commercialCoverage?(x: number, z: number): number; coverage?(x: number, z: number): number };
     if (!h.commercialCoverage || !h.coverage) return 1;
     const f = crowdFactor(h.commercialCoverage(x, z), h.coverage(x, z));
-    // 世界だけの倍率（島は中心に集める）。walkersNear の先の除き方に合わせて 1.45 まで
-    return this.world.crowd ? Math.min(1.45, f * this.world.crowd(x, z)) : f;
+    // 世界だけの倍率（島は中心・商店街の通りに集める）。walkersNear の先の除き方に合わせて CROWD_MAX まで
+    return this.world.crowd ? Math.min(CROWD_MAX, f * this.world.crowd(x, z)) : f;
   }
 
   /** 世界座標の点が描画座標でどこになるか */

@@ -67,7 +67,7 @@ import type { Junction } from "./shared/world/types.ts";
 import { raceGapFactor, raceShare } from "./shared/order-race.ts";
 import { APP_ORDERS, isMyAppOrder } from "./shared/app-orders.ts";
 import type { PhoneBrand } from "./ui/app-theme.ts";
-import { handoverWalk, REGULAR_BIKE_STEP, cancelFee, CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
+import { handoverWalk, urbanGapFactor, REGULAR_BIKE_STEP, cancelFee, CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
 import { closeMask, closeReasonEn, mineId, newsLines, newsText, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
@@ -631,6 +631,8 @@ export class Game {
     this.traffic = new Traffic(roads.net, (Date.now() & 0x7fffffff) | 1, (x, z) => view.heights.height(x, z));
     this.traffic.options = view.quality === "light" ? TRAFFIC_LIGHT : TRAFFIC_STANDARD;
     this.traffic.police = view.quality === "light" ? POLICE.fleetLight : POLICE.fleet;
+    // 車の量は都市度で増減する（島の中心・商店街の通りで多く、郊外で少ない。アプリの奪い合いの草案 21 章）
+    this.traffic.urban = view.world.cars ?? null;
     // 交通の車は赤信号で止まる（2026-12-03 のユーザーの指定）
     this.traffic.signalAt = (x, z, dx, dz) => view.realSigns?.signalCodeFacing(x, z, dx, dz, 35) ?? null;
     const st = this.settings;
@@ -2502,6 +2504,8 @@ export class Game {
         },
         // 雨の日は注文が増える（間隔が短い。2026-12-01）。所属のアプリの得意で間隔が変わる（13 章）
         // ほかの配達員に取られる分は、届く間隔を縮めて補う（取り合い。order-race.ts）
+        // いる所の都市度で間隔が変わる（中心・商店街は多く、郊外は少ない。アプリの奪い合いの草案 21 章）
+        urbanGapFactor(this.view.world.urban?.(p.x, p.z)) *
         feedGapFactor(this.areas.size, this.areaRules.areas.length) * (this.weatherNow.kind === "rain" ? RAIN_ORDERS.gap : 1) * (this.joinedStyle() ? APP_STYLE_RULES[this.joinedStyle()!].gap : 1) * raceGapFactor(raceShare(this.delivered)) * (this.market?.state.player.company ? APP_ORDERS.gap : 1),
         raceShare(this.delivered),
       );
@@ -2817,7 +2821,8 @@ export class Game {
     // 人の多さは町の込み具合で変え（都心 1.4 倍・住宅街 0.4 倍）、足元は歩道・地面に合わせる（ビジュアルの点検 2026-11-26）
     const view = this.view;
     view.settleFeet(people);
-    const walkers = walkersNear(this.roads.net.roads.values(), pose.x, pose.z, light ? 120 : 180, t, density, light ? 60 : 220, {
+    // 上限は描ける数（src/render/pedestrians.ts の CAPACITY 280）から、頼み事の人・旗の分を残す。2026-12-05 に 220 → 260（島の中心・商店街を混ませる。アプリの奪い合いの草案 21 章）
+    const walkers = walkersNear(this.roads.net.roads.values(), pose.x, pose.z, light ? 120 : 180, t, density, light ? 60 : 260, {
       inside: (x, z) => this.inDeliveryArea(x, z),
       crowd: (x, z) => view.crowdAt(x, z),
       ground: (x, z, y, k) => view.walkHeight(x, z, y, k),
@@ -3810,10 +3815,15 @@ export class Game {
     return this.ownCar && this.ownDrive ? "kei" : null;
   }
 
-  /** 受け取り・受け渡しの歩く時間（自転車は既定、車 30 秒、2 トン 60 秒） */
-  /** 受け取り・受け渡しに歩く時間 (s)。車は駐めて歩くので長く、中心・商店街ではもっと掛かる（handoverWalk。2026-12-03） */
+  /**
+   * 受け取り・受け渡しに歩く時間 (s)。車は駐めて歩くので長く、中心・商店街ではもっと掛かる（handoverWalk。2026-12-03）。
+   * 自転車も人の多い所（島の中心・商店街の通り）では長い（2026-12-05。アプリの奪い合いの草案 21 章）。undefined なら既定（HANDOVER_S）
+   */
   private walkS(at?: { x: number; z: number }): number | undefined {
-    if (!this.driving) return undefined;
+    if (!this.driving) {
+      const u = at ? this.view.world.urban?.(at.x, at.z) : undefined;
+      return u === undefined ? undefined : handoverWalk("bike", null, u);
+    }
     return handoverWalk(this.driving === "truck" ? "truck" : "car", at ? this.areaAt(at.x, at.z) : null);
   }
 

@@ -212,6 +212,11 @@ export class Traffic {
   /** 自転車の配達員の 1km あたりの数（場所で決める。配達の範囲の外は 0。配達の草案 28 章）。null なら出さない */
   couriers: ((x: number, z: number) => number) | null = null;
   /**
+   * 車の量に掛ける場所ごとの倍率（島の islandCars。中心・商店街の通りで 2.8、郊外で 0.58。アプリの奪い合いの草案 21 章）。
+   * 道の種類の量（DENSITY_PER_KM）に掛ける。配達員の自転車には掛けない。null なら 1（札幌）
+   */
+  urban: ((x: number, z: number) => number) | null = null;
+  /**
    * 島を巡回するパトカーの台数（2026-12-04 のユーザーの指定「突然出現するのではなく、島内を巡回してほしい」）。0 なら出さない。
    * 前は「範囲の中に police 台」を保つよう、範囲の端に出していた（足りなくなるとすぐ近くに現れた）。
    * 今は台数を決めて島の道路に置き、範囲の外でも道路をたどって走り続ける。範囲に入った時だけ車として出し、出たら巡回に戻す
@@ -329,13 +334,15 @@ export class Traffic {
       }
       if (s0 < 0) continue;
       s1 = Math.min(r.length, s1 + step * ds);
-      // 配達員は車の走る道を走る（自転車道は上で除いている）
+      // 配達員は車の走る道を走る（自転車道は上で除いている）。車の量は場所の都市度で増減する（島）
       let c = 0;
-      if (this.couriers) {
+      let cars = d;
+      if (this.couriers || this.urban) {
         const m = sampleRoad(r, (s0 + s1) / 2);
-        c = this.couriers(m.x, m.z);
+        if (this.couriers) c = this.couriers(m.x, m.z);
+        if (this.urban) cars = d * this.urban(m.x, m.z);
       }
-      this.nearby.push({ road: r, s0, s1, weight: ((s1 - s0) / 1000) * (d + c), courier: c / (d + c) });
+      this.nearby.push({ road: r, s0, s1, weight: ((s1 - s0) / 1000) * (cars + c), courier: c / (cars + c) });
     }
   }
 

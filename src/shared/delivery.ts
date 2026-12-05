@@ -24,9 +24,16 @@ export const HANDOVER_S = 20;
 export const PARK_WALK_S = { car: 45, carDense: 90, truck: 60, truckDense: 150 } as const;
 /** 駐めるのに手間取る地区（島の中心・商店街、札幌の大通・駅・すすきの） */
 export const DENSE_AREAS: ReadonlySet<string> = new Set(["center", "arcade", "odori", "eki", "susukino"]);
-/** 受け取り・受け渡しに掛かる時間 (s)。ride は乗っている物、area は渡す所の地区 */
-export function handoverWalk(ride: "bike" | "car" | "truck", area: string | null): number {
-  if (ride === "bike") return HANDOVER_S;
+/**
+ * 人の多い所（都市度が CROWDED_URBAN 以上。島の中心のおよそ 500m 四方と商店街の通り）で、自転車の受け渡しに掛かる時間 (s)【初期値】。
+ * 人混みで店先・玄関まで押して歩く（2026-12-05 ユーザーの指定「都心の方が注文が多いが配達が難しい」。アプリの奪い合いの草案 21 章）。
+ * 同じ日の 2 回目（ユーザー「もっと強く」）で 30 → 40 秒
+ */
+export const BIKE_CROWDED_S = 40;
+export const CROWDED_URBAN = 1.4;
+/** 受け取り・受け渡しに掛かる時間 (s)。ride は乗っている物、area は渡す所の地区、urban は渡す所の都市度（無い世界は省く） */
+export function handoverWalk(ride: "bike" | "car" | "truck", area: string | null, urban?: number): number {
+  if (ride === "bike") return urban !== undefined && urban >= CROWDED_URBAN ? BIKE_CROWDED_S : HANDOVER_S;
   const dense = area !== null && DENSE_AREAS.has(area);
   if (ride === "truck") return dense ? PARK_WALK_S.truckDense : PARK_WALK_S.truck;
   return dense ? PARK_WALK_S.carDense : PARK_WALK_S.car;
@@ -237,6 +244,20 @@ const d2s = (a: { x: number; z: number }, b: { x: number; z: number }) => Math.h
 export const RAIN_ORDERS = { gap: 0.7, reward: 1.2 };
 export function rainReward(reward: number, raining: boolean): number {
   return raining ? Math.round((reward * RAIN_ORDERS.reward) / 10) * 10 : reward;
+}
+
+/**
+ * いる所の都市度で、注文の届く間隔に掛ける倍率【初期値】（2026-12-05 ユーザーの指定「都心の方が注文が多いが配達が難しい」。アプリの奪い合いの草案 21 章）。
+ * 都市度 1.4 以上（島の中心・商店街の通り）で 0.5（倍ほど届く）、0.6 以下（碁盤の縁より外）で 1.5（少ない）、その間は直線。都市度の無い世界は 1。
+ * 同じ日の 2 回目（ユーザー「もっと強く」）で 0.7・1.3 → 0.5・1.5
+ */
+export const URBAN_ORDERS = { dense: 1.4, sparse: 0.6, denseGap: 0.5, sparseGap: 1.5 } as const;
+export function urbanGapFactor(urban: number | undefined): number {
+  if (urban === undefined) return 1;
+  const u = URBAN_ORDERS;
+  if (urban >= u.dense) return u.denseGap;
+  if (urban <= u.sparse) return u.sparseGap;
+  return u.sparseGap + ((u.denseGap - u.sparseGap) * (urban - u.sparse)) / (u.dense - u.sparse);
 }
 
 /** 報酬 (円)。10 円単位 */

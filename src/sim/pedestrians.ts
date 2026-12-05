@@ -56,6 +56,13 @@ export function crowdFactor(commercial: number, coverage: number): number {
   return Math.max(0.1, Math.min(1.45, f));
 }
 
+/**
+ * 場所ごとの人の多さの倍率（WalkerOptions.crowd）の上限。crowdFactor（1.45 まで）に世界だけの倍率（島の islandUrban）を掛けた値を、ここで切る。
+ * 2026-12-05 に 1.45 → 2、同じ日の 2 回目（ユーザー「もっと強く」）で 3（島の中心・商店街を目に見えて混ませる。アプリの奪い合いの草案 21 章）【初期値】。
+ * density × 倍率 が 1 を超えると、1 区切りに 2 人目が出る。世界だけの倍率の無い札幌は 1.45 のまま（density 0.65 で 1 を超えない）で変わらない
+ */
+export const CROWD_MAX = 3;
+
 export interface WalkerOptions {
   /** 出してよい範囲 */
   inside?: (x: number, z: number) => boolean;
@@ -92,11 +99,16 @@ export function walkersNear(roads: Iterable<Road>, x: number, z: number, r: numb
     const room = rd.length - 2 * EDGE - SPAN;
     const slots = Math.floor(room / STEP) + 1;
     const ds0 = rd.length / (n - 1);
-    for (let k = 0; k < slots; k++) {
-      const keep = hashUnit(0x9a1, hr, k);
+    // 区切りごとに 2 人まで: 2 人目（c = 1）は density × 倍率 が 1 を超えた分の割合で出る（島の中心・商店街。2026-12-05）。
+    // 2 人目は別のハッシュ（hk）で、同じ区切りの中の別の所・速さ・向きにする
+    for (let j = 0; j < 2 * slots; j++) {
+      const c = j < slots ? 0 : 1;
+      const k = j - c * slots;
+      const hk = c ? (k | 0x40000000) >>> 0 : k;
+      const keep = hashUnit(0x9a1, hr, hk) + c;
       // 倍率が最大でも出ない区切りは先に除く
-      if (keep >= density * (crowd ? 1.45 : 1)) continue;
-      const u = hashUnit(0x9a2, hr, k);
+      if (keep >= density * (crowd ? CROWD_MAX : 1)) continue;
+      const u = hashUnit(0x9a2, hr, hk);
       const s0 = EDGE + k * STEP + u * Math.max(0, Math.min(STEP, room - k * STEP));
       if (rd.spans.some((q) => s0 + SPAN > q.from - 4 && s0 < q.to + 4)) continue;
       if (crowd) {
@@ -104,10 +116,10 @@ export function walkersNear(roads: Iterable<Road>, x: number, z: number, r: numb
         const i0 = Math.floor(f0);
         if (keep >= density * crowd(P[i0 * 3] + rd.origin[0], P[i0 * 3 + 2] + rd.origin[1])) continue;
       }
-      const still = hashUnit(0x9a3, hr, k) < 0.15;
+      const still = hashUnit(0x9a3, hr, hk) < 0.15;
       // 歩く速さ 0.75〜1.2m/s（前は 1.0〜1.5 で急いで見えた。2026-11-26）
-      const v = 0.75 + 0.45 * hashUnit(0x9a4, hr, k);
-      const walked = still ? 0 : t * v + hashUnit(0x9a5, hr, k) * 2 * SPAN;
+      const v = 0.75 + 0.45 * hashUnit(0x9a4, hr, hk);
+      const walked = still ? 0 : t * v + hashUnit(0x9a5, hr, hk) * 2 * SPAN;
       const p = walked % (2 * SPAN);
       const fwd = p < SPAN;
       const s = s0 + (fwd ? p : 2 * SPAN - p);
@@ -126,9 +138,9 @@ export function walkersNear(roads: Iterable<Road>, x: number, z: number, r: numb
       const l = Math.sqrt(tx * tx + tz * tz) || 1;
       tx /= l;
       tz /= l;
-      const side = hashUnit(0x9a6, hr, k) < 0.5 ? 1 : -1;
-      const seed = (hr ^ (k * 0x9e3779b1)) >>> 0;
-      const u7 = hashUnit(0x9a7, hr, k);
+      const side = hashUnit(0x9a6, hr, hk) < 0.5 ? 1 : -1;
+      const seed = (hr ^ Math.imul(hk, 0x9e3779b1)) >>> 0;
+      const u7 = hashUnit(0x9a7, hr, hk);
       // 歩道があれば歩道の真ん中あたり（幅の 6 割の中でばらす）、無ければ道の端から 0.8〜1.5m
       const ln = lane ? lane(seed, px, pz, tz * side, -tx * side, rd.width / 2) : null;
       const off = ln ? ln.center + (u7 - 0.5) * Math.min(0.6 * ln.width, 1.2) : rd.width / 2 + 0.8 + 0.7 * u7;

@@ -44,7 +44,8 @@ if (RIDE !== "first" && RIDE !== "career")
   await g(() => {
     const gm = window.__dev.game;
     // 地区は全部開いて、はじめの 3 件の近い注文も済んだ頃
-    for (const a of ["odori", "eki", "hokudai", "susukino", "east", "west"]) gm.areas.add(a);
+    // 札幌の 6 地区と、島の 6 地区（島では札幌の名前は効かない）
+    for (const a of ["odori", "eki", "hokudai", "susukino", "east", "west", "center", "arcade", "port", "hill", "forest", "cape"]) gm.areas.add(a);
     gm.delivered = 40;
     gm.onTime = 40;
   });
@@ -70,6 +71,13 @@ else if (RIDE === "used")
     gm.wallet = 400_000;
     gm.buyUsedCar();
     gm.ridePersonal(true);
+  });
+// URBAN=0: 都心の混雑と注文（アプリの奪い合いの草案 21 章）を切って測る（比べるため）。車の量・自転車の受け渡し・注文の間隔が前の形になる（歩く人の見た目は残る）
+if (process.env.URBAN === "0")
+  await g(() => {
+    const gm = window.__dev.game;
+    gm.traffic.urban = null;
+    gm.view.world.urban = undefined;
   });
 await g((car) => {
   const gm = window.__dev.game;
@@ -147,8 +155,10 @@ while (Date.now() - wall0 < Math.max(40, (MINUTES / 6) * 1.4) * 60_000) {
     await page.screenshot({ path: `${out}/${RIDE}-stuck.png` });
     break;
   }
-  // 結果の画面・止まった画面は閉じて走り続ける（人なら押す）
+  // 結果の画面・止まった画面は閉じて走り続ける（人なら押す）。店の中の画面（島の起点の前の自転車店など）は「配達に戻る」で出る
   await g(() => {
+    const back = [...document.querySelectorAll("button, .btn")].find((b) => b.textContent?.trim() === "配達に戻る" && b.offsetParent);
+    if (back) back.click();
     const gm = window.__dev.game;
     if (gm.deliveryPanel.isOpen && gm.deliveries.length === 0) gm.deliveryPanel.hide();
     if (gm.stop) gm.depart();

@@ -49,6 +49,43 @@ export function islandCrowd(x: number, z: number): number {
 /** 碁盤の中心（中央通と本町通の交わる所） */
 const ISLAND_CENTER = { x: 0, z: 0 } as const;
 
+/**
+ * 商店街の通り（本町通の東5〜8丁目。scripts/island/town.ts の ARCADE i0 4〜i1 7・PITCH 125m）。通りの両側の店先まで（本町通の中心から 70m）
+ */
+export const ISLAND_ARCADE_STREET = { x0: 500, x1: 1000, z0: -70, z1: 70 } as const;
+
+/**
+ * 島の都市度（2026-12-05 ユーザーの指定「商店街や都市部では人や車の交通量を多くしてメリハリを付ける。都心の方が注文が多いが配達が難しい」。
+ * アプリの奪い合いの草案 21 章）【初期値】。歩く人の多さ（islandCrowd）に、商店街の通りを中心と同じ 1.5 にした物。0.35〜1.5。
+ * 歩く人・車の量・自転車の受け渡しの時間・注文の間隔に使う。分岐に使うので四則と比べるだけ
+ */
+export function islandUrban(x: number, z: number): number {
+  const a = ISLAND_ARCADE_STREET;
+  if (x >= a.x0 && x <= a.x1 && z >= a.z0 && z <= a.z1) return 1.5;
+  return islandCrowd(x, z);
+}
+
+/**
+ * 島の車の量の倍率（Traffic.urban）【初期値】。都市度 1.2 までは都市度のまま（郊外 0.35 倍）、1.2〜1.5 は 都市度 + 4 ×（都市度 − 1.2）（中心・商店街の通りで 2.7 倍）。
+ * 2026-12-05 の 2 回目（ユーザー「もっと強く」）。1 回目は都市度をそのまま掛けて、中心 96 → 131 台・商店街の通り 85 → 98 台だった。
+ * 碁盤の全体を強めると（0.6 以上を 1 + 2 ×（都市度 − 0.6））、碁盤の中ほどまで上限の 150 台に届き、中心との差が消えた
+ */
+export function islandCars(x: number, z: number): number {
+  const u = islandUrban(x, z);
+  return u <= 1.2 ? u : u + 4 * (u - 1.2);
+}
+
+/**
+ * 島の歩く人の多さの倍率（WorldChoice.crowd）【初期値】。都市度に、都市度 1.2〜1.5 の所だけ 1〜1.8 倍の上乗せを掛ける（2026-12-05。アプリの奪い合いの草案 21 章）。
+ * 都市度だけでは、中心の人がほとんど増えなかった（中心 86 → 86 人、商店街の通り 77 → 84 人。半径 180m）。上乗せで中心・商店街の通りを目に見えて混ませる
+ */
+export function islandWalkers(x: number, z: number): number {
+  // （2026-12-05 の 2 回目「もっと強く」で、上限 CROWD_MAX を 3 にし、1 区切りに 2 人まで出るようにした。src/sim/pedestrians.ts）
+  const u = islandUrban(x, z);
+  if (u <= 1.2) return u;
+  return u * (1 + (0.8 * (u - 1.2)) / 0.3);
+}
+
 /** 浜の小物（島の草案 15.12）: 海の家とボート。名所ではない（立ち寄り・実績・地区に数えない）。DOM・Three.js に依存しない */
 export interface IslandProp {
   kind: "beachhut" | "boat";
