@@ -4404,6 +4404,17 @@ html, body {
 }
 
 /* 値段ごとの今日の見込み（2026-12-04 のユーザーの指摘。company-panel.ts の priceTable） */
+/* 表の上の「見込み」の断り（2026-12-05 のユーザーの指定） */
+.price-caption {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 211, 77, 0.14);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
 .price-table {
   display: flex;
   flex-direction: column;
@@ -4556,4 +4567,57 @@ button.price-row {
 }
 .hud-root .shop-say.hidden {
   display: none;
+}
+
+/* 確認の札（confirm.ts。2026-12-05 のユーザーの指定）: 買う・売る・営業所を開く・閉じる前。メニューへ戻る（70）より前、カットイン（90）より後ろ */
+.confirm-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  font-size: 14px;
+}
+.confirm-box {
+  width: min(340px, calc(100vw - 40px - var(--safe-l) - var(--safe-r)));
+  max-height: calc(100vh - 20px - var(--safe-t) - var(--safe-b));
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(14, 18, 24, 0.96);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.confirm-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.confirm-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.confirm-lines:empty {
+  display: none;
+}
+.confirm-buttons {
+  display: flex;
+  gap: 8px;
+}
+.confirm-buttons .btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+.confirm-buttons .btn.primary {
+  background: #2f7d5b;
+}
+.confirm-buttons .btn.danger {
+  background: #9b3a2f;
 }

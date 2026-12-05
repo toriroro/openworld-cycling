@@ -3,6 +3,7 @@
 
 import type { RestStop } from "../shared/rest-stops.ts";
 import { L, tr, yen } from "../shared/i18n.ts";
+import { closeConfirm } from "./confirm.ts";
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = "", parent?: HTMLElement) => {
   const e = document.createElement(tag);
@@ -91,6 +92,8 @@ export class RestCard {
   }
 
   hide() {
+    // 札から出した確認（買う・頼む）も一緒に閉じる（離れた後に払わないように）
+    closeConfirm("rest");
     this.stop = null;
     this.root.classList.add("hidden");
   }

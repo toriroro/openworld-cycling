@@ -4,6 +4,7 @@
 // モードのボタンを押すと、そのモードの詳細（中身・記録）と「進む／戻る」の画面に替わる。進むとフィールドへ。
 // 世界の選択は出さない（札幌などは開発のビルドの ?world= だけ）。今読み込んでいない遊び方は onMode で読み込み直してから始める（main.ts の ?start=）。
 
+import { SHOW_UNFINISHED } from "../unfinished.ts";
 import type { SaveData } from "../shared/save.ts";
 import { isLandmarkStamp } from "../shared/world/landmarks.ts";
 import { PLAY_LABELS, type PlayMode, type WorldChoice } from "../world-choice.ts";
@@ -248,13 +249,16 @@ export class TitleScreen {
       const fresh = btn("はじめから", box);
       fresh.addEventListener("click", () => {
         const free = btn("記録を消して自由ではじめる（開いた地区の道を走れる）", box, "danger");
-        const adv = btn("記録を消して冒険ではじめる（運動の記録で広がる）", box, "danger");
         free.addEventListener("click", () => this.choose("cycling", "new"));
-        adv.addEventListener("click", () => this.choose("cycling", "new-adventure"));
         fresh.replaceWith(free);
-        free.after(adv);
+        // 冒険は仕上がるまで開発の時だけ（2026-12-05 のユーザーの指定。src/unfinished.ts）
+        if (SHOW_UNFINISHED) {
+          const adv = btn("記録を消して冒険ではじめる（運動の記録で広がる）", box, "danger");
+          adv.addEventListener("click", () => this.choose("cycling", "new-adventure"));
+          free.after(adv);
+        }
       });
-    } else btn("冒険ではじめる（運動の記録で広がる）", box).addEventListener("click", () => this.choose("cycling", "new-adventure"));
+    } else if (SHOW_UNFINISHED) btn("冒険ではじめる（運動の記録で広がる）", box).addEventListener("click", () => this.choose("cycling", "new-adventure"));
     btn("眺める", box).addEventListener("click", () => this.choose("cycling", "watch"));
   }
 

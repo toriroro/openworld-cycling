@@ -444,6 +444,8 @@ export class Hud {
       settings.weather,
     );
     weather.addEventListener("change", () => this.onSettings({ weather: weather.value as Settings["weather"] }));
+    // 配達では時刻・天候を世界のままにする（2026-12-05 のユーザーの指定「すべて世界準拠」）。設定の行を出さない
+    if (mode === "delivery") for (const e of [clock, hour, weather]) e.parentElement!.classList.add("hidden");
     this.settingsEls = { power, powerOut, quality, clock, hour, hourOut, weather, camera };
 
     // 短い知らせ（受け取った・渡した・車に当たった）

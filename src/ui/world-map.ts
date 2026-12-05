@@ -60,6 +60,8 @@ export interface GameMapLayer {
   ridden: RiddenLog;
   player: () => { x: number; z: number; dx: number; dz: number } | null;
   goal: () => { x: number; z: number } | null;
+  /** 足した行き先（2026-12-05 のユーザーの指定）: 1 番目が今の行き先、その後に回る順。2 か所以上の時だけ番号と点線を描く */
+  stops?: () => { x: number; z: number }[];
   /** 立ち寄った店（立ち寄り地点の識別子） */
   stamped: () => Set<string>;
   /** 地図を押した所（世界座標） */
@@ -1408,6 +1410,51 @@ export class WorldMap {
     // 行き先と現在地
     const game = this.opts.game;
     if (game) {
+      // 足した行き先: 今の行き先から回る順に点線でつなぎ、旗に番号を付ける
+      const stops = game.stops?.() ?? [];
+      if (stops.length >= 2) {
+        const pts = stops.map((p) => toScreen(p.x, p.z));
+        ctx.setLineDash([7, 6]);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "rgba(47, 208, 255, 0.85)";
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        pts.forEach(([sx, sy], i) => {
+          if (i > 0) {
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(sx, sy - 22);
+            ctx.strokeStyle = "#08202a";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(sx, sy - 22);
+            ctx.lineTo(sx + 14, sy - 17);
+            ctx.lineTo(sx, sy - 12);
+            ctx.closePath();
+            ctx.fillStyle = "#9fe9ff";
+            ctx.fill();
+            ctx.stroke();
+          }
+          // 番号（旗の竿の左）
+          ctx.beginPath();
+          ctx.arc(sx - 10, sy - 22, 9, 0, Math.PI * 2);
+          ctx.fillStyle = "#08202a";
+          ctx.fill();
+          ctx.strokeStyle = "#2fd0ff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(i + 1), sx - 10, sy - 21.5);
+          ctx.textAlign = "start";
+          ctx.textBaseline = "alphabetic";
+        });
+      }
       const g = game.goal();
       if (g) {
         const [sx, sy] = toScreen(g.x, g.z);

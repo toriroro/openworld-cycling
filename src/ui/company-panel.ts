@@ -2,6 +2,7 @@
 // 上に数字の札、項目はカード（見出し・右の値・小さな札・補足・釦）、収支は日ごとの棒グラフ、配達員の速さ・開業の条件は棒。
 // 計算は src/shared/economy.ts の純粋な関数。この画面は表示と操作だけ。文言は操作・状態・事実情報だけ。
 
+import { askConfirm, gainLine, payLine } from "./confirm.ts";
 import {
   applicants,
   buyCheck,
@@ -163,8 +164,6 @@ export class CompanyPanel {
   private tab: Tab = "ledger";
   private ctx: (() => CompanyContext | null) | null = null;
   private pickedName: string | null = null;
-  private confirmWindUp = false;
-  private confirmCancel: string | null = null;
   /** 留守の間の便（開いた時に便の画面の上に出す。22.1 の 46） */
   away: FreightSummary | null = null;
   /** 廃業・畳んだ時の知らせ（次に開業の画面を出す時に見せる） */
@@ -220,8 +219,6 @@ export class CompanyPanel {
   open(ctx: () => CompanyContext | null, tab?: Tab) {
     this.ctx = ctx;
     if (tab) this.tab = tab;
-    this.confirmWindUp = false;
-    this.confirmCancel = null;
     this.render();
     this.root.classList.remove("hidden");
     // 開くたびに上から見せる（前に送った位置を残さない。隠れている間は送れないので、出してから）
@@ -231,7 +228,6 @@ export class CompanyPanel {
   close() {
     this.root.classList.add("hidden");
     this.shownTab = null;
-    this.confirmWindUp = false;
     this.away = null;
   }
 
@@ -303,6 +299,8 @@ export class CompanyPanel {
         : L("配達員に空きがある。下げると取れる注文が増え、上げると減る", "Couriers have spare capacity. Lower price wins more orders, higher wins fewer"),
       card,
     );
+    // 表は見込み（2026-12-05 のユーザーの指定）: 表の上で、締めた日の結果とずれることを先に書く
+    h("div", "price-caption", L("値段ごとの 1 日の見込み（締めた日の結果ではない）", "Estimated per day at each price (not actual results)"), card);
     const table = h("div", "price-table", "", card);
     const head = h("div", "price-row price-head", "", table);
     for (const t of [L("値段", "Price"), L("運ぶ", "Orders"), L("あふれ", "Overflow"), L("売上", "Sales"), L("利益", "Profit")]) h("span", "", t, head);
@@ -319,7 +317,7 @@ export class CompanyPanel {
         this.changed();
       };
     }
-    h("div", "w-note company-meta", L("今日の見込み（今の配達員・乗り物・ほかの業者の値段で）。行を押すとその値段にする。黄色の枠が利益のいちばん多い値段", "Today's estimate with current couriers, vehicles and rival prices. Tap a row to set it. Yellow outline: highest profit"), card);
+    h("div", "w-note company-meta", L("今の配達員・乗り物・ほかの業者の値段で計算した見込み。実際の件数・売上・利益は、その日の注文やほかの業者の動きで変わる。行を押すとその値段にする。黄色の枠が見込みの利益のいちばん多い値段", "An estimate from current couriers, vehicles and rival prices. Actual orders, sales and profit change with each day's demand and rivals' moves. Tap a row to set it. Yellow outline: highest estimated profit"), card);
   }
 
   /**
@@ -497,7 +495,17 @@ export class CompanyPanel {
     }
     const act = h("div", "company-open", "", this.list);
     const go = this.button(act, ctx.here ? L(`${ctx.here}で開業する`, `Start at ${nm(ctx.here)}`) : L("開業する", "Start"), () => {
-      if (ctx.here && !nameCheck(s, this.pickedName ?? "")) this.onOpen(cleanName(this.pickedName ?? ""), ctx.here);
+      if (!ctx.here || nameCheck(s, this.pickedName ?? "")) return;
+      const name = cleanName(this.pickedName ?? "");
+      const here = ctx.here;
+      askConfirm(
+        {
+          title: L(`${here}で「${name}」を開業する`, `Start "${name}" at ${nm(here)}`),
+          lines: [L(`所持金 ${yen(Math.round(ctx.money))} が業者の資金になる`, `Your ${yen(Math.round(ctx.money))} becomes company funds`), joined ? L(`${joined.name}をやめる`, `You leave ${nm(joined.name)}`) : ""],
+          ok: L("開業する", "Start"),
+        },
+        () => this.onOpen(name, here),
+      );
     });
     const why = h("div", "stamp-meta", "", act);
     if (joined) h("div", "stamp-meta", L(`開業すると ${joined.name}をやめる`, `Starting a company leaves ${nm(joined.name)}`), act);
@@ -675,10 +683,11 @@ export class CompanyPanel {
       meter(act.parentElement!, tr("速さ"), m.speed / 1.3, L(`${m.speed.toFixed(2)} 倍`, `×${m.speed.toFixed(2)}`), m.speed >= 1 ? "good" : m.speed >= 0.85 ? "accent" : "warn");
       act.parentElement!.appendChild(act);
       if (!m.carrier)
-        this.button(act, L(`リアキャリア ${yen(CARRIER_PRICE)}`, `Rear rack ${yen(CARRIER_PRICE)}`), () => {
-          giveCarrier(c, m.id);
-          this.changed();
-        }, c.cash < CARRIER_PRICE);
+        this.button(act, L(`リアキャリア ${yen(CARRIER_PRICE)}`, `Rear rack ${yen(CARRIER_PRICE)}`), () =>
+          askConfirm({ title: L(`${who.ja}にリアキャリアを買う`, `Buy a rear rack for ${who.en}`), lines: [payLine(CARRIER_PRICE, c.cash, true)], ok: L("買う", "Buy") }, () => {
+            giveCarrier(c, m.id);
+            this.changed();
+          }), c.cash < CARRIER_PRICE);
       this.button(act, "辞めてもらう", () => {
         dismiss(c, m.id);
         this.changed();
@@ -739,14 +748,16 @@ export class CompanyPanel {
         right: L(`${n} 台`, `${n} owned`),
         chips: [[L(`割り当て ${used} 台`, `Assigned ${used}`), used ? "accent" : "plain"], ...(drivesFleet(c, k) ? [["自分で 1 台", "warn"] as [string, Tone]] : []), [L(`1 人 1 日 ${v.cap} 件`, `${v.cap}/courier/day`)], [L(`届く距離 ${v.reach.toFixed(2)} 倍`, `Reach ×${v.reach.toFixed(2)}`)]],
       });
-      this.button(act, "買う", () => {
-        buyVehicle(c, k);
-        this.changed();
-      }, !!vehicleCheck(c, k));
-      this.button(act, L(`売る ${yen(v.price / 2)}`, `Sell ${yen(v.price / 2)}`), () => {
-        sellVehicle(c, k);
-        this.changed();
-      }, n === 0);
+      this.button(act, "買う", () =>
+        askConfirm({ title: L(`${v.label}を買う`, `Buy a ${tr(v.label)}`), lines: [payLine(v.price, c.cash, true), L(`維持 1 日 ${yen(v.daily)}`, `Upkeep ${yen(v.daily)}/day`)], ok: L("買う", "Buy") }, () => {
+          buyVehicle(c, k);
+          this.changed();
+        }), !!vehicleCheck(c, k));
+      this.button(act, L(`売る ${yen(v.price / 2)}`, `Sell ${yen(v.price / 2)}`), () =>
+        askConfirm({ title: L(`${v.label}を 1 台売る`, `Sell one ${tr(v.label)}`), lines: [gainLine(v.price / 2, c.cash), L(`買った値段 ${yen(v.price)} の半値`, `Half of the ${yen(v.price)} price`)], ok: L("売る", "Sell"), danger: true }, () => {
+          sellVehicle(c, k);
+          this.changed();
+        }), n === 0);
     }
     this.sub(L(`リアキャリア ${yen(CARRIER_PRICE)}: 自前の自転車・電動自転車の配達員の件数が ${CARRIER_FACTOR} 倍（配達員のタブで渡す）`, `Rear rack ${yen(CARRIER_PRICE)}: ×${CARRIER_FACTOR} orders for own-bike and e-bike couriers (give one in Couriers)`));
     const own = plan.slots.filter((sl) => sl.vehicle === "own").length;
@@ -774,14 +785,16 @@ export class CompanyPanel {
       const used = (c.contracts ?? []).reduce((a, k) => a + k.runs.filter((r) => r.v === v).length, 0);
       const why = vehicleCheck(c, v);
       const ta = this.item(L(`トラック ${tv.label}`, tr(tv.label)), [L(`持っている ${n} 台（便に付けている ${used} 台）`, `Own ${n} (${used} on runs)`), L(`積める ${tv.tons} トン  ${yen(tv.price)}  1 日 ${yen(tv.daily)}  燃料 1 km ${tv.fuel} 円`, `Load ${tv.tons} t  ${yen(tv.price)}  ${yen(tv.daily)}/day  Fuel ¥${tv.fuel}/km`), ...(why && why !== tr("資金が足りない") ? [why] : [])]);
-      this.button(ta, "買う", () => {
-        buyVehicle(c, v);
-        this.changed();
-      }, !!why);
-      this.button(ta, L(`売る ${yen(tv.price / 2)}`, `Sell ${yen(tv.price / 2)}`), () => {
-        sellVehicle(c, v);
-        this.changed();
-      }, n <= used);
+      this.button(ta, "買う", () =>
+        askConfirm({ title: L(`トラック ${tv.label}を買う`, `Buy a ${tr(tv.label)}`), lines: [payLine(tv.price, c.cash, true), L(`維持 1 日 ${yen(tv.daily)}`, `Upkeep ${yen(tv.daily)}/day`)], ok: L("買う", "Buy") }, () => {
+          buyVehicle(c, v);
+          this.changed();
+        }), !!why);
+      this.button(ta, L(`売る ${yen(tv.price / 2)}`, `Sell ${yen(tv.price / 2)}`), () =>
+        askConfirm({ title: L(`トラック ${tv.label}を 1 台売る`, `Sell one ${tr(tv.label)}`), lines: [gainLine(tv.price / 2, c.cash), L(`買った値段 ${yen(tv.price)} の半値`, `Half of the ${yen(tv.price)} price`)], ok: L("売る", "Sell"), danger: true }, () => {
+          sellVehicle(c, v);
+          this.changed();
+        }), n <= used);
     }
     // 契約
     const list = c.contracts ?? [];
@@ -830,16 +843,11 @@ export class CompanyPanel {
           this.changed();
         });
       if (k.next < k.total)
-        this.button(act, this.confirmCancel === k.id ? L("やめる", "Cancel") : L("やめる…", "Cancel…"), () => {
-          if (this.confirmCancel !== k.id) {
-            this.confirmCancel = k.id;
-            this.render();
-            return;
-          }
-          this.confirmCancel = null;
-          cancelContract(k);
-          this.changed();
-        });
+        this.button(act, L("やめる…", "Cancel…"), () =>
+          askConfirm({ title: L(`${haulTitle(k.town, k.cargo, k.shipper)}の契約をやめる`, `Cancel the ${haulTitle(k.town, k.cargo, k.shipper)} contract`), lines: [], ok: L("契約をやめる", "Cancel contract"), danger: true }, () => {
+            cancelContract(k);
+            this.changed();
+          }));
     }
     // 今日の申し込み
     this.sub(L(`今日（${weekday(ctx.today)}）の申し込み`, `Requests today (${wdEn(ctx.today)})`));
@@ -1116,14 +1124,25 @@ export class CompanyPanel {
         this.changed();
       }, !!pwhy || p >= PRICE_MAX);
       const fwhy = flyerCheck(c, d, day);
-      this.button(act, L(`チラシ ${yen(HANDS.flyerPrice)}`, `Flyers ${yen(HANDS.flyerPrice)}`), () => {
-        putFlyer(c, d, day);
-        this.changed();
-      }, !!fwhy);
-      this.button(act, "閉じる", () => {
-        closeDepot(c, d);
-        this.changed();
-      }, c.depots.length <= 1);
+      this.button(act, L(`チラシ ${yen(HANDS.flyerPrice)}`, `Flyers ${yen(HANDS.flyerPrice)}`), () =>
+        askConfirm({ title: L(`営業所 ${d}でチラシを配る`, `Hand out flyers at ${nm(d)}`), lines: [payLine(HANDS.flyerPrice, c.cash, true), L(`${HANDS.flyerDays} 日、${HANDS.flyerM} m の内で取りやすさ ${HANDS.flyerFactor} 倍`, `${HANDS.flyerDays} days, ×${HANDS.flyerFactor} pull within ${HANDS.flyerM} m`)], ok: L("買う", "Buy") }, () => {
+          putFlyer(c, d, day);
+          this.changed();
+        }), !!fwhy);
+      // 閉じる前に確認（2026-12-05 のユーザーの指定。開いた時の費用は戻らない）
+      this.button(act, "閉じる", () =>
+        askConfirm(
+          {
+            title: L(`営業所 ${d}を閉じる`, `Close the ${nm(d)} depot`),
+            lines: [L(`1 日の費用 ${yen(BALANCE.depotCost)} が無くなる`, `Saves ${yen(BALANCE.depotCost)}/day`), L(`開いた時に払った額は戻らない。また開くと ${yen(DEPOT_OPEN)}`, `The opening cost is not refunded. Reopening costs ${yen(DEPOT_OPEN)}`), fl ? L("配ったチラシも無くなる", "Its flyers end too") : ""],
+            ok: L("閉じる", "Close"),
+            danger: true,
+          },
+          () => {
+            closeDepot(c, d);
+            this.changed();
+          },
+        ), c.depots.length <= 1);
     }
     h("div", "stamp-meta", L(`チラシ: ${HANDS.flyerDays} 日、営業所の ${HANDS.flyerM} m の内で取りやすさ ${HANDS.flyerFactor} 倍`, `Flyers: ${HANDS.flyerDays} days, ×${HANDS.flyerFactor} pull within ${HANDS.flyerM} m of the depot`), this.list);
     if (pwhy) h("div", "stamp-meta", pwhy, this.list);
@@ -1132,8 +1151,12 @@ export class CompanyPanel {
     const act = this.item(this.hereTitle(ctx.here), [info ? L(`注文 1 日 約 ${info.base.toFixed(1)} 件（平日）`, `~${info.base.toFixed(1)} orders/day (weekday)`) : "", info?.nearest ? this.nearestLine(info.nearest) : "", why ?? ""].filter(Boolean));
     const price = ctx.here ? depotPrice(m.state, ctx.here) : DEPOT_OPEN;
     this.button(act, L(`営業所を開く ${yen(price)}${price < DEPOT_OPEN ? "（空き営業所）" : ""}`, `Open depot ${yen(price)}${price < DEPOT_OPEN ? " (vacant)" : ""}`), () => {
-      if (ctx.here) openDepot(m.arena, m.state, c, ctx.here);
-      this.changed();
+      const here = ctx.here;
+      if (!here) return;
+      askConfirm({ title: L(`${here}に営業所を開く`, `Open a depot at ${nm(here)}`), lines: [payLine(price, c.cash, true), L(`1 日の費用 ${yen(BALANCE.depotCost)}`, `${yen(BALANCE.depotCost)}/day`)], ok: L("開く", "Open") }, () => {
+        openDepot(m.arena, m.state, c, here);
+        this.changed();
+      });
     }, !!why);
     // 空き営業所（倒れた業者の跡。走って行かずに開ける。草案 5.4）
     const vac = vacantList(m.state).filter((v) => v.chome !== ctx.here);
@@ -1143,10 +1166,11 @@ export class CompanyPanel {
         const vi = chomeInfo(m.arena, m.state, v.chome, c);
         const vwhy = depotCheck(m.arena, m.state, v.chome, c);
         const va = this.item(v.chome, [L(`元 ${v.from}  あと ${v.until - day + 1} 日`, `Ex-${nm(v.from)}  ${v.until - day + 1} days left`), vi?.nearest ? this.nearestLine(vi.nearest) : "", vwhy ?? ""].filter(Boolean), undefined, vi ? { right: L(`注文 約 ${vi.base.toFixed(1)} 件/日`, `~${vi.base.toFixed(1)} orders/day`) } : {});
-        this.button(va, L(`開く ${yen(v.price)}`, `Open ${yen(v.price)}`), () => {
-          openDepot(m.arena, m.state, c, v.chome);
-          this.changed();
-        }, !!vwhy);
+        this.button(va, L(`開く ${yen(v.price)}`, `Open ${yen(v.price)}`), () =>
+          askConfirm({ title: L(`空き営業所 ${v.chome}を開く`, `Open the vacant depot at ${nm(v.chome)}`), lines: [payLine(v.price, c.cash, true), L(`1 日の費用 ${yen(BALANCE.depotCost)}`, `${yen(BALANCE.depotCost)}/day`)], ok: L("開く", "Open") }, () => {
+            openDepot(m.arena, m.state, c, v.chome);
+            this.changed();
+          }), !!vwhy);
       }
     }
     // 買える営業所（弱っている NPC の営業所。中堅から）
@@ -1157,22 +1181,17 @@ export class CompanyPanel {
         const bwhy = buyCheck(m.state, c, o);
         const bi = chomeInfo(m.arena, m.state, o.depot, c);
         const ba = this.item(L(`${o.name}  ${o.depot}`, `${nm(o.name)}  ${nm(o.depot)}`), [`${o.why}`, L(`配達員 ${o.crew} 人も移る（日給 ${yen(7000)}）`, `${o.crew} couriers move too (${yen(7000)}/day each)`), bwhy ?? ""].filter(Boolean), o.color, bi ? { right: L(`注文 約 ${bi.base.toFixed(1)} 件/日`, `~${bi.base.toFixed(1)} orders/day`) } : {});
-        this.button(ba, L(`買う ${yen(o.price)}`, `Buy ${yen(o.price)}`), () => {
-          buyDepot(m.state, c, day, o);
-          this.changed();
-        }, !!bwhy);
+        this.button(ba, L(`買う ${yen(o.price)}`, `Buy ${yen(o.price)}`), () =>
+          askConfirm({ title: L(`${o.name}の営業所 ${o.depot}を買う`, `Buy ${nm(o.name)}'s depot at ${nm(o.depot)}`), lines: [payLine(o.price, c.cash, true), L(`配達員 ${o.crew} 人も移る（日給 ${yen(7000)}）`, `${o.crew} couriers move too (${yen(7000)}/day each)`)], ok: L("買う", "Buy") }, () => {
+            buyDepot(m.state, c, day, o);
+            this.changed();
+          }), !!bwhy);
       }
     }
     this.sub("畳む");
-    const w = this.item(this.confirmWindUp ? "もう一度押すと畳む" : "業者を畳む", ["乗り物を半値で売り、資金がプラスならそれが所持金。マイナスなら 0 円", "配達員は辞める。個人に戻る"]);
-    this.button(w, this.confirmWindUp ? "畳む" : "畳む…", () => {
-      if (!this.confirmWindUp) {
-        this.confirmWindUp = true;
-        this.render();
-        return;
-      }
-      this.confirmWindUp = false;
-      this.onWindUp();
-    });
+    const w = this.item("業者を畳む", ["乗り物を半値で売り、資金がプラスならそれが所持金。マイナスなら 0 円", "配達員は辞める。個人に戻る"]);
+    this.button(w, "畳む…", () =>
+      askConfirm({ title: L(`${c.name}を畳む`, `Close ${nm(c.name)}`), lines: [L("乗り物を半値で売り、資金がプラスならそれが所持金。マイナスなら 0 円", "Vehicles sell at half price. Positive funds become your money; otherwise ¥0"), L("配達員は辞める。個人に戻る", "Couriers leave. You go solo")], ok: L("畳む", "Close"), danger: true }, () => this.onWindUp()),
+    );
   }
 }

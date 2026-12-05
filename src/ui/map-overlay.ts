@@ -40,6 +40,10 @@ export class MapOverlay {
   private warpBtn: HTMLButtonElement;
   /** 次に地図を押した所へワープする（地図を閉じると戻る） */
   warping = false;
+  /** 「行き先を足す」: 押した所・印を、今の行き先の後に足す（2026-12-05 のユーザーの指定。5 か所まで。配達だけ） */
+  adding = false;
+  private addBtn: HTMLButtonElement;
+  private addHint: string | null = null;
   map: WorldMap | null = null;
   /** 最後に見ていた縮尺 (m/px)。開き直しても同じ縮尺で出す（配達の草案 26 章）。端末に覚えておく */
   private mpp = 10;
@@ -92,6 +96,10 @@ export class MapOverlay {
     this.clearBtn = h("button", "btn", "行き先を消す", bar);
     this.clearBtn.type = "button";
     this.clearBtn.addEventListener("click", () => this.onClearGoal());
+    this.addBtn = h("button", "btn hidden", "行き先を足す", bar);
+    this.addBtn.type = "button";
+    this.addBtn.setAttribute("aria-pressed", "false");
+    this.addBtn.addEventListener("click", () => this.setAdding(!this.adding));
     this.warpBtn = h("button", "btn", "ワープ", bar);
     this.warpBtn.type = "button";
     this.warpBtn.setAttribute("aria-pressed", "false");
@@ -138,6 +146,7 @@ export class MapOverlay {
     this.map.destroy();
     this.map = null;
     this.setWarping(false);
+    this.setAdding(false);
     this.root.classList.add("hidden");
     this.onClose();
   }
@@ -178,7 +187,22 @@ export class MapOverlay {
     if (m) m.setView(m.cx, m.cz, m.mpp * f);
   }
 
+  /** 「行き先を足す」を出すか（配達だけ）と、足している間の案内 */
+  setAddButton(show: boolean, hint: string | null) {
+    this.addBtn.classList.toggle("hidden", !show);
+    if (!show && this.adding) this.setAdding(false);
+    this.addHint = hint;
+  }
+
+  setAdding(on: boolean) {
+    this.adding = on;
+    this.addBtn.classList.toggle("active", on);
+    this.addBtn.setAttribute("aria-pressed", String(on));
+    if (on && this.warping) this.setWarping(false);
+  }
+
   setWarping(on: boolean) {
+    if (on && this.adding) this.setAdding(false);
     this.warping = on;
     this.warpBtn.classList.toggle("active", on);
     this.warpBtn.setAttribute("aria-pressed", String(on));
@@ -196,6 +220,7 @@ export class MapOverlay {
   setInfo(text: string, hasGoal: boolean, note = "") {
     if (note) text = note;
     else if (this.warping) text = this.warpHint ?? "地図を押すと、その近くの走る道へワープ";
+    else if (this.adding && this.addHint) text = this.addHint;
     text = infoText(text);
     if (this.info.textContent !== text) this.info.textContent = text;
     this.clearBtn.disabled = !hasGoal;

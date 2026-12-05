@@ -70,6 +70,9 @@ const water = page.locator(".rest-card .rest-item", { hasText: "水" }).first();
 if (await water.isVisible()) {
   // 段の説明の幕（unlock=all で出る）が上に重なるので、釦を直に押す
   await g(() => [...document.querySelectorAll(".rest-card .rest-item")].find((b) => b.querySelector(".rest-name")?.textContent === "水")?.click());
+  // 買う前の確認の札（2026-12-05）で「買う」
+  await page.waitForTimeout(200);
+  await g(() => document.querySelector(".confirm-ok")?.click());
   await page.waitForTimeout(1200);
   r.drinking = await state();
   await page.screenshot({ path: `${out}/2-drinking.png` });

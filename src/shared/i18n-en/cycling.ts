@@ -158,6 +158,7 @@ export const EN_CYCLING: Readonly<Record<string, string>> = {
 
   // 地図（src/ui/map-overlay.ts・minimap.ts・world-map.ts）
   行き先を消す: "Clear destination",
+  行き先を足す: "Add stop",
   拡大: "Zoom in",
   縮小: "Zoom out",
   "地図を押すと、その近くの走る道へワープ": "Tap the map to warp to a nearby road",
