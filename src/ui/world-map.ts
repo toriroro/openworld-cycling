@@ -363,7 +363,7 @@ export class WorldMap {
     for (let i = 0; i < nTile; i++) this.tileWorkers.push(this.spawn());
     this.roadWorker = this.spawn();
     this.bindInput();
-    new ResizeObserver(() => this.resize()).observe(canvas);
+    this.sizer.observe(canvas);
     this.resize();
     let last = 0;
     const loop = (t: number) => {
@@ -385,7 +385,14 @@ export class WorldMap {
     return w;
   }
 
+  /**
+   * 地図を閉じた: 描く輪・計算の worker に加え、キャンバスに付けた押す・動かすの受け手も外す。
+   * 前は受け手が残り、地図を開き直すたびに古い地図（閉じた時の位置・縮尺のまま）も押した所を拾っていた。
+   * 「行き先を足す」で 1 回押すと開いた回数だけ違う所に旗が立った（2026-12-05 のユーザーの報告）
+   */
   destroy() {
+    this.input.abort();
+    this.sizer.disconnect();
     cancelAnimationFrame(this.frame);
     for (const w of this.tileWorkers) w.terminate();
     this.roadWorker.terminate();
@@ -462,8 +469,13 @@ export class WorldMap {
     return { x0: this.cx - hw, z0: this.cz - hh, x1: this.cx + hw, z1: this.cz + hh };
   }
 
+  /** キャンバスに付けた受け手（destroy で外す） */
+  private input = new AbortController();
+  private sizer = new ResizeObserver(() => this.resize());
+
   private bindInput() {
     const c = this.canvas;
+    const signal = this.input.signal;
     const pts = new Map<number, { x: number; y: number }>();
     let moved = 0;
     let pinch: { d: number; mpp: number } | null = null;
@@ -475,7 +487,7 @@ export class WorldMap {
         const [a, b] = [...pts.values()];
         pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mpp: this.mpp };
       }
-    });
+    }, { signal });
     c.addEventListener("pointermove", (e) => {
       const p = pts.get(e.pointerId);
       if (!p) return;
@@ -493,7 +505,7 @@ export class WorldMap {
         if (d > 0) this.mpp = Math.max(MIN_MPP, Math.min(1500, (pinch.mpp * pinch.d) / d));
       }
       this.dirty = true;
-    });
+    }, { signal });
     const up = (e: PointerEvent) => {
       const had = pts.delete(e.pointerId);
       if (pts.size < 2) pinch = null;
@@ -502,8 +514,8 @@ export class WorldMap {
         this.pick(e.clientX - r.left, e.clientY - r.top);
       }
     };
-    c.addEventListener("pointerup", up);
-    c.addEventListener("pointercancel", up);
+    c.addEventListener("pointerup", up, { signal });
+    c.addEventListener("pointercancel", up, { signal });
     c.addEventListener(
       "wheel",
       (e) => {
@@ -519,7 +531,7 @@ export class WorldMap {
         this.cz += before.z - after.z;
         this.dirty = true;
       },
-      { passive: false },
+      { passive: false, signal },
     );
   }
 

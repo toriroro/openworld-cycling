@@ -5858,6 +5858,12 @@ export class Game {
       }
       this.wpNow = cur;
     }
+    // 直前の行き先と同じ所（同じ印を 2 回押した時など）は足さない。旗が重なって番号が隠れた
+    const last = this.waypoints.at(-1) ?? this.wpNow;
+    if (Math.hypot(last.x - w.x, last.z - w.z) < 5) {
+      this.mapNote = { text: L("その行き先は足してある", "Already added"), until: performance.now() + 4000 };
+      return;
+    }
     if (1 + this.waypoints.length >= WAYPOINT_MAX) {
       this.mapNote = { text: L(`行き先は ${WAYPOINT_MAX} か所まで`, `Up to ${WAYPOINT_MAX} stops`), until: performance.now() + 4000 };
       return;
