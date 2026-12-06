@@ -5373,6 +5373,8 @@ export class Game {
   /** 店に入った・出た */
   private shopMoved(inside: ShopRoomKind | null) {
     this.shopWas = inside;
+    // 店の中では走る時の部品（ペース・分岐・左右の釦・小地図・配達アプリ）を隠す（札と重なっていた。2026-12-06 のユーザーの指摘）
+    document.body.classList.toggle("in-shop", !!inside);
     if (!inside) {
       this.shopBubble?.classList.add("hidden");
       this.shopPage = "";

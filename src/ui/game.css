@@ -2303,6 +2303,31 @@ html, body {
 .rest-card.aside {
   display: none;
 }
+/* 横画面: 札（頼み事・体力を戻す所・店）を画面の高さに収めて中を送る。上限が無く、自転車店の札の下の項目（自転車を買う・手を入れる）が
+   画面の外にはみ出して押せなかった（2026-12-06 のユーザーの報告「自転車の展示を見られない」。縦画面の上限は下の portrait の所） */
+@media (orientation: landscape) {
+  .hud-root .offer-card {
+    box-sizing: border-box;
+    max-height: calc(100vh - var(--safe-t) - var(--safe-b) - 72px);
+    max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+}
+/* 札の中の釦の上から指で引いても、札を縦に送る（.btn は touch-action: none なので、項目の上からは送れなかった。2026-12-06） */
+.offer-card .btn {
+  touch-action: pan-y;
+}
+/* 店の中（自転車店・整備工場）では、走る時の部品を隠す（札と重なって見づらかった。2026-12-06 のユーザーの指摘。game.ts の shopMoved） */
+body.in-shop .pace-bar,
+body.in-shop .branch,
+body.in-shop .touch,
+body.in-shop .minimap-wrap,
+body.in-shop .phone {
+  display: none !important;
+}
 /* 札の下の釦（自転車店は「配達に戻る」）は、中を送っても札の下に見えたままにする（配達の草案 40 章） */
 .rest-card .delivery-buttons {
   position: sticky;
@@ -2874,6 +2899,10 @@ html, body {
 .company-kpis {
   margin: 4px 0 8px;
 }
+/* 地元の評判の 3 つの札は 1 段に並べる（2026-12-06） */
+.company-kpis-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 /* 押すと開く数字の札（商圏の札 → 商圏のタブ） */
 .w-kpi-link {
   cursor: pointer;
@@ -2920,9 +2949,49 @@ html, body {
   font-weight: 600;
   line-height: 1.4;
 }
+/* 地図の印の見本と意味（1 つずつ並べる。2026-12-06） */
 .turf-legend {
-  font-size: 12px;
-  margin-bottom: 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 4px 12px;
+  margin: 2px 0 8px;
+  font-size: 13px;
+}
+.turf-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.turf-legend-text {
+  opacity: 0.85;
+}
+.turf-legend-mark {
+  flex: none;
+  width: 22px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.turf-legend-mark.dotted {
+  border: 2px dashed rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  width: 16px;
+}
+.turf-legend-mark.flyer {
+  background: rgba(95, 227, 160, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(95, 227, 160, 0.7);
+}
+.turf-legend-mark.close {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0 3px, rgba(255, 255, 255, 0.08) 3px 6px);
+}
+.turf-legend-mark.took {
+  background: #ffffff;
+  color: #202020;
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .turf-map {

@@ -1032,7 +1032,17 @@ export class CompanyPanel {
         const mapTop = y(map.root);
         this.list.scrollTop = Math.max(y(head), Math.min(mapTop - 4, mapTop + mb.height + 4 - this.list.clientHeight));
       });
-    h("div", "w-note turf-legend", L(`点線: 営業所の届く範囲（${Math.round(reach)} m）　緑: チラシ　縞: 接戦　＋・−: 取った・取られた（2 日）`, `Dotted: depot reach (${Math.round(reach)} m)  Green: flyers  Stripes: close  +/−: won/lost (2 days)`), this.list);
+    // 地図の印の見本と意味を 1 つずつ並べる（2026-12-06 のユーザーの指摘「文章が改行されていて読みづらい。構造化した表示に」）
+    const legend = h("div", "turf-legend", "", this.list);
+    const sample = (cls: string, text: string, mark = "") => {
+      const row = h("div", "turf-legend-item", "", legend);
+      h("span", `turf-legend-mark ${cls}`, mark, row);
+      h("span", "turf-legend-text", text, row);
+    };
+    sample("dotted", L(`営業所の届く範囲（${Math.round(reach)} m）`, `Depot reach (${Math.round(reach)} m)`));
+    sample("flyer", L("チラシの範囲", "Flyer area"));
+    sample("close", L("接戦の丁目", "Close blocks"));
+    sample("took", L("取った・取られた（2 日）", "Won / lost (2 days)"), "＋−");
     const info = h("div", "turf-info", "", this.list);
     const showInfo = (i: number | null) => {
       info.replaceChildren();
@@ -1103,9 +1113,17 @@ export class CompanyPanel {
     const m = ctx.market;
     const day = ctx.today;
     const pwhy = depotPriceCheck(c);
-    // 地元の評判（自分で期限内に届けた丁目。草案 5.3）
+    // 地元の評判（自分で期限内に届けた丁目。草案 5.3）。数字の札に分けて出す（2026-12-06 のユーザーの指摘「評判→43 丁目の意味が分からない。
+    // 文章で書かれていて見づらい。構造化した表示に」。前は 1 つの文）
     const fame = Object.values(fameOf(m.state, c.id, day));
-    if (fame.length) h("div", "stamp-meta", L(`地元の評判 ${fame.length} 丁目（取りやすさ +${Math.round(Math.max(...fame) * 100)}% まで。自分で期限内に届けると 1 件 +${Math.round(HANDS.famePer * 100)}%、${HANDS.fameDays} 日）`, `Local reputation in ${fame.length} blocks (up to +${Math.round(Math.max(...fame) * 100)}% pull. Each on-time delivery by you +${Math.round(HANDS.famePer * 100)}%, ${HANDS.fameDays} days)`), this.list);
+    if (fame.length) {
+      this.sub(L("地元の評判（自分で期限内に届けた丁目は取りやすい）", "Local reputation (blocks where you delivered on time are easier to win)"));
+      const k = kpis(this.list);
+      k.classList.add("company-kpis", "company-kpis-3");
+      kpi(k, L("評判のある丁目", "Blocks with reputation"), L(`${fame.length} 丁目`, `${fame.length} blocks`));
+      kpi(k, L("いちばん高い取りやすさ", "Highest pull bonus"), `+${Math.round(Math.max(...fame) * 100)}%`, L(`上限 +${Math.round(HANDS.fameMax * 100)}%`, `Max +${Math.round(HANDS.fameMax * 100)}%`), "good");
+      kpi(k, L("期限内に 1 件届けると", "Per on-time delivery"), `+${Math.round(HANDS.famePer * 100)}%`, L(`${HANDS.fameDays} 日で消える`, `Lasts ${HANDS.fameDays} days`));
+    }
     for (const d of c.depots) {
       const info = chomeInfo(m.arena, m.state, d, c);
       const fl = flyerOn(c, d, day);

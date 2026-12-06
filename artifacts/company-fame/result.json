@@ -1,0 +1,41 @@
+{
+ "errors": [],
+ "ja": {
+  "depot": "岬町13番地",
+  "fame": 43,
+  "depots": [
+   "資金 / 1,980,000 円 / 信頼 1.21",
+   "今日（木）の見込み / −8,000 円 / 売上 0 円",
+   "配達員 / 0 人 / 個人",
+   "商圏 / 0 丁目 / 0.0 ha",
+   "評判のある丁目 / 43 丁目",
+   "いちばん高い取りやすさ / +50% / 上限 +50%",
+   "期限内に 1 件届けると / +10% / 14 日で消える"
+  ],
+  "legend": [
+   "営業所の届く範囲（400 m）",
+   "チラシの範囲",
+   "接戦の丁目",
+   "＋− 取った・取られた（2 日）"
+  ]
+ },
+ "en": {
+  "depot": "岬町13番地",
+  "fame": 43,
+  "depots": [
+   "Funds / ¥1,980,000 / Trust 1.21",
+   "Today (Thu) estimate / −¥8,000 / Sales ¥0",
+   "Couriers / 0 / Solo",
+   "Territory / 0 blocks / 0.0 ha",
+   "Blocks with reputation / 43 blocks",
+   "Highest pull bonus / +50% / Max +50%",
+   "Per on-time delivery / +10% / Lasts 14 days"
+  ],
+  "legend": [
+   "Depot reach (400 m)",
+   "Flyer area",
+   "Close blocks",
+   "＋− Won / lost (2 days)"
+  ]
+ }
+}

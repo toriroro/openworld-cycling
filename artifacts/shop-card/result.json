@@ -1,0 +1,211 @@
+{
+ "errors": [],
+ "a1": {
+  "inShop": "bike",
+  "spot": "counter",
+  "hud": {
+   "pace": false,
+   "branch": false,
+   "touch": false,
+   "minimap": false
+  },
+  "card": {
+   "top": 58,
+   "bottom": 328,
+   "inScreen": true,
+   "scrollH": 706,
+   "clientH": 270,
+   "scrollTop": 0,
+   "items": [
+    "リアキャリア",
+    "空気を入れる",
+    "チェーンの掃除と油差し",
+    "ブレーキの調整",
+    "まとめて点検",
+    "自転車を買う・乗り換える",
+    "手を入れる（ヘルメット・ホイール）",
+    "色・見た目を変える"
+   ]
+  }
+ },
+ "a2": {
+  "inShop": "bike",
+  "spot": "counter",
+  "hud": {
+   "pace": false,
+   "branch": false,
+   "touch": false,
+   "minimap": false
+  },
+  "card": {
+   "top": 58,
+   "bottom": 328,
+   "inScreen": true,
+   "scrollH": 706,
+   "clientH": 270,
+   "scrollTop": 0,
+   "items": [
+    "リアキャリア",
+    "空気を入れる",
+    "チェーンの掃除と油差し",
+    "ブレーキの調整",
+    "まとめて点検",
+    "自転車を買う・乗り換える",
+    "手を入れる（ヘルメット・ホイール）",
+    "色・見た目を変える"
+   ]
+  },
+  "tap": {
+   "tapped": true
+  }
+ },
+ "a3": {
+  "inShop": "bike",
+  "spot": "bikes",
+  "hud": {
+   "pace": false,
+   "branch": false,
+   "touch": false,
+   "minimap": false
+  },
+  "card": {
+   "top": 58,
+   "bottom": 328,
+   "inScreen": true,
+   "scrollH": 466,
+   "clientH": 270,
+   "scrollTop": 196,
+   "items": [
+    "軽量のロード",
+    "クロモリ",
+    "エアロ",
+    "電動アシスト自転車",
+    "整備・リアキャリアに戻る"
+   ]
+  },
+  "tapBack": {
+   "tapped": true
+  }
+ },
+ "a4tap": {
+  "tapped": true
+ },
+ "a4": {
+  "inShop": "bike",
+  "spot": "parts",
+  "hud": {
+   "pace": false,
+   "branch": false,
+   "touch": false,
+   "minimap": false
+  },
+  "card": {
+   "top": 58,
+   "bottom": 328,
+   "inScreen": true,
+   "scrollH": 392,
+   "clientH": 270,
+   "scrollTop": 122,
+   "items": [
+    "エアロヘルメット",
+    "エアロホイール",
+    "軽いホイール",
+    "整備・リアキャリアに戻る"
+   ]
+  }
+ },
+ "a5": {
+  "inShop": null,
+  "spot": "parts",
+  "hud": {
+   "pace": true,
+   "branch": true,
+   "touch": true,
+   "minimap": true
+  },
+  "card": {
+   "top": 0,
+   "bottom": 0,
+   "inScreen": true,
+   "scrollH": 0,
+   "clientH": 0,
+   "scrollTop": 0,
+   "items": [
+    "エアロヘルメット",
+    "エアロホイール",
+    "軽いホイール",
+    "整備・リアキャリアに戻る"
+   ]
+  }
+ },
+ "garage": "garage:9563074",
+ "b1": {
+  "inShop": "garage",
+  "spot": "lift",
+  "hud": {
+   "pace": false,
+   "branch": false,
+   "touch": false,
+   "minimap": false
+  },
+  "card": {
+   "top": 58,
+   "bottom": 328,
+   "inScreen": true,
+   "scrollH": 321,
+   "clientH": 270,
+   "scrollTop": 51,
+   "items": [
+    "空気を入れる",
+    "中古車を買う"
+   ]
+  }
+ },
+ "b2tap": {
+  "tapped": true
+ },
+ "b2": {
+  "inShop": "garage",
+  "spot": "cars",
+  "hud": {
+   "pace": false,
+   "branch": false,
+   "touch": false,
+   "minimap": false
+  },
+  "card": {
+   "top": 58,
+   "bottom": 328,
+   "inScreen": true,
+   "scrollH": 300,
+   "clientH": 270,
+   "scrollTop": 30,
+   "items": [
+    "中古の軽自動車（譲ってもらう）",
+    "空気入れに戻る"
+   ]
+  }
+ },
+ "b3": {
+  "inShop": null,
+  "spot": "cars",
+  "hud": {
+   "pace": true,
+   "branch": true,
+   "touch": true,
+   "minimap": true
+  },
+  "card": {
+   "top": 0,
+   "bottom": 0,
+   "inScreen": true,
+   "scrollH": 0,
+   "clientH": 0,
+   "scrollTop": 0,
+   "items": [
+    "中古の軽自動車（譲ってもらう）",
+    "空気入れに戻る"
+   ]
+  }
+ }
+}
