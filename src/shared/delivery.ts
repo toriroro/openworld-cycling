@@ -90,9 +90,9 @@ export interface Place {
 /** 注文の出どころ（草案 14.3） */
 export type OrderSource = "app" | "street" | "house" | "regular";
 /** 注文の種類 */
-export type OrderKind = "meal" | "forgot" | "shopping" | "papers" | "parcel" | "cargo" | "moving" | "supply";
+export type OrderKind = "meal" | "forgot" | "shopping" | "papers" | "parcel" | "cargo" | "moving" | "supply" | "fish";
 
-export const ORDER_KIND_LABELS: Record<OrderKind, string> = { meal: "出前", forgot: "忘れ物を届ける", shopping: "買い物", papers: "急ぎの書類", parcel: "小包", cargo: "運輸・大きい荷", moving: "運輸・家具・家電", supply: "運輸・店の仕入れ" };
+export const ORDER_KIND_LABELS: Record<OrderKind, string> = { meal: "出前", forgot: "忘れ物を届ける", shopping: "買い物", papers: "急ぎの書類", parcel: "小包", cargo: "運輸・大きい荷", moving: "運輸・家具・家電", supply: "運輸・店の仕入れ", fish: "鮮魚" };
 export const ORDER_SOURCE_LABELS: Record<OrderSource, string> = { app: "配達アプリ", street: "頼み事", house: "家からの発送", regular: "店から（常連）" };
 
 /**
@@ -111,6 +111,8 @@ const KIND_TERMS: Record<OrderKind, { limit: number; base: number; perKm: number
   moving: { limit: 1.6, base: 2000, perKm: 1000, withApproach: false },
   // 工場・倉庫から店への仕入れ（業態の草案 16 章）。島内の運輸の荷なので、大きい荷と同じ決め方
   supply: { limit: 1.3, base: 1000, perKm: 900, withApproach: false },
+  // 魚市場・鮮魚店の魚（島の草案 15.27）。生ものなので出前より期限を短く、少し高く
+  fish: { limit: 0.9, base: 250, perKm: 500, withApproach: false },
 };
 
 /** 道端の頼み事・家からの発送で、届け先までの直線距離の範囲 (m)【初期値】 */

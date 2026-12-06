@@ -69,6 +69,7 @@ import { APP_ORDERS, isMyAppOrder } from "./shared/app-orders.ts";
 import type { PhoneBrand } from "./ui/app-theme.ts";
 import { handoverWalk, urbanGapFactor, REGULAR_BIKE_STEP, cancelFee, CAR_DROP_RANGE, CAR_NEAR_DROP, CAR_ORDER_SHARE, CAR_PICKUP_RANGE, CARRIER_COST, rideBlocks, TRUCK_DROP_RANGE, TRUCK_ORDER_SHARE, TRUCK_PICKUP_RANGE, carryLimit, Delivery, type DeliveryOrder, type DeliveryResult, type Gear, GEAR_LABELS, gearBlocks, type HandoffZone, handoffZone, heldExtra, inZone, KIND_DROP_RANGE, makeOrder, orderSeed, type Place, RAIN_ORDERS, rainReward, REGULAR_AFTER, sameWay, SUPPLY_SHARE } from "./shared/delivery.ts";
 import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot } from "./shared/work-places.ts";
+import { FISH_ORDERS, FISHMONGER_SIGN, fishOrder, fishTurn, SUSHI_SIGN } from "./shared/fish-market.ts";
 import { closeMask, closeReasonEn, mineId, newsLines, newsText, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
 import { Arena, type EconomyState, FOCUS_LABELS, focusOf, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownCompany, recordStyle, styleCountsOf, windUp } from "./shared/economy.ts";
@@ -2624,6 +2625,14 @@ export class Game {
       const goods = (this.streetWork?.shopPlaces(x, z, CAR_PICKUP_RANGE[1], GOODS_SIGNS) ?? []).filter((s) => this.inOpenArea(s.x, s.z));
       const opts = { ...(goods.length ? { pickups: goods } : {}), pickupRange: CAR_PICKUP_RANGE, kind: "cargo" as const };
       const o = makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: CAR_DROP_RANGE }) ?? (this.driving ? makeOrder(this.openPoints(), x, z, no, seed, { ...opts, dropRange: CAR_NEAR_DROP }) : null);
+      if (o) return o;
+    }
+    // 南の港の魚市場の周りは魚の注文が多い（島の草案 15.27。fish-market.ts）
+    const fm = this.view.world.delivery?.fishMarket;
+    if (fm && this.streetWork && fishTurn(fm, x, z, no, seed)) {
+      const near = (sign: number) => this.reachableOnly(this.streetWork!.shopPlaces(fm.bx, fm.bz, FISH_ORDERS.shopR, [sign]).filter((s) => this.inOpenArea(s.x, s.z)));
+      const market = this.inOpenArea(fm.x, fm.z) ? this.reachableOnly([this.streetWork.namedPlace("魚市場", "fish-market", fm)])[0] ?? null : null;
+      const o = fishOrder(market, near(FISHMONGER_SIGN), near(SUSHI_SIGN), this.openPoints(), x, z, no, seed);
       if (o) return o;
     }
     let open = this.reachableOnly(shops.filter((s) => this.inOpenArea(s.x, s.z)));

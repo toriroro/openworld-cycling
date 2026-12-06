@@ -30,7 +30,8 @@ import { RealSigns } from "./real-signs.ts";
 import { CityClient } from "./city-client.ts";
 import { LandmarkView } from "./landmarks/landmark-view.ts";
 import { BeachProps } from "./beach-props.ts";
-import { type IslandPropFile, islandPropsUrl } from "../shared/world/island.ts";
+import { HarborProps } from "./harbor-props.ts";
+import { type HarborFile, islandHarborUrl, type IslandPropFile, islandPropsUrl } from "../shared/world/island.ts";
 import { loadLandmarks } from "../workers/hokkaido-load.ts";
 import { POLE_FLAGS, POLE_REC } from "../shared/world/hokkaido.ts";
 
@@ -73,6 +74,8 @@ export class WorldView {
   landmarks: LandmarkView | null = null;
   /** 浜の小物（島の海の家・ボート。島の草案 15.12） */
   beachProps: BeachProps | null = null;
+  /** 港の造作（島だけ。島の草案 15.27） */
+  harborProps: HarborProps | null = null;
   /** 車とバス停（sim/traffic を読んで描く） */
   readonly trafficView = new TrafficView();
   /** 歩く人・頼み事の印・家の旗（配達の草案 16 章） */
@@ -201,15 +204,18 @@ export class WorldView {
     // 名所の展望広場と建物の円（世界座標 [x, z, r]）。地形の植生が広場・建物に木を置かないように、建物の敷地と同じに渡す（島の草案 15.23）。
     // 名所を読むまでは null で、その間は植生のあるタイルを作らない
     let plazas: number[] | null = local ? null : [];
+    // 港の岸壁の舗装・コンテナ置き場の円（島だけ。読むまでは null で、その間は植生のあるタイルを作らない。島の草案 15.27）
+    let harborClear: number[] | null = this.world.id === "island" ? null : [];
     const plazaLots = (r: { x0: number; z0: number; x1: number; z1: number }) => {
       const out: number[] = [];
-      for (let k = 0; plazas && k < plazas.length; k += 3) {
-        const [x, z, rr] = [plazas[k], plazas[k + 1], plazas[k + 2]];
-        if (x + rr >= r.x0 && x - rr <= r.x1 && z + rr >= r.z0 && z - rr <= r.z1) out.push(x - r.x0, z - r.z0, rr);
-      }
+      for (const list of [plazas, harborClear])
+        for (let k = 0; list && k < list.length; k += 3) {
+          const [x, z, rr] = [list[k], list[k + 1], list[k + 2]];
+          if (x + rr >= r.x0 && x - rr <= r.x1 && z + rr >= r.z0 && z - rr <= r.z1) out.push(x - r.x0, z - r.z0, rr);
+        }
       return out;
     };
-    this.towns.extraReady = () => plazas !== null;
+    this.towns.extraReady = () => plazas !== null && harborClear !== null;
     this.towns.extraLots = plazaLots;
     if (hb && city) {
       const rb = new RealBuildings(hb, this.buildings, city);
@@ -259,6 +265,21 @@ export class WorldView {
           this.beachProps = bp;
           this.scene.add(bp.group);
         });
+    // 港の造作（島だけ。島の草案 15.27）。読めなくても木の置き場は待たせない
+    if (this.world.id === "island")
+      void fetch(islandHarborUrl(this.world.base))
+        .then((r) => (r.ok ? (r.json() as Promise<HarborFile>) : null))
+        .catch(() => null)
+        .then((file) => {
+          harborClear = file?.version === 1 ? file.clear : [];
+          if (!file || file.version !== 1) return;
+          const hp = new HarborProps(file);
+          hp.setQuality(this.quality === "light");
+          hp.setOrigin(this.originX, this.originZ);
+          this.materials.push(hp.material);
+          this.harborProps = hp;
+          this.scene.add(hp.group);
+        });
     this.scene.add(this.terrain.group, this.roadMeshes.group, this.vegetation.group, this.buildings.group, this.districts.group, this.trafficView.group, this.pedestrians.group, this.handoff.group, this.addressSigns.group, this.restStops.group, this.npcRiders.group, this.yoseFx.group, this.cutWalls.group);
     // 自販機・置き看板は街路樹の幹を避ける（ビジュアルの点検 2026-11-26）
     this.restStops.avoid = (x, z) => this.streetTreeNear(x, z, 0.8) || this.poleNear(x, z, 0.9);
@@ -277,6 +298,7 @@ export class WorldView {
     this.terrain.vegDensity = light ? 0.5 : 1;
     this.vegetation?.setQuality(light);
     this.buildings?.setQuality(light);
+    this.harborProps?.setQuality(light);
     this.districts?.setQuality(light);
     this.trafficView?.setQuality(light);
     this.pedestrians?.setQuality(light);
@@ -323,6 +345,7 @@ export class WorldView {
       this.realSigns?.setOrigin(this.originX, this.originZ);
       this.landmarks?.setOrigin(this.originX, this.originZ);
       this.beachProps?.setOrigin(this.originX, this.originZ);
+      this.harborProps?.setOrigin(this.originX, this.originZ);
       this.rebases++;
     }
     this.pedestrians.eye.x = eye.x;
@@ -365,7 +388,7 @@ export class WorldView {
     if (now - this.weatherT > 1000) {
       this.weatherT = now;
       // 地面・道・建物に、濡れと積雪の式を足す（人・車・木には足さない）
-      for (const g of [this.terrain.group, this.roadMeshes.group, this.buildings.group, this.districts.group, this.restStops.group, this.cutWalls.group, this.realBuildings?.group, this.realStreets?.group, this.landmarks?.group, this.beachProps?.group]) if (g) applyWeatherSurface(g);
+      for (const g of [this.terrain.group, this.roadMeshes.group, this.buildings.group, this.districts.group, this.restStops.group, this.cutWalls.group, this.realBuildings?.group, this.realStreets?.group, this.landmarks?.group, this.beachProps?.group, this.harborProps?.group]) if (g) applyWeatherSurface(g);
     }
     if (!draw) return;
     beforeRender?.();

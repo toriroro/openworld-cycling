@@ -846,6 +846,16 @@ export class WorldMap {
     const on = (k: MapLayerKey) => this.layers.has(k);
     const terr = on("turf") ? this.opts.game?.territory?.() : null;
     if (terr) {
+      // 縄張りを出す時は、地形の色を抜いて薄い灰にする（2026-12-06 のユーザーの指定: 地形の緑・茶と業者の色が混ざって、どこが誰の商圏か分かりにくい）。
+      // 彩度だけを 0 にする合成で灰にしてから、中くらいの灰を半分重ねて明暗の差も小さくする（陸と海の見分けは残る）
+      ctx.save();
+      ctx.globalCompositeOperation = "saturation";
+      ctx.fillStyle = "#808080";
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "rgba(104, 108, 114, 0.55)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
       const [ax, ay] = [(terr.x0 - v.x0) / this.mpp, (terr.z0 - v.z0) / this.mpp];
       const [aw, ah] = [(terr.x1 - terr.x0) / this.mpp, (terr.z1 - terr.z0) / this.mpp];
       // far: 引いた縮尺の濃い塗りの割合（TERRITORY_MPP〜TERRITORY_FULL_MPP で寄った見せ方と混ぜる）

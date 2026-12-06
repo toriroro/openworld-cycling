@@ -143,6 +143,11 @@ export class StreetWork {
     return a ? shortAddress(a) : "";
   }
 
+  /** 名前のある建物（魚市場など）を、注文の受け取りの場所にする。名前の後ろに住所を付ける */
+  namedPlace(name: string, id: string, at: { x: number; z: number; bx: number; bz: number }): Place {
+    return { name: `${name}（${this.short(at.bx, at.bz)}）`, x: at.x, z: at.z, kind: "shop", id, bx: at.bx, bz: at.bz };
+  }
+
   /** 店を、注文の受け取りの場所にする（止まる所が見つからない店は除く） */
   shopPlaces(x: number, z: number, r: number, signs: readonly number[]): Place[] {
     if (!this.buildings) return [];

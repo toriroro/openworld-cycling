@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-04T11:16:57.148Z",
+  "builtAt": "2026-12-06T02:32:36.244Z",
   "area": {
     "x0": -2500,
     "x1": 2600,
@@ -15,8 +15,8 @@
     "mergeDual": true
   },
   "withMinor": {
-    "roads": 224,
-    "km": 66.5,
+    "roads": 232,
+    "km": 67.6,
     "byClass": [
       {
         "cls": 0,
@@ -27,8 +27,8 @@
       {
         "cls": 1,
         "name": "一般道",
-        "roads": 203,
-        "km": 61.3
+        "roads": 211,
+        "km": 62.4
       },
       {
         "cls": 2,
@@ -50,29 +50,29 @@
       }
     ],
     "junctions": {
-      "total": 133,
-      "deg3plus": 115,
+      "total": 138,
+      "deg3plus": 120,
       "deadEnds": 17,
       "deg2": 1
     },
     "junctionToJunction": {
       "all": {
-        "count": 205,
+        "count": 213,
         "p10": 250,
         "p25": 250,
         "median": 250,
         "p75": 250,
-        "under50": 0,
-        "under150": 5
+        "under50": 1,
+        "under150": 9
       },
       "main": {
-        "count": 205,
+        "count": 213,
         "p10": 250,
         "p25": 250,
         "median": 250,
         "p75": 250,
-        "under50": 0,
-        "under150": 5
+        "under50": 1,
+        "under150": 9
       }
     },
     "components": {
@@ -94,7 +94,7 @@
     "roadMinusGround": {
       "p50": 0,
       "p90": 0.01,
-      "p99": 0.05,
+      "p99": 0.06,
       "max": 0.34
     },
     "bridges": {
@@ -119,16 +119,16 @@
       "shallowTunnels": 0,
       "minorWays": 1,
       "streetWays": 0,
-      "selectedWays": 45,
-      "pieces": 240,
-      "segments": 225,
+      "selectedWays": 48,
+      "pieces": 248,
+      "segments": 233,
       "mergedJunctionLinks": 0,
       "removedStubs": 1
     }
   },
   "withoutMinor": {
-    "roads": 722,
-    "km": 110.7,
+    "roads": 738,
+    "km": 113,
     "byClass": [
       {
         "cls": 0,
@@ -139,14 +139,14 @@
       {
         "cls": 1,
         "name": "一般道",
-        "roads": 358,
-        "km": 61.3
+        "roads": 370,
+        "km": 62.4
       },
       {
         "cls": 2,
         "name": "山道",
-        "roads": 324,
-        "km": 44.4
+        "roads": 328,
+        "km": 45.6
       },
       {
         "cls": 3,
@@ -162,29 +162,29 @@
       }
     ],
     "junctions": {
-      "total": 388,
-      "deg3plus": 378,
+      "total": 398,
+      "deg3plus": 388,
       "deadEnds": 4,
       "deg2": 6
     },
     "junctionToJunction": {
       "all": {
-        "count": 706,
+        "count": 722,
         "p10": 125,
         "p25": 125,
         "median": 125,
         "p75": 125,
-        "under50": 1,
-        "under150": 617
+        "under50": 3,
+        "under150": 626
       },
       "main": {
-        "count": 391,
+        "count": 403,
         "p10": 125,
         "p25": 125,
         "median": 125,
         "p75": 125,
-        "under50": 1,
-        "under150": 323
+        "under50": 2,
+        "under150": 331
       }
     },
     "components": {
@@ -230,10 +230,10 @@
       },
       "shallowTunnels": 0,
       "minorWays": 0,
-      "streetWays": 39,
-      "selectedWays": 83,
-      "pieces": 725,
-      "segments": 722,
+      "streetWays": 42,
+      "selectedWays": 89,
+      "pieces": 741,
+      "segments": 738,
       "mergedJunctionLinks": 0,
       "removedStubs": 0
     }
@@ -243,10 +243,10 @@
     "lakeKm2": 0
   },
   "landuseShare": {
-    "urban": 0.316,
+    "urban": 0.325,
     "farm": 0.018,
     "forest": 0.032,
-    "open": 0.187
+    "open": 0.177
   },
   "places": {
     "nodes": 1,
@@ -259,23 +259,23 @@
     "passes": 0
   },
   "buildings": {
-    "input": 9002,
-    "kept": 8998,
+    "input": 9010,
+    "kept": 9006,
     "tooSmall": 0,
     "onRoad": 4,
     "skipped": 0,
     "byStyle": {
       "shop": 1362,
-      "house": 4956,
+      "house": 4950,
       "oldhouse": 1264,
       "oldshop": 493,
       "tenant": 478,
       "mansion": 111,
-      "strip": 225,
+      "strip": 239,
       "apartment": 33,
       "office": 76
     },
-    "withLevels": 8998,
+    "withLevels": 9006,
     "plateau": 0,
     "plateauSheds": 0,
     "shrunk": 67,
@@ -283,30 +283,30 @@
   },
   "plateau": null,
   "streets": {
-    "ways": 39,
+    "ways": 42,
     "km": [
-      44.4,
+      45.5,
       0
     ],
     "pieces": 0,
-    "clippedPoints": 11479
+    "clippedPoints": 11786
   },
   "sidewalks": {
-    "km": 193.9,
-    "trees": 2534,
-    "runs": 7603,
-    "cornerKm": 19.4,
-    "corners": 1425,
-    "crosswalks": 1095,
-    "junctionsWithCrosswalks": 296,
-    "ramps": 1095
+    "km": 198.2,
+    "trees": 2668,
+    "runs": 7683,
+    "cornerKm": 19.9,
+    "corners": 1457,
+    "crosswalks": 1122,
+    "junctionsWithCrosswalks": 305,
+    "ramps": 1122
   },
   "poles": {
-    "poles": 1902,
-    "lamps": 601,
-    "transformers": 525,
-    "streetlights": 1641,
-    "wireKm": 45,
+    "poles": 1930,
+    "lamps": 608,
+    "transformers": 542,
+    "streetlights": 1663,
+    "wireKm": 45.2,
     "MB": 0.1
   },
   "signs": {
@@ -316,11 +316,11 @@
     "signalNearSide": 1,
     "stop": 4,
     "streetStop": 0,
-    "crosswalk": 2190,
+    "crosswalk": 2244,
     "oneway": 0,
     "noEntry": 0,
-    "speed": 120,
-    "speedFromOsm": 120,
+    "speed": 126,
+    "speedFromOsm": 126,
     "guide": 0,
     "guideSkippedNear": 0,
     "yabane": 213,
@@ -333,26 +333,26 @@
   },
   "island": {
     "generate": {
-      "seconds": 0.68,
-      "roadsWays": 83,
+      "seconds": 0.81,
+      "roadsWays": 89,
       "blocks": 445,
-      "lots": 15313,
-      "buildings": 9002,
+      "lots": 15328,
+      "buildings": 9010,
       "buildingsGrid": 8585,
-      "buildingsOutside": 417,
+      "buildingsOutside": 425,
       "addresses": 489,
       "addressesOutside": 182,
       "landmarks": 6,
-      "seaCells10m": 98724,
+      "seaCells10m": 99232,
       "centerHeight": 10
     },
     "walk": {
-      "roadsWith": 707,
+      "roadsWith": 723,
       "roadsWithout": 15
     },
     "checks": {
       "buildingsInput": 8585,
-      "buildingsDrawn": 8998,
+      "buildingsDrawn": 9006,
       "buildingsDropped": {
         "onRoad": 4,
         "tooSmall": 0,
@@ -445,19 +445,19 @@
       "overlapMaxDepthM": 0,
       "overlapList": [],
       "sidewalk": {
-        "sides": 1442,
+        "sides": 1472,
         "bareSides": 28,
         "gaps": 0,
         "gapPoints": 0,
-        "km": 174.5,
+        "km": 178.28,
         "gapList": []
       }
     }
   },
   "coverage": {
-    "over06": 0.279,
-    "over25": 0.089,
-    "commercialOver15": 0.088
+    "over06": 0.286,
+    "over25": 0.09,
+    "commercialOver15": 0.09
   },
   "files": {
     "terrainPagesMB": 2.2,
@@ -466,8 +466,8 @@
     "buildingsMB": 0.8,
     "buildingPages": 6,
     "streetsMB": 0,
-    "sidewalksMB": 1.7,
+    "sidewalksMB": 1.8,
     "roadsMB": 0.7,
-    "worldJsonMB": 0.2
+    "worldJsonMB": 0.3
   }
 }

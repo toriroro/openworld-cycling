@@ -67,6 +67,7 @@ export const EN_DELIVERY: Readonly<Record<string, string>> = {
   "運輸・大きい荷": "Freight: large load",
   "運輸・家具・家電": "Freight: furniture",
   "運輸・店の仕入れ": "Freight: shop supplies",
+  鮮魚: "Fresh fish",
   頼み事: "Request",
   家からの発送: "Home pickup",
   "店から（常連）": "From a shop (regular)",
@@ -144,6 +145,8 @@ export const EN_DELIVERY: Readonly<Record<string, string>> = {
 
   // 工場・倉庫（src/shared/work-places.ts の DEPOT_KINDS。店の仕入れの受け取り）
   食品工場: "Food Factory",
+  // 南の港の魚市場（src/shared/fish-market.ts）
+  魚市場: "Fish Market",
   冷凍倉庫: "Cold Storage",
   印刷工場: "Print Works",
   資材倉庫: "Supply Warehouse",

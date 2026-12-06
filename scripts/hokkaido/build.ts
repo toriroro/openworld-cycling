@@ -575,6 +575,8 @@ if (ISLAND) {
   writeFileSync(`${OUT}/banchi.json`, JSON.stringify(ISLAND.banchi));
   // 浜の小物（海の家・ボート。島の草案 15.12）
   writeFileSync(`${OUT}/../props-${ISLAND_AREA}.json`, JSON.stringify({ version: 1, props: ISLAND.props }));
+  // 港の造作（岸壁・クレーン・船・防波堤。島の草案 15.27）
+  writeFileSync(`${OUT}/../harbor-${ISLAND_AREA}.json`, JSON.stringify(ISLAND.harbor));
 }
 lap("書き出し");
 

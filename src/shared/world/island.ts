@@ -7,7 +7,7 @@ export const ISLAND_AREA = "main";
 /** 変換データの置き場 */
 export const ISLAND_BASE = `/data/island/${ISLAND_AREA}/`;
 /** 保存データの generator に入れる値。道路の識別子が変わる変換をしたら上げる */
-export const ISLAND_GENERATOR = 3;
+export const ISLAND_GENERATOR = 4;
 /** はじめからの起点（基準線の交わる所の少し東。北1条東1丁目の南の辺） */
 export const ISLAND_ORIGIN = { x: 40, z: -8 } as const;
 
@@ -19,6 +19,11 @@ export const ISLAND_DELIVERY_BOX = { x0: -2350, z0: -2050, x1: 2450, z1: 2050 } 
  * 店の仕入れの注文（業態の草案 16 章）の受け取りに使う
  */
 export const ISLAND_INDUSTRY = { x0: 1000, z0: -2050, x1: 1620, z1: 2050 } as const;
+/**
+ * 南の港の魚市場（島の草案 15.27。scripts/island/outskirts.ts の SOUTH_HARBOR_LOTS の市場と FISH_LOOP）: 止まる所（x, z）は市場の裏の輪の道、
+ * 建物の中心は (bx, bz)。周りでは魚の注文が多く出る（src/shared/fish-market.ts）
+ */
+export const ISLAND_FISH_MARKET = { x: -1020, z: 1587, bx: -1020, bz: 1561 } as const;
 /** 配達の範囲へ移る時の行き先の丁目（札幌の大通西4丁目にあたる） */
 export const ISLAND_HOME = "南1条東1丁目";
 /** 範囲の外にいる時の案内に出す、範囲の説明 */
@@ -107,3 +112,33 @@ export interface IslandPropFile {
 
 /** 浜の小物の置き場（変換データの範囲の隣。public/data/island/props-<範囲>.json） */
 export const islandPropsUrl = (base: string) => `${base}../props-${ISLAND_AREA}.json`;
+
+/**
+ * 港の造作（島の草案 15.27、2026-12-06 のユーザーの指定「南と東に港を」）: 岸壁・クレーン・コンテナ・船・防波堤など。名所ではない。
+ * 局所座標は x = 右、y = 上、z = 前（fx, fz の向き）。岸壁と防波堤は前が海
+ */
+export interface HarborProp {
+  kind: "quay" | "apron" | "gantry" | "jib" | "containers" | "cargo" | "ferry" | "fishboat" | "breakwater" | "beacon" | "mast";
+  x: number;
+  /** 置く高さ（岸壁・クレーンは地面、船・防波堤は海面 0） */
+  y: number;
+  z: number;
+  fx: number;
+  fz: number;
+  /** 長さ（岸壁・防波堤・コンテナの列は左右の長さ、船は全長）[m] */
+  len: number;
+  /** 奥行き（岸壁は舗装の奥行き、コンテナは列の奥行き）[m] */
+  w: number;
+  /** 見た目の種 */
+  seed: number;
+}
+
+export interface HarborFile {
+  version: 1;
+  props: HarborProp[];
+  /** 木を置かない円（世界座標 [x, z, r, ...]。岸壁の舗装・コンテナ置き場） */
+  clear: number[];
+}
+
+/** 港の造作の置き場（public/data/island/harbor-<範囲>.json） */
+export const islandHarborUrl = (base: string) => `${base}../harbor-${ISLAND_AREA}.json`;
