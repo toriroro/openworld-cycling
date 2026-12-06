@@ -227,6 +227,20 @@
 - App Store に出すアプリを本番のサイトを読む形にした（ユーザーの決定「直してから出す」。`docs/ios-release.md`「サイトを読む形」）のに合わせ、試し用の読み先 `delivery-rivals-dev`（https://delivery-rivals-dev.kaerukun-dev.workers.dev、`wrangler.jsonc` の `env.dev`）を初めて出した。中身は `2c39755`（本番の 23 回目と同じ）。きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。`wrangler deploy --env dev` の版は `833dbf22`。
 - 確かめたこと: `/data/hokkaido/…` は 404、頁・`version.json`（`2c39755-mx8ma1pn`）・`radio/voice/script.json`・`/api/config`・`/legal/privacy` は 200。ログインは `not_configured`（秘密 `PASSWORD_PEPPER` がまだ無い。ユーザーが本番と同じ値を入れる）。作業ツリーはつなぎを先に外してから片付けた。
 
+### デプロイの記録（2026-12-06、36 回目。画質の省エネの直し。ユーザーの指定「コミットしてデプロイも」）
+
+- `a448bed` まで。35 回目からの違いは 2 コミット:
+  - `7466756`: 35 回目の記録
+  - `a448bed`: 省エネの描く画素を iPhone で 0.8 → 1.0（軽は 1.125）に戻し、見える距離を 0.7 → 0.6 倍に縮める。足もとの細かい地面の範囲は軽と同じ（概要仕様 7 章。iPhone で「ガビガビすぎる」というユーザーの指摘）
+- このデプロイは App Store のアプリの全員にすぐ届く。
+- 組み立て方は 35 回目と同じで、きれいな作業ツリーを使った。`dist/data/hokkaido` は無い。dist は 123.7MiB、1,536 ファイル。
+- 型の確かめが通った。単体の検査は本体で 666 件が通った。`wrangler deploy` の版は `c885a407`。
+- 本番で確かめたこと
+  - `version.json` は `a448bed-mxbeqbf4`
+  - `/`・`/data/island/main/world.json`・`/api/config`・`/legal/privacy` は 200、`/data/hokkaido/…` は 404
+  - 配った JS に省エネの新しい値（`pixelScale:2/3`・`reach:.6`）が入っている
+- 直した省エネの iPhone での見た目と電池の持ちは確かめていない（ヘッドレスの Chrome での比べは `artifacts/quality/eco-2/`）。作業ツリーは、つなぎを先に外してから片付けた。
+
 ### デプロイの記録（2026-12-06、35 回目。画質の 4 段。ユーザーの指定「デプロイもお願いします」）
 
 - `bace2f6` まで。34 回目からの違いは 5 コミット:
