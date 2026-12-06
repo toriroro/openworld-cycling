@@ -16,6 +16,7 @@ import { type Award, awardOf, HAUL, HAUL_TEMPER, type Haul, type HaulCtx, haulDa
 import { DAY_MS } from "./world/weather.ts";
 import { AREAS, ISLAND_AREAS } from "./areas.ts";
 import { mineResale } from "./car-shop.ts";
+import { crewName } from "./crew-looks.ts";
 import { ISLE, type IsleCar, isleCarsOf, type IsleCtx, isleDay, type IsleDay, shipperNear } from "./isle.ts";
 import { type AppStyle, isAppStyle, LINEUP_STYLES, nextStyle } from "./app-style.ts";
 import { bidRatioOf, bidResult, type Focus, focusOf, LINE_RULES, lineCap, lineStep, nextFocus, npcSize, START_FOCUS } from "./lines.ts";
@@ -147,6 +148,11 @@ export interface Company {
   focus?: Focus;
   bidRatio?: number;
   isleFull?: number;
+  /** 前の保存で、経営者の直下の枠を超えて配達員がいる（枠の外でも働く。超えた分が無くなると消える。雇用の草案 H8） */
+  legacy?: boolean;
+  /** 求人（雇用の草案 4.1）と、正社員の面接待ち（応募の id と期限の日。5.2） */
+  ads?: JobAd[];
+  interviews?: { id: string; until: number }[];
 }
 
 /** チラシ: その営業所の HANDS.flyerM の内で、取りやすさ HANDS.flyerFactor 倍（from〜until の日） */
@@ -233,6 +239,28 @@ export interface Crew {
   from?: string;
   /** 個別指示: 働く辺り（丁目の名前。2026-12-04） */
   area?: string;
+  /** アルバイトか正社員か（雇用の草案 2 章。2026-12-06）。無ければアルバイト */
+  role?: "part" | "full";
+  /** アルバイトだけ: 組の正社員の id（無ければ経営者の直下。雇用の草案 3.1） */
+  lead?: string;
+  /** 正社員だけ: 統率（組に入れられるアルバイトの数）・段取り（組のアルバイトの件数に掛ける上乗せ）・土地読み（0〜3 段）。採用するまで隠す（3.2） */
+  cmd?: number;
+  prep?: number;
+  read?: number;
+  /** 正社員だけ: 土地読みで決めた組の働く辺り（丁目。日の締めで決める。3.3） */
+  zone?: string;
+  /** 住まいの地区（求人を出した職業安定所の地区。4.1。areas.ts の島の地区の id） */
+  home?: string;
+}
+
+/** 求人（雇用の草案 4.1）: 種類・出した職業安定所・その地区・効く最初と最後の日。near は、その地区に自分の営業所がある（来た人に土地勘） */
+export interface JobAd {
+  kind: "part" | "full";
+  office: string;
+  area: string;
+  from: number;
+  until: number;
+  near?: boolean;
 }
 
 /** 町: 電動自転車・バイク・軽自動車・軽バン。長距離の便: truck（2 トン）・3 トン・10 トン（22.6 の 50） */
@@ -315,7 +343,7 @@ export interface Snap {
   /** 地元の評判（丁目 → 取りやすさの上乗せ。0.05 なら 1.05 倍。草案 5.3） */
   fame?: Record<string, number>;
   /** 働く辺りの指示（プレイヤーの業者だけ）: 丁目と、そこで働く配達員の運べる件数の割合（足して 1 以下。残りは営業所の周り） */
-  work?: { at: string; w: number }[];
+  work?: { at: string; w: number; r?: number }[];
 }
 
 /**
@@ -453,6 +481,8 @@ export interface DayAlloc {
   lost: number[];
   /** 場の注文の合計 */
   demand: number;
+  /** 運べる件数のある業者（プレイヤー）だけ: 丁目ごとのあふれた件数（土地読みの辺りの決め方に使う。雇用の草案 3.3） */
+  miss?: (Float64Array | null)[];
 }
 
 const weekdayFactor = (day: number) => {
@@ -480,9 +510,20 @@ export function areaCheck(arena: Arena, c: Company, chome: string): string | nul
   return L(`営業所から ${(AREA.range / 1000).toFixed(1)}km より遠い`, `More than ${(AREA.range / 1000).toFixed(1)} km from your depots`);
 }
 
-/** 配達員 m の働く辺り（個別の指示、無ければ全体の指示。どちらも無ければ null = 営業所の周り） */
+/** 配達員 m の働く辺り（個別の指示、無ければ全体の指示、無ければ組の正社員が土地読みで決めた辺り。どれも無ければ null = 営業所の周り） */
 export function areaOf(c: Company, m: Crew): string | null {
-  return m.area ?? c.area ?? null;
+  return m.area ?? c.area ?? leadOf(c, m)?.zone ?? null;
+}
+
+/** 土地読み 3 段の組は、決めた辺りの届く距離をこの倍率に（雇用の草案 3.3）【初期値案】 */
+export const READ_REACH = 1.15;
+
+/** 配達員 m の働く辺りと届く距離の倍率（指示が無く、組の正社員の決めた辺りで働く時だけ倍率が付く） */
+function workOf(c: Company, m: Crew): { at: string; r: number } | null {
+  const manual = m.area ?? c.area;
+  if (manual) return { at: manual, r: 1 };
+  const l = leadOf(c, m);
+  return l?.zone ? { at: l.zone, r: (l.read ?? 0) >= 3 ? READ_REACH : 1 } : null;
 }
 
 /** 働く辺りを指示する。id が null なら全体の指示（個別の指示は消す）。chome が null なら指示を消す（営業所の周り） */
@@ -524,7 +565,7 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number,
   const workPts = snaps.map((s) =>
     (s.work ?? []).flatMap((w) => {
       const ch = arena.chomes[arena.index.get(w.at) ?? -1];
-      return ch && w.w > 0 ? [{ x: ch.x, z: ch.z, w: w.w }] : [];
+      return ch && w.w > 0 ? [{ x: ch.x, z: ch.z, w: w.w, r: w.r ?? 1 }] : [];
     }),
   );
   const workW = workPts.map((l) => Math.min(1, l.reduce((a, p) => a + p.w, 0)));
@@ -575,7 +616,7 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number,
         near = home;
         for (const p of wl) {
           const dw = Math.sqrt((p.x - ch.x) * (p.x - ch.x) + (p.z - ch.z) * (p.z - ch.z));
-          const q = dw / (R * AREA.reach);
+          const q = dw / (R * AREA.reach * p.r);
           const q2 = q * q;
           const g = p.w / (1 + q2 * q2);
           near += g;
@@ -598,9 +639,12 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number,
     }
   }
   // 運べる分だけ、営業所に近い丁目から運ぶ（あふれた遠い分は失う）
+  const miss: (Float64Array | null)[] = new Array(K).fill(null);
   for (let k = 0; k < K; k++) {
     const cap = snaps[k].cap ?? snaps[k].staff * PER_STAFF;
     if (total[k] > cap) {
+      const mk = snaps[k].cap !== undefined ? new Float64Array(C) : null;
+      miss[k] = mk;
       lost[k] = total[k] - cap;
       const order: number[] = [];
       for (let c = 0; c < C; c++) if (served[c * K + k] > 0) order.push(c);
@@ -610,6 +654,7 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number,
         const n = served[c * K + k];
         const take = n < left ? n : left;
         served[c * K + k] = take;
+        if (mk) mk[c] = n - take;
         left -= take;
       }
       total[k] = cap;
@@ -623,7 +668,7 @@ export function allocate(arena: Arena, snaps: Snap[], day: number, seed: number,
     revenue[k] = rev;
     cost[k] = (snaps[k].daily ?? snaps[k].staff * WAGE) + snaps[k].depots.length * BALANCE.depotCost + far * DIST_COST;
   }
-  return { day, ids: snaps.map((s) => s.id), served, revenue, cost, total, lost, demand };
+  return { day, ids: snaps.map((s) => s.id), served, revenue, cost, total, lost, demand, miss };
 }
 
 // ---- 1 日進める ----
@@ -703,12 +748,16 @@ function snapOf(st: EconomyState, c: Company, day: number): Snap {
   const out: Snap = { ...s, staff: c.crew?.length ?? 0, cap: Math.round(p.cap * 100) / 100, reach: Math.round(p.reach * 1000) / 1000, daily: p.wages + p.vehicles };
   // 働く辺りの指示: 辺りごとに、そこで働く配達員の運べる件数の割合
   if (p.cap > 0) {
-    const w = new Map<string, number>();
+    const w = new Map<string, { at: string; r: number; w: number }>();
     for (const sl of p.slots) {
-      const a = areaOf(c, sl.crew);
-      if (a) w.set(a, (w.get(a) ?? 0) + sl.cap / p.cap);
+      const a = workOf(c, sl.crew);
+      if (!a) continue;
+      const key = `${a.at}|${a.r}`;
+      const e = w.get(key) ?? { ...a, w: 0 };
+      e.w += sl.cap / p.cap;
+      w.set(key, e);
     }
-    if (w.size) out.work = [...w].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([at, x]) => ({ at, w: Math.round(x * 1000) / 1000 }));
+    if (w.size) out.work = [...w.values()].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : a.r - b.r)).map((x) => ({ at: x.at, w: Math.round(x.w * 1000) / 1000, ...(x.r !== 1 ? { r: x.r } : {}) }));
   }
   return out;
 }
@@ -974,7 +1023,15 @@ export function stepDay(arena: Arena, s: EconomyState, frozen = false): DayAlloc
           iloads: Math.round((c.isled?.find((r) => r.day === day)?.loads ?? 0) * 10) / 10,
         },
       ].slice(-LEDGER_DAYS);
-      c.taken = (c.taken ?? []).filter((id) => applicantDay(id) >= day);
+      // 正社員の応募は 3 日見えるので、雇った・断った人の id はその間残す（staff.ts の FULL.show）
+      c.taken = (c.taken ?? []).filter((id) => applicantDay(id) >= day - 3);
+      // 求人・面接待ちの期限（面接待ちの切れた人はほかの会社に決めた。雇用の草案 5.2）
+      if (c.ads) c.ads = c.ads.filter((x) => x.until >= day);
+      for (const iv of c.interviews ?? []) if (iv.until < day) pushNews(s, { day, kind: "hire", co: c.id, text: L(`${crewName(s.seed, iv.id).ja}さんはほかの会社に決めた（面接の期限切れ）`, `${crewName(s.seed, iv.id).en} took another job (interview expired)`) });
+      if (c.interviews) c.interviews = c.interviews.filter((x) => x.until >= day);
+      // 土地読み（3.3）と、前の保存の枠の外の人（H8: 枠を超えた分が無くなれば外す）
+      pickZones(arena, s, c, a, k, day);
+      if (c.legacy && teamsOf({ ...c, legacy: false }).idle.length === 0) delete c.legacy;
       // 経営者が来ない（17.5・21.1 の 39）: 1 か月で配達員が減り始め、2 か月で廃業
       const away = day - (c.seen ?? day);
       if (away > MONTH && c.crew?.length) {
@@ -1382,6 +1439,186 @@ export const depotMax = (staff: number) => BALANCE.playerDepotMax[kindOf(staff) 
 /** 土地勘（勤めた日数で 28 日までに +20%） */
 export const skillOf = (c: Crew, day: number) => Math.min(0.2, (Math.max(0, day - c.since) * 0.2) / MONTH);
 
+// ---- アルバイトと正社員・組（雇用の草案 2・3 章。2026-12-06） ----
+
+/** 経営者の直下に置ける人数（アルバイトと正社員を合わせて。H1）【初期値案】 */
+export const DIRECT_MAX = 5;
+
+export const isFull = (m: Crew) => m.role === "full";
+
+/** 配達員 m の組の正社員（正社員なら本人。経営者の直下のアルバイトなら null） */
+export function leadOf(c: Company, m: Crew): Crew | null {
+  if (isFull(m)) return m;
+  if (!m.lead) return null;
+  const l = c.crew?.find((x) => x.id === m.lead);
+  return l && isFull(l) ? l : null;
+}
+
+export interface Teams {
+  /** 経営者の直下で働く人（正社員と直下のアルバイト） */
+  direct: Crew[];
+  /** 正社員ごとの組（組のアルバイト） */
+  teams: { lead: Crew; members: Crew[] }[];
+  /** 枠に入らず働いていないアルバイト（日給は掛かる） */
+  idle: Crew[];
+}
+
+/**
+ * 組の形（3.1）: 正社員は直下に、アルバイトは組の正社員の統率の数まで組に入り、入らない人は直下の空きへ。
+ * どこにも入らない人は働かない（前の保存の業者は、枠を超えた分も直下で働く。H8）。古く勤めた人から入る
+ */
+export function teamsOf(c: Company): Teams {
+  const all = [...(c.crew ?? [])].sort((a, b) => a.no - b.no);
+  const fulls = all.filter(isFull);
+  const teams = fulls.map((lead) => ({ lead, members: [] as Crew[] }));
+  const direct: Crew[] = [...fulls];
+  const idle: Crew[] = [];
+  const rest: Crew[] = [];
+  for (const m of all) {
+    if (isFull(m)) continue;
+    const t = m.lead ? teams.find((x) => x.lead.id === m.lead) : undefined;
+    if (t && t.members.length < (t.lead.cmd ?? 0)) t.members.push(m);
+    else rest.push(m);
+  }
+  for (const m of rest) {
+    if (direct.length < DIRECT_MAX || c.legacy) direct.push(m);
+    else idle.push(m);
+  }
+  return { direct, teams, idle };
+}
+
+/** 新しいアルバイトの入る所: 直下に空きがあれば null、無ければ空きのある組の正社員の id。どこにも空きが無ければ undefined */
+export function partSeat(c: Company): string | null | undefined {
+  const t = teamsOf({ ...c, legacy: false });
+  if (t.direct.length < DIRECT_MAX) return null;
+  return t.teams.find((x) => x.members.length < (x.lead.cmd ?? 0))?.lead.id;
+}
+
+/** アルバイトを雇えるか（できなければ理由） */
+export function partCheck(c: Company): string | null {
+  if ((c.crew?.length ?? 0) >= MAX_CREW) return L(`配達員は ${MAX_CREW} 人まで`, `Up to ${MAX_CREW} couriers`);
+  if (partSeat(c) === undefined) return L(`束ねる人が足りない（直下は ${DIRECT_MAX} 人まで。正社員を雇うと組を作れる）`, `No room (${DIRECT_MAX} report to you. Hire full-time staff to form teams)`);
+  if (c.cash < 0) return tr("資金が足りない");
+  return null;
+}
+
+/** 正社員を雇えるか（できなければ理由）。正社員は経営者の直下に入る */
+export function fullCheck(c: Company): string | null {
+  if ((c.crew?.length ?? 0) >= MAX_CREW) return L(`配達員は ${MAX_CREW} 人まで`, `Up to ${MAX_CREW} couriers`);
+  if ((c.crew ?? []).filter(isFull).length >= DIRECT_MAX) return L(`正社員は直下に ${DIRECT_MAX} 人まで`, `Up to ${DIRECT_MAX} full-time staff`);
+  if (c.cash < 0) return tr("資金が足りない");
+  return null;
+}
+
+/**
+ * 正社員を雇う（面接で採用した人。値は staff.ts の fullOffer で決める）。
+ * 働いていないアルバイト、次に直下のアルバイト（新しい人から）を、統率の数まで新しい組に入れる
+ */
+export function addFull(c: Company, m: Crew): boolean {
+  if (fullCheck(c) || m.role !== "full") return false;
+  const no = c.nextNo ?? 1;
+  c.nextNo = no + 1;
+  const lead: Crew = { ...m, no };
+  delete lead.lead;
+  const t = teamsOf({ ...c, legacy: false });
+  const loose = [...t.idle, ...t.direct.filter((x) => !isFull(x)).reverse()];
+  for (const x of loose.slice(0, lead.cmd ?? 0)) x.lead = lead.id;
+  c.crew = [...(c.crew ?? []), lead];
+  c.staff = c.crew.length;
+  return true;
+}
+
+/** アルバイトを経営者の直下（lead が null）か正社員の組へ移せるか（できなければ理由） */
+export function moveCheck(c: Company, id: string, lead: string | null): string | null {
+  const m = c.crew?.find((x) => x.id === id);
+  if (!m || isFull(m)) return L("移せない", "Can't move");
+  const t = teamsOf({ ...c, legacy: false, crew: (c.crew ?? []).filter((x) => x !== m) });
+  if (lead === null) return t.direct.length < DIRECT_MAX ? null : L(`直下は ${DIRECT_MAX} 人まで`, `Up to ${DIRECT_MAX} report to you`);
+  const team = t.teams.find((x) => x.lead.id === lead);
+  if (!team) return L("移せない", "Can't move");
+  return team.members.length < (team.lead.cmd ?? 0) ? null : L(`この組は ${team.lead.cmd} 人まで`, `This team holds ${team.lead.cmd}`);
+}
+
+/** アルバイトを経営者の直下か正社員の組へ移す */
+export function moveCrew(c: Company, id: string, lead: string | null): boolean {
+  if (moveCheck(c, id, lead)) return false;
+  const m = c.crew!.find((x) => x.id === id)!;
+  if (lead) m.lead = lead;
+  else delete m.lead;
+  return true;
+}
+
+/** 求人（雇用の草案 4.1）【初期値案】: 費用・効く日数・アルバイトの求人の応募の数と速さの幅の下 */
+export const AD = { partPrice: 10_000, fullPrice: 30_000, days: WEEK, partCount: 4, partSpeedMin: 0.95 } as const;
+
+/** その日に効いている求人 */
+export const adOn = (c: Company, kind: "part" | "full", day: number) => (c.ads ?? []).find((x) => x.kind === kind && x.from <= day && x.until >= day) ?? null;
+
+/** 土地読みで辺りを決める時に、あふれを合わせる周りの距離 (m)【初期値案】。あふれは営業所から遠い所に出るので、指示できる 1.5km の内から届くよう広めに */
+const ZONE_R = 800;
+
+/** 土地読み（3.3）: 指示の無い組の働く辺りを、その日のあふれ（1 段から）と、7 日前より取り分の下がった丁目（2 段から）で決める */
+function pickZones(arena: Arena, s: EconomyState, c: Company, a: DayAlloc, k: number, day: number) {
+  const leads = (c.crew ?? []).filter(isFull).sort((x, y) => x.no - y.no);
+  if (!leads.length) return;
+  const C = arena.chomes.length;
+  const K = a.ids.length;
+  const miss = a.miss?.[k] ?? null;
+  let drop: Float64Array | null = null;
+  if (leads.some((m) => (m.read ?? 0) >= 2)) {
+    const h7 = s.history.find((x) => x.day === day - WEEK);
+    const b = h7 ? allocOf(arena, s, h7) : null;
+    const kb = b ? b.ids.indexOf(c.id) : -1;
+    const KB = b?.ids.length ?? 0;
+    if (b && kb >= 0 && b.served.length === C * KB && a.served.length === C * K) {
+      drop = new Float64Array(C);
+      for (let i = 0; i < C; i++) {
+        let sa = 0;
+        let sb = 0;
+        for (let j = 0; j < K; j++) sa += a.served[i * K + j];
+        for (let j = 0; j < KB; j++) sb += b.served[i * KB + j];
+        const now = sa > 0 ? a.served[i * K + k] / sa : 0;
+        const was = sb > 0 ? b.served[i * KB + kb] / sb : 0;
+        if (was > now) drop[i] = (was - now) * arena.chomes[i].base;
+      }
+    }
+  }
+  const used = new Set<string>();
+  const ch = arena.chomes;
+  const r2 = ZONE_R * ZONE_R;
+  for (const m of leads) {
+    const rd = m.read ?? 0;
+    if (c.area || rd <= 0) {
+      delete m.zone;
+      continue;
+    }
+    // あふれ（と取り分の下がり）の多い所: 丁目ごとの量は薄く散るので、周り ZONE_R の内を合わせる
+    const nz: number[] = [];
+    const val = new Float64Array(C);
+    for (let j = 0; j < C; j++) {
+      val[j] = (miss ? miss[j] : 0) + (rd >= 2 && drop ? drop[j] : 0);
+      if (val[j] > 0.01) nz.push(j);
+    }
+    // 0.3 件より小さい量では辺りを決めない（営業所の周りのまま）
+    let best = -1;
+    let bestV = 0.3;
+    if (nz.length)
+      for (let i = 0; i < C; i++) {
+        let v = 0;
+        for (const j of nz) if ((ch[i].x - ch[j].x) * (ch[i].x - ch[j].x) + (ch[i].z - ch[j].z) * (ch[i].z - ch[j].z) <= r2) v += val[j];
+        if (v > bestV && !used.has(ch[i].name) && !areaCheck(arena, c, ch[i].name)) {
+          best = i;
+          bestV = v;
+        }
+      }
+    if (best < 0) delete m.zone;
+    else {
+      m.zone = arena.chomes[best].name;
+      used.add(m.zone);
+    }
+  }
+}
+
 export interface CrewSlot {
   crew: Crew;
   vehicle: Vehicle | "own";
@@ -1397,8 +1634,12 @@ export const runsOf = (c: Company) => (c.contracts ?? []).reduce((a, k) => a + k
  * 乗り物を速い配達員から割り当て、運べる件数・届く距離・1 日の費用を出す。
  * 便のトラックの運転手は、遅い配達員から回す（町の配達から外れる。22.1 の 43）
  */
-export function crewPlan(c: Company, day: number): { slots: CrewSlot[]; drivers: Crew[]; cap: number; reach: number; wages: number; vehicles: number } {
-  const all = [...(c.crew ?? [])].sort((a, b) => b.speed - a.speed || a.no - b.no);
+export function crewPlan(c: Company, day: number): { slots: CrewSlot[]; drivers: Crew[]; idle: Crew[]; cap: number; reach: number; wages: number; vehicles: number } {
+  // 組（雇用の草案 3 章）: 働くのは直下と組の人。組のアルバイトの件数には正社員の段取りを掛ける
+  const t = teamsOf(c);
+  const prep = new Map<string, number>();
+  for (const tm of t.teams) for (const m of tm.members) prep.set(m.id, tm.lead.prep ?? 0);
+  const all = [...t.direct, ...t.teams.flatMap((x) => x.members)].sort((a, b) => b.speed - a.speed || a.no - b.no);
   // 運転手: 便のトラックと、島内の運輸に回した車（業態の草案 B-2）。遅い配達員から
   const nd = Math.min(all.length, runsOf(c) + isleCarsOf(c));
   const crew = all.slice(0, all.length - nd);
@@ -1413,7 +1654,7 @@ export function crewPlan(c: Company, day: number): { slots: CrewSlot[]; drivers:
     if (v !== "own") left[v]--;
     const skill = skillOf(m, day);
     const bag = m.carrier && (v === "own" || v === "ebike") ? CARRIER_FACTOR : 1;
-    return { crew: m, vehicle: v, skill, cap: VEHICLES[v].cap * bag * m.speed * (1 + skill) };
+    return { crew: m, vehicle: v, skill, cap: VEHICLES[v].cap * bag * m.speed * (1 + skill) * (1 + (prep.get(m.id) ?? 0)) };
   });
   let cap = 0;
   let reach = 0;
@@ -1423,27 +1664,33 @@ export function crewPlan(c: Company, day: number): { slots: CrewSlot[]; drivers:
   }
   let vehicles = 0;
   for (const k of ALL_VEHICLES) vehicles += (c.fleet?.[k] ?? 0) * VEHICLES[k].daily;
-  return { slots, drivers, cap, reach: cap > 0 ? reach / cap : 1, wages: all.reduce((a, m) => a + m.wage, 0), vehicles };
+  return { slots, drivers, idle: t.idle, cap, reach: cap > 0 ? reach / cap : 1, wages: (c.crew ?? []).reduce((a, m) => a + m.wage, 0), vehicles };
 }
 
 /** 応募の id（a<日>-<番号>）の日 */
 function applicantDay(id: string): number {
   const bar = id.indexOf("-", 2);
   const d = Number(id.slice(1, bar));
-  return (id[0] === "a" || id[0] === "v") && bar > 1 && Number.isFinite(d) ? d : -Infinity;
+  return (id[0] === "a" || id[0] === "v" || id[0] === "f") && bar > 1 && Number.isFinite(d) ? d : -Infinity;
 }
 
-/** その日の応募（世界の 1 日に 3 人。速さと日給が違う。雇った・辞めてもらった人は出さない） */
+/**
+ * その日のアルバイトの応募（世界の 1 日に 3 人。速さと日給が違う。雇った・辞めてもらった人は出さない）。
+ * アルバイトの求人の効いている日は 4 人で、速さの幅の下が上がり、求人を出した地区の人が来る（雇用の草案 4.1）
+ */
 export function applicants(s: EconomyState, c: Company, day: number): Crew[] {
   const out: Crew[] = [];
   const taken = new Set([...(c.taken ?? []), ...(c.crew ?? []).map((m) => m.id)]);
-  for (let i = 0; i < APPLICANTS; i++) {
+  const ad = adOn(c, "part", day);
+  const lo = ad ? AD.partSpeedMin : 0.8;
+  for (let i = 0; i < (ad ? AD.partCount : APPLICANTS); i++) {
     const id = `a${day}-${i}`;
     if (taken.has(id)) continue;
     const u = (k: number) => hashUnit(s.seed ^ 0x5a1, day, i, k);
-    const speed = Math.round((0.8 + 0.45 * u(1)) * 100) / 100;
+    const speed = Math.round((lo + (1.25 - lo) * u(1)) * 100) / 100;
     const wage = Math.round((6000 + (3000 * (speed - 0.8)) / 0.45 + 500 * u(2)) / 100) * 100;
-    out.push({ id, no: 0, speed, wage, since: day });
+    // 自分の営業所のある地区の安定所で出した求人で来た人は、初めから土地勘 +10%（勤めて 2 週の扱い）
+    out.push({ id, no: 0, speed, wage, since: ad?.near ? day - 2 * WEEK : day, role: "part", ...(ad ? { home: ad.area } : {}) });
   }
   // 廃業した業者の配達員（3.4）: 廃業の次の日から 7 日、1 社 1 日 1 人、配達員の HANDS.veteranShare の人数まで。土地勘があり、勤めて 2 週の扱い
   for (const o of s.companies) {
@@ -1453,7 +1700,7 @@ export function applicants(s: EconomyState, c: Company, day: number): Crew[] {
     if (taken.has(id)) continue;
     const u = (k: number) => hashUnit(s.seed ^ 0x5a2, day, hashString(o.id), k);
     const speed = Math.round((0.95 + 0.25 * u(1)) * 100) / 100;
-    out.push({ id, no: 0, speed, wage: Math.round((7000 + (3000 * (speed - 0.8)) / 0.45) / 100) * 100, since: day - 2 * WEEK, from: o.name });
+    out.push({ id, no: 0, speed, wage: Math.round((7000 + (3000 * (speed - 0.8)) / 0.45) / 100) * 100, since: day - 2 * WEEK, from: o.name, role: "part" });
   }
   return out;
 }
@@ -1542,11 +1789,12 @@ export function openCompany(arena: Arena, s: EconomyState, day: number, chome: s
 
 export function hire(s: EconomyState, c: Company, day: number, id: string): boolean {
   const a = applicants(s, c, day).find((x) => x.id === id);
-  if (!a || c.cash < 0 || (c.crew?.length ?? 0) >= MAX_CREW) return false;
+  if (!a || partCheck(c)) return false;
+  const seat = partSeat(c);
   const no = c.nextNo ?? 1;
   c.nextNo = no + 1;
   const { from: _from, ...m } = a;
-  c.crew = [...(c.crew ?? []), { ...m, no }];
+  c.crew = [...(c.crew ?? []), { ...m, no, role: "part", ...(seat ? { lead: seat } : {}) }];
   c.staff = c.crew.length;
   return true;
 }
@@ -1556,6 +1804,8 @@ export function dismiss(c: Company, id: string): boolean {
   const m = c.crew?.find((x) => x.id === id);
   if (!m || !c.crew) return false;
   c.crew = c.crew.filter((x) => x !== m);
+  // 正社員なら、組のアルバイトは経営者の直下へ（直下の枠を超えた分は働かない。雇用の草案 3.1）
+  if (isFull(m)) for (const x of c.crew) if (x.lead === m.id) delete x.lead;
   c.staff = c.crew.length;
   c.taken = [...(c.taken ?? []), id];
   return true;
@@ -1700,15 +1950,20 @@ export function buyDepot(s: EconomyState, c: Company, day: number, offer: BuyOff
   if (o.weak) delete o.weak[offer.depot];
   o.staff = Math.max(0, o.staff - offer.crew);
   c.depots = [...c.depots, offer.depot];
-  const crew = [...(c.crew ?? [])];
+  // 2 人以上なら、その営業所の主任（正社員）が組ごと移る（雇用の草案: 直下の枠で働けなくならないように）。主任を置けなければ全員アルバイト
+  const lead = offer.crew >= 2 && !fullCheck({ ...c, cash: Math.max(0, c.cash) }) ? `b${day}-${offer.co}-0` : null;
   for (let i = 0; i < offer.crew; i++) {
     const no = c.nextNo ?? 1;
     c.nextNo = no + 1;
     // 土地勘のある人: 勤めて 2 週の扱い
-    crew.push({ id: `b${day}-${offer.co}-${i}`, no, speed: 1, wage: WAGE, since: day - 2 * WEEK });
+    const id = `b${day}-${offer.co}-${i}`;
+    const m: Crew =
+      id === lead
+        ? { id, no, speed: 1.05, wage: 12_000, since: day - 2 * WEEK, role: "full", cmd: Math.max(3, offer.crew - 1), prep: 0.05, read: 1 }
+        : { id, no, speed: 1, wage: WAGE, since: day - 2 * WEEK, role: "part", ...(lead ? { lead } : partSeat(c) ? { lead: partSeat(c)! } : {}) };
+    c.crew = [...(c.crew ?? []), m];
   }
-  c.crew = crew;
-  c.staff = crew.length;
+  c.staff = c.crew?.length ?? 0;
   pushNews(s, { day, kind: "buy", co: c.id, mine: true, chomes: [offer.depot], text: `${c.name}が${o.name}の${offer.depot}の営業所を買った（配達員 ${offer.crew} 人も移る）` });
   if (!o.depots.length) {
     o.reason = "営業所をすべて売った";
@@ -1763,7 +2018,8 @@ export function estimate(arena: Arena, s: EconomyState, c: Company, day: number,
 /** 応募の人を雇った時の、今日の見込みの差（運ぶ件数・売上・費用。25.3 の 66） */
 export function hireDelta(arena: Arena, s: EconomyState, c: Company, day: number, a: Crew): { served: number; revenue: number; cost: number } {
   const now = estimate(arena, s, c, day);
-  const crew = [...(c.crew ?? []), { ...a, no: c.nextNo ?? 1 }];
+  const seat = partSeat(c);
+  const crew = [...(c.crew ?? []), { ...a, no: c.nextNo ?? 1, role: "part" as const, ...(seat ? { lead: seat } : {}) }];
   const next = estimate(arena, s, c, day, { ...c, crew, staff: crew.length });
   return { served: next.served - now.served, revenue: next.revenue - now.revenue, cost: next.cost - now.cost };
 }
@@ -1820,7 +2076,7 @@ function sanitizeSnap(v: unknown): Snap | null {
       .slice(0, 40)
       .map(obj)
       .filter((x) => typeof x.at === "string" && x.at.length < 80)
-      .map((x) => ({ at: x.at as string, w: Math.min(1, Math.max(0, num(x.w, 0))) }))
+      .map((x) => ({ at: x.at as string, w: Math.min(1, Math.max(0, num(x.w, 0))), ...(typeof x.r === "number" && x.r !== 1 ? { r: Math.min(1.5, Math.max(1, num(x.r, 1))) } : {}) }))
       .filter((x) => x.w > 0);
     if (w.length) s.work = w;
   }
@@ -1832,6 +2088,8 @@ function sanitizeSnap(v: unknown): Snap | null {
   return s;
 }
 
+const ISLAND_AREA_IDS = new Set<string>(ISLAND_AREAS.map((a) => a.id));
+
 function sanitizeCrew(v: unknown): Crew[] {
   return (Array.isArray(v) ? v : [])
     .slice(0, 80)
@@ -1841,6 +2099,15 @@ function sanitizeCrew(v: unknown): Crew[] {
       const m: Crew = { id: o.id, no: Math.round(num(o.no, 0)), speed: Math.min(1.5, Math.max(0.5, num(o.speed, 1))), wage: Math.max(0, Math.round(num(o.wage, WAGE))), since: num(o.since, 0) };
       if (o.carrier === true) m.carrier = true;
       if (typeof o.area === "string" && o.area.length > 0 && o.area.length < 80) m.area = o.area;
+      // 雇用の草案 7 章: 前の保存の配達員はアルバイト・経営者の直下
+      m.role = o.role === "full" ? "full" : "part";
+      if (m.role === "full") {
+        m.cmd = Math.min(15, Math.max(3, Math.round(num(o.cmd, 3))));
+        m.prep = Math.min(0.15, Math.max(0, num(o.prep, 0)));
+        m.read = Math.min(3, Math.max(0, Math.round(num(o.read, 0))));
+        if (typeof o.zone === "string" && o.zone.length > 0 && o.zone.length < 80) m.zone = o.zone;
+      } else if (typeof o.lead === "string" && o.lead.length > 0 && o.lead.length < 40) m.lead = o.lead;
+      if (typeof o.home === "string" && ISLAND_AREA_IDS.has(o.home)) m.home = o.home;
       return m;
     })
     .filter((x): x is Crew => !!x);
@@ -2001,6 +2268,21 @@ export function sanitizeEconomy(v: unknown): EconomyState | null {
       co.price = Math.min(PRICE_MAX, Math.max(PRICE_MIN, co.price));
       co.crew = sanitizeCrew(c.crew);
       co.staff = co.crew.length;
+      // 前の保存（配達員に雇い方の印が無い）で直下の枠を超えている業者は、枠の外でも働かせる（雇用の草案 H8）
+      const oldCrew = Array.isArray(c.crew) && !c.crew.some((x) => typeof obj(x).role === "string");
+      if (c.legacy === true || (oldCrew && co.crew.length > DIRECT_MAX)) co.legacy = true;
+      if (Array.isArray(c.ads))
+        co.ads = c.ads
+          .slice(0, 4)
+          .map(obj)
+          .filter((x) => (x.kind === "part" || x.kind === "full") && typeof x.office === "string" && x.office.length < 80 && typeof x.area === "string" && ISLAND_AREA_IDS.has(x.area))
+          .map((x) => ({ kind: x.kind as "part" | "full", office: x.office as string, area: x.area as string, from: Math.round(num(x.from, 0)), until: Math.round(num(x.until, 0)), ...(x.near === true ? { near: true } : {}) }));
+      if (Array.isArray(c.interviews))
+        co.interviews = c.interviews
+          .slice(0, 3)
+          .map(obj)
+          .filter((x) => typeof x.id === "string" && x.id.length < 40)
+          .map((x) => ({ id: x.id as string, until: Math.round(num(x.until, 0)) }));
       const f = obj(c.fleet);
       co.fleet = {};
       for (const k of ALL_VEHICLES) if (typeof f[k] === "number") co.fleet[k] = Math.max(0, Math.min(200, Math.round(num(f[k], 0))));

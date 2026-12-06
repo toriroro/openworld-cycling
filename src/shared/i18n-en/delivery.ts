@@ -92,6 +92,7 @@ export const EN_DELIVERY: Readonly<Record<string, string>> = {
   はらごしらえ: "Grab a bite",
   燃料店: "Fuel station",
   "整備工場・中古車": "Garage & used cars",
+  職業安定所: "Job center",
   水: "Water",
   スポーツドリンク: "Sports drink",
   缶コーヒー: "Canned coffee",

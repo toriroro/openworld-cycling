@@ -3,7 +3,7 @@
 // D6 では、個人で配達しているプレイヤーもここに ID で並ぶ（59 の決め直し）。
 
 import type { Company, Crew, EconomyState, Entity } from "./economy.ts";
-import { MAX_CREW, MONTH, WEEK } from "./economy.ts";
+import { MONTH, partCheck, partSeat, WEEK } from "./economy.ts";
 import { hashUnit } from "./world/hash.ts";
 
 /** 架空の ID（ローマ字の名・言葉と数字。実在の人・業者・商標に寄せない） */
@@ -95,9 +95,8 @@ export function scoutOffer(seed: number, name: string, end: number): Crew | null
 /** スカウトできるか（できなければ理由） */
 export function scoutCheck(c: Company, offer: Crew): string | null {
   if ((c.crew ?? []).some((m) => m.id === offer.id)) return "雇っている";
-  if ((c.crew?.length ?? 0) >= MAX_CREW) return `配達員は ${MAX_CREW} 人まで`;
-  if (c.cash < 0) return "資金が足りない";
-  return null;
+  // 雇用の草案: スカウトした人もアルバイト（直下か空きのある組に入る）
+  return partCheck(c);
 }
 
 /** スカウトして雇う */
@@ -106,7 +105,8 @@ export function scout(s: EconomyState, c: Company, day: number, name: string): b
   if (!offer || scoutCheck(c, offer)) return false;
   const no = c.nextNo ?? 1;
   c.nextNo = no + 1;
-  c.crew = [...(c.crew ?? []), { ...offer, no }];
+  const seat = partSeat(c);
+  c.crew = [...(c.crew ?? []), { ...offer, no, role: "part", ...(seat ? { lead: seat } : {}) }];
   c.staff = c.crew.length;
   return true;
 }

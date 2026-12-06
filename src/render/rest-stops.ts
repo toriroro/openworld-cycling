@@ -7,9 +7,9 @@ import { bikeShopFront, CHAIN_NAMES, type ChainKind, isFood, RING_R, type RestSt
 
 const RINGS = 40;
 
-/** 置き看板を立てる所（チェーンの店・自転車店・燃料店・整備工場） */
+/** 置き看板を立てる所（チェーンの店・自転車店・燃料店・整備工場・職業安定所） */
 type SignKind = ChainKind | ServiceKind;
-const SIGN_KINDS: SignKind[] = ["gyudon", "teishoku", "bike", "car", "garage"];
+const SIGN_KINDS: SignKind[] = ["gyudon", "teishoku", "bike", "car", "garage", "jobs"];
 /** 看板の 2 行の字 */
 const SIGN_LINES: Record<SignKind, [string, string]> = {
   gyudon: CHAIN_NAMES.gyudon.split(" ") as [string, string],
@@ -17,6 +17,7 @@ const SIGN_LINES: Record<SignKind, [string, string]> = {
   bike: ["自転車", "修理・空気入れ"],
   car: ["燃料", "給油・空気"],
   garage: ["整備工場", "中古車"],
+  jobs: ["職業安定所", "求人"],
 };
 
 const VENDING = 80;
@@ -31,6 +32,7 @@ const CHAIN_STYLE: Record<SignKind, { bg: string; ink: string; edge: string }> =
   bike: { bg: "#1f7a46", ink: "#ffffff", edge: "#0f3a22" },
   car: { bg: "#c62a2a", ink: "#ffffff", edge: "#4a1010" },
   garage: { bg: "#5a3a8c", ink: "#ffffff", edge: "#2a1a44" },
+  jobs: { bg: "#b8326a", ink: "#ffffff", edge: "#4a0f28" },
 };
 
 function colored(g: THREE.BufferGeometry, color: string): THREE.BufferGeometry {
@@ -614,7 +616,7 @@ export class RestStopView {
         }
       }
       // のぼり 2 本（看板の左右、建物寄り。チェーンの店だけ）
-      if (k === "bike" || k === "car" || k === "garage") continue;
+      if (k === "bike" || k === "car" || k === "garage" || k === "jobs") continue;
       const rx = -st.fz;
       const rz = st.fx;
       for (const side of [-1, 1]) {

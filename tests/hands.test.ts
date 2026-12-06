@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  addFull,
   advance,
   BALANCE,
   allocate,
@@ -55,6 +56,8 @@ function freeChome(s: EconomyState, list = ["c15_15", "c14_15", "c15_14", "c16_1
 function opened(n = 0) {
   const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
   const c = openCompany(arena, s, TODAY, freeChome(s), nameChoices(s, TODAY)[0], 2_000_000)!;
+  // 直下の 5 人を超えて雇うための正社員（雇用の草案 3.1）
+  if (n > 5) addFull(c, { id: "f0-0", no: 0, role: "full", speed: 1, wage: 7000, since: TODAY, cmd: 15, prep: 0, read: 0 });
   for (let d = 0; d < 4 && (c.crew?.length ?? 0) < n; d++) for (const a of applicants(s, c, TODAY - d)) if ((c.crew?.length ?? 0) < n) hire(s, c, TODAY - d, a.id) || c.crew?.push({ ...a, no: 99 });
   c.staff = c.crew?.length ?? 0;
   return { s, c };

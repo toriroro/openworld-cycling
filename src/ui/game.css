@@ -4327,6 +4327,129 @@ body.in-shop .phone {
   flex: none;
 }
 
+/* 正社員の面接（雇用の草案 5.2。src/ui/interview-card.ts）: 止まった所の釦と、顔と履歴書を横に並べたダイアログ。横 874×342 に収める */
+.hud-root .interview-call {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 58px);
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #2fbf71;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+/* 横画面: 下の操作ボタンと道の案内の上、右に出る札（店・頼み事）の左に置く */
+@media (orientation: landscape) {
+  .hud-root .interview-call {
+    left: calc(50% - 130px);
+    bottom: calc(var(--safe-b) + 112px);
+  }
+}
+.hud-root .interview-card {
+  position: fixed;
+  z-index: 53;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(560px, calc(100vw - 140px));
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fffdf5;
+  color: #1f2a24;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.interview-card .interview-body {
+  display: flex;
+  gap: 10px;
+}
+.interview-card .interview-left {
+  flex: none;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.interview-card .interview-face {
+  width: 64px;
+  height: 64px;
+}
+.interview-card .interview-name {
+  font-weight: 700;
+}
+.interview-card .interview-sub {
+  font-size: 11px;
+  color: #5b6b62;
+}
+.interview-card .interview-sheet {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f1ede0;
+  font-size: 12px;
+}
+.interview-card .interview-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.interview-card .resume-key {
+  color: #6b6a5e;
+}
+.interview-card .interview-line {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #e8f4ec;
+  font-weight: 600;
+}
+.interview-card .interview-line.plain {
+  background: none;
+  font-weight: 400;
+  padding: 0 2px;
+}
+.interview-card .interview-verdict {
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e6e3d6;
+}
+.interview-card .interview-verdict.v-above {
+  background: #2fbf71;
+  color: #fff;
+}
+.interview-card .interview-verdict.v-below {
+  background: #d9534f;
+  color: #fff;
+}
+.interview-card .interview-why {
+  margin-right: auto;
+  align-self: center;
+  font-size: 12px;
+  color: #b3261e;
+}
+.interview-card .interview-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.hud-root .interview-card .interview-actions .btn {
+  min-height: 40px;
+  min-width: 88px;
+}
+
 /* 段が開いた時の説明（開放の草案 7 章）: 説明役の言葉と、印の見本・枚の送り。横 874×342 で縦に収まる高さにする */
 .hud-root .stage-guide {
   position: fixed;
@@ -4547,6 +4670,36 @@ body.in-shop .phone {
   font-weight: 600;
   opacity: 0.62;
   margin-top: 1px;
+}
+
+/* 雇用の草案（2026-12-06）: 応募の札（アルバイト・正社員）、札の中の履歴書、働いていない人の知らせ */
+.company-apptabs {
+  margin-top: 10px;
+}
+.company-meta.tone-bad {
+  color: #ff8a80;
+}
+.resume-box {
+  margin: 6px 0 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.resume-row {
+  display: flex;
+  gap: 8px;
+}
+.resume-key {
+  flex: none;
+  width: 6.5em;
+  opacity: 0.62;
+}
+.resume-line {
+  margin-top: 4px;
+  font-style: normal;
+  color: var(--accent);
 }
 
 /* 値段ごとの今日の見込み（2026-12-04 のユーザーの指摘。company-panel.ts の priceTable） */

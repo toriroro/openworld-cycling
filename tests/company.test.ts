@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  addFull,
   advance,
   BALANCE,
   applicants,
@@ -235,6 +236,8 @@ describe("開業と経営（配達の草案 21 章、D4）", () => {
   it("経営者が来ないと、1 か月で配達員が減り始め、2 か月で廃業する（17.5）", () => {
     const { s, c } = opened();
     c.cash = 1e9;
+    // 直下の枠（5 人）を超えて雇うため、統率 15 人の正社員を 1 人入れる（雇用の草案 3.1）
+    addFull(c, { id: "f0-0", no: 0, role: "full", speed: 1.1, wage: 12000, since: TODAY, cmd: 15, prep: 0, read: 0 });
     for (let d = 0; d < 6; d++) for (const a of applicants(s, c, TODAY - d)) hire(s, c, TODAY - d, a.id);
     const n = c.staff;
     expect(n).toBeGreaterThan(10);

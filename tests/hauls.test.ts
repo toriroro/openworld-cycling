@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advance, applicants, Arena, LINE_RULES, buyVehicle, createEconomy, haulCtx, hire, nameChoices, openCompany, sanitizeEconomy, stepDay, territory } from "../src/shared/economy.ts";
+import { addFull, advance, applicants, Arena, LINE_RULES, buyVehicle, createEconomy, haulCtx, hire, nameChoices, openCompany, sanitizeEconomy, stepDay, territory } from "../src/shared/economy.ts";
 import { bidCheck, bidContract, type FreightDest, freightOffers, playerScore, rivalBids } from "../src/shared/freight.ts";
 import { awardOf, HAUL, haulDay, idleTrucks, npcBids, offerBase } from "../src/shared/hauls.ts";
 import { temperOf } from "../src/shared/rivals.ts";
@@ -29,6 +29,7 @@ function setup(days = 40) {
   const taken = new Set(s.companies.filter((c) => c.closed === null).flatMap((c) => c.depots));
   const chome = ["c15_15", "c14_15", "c15_14", "c16_16"].find((n) => !taken.has(n))!;
   const c = openCompany(arena, s, TODAY, chome, nameChoices(s, TODAY)[0], 1e8)!;
+  addFull(c, { id: "f0-0", no: 0, role: "full", speed: 1, wage: 7000, since: TODAY, cmd: 15, prep: 0, read: 0 }); // 直下の 5 人を超えて雇うための正社員（雇用の草案 3.1）
   for (let d = 0; d < 3; d++) for (const a of applicants(s, c, TODAY - d)) hire(s, c, TODAY - d, a.id);
   buyVehicle(c, "truck");
   buyVehicle(c, "truck");

@@ -40,7 +40,9 @@ import type { Cafe } from "./render/town-layout.ts";
 import { Minimap } from "./ui/minimap.ts";
 import { Coach, type CoachStep } from "./ui/coach.ts";
 import { JoinCard } from "./ui/join-card.ts";
-import { CAR_GUIDE, StageGuide, type StageGuideDef, stageGuides } from "./ui/stage-guide.ts";
+import { CAR_GUIDE, STAFF_GUIDE, StageGuide, type StageGuideDef, stageGuides } from "./ui/stage-guide.ts";
+import { InterviewCard } from "./ui/interview-card.ts";
+import { adCheck, adsNow, decideInterview, fullApplicants, fullOffer, pickJobOffices, placeAd, resumeOf } from "./shared/staff.ts";
 import { addMine, type CarShopState, USED_CAR_KINDS, USED_CARS, usedCarBlock, usedCarShown } from "./shared/car-shop.ts";
 import { ALL_FEATURES, featuresAt, type Features, nextStage, STAGE, STAGE_NOTICE, stageFromLegacy } from "./shared/unlock.ts";
 import type { MapLayerKey } from "./ui/world-map.ts";
@@ -72,7 +74,7 @@ import { chomeSpot, chomeSpots, GOODS_SIGNS, MEAL_SIGNS, type RoadSpot, roadSpot
 import { FISH_ORDERS, FISHMONGER_SIGN, fishOrder, fishTurn, SUSHI_SIGN } from "./shared/fish-market.ts";
 import { closeMask, closeReasonEn, mineId, newsLines, newsText, rivalLine } from "./shared/news.ts";
 import { priceLabel, TEMPER_LABELS, temperOf } from "./shared/rivals.ts";
-import { Arena, type EconomyState, FOCUS_LABELS, focusOf, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownCompany, recordStyle, styleCountsOf, windUp } from "./shared/economy.ts";
+import { AD, Arena, type Company, crewPlan, DIRECT_MAX, type EconomyState, isFull, FOCUS_LABELS, focusOf, fullCheck, OPEN_DELIVERED, OPEN_MONEY, openCompany, ownCompany, partCheck, recordStyle, styleCountsOf, WEEK, windUp } from "./shared/economy.ts";
 import { Market } from "./sim/market.ts";
 import { OfficeKeeper } from "./sim/company-office.ts";
 import { type FreightDest, truckState } from "./shared/freight.ts";
@@ -86,7 +88,7 @@ import { TogetherView } from "./render/together-view.ts";
 import { aheadLength, type Look as TogetherLook } from "./shared/together.ts";
 import { CompanyPanel, type CompanyTab } from "./ui/company-panel.ts";
 import { buildNearTurf, type NearTurf } from "./ui/turf-near.ts";
-import { crewFaceImage } from "./ui/crew-face.ts";
+import { crewFaceImage, crewFaceSvg } from "./ui/crew-face.ts";
 import { crewName } from "./shared/crew-looks.ts";
 import { crewSpots } from "./shared/crew-work.ts";
 import { type StreetAsk, StreetWork } from "./sim/street-work.ts";
@@ -110,7 +112,7 @@ import { APP_STYLE_LABELS, APP_STYLE_RULES, type AppStyle, classifyOrder, FAR_DR
 import type { PlayMode } from "./world-choice.ts";
 import { SHOW_UNFINISHED } from "./unfinished.ts";
 import { askConfirm, payLine } from "./ui/confirm.ts";
-import { bikeShopFront, isFood, type RestItem, restBlock, REST_MENU, type RestStop, restStopAt, restStopsNear, REST_STOP_RANGE } from "./shared/rest-stops.ts";
+import { bikeShopFront, isFood, jobCandidates, type RestItem, restBlock, REST_MENU, type RestStop, restStopAt, restStopsNear, REST_STOP_RANGE } from "./shared/rest-stops.ts";
 import { DOOR_OUT, type ExitPath, exitPath, exitPoint, MOUNT_S, SHOP_OUT_AHEAD } from "./sim/shop-exit.ts";
 import { type CardEntry, fmtSeconds, RestCard } from "./ui/rest-card.ts";
 import { MyPage, type MyPageInfo } from "./ui/my-page.ts";
@@ -604,6 +606,14 @@ export class Game {
   private stageGuide: StageGuide | null = null;
   /** 初めて車に乗った時の説明を出したか（保存する） */
   private carGuideSeen = false;
+  /** 正社員と求人・面接の説明を出したか（保存する。雇用の草案 12 章） */
+  private staffGuideSeen = false;
+  /** 職業安定所にした建物の種（島の配達の範囲の頁を読み終えた後に決める。雇用の草案 4 章） */
+  private jobSeeds: Set<number> | undefined;
+  private jobLoading = false;
+  /** 正社員の面接（雇用の草案 5.2）。later は「後で」を押した所（離れるまで釦を出さない） */
+  private interviewCard: InterviewCard | null = null;
+  private interviewLater: { x: number; z: number } | null = null;
   private stageGuidePending: { stage: number; at: number; until: number } | null = null;
   /** 受け取り・受け渡し・店の人の言葉（配達の草案 38.2） */
   private talkToast: TalkToast | null = null;
@@ -1178,7 +1188,7 @@ export class Game {
       outfit: this.outfit,
       watching: this.watching,
       adventure: this.adventure?.toJSON() ?? this.keptAdventure ?? null,
-      work: { money: this.wallet, delivered: this.delivered, onTime: this.onTime, stamina: this.stamina.toJSON(), guide: this.deliveryGuide, routeStyle: this.routeStyle, app: this.appOn, regulars: this.regulars, economy: this.market?.state ?? this.economySaved, gear: this.gear, bike: { ...this.care }, garage: this.garage, day: { ...this.dayStats }, days: this.dayLog, areas: [...this.areas], areaVisit: [...this.areaVisit], ownCar: this.ownCar ? { drive: this.ownDrive } : null, car: { ...this.carCare }, carMods: { ...this.carMods }, record: { fast: this.record.fast, perfectDays: this.record.perfectDays, perfectDay: this.record.perfectDay, places: [...this.record.places], landmarks: [...this.record.landmarks] }, unlock: { stage: this.unlockStage, joinAnswered: this.joinAnswered, carGuide: this.carGuideSeen } },
+      work: { money: this.wallet, delivered: this.delivered, onTime: this.onTime, stamina: this.stamina.toJSON(), guide: this.deliveryGuide, routeStyle: this.routeStyle, app: this.appOn, regulars: this.regulars, economy: this.market?.state ?? this.economySaved, gear: this.gear, bike: { ...this.care }, garage: this.garage, day: { ...this.dayStats }, days: this.dayLog, areas: [...this.areas], areaVisit: [...this.areaVisit], ownCar: this.ownCar ? { drive: this.ownDrive } : null, car: { ...this.carCare }, carMods: { ...this.carMods }, record: { fast: this.record.fast, perfectDays: this.record.perfectDays, perfectDay: this.record.perfectDay, places: [...this.record.places], landmarks: [...this.record.landmarks] }, unlock: { stage: this.unlockStage, joinAnswered: this.joinAnswered, carGuide: this.carGuideSeen, staffGuide: this.staffGuideSeen } },
     };
   }
 
@@ -2171,6 +2181,13 @@ export class Game {
       m.touch(this.worldToday());
       void this.save();
       this.openCompany();
+      // 開業とアルバイトを雇う説明（雇用の草案 12 章）: 経営の画面を閉じてから出す（開いている間は待つので、待つ長さを 10 分にする）
+      const now = performance.now();
+      this.stageGuidePending = { stage: STAGE.open, at: now + 600, until: now + 600_000 };
+    };
+    // 正社員を面接に呼んだ: 面接の案内を次に出せるように（吹き出しは経営の画面を閉じてから）
+    this.companyPanel.onCalled = () => {
+      this.interviewLater = null;
     };
     this.companyPanel.onDrive = (k) => this.chooseDrive(k);
     this.companyPanel.carryNow = () => (this.driving ? this.carry() : 0);
@@ -2371,6 +2388,7 @@ export class Game {
     this.unlockStage = w?.unlock?.stage ?? STAGE.deliver;
     this.joinAnswered = w?.unlock?.joinAnswered ?? false;
     this.carGuideSeen = w?.unlock?.carGuide ?? false;
+    this.staffGuideSeen = w?.unlock?.staffGuide ?? false;
     this.unlockLegacy = !!w && !w.unlock;
     this.joinCard?.hide();
     this.openPts = null;
@@ -3759,7 +3777,10 @@ export class Game {
     const b = this.view.world.local?.buildings;
     // 店は困りごとの段から（開放の草案）
     if (this.mode !== "delivery" || !b || !pose || !this.inDeliveryArea(pose.x, pose.z) || !this.feat.shops) this.restStops = [];
-    else this.restStops = restStopsNear(b, this.roads.net.roads, pose.x, pose.z, 450, (x, z) => this.inDeliveryArea(x, z), this.restCache);
+    else {
+      this.ensureJobOffices();
+      this.restStops = restStopsNear(b, this.roads.net.roads, pose.x, pose.z, 450, (x, z) => this.inDeliveryArea(x, z), this.restCache, this.jobSeeds);
+    }
     // 起点から始めた時: 起点に一番近い自転車店の前から、自転車を押して道へ出る（配達の草案 40.2）。前は起点の前の建物が自転車店だったが、
     // 看板の決め方を変えて（2026-11-30）燃料店になっていた。店の段の前は札を出さずにすぐ歩き、店の段からは札（配達に戻る）を出す
     if (this.startFromShop && b && pose && this.ride?.road && !this.ride.turn) {
@@ -3767,7 +3788,7 @@ export class Game {
       const ride = this.ride;
       if (this.mode === "delivery" && !this.driving) {
         const d = (s: RestStop) => Math.hypot(s.roadX - pose.x, s.roadZ - pose.z);
-        const st = restStopsNear(b, this.roads.net.roads, pose.x, pose.z, START_SHOP_REACH, (x, z) => this.inDeliveryArea(x, z) && this.inOpenArea(x, z), this.restCache)
+        const st = restStopsNear(b, this.roads.net.roads, pose.x, pose.z, START_SHOP_REACH, (x, z) => this.inDeliveryArea(x, z) && this.inOpenArea(x, z), this.restCache, this.jobSeeds)
           .filter((s) => s.kind === "bike" && this.roads.net.roads.has(s.road))
           .sort((p, q) => d(p) - d(q))[0];
         if (st) {
@@ -3789,6 +3810,34 @@ export class Game {
     this.view.restStops.update(near, this.view.originX, this.view.originZ);
   }
 
+  /**
+   * 職業安定所を決める（雇用の草案 4 章。島だけ）: 配達の範囲の建物の頁を全部読んでから、オフィスビル・雑居ビルから地区ごとに選ぶ。
+   * 決めたら店の覚えを消して、近くの店を選び直す
+   */
+  private ensureJobOffices() {
+    if (this.jobSeeds || this.jobLoading) return;
+    const b = this.view.world.local?.buildings;
+    const a = this.deliveryArea;
+    if (!b || !a || !this.addresses || !this.areaRules.areas.some((x) => x.id === "cape")) return;
+    this.jobLoading = true;
+    const rect = { x0: a.x0, z0: a.z0, x1: a.x1, z1: a.z1 };
+    void b.ensure(rect).then(
+      () => {
+        const cands = jobCandidates(b, rect, (x, z) => this.inDeliveryArea(x, z)).flatMap((c) => {
+          const ar = this.areaAt(c.x, c.z);
+          return ar ? [{ seed: c.seed, area: ar }] : [];
+        });
+        this.jobSeeds = pickJobOffices(cands, this.roads.seed);
+        this.restCache.clear();
+        this.restMap = null;
+        this.restT = 0;
+      },
+      () => {
+        this.jobLoading = false;
+      },
+    );
+  }
+
   /** 地図の工場・倉庫の印（開いた地区の工業地帯。業態の草案 16 章） */
   private plantMarks() {
     const zone = this.view.world.delivery?.industry;
@@ -3801,7 +3850,7 @@ export class Game {
     const p = this.ride?.road ? this.ride.pose() : this.anchor;
     if (this.mode !== "delivery" || !b || !this.feat.shops) return [];
     const now = performance.now();
-    if (!this.restMap || now - this.restMap.t > 2000) this.restMap = { t: now, list: restStopsNear(b, this.roads.net.roads, p.x, p.z, 1000, (x, z) => this.inDeliveryArea(x, z), this.restCache) };
+    if (!this.restMap || now - this.restMap.t > 2000) this.restMap = { t: now, list: restStopsNear(b, this.roads.net.roads, p.x, p.z, 1000, (x, z) => this.inDeliveryArea(x, z), this.restCache, this.jobSeeds) };
     return this.restMap.list;
   }
 
@@ -4335,7 +4384,7 @@ export class Game {
     coach.tick();
     const now = performance.now();
     // カットイン（「受注！」など）の間は出さない（注文を受けてすぐ出る矢印の案内に、受注のカットインが重なっていた。2026-12-04）
-    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.shopOut || this.hud.cutInShowing || this.stageGuide?.isOpen || this.stageGuidePending || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.joinCard?.isOpen) return;
+    if (coach.showing || now - this.guideCheckAt < 500 || this.paused || this.shopOut || this.hud.cutInShowing || this.stageGuide?.isOpen || this.stageGuidePending || this.restCard.isOpen || this.deliveryPanel.isOpen || this.companyPanel.isOpen || this.joinCard?.isOpen || this.interviewCard?.isOpen) return;
     this.guideCheckAt = now;
     const root = this.hud.root;
     const own = this.market?.own() ?? null;
@@ -4470,6 +4519,55 @@ export class Game {
         closeOnPress: false,
         done: () => this.companyPanel.isOpen || !!this.market?.own(),
       },
+      // 雇用の草案 12 章: 開業した後の、アルバイト・正社員・求人・面接の案内（どれも 1 回）
+      {
+        id: "hire-part",
+        when: () => !!own && !own.crew?.length,
+        text: L("「経営」の「配達員」で、アプリに応募してきたアルバイトを雇えるよ。", "Hire part-time applicants from the app under Business > Couriers."),
+        target: () => this.menuTarget("経営"),
+        closeOnPress: false,
+        done: () => this.companyPanel.isOpen || !!own?.crew?.length,
+      },
+      {
+        id: "idle-crew",
+        when: () => !!own && crewPlan(own, this.worldToday()).idle.length > 0,
+        text: L("組の無いアルバイトは働いていないよ（日給は掛かる）。「経営」の「配達員」で組へ移すか、正社員を雇ってね。", "Part-timers without a team aren't working (still paid). Move them to a team under Business > Couriers, or hire full-time staff."),
+        target: () => this.menuTarget("経営"),
+        closeOnPress: false,
+        done: () => this.companyPanel.isOpen,
+      },
+      {
+        id: "team-full",
+        when: () => !!own && !(own.crew ?? []).some(isFull) && (own.crew?.length ?? 0) >= DIRECT_MAX && !!partCheck(own),
+        text: L(`直下の ${DIRECT_MAX} 人がいっぱいだよ。正社員を雇うと組を作れて、もっと雇えるよ。`, `All ${DIRECT_MAX} slots under you are full. Hire full-time staff to form teams and grow.`),
+        target: () => this.menuTarget("経営"),
+        closeOnPress: false,
+        done: () => this.companyPanel.isOpen,
+      },
+      {
+        id: "jobs-near",
+        when: () => !!own && this.staffGuideSeen && !own.ads?.length && this.restStops.some((s) => s.kind === "jobs"),
+        text: L(`近くに職業安定所があるよ（小地図の桃色の丸）。前で止まると求人を出せるよ（アルバイト ${yen(AD.partPrice)}・正社員 ${yen(AD.fullPrice)}）。`, `There's a job center nearby (pink dot on the minimap). Stop in front to post an ad (part-time ${yen(AD.partPrice)}, full-time ${yen(AD.fullPrice)}).`),
+        target: () => this.minimap.root,
+        done: () => this.restCard.stop?.kind === "jobs",
+        seconds: 15,
+      },
+      {
+        id: "full-applicant",
+        when: () => !!own && this.staffGuideSeen && !own.interviews?.length && !(own.crew ?? []).some(isFull) && !!this.market && fullApplicants(this.market.state, own, this.worldToday()).length > 0,
+        text: L("正社員の応募が来ているよ！「経営」→「配達員」の「正社員の応募」で履歴書を見てね。", "A full-time applicant is in! Check the résumé under Business > Couriers > Full-time."),
+        target: () => this.menuTarget("経営"),
+        closeOnPress: false,
+        done: () => this.companyPanel.isOpen,
+      },
+      {
+        id: "interview-wait",
+        when: () => !!own?.interviews?.length,
+        text: L("面接待ちの人がいるよ。自分の営業所か事務所の近くで止まると、面接の釦が出るよ。", "Someone's waiting to interview. Stop near your depot or office to get the Interview button."),
+        target: () => this.minimap.root,
+        done: () => !!this.interviewCard?.isOpen || !own?.interviews?.length,
+        seconds: 15,
+      },
     ];
     for (const s of steps) if (!coach.wasShown(s.id) && s.when() && coach.offer(s)) break;
   }
@@ -4534,6 +4632,7 @@ export class Game {
       }
       void this.save();
     } else this.autoOpenAreas();
+    this.checkStaffGuide(own);
     const f = this.feat;
     this.stageBtns.gear?.classList.toggle("hidden", !f.shops);
     this.stageBtns.ranking?.classList.toggle("hidden", !f.turf);
@@ -4541,6 +4640,20 @@ export class Game {
     // 自分のアプリを興した後は出さない（所属を替えると自分のアプリが宙に浮く）
     this.stageBtns.app?.classList.toggle("hidden", !this.market || !!this.market.own() || this.unlockAll);
     this.offerJoin();
+  }
+
+  /**
+   * 正社員・求人・面接の説明（雇用の草案 12 章「少し経った段階で正社員の採用についても」）: 開業して世界の 1 週たったか、
+   * 配達員が直下の枠の 1 人手前まで増えたか、前の保存で枠を超えている時に 1 回
+   */
+  private checkStaffGuide(own: Company | null) {
+    if (!own || this.staffGuideSeen || this.stageGuidePending || this.stageGuide?.isOpen || this.unlockAll) return;
+    const n = own.crew?.length ?? 0;
+    if (n < DIRECT_MAX - 1 && this.worldToday() - own.opened < WEEK && !own.legacy) return;
+    this.staffGuideSeen = true;
+    const now = performance.now();
+    this.stageGuidePending = { stage: STAFF_GUIDE, at: now + 600, until: now + 600_000 };
+    void this.save();
   }
 
   /** メニューから開ける画面と、その閉じ方 */
@@ -4616,7 +4729,7 @@ export class Game {
   /** メニューの「遊び方」: 開いた段の説明を選んで見る */
   private openStageGuides() {
     this.hud.toggleMenu(false);
-    const defs = this.guideDefs().filter((d) => this.unlockAll || (d.stage === CAR_GUIDE ? this.carGuideSeen : d.stage <= this.unlockStage));
+    const defs = this.guideDefs().filter((d) => this.unlockAll || (d.stage === CAR_GUIDE ? this.carGuideSeen : d.stage === STAFF_GUIDE ? this.staffGuideSeen : d.stage <= this.unlockStage));
     if (!defs.length) return;
     (this.stageGuide ??= new StageGuide(this.hud.root)).show(defs, defs.length - 1);
   }
@@ -5070,6 +5183,154 @@ export class Game {
     this.restCard.show(st, L(`所持金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Money ${yen(Math.round(this.money))}`), rows, entries, "");
   }
 
+  /** 地区 id の名前 */
+  private areaName(id: string | null): string {
+    return id ? tr(this.areaRules.areas.find((a) => a.id === id)?.name ?? "") : "";
+  }
+
+  /** 業者がその地区に営業所を持っているか（求人で来た人の土地勘。雇用の草案 4.1） */
+  private depotIn(c: Company, area: string | null): boolean {
+    const m = this.market;
+    if (!m || !area) return false;
+    return c.depots.some((d) => {
+      const ch = m.arena.chomes[m.arena.index.get(d) ?? -1];
+      return !!ch && this.areaAt(ch.x, ch.z) === area;
+    });
+  }
+
+  /** 職業安定所の札（雇用の草案 4 章）: 出している求人と、求人を出す・延ばす釦、応募を見る釦 */
+  private showJobs(st: RestStop, note: string) {
+    const m = this.market;
+    const c = m?.own() ?? null;
+    const area = this.areaAt(st.bx, st.bz);
+    const an = this.areaName(area);
+    if (!m || !c || !area) {
+      this.restCard.show(st, L(`${an}の職業安定所。開業すると求人を出せる`, `${an} job center. Open a business to post job ads`), [], [], note);
+      return;
+    }
+    const today = this.worldToday();
+    const ads = adsNow(c, today);
+    const rows: [string, string][] = ads.map((ad) => [
+      ad.kind === "part" ? L("アルバイトの求人", "Part-time ad") : L("正社員の求人", "Full-time ad"),
+      `${this.areaName(ad.area)}  ${ad.from > today ? L(`明日から ${ad.until - ad.from + 1} 日`, `${ad.until - ad.from + 1} days from tomorrow`) : L(`あと ${ad.until - today + 1} 日`, `${ad.until - today + 1} days left`)}`,
+    ]);
+    if (!rows.length) rows.push([L("求人", "Job ads"), L("出していない", "None")]);
+    rows.unshift([L("来る人の住まい", "Applicants from"), an]);
+    const near = this.depotIn(c, area);
+    const entries: CardEntry[] = (["part", "full"] as const).map((kind) => {
+      const price = kind === "part" ? AD.partPrice : AD.fullPrice;
+      const has = ads.some((x) => x.kind === kind);
+      const name = kind === "part" ? (has ? L("アルバイトの求人を延ばす", "Extend part-time ad") : L("アルバイトの求人を出す", "Post part-time ad")) : has ? L("正社員の求人を延ばす", "Extend full-time ad") : L("正社員の求人を出す", "Post full-time ad");
+      const gain =
+        kind === "part"
+          ? L(`${AD.days} 日・応募 1 日 ${AD.partCount} 人・速い人が来やすい`, `${AD.days} days, ${AD.partCount} applicants a day, faster riders`)
+          : L(`${AD.days} 日・応募 1 日 1〜2 人・良い人が来やすい`, `${AD.days} days, 1–2 full-time applicants a day, better people`);
+      return {
+        name,
+        price: yen(price),
+        gain,
+        why: adCheck(c, kind),
+        onClick: () =>
+          this.confirmPay(
+            name,
+            price,
+            [L(`${an}に住む人が来る${near ? `。${an}に営業所があるので、来た人は土地勘 +10%` : ""}`, `People from ${an} apply${near ? `. You have a depot in ${an}, so they start with +10% local knowledge` : ""}`), has ? L(`今の求人を ${AD.days} 日延ばす`, `Extends the current ad by ${AD.days} days`) : L("明日から効く", "Starts tomorrow")],
+            L("出す", "Post"),
+            () => {
+              if (!placeAd(c, today, kind, st.id, area, near)) return;
+              m.touch(today);
+              void this.save();
+              this.showJobs(st, L("求人を出した。応募は経営の「配達員」で見られる", "Ad posted. See applicants under Business > Couriers"));
+            },
+          ),
+      };
+    });
+    entries.push({
+      name: L("応募を見る（経営）", "See applicants (Business)"),
+      price: "",
+      gain: "",
+      why: null,
+      onClick: () => {
+        this.restCard.hide();
+        this.restDismissed = st.id;
+        this.companyPanel.showApplicants(ads.some((x) => x.kind === "full") ? "full" : "part");
+        this.openCompany("crew");
+      },
+    });
+    this.restCard.show(st, L(`資金 ${Math.round(c.cash).toLocaleString("ja-JP")} 円`, `Funds ${yen(Math.round(c.cash))}`), rows, entries, note);
+  }
+
+  /**
+   * 正社員の面接（雇用の草案 5.2）: 面接待ちがいて、自分の営業所（丁目の中心から 120m）か事務所（60m）の近くで止まると「面接」の釦を出す。
+   * 「後で」を押した所からは、150m 離れるまで出さない。店などの札が開いていても出す（営業所の隣に自転車店があると、札に隠れて釦が出なかった）
+   */
+  private checkInterview(ride: Ride) {
+    const m = this.market;
+    const c = m?.own() ?? null;
+    const card = (this.interviewCard ??= new InterviewCard(this.hud.root));
+    const today = this.worldToday();
+    const iv = (c?.interviews ?? []).filter((x) => x.until >= today);
+    const p = ride.road ? ride.pose() : null;
+    if (this.interviewLater && (!p || Math.hypot(p.x - this.interviewLater.x, p.z - this.interviewLater.z) > 150)) this.interviewLater = null;
+    const busy = card.isOpen || this.companyPanel.isOpen || this.deliveryPanel.isOpen || this.rankingPanel.isOpen || this.mapOverlay.isOpen || !!this.stageGuide?.isOpen || !!this.joinCard?.isOpen || this.watching || this.paused || !!this.restAction;
+    let at = false;
+    if (m && c && p && iv.length && !busy && !this.interviewLater && ride.speed < 0.5 && this.mode === "delivery") {
+      for (const d of c.depots) {
+        const ch = m.arena.chomes[m.arena.index.get(d) ?? -1];
+        if (ch && Math.hypot(ch.x - p.x, ch.z - p.z) < 120) at = true;
+      }
+      if (c.office && Math.hypot(c.office.x - p.x, c.office.z - p.z) < 60) at = true;
+    }
+    if (!at || !m || !c) {
+      card.hideCall();
+      return;
+    }
+    const first = crewName(m.state.seed, iv[0].id);
+    card.showCall(L(first.ja, first.en), iv.length - 1, () => this.openInterview());
+  }
+
+  /** 面接のダイアログを出す（面接待ちの先頭の人） */
+  private openInterview() {
+    const m = this.market;
+    const c = m?.own() ?? null;
+    const card = (this.interviewCard ??= new InterviewCard(this.hud.root));
+    if (!m || !c) return;
+    const today = this.worldToday();
+    const x = (c.interviews ?? []).find((iv) => iv.until >= today);
+    if (!x) {
+      card.hide();
+      return;
+    }
+    const closed = m.state.companies.filter((o) => o.closed !== null).map((o) => o.name);
+    const r = resumeOf(m.state.seed, x.id, closed);
+    if (!r) return;
+    this.setPace(0);
+    const view = { id: x.id, resume: r, face: crewFaceSvg(m.state.seed, x.id, c.color), left: x.until - today + 1 };
+    card.show(view, fullCheck(c), (hire) => {
+      if (hire === null) {
+        const p = this.ride?.road ? this.ride.pose() : null;
+        this.interviewLater = p ? { x: p.x, z: p.z } : null;
+        return;
+      }
+      const res = decideInterview(m.state, c, today, x.id, hire, this.depotIn(c, fullOffer(m.state.seed, x.id)?.home ?? null));
+      m.touch(today);
+      void this.save();
+      if (!res.ok) {
+        card.hide();
+        return;
+      }
+      const more = (c.interviews ?? []).some((iv) => iv.until >= today);
+      if (!hire) {
+        if (more) this.openInterview();
+        else card.hide();
+        return;
+      }
+      const joined = (c.crew ?? []).filter((y) => y.lead === x.id).length;
+      card.showHired(view, res.crew!, res.verdict!, joined, null, more ? () => this.openInterview() : null);
+      this.sound.play("stage");
+    });
+  }
+
   /** 札を出す・出し直す: 食べ物の所は品書き、自転車店は傷みと整備とリアキャリア、車の整備は空気入れ（配達の草案 28・29 章） */
   private showRest(st: RestStop, note: string, page: "service" | "mods" | "bikes" | "parts" | "cars" = "service") {
     const money = L(`所持金 ${Math.round(this.money).toLocaleString("ja-JP")} 円`, `Money ${yen(Math.round(this.money))}`);
@@ -5090,6 +5351,10 @@ export class Game {
           ),
       }));
       this.restCard.show(st, L(`体力 ${Math.round(this.stamina.energyShare * 100)}%  ${money}`, `Energy ${Math.round(this.stamina.energyShare * 100)}%  ${money}`), [], entries, note);
+      return;
+    }
+    if (st.kind === "jobs") {
+      this.showJobs(st, note);
       return;
     }
     const k = this.driving;
@@ -6426,6 +6691,7 @@ export class Game {
       this.checkCarHits(ride);
       this.steerToZone();
       this.checkRest(ride);
+      this.checkInterview(ride);
       this.updateCare(ride);
       this.updateRestAction();
       this.syncDrive();

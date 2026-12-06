@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applicants, Arena, BALANCE, FREIGHT_RATE, buyVehicle, CARRIER_FACTOR, CARRIER_PRICE, type Contract, createEconomy, crewPlan, giveCarrier, hire, MONTH, nameChoices, openCompany, sanitizeEconomy, sellVehicle, vehicleCheck, VEHICLES, windUp } from "../src/shared/economy.ts";
+import { addFull, applicants, Arena, BALANCE, FREIGHT_RATE, buyVehicle, CARRIER_FACTOR, CARRIER_PRICE, type Contract, createEconomy, crewPlan, giveCarrier, hire, MONTH, nameChoices, openCompany, sanitizeEconomy, sellVehicle, vehicleCheck, VEHICLES, windUp } from "../src/shared/economy.ts";
 import {
   addTruck,
   canRenew,
@@ -50,6 +50,7 @@ function setup(staffDays = 3) {
   const taken = new Set(s.companies.filter((c) => c.closed === null).flatMap((c) => c.depots));
   const chome = ["c15_15", "c14_15", "c15_14", "c16_16"].find((n) => !taken.has(n))!;
   const c = openCompany(arena, s, TODAY, chome, nameChoices(s, TODAY)[0], 1e8)!;
+  if (staffDays > 1) addFull(c, { id: "f0-0", no: 0, role: "full", speed: 1, wage: 7000, since: TODAY, cmd: 15, prep: 0, read: 0 }); // 直下の 5 人を超えて雇うための正社員（雇用の草案 3.1）
   for (let d = 0; d < staffDays; d++) for (const a of applicants(s, c, TODAY - d)) hire(s, c, TODAY - d, a.id);
   buyVehicle(c, "truck");
   buyVehicle(c, "truck");
@@ -65,6 +66,7 @@ describe("長距離の便（配達の草案 22 章、D5）", () => {
     expect(offers).toHaveLength(3);
     expect(freightOffers(s, c, TODAY, DESTS)).toEqual(offers);
     expect(takeContract(s, c, TODAY, T0, DESTS, offers[0].id)).toBeNull();
+    addFull(c, { id: "f0-0", no: 0, role: "full", speed: 1, wage: 7000, since: TODAY, cmd: 15, prep: 0, read: 0 });
     for (const a of applicants(s, c, TODAY - 1)) hire(s, c, TODAY - 1, a.id);
     for (const a of applicants(s, c, TODAY - 2)) hire(s, c, TODAY - 2, a.id);
     expect(c.staff).toBeGreaterThanOrEqual(7);

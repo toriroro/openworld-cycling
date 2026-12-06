@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advance, applicants, Arena, LINE_RULES, buyVehicle, createEconomy, crewPlan, hire, isleCheck, isleCtx, nameChoices, openCompany, recordPlayer, sanitizeEconomy, setIsleCars, stepDay, territory } from "../src/shared/economy.ts";
+import { addFull, advance, applicants, Arena, LINE_RULES, buyVehicle, createEconomy, crewPlan, hire, isleCheck, isleCtx, nameChoices, openCompany, recordPlayer, sanitizeEconomy, setIsleCars, stepDay, territory } from "../src/shared/economy.ts";
 import { ISLE, isleAllocate, isleCap, isleDay, isleShippers, shipperNear, tiesOf } from "../src/shared/isle.ts";
 import { AddressBook, type AddressPoint } from "../src/shared/world/address.ts";
 
@@ -27,6 +27,7 @@ function own(s = quiet(), chome = "c15_15") {
   const at = [chome, "c14_15", "c15_14", "c16_16"].find((n) => !taken.has(n))!;
   const c = openCompany(arena, s, TODAY, at, nameChoices(s, TODAY)[0], 1e8)!;
   s.player.company = c.id;
+  addFull(c, { id: "f0-0", no: 0, role: "full", speed: 1, wage: 7000, since: TODAY, cmd: 15, prep: 0, read: 0 }); // 直下の 5 人を超えて雇うための正社員（雇用の草案 3.1）
   for (let d = 0; d < 3; d++) for (const a of applicants(s, c, TODAY - d)) hire(s, c, TODAY - d, a.id);
   buyVehicle(c, "van");
   buyVehicle(c, "van");

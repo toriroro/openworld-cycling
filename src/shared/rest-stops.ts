@@ -11,15 +11,18 @@ import { roadSpot, signOf } from "./work-places.ts";
 
 /** 体力を戻す所 */
 export type FoodKind = "vending" | "gyudon" | "teishoku";
-/** 整備の店（自転車店・燃料店・整備工場）。car は燃料店（給油・空気）、garage は整備工場・中古車（自転車・車を店で買う草案 S2） */
-export type ServiceKind = "bike" | "car" | "garage";
+/**
+ * 整備の店（自転車店・燃料店・整備工場）と職業安定所。car は燃料店（給油・空気）、garage は整備工場・中古車（自転車・車を店で買う草案 S2）、
+ * jobs は職業安定所（求人を出す所。雇用の草案 4 章。2026-12-06）
+ */
+export type ServiceKind = "bike" | "car" | "garage" | "jobs";
 export type RestKind = FoodKind | ServiceKind;
 export type ChainKind = Exclude<FoodKind, "vending">;
 export const isFood = (k: RestKind): k is FoodKind => k === "vending" || k === "gyudon" || k === "teishoku";
 
 /** チェーンの名前（架空） */
 export const CHAIN_NAMES: Record<ChainKind, string> = { gyudon: "牛丼 たつ屋", teishoku: "定食 まんぷく亭" };
-export const REST_LABELS: Record<RestKind, string> = { vending: "自販機", gyudon: CHAIN_NAMES.gyudon, teishoku: CHAIN_NAMES.teishoku, bike: "自転車店", car: "燃料店", garage: "整備工場・中古車" };
+export const REST_LABELS: Record<RestKind, string> = { vending: "自販機", gyudon: CHAIN_NAMES.gyudon, teishoku: CHAIN_NAMES.teishoku, bike: "自転車店", car: "燃料店", garage: "整備工場・中古車", jobs: "職業安定所" };
 
 export interface RestItem {
   id: string;
@@ -62,7 +65,7 @@ export const VENDING_SHARE = 0.035;
 /** 店・自販機から走る道までの距離の上限 (m) */
 export const REST_REACH = 30;
 /** 止まって買える距離 (m): 道の上の止まる所から。自販機・店【初期値】 */
-export const REST_STOP_RANGE: Record<RestKind, number> = { vending: 9, gyudon: 14, teishoku: 14, bike: 14, car: 16, garage: 16 };
+export const REST_STOP_RANGE: Record<RestKind, number> = { vending: 9, gyudon: 14, teishoku: 14, bike: 14, car: 16, garage: 16, jobs: 16 };
 /** 歩道に置く時の、道の端からの間 (m) */
 const SIDEWALK = 0.9;
 
@@ -109,8 +112,9 @@ export interface RestStop {
   bz: number;
 }
 
-/** 建物 1 棟分の、体力を戻す所の候補（店はチェーン、ほかの建物は自販機）。無ければ null */
-function candidate(style: number, seed: number, flags: number): RestKind | null {
+/** 建物 1 棟分の、体力を戻す所の候補（店はチェーン、ほかの建物は自販機）。無ければ null。jobs は職業安定所にした建物の種 */
+function candidate(style: number, seed: number, flags: number, jobs?: ReadonlySet<number>): RestKind | null {
+  if (jobs?.has(seed)) return "jobs";
   if (SIGNED_STYLES.has(style) || (style === STYLE_OFFICE && (flags & 4) !== 0)) {
     const c = chainOf(seed);
     if (c) return c;
@@ -166,6 +170,7 @@ export function restStopsNear(
   r: number,
   inside?: (x: number, z: number) => boolean,
   cache?: Map<number, RestStop | null>,
+  jobs?: ReadonlySet<number>,
 ): RestStop[] {
   const out: RestStop[] = [];
   const cell = b.index.cell;
@@ -181,7 +186,7 @@ export function restStopsNear(
         const bz = D[o + 1];
         if ((bx - x) * (bx - x) + (bz - z) * (bz - z) > r2) continue;
         const seed = D[o + 15] >>> 0;
-        const kind = candidate(D[o + 12], seed, D[o + 14]);
+        const kind = candidate(D[o + 12], seed, D[o + 14], jobs);
         if (!kind) continue;
         if (inside && !inside(bx, bz)) continue;
         let st = cache?.get(seed);
@@ -194,6 +199,33 @@ export function restStopsNear(
       }
     }
   out.sort((a, b2) => (a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0));
+  return out;
+}
+
+/** 職業安定所の候補にする建物の型（オフィスビルと雑居ビル。雇用の草案 4 章） */
+const JOB_STYLES = new Set(["office", "tenant"].map((n) => BUILDING_STYLES.indexOf(n as (typeof BUILDING_STYLES)[number])));
+
+/**
+ * 職業安定所の候補の建物（オフィスビル・雑居ビルのうち、店・自販機にならない物）。rect の内の読み込んだ頁から（先に頁を読んでおく）。
+ * inside で置いてよい範囲を絞る。選ぶのは staff.ts の pickJobOffices（地区ごと）
+ */
+export function jobCandidates(b: HokkaidoBuildings, rect: { x0: number; z0: number; x1: number; z1: number }, inside: (x: number, z: number) => boolean): { seed: number; x: number; z: number }[] {
+  const out: { seed: number; x: number; z: number }[] = [];
+  const cell = b.index.cell;
+  const D = b.data;
+  for (let gz = Math.floor(rect.z0 / cell); gz <= Math.floor(rect.z1 / cell); gz++)
+    for (let gx = Math.floor(rect.x0 / cell); gx <= Math.floor(rect.x1 / cell); gx++) {
+      const c = b.cell(gx, gz);
+      if (!c) continue;
+      for (let k = c[0]; k < c[0] + c[1]; k++) {
+        const o = k * BUILDING_REC;
+        if (!JOB_STYLES.has(D[o + 12])) continue;
+        const seed = D[o + 15] >>> 0;
+        if (candidate(D[o + 12], seed, D[o + 14])) continue;
+        if (!inside(D[o], D[o + 1])) continue;
+        out.push({ seed, x: D[o], z: D[o + 1] });
+      }
+    }
   return out;
 }
 

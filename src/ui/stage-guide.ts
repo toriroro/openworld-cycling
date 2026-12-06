@@ -5,9 +5,11 @@
 
 import { guideFaceImg, type GuideFace } from "./guide-mascot.ts";
 import { L, yen } from "../shared/i18n.ts";
+import { AD, DIRECT_MAX } from "../shared/economy.ts";
+import { JOB_OFFICES } from "../shared/staff.ts";
 
 /** 印の見本（小地図・地図・町で描いている物と同じ形と色。src/ui/minimap.ts・world-map.ts・src/render/pedestrians.ts） */
-export type GuideMark = "errand" | "flag" | "vending" | "food" | "bike" | "car" | "garage" | "locked" | "turf" | "courier" | "plant" | "news" | "police";
+export type GuideMark = "errand" | "flag" | "vending" | "food" | "bike" | "car" | "garage" | "jobs" | "depot" | "locked" | "turf" | "courier" | "plant" | "news" | "police";
 
 export interface GuidePage {
   face: GuideFace;
@@ -40,6 +42,8 @@ export interface GuideNumbers {
 
 /** 初めて車を運転した時の説明（段の番号の代わり。段の数より大きい番号。2026-12-03 のユーザーの指定） */
 export const CAR_GUIDE = 90;
+/** 正社員・求人・面接の説明（開業して少し経った時。雇用の草案 12 章。2026-12-06 のユーザーの指定） */
+export const STAFF_GUIDE = 91;
 
 /** 画面の所を引く道具（game.ts から渡す） */
 export interface GuideTargets {
@@ -48,7 +52,10 @@ export interface GuideTargets {
   phoneTip: () => HTMLElement | null;
 }
 
-/** 段ごとの説明（段の番号は src/shared/unlock.ts の STAGE。所属（4）は問いかけの札が説明を兼ね、開業（6）は経営の画面が知らせる） */
+/**
+ * 段ごとの説明（段の番号は src/shared/unlock.ts の STAGE。所属（4）は問いかけの札が説明を兼ねる）。
+ * 開業（6）は段の知らせ（カットイン）を出さず、開業した時に経営の画面を閉じてから出す（アルバイトを雇う。雇用の草案 12 章）
+ */
 export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
   return [
     {
@@ -156,6 +163,31 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
       ],
     },
     {
+      stage: 6,
+      title: L("開業・アルバイトを雇う", "Opening, hiring part-timers"),
+      pages: [
+        { face: "happy", text: L("開業おめでとう！ これからは配達員を雇って、うちのアプリの注文を運んでもらえるよ。", "Congrats on opening! Now you can hire couriers to carry your app's orders.") },
+        {
+          face: "point",
+          text: L("メニューの「経営」の「配達員」に、アプリから応募してきたアルバイトが毎日並ぶよ。速さと日給を見て「雇う」を押してね。", "Under Business > Couriers, part-time applicants from the app line up every day. Check speed and wage, then tap Hire."),
+          target: () => t.menu("経営"),
+        },
+        {
+          face: "explain",
+          text: L("アルバイトは 1 日ごとに日給が掛かるよ。「あふれ」が出ている日は人が足りない、運ぶ件数より人が多い日は足りすぎ、だよ。", "Part-timers cost a daily wage. Overflow means you're short-handed; idle capacity means too many."),
+        },
+        {
+          face: "point",
+          text: L("応募の札の「雇うと利益」が、雇った時の今日の見込みだよ。プラスの人から雇うといいよ。", "Each applicant's “Profit if hired” is today's estimate with them. Start with the positive ones."),
+          target: () => t.menu("経営"),
+        },
+        {
+          face: "explain",
+          text: L(`経営者の直下で働けるのは ${DIRECT_MAX} 人まで。もっと増やす時は、正社員にアルバイトを束ねてもらうんだ。その時にまた教えるね。`, `Up to ${DIRECT_MAX} people can report to you directly. To grow beyond that, full-time staff lead part-timers. I'll explain when you get there.`),
+        },
+      ],
+    },
+    {
       stage: 7,
       title: L("業態", "Business lines"),
       pages: [
@@ -192,6 +224,33 @@ export function stageGuides(n: GuideNumbers, t: GuideTargets): StageGuideDef[] {
         { face: "explain", text: L("運転中も、体力は少しずつ減っていくよ。「休む」を押せば、自販機やご飯の店に寄れるよ。", "Driving still wears you out a little. Use Rest to stop for drinks or a meal.") },
       ],
     },
+    {
+      stage: STAFF_GUIDE,
+      title: L("正社員・求人・面接", "Full-time staff, job ads, interviews"),
+      pages: [
+        { face: "happy", text: L(`人が増えてきたね！ 正社員を雇うと、アルバイトを組にまとめて束ねてくれるよ。直下の ${DIRECT_MAX} 人を超えて雇えるようになるんだ。`, `Your crew is growing! Full-time staff group part-timers into teams, so you can hire beyond the ${DIRECT_MAX} under you.`) },
+        {
+          face: "explain",
+          text: L("正社員は日給が高いけど、自分でもよく運ぶよ。統率の数だけアルバイトを束ねて、段取りで組の件数を上げて、土地読みで組の働く辺りを決めてくれるよ。", "Full-timers cost more but deliver well. They lead as many part-timers as their leadership allows, boost team output with planning, and pick work areas with area sense."),
+        },
+        {
+          face: "point",
+          text: L(`島に ${JOB_OFFICES} か所ある職業安定所で求人を出すと、良い人が応募してくるよ。アルバイトは ${yen(AD.partPrice)}、正社員は ${yen(AD.fullPrice)}で ${AD.days} 日だよ。`, `Post an ad at one of the island's ${JOB_OFFICES} job centers to attract better people: part-time ${yen(AD.partPrice)}, full-time ${yen(AD.fullPrice)}, for ${AD.days} days.`),
+          marks: [{ mark: "jobs", label: L("職業安定所", "Job center") }],
+          target: t.minimap,
+        },
+        {
+          face: "point",
+          text: L("正社員の応募は「経営」→「配達員」の「正社員の応募」に来るよ。履歴書を見て、気になる人を「面接に呼ぶ」を押してね。", "Full-time applicants appear under Business > Couriers > Full-time. Read the résumé and tap Call to interview."),
+          target: () => t.menu("経営"),
+        },
+        {
+          face: "explain",
+          text: L("面接は、自分の営業所か事務所の近くで止まるとできるよ。本当の力は採用するまで分からないから、履歴書をよく読んでね。盛って書く人もいるよ。", "Interviews happen when you stop near your depot or office. True ability shows only after hiring, so read carefully. Some people exaggerate."),
+          marks: [{ mark: "depot", label: L("自分の営業所", "Your depot") }],
+        },
+      ],
+    },
   ];
 }
 
@@ -213,6 +272,10 @@ function markSvg(m: GuideMark): string {
       return s(`<circle cx="11" cy="11" r="6" fill="#5c6670" stroke="#fff" stroke-width="2"/>`);
     case "garage":
       return s(`<circle cx="11" cy="11" r="6" fill="#8a4fc2" stroke="#fff" stroke-width="2"/>`);
+    case "jobs":
+      return s(`<circle cx="11" cy="11" r="7" fill="#d63a7a" stroke="#fff" stroke-width="2"/><text x="11" y="14.6" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">職</text>`);
+    case "depot":
+      return s(`<rect x="3" y="3" width="16" height="16" rx="3" fill="#3f7fd6" stroke="#fff" stroke-width="2"/><path d="M7 15 V9 L11 6.5 L15 9 V15 Z" fill="#fff"/>`);
     case "locked":
       return s(`<rect x="1" y="1" width="20" height="20" rx="3" fill="#8fae7a"/><path d="M1 1 H21 V21 H9 L1 13 Z" fill="#1d2420" opacity="0.72"/>`);
     case "turf":
