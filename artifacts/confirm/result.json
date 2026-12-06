@@ -1,0 +1,145 @@
+{
+  "errors": [],
+  "shop": {
+    "name": "牛丼 たつ屋",
+    "kind": "gyudon",
+    "m": 48
+  },
+  "arrived": {
+    "action": null,
+    "goal": false,
+    "speed": 0.9,
+    "money": 1000,
+    "card": {
+      "title": "牛丼 たつ屋",
+      "items": [
+        "牛丼 並",
+        "牛丼 大盛",
+        "牛丼 並と味噌汁"
+      ]
+    }
+  },
+  "shopConfirm": {
+    "title": "牛丼 並を食べる（店に入る）",
+    "lines": [
+      "480 円　所持金 1,000 円 → 520 円",
+      "体力 +30%・脚  4 分"
+    ],
+    "ok": "食べる"
+  },
+  "afterCancel": {
+    "action": null,
+    "goal": false,
+    "speed": 0.8,
+    "money": 1000,
+    "card": {
+      "title": "牛丼 たつ屋",
+      "items": [
+        "牛丼 並",
+        "牛丼 大盛",
+        "牛丼 並と味噌汁"
+      ]
+    }
+  },
+  "eating": {
+    "action": {
+      "kind": "gyudon",
+      "item": "牛丼 並"
+    },
+    "goal": false,
+    "speed": 0,
+    "money": 1000,
+    "card": null
+  },
+  "ate": {
+    "action": null,
+    "goal": false,
+    "speed": 0,
+    "money": 520,
+    "card": {
+      "title": "牛丼 たつ屋",
+      "items": [
+        "牛丼 並",
+        "牛丼 大盛",
+        "牛丼 並と味噌汁"
+      ]
+    }
+  },
+  "company": {
+    "depots": 2,
+    "cash": 4980000
+  },
+  "closeConfirm": {
+    "title": "営業所 南3条西2丁目を閉じる",
+    "lines": [
+      "1 日の費用 4,000 円 が無くなる",
+      "開いた時に払った額は戻らない。また開くと 20,000 円"
+    ],
+    "ok": "閉じる"
+  },
+  "depotsAfterCancel": 2,
+  "openConfirm": null,
+  "openAfterVeil": null,
+  "fleet0": {},
+  "buyConfirm": {
+    "title": "軽バンを買う",
+    "lines": [
+      "900,000 円　資金 4,980,000 円 → 4,080,000 円",
+      "維持 1 日 2,500 円"
+    ],
+    "ok": "買う"
+  },
+  "fleet1": {
+    "van": 1
+  },
+  "sellConfirm": {
+    "title": "軽バンを 1 台売る",
+    "lines": [
+      "+450,000 円　資金 4,080,000 円 → 4,530,000 円",
+      "買った値段 900,000 円 の半値"
+    ],
+    "ok": "売る"
+  },
+  "fleet2": {
+    "van": 1
+  },
+  "caption": "値段ごとの 1 日の見込み（締めた日の結果ではない）",
+  "stops": {
+    "now": true,
+    "rest": 2,
+    "goal": true,
+    "info": "3 番目の行き先に足した（3 / 5）"
+  },
+  "advance": {
+    "before": {
+      "x": 1584,
+      "z": 594
+    },
+    "goal": {
+      "x": 1584,
+      "z": 594
+    },
+    "rest": 1
+  },
+  "settingsRows": [
+    "言語 / Language",
+    "視点",
+    "画質",
+    "音量",
+    "消音",
+    "ラジオ",
+    "効果音",
+    "環境音",
+    "ボタンの音",
+    "交通量",
+    "小地図の向き",
+    "ほかの人",
+    "はじめの案内",
+    "経路の引き方",
+    "配達アプリ",
+    "勾配の効き",
+    "体重",
+    "機材の重さ",
+    "分岐"
+  ]
+}

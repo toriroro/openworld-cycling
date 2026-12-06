@@ -1,0 +1,48 @@
+{
+  "errors": [],
+  "saveCalls": [
+    "A GET 200",
+    "B GET 200",
+    "B PUT 200",
+    "B GET 200",
+    "B GET 200",
+    "B PUT 200",
+    "C GET 200",
+    "C PUT 200",
+    "C GET 200",
+    "C GET 200",
+    "C PUT 200",
+    "B PUT 409"
+  ],
+  "aRegistered": "アカウント\n閉じる\nこの端末のゲストの保存\nはまなす島・0.0 km・所持金 1,000 円・届けた 0 件・保存 12/4 16:16\nこのアカウントへ移すと、ゲストの方からは消える。\nこのアカウントへ移す\n移さない",
+  "bGuestMoney": 54321,
+  "bGuestKeys": [
+    "owc:save-island"
+  ],
+  "loginMs": 258,
+  "loginHow": "panel",
+  "afterLoginPanel": "アカウント\n閉じる\nこの端末のゲストの保存\nはまなす島・0.0 km・所持金 54,321 円・届けた 0 件・保存 12/4 16:16\nこのアカウントへ移すと、ゲストの方からは消える。\nこのアカウントへ移す\n移さない",
+  "askedTakeGuest": true,
+  "afterLoginMoney": 54321,
+  "afterLoginKeys": [
+    "owc:auth",
+    "owc:save-island@r12",
+    "owc:sync@r12"
+  ],
+  "signedInPanel": "アカウント\n閉じる\nユーザー ID\nislmx8ngdqk\n登録番号\n12\n同期\n同期済み\n今すぐ送る\nログアウト\nパスワードを変える\n今のパスワード\n新しいパスワード\n変える\nアカウントを消す\nサーバーの保存とアカウントを消す。この端末のゲストの保存は残る。戻せない。\nパスワード\n消す",
+  "server": {
+    "rev": 2,
+    "worlds": [
+      "island"
+    ],
+    "islandMoney": 54321
+  },
+  "reopenMoney": 54321,
+  "cPrompt": "アカウント\n閉じる\nこの端末のゲストの保存\nはまなす島・0.0 km・所持金 11,111 円・届けた 0 件・保存 12/4 16:17\nこのアカウントの保存\nはまなす島・0.0 km・所持金 54,321 円・届けた 0 件・保存 12/4 16:16\n移すと、アカウントの保存はゲストの保存で上書きされ、ゲストの方からは消える。戻せない。\nこのアカウントへ移す\nアカウントの保存で続ける",
+  "cMoney": 11111,
+  "cServer": {
+    "rev": 4,
+    "islandMoney": 11111
+  },
+  "cReopenMoney": 11111
+}

@@ -1,0 +1,126 @@
+{
+  "errors": [],
+  "boot": {
+    "serverRev": 1,
+    "meta": {
+      "rev": 1,
+      "dirty": false,
+      "syncedAt": 1796539572700,
+      "localHash": "31641:kbs3gc",
+      "changedAt": 1796539572616,
+      "hash": "31641:kbs3gc",
+      "sent": {
+        "delivered": 0,
+        "money": 1000,
+        "odometer": 0
+      }
+    }
+  },
+  "E": {
+    "want": 2000,
+    "puts": [
+      {
+        "m": "PUT",
+        "baseRev": 1,
+        "money": [
+          2000
+        ],
+        "res": "保存したが返事を切った"
+      }
+    ],
+    "onePut": true,
+    "latest": true,
+    "serverRev": 2,
+    "meta": {
+      "rev": 1,
+      "dirty": true,
+      "syncedAt": 1796539572700,
+      "localHash": "31640:1chbw6q",
+      "changedAt": 1796539572722,
+      "hash": "31641:kbs3gc",
+      "sent": {
+        "delivered": 0,
+        "money": 1000,
+        "odometer": 0
+      },
+      "inflight": {
+        "baseRev": 1,
+        "hashes": [
+          "31640:1chbw6q"
+        ]
+      }
+    }
+  },
+  "F": {
+    "log": [
+      {
+        "m": "GET",
+        "have": 1
+      }
+    ],
+    "choiceShown": false,
+    "meta": {
+      "rev": 2,
+      "dirty": false,
+      "syncedAt": 1796539572728,
+      "localHash": "31640:1chbw6q",
+      "changedAt": 1796539572722,
+      "hash": "31640:1chbw6q",
+      "sent": {
+        "delivered": 0,
+        "money": 2000,
+        "odometer": 0
+      }
+    },
+    "revMatches": true,
+    "money": 2000
+  },
+  "G": {
+    "want": 2600,
+    "log": [
+      {
+        "m": "PUT",
+        "baseRev": 2,
+        "money": [
+          2500
+        ],
+        "res": "保存したが返事を切った"
+      },
+      {
+        "m": "PUT",
+        "baseRev": 2,
+        "money": [
+          2600
+        ],
+        "res": 409
+      },
+      {
+        "m": "PUT",
+        "baseRev": 3,
+        "money": [
+          2600
+        ],
+        "res": 200
+      }
+    ],
+    "choiceShown": false,
+    "meta": {
+      "rev": 4,
+      "dirty": false,
+      "syncedAt": 1796539585780,
+      "localHash": "31640:la5sbb",
+      "changedAt": 1796539585477,
+      "hash": "31640:la5sbb",
+      "sent": {
+        "delivered": 0,
+        "money": 2600,
+        "odometer": 0
+      }
+    },
+    "revMatches": true,
+    "serverMoney": [
+      2600
+    ]
+  },
+  "ok": true
+}

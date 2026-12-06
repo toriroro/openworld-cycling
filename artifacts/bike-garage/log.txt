@@ -1,0 +1,151 @@
+{
+ "errors": [],
+ "service": {
+  "open": true,
+  "rows": [
+   "タイヤの空気: 100%",
+   "チェーン: 100%",
+   "ブレーキ: 100%"
+  ],
+  "items": [
+   "リアキャリア | 8,000 円 | 所持金が足りない",
+   "空気を入れる | 無料 | 直す所が無い",
+   "チェーンの掃除と油差し | 600 円 | 直す所が無い",
+   "ブレーキの調整 | 800 円 | 直す所が無い",
+   "まとめて点検 | 1,200 円 | 直す所が無い",
+   "自転車を買う・乗り換える |  | ",
+   "手を入れる（ヘルメット・ホイール） |  | "
+  ],
+  "note": "",
+  "money": 1000,
+  "garage": {
+   "bikes": [
+    "light"
+   ],
+   "ride": "light",
+   "parts": [],
+   "helmet": null,
+   "wheels": null
+  },
+  "mass": 83,
+  "cda": 0.32,
+  "shopOut": "wait"
+ },
+ "bikesPage": {
+  "open": true,
+  "rows": [
+   "自転車: 軽量のロード",
+   "ヘルメット: ふつう",
+   "ホイール: ふつう"
+  ],
+  "items": [
+   "軽量のロード | 乗っている | 乗っている",
+   "クロモリ | 100,000 円 | ",
+   "エアロ | 200,000 円 | ",
+   "電動アシスト自転車 | 80,000 円 | ",
+   "整備・リアキャリアに戻る |  | "
+  ],
+  "note": "",
+  "money": 400000,
+  "garage": {
+   "bikes": [
+    "light"
+   ],
+   "ride": "light",
+   "parts": [],
+   "helmet": null,
+   "wheels": null
+  },
+  "mass": 83,
+  "cda": 0.32,
+  "shopOut": "wait"
+ },
+ "boughtEbike": {
+  "open": true,
+  "rows": [
+   "自転車: 電動アシスト自転車",
+   "ヘルメット: ふつう",
+   "ホイール: ふつう"
+  ],
+  "items": [
+   "軽量のロード | 乗り換える | ",
+   "クロモリ | 100,000 円 | ",
+   "エアロ | 200,000 円 | ",
+   "電動アシスト自転車 | 乗っている | 乗っている",
+   "整備・リアキャリアに戻る |  | "
+  ],
+  "note": "電動アシスト自転車を買った　−80,000 円",
+  "money": 320000,
+  "garage": {
+   "bikes": [
+    "light",
+    "ebike"
+   ],
+   "ride": "ebike",
+   "parts": [],
+   "helmet": null,
+   "wheels": null
+  },
+  "mass": 91,
+  "cda": 0.33,
+  "shopOut": "wait"
+ },
+ "parts": {
+  "open": true,
+  "rows": [
+   "自転車: 電動アシスト自転車",
+   "ヘルメット: エアロヘルメット",
+   "ホイール: エアロホイール"
+  ],
+  "items": [
+   "エアロヘルメット | 外す | ",
+   "エアロホイール | 外す | ",
+   "軽いホイール | 60,000 円 | ",
+   "整備・リアキャリアに戻る |  | "
+  ],
+  "note": "エアロヘルメットを付けた　−30,000 円",
+  "money": 210000,
+  "garage": {
+   "bikes": [
+    "light",
+    "ebike"
+   ],
+   "ride": "ebike",
+   "parts": [
+    "aeroHelmet",
+    "aeroWheels"
+   ],
+   "helmet": "aeroHelmet",
+   "wheels": "aeroWheels"
+  },
+  "mass": 91,
+  "cda": 0.317,
+  "shopOut": "wait"
+ },
+ "outfit": [
+  "電動アシスト自転車（自転車店で買う・替える）",
+  "エアロホイール（自転車店で買う・替える）"
+ ],
+ "riding": {
+  "speedKmh": 28,
+  "cda": 0.317,
+  "mass": 91
+ },
+ "reloaded": {
+  "garage": {
+   "bikes": [
+    "light",
+    "ebike"
+   ],
+   "ride": "ebike",
+   "parts": [
+    "aeroHelmet",
+    "aeroWheels"
+   ],
+   "helmet": "aeroHelmet",
+   "wheels": "aeroWheels"
+  },
+  "cda": 0.317,
+  "mass": 91
+ }
+}

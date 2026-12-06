@@ -1,467 +1,282 @@
 {
   "R": 260,
   "places": {
-    "odori": {
+    "port": {
       "pos": {
-        "x": 239,
-        "y": 20.9,
-        "z": 37
+        "x": -521,
+        "y": 2.5,
+        "z": 1459
       },
       "roadGaps": {
-        "samples": 6624,
+        "samples": 1975,
         "points": 0,
         "clusters": []
       },
       "streetGaps": {
-        "samples": 251,
+        "samples": 0,
         "points": 0,
         "clusters": []
       },
       "overlaps": {
         "items": {
-          "addr": 24,
-          "light": 93,
-          "tree": 194,
-          "sign": 227,
-          "guide": 1,
-          "pole": 8,
-          "yabane": 5,
-          "standSign": 6,
-          "vending": 5
+          "addr": 2,
+          "light": 18,
+          "tree": 85,
+          "sign": 29,
+          "pole": 21
         },
-        "pairs": 40,
-        "byPair": {
-          "sign-sign": 32,
-          "sign-tree": 8
-        },
-        "list": [
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 27.6,
-            "z": -87.6,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 21,
-            "z": -64.9,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 42.5,
-            "z": -7.2,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 66.9,
-            "z": -2.8,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 144.8,
-            "z": -87.6,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "tree",
-            "x": 167.9,
-            "z": -32.7,
-            "d": 0.45,
-            "la": "crosswalk"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 197.3,
-            "z": -25,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 234.1,
-            "z": 168.9,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 65.7,
-            "z": 119.5,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 91.7,
-            "z": 246.1,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 54.7,
-            "z": 58.2,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "tree",
-            "x": 54.5,
-            "z": 58.2,
-            "d": 0.45,
-            "la": "crosswalk"
-          },
-          {
-            "a": "sign",
-            "b": "tree",
-            "x": 65.4,
-            "z": 56.2,
-            "d": 0.45,
-            "la": "crosswalk"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 47.7,
-            "z": 78.8,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 169.9,
-            "z": 55.4,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 80.1,
-            "z": 184.6,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 103.3,
-            "z": 192.8,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 208.6,
-            "z": 249.7,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "tree",
-            "x": 54.5,
-            "z": 58.2,
-            "d": 0.4,
-            "la": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 310.7,
-            "z": -26.9,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 436.9,
-            "z": -12.7,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "tree",
-            "x": 450.8,
-            "z": -15.3,
-            "d": 0.45,
-            "la": "crosswalk"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 422.9,
-            "z": -83,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 453.2,
-            "z": -74.4,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 299.9,
-            "z": -105.3,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 275.4,
-            "z": -113.2,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 408.8,
-            "z": -157.1,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "tree",
-            "x": 310.9,
-            "z": -26.9,
-            "d": 0.4,
-            "la": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "tree",
-            "x": 436.7,
-            "z": -12.7,
-            "d": 0.4,
-            "la": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "tree",
-            "x": 422.7,
-            "z": -82.9,
-            "d": 0.4,
-            "la": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 331.3,
-            "z": 17.6,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 326.4,
-            "z": 38.1,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 301.5,
-            "z": 30.2,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 461.8,
-            "z": 116,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 359.1,
-            "z": 145,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 351.5,
-            "z": 164,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 448.3,
-            "z": 48,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 364,
-            "z": 230.3,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 339.5,
-            "z": 224,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          },
-          {
-            "a": "sign",
-            "b": "sign",
-            "x": 339.6,
-            "z": 104.1,
-            "d": 0.05,
-            "la": "crosswalk",
-            "lb": "noEntry"
-          }
-        ]
+        "pairs": 0,
+        "byPair": {},
+        "list": []
       },
       "buildings": {
-        "n": 147,
+        "n": 15,
         "floating03": 0,
         "floating1": 0,
         "worst": []
       },
       "walkers": {
-        "n": 118,
-        "off12": 104,
-        "floating": 90,
-        "sunk": 14,
-        "worst": [
+        "n": 14,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
+      },
+      "shots": [],
+      "errors": []
+    },
+    "cape": {
+      "pos": {
+        "x": 1888,
+        "y": 24.3,
+        "z": -177
+      },
+      "roadGaps": {
+        "samples": 1194,
+        "points": 0,
+        "clusters": []
+      },
+      "streetGaps": {
+        "samples": 0,
+        "points": 0,
+        "clusters": []
+      },
+      "overlaps": {
+        "items": {
+          "addr": 4,
+          "pole": 16,
+          "sign": 8,
+          "yabane": 13
+        },
+        "pairs": 0,
+        "byPair": {},
+        "list": []
+      },
+      "buildings": {
+        "n": 13,
+        "floating03": 0,
+        "floating1": 0,
+        "worst": []
+      },
+      "walkers": {
+        "n": 0,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
+      },
+      "shots": [],
+      "errors": []
+    },
+    "edge-se": {
+      "pos": {
+        "x": 1050,
+        "y": 9,
+        "z": 998
+      },
+      "roadGaps": {
+        "samples": 2232,
+        "points": 0,
+        "clusters": []
+      },
+      "streetGaps": {
+        "samples": 0,
+        "points": 0,
+        "clusters": []
+      },
+      "overlaps": {
+        "items": {
+          "addr": 4,
+          "sign": 31,
+          "pole": 30,
+          "light": 15,
+          "tree": 63,
+          "vending": 4
+        },
+        "pairs": 1,
+        "byPair": {
+          "pole-sign": 1
+        },
+        "list": [
           {
-            "x": 254.6,
-            "z": 94.3,
-            "y": 21.3,
-            "d": 0.47
-          },
-          {
-            "x": 119.8,
-            "z": -13.4,
-            "y": 20.36,
-            "d": 0.47
-          },
-          {
-            "x": 96.2,
-            "z": 3.6,
-            "y": 20.41,
-            "d": 0.47
-          },
-          {
-            "x": 293.9,
-            "z": 32.5,
-            "y": 20.87,
-            "d": 0.46
-          },
-          {
-            "x": 116.9,
-            "z": 66.5,
-            "y": 20.61,
-            "d": 0.46
-          },
-          {
-            "x": 375.6,
-            "z": -51,
-            "y": 20.59,
-            "d": 0.46
-          },
-          {
-            "x": 302.3,
-            "z": 154.9,
-            "y": 21.63,
-            "d": 0.45
-          },
-          {
-            "x": 371.4,
-            "z": 88.5,
-            "y": 21.26,
-            "d": 0.45
-          },
-          {
-            "x": 322.3,
-            "z": 151,
-            "y": 21.54,
-            "d": 0.45
-          },
-          {
-            "x": 241,
-            "z": -118,
-            "y": 19.97,
-            "d": 0.45
+            "a": "sign",
+            "b": "pole",
+            "x": 996.3,
+            "z": 1216,
+            "d": 0.05,
+            "la": "speed"
           }
         ]
+      },
+      "buildings": {
+        "n": 113,
+        "floating03": 0,
+        "floating1": 0,
+        "worst": []
+      },
+      "walkers": {
+        "n": 7,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
+      },
+      "shots": [
+        "artifacts/field/edge-se-ov0.png"
+      ],
+      "errors": []
+    },
+    "industry": {
+      "pos": {
+        "x": 1452,
+        "y": 9.2,
+        "z": 0
+      },
+      "roadGaps": {
+        "samples": 1842,
+        "points": 0,
+        "clusters": []
+      },
+      "streetGaps": {
+        "samples": 0,
+        "points": 0,
+        "clusters": []
+      },
+      "overlaps": {
+        "items": {
+          "sign": 22,
+          "pole": 10,
+          "light": 35,
+          "tree": 19,
+          "standSign": 1,
+          "vending": 1
+        },
+        "pairs": 0,
+        "byPair": {},
+        "list": []
+      },
+      "buildings": {
+        "n": 46,
+        "floating03": 0,
+        "floating1": 0,
+        "worst": []
+      },
+      "walkers": {
+        "n": 13,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
+      },
+      "shots": [],
+      "errors": []
+    },
+    "harbor-s": {
+      "pos": {
+        "x": -900,
+        "y": 2.5,
+        "z": 1538
+      },
+      "roadGaps": {
+        "samples": 2459,
+        "points": 0,
+        "clusters": []
+      },
+      "streetGaps": {
+        "samples": 0,
+        "points": 0,
+        "clusters": []
+      },
+      "overlaps": {
+        "items": {
+          "addr": 2,
+          "sign": 32,
+          "pole": 26,
+          "light": 40,
+          "tree": 130,
+          "vending": 3
+        },
+        "pairs": 0,
+        "byPair": {},
+        "list": []
+      },
+      "buildings": {
+        "n": 25,
+        "floating03": 0,
+        "floating1": 0,
+        "worst": []
+      },
+      "walkers": {
+        "n": 12,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
+      },
+      "shots": [],
+      "errors": []
+    },
+    "harbor-e": {
+      "pos": {
+        "x": 1808,
+        "y": 2.5,
+        "z": 650
+      },
+      "roadGaps": {
+        "samples": 2827,
+        "points": 0,
+        "clusters": []
+      },
+      "streetGaps": {
+        "samples": 0,
+        "points": 0,
+        "clusters": []
+      },
+      "overlaps": {
+        "items": {
+          "addr": 2,
+          "sign": 37,
+          "light": 9,
+          "pole": 29,
+          "tree": 88,
+          "vending": 2
+        },
+        "pairs": 0,
+        "byPair": {},
+        "list": []
+      },
+      "buildings": {
+        "n": 17,
+        "floating03": 0,
+        "floating1": 0,
+        "worst": []
+      },
+      "walkers": {
+        "n": 4,
+        "off12": 0,
+        "floating": 0,
+        "sunk": 0,
+        "worst": []
       },
       "shots": [],
       "errors": []

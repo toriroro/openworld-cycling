@@ -1,0 +1,1085 @@
+{
+ "errors": [],
+ "samples": [
+  {
+   "min": 0,
+   "heapMB": 127,
+   "geometries": 169,
+   "textures": 54,
+   "programs": 55,
+   "objects": 1211,
+   "dom": 862,
+   "audio": 0,
+   "station": "news",
+   "voices": 0,
+   "voiceDecodedS": 0,
+   "delivered": 0,
+   "pos": [
+    -123,
+    239
+   ]
+  },
+  {
+   "min": 0.5,
+   "heapMB": 133,
+   "geometries": 211,
+   "textures": 63,
+   "programs": 55,
+   "objects": 1205,
+   "dom": 873,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 59,
+   "delivered": 0,
+   "pos": [
+    189,
+    248
+   ]
+  },
+  {
+   "min": 1,
+   "heapMB": 156,
+   "geometries": 241,
+   "textures": 71,
+   "programs": 57,
+   "objects": 1209,
+   "dom": 917,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 59,
+   "delivered": 0,
+   "pos": [
+    248,
+    -71
+   ]
+  },
+  {
+   "min": 1.5,
+   "heapMB": 148,
+   "geometries": 262,
+   "textures": 76,
+   "programs": 57,
+   "objects": 1209,
+   "dom": 917,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 59,
+   "delivered": 0,
+   "pos": [
+    209,
+    -248
+   ]
+  },
+  {
+   "min": 2,
+   "heapMB": 158,
+   "geometries": 235,
+   "textures": 83,
+   "programs": 58,
+   "objects": 1194,
+   "dom": 917,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 125,
+   "delivered": 1,
+   "pos": [
+    206,
+    -376
+   ]
+  },
+  {
+   "min": 2.5,
+   "heapMB": 145,
+   "geometries": 226,
+   "textures": 89,
+   "programs": 58,
+   "objects": 1177,
+   "dom": 961,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 125,
+   "delivered": 1,
+   "pos": [
+    398,
+    -251
+   ]
+  },
+  {
+   "min": 3,
+   "heapMB": 151,
+   "geometries": 224,
+   "textures": 94,
+   "programs": 58,
+   "objects": 1178,
+   "dom": 851,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 125,
+   "delivered": 1,
+   "pos": [
+    502,
+    -19
+   ]
+  },
+  {
+   "min": 3.5,
+   "heapMB": 171,
+   "geometries": 251,
+   "textures": 96,
+   "programs": 58,
+   "objects": 1211,
+   "dom": 917,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 179,
+   "delivered": 1,
+   "pos": [
+    140,
+    3
+   ]
+  },
+  {
+   "min": 4,
+   "heapMB": 150,
+   "geometries": 265,
+   "textures": 97,
+   "programs": 57,
+   "objects": 1210,
+   "dom": 939,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 179,
+   "delivered": 2,
+   "pos": [
+    227,
+    124
+   ]
+  },
+  {
+   "min": 4.5,
+   "heapMB": 160,
+   "geometries": 254,
+   "textures": 98,
+   "programs": 58,
+   "objects": 1195,
+   "dom": 961,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 179,
+   "delivered": 2,
+   "pos": [
+    377,
+    213
+   ]
+  },
+  {
+   "min": 5,
+   "heapMB": 162,
+   "geometries": 254,
+   "textures": 102,
+   "programs": 57,
+   "objects": 1189,
+   "dom": 983,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 170,
+   "delivered": 2,
+   "pos": [
+    264,
+    376
+   ]
+  },
+  {
+   "min": 5.5,
+   "heapMB": 164,
+   "geometries": 242,
+   "textures": 107,
+   "programs": 58,
+   "objects": 1171,
+   "dom": 873,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 170,
+   "delivered": 3,
+   "pos": [
+    125,
+    494
+   ]
+  },
+  {
+   "min": 6,
+   "heapMB": 162,
+   "geometries": 266,
+   "textures": 107,
+   "programs": 58,
+   "objects": 1212,
+   "dom": 895,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 170,
+   "delivered": 3,
+   "pos": [
+    124,
+    185
+   ]
+  },
+  {
+   "min": 6.5,
+   "heapMB": 173,
+   "geometries": 266,
+   "textures": 108,
+   "programs": 58,
+   "objects": 1212,
+   "dom": 917,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 176,
+   "delivered": 3,
+   "pos": [
+    124,
+    -94
+   ]
+  },
+  {
+   "min": 7,
+   "heapMB": 159,
+   "geometries": 267,
+   "textures": 110,
+   "programs": 58,
+   "objects": 1214,
+   "dom": 983,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 176,
+   "delivered": 3,
+   "pos": [
+    -89,
+    -124
+   ]
+  },
+  {
+   "min": 7.5,
+   "heapMB": 151,
+   "geometries": 270,
+   "textures": 108,
+   "programs": 58,
+   "objects": 1208,
+   "dom": 961,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 176,
+   "delivered": 4,
+   "pos": [
+    -251,
+    -241
+   ]
+  },
+  {
+   "min": 8,
+   "heapMB": 151,
+   "geometries": 277,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1211,
+   "dom": 939,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 169,
+   "delivered": 4,
+   "pos": [
+    2,
+    -207
+   ]
+  },
+  {
+   "min": 8.5,
+   "heapMB": 152,
+   "geometries": 292,
+   "textures": 108,
+   "programs": 58,
+   "objects": 1216,
+   "dom": 961,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 169,
+   "delivered": 4,
+   "pos": [
+    13,
+    3
+   ]
+  },
+  {
+   "min": 9,
+   "heapMB": 192,
+   "geometries": 269,
+   "textures": 110,
+   "programs": 58,
+   "objects": 1212,
+   "dom": 983,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 169,
+   "delivered": 4,
+   "pos": [
+    -127,
+    -107
+   ]
+  },
+  {
+   "min": 9.5,
+   "heapMB": 167,
+   "geometries": 269,
+   "textures": 110,
+   "programs": 58,
+   "objects": 1210,
+   "dom": 983,
+   "audio": 0,
+   "station": "news",
+   "voices": 174,
+   "voiceDecodedS": 177,
+   "delivered": 5,
+   "pos": [
+    -126,
+    -361
+   ]
+  },
+  {
+   "min": 10,
+   "heapMB": 164,
+   "geometries": 266,
+   "textures": 110,
+   "programs": 58,
+   "objects": 1208,
+   "dom": 961,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 174,
+   "voiceDecodedS": 177,
+   "delivered": 5,
+   "pos": [
+    -248,
+    -200
+   ]
+  },
+  {
+   "min": 10.5,
+   "heapMB": 157,
+   "geometries": 263,
+   "textures": 110,
+   "programs": 58,
+   "objects": 1210,
+   "dom": 939,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 177,
+   "delivered": 5,
+   "pos": [
+    -248,
+    44
+   ]
+  },
+  {
+   "min": 11,
+   "heapMB": 168,
+   "geometries": 267,
+   "textures": 110,
+   "programs": 58,
+   "objects": 1211,
+   "dom": 961,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 177,
+   "delivered": 5,
+   "pos": [
+    -248,
+    290
+   ]
+  },
+  {
+   "min": 11.5,
+   "heapMB": 180,
+   "geometries": 257,
+   "textures": 108,
+   "programs": 58,
+   "objects": 1195,
+   "dom": 961,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 177,
+   "delivered": 5,
+   "pos": [
+    -98,
+    374
+   ]
+  },
+  {
+   "min": 12,
+   "heapMB": 162,
+   "geometries": 247,
+   "textures": 108,
+   "programs": 57,
+   "objects": 1191,
+   "dom": 939,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 177,
+   "delivered": 5,
+   "pos": [
+    249,
+    381
+   ]
+  },
+  {
+   "min": 12.5,
+   "heapMB": 151,
+   "geometries": 246,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1174,
+   "dom": 917,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 177,
+   "delivered": 6,
+   "pos": [
+    374,
+    478
+   ]
+  },
+  {
+   "min": 13,
+   "heapMB": 169,
+   "geometries": 255,
+   "textures": 105,
+   "programs": 58,
+   "objects": 1189,
+   "dom": 961,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 177,
+   "delivered": 6,
+   "pos": [
+    374,
+    231
+   ]
+  },
+  {
+   "min": 13.5,
+   "heapMB": 163,
+   "geometries": 263,
+   "textures": 102,
+   "programs": 58,
+   "objects": 1212,
+   "dom": 961,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 177,
+   "delivered": 6,
+   "pos": [
+    374,
+    -22
+   ]
+  },
+  {
+   "min": 14,
+   "heapMB": 160,
+   "geometries": 263,
+   "textures": 99,
+   "programs": 58,
+   "objects": 1195,
+   "dom": 961,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 178,
+   "delivered": 7,
+   "pos": [
+    344,
+    -248
+   ]
+  },
+  {
+   "min": 14.5,
+   "heapMB": 173,
+   "geometries": 271,
+   "textures": 98,
+   "programs": 57,
+   "objects": 1209,
+   "dom": 983,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 178,
+   "delivered": 7,
+   "pos": [
+    252,
+    -37
+   ]
+  },
+  {
+   "min": 15,
+   "heapMB": 172,
+   "geometries": 277,
+   "textures": 100,
+   "programs": 58,
+   "objects": 1211,
+   "dom": 1005,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 178,
+   "delivered": 7,
+   "pos": [
+    224,
+    127
+   ]
+  },
+  {
+   "min": 15.5,
+   "heapMB": 166,
+   "geometries": 273,
+   "textures": 100,
+   "programs": 58,
+   "objects": 1214,
+   "dom": 983,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 178,
+   "delivered": 7,
+   "pos": [
+    -27,
+    127
+   ]
+  },
+  {
+   "min": 16,
+   "heapMB": 161,
+   "geometries": 270,
+   "textures": 102,
+   "programs": 58,
+   "objects": 1211,
+   "dom": 983,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 178,
+   "delivered": 7,
+   "pos": [
+    -271,
+    127
+   ]
+  },
+  {
+   "min": 16.5,
+   "heapMB": 171,
+   "geometries": 246,
+   "textures": 102,
+   "programs": 58,
+   "objects": 1177,
+   "dom": 851,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 178,
+   "delivered": 7,
+   "pos": [
+    -502,
+    82
+   ]
+  },
+  {
+   "min": 17,
+   "heapMB": 156,
+   "geometries": 233,
+   "textures": 98,
+   "programs": 58,
+   "objects": 1171,
+   "dom": 851,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 164,
+   "delivered": 8,
+   "pos": [
+    -502,
+    -338
+   ]
+  },
+  {
+   "min": 17.5,
+   "heapMB": 174,
+   "geometries": 244,
+   "textures": 104,
+   "programs": 58,
+   "objects": 1189,
+   "dom": 895,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 164,
+   "delivered": 8,
+   "pos": [
+    -373,
+    -301
+   ]
+  },
+  {
+   "min": 18,
+   "heapMB": 161,
+   "geometries": 236,
+   "textures": 105,
+   "programs": 58,
+   "objects": 1192,
+   "dom": 917,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 164,
+   "delivered": 8,
+   "pos": [
+    -373,
+    -55
+   ]
+  },
+  {
+   "min": 18.5,
+   "heapMB": 173,
+   "geometries": 250,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1193,
+   "dom": 939,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 164,
+   "delivered": 8,
+   "pos": [
+    -373,
+    213
+   ]
+  },
+  {
+   "min": 19,
+   "heapMB": 172,
+   "geometries": 237,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1173,
+   "dom": 939,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 164,
+   "delivered": 8,
+   "pos": [
+    -487,
+    252
+   ]
+  },
+  {
+   "min": 19.5,
+   "heapMB": 164,
+   "geometries": 246,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1176,
+   "dom": 851,
+   "audio": 0,
+   "station": "shiokaze",
+   "voices": 365,
+   "voiceDecodedS": 168,
+   "delivered": 8,
+   "pos": [
+    -501,
+    42
+   ]
+  },
+  {
+   "min": 20,
+   "heapMB": 157,
+   "geometries": 236,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1170,
+   "dom": 851,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 365,
+   "voiceDecodedS": 168,
+   "delivered": 8,
+   "pos": [
+    -501,
+    -214
+   ]
+  },
+  {
+   "min": 20.5,
+   "heapMB": 169,
+   "geometries": 254,
+   "textures": 107,
+   "programs": 58,
+   "objects": 1191,
+   "dom": 895,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 177,
+   "delivered": 8,
+   "pos": [
+    -301,
+    -251
+   ]
+  },
+  {
+   "min": 21,
+   "heapMB": 196,
+   "geometries": 251,
+   "textures": 107,
+   "programs": 58,
+   "objects": 1190,
+   "dom": 917,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 180,
+   "delivered": 9,
+   "pos": [
+    -143,
+    -376
+   ]
+  },
+  {
+   "min": 21.5,
+   "heapMB": 179,
+   "geometries": 265,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1211,
+   "dom": 939,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 180,
+   "delivered": 9,
+   "pos": [
+    3,
+    -163
+   ]
+  },
+  {
+   "min": 22,
+   "heapMB": 166,
+   "geometries": 269,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1216,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 180,
+   "delivered": 9,
+   "pos": [
+    5,
+    62
+   ]
+  },
+  {
+   "min": 22.5,
+   "heapMB": 174,
+   "geometries": 270,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1213,
+   "dom": 939,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 180,
+   "delivered": 9,
+   "pos": [
+    155,
+    124
+   ]
+  },
+  {
+   "min": 23,
+   "heapMB": 165,
+   "geometries": 255,
+   "textures": 104,
+   "programs": 57,
+   "objects": 1192,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 180,
+   "delivered": 9,
+   "pos": [
+    373,
+    86
+   ]
+  },
+  {
+   "min": 23.5,
+   "heapMB": 181,
+   "geometries": 244,
+   "textures": 103,
+   "programs": 58,
+   "objects": 1193,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 169,
+   "delivered": 9,
+   "pos": [
+    374,
+    -334
+   ]
+  },
+  {
+   "min": 24,
+   "heapMB": 160,
+   "geometries": 243,
+   "textures": 102,
+   "programs": 58,
+   "objects": 1171,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 169,
+   "delivered": 10,
+   "pos": [
+    273,
+    -498
+   ]
+  },
+  {
+   "min": 24.5,
+   "heapMB": 181,
+   "geometries": 240,
+   "textures": 103,
+   "programs": 58,
+   "objects": 1175,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 169,
+   "delivered": 10,
+   "pos": [
+    127,
+    -403
+   ]
+  },
+  {
+   "min": 25,
+   "heapMB": 208,
+   "geometries": 266,
+   "textures": 105,
+   "programs": 58,
+   "objects": 1212,
+   "dom": 939,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 169,
+   "delivered": 10,
+   "pos": [
+    123,
+    -78
+   ]
+  },
+  {
+   "min": 25.5,
+   "heapMB": 174,
+   "geometries": 268,
+   "textures": 105,
+   "programs": 57,
+   "objects": 1211,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 169,
+   "delivered": 10,
+   "pos": [
+    251,
+    124
+   ]
+  },
+  {
+   "min": 26,
+   "heapMB": 169,
+   "geometries": 259,
+   "textures": 107,
+   "programs": 58,
+   "objects": 1193,
+   "dom": 939,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 169,
+   "delivered": 11,
+   "pos": [
+    374,
+    245
+   ]
+  },
+  {
+   "min": 26.5,
+   "heapMB": 184,
+   "geometries": 273,
+   "textures": 105,
+   "programs": 58,
+   "objects": 1209,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 169,
+   "delivered": 11,
+   "pos": [
+    135,
+    251
+   ]
+  },
+  {
+   "min": 27,
+   "heapMB": 169,
+   "geometries": 274,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1212,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 162,
+   "delivered": 11,
+   "pos": [
+    123,
+    0
+   ]
+  },
+  {
+   "min": 27.5,
+   "heapMB": 167,
+   "geometries": 271,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1210,
+   "dom": 983,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 162,
+   "delivered": 11,
+   "pos": [
+    124,
+    -178
+   ]
+  },
+  {
+   "min": 28,
+   "heapMB": 172,
+   "geometries": 278,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1211,
+   "dom": 1027,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 162,
+   "delivered": 11,
+   "pos": [
+    93,
+    -249
+   ]
+  },
+  {
+   "min": 28.5,
+   "heapMB": 173,
+   "geometries": 275,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1210,
+   "dom": 983,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 162,
+   "delivered": 11,
+   "pos": [
+    -7,
+    -250
+   ]
+  },
+  {
+   "min": 29,
+   "heapMB": 186,
+   "geometries": 267,
+   "textures": 106,
+   "programs": 58,
+   "objects": 1210,
+   "dom": 1005,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 162,
+   "delivered": 11,
+   "pos": [
+    -82,
+    -249
+   ]
+  },
+  {
+   "min": 29.5,
+   "heapMB": 175,
+   "geometries": 253,
+   "textures": 108,
+   "programs": 58,
+   "objects": 1189,
+   "dom": 961,
+   "audio": 0,
+   "station": "trivia",
+   "voices": 383,
+   "voiceDecodedS": 162,
+   "delivered": 12,
+   "pos": [
+    -375,
+    -312
+   ]
+  }
+ ]
+}

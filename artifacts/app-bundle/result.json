@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "failedLocal": [],
+  "blocked": {
+    "delivery-rivals.kaerukun-dev.workers.dev/api/config": 1,
+    "delivery-rivals.kaerukun-dev.workers.dev/api/island": 2
+  },
+  "opening": 3.5,
+  "home": 6.5,
+  "ride": 7.8,
+  "order": 1,
+  "delivered": 93.8
+}

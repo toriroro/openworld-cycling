@@ -1,0 +1,140 @@
+{
+ "errors": [],
+ "cases": [
+  {
+   "name": "voice-on",
+   "voice": true,
+   "index": 946,
+   "piece": "trivia.radio.long.space.24",
+   "parts": 8,
+   "gap": 202,
+   "loadedTrivia": [
+    "trivia.radio.long.space.31",
+    "trivia.radio.long.space.24"
+   ],
+   "loadedFiles": 15,
+   "played": 8,
+   "skipped": 0,
+   "failed": 0,
+   "bedLowSamples": 100,
+   "songTickers": 0,
+   "interludeTickers": 8,
+   "missingSamples": 0,
+   "notes": {
+    "bass": 46,
+    "hat": 92,
+    "kick": 23,
+    "stab": 184,
+    "lead": 54,
+    "jingle": 4,
+    "bed": 1040
+   },
+   "tickers": [
+    "はまなす雑学室",
+    "はまなす雑学室　♪ 間奏",
+    "はまなす雑学室　11:00　晴れ　今日の目当て 0 / 3",
+    "「星の小さな減光から惑星を探す」",
+    "はまなす雑学室　「星の小さな減光から惑星を探す」"
+   ]
+  },
+  {
+   "name": "voice-off",
+   "voice": false,
+   "index": 948,
+   "piece": "trivia.radio.long.space.07",
+   "parts": 7,
+   "gap": 183.8,
+   "loadedTrivia": [
+    "trivia.radio.long.space.24",
+    "trivia.animal.07"
+   ],
+   "loadedFiles": 17,
+   "played": 0,
+   "skipped": 0,
+   "failed": 0,
+   "bedLowSamples": 0,
+   "songTickers": 0,
+   "interludeTickers": 5,
+   "missingSamples": 0,
+   "notes": {
+    "bass": 32,
+    "hat": 64,
+    "kick": 16,
+    "stab": 128,
+    "lead": 37,
+    "jingle": 4,
+    "bed": 200
+   },
+   "tickers": [
+    "はまなす雑学室　「星の小さな減光から惑星を探す」",
+    "はまなす雑学室　♪ 間奏",
+    "はまなす雑学室　11:00　晴れ　今日の目当て 0 / 3",
+    "汐見ことは: 夕方の西の空で、まだほかの星がほとんど見えないうちから、白い点がしっかり輝くことがあります。金星です。地球から見るとたいへん明るいので、自分で光っている星のようにも感じますが、金星の白さは太陽の光を反射したもの。",
+    "はまなす雑学室　「夕空の金星、小さな三日月」",
+    "汐見ことは: 地球より太陽に近く、金星を包む雲も光をよく反射します。夕方に見えるときは宵の明星、明け方なら明けの明星と呼ばれます。呼び名が違っても、見ている惑星は同じです。"
+   ]
+  },
+  {
+   "name": "next-day",
+   "voice": true,
+   "index": 404,
+   "piece": "trivia.radio.long.econ.22",
+   "parts": 7,
+   "gap": 132.1,
+   "loadedTrivia": [
+    "trivia.animal.03",
+    "trivia.radio.long.econ.22"
+   ],
+   "loadedFiles": 16,
+   "played": 7,
+   "skipped": 0,
+   "failed": 0,
+   "bedLowSamples": 15,
+   "songTickers": 0,
+   "interludeTickers": 6,
+   "missingSamples": 0,
+   "notes": {
+    "bass": 32,
+    "hat": 64,
+    "kick": 16,
+    "stab": 128,
+    "lead": 37,
+    "jingle": 4,
+    "bed": 180
+   },
+   "tickers": [
+    "はまなす雑学室　「夕空の金星、小さな三日月」",
+    "はまなす雑学室　♪ 間奏",
+    "はまなす雑学室　11:00　晴れ　今日の目当て 0 / 3",
+    "「最後の一本道が長いわけ」"
+   ]
+  },
+  {
+   "name": "join-mid",
+   "voice": true,
+   "index": 948,
+   "piece": "trivia.radio.long.space.07",
+   "parts": 7,
+   "gap": 183.8,
+   "loadedTrivia": [
+    "trivia.radio.long.space.07",
+    "trivia.sea.02"
+   ],
+   "loadedFiles": 0,
+   "played": 5,
+   "skipped": 2,
+   "failed": 0,
+   "bedLowSamples": 23,
+   "songTickers": 0,
+   "interludeTickers": 0,
+   "missingSamples": 0,
+   "notes": {
+    "bed": 240
+   },
+   "tickers": [
+    "はまなす雑学室　11:00　晴れ　今日の目当て 0 / 3",
+    "「夕空の金星、小さな三日月」"
+   ]
+  }
+ ]
+}

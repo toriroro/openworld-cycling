@@ -1,0 +1,137 @@
+{
+  "spots": [
+    {
+      "name": "中心（起点）",
+      "at": {
+        "x": 40,
+        "z": -3
+      },
+      "urban": 1.5,
+      "cars": {
+        "before": 96,
+        "after": 150,
+        "radius": 500,
+        "max": 150
+      },
+      "walkers": {
+        "before": 86,
+        "after": 155,
+        "shownBefore": 86,
+        "shownAfter": 155
+      },
+      "handoverBikeS": 40,
+      "orderGap": 0.5
+    },
+    {
+      "name": "商店街の通り",
+      "at": {
+        "x": 752,
+        "z": 1
+      },
+      "urban": 1.5,
+      "cars": {
+        "before": 85,
+        "after": 130,
+        "radius": 500,
+        "max": 150
+      },
+      "walkers": {
+        "before": 77,
+        "after": 140,
+        "shownBefore": 77,
+        "shownAfter": 140
+      },
+      "handoverBikeS": 40,
+      "orderGap": 0.5
+    },
+    {
+      "name": "商店街の地区の裏（東6丁目・北2条）",
+      "at": {
+        "x": 752,
+        "z": -249
+      },
+      "urban": 1.13,
+      "cars": {
+        "before": 85,
+        "after": 126,
+        "radius": 500,
+        "max": 150
+      },
+      "walkers": {
+        "before": 37,
+        "after": 37,
+        "shownBefore": 37,
+        "shownAfter": 37
+      },
+      "handoverBikeS": 20,
+      "orderGap": 0.84
+    },
+    {
+      "name": "碁盤の中ほど（南6条）",
+      "at": {
+        "x": 60,
+        "z": 748
+      },
+      "urban": 1.13,
+      "cars": {
+        "before": 84,
+        "after": 113,
+        "radius": 500,
+        "max": 150
+      },
+      "walkers": {
+        "before": 66,
+        "after": 69,
+        "shownBefore": 66,
+        "shownAfter": 69
+      },
+      "handoverBikeS": 20,
+      "orderGap": 0.84
+    },
+    {
+      "name": "碁盤の縁（西10丁目）",
+      "at": {
+        "x": -1200,
+        "z": -3
+      },
+      "urban": 0.65,
+      "cars": {
+        "before": 56,
+        "after": 49,
+        "radius": 500,
+        "max": 150
+      },
+      "walkers": {
+        "before": 31,
+        "after": 31,
+        "shownBefore": 31,
+        "shownAfter": 31
+      },
+      "handoverBikeS": 20,
+      "orderGap": 1.43
+    },
+    {
+      "name": "港町",
+      "at": {
+        "x": -938,
+        "z": 1398
+      },
+      "urban": 0.41,
+      "cars": {
+        "before": 35,
+        "after": 23,
+        "radius": 500,
+        "max": 150
+      },
+      "walkers": {
+        "before": 25,
+        "after": 25,
+        "shownBefore": 25,
+        "shownAfter": 25
+      },
+      "handoverBikeS": 20,
+      "orderGap": 1.5
+    }
+  ],
+  "errors": []
+}

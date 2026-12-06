@@ -1,0 +1,39 @@
+{
+ "errors": [],
+ "first": {
+  "min": 0.5,
+  "heapMB": 133,
+  "geometries": 211,
+  "textures": 63,
+  "programs": 55,
+  "objects": 1205,
+  "dom": 873,
+  "audio": 0,
+  "station": "news",
+  "voices": 174,
+  "voiceDecodedS": 59,
+  "delivered": 0,
+  "pos": [
+   189,
+   248
+  ]
+ },
+ "last": {
+  "min": 29.5,
+  "heapMB": 175,
+  "geometries": 253,
+  "textures": 108,
+  "programs": 58,
+  "objects": 1189,
+  "dom": 961,
+  "audio": 0,
+  "station": "trivia",
+  "voices": 383,
+  "voiceDecodedS": 162,
+  "delivered": 12,
+  "pos": [
+   -375,
+   -312
+  ]
+ }
+}

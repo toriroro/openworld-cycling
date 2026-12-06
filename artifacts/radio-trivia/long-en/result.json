@@ -1,0 +1,139 @@
+{
+ "errors": [],
+ "cases": [
+  {
+   "name": "voice-on",
+   "voice": true,
+   "index": 982,
+   "piece": "trivia.radio.long.econ.30",
+   "parts": 7,
+   "gap": 136.1,
+   "loadedTrivia": [
+    "trivia.radio.long.space.20",
+    "trivia.radio.long.econ.30"
+   ],
+   "loadedFiles": 14,
+   "played": 7,
+   "skipped": 0,
+   "failed": 0,
+   "bedLowSamples": 66,
+   "songTickers": 10,
+   "interludeTickers": 0,
+   "missingSamples": 0,
+   "notes": {
+    "bass": 51,
+    "hat": 101,
+    "kick": 26,
+    "stab": 203,
+    "lead": 61,
+    "jingle": 4,
+    "bed": 720
+   },
+   "tickers": [
+    "Hamanasu Trivia Room",
+    "Hamanasu Trivia Room　♪ Interlude",
+    "Hamanasu Trivia Room  11:00  Clear  Today's goals 0 / 3",
+    "Trivia"
+   ]
+  },
+  {
+   "name": "voice-off",
+   "voice": false,
+   "index": 983,
+   "piece": "trivia.radio.long.space.33",
+   "parts": 8,
+   "gap": 199.3,
+   "loadedTrivia": [
+    "trivia.radio.long.econ.30",
+    "trivia.radio.long.space.33"
+   ],
+   "loadedFiles": 15,
+   "played": 0,
+   "skipped": 0,
+   "failed": 0,
+   "bedLowSamples": 0,
+   "songTickers": 5,
+   "interludeTickers": 0,
+   "missingSamples": 0,
+   "notes": {
+    "bass": 32,
+    "hat": 64,
+    "kick": 16,
+    "stab": 128,
+    "lead": 39,
+    "jingle": 4,
+    "bed": 200
+   },
+   "tickers": [
+    "Hamanasu Trivia Room　Trivia",
+    "Hamanasu Trivia Room　♪ Interlude",
+    "Hamanasu Trivia Room  11:00  Clear  Today's goals 0 / 3",
+    "Kotoha Shiomi: A pale green ribbon stretches across the dark sky, slowly curling like a curtain. That glow in footage of an aurora isn't town lights reflected off clouds.",
+    "Kotoha Shiomi: It comes from electrically charged particles in the space around Earth hitting atoms and molecules in the atmosphere. Before any glow appears, a stream of particles from the Sun is already interacting with Earth's own magnetic field."
+   ]
+  },
+  {
+   "name": "next-day",
+   "voice": true,
+   "index": 440,
+   "piece": "trivia.radio.long.space.07",
+   "parts": 7,
+   "gap": 183.8,
+   "loadedTrivia": [
+    "trivia.animal.07",
+    "trivia.radio.long.space.07"
+   ],
+   "loadedFiles": 16,
+   "played": 7,
+   "skipped": 0,
+   "failed": 0,
+   "bedLowSamples": 15,
+   "songTickers": 5,
+   "interludeTickers": 0,
+   "missingSamples": 0,
+   "notes": {
+    "bass": 32,
+    "hat": 64,
+    "kick": 16,
+    "stab": 128,
+    "lead": 40,
+    "jingle": 4,
+    "bed": 180
+   },
+   "tickers": [
+    "Hamanasu Trivia Room　Trivia",
+    "Hamanasu Trivia Room　♪ Interlude",
+    "Hamanasu Trivia Room  11:00  Clear  Today's goals 0 / 3",
+    "Trivia"
+   ]
+  },
+  {
+   "name": "join-mid",
+   "voice": true,
+   "index": 984,
+   "piece": "trivia.radio.long.space.12",
+   "parts": 8,
+   "gap": 178.4,
+   "loadedTrivia": [
+    "trivia.radio.long.space.12",
+    "trivia.animal.04"
+   ],
+   "loadedFiles": 0,
+   "played": 6,
+   "skipped": 2,
+   "failed": 0,
+   "bedLowSamples": 23,
+   "songTickers": 0,
+   "interludeTickers": 0,
+   "missingSamples": 0,
+   "notes": {
+    "bed": 240
+   },
+   "tickers": [
+    "Hamanasu Trivia Room  11:00  Clear  Today's goals 0 / 3",
+    "Hamanasu Trivia Room　Trivia",
+    "Trivia"
+   ]
+  }
+ ]
+}

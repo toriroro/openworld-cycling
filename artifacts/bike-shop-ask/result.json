@@ -1,0 +1,43 @@
+{
+ "errors": [],
+ "target": {
+  "id": "bike:9103161",
+  "x": -121.10252825603935,
+  "z": 235.9707079314933,
+  "d": 64
+ },
+ "tapped": {
+  "goal": "bike:9103161",
+  "enter": false,
+  "note": "自転車店へ経路を引いた"
+ },
+ "seconds": 12,
+ "arrived": {
+  "goal": null,
+  "speed": 0.9,
+  "shopOut": null,
+  "card": {
+   "title": "自転車店",
+   "items": [
+    "店に入る"
+   ],
+   "close": "閉じる"
+  }
+ },
+ "entered": {
+  "goal": null,
+  "speed": 0,
+  "shopOut": "wait",
+  "card": {
+   "title": "自転車店",
+   "items": [
+    "リアキャリア",
+    "空気を入れる",
+    "チェーンの掃除と油差し",
+    "ブレーキの調整",
+    "まとめて点検"
+   ],
+   "close": "配達に戻る"
+  }
+ }
+}

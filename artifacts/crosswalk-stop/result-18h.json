@@ -1,0 +1,30 @@
+{
+  "samples": 120,
+  "stoppedSamples": 1479,
+  "onWalkSamples": 0,
+  "events": {},
+  "examples": [],
+  "reloads": 0,
+  "junctionsWithWalks": 296,
+  "longestStopS": 26.5,
+  "traffic": {
+    "spawned": 229,
+    "removed": 144,
+    "overlaps": 1,
+    "bikeInto": 0,
+    "passes": 0,
+    "busStops": 0,
+    "yields": 51
+  },
+  "withScreenshotWait": {
+    "onWalkSamples": 0,
+    "events": {}
+  },
+  "shot": {
+    "id": 39,
+    "type": "keiTruck",
+    "toLine": 0.36,
+    "back": 6.75
+  },
+  "errors": []
+}

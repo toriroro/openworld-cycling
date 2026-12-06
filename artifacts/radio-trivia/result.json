@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "cases": [
+  {
+   "name": "voice-on",
+   "voice": true,
+   "index": 219,
+   "piece": "trivia.words.06",
+   "parts": 9,
+   "gap": 125.8,
+   "loadedTrivia": [
+    "trivia.words.10",
+    "trivia.words.06"
+   ],
+   "loadedFiles": 18,
+   "played": 9,
+   "skipped": 0,
+   "failed": 0,
+   "bedLowSamples": 61,
+   "songTickers": 0,
+   "interludeTickers": 9,
+   "missingSamples": 0,
+   "notes": {
+    "bass": 46,
+    "hat": 92,
+    "kick": 23,
+    "stab": 184,
+    "lead": 49,
+    "jingle": 4,
+    "bed": 660
+   },
+   "tickers": [
+    "はまなす雑学室",
+    "はまなす雑学室　♪ 間奏",
+    "はまなす雑学室　11:00　晴れ　今日の目当て 0 / 3",
+    "汐見文吾「ひらがなとカタカナの生まれ方」",
+    "はまなす雑学室　「ひらがなとカタカナの生まれ方」"
+   ]
+  },
+  {
+   "name": "voice-off",
+   "voice": false,
+   "index": 220,
+   "piece": "trivia.animal.08",
+   "parts": 9,
+   "gap": 171.4,
+   "loadedTrivia": [
+    "trivia.words.06",
+    "trivia.animal.08"
+   ],
+   "loadedFiles": 18,
+   "played": 0,
+   "skipped": 0,
+   "failed": 0,
+   "bedLowSamples": 0,
+   "songTickers": 0,
+   "interludeTickers": 6,
+   "missingSamples": 0,
+   "notes": {
+    "bass": 32,
+    "hat": 64,
+    "kick": 16,
+    "stab": 128,
+    "lead": 37,
+    "jingle": 4,
+    "bed": 220
+   },
+   "tickers": [
+    "はまなす雑学室　「ひらがなとカタカナの生まれ方」",
+    "はまなす雑学室　♪ 間奏",
+    "はまなす雑学室　11:00　晴れ　今日の目当て 0 / 3",
+    "汐見ことは: 冷たい風の吹く場所では、風を受ける面を少なくするだけでも、体から逃げる熱が変わってきます。遠く離れた南極には、仲間どうしで身を寄せ合いながら、冬を過ごす鳥がいます。コウテイペンギンというペンギンの仲間です。",
+    "はまなす雑学室　「ペンギンが身を寄せる冬」",
+    "汐見ことは: コウテイペンギンには、南極の冬に繁殖するという特徴があります。多くは、海に張った氷の上に集まって子育てを始めます。冬の寒さをしのぐだけではなく、その季節に次の世代を育てる準備も進めているというわけです。"
+   ]
+  }
+ ]
+}

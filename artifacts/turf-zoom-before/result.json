@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "shots": [
+    "far-12",
+    "mid-7",
+    "mid-4",
+    "near-2",
+    "near-1"
+  ],
+  "bar": {
+    "barLeft": 71,
+    "infoLeft": 71,
+    "barTop": 280
+  }
+}

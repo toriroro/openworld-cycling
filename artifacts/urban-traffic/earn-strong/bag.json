@@ -1,0 +1,6755 @@
+{
+  "ride": "bag",
+  "minutes": 60,
+  "errors": [],
+  "start": {
+    "driving": null,
+    "own": false,
+    "wallet": 1000,
+    "gear": "bag",
+    "ownCar": false,
+    "t": 5.466666666666728,
+    "money": 1000,
+    "delivered": 40,
+    "onTime": 40,
+    "energy": 1,
+    "legs": 1,
+    "odo": 0,
+    "fuel": null,
+    "carry": 1,
+    "holding": 0,
+    "areas": 7,
+    "resting": false
+  },
+  "stuck": {
+    "state": {
+      "driving": null,
+      "own": false,
+      "wallet": 2460,
+      "gear": "bag",
+      "ownCar": false,
+      "t": 1837.458333342924,
+      "money": 2460,
+      "delivered": 42,
+      "onTime": 42,
+      "energy": 0.9620238888868085,
+      "legs": 1,
+      "odo": 3127.9321752707197,
+      "fuel": null,
+      "carry": 1,
+      "holding": 0,
+      "areas": 7,
+      "resting": false
+    },
+    "goal": null
+  },
+  "end": {
+    "driving": null,
+    "own": false,
+    "wallet": 2460,
+    "gear": "bag",
+    "ownCar": false,
+    "t": 1838.9583333429432,
+    "money": 2460,
+    "delivered": 42,
+    "onTime": 42,
+    "energy": 0.9620238888868085,
+    "legs": 1,
+    "odo": 3127.9321752707197,
+    "fuel": null,
+    "carry": 1,
+    "holding": 0,
+    "areas": 7,
+    "resting": false
+  },
+  "accepted": [
+    {
+      "at": 0,
+      "no": 43,
+      "reward": 440,
+      "kind": "meal",
+      "km": 0.5,
+      "second": false,
+      "rows": 1
+    },
+    {
+      "at": 159,
+      "no": 50,
+      "reward": 570,
+      "kind": "meal",
+      "km": 0.8,
+      "second": false,
+      "rows": 8
+    }
+  ],
+  "events": [
+    {
+      "at": 159,
+      "what": "届けた 1 件目",
+      "money": 1480
+    },
+    {
+      "at": 330,
+      "what": "届けた 2 件目",
+      "money": 2460
+    }
+  ],
+  "trail": [
+    {
+      "t": 5,
+      "x": -123,
+      "z": 236,
+      "dir": "0,1",
+      "road": "h158_11",
+      "name": "",
+      "cls": 2,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj171",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 12,
+      "x": -123,
+      "z": 239,
+      "dir": "0,1",
+      "road": "h158_11",
+      "name": "",
+      "cls": 2,
+      "v": 0,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 4,
+        "goal": "h409_11",
+        "first": "hj171>h410_9"
+      },
+      "up": {
+        "j": "hj171",
+        "sel": 0,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 19,
+      "x": -123,
+      "z": 239,
+      "dir": "0,1",
+      "road": "h158_11",
+      "name": "",
+      "cls": 2,
+      "v": 0,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 4,
+        "goal": "h409_11",
+        "first": "hj171>h410_9"
+      },
+      "up": {
+        "j": "hj171",
+        "sel": 0,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 27,
+      "x": -123,
+      "z": 239,
+      "dir": "0,1",
+      "road": "h158_11",
+      "name": "",
+      "cls": 2,
+      "v": 0,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 4,
+        "goal": "h409_11",
+        "first": "hj171>h410_9"
+      },
+      "up": {
+        "j": "hj171",
+        "sel": 0,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 34,
+      "x": -121,
+      "z": 244,
+      "dir": "0.65,0.76",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 15,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h409_11",
+        "first": "hj193>h410_10"
+      },
+      "up": {
+        "j": "hj193",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 41,
+      "x": -65,
+      "z": 248,
+      "dir": "1,0",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 33,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h409_11",
+        "first": "hj193>h410_10"
+      },
+      "up": {
+        "j": "hj193",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 47,
+      "x": -40,
+      "z": 248,
+      "dir": "1,0",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 4,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h409_11",
+        "first": "hj193>h410_10"
+      },
+      "up": {
+        "j": "hj193",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 52,
+      "x": -37,
+      "z": 248,
+      "dir": "1,0",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 1,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h409_11",
+        "first": "hj193>h410_10"
+      },
+      "up": {
+        "j": "hj193",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 59,
+      "x": -34,
+      "z": 248,
+      "dir": "1,0",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 2,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h409_11",
+        "first": "hj193>h410_10"
+      },
+      "up": {
+        "j": "hj193",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 64,
+      "x": -28,
+      "z": 250,
+      "dir": "1,0",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 13,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h409_11",
+        "first": "hj193>h410_10"
+      },
+      "up": {
+        "j": "hj193",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 69,
+      "x": 5,
+      "z": 250,
+      "dir": "1,0",
+      "road": "h410_10",
+      "name": "",
+      "cls": 1,
+      "v": 34,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 2,
+        "goal": "h409_11",
+        "first": "hj215>h202_11"
+      },
+      "up": {
+        "j": "hj215",
+        "sel": 0,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 74,
+      "x": 57,
+      "z": 250,
+      "dir": "1,0",
+      "road": "h410_10",
+      "name": "",
+      "cls": 1,
+      "v": 39,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 2,
+        "goal": "h409_11",
+        "first": "hj215>h202_11"
+      },
+      "up": {
+        "j": "hj215",
+        "sel": 0,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 79,
+      "x": 109,
+      "z": 250,
+      "dir": "1,0",
+      "road": "h410_10",
+      "name": "",
+      "cls": 1,
+      "v": 27,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 2,
+        "goal": "h409_11",
+        "first": "hj215>h202_11"
+      },
+      "up": {
+        "j": "hj215",
+        "sel": 0,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 85,
+      "x": 125,
+      "z": 227,
+      "dir": "0,-1",
+      "road": "h202_11",
+      "name": "",
+      "cls": 2,
+      "v": 28,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 1,
+        "goal": "h409_11",
+        "first": "hj214>h409_11"
+      },
+      "up": {
+        "j": "hj214",
+        "sel": 2,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 90,
+      "x": 125,
+      "z": 178,
+      "dir": "0,-1",
+      "road": "h202_11",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        145,
+        125
+      ],
+      "reached": false,
+      "plan": {
+        "n": 1,
+        "goal": "h409_11",
+        "first": "hj214>h409_11"
+      },
+      "up": {
+        "j": "hj214",
+        "sel": 2,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 95,
+      "x": 126,
+      "z": 133,
+      "dir": "0.32,-0.95",
+      "road": "h409_11",
+      "name": "",
+      "cls": 2,
+      "v": 19,
+      "goal": null,
+      "reached": true,
+      "plan": null,
+      "up": {
+        "j": "hj235",
+        "sel": null,
+        "n": 3
+      },
+      "turn": true,
+      "held": "43:pickup:牛丼 たつ屋（南2東2）",
+      "out": false
+    },
+    {
+      "t": 100,
+      "x": 155,
+      "z": 124,
+      "dir": "1,0",
+      "road": "h409_11",
+      "name": "",
+      "cls": 2,
+      "v": 32,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 5,
+        "goal": "h245_5",
+        "first": "hj235>h409_12"
+      },
+      "up": {
+        "j": "hj235",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 107,
+      "x": 232,
+      "z": 124,
+      "dir": "1,0",
+      "road": "h409_11",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 5,
+        "goal": "h245_5",
+        "first": "hj235>h409_12"
+      },
+      "up": {
+        "j": "hj235",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 112,
+      "x": 288,
+      "z": 124,
+      "dir": "1,0",
+      "road": "h409_12",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 4,
+        "goal": "h245_5",
+        "first": "hj255>h245_8"
+      },
+      "up": {
+        "j": "hj255",
+        "sel": 0,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 117,
+      "x": 342,
+      "z": 124,
+      "dir": "1,0",
+      "road": "h409_12",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 4,
+        "goal": "h245_5",
+        "first": "hj255>h245_8"
+      },
+      "up": {
+        "j": "hj255",
+        "sel": 0,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 124,
+      "x": 374,
+      "z": 101,
+      "dir": "0,-1",
+      "road": "h245_8",
+      "name": "",
+      "cls": 2,
+      "v": 28,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h245_5",
+        "first": "hj254>h245_7"
+      },
+      "up": {
+        "j": "hj254",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 132,
+      "x": 374,
+      "z": 26,
+      "dir": "0,-1",
+      "road": "h245_8",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h245_5",
+        "first": "hj254>h245_7"
+      },
+      "up": {
+        "j": "hj254",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 139,
+      "x": 374,
+      "z": -55,
+      "dir": "0,-1",
+      "road": "h245_7",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 2,
+        "goal": "h245_5",
+        "first": "hj253>h245_6"
+      },
+      "up": {
+        "j": "hj253",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 144,
+      "x": 373,
+      "z": -110,
+      "dir": "0,-1",
+      "road": "h245_7",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 2,
+        "goal": "h245_5",
+        "first": "hj253>h245_6"
+      },
+      "up": {
+        "j": "hj253",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 149,
+      "x": 374,
+      "z": -166,
+      "dir": "0,-1",
+      "road": "h245_6",
+      "name": "",
+      "cls": 2,
+      "v": 40,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 1,
+        "goal": "h245_5",
+        "first": "hj252>h245_5"
+      },
+      "up": {
+        "j": "hj252",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 157,
+      "x": 374,
+      "z": -248,
+      "dir": "0,-1",
+      "road": "h245_5",
+      "name": "",
+      "cls": 2,
+      "v": 40,
+      "goal": [
+        375,
+        -313
+      ],
+      "reached": false,
+      "plan": {
+        "n": 0,
+        "goal": "h245_5",
+        "first": null
+      },
+      "up": {
+        "j": "hj251",
+        "sel": null,
+        "n": 3
+      },
+      "turn": true,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 162,
+      "x": 377,
+      "z": -303,
+      "dir": "0,-1",
+      "road": "h245_5",
+      "name": "",
+      "cls": 2,
+      "v": 40,
+      "goal": null,
+      "reached": true,
+      "plan": null,
+      "up": {
+        "j": "hj251",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "43:dropoff:北3条東4丁目",
+      "out": false
+    },
+    {
+      "t": 169,
+      "x": 377,
+      "z": -328,
+      "dir": "0,1",
+      "road": "h245_5",
+      "name": "",
+      "cls": 2,
+      "v": 26,
+      "goal": [
+        375,
+        177
+      ],
+      "reached": false,
+      "plan": {
+        "n": 4,
+        "goal": "h245_9",
+        "first": "hj252>h245_6"
+      },
+      "up": {
+        "j": "hj252",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:pickup:そば処（南2東3）",
+      "out": false
+    },
+    {
+      "t": 177,
+      "x": 377,
+      "z": -252,
+      "dir": "0,1",
+      "road": "h245_6",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        177
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h245_9",
+        "first": "hj253>h245_7"
+      },
+      "up": {
+        "j": "hj253",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "50:pickup:そば処（南2東3）",
+      "out": false
+    },
+    {
+      "t": 182,
+      "x": 377,
+      "z": -197,
+      "dir": "0,1",
+      "road": "h245_6",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        177
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h245_9",
+        "first": "hj253>h245_7"
+      },
+      "up": {
+        "j": "hj253",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:pickup:そば処（南2東3）",
+      "out": false
+    },
+    {
+      "t": 187,
+      "x": 377,
+      "z": -141,
+      "dir": "0,1",
+      "road": "h245_6",
+      "name": "",
+      "cls": 2,
+      "v": 39,
+      "goal": [
+        375,
+        177
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h245_9",
+        "first": "hj253>h245_7"
+      },
+      "up": {
+        "j": "hj253",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:pickup:そば処（南2東3）",
+      "out": false
+    },
+    {
+      "t": 195,
+      "x": 377,
+      "z": -59,
+      "dir": "0,1",
+      "road": "h245_7",
+      "name": "",
+      "cls": 2,
+      "v": 40,
+      "goal": [
+        375,
+        177
+      ],
+      "reached": false,
+      "plan": {
+        "n": 2,
+        "goal": "h245_9",
+        "first": "hj254>h245_8"
+      },
+      "up": {
+        "j": "hj254",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:pickup:そば処（南2東3）",
+      "out": false
+    },
+    {
+      "t": 200,
+      "x": 376,
+      "z": -3,
+      "dir": "0,1",
+      "road": "h245_8",
+      "name": "",
+      "cls": 2,
+      "v": 33,
+      "goal": [
+        375,
+        177
+      ],
+      "reached": false,
+      "plan": {
+        "n": 1,
+        "goal": "h245_9",
+        "first": "hj255>h245_9"
+      },
+      "up": {
+        "j": "hj255",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "50:pickup:そば処（南2東3）",
+      "out": false
+    },
+    {
+      "t": 205,
+      "x": 377,
+      "z": 42,
+      "dir": "0,1",
+      "road": "h245_8",
+      "name": "",
+      "cls": 2,
+      "v": 37,
+      "goal": [
+        375,
+        177
+      ],
+      "reached": false,
+      "plan": {
+        "n": 1,
+        "goal": "h245_9",
+        "first": "hj255>h245_9"
+      },
+      "up": {
+        "j": "hj255",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:pickup:そば処（南2東3）",
+      "out": false
+    },
+    {
+      "t": 212,
+      "x": 377,
+      "z": 117,
+      "dir": "0,1",
+      "road": "h245_9",
+      "name": "",
+      "cls": 2,
+      "v": 27,
+      "goal": [
+        375,
+        177
+      ],
+      "reached": false,
+      "plan": {
+        "n": 0,
+        "goal": "h245_9",
+        "first": null
+      },
+      "up": {
+        "j": "hj256",
+        "sel": null,
+        "n": 3
+      },
+      "turn": true,
+      "held": "50:pickup:そば処（南2東3）",
+      "out": false
+    },
+    {
+      "t": 220,
+      "x": 376,
+      "z": 182,
+      "dir": "0,1",
+      "road": "h245_9",
+      "name": "",
+      "cls": 2,
+      "v": 34,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 9,
+        "goal": "h97_9",
+        "first": "hj256>h410_12"
+      },
+      "up": {
+        "j": "hj256",
+        "sel": 2,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 227,
+      "x": 377,
+      "z": 222,
+      "dir": "0,1",
+      "road": "h245_9",
+      "name": "",
+      "cls": 2,
+      "v": 3,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 9,
+        "goal": "h97_9",
+        "first": "hj256>h410_12"
+      },
+      "up": {
+        "j": "hj256",
+        "sel": 2,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 235,
+      "x": 369,
+      "z": 249,
+      "dir": "-0.84,0.55",
+      "road": "h410_12",
+      "name": "",
+      "cls": 1,
+      "v": 25,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 8,
+        "goal": "h97_9",
+        "first": "hj236>h410_11"
+      },
+      "up": {
+        "j": "hj236",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 240,
+      "x": 328,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_12",
+      "name": "",
+      "cls": 1,
+      "v": 37,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 8,
+        "goal": "h97_9",
+        "first": "hj236>h410_11"
+      },
+      "up": {
+        "j": "hj236",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 247,
+      "x": 248,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_11",
+      "name": "",
+      "cls": 1,
+      "v": 39,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 7,
+        "goal": "h97_9",
+        "first": "hj215>h410_10"
+      },
+      "up": {
+        "j": "hj215",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 255,
+      "x": 166,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_11",
+      "name": "",
+      "cls": 1,
+      "v": 39,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 7,
+        "goal": "h97_9",
+        "first": "hj215>h410_10"
+      },
+      "up": {
+        "j": "hj215",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 262,
+      "x": 85,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_10",
+      "name": "",
+      "cls": 1,
+      "v": 40,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 6,
+        "goal": "h97_9",
+        "first": "hj193>h410_9"
+      },
+      "up": {
+        "j": "hj193",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 270,
+      "x": 3,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 40,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 5,
+        "goal": "h97_9",
+        "first": "hj171>h410_8"
+      },
+      "up": {
+        "j": "hj171",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 275,
+      "x": -54,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 40,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 5,
+        "goal": "h97_9",
+        "first": "hj171>h410_8"
+      },
+      "up": {
+        "j": "hj171",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 280,
+      "x": -111,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_9",
+      "name": "",
+      "cls": 1,
+      "v": 40,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 5,
+        "goal": "h97_9",
+        "first": "hj171>h410_8"
+      },
+      "up": {
+        "j": "hj171",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 288,
+      "x": -193,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_8",
+      "name": "",
+      "cls": 1,
+      "v": 40,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 4,
+        "goal": "h97_9",
+        "first": "hj150>h410_7"
+      },
+      "up": {
+        "j": "hj150",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 293,
+      "x": -247,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_7",
+      "name": "",
+      "cls": 1,
+      "v": 38,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h97_9",
+        "first": "hj130>h410_6"
+      },
+      "up": {
+        "j": "hj130",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 298,
+      "x": -302,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_7",
+      "name": "",
+      "cls": 1,
+      "v": 39,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h97_9",
+        "first": "hj130>h410_6"
+      },
+      "up": {
+        "j": "hj130",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 303,
+      "x": -357,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_7",
+      "name": "",
+      "cls": 1,
+      "v": 39,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 3,
+        "goal": "h97_9",
+        "first": "hj130>h410_6"
+      },
+      "up": {
+        "j": "hj130",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 310,
+      "x": -439,
+      "z": 252,
+      "dir": "-1,0",
+      "road": "h410_6",
+      "name": "",
+      "cls": 1,
+      "v": 39,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 2,
+        "goal": "h97_9",
+        "first": "hj110>h97_10"
+      },
+      "up": {
+        "j": "hj110",
+        "sel": 2,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 315,
+      "x": -489,
+      "z": 252,
+      "dir": "-1,-0.06",
+      "road": "h97_10",
+      "name": "",
+      "cls": 1,
+      "v": 23,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 1,
+        "goal": "h97_9",
+        "first": "hj109>h97_9"
+      },
+      "up": {
+        "j": "hj109",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": true,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 323,
+      "x": -502,
+      "z": 199,
+      "dir": "0,-1",
+      "road": "h97_10",
+      "name": "",
+      "cls": 1,
+      "v": 38,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 1,
+        "goal": "h97_9",
+        "first": "hj109>h97_9"
+      },
+      "up": {
+        "j": "hj109",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 328,
+      "x": -502,
+      "z": 143,
+      "dir": "0,-1",
+      "road": "h97_10",
+      "name": "",
+      "cls": 1,
+      "v": 39,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 1,
+        "goal": "h97_9",
+        "first": "hj109>h97_9"
+      },
+      "up": {
+        "j": "hj109",
+        "sel": 1,
+        "n": 3,
+        "byPlan": true
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 333,
+      "x": -498,
+      "z": 87,
+      "dir": "0,-1",
+      "road": "h97_9",
+      "name": "",
+      "cls": 1,
+      "v": 39,
+      "goal": [
+        -500,
+        62
+      ],
+      "reached": false,
+      "plan": {
+        "n": 0,
+        "goal": "h97_9",
+        "first": null
+      },
+      "up": {
+        "j": "hj108",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "50:dropoff:南1条西4丁目",
+      "out": false
+    },
+    {
+      "t": 339,
+      "x": -502,
+      "z": 33,
+      "dir": "0,-1",
+      "road": "h97_9",
+      "name": "",
+      "cls": 1,
+      "v": 36,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj108",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 344,
+      "x": -502,
+      "z": -15,
+      "dir": "0,-1",
+      "road": "h97_8",
+      "name": "",
+      "cls": 1,
+      "v": 32,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj107",
+        "sel": null,
+        "n": 3
+      },
+      "turn": true,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 349,
+      "x": -502,
+      "z": -59,
+      "dir": "0,-1",
+      "road": "h97_8",
+      "name": "",
+      "cls": 1,
+      "v": 28,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj107",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 354,
+      "x": -502,
+      "z": -98,
+      "dir": "0,-1",
+      "road": "h97_8",
+      "name": "",
+      "cls": 1,
+      "v": 25,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj107",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 359,
+      "x": -502,
+      "z": -128,
+      "dir": "0,-1",
+      "road": "h97_7",
+      "name": "",
+      "cls": 1,
+      "v": 20,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj106",
+        "sel": null,
+        "n": 3
+      },
+      "turn": true,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 365,
+      "x": -502,
+      "z": -156,
+      "dir": "0,-1",
+      "road": "h97_7",
+      "name": "",
+      "cls": 1,
+      "v": 18,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj106",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 370,
+      "x": -502,
+      "z": -181,
+      "dir": "0,-1",
+      "road": "h97_7",
+      "name": "",
+      "cls": 1,
+      "v": 16,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj106",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 375,
+      "x": -502,
+      "z": -202,
+      "dir": "0,-1",
+      "road": "h97_7",
+      "name": "",
+      "cls": 1,
+      "v": 15,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj106",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 380,
+      "x": -502,
+      "z": -223,
+      "dir": "0,-1",
+      "road": "h97_7",
+      "name": "",
+      "cls": 1,
+      "v": 13,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj106",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 388,
+      "x": -502,
+      "z": -248,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 11,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": true,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 393,
+      "x": -502,
+      "z": -263,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 10,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 398,
+      "x": -502,
+      "z": -277,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 9,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 405,
+      "x": -502,
+      "z": -294,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 8,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 410,
+      "x": -502,
+      "z": -304,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 7,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 415,
+      "x": -502,
+      "z": -312,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 6,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 423,
+      "x": -502,
+      "z": -323,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 4,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 430,
+      "x": -502,
+      "z": -330,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 3,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 438,
+      "x": -502,
+      "z": -335,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 2,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 445,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 450,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 458,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 463,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 470,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 478,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 483,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 490,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 497,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 503,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 510,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 518,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 525,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 530,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 537,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 545,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 550,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 557,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 565,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 572,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 580,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 587,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 594,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 602,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 609,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 614,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 622,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 627,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 634,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 639,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 644,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 651,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 659,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 666,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 674,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 681,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 686,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 694,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 701,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 708,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 716,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 721,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 728,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 736,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 741,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 748,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 756,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 763,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 770,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 778,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 783,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 791,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 798,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 806,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 813,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 820,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 828,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 835,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 843,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 850,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 855,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 862,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 870,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 877,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 885,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 892,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 900,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 907,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 912,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 920,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 927,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 932,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 940,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 947,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 952,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 959,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 964,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 972,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 979,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 984,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 989,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 997,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1004,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1009,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1017,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1024,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1029,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1034,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1039,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1045,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1052,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1059,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1064,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1069,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1074,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1079,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1087,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1092,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1099,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1104,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1112,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1119,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1127,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1132,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1137,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1142,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1147,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1152,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1159,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1164,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1169,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1174,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1179,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1184,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1189,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1194,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1199,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1204,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1209,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1217,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1222,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1227,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1232,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1239,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1247,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1254,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1261,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1266,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1271,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1279,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1284,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1289,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1296,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1301,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1309,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1316,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1321,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1326,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1334,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1341,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1346,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1351,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1356,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1361,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1366,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1371,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1376,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1381,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1386,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1391,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1396,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1401,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1406,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1414,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1419,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1424,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1431,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1436,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1444,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1449,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1456,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1464,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1471,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1476,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1481,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1489,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1496,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1501,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1506,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1511,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1516,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1523,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1529,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1536,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1541,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1546,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1551,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1556,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1563,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1568,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1573,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1581,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1586,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1593,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1601,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1608,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1613,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1621,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1628,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1633,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1641,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1648,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1653,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1658,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1663,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1668,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1673,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1678,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1683,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1688,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1693,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1701,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1706,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1711,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1716,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1721,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1726,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1731,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1736,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1741,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1748,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1755,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1760,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1768,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1773,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1778,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1785,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1793,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1800,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1808,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1815,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1822,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1827,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1832,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    },
+    {
+      "t": 1837,
+      "x": -502,
+      "z": -337,
+      "dir": "0,-1",
+      "road": "h97_6",
+      "name": "",
+      "cls": 1,
+      "v": 0,
+      "goal": null,
+      "reached": false,
+      "plan": null,
+      "up": {
+        "j": "hj105",
+        "sel": null,
+        "n": 3
+      },
+      "turn": false,
+      "held": "",
+      "out": false
+    }
+  ],
+  "summary": {
+    "hours": 0.51,
+    "delivered": 2,
+    "late": 0,
+    "second": 0,
+    "earned": 1460,
+    "perHour": 2867,
+    "km": 3.1,
+    "fuelYen": 0,
+    "perHourAfterFuel": 2867,
+    "energyEnd": 96,
+    "areas": 7,
+    "wallMin": 5.1
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "errors": [],
+ "delivery": {
+  "title": "配達アプリ",
+  "count": "1 件",
+  "shown": true
+ },
+ "radio": {
+  "title": "ラジオ",
+  "count": "1 件",
+  "shown": false
+ },
+ "back": {
+  "title": "配達アプリ",
+  "count": "1 件",
+  "shown": true
+ }
+}

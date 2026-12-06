@@ -1,0 +1,91 @@
+{
+ "cases": [
+  {
+   "lang": "ja",
+   "manifests": [
+    "/radio/voice/manifest.json"
+   ],
+   "voices": 209,
+   "voicesEn": 0,
+   "voicesJa": 209,
+   "sample": [
+    "/radio/voice/news/news.bridge.econ.1.m4a?v=24",
+    "/radio/voice/news/news.bridge.econ.10.m4a?v=24",
+    "/radio/voice/news/news.bridge.econ.11.m4a?v=24"
+   ],
+   "breaks": [
+    {
+     "station": "news",
+     "played": 10,
+     "skipped": 0,
+     "failed": 0,
+     "subtitles": []
+    },
+    {
+     "station": "trivia",
+     "played": 9,
+     "skipped": 0,
+     "failed": 0,
+     "subtitles": []
+    }
+   ],
+   "info": {
+    "on": true,
+    "loaded": 192,
+    "trivia": [
+     "trivia.sea.04",
+     "trivia.sea.08"
+    ],
+    "played": 21,
+    "skipped": 6,
+    "failed": 0,
+    "script": true
+   },
+   "errors": []
+  },
+  {
+   "lang": "en",
+   "manifests": [
+    "/radio/voice/manifest.json",
+    "/radio/voice-en/manifest.json"
+   ],
+   "voices": 210,
+   "voicesEn": 210,
+   "voicesJa": 0,
+   "sample": [
+    "/radio/voice-en/news/news.bridge.econ.1.m4a?v=en-24-42c9bded9629",
+    "/radio/voice-en/news/news.bridge.econ.10.m4a?v=en-24-42c9bded9629",
+    "/radio/voice-en/news/news.bridge.econ.11.m4a?v=en-24-42c9bded9629"
+   ],
+   "breaks": [
+    {
+     "station": "news",
+     "played": 10,
+     "skipped": 0,
+     "failed": 0,
+     "subtitles": []
+    },
+    {
+     "station": "trivia",
+     "played": 9,
+     "skipped": 0,
+     "failed": 0,
+     "subtitles": []
+    }
+   ],
+   "info": {
+    "on": true,
+    "loaded": 192,
+    "trivia": [
+     "trivia.sea.03",
+     "trivia.sea.08"
+    ],
+    "played": 27,
+    "skipped": 6,
+    "failed": 0,
+    "script": true
+   },
+   "errors": []
+  }
+ ]
+}

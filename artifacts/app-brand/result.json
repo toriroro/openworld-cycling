@@ -1,0 +1,74 @@
+{
+  "errors": [],
+  "apps": [
+    {
+      "id": "c0",
+      "name": "ひぐま出前",
+      "color": "#e6194b",
+      "style": "city",
+      "rate": {
+        "home": "114/152",
+        "other": "94/148",
+        "avg": 0.37
+      },
+      "title": "ひぐま出前",
+      "home": 1,
+      "judge": {
+        "yes": 2,
+        "no": 1
+      }
+    },
+    {
+      "id": "c1",
+      "name": "じゃがいもデリ",
+      "color": "#3c78d8",
+      "style": "island",
+      "rate": {
+        "home": "98/115",
+        "other": "88/185",
+        "avg": 0.39
+      },
+      "title": "じゃがいもデリ",
+      "home": 0,
+      "judge": {
+        "yes": 3,
+        "no": 1
+      }
+    },
+    {
+      "id": "c2",
+      "name": "ラッコ出前",
+      "color": "#f2c200",
+      "style": "errand",
+      "rate": {
+        "home": "20/20",
+        "other": "261/280",
+        "avg": 0.11
+      },
+      "title": "ラッコ出前",
+      "home": 0,
+      "judge": {
+        "yes": 3,
+        "no": 1
+      }
+    },
+    {
+      "id": "c3",
+      "name": "しまごはん",
+      "color": "#3cb44b",
+      "style": "far",
+      "rate": {
+        "home": "4/4",
+        "other": "211/296",
+        "avg": 0.13
+      },
+      "title": "しまごはん",
+      "home": 0,
+      "judge": {
+        "yes": 3,
+        "no": 1
+      }
+    }
+  ],
+  "individual": "配達アプリ"
+}

@@ -1,0 +1,262 @@
+{
+ "errors": [],
+ "a0": {
+  "inside": "bike",
+  "spot": "counter",
+  "card": true,
+  "kind": "bike",
+  "items": [
+   "リアキャリア",
+   "空気を入れる",
+   "チェーンの掃除と油差し",
+   "ブレーキの調整",
+   "まとめて点検",
+   "自転車を買う・乗り換える",
+   "手を入れる（ヘルメット・ホイール）"
+  ],
+  "say": null,
+  "money": 1000,
+  "driving": null,
+  "shopOut": "wait"
+ },
+ "a1": {
+  "inside": "bike",
+  "spot": "counter",
+  "card": true,
+  "kind": "bike",
+  "items": [
+   "リアキャリア",
+   "空気を入れる",
+   "チェーンの掃除と油差し",
+   "ブレーキの調整",
+   "まとめて点検",
+   "自転車を買う・乗り換える",
+   "手を入れる（ヘルメット・ホイール）"
+  ],
+  "say": null,
+  "money": 1000,
+  "driving": null,
+  "shopOut": "wait"
+ },
+ "a2": {
+  "inside": "bike",
+  "spot": "bikes",
+  "card": true,
+  "kind": "bike",
+  "items": [
+   "軽量のロード",
+   "クロモリ",
+   "エアロ",
+   "電動アシスト自転車",
+   "整備・リアキャリアに戻る"
+  ],
+  "say": null,
+  "money": 400000,
+  "driving": null,
+  "shopOut": "wait"
+ },
+ "a3": {
+  "inside": "bike",
+  "spot": "bike:ebike",
+  "card": true,
+  "kind": "bike",
+  "items": [
+   "軽量のロード",
+   "クロモリ",
+   "エアロ",
+   "電動アシスト自転車",
+   "整備・リアキャリアに戻る"
+  ],
+  "say": "電動アシスト自転車だね、毎度あり！ 調整はしておいたよ。",
+  "money": 320000,
+  "driving": null,
+  "shopOut": "wait"
+ },
+ "a4": {
+  "inside": "bike",
+  "spot": "parts",
+  "card": true,
+  "kind": "bike",
+  "items": [
+   "エアロヘルメット",
+   "エアロホイール",
+   "軽いホイール",
+   "整備・リアキャリアに戻る"
+  ],
+  "say": null,
+  "money": 320000,
+  "driving": null,
+  "shopOut": "wait"
+ },
+ "a5": {
+  "inside": "bike",
+  "spot": "part:aeroWheels",
+  "card": true,
+  "kind": "bike",
+  "items": [
+   "エアロヘルメット",
+   "エアロホイール",
+   "軽いホイール",
+   "整備・リアキャリアに戻る"
+  ],
+  "say": "エアロホイール、付けておいたよ。毎度あり！",
+  "money": 240000,
+  "driving": null,
+  "shopOut": "wait"
+ },
+ "a5b": {
+  "inside": "bike",
+  "spot": "part:aeroHelmet",
+  "card": true,
+  "kind": "bike",
+  "items": [
+   "エアロヘルメット",
+   "エアロホイール",
+   "軽いホイール",
+   "整備・リアキャリアに戻る"
+  ],
+  "say": "エアロヘルメット、付けておいたよ。毎度あり！",
+  "money": 210000,
+  "driving": null,
+  "shopOut": "wait"
+ },
+ "a6": {
+  "inside": "bike",
+  "spot": "counter",
+  "card": true,
+  "kind": "bike",
+  "items": [
+   "リアキャリア",
+   "空気を入れる",
+   "チェーンの掃除と油差し",
+   "ブレーキの調整",
+   "まとめて点検",
+   "自転車を買う・乗り換える",
+   "手を入れる（ヘルメット・ホイール）"
+  ],
+  "say": null,
+  "money": 210000,
+  "driving": null,
+  "shopOut": "wait"
+ },
+ "tap": false,
+ "fps": 61,
+ "stats": {
+  "calls": 17,
+  "triangles": 29542
+ },
+ "a7": {
+  "inside": null,
+  "spot": "counter",
+  "card": false,
+  "kind": null,
+  "items": [
+   "リアキャリア",
+   "空気を入れる",
+   "チェーンの掃除と油差し",
+   "ブレーキの調整",
+   "まとめて点検",
+   "自転車を買う・乗り換える",
+   "手を入れる（ヘルメット・ホイール）"
+  ],
+  "say": null,
+  "money": 210000,
+  "driving": null,
+  "shopOut": "walk"
+ },
+ "garage": "garage:9563074",
+ "b0": {
+  "inside": "garage",
+  "spot": "lift",
+  "card": true,
+  "kind": "garage",
+  "items": [
+   "空気を入れる",
+   "中古車を買う"
+  ],
+  "say": "いらっしゃい。給油も整備も、中古車も見ていってね。",
+  "money": 50000,
+  "driving": null,
+  "shopOut": null
+ },
+ "b1": {
+  "inside": "garage",
+  "spot": "lift",
+  "card": true,
+  "kind": "garage",
+  "items": [
+   "空気を入れる",
+   "中古車を買う"
+  ],
+  "say": null,
+  "money": 50000,
+  "driving": null,
+  "shopOut": null
+ },
+ "b2": {
+  "inside": "garage",
+  "spot": "cars",
+  "card": true,
+  "kind": "garage",
+  "items": [
+   "中古の軽自動車（譲ってもらう）",
+   "空気入れに戻る"
+  ],
+  "say": null,
+  "money": 50000,
+  "driving": null,
+  "shopOut": null
+ },
+ "b3": {
+  "inside": null,
+  "spot": "car:kei",
+  "card": false,
+  "kind": null,
+  "items": [
+   "中古の軽自動車（譲ってもらう）",
+   "給油・整備に戻る"
+  ],
+  "say": null,
+  "money": 40000,
+  "driving": "kei",
+  "shopOut": null
+ },
+ "b4": {
+  "inside": "garage",
+  "spot": "lift",
+  "card": true,
+  "kind": "garage",
+  "items": [
+   "満タンに給油",
+   "タイヤに空気を入れる",
+   "オイル交換",
+   "ブレーキの点検と調整",
+   "まとめて点検（給油も）",
+   "付け替え（荷室の棚・冬タイヤ・塗装）",
+   "中古車を買う"
+  ],
+  "say": null,
+  "money": 40000,
+  "driving": "kei",
+  "shopOut": null
+ },
+ "b5": {
+  "inside": null,
+  "spot": "lift",
+  "card": false,
+  "kind": null,
+  "items": [
+   "満タンに給油",
+   "タイヤに空気を入れる",
+   "オイル交換",
+   "ブレーキの点検と調整",
+   "まとめて点検（給油も）",
+   "付け替え（荷室の棚・冬タイヤ・塗装）",
+   "中古車を買う"
+  ],
+  "say": null,
+  "money": 40000,
+  "driving": "kei",
+  "shopOut": null
+ }
+}

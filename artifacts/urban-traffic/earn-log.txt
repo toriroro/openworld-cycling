@@ -1,0 +1,1 @@
+{"hours":1,"delivered":20,"late":0,"second":0,"earned":15350,"perHour":15343,"km":29.7,"fuelYen":0,"perHourAfterFuel":15343,"energyEnd":51,"areas":7,"wallMin":10.01}

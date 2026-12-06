@@ -1,0 +1,35 @@
+{
+ "entities": [
+  {
+   "name": "ひぐま出前",
+   "color": "#e6194b",
+   "area": 5723600,
+   "chomes": 233
+  },
+  {
+   "name": "じゃがいもデリ",
+   "color": "#3c78d8",
+   "area": 6139200,
+   "chomes": 216
+  },
+  {
+   "name": "ラッコ出前",
+   "color": "#f2c200",
+   "area": 72000,
+   "chomes": 5
+  },
+  {
+   "name": "しまごはん",
+   "color": "#3cb44b",
+   "area": 910400,
+   "chomes": 35
+  },
+  {
+   "name": "あなた（個人）",
+   "color": "#ffffff",
+   "area": 0,
+   "chomes": 0
+  }
+ ],
+ "close": 489
+}

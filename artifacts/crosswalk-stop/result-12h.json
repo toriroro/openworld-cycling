@@ -1,0 +1,24 @@
+{
+  "samples": 300,
+  "stoppedSamples": 2476,
+  "onWalkSamples": 0,
+  "events": {},
+  "examples": [],
+  "reloads": 0,
+  "junctionsWithWalks": 296,
+  "longestStopS": 33,
+  "traffic": {
+    "spawned": 289,
+    "removed": 242,
+    "overlaps": 0,
+    "bikeInto": 0,
+    "passes": 6,
+    "busStops": 0,
+    "yields": 81
+  },
+  "withScreenshotWait": {
+    "onWalkSamples": 0,
+    "events": {}
+  },
+  "errors": []
+}

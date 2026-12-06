@@ -1,0 +1,74 @@
+{"before":{"action":null,"goal":true,"speed":1.3,"energy":40,"money":1000,"card":null},"arrived":{"action":null,"goal":false,"speed":0,"energy":40,"money":1000,"card":{"title":"自販機","items":["水","スポーツドリンク","缶コーヒー"],"note":""}},"seconds":12}
+{"stageGuide":false,"restCard":false,"phoneItems":2,"phoneHidden":"phone folded has-items","coach":[]}
+{
+ "errors": [],
+ "before": {
+  "action": null,
+  "goal": true,
+  "speed": 1.3,
+  "energy": 40,
+  "money": 1000,
+  "card": null
+ },
+ "seconds": 12,
+ "arrived": {
+  "action": null,
+  "goal": false,
+  "speed": 0,
+  "energy": 40,
+  "money": 1000,
+  "card": {
+   "title": "自販機",
+   "items": [
+    "水",
+    "スポーツドリンク",
+    "缶コーヒー"
+   ],
+   "note": ""
+  }
+ },
+ "drinking": {
+  "action": {
+   "kind": "vending",
+   "item": "水",
+   "keep": true
+  },
+  "goal": false,
+  "speed": 0,
+  "energy": 40,
+  "money": 1000,
+  "card": null
+ },
+ "drank": {
+  "action": null,
+  "goal": false,
+  "speed": 0,
+  "energy": 50,
+  "money": 900,
+  "card": {
+   "title": "自販機",
+   "items": [
+    "水",
+    "スポーツドリンク",
+    "缶コーヒー"
+   ],
+   "note": "水　20 秒経った"
+  }
+ },
+ "orders": 1,
+ "screen": {
+  "stageGuide": false,
+  "restCard": false,
+  "phoneItems": 2,
+  "phoneHidden": "phone folded has-items",
+  "coach": []
+ },
+ "coachSeen": [
+  "交差点の手前に出る矢印を押すと、そこで右や左に曲がれるよ。経路と違う向きなら、曲がった先から経路を引き直すよ。"
+ ],
+ "turnArrows": {
+  "text": "交差点の手前に出る矢印を押すと、そこで右や左に曲がれるよ。経路と違う向きなら、曲がった先から経路を引き直すよ。",
+  "choices": 3,
+  "pace": 2
+ }
+}

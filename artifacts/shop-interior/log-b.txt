@@ -1,0 +1,98 @@
+{
+ "errors": [],
+ "garage": "garage:9563074",
+ "b0": {
+  "inside": "garage",
+  "spot": "lift",
+  "card": true,
+  "kind": "garage",
+  "items": [
+   "空気を入れる",
+   "中古車を買う"
+  ],
+  "say": "いらっしゃい。給油も整備も、中古車も見ていってね。",
+  "money": 50000,
+  "driving": null,
+  "shopOut": null
+ },
+ "b1": {
+  "inside": "garage",
+  "spot": "lift",
+  "card": true,
+  "kind": "garage",
+  "items": [
+   "空気を入れる",
+   "中古車を買う"
+  ],
+  "say": null,
+  "money": 50000,
+  "driving": null,
+  "shopOut": null
+ },
+ "b2": {
+  "inside": "garage",
+  "spot": "cars",
+  "card": true,
+  "kind": "garage",
+  "items": [
+   "中古の軽自動車（譲ってもらう）",
+   "空気入れに戻る"
+  ],
+  "say": null,
+  "money": 50000,
+  "driving": null,
+  "shopOut": null
+ },
+ "b3": {
+  "inside": null,
+  "spot": "car:kei",
+  "card": false,
+  "kind": null,
+  "items": [
+   "中古の軽自動車（譲ってもらう）",
+   "給油・整備に戻る"
+  ],
+  "say": null,
+  "money": 40000,
+  "driving": "kei",
+  "shopOut": null
+ },
+ "b4": {
+  "inside": "garage",
+  "spot": "lift",
+  "card": true,
+  "kind": "garage",
+  "items": [
+   "満タンに給油",
+   "タイヤに空気を入れる",
+   "オイル交換",
+   "ブレーキの点検と調整",
+   "まとめて点検（給油も）",
+   "付け替え（荷室の棚・冬タイヤ・塗装）",
+   "中古車を買う"
+  ],
+  "say": null,
+  "money": 40000,
+  "driving": "kei",
+  "shopOut": null
+ },
+ "b5": {
+  "inside": null,
+  "spot": "lift",
+  "card": false,
+  "kind": null,
+  "items": [
+   "満タンに給油",
+   "タイヤに空気を入れる",
+   "オイル交換",
+   "ブレーキの点検と調整",
+   "まとめて点検（給油も）",
+   "付け替え（荷室の棚・冬タイヤ・塗装）",
+   "中古車を買う"
+  ],
+  "say": null,
+  "money": 40000,
+  "driving": "kei",
+  "shopOut": null
+ }
+}

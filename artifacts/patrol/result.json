@@ -1,0 +1,51 @@
+{
+  "errors": [],
+  "appear": [
+    {
+      "s": 17.1,
+      "d": 498
+    },
+    {
+      "s": 31.5,
+      "d": 498
+    }
+  ],
+  "moved": 5,
+  "samples": [
+    {
+      "live": 0,
+      "n": 5,
+      "policeCars": 0
+    },
+    {
+      "live": 0,
+      "n": 5,
+      "policeCars": 0
+    },
+    {
+      "live": 0,
+      "n": 5,
+      "policeCars": 0
+    },
+    {
+      "live": 1,
+      "n": 5,
+      "policeCars": 1
+    },
+    {
+      "live": 1,
+      "n": 5,
+      "policeCars": 1
+    },
+    {
+      "live": 1,
+      "n": 5,
+      "policeCars": 1
+    }
+  ],
+  "count": 5,
+  "afterTeleport": [
+    470
+  ],
+  "suddenNear": []
+}

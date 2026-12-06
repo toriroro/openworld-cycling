@@ -1,0 +1,23 @@
+{
+  "errors": [],
+  "grew": [
+    {
+      "k": "storage 256x96 canvas at plateTexture (/src/render/address-signs.ts:17:21) < at AddressSignView.material (/src/render/address-signs.ts:100:9) < at AddressSignView.update (/src/render/address-signs.ts:130:21)",
+      "a": 22,
+      "b": 36
+    },
+    {
+      "k": "storage 16x16 data Float32Array",
+      "a": 4,
+      "b": 6
+    }
+  ],
+  "at1": {
+    "info": 69,
+    "total": 73
+  },
+  "end": {
+    "info": 85,
+    "total": 89
+  }
+}
