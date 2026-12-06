@@ -37,7 +37,10 @@ describe("画質の段", () => {
   it("高は影を細かく、省エネは 30fps に抑えて画素を減らす", () => {
     expect(QUALITY_PROFILES.high.shadowMap).toBeGreaterThan(QUALITY_PROFILES.standard.shadowMap);
     expect(QUALITY_PROFILES.eco.maxFps).toBe(30);
-    expect(pixelRatioFor("eco", 3)).toBeLessThan(1);
+    // 省エネの画素は iPhone（倍率 3）で 1.0（0.8 では粗すぎた。2026-12-06 の iPhone での確かめ）
+    expect(pixelRatioFor("eco", 3)).toBeCloseTo(1);
+    // 距離は縮めても、足もとの細かい地面の範囲は軽と同じ
+    expect(terrainRangesFor("eco", RANGES_STANDARD, RANGES_LIGHT).splitMid).toBe(RANGES_LIGHT.splitMid);
     // 画素の少ない端末では端末のまま（上限で止めるだけ）
     expect(pixelRatioFor("high", 1)).toBe(1);
   });

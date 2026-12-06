@@ -45,7 +45,7 @@ const info = (page) =>
     };
   });
 
-for (const q of ["high", "standard", "light", "eco"]) {
+for (const q of (process.env.LEVELS || "high,standard,light,eco").split(",")) {
   const { ctx, page } = await open(q);
   r.levels[q] = await info(page);
   await page.screenshot({ path: `${out}/${q}.png` });

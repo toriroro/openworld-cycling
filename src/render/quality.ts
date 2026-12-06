@@ -80,11 +80,13 @@ export const QUALITY_PROFILES: Record<Quality, QualityProfile> = {
     police: POLICE.fleetLight,
     maxFps: null,
   },
+  // 2026-12-06 の iPhone での確かめ（ユーザー「省エネはガビガビすぎる。画質を少し戻して描画距離を短く」）:
+  // 画素の倍率を 0.8 → 1.0（iPhone。軽は 1.125）に戻し、見える距離を 0.7 → 0.6 倍に縮めた
   eco: {
     lite: true,
-    reach: 0.7,
-    pixelCap: 1,
-    pixelScale: 0.8,
+    reach: 0.6,
+    pixelCap: 1.5,
+    pixelScale: 2 / 3,
     shadowMap: 0,
     vegDensity: 0.3,
     vegCount: 0.6,
@@ -102,13 +104,13 @@ export function pixelRatioFor(q: Quality, dpr: number): number {
   return Math.min(dpr || 1, p.pixelCap) * p.pixelScale;
 }
 
-/** 地形の距離（標準・軽量の距離に reach を掛ける） */
+/** 地形の距離（標準・軽量の距離に reach を掛ける。縮める時も足もとの細かい地面の範囲 splitMid はそのまま） */
 export function terrainRangesFor(q: Quality, standard: TerrainRanges, light: TerrainRanges): TerrainRanges {
   const p = QUALITY_PROFILES[q];
   const base = p.lite ? light : standard;
   if (p.reach === 1) return base;
   const out = { ...base };
-  for (const k of Object.keys(out) as (keyof TerrainRanges)[]) out[k] = Math.round(base[k] * p.reach);
+  for (const k of Object.keys(out) as (keyof TerrainRanges)[]) if (!(k === "splitMid" && p.reach < 1)) out[k] = Math.round(base[k] * p.reach);
   return out;
 }
 

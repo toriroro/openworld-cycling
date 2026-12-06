@@ -1,0 +1,31 @@
+{
+  "errors": [],
+  "levels": {
+    "light": {
+      "quality": "light",
+      "triangles": 559795,
+      "calls": 168,
+      "buffer": "983×384",
+      "pixelRatio": 1.125,
+      "shadows": false,
+      "terrainFar": 12000,
+      "traffic": {
+        "radius": 320,
+        "max": 50
+      }
+    },
+    "eco": {
+      "quality": "eco",
+      "triangles": 364520,
+      "calls": 127,
+      "buffer": "874×342",
+      "pixelRatio": 1,
+      "shadows": false,
+      "terrainFar": 7200,
+      "traffic": {
+        "radius": 260,
+        "max": 30
+      }
+    }
+  }
+}
