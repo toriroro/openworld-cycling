@@ -146,9 +146,10 @@ export class RealPoles {
     this.poolMat = poolMaterial(this.lights);
   }
 
-  setQuality(light: boolean) {
-    this.range = light ? 260 : 450;
-    this.shadowRange = light ? 0 : 220;
+  /** reach は見える距離の倍率（画質の段。src/render/quality.ts） */
+  setQuality(light: boolean, reach = 1) {
+    this.range = (light ? 260 : 450) * reach;
+    this.shadowRange = light ? 0 : 220 * reach;
     this.key = "";
     this.lastT = 0;
   }

@@ -647,10 +647,11 @@ export class RealSigns {
     this.group.add(this.lamps);
   }
 
-  setQuality(light: boolean) {
-    this.range = light ? 180 : 300;
-    this.guideRange = light ? 300 : 450;
-    this.farRange = light ? 500 : 1000;
+  /** reach は見える距離の倍率（画質の段。src/render/quality.ts） */
+  setQuality(light: boolean, reach = 1) {
+    this.range = (light ? 180 : 300) * reach;
+    this.guideRange = (light ? 300 : 450) * reach;
+    this.farRange = (light ? 500 : 1000) * reach;
     this.key = "";
     this.lastT = 0;
   }

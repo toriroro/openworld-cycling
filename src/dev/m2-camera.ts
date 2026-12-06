@@ -4,6 +4,7 @@ import { sampleRoad } from "../sim/road-network.ts";
 import { type Leg, RouteFollower } from "../sim/route-follower.ts";
 import { rayCheck } from "../render/raycheck.ts";
 import type { Quality, WorldView } from "../render/world-view.ts";
+import { QUALITIES, QUALITY_LABEL } from "../render/quality.ts";
 import type { RoadClient } from "../workers/road-client.ts";
 
 export function startM2(view: WorldView, roads: RoadClient, q: URLSearchParams, startX: number, startZ: number) {
@@ -118,7 +119,7 @@ function updateHud() {
   const w = view.heights.landscape(eye.x, eye.z);
   hudEl.textContent = [
     `${fps.toFixed(0)} fps  三角形 ${(s.triangles / 1000).toFixed(0)}k  描画命令 ${s.calls}  形状 ${s.geometries}  画像 ${s.textures}${s.heapMB ? `  ヒープ ${s.heapMB.toFixed(0)}MB` : ""}`,
-    `地形 表示 ${s.terrain.visible}（近 ${s.terrain.byLevel[0]}・中 ${s.terrain.byLevel[1]}・遠 ${s.terrain.byLevel[2]}） 待ち ${s.terrain.pending + s.terrain.queued}  道路 ${s.roads.chunks} 区間  画質 ${s.quality === "light" ? "軽量" : "標準"}`,
+    `地形 表示 ${s.terrain.visible}（近 ${s.terrain.byLevel[0]}・中 ${s.terrain.byLevel[1]}・遠 ${s.terrain.byLevel[2]}） 待ち ${s.terrain.pending + s.terrain.queued}  道路 ${s.roads.chunks} 区間  画質 ${QUALITY_LABEL[s.quality].ja}`,
     road ? `${road.name}  ${follower!.pos.s.toFixed(0)} / ${road.length.toFixed(0)} m  標高 ${sampleRoad(road, follower!.pos.s).y.toFixed(0)} m` : "",
     `x ${eye.x.toFixed(0)}  z ${eye.z.toFixed(0)}  時刻 ${view.env.hour.toFixed(1)}  速度 ${speed} m/s  走行 ${follower ? (follower.travelled / 1000).toFixed(2) : "0"} km`,
     `海岸 ${w.coast.toFixed(2)} 平野 ${w.plain.toFixed(2)} 山岳 ${w.mountain.toFixed(2)} その他 ${w.other.toFixed(2)}`,
@@ -127,7 +128,7 @@ function updateHud() {
 }
 
 addEventListener("keydown", (e) => {
-  if (e.key === "q" || e.key === "Q") view.setQuality(view.quality === "light" ? "standard" : "light");
+  if (e.key === "q" || e.key === "Q") view.setQuality(QUALITIES[(QUALITIES.indexOf(view.quality) + 1) % QUALITIES.length]);
   else if (e.key === "t" || e.key === "T") view.env.setHour(view.env.hour + 1);
   else if (e.key === "h" || e.key === "H") hudVisible = !hudVisible;
   else if (e.key === "p" || e.key === "P") paused = !paused;

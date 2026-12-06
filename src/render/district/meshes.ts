@@ -226,8 +226,9 @@ export class DistrictMeshes {
     for (const e of this.entries.values()) e.group.position.set(e.x - x, 0, e.z - z);
   }
 
-  setQuality(light: boolean) {
-    this.range = light ? 1000 : 1800;
+  /** reach は見える距離の倍率（画質の段。src/render/quality.ts） */
+  setQuality(light: boolean, reach = 1) {
+    this.range = (light ? 1000 : 1800) * reach;
   }
 
   setDaylight(k: number) {

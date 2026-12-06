@@ -102,10 +102,11 @@ export class RealStreets {
     });
   }
 
-  setQuality(light: boolean) {
-    this.range = light ? 650 : 1300;
-    this.walkRange = light ? 400 : 700;
-    this.treeRange = light ? 500 : 900;
+  /** reach は見える距離の倍率（画質の段。src/render/quality.ts） */
+  setQuality(light: boolean, reach = 1) {
+    this.range = (light ? 650 : 1300) * reach;
+    this.walkRange = (light ? 400 : 700) * reach;
+    this.treeRange = (light ? 500 : 900) * reach;
     this.lastT = 0;
   }
 

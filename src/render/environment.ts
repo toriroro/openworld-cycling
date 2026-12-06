@@ -148,6 +148,15 @@ export class Environment {
     this.apply();
   }
 
+  /** 太陽の影の解像度（画質の段。src/render/quality.ts）。変えた時は影の地図を作り直させる */
+  setShadowMapSize(size: number) {
+    const m = this.sun.shadow.mapSize;
+    if (m.x === size) return;
+    m.set(size, size);
+    this.sun.shadow.map?.dispose();
+    this.sun.shadow.map = null;
+  }
+
   setQuality(light: boolean) {
     this.dome.setQuality(light);
     this.precip.setQuality(light);

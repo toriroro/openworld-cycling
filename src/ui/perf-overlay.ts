@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import type { Game } from "../game.ts";
 import type { WorldView } from "../render/world-view.ts";
+import { QUALITY_LABEL } from "../render/quality.ts";
 
 export function startPerfOverlay(view: WorldView, game: Game) {
   const el = document.createElement("div");
@@ -28,7 +29,7 @@ export function startPerfOverlay(view: WorldView, game: Game) {
     const lines = [
       recent.length ? `フレーム 中央 ${pct(recent, 0.5).toFixed(1)}ms・95% ${pct(recent, 0.95).toFixed(1)}ms・最大 ${recent[recent.length - 1].toFixed(0)}ms` : "フレーム -",
       `三角形 ${man(s.triangles)}・描画命令 ${s.calls}`,
-      `画質 ${s.quality === "light" ? "軽量" : "標準"}・描画 ${size.x}×${size.y}`,
+      `画質 ${QUALITY_LABEL[s.quality].ja}・描画 ${size.x}×${size.y}`,
     ];
     if (s.heapMB !== null) lines.push(`メモリ ${s.heapMB.toFixed(0)}MB`);
     el.textContent = lines.join("\n");

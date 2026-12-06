@@ -88,10 +88,11 @@ export class RealBuildings {
     }
   }
 
-  setQuality(light: boolean) {
-    this.nearRange = light ? 160 : 260;
-    this.detailRange = light ? 60 : 100;
-    this.farRange = light ? 650 : 1300;
+  /** reach は見える距離の倍率（画質の段。src/render/quality.ts） */
+  setQuality(light: boolean, reach = 1) {
+    this.nearRange = (light ? 160 : 260) * reach;
+    this.detailRange = (light ? 60 : 100) * reach;
+    this.farRange = (light ? 650 : 1300) * reach;
     this.lastT = 0;
   }
 

@@ -40,7 +40,8 @@ const VIEWPOINT_CLEAR = 22;
 import { CROWD_MAX, crowdFactor } from "../sim/pedestrians.ts";
 import { heightOnRun, type SidewalkRun, sidewalkHeightAt, sidewalkRunAt } from "../sim/walk-surface.ts";
 
-export type Quality = "standard" | "light";
+import { pixelRatioFor, type Quality, qualityProfile, terrainRangesFor } from "./quality.ts";
+export type { Quality } from "./quality.ts";
 
 /** 原点を置き直す距離と単位（モック仕様 5.2） */
 const REBASE_DISTANCE = 2000;
@@ -242,7 +243,7 @@ export class WorldView {
         );
         if (!file) return;
         const lv = new LandmarkView(file, local, this.heights, { geometry: this.districts.treeGeometry, material: this.districts.treeMaterial });
-        lv.setQuality(this.quality === "light");
+        lv.setQuality(qualityProfile(this.quality).lite);
         lv.setOrigin(this.originX, this.originZ);
         this.materials.push(...lv.materials);
         this.landmarks = lv;
@@ -274,7 +275,7 @@ export class WorldView {
           harborClear = file?.version === 1 ? file.clear : [];
           if (!file || file.version !== 1) return;
           const hp = new HarborProps(file);
-          hp.setQuality(this.quality === "light");
+          hp.setQuality(qualityProfile(this.quality).lite);
           hp.setOrigin(this.originX, this.originZ);
           this.materials.push(hp.material);
           this.harborProps = hp;
@@ -288,29 +289,32 @@ export class WorldView {
 
   setQuality(q: Quality) {
     this.quality = q;
-    const light = q === "light";
-    const dpr = Math.min(window.devicePixelRatio || 1, light ? 1.5 : 2);
-    this.renderer.setPixelRatio(light ? dpr * 0.75 : dpr);
+    // 4 段（高・中・軽・省エネ。src/render/quality.ts）。lite は前の軽量の作り、reach は見える距離の倍率
+    const p = qualityProfile(q);
+    const light = p.lite;
+    const reach = p.reach;
+    this.renderer.setPixelRatio(pixelRatioFor(q, window.devicePixelRatio || 1));
     this.renderer.shadowMap.enabled = !light;
+    if (p.shadowMap) this.env.setShadowMapSize(p.shadowMap);
     this.env.setShadows(!light);
     this.env.setQuality(light);
-    this.terrain.ranges = light ? RANGES_LIGHT : RANGES_STANDARD;
-    this.terrain.vegDensity = light ? 0.5 : 1;
-    this.vegetation?.setQuality(light);
-    this.buildings?.setQuality(light);
+    this.terrain.ranges = terrainRangesFor(q, RANGES_STANDARD, RANGES_LIGHT);
+    this.terrain.vegDensity = p.vegDensity;
+    this.vegetation?.setQuality(light, p.vegCount);
+    this.buildings?.setQuality(light, reach);
     this.harborProps?.setQuality(light);
-    this.districts?.setQuality(light);
+    this.districts?.setQuality(light, reach);
     this.trafficView?.setQuality(light);
     this.pedestrians?.setQuality(light);
     this.restStops?.setQuality(light);
     this.cutWalls?.setQuality(light);
-    this.realBuildings?.setQuality(light);
-    this.realStreets?.setQuality(light);
-    this.realPoles?.setQuality(light);
-    this.realSigns?.setQuality(light);
+    this.realBuildings?.setQuality(light, reach);
+    this.realStreets?.setQuality(light, reach);
+    this.realPoles?.setQuality(light, reach);
+    this.realSigns?.setQuality(light, reach);
     this.landmarks?.setQuality(light);
-    this.roadMeshes.range = light ? 900 : 1600;
-    this.roadMeshes.detailRange = light ? 250 : 400;
+    this.roadMeshes.range = (light ? 900 : 1600) * reach;
+    this.roadMeshes.detailRange = (light ? 250 : 400) * reach;
     const far = this.terrain.ranges.far;
     this.env.setFar(far);
     this.camera.far = far * 1.3;

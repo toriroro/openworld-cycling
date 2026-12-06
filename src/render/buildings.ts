@@ -184,9 +184,10 @@ export class BuildingMeshes {
     this.key = "";
   }
 
-  setQuality(light: boolean) {
-    this.range = light ? 1100 : 2200;
-    this.cafeRange = light ? 900 : 1600;
+  /** reach は見える距離の倍率（画質の段。src/render/quality.ts） */
+  setQuality(light: boolean, reach = 1) {
+    this.range = (light ? 1100 : 2200) * reach;
+    this.cafeRange = (light ? 900 : 1600) * reach;
     this.key = "";
   }
 

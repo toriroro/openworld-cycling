@@ -35,7 +35,8 @@ export interface SaveSettings {
   power: number;
   /** ペダリングで体がぶれ始める出力 (W) */
   sway: number;
-  quality: "standard" | "light" | null;
+  /** 画質（高・中・軽・省エネ。src/render/quality.ts）。選んでいなければ null（端末に合わせた既定） */
+  quality: "high" | "standard" | "light" | "eco" | null;
   /** 時刻: 世界の時計 / 画面だけ固定（固定の時は hour） */
   clock: "world" | "fixed";
   hour: number;
@@ -253,7 +254,7 @@ export function sanitizeSettings(value: unknown): SaveSettings {
   return {
     power: num(s.power, d.power, POWER_MIN, POWER_MAX),
     sway: num(s.sway, d.sway, 100, POWER_MAX),
-    quality: s.quality === "standard" || s.quality === "light" ? s.quality : null,
+    quality: s.quality === "high" || s.quality === "standard" || s.quality === "light" || s.quality === "eco" ? s.quality : null,
     clock: s.clock === "fixed" ? "fixed" : "world",
     hour: num(s.hour, d.hour, 0, 24),
     weather: s.weather === "clear" || s.weather === "cloudy" || s.weather === "fog" || s.weather === "rain" || s.weather === "snow" ? s.weather : "world",

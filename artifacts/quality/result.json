@@ -1,0 +1,72 @@
+{
+  "errors": [],
+  "levels": {
+    "high": {
+      "quality": "high",
+      "triangles": 2285728,
+      "calls": 367,
+      "buffer": "2622×1026",
+      "pixelRatio": 3,
+      "shadows": true,
+      "terrainFar": 32400,
+      "traffic": {
+        "radius": 600,
+        "max": 200
+      }
+    },
+    "standard": {
+      "quality": "standard",
+      "triangles": 1861890,
+      "calls": 309,
+      "buffer": "1748×684",
+      "pixelRatio": 2,
+      "shadows": true,
+      "terrainFar": 24000,
+      "traffic": {
+        "radius": 500,
+        "max": 150
+      }
+    },
+    "light": {
+      "quality": "light",
+      "triangles": 559929,
+      "calls": 168,
+      "buffer": "983×384",
+      "pixelRatio": 1.125,
+      "shadows": false,
+      "terrainFar": 12000,
+      "traffic": {
+        "radius": 320,
+        "max": 50
+      }
+    },
+    "eco": {
+      "quality": "eco",
+      "triangles": 368819,
+      "calls": 132,
+      "buffer": "699×273",
+      "pixelRatio": 0.8,
+      "shadows": false,
+      "terrainFar": 8400,
+      "traffic": {
+        "radius": 260,
+        "max": 30
+      }
+    }
+  },
+  "slider": {
+    "start": {
+      "value": "2",
+      "label": "中"
+    },
+    "whileMoving": {
+      "label": "省エネ",
+      "applied": "standard"
+    },
+    "released": {
+      "label": "省エネ",
+      "applied": "eco",
+      "saved": "eco"
+    }
+  }
+}

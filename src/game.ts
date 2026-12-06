@@ -20,10 +20,10 @@ import { watchChoice } from "./sim/watch.ts";
 import { CRR, DEFAULT_BIKE, DT } from "./sim/bicycle.ts";
 import { AutoPower, ManualPower } from "./sim/power.ts";
 import { Ride } from "./sim/ride.ts";
-import { type Rider, TRAFFIC_LIGHT, TRAFFIC_STANDARD, Traffic, type Vehicle } from "./sim/traffic/traffic.ts";
+import { type Rider, Traffic, type Vehicle } from "./sim/traffic/traffic.ts";
 import { sampleRoad } from "./sim/road-network.ts";
 import { CAMERA_MODES, type CameraMode, cameraPose } from "./render/camera-rig.ts";
-import type { Quality } from "./render/world-view.ts";
+import { type Quality, qualityProfile } from "./render/quality.ts";
 import { PlayerModel } from "./render/player.ts";
 import { showcaseView } from "./render/cyclist/showcase.ts";
 import { BASKET_COMPANY, DEFAULT_OUTFIT, type Outfit } from "./shared/outfit.ts";
@@ -630,8 +630,8 @@ export class Game {
     this.help = new ControlsHelp(this.mode);
     // 出典（北海道の世界は走っている間も見える所に出す。北海道の草案 3.1・3.2）
     this.traffic = new Traffic(roads.net, (Date.now() & 0x7fffffff) | 1, (x, z) => view.heights.height(x, z));
-    this.traffic.options = view.quality === "light" ? TRAFFIC_LIGHT : TRAFFIC_STANDARD;
-    this.traffic.police = view.quality === "light" ? POLICE.fleetLight : POLICE.fleet;
+    this.traffic.options = qualityProfile(view.quality).traffic;
+    this.traffic.police = qualityProfile(view.quality).police;
     // 車の量は都市度で増減する（島の中心・商店街の通りで多く、郊外で少ない。アプリの奪い合いの草案 21 章）
     this.traffic.urban = view.world.cars ?? null;
     // 交通の車は赤信号で止まる（2026-12-03 のユーザーの指定）
@@ -916,7 +916,7 @@ export class Game {
     view.scene.add(this.player.group);
     view.scene.add(this.playerCar.group);
     // 軽量画質では自転車とライダーも簡略版
-    this.player.setLod(view.quality === "light" ? "low" : "high");
+    this.player.setLod(qualityProfile(view.quality).lite ? "low" : "high");
     // 装い（メニューから、ライダーだけ）と自転車の見た目（自転車店から）の画面。メニューから開いた間は一時停止し、自転車を横から見る
     this.orbit = new OrbitDrag(view.renderer.domElement);
     this.outfitPanel = new OutfitPanel(document.body, this.outfit);
@@ -1092,9 +1092,10 @@ export class Game {
     }
     if (s.quality) {
       view.setQuality(s.quality);
-      this.traffic.options = s.quality === "light" ? TRAFFIC_LIGHT : TRAFFIC_STANDARD;
-      this.traffic.police = s.quality === "light" ? POLICE.fleetLight : POLICE.fleet;
-      this.player.setLod(s.quality === "light" ? "low" : "high");
+      const qp = qualityProfile(s.quality);
+      this.traffic.options = qp.traffic;
+      this.traffic.police = qp.police;
+      this.player.setLod(qp.lite ? "low" : "high");
       // 画質は選んだ時だけ残す（選んでいなければ端末に合わせた既定）
       if (fromUser) this.settings.quality = s.quality;
     }
@@ -2809,7 +2810,7 @@ export class Game {
     const t = this.worldUnix();
     const hour = this.view.env.hour;
     const density = hour >= 7 && hour < 20 ? 0.65 : hour >= 5 && hour < 23 ? 0.35 : 0.1;
-    const light = this.view.quality === "light";
+    const light = qualityProfile(this.view.quality).lite;
     // 頼み事の人・待っている人を先に入れる（描く数の上限で落とさない）
     const people: Walker[] = [];
     const marks: { x: number; y: number; z: number }[] = [];
@@ -6333,7 +6334,9 @@ export class Game {
   private tick(t: number) {
     requestAnimationFrame((tt) => this.tick(tt));
     // 眺める乗り方ではフレームレートを 30 に抑えられる（モック仕様 7.2）。走行は経った時間だけ進めるので速さは変わらない
-    if (this.watching && this.settings.fps30 && t - this.lastDraw < 1000 / 30 - 2) return;
+    // 画質の省エネも 30 に抑える（src/render/quality.ts の maxFps）
+    const fpsCap = qualityProfile(this.view.quality).maxFps ?? (this.watching && this.settings.fps30 ? 30 : null);
+    if (fpsCap && t - this.lastDraw < 1000 / fpsCap - 2) return;
     this.lastDraw = t;
     const dtRaw = (t - this.lastT) / 1000;
     this.frameDt.push(t - this.lastT);

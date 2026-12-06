@@ -13,7 +13,8 @@ import * as account from "./online/account.ts";
 import { AccountPanel, when } from "./ui/account-panel.ts";
 import { isNativeApp, platform } from "./platform/index.ts";
 import { groundProbe, rayCheck } from "./render/raycheck.ts";
-import { type Quality, WorldView } from "./render/world-view.ts";
+import { WorldView } from "./render/world-view.ts";
+import { parseQuality } from "./render/quality.ts";
 import { WORLD_SEED } from "./shared/world/constants.ts";
 import type { WeatherKind } from "./shared/world/weather.ts";
 import { RoadClient } from "./workers/road-client.ts";
@@ -114,7 +115,10 @@ const startZ = num("z", world.origin.z);
 const canvas = document.getElementById("view") as HTMLCanvasElement;
 const roads = new RoadClient(seed, 10000, world);
 const view = new WorldView(canvas, seed, roads, world);
-if (q.get("quality") === "light" || q.get("quality") === "standard") view.setQuality(q.get("quality") as Quality);
+{
+  const qv = parseQuality(q.get("quality"));
+  if (qv) view.setQuality(qv);
+}
 view.env.setHour(num("time", 14.5));
 const skyWeather = q.get("weather");
 

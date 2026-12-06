@@ -216,8 +216,10 @@ export class Vegetation {
     this.farKey = "";
   }
 
-  setQuality(light: boolean) {
-    this.limits = light ? LIMITS_LIGHT : LIMITS_STANDARD;
+  /** count は数の上限の倍率（画質の段。src/render/quality.ts。近くに置く範囲は変えない） */
+  setQuality(light: boolean, count = 1) {
+    const base = light ? LIMITS_LIGHT : LIMITS_STANDARD;
+    this.limits = count === 1 ? base : { ...base, shrubs: Math.round(base.shrubs * count), rocks: Math.round(base.rocks * count), grass: Math.round(base.grass * count), bales: Math.round(base.bales * count), crops: Math.round(base.crops * count) };
     this.nearBB.setShadow(!light);
 
     this.farKey = "";

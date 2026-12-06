@@ -3,7 +3,9 @@
 
 import { CAMERA_LABELS, CAMERA_MODES, type CameraMode } from "../render/camera-rig.ts";
 import { POWER_MAX, POWER_MIN } from "../sim/power.ts";
-import type { Quality } from "../render/world-view.ts";
+import { type Quality, QUALITIES, QUALITY_LABEL } from "../render/quality.ts";
+
+const qualityName = (q: Quality) => L(QUALITY_LABEL[q].ja, QUALITY_LABEL[q].en);
 import type { Upcoming } from "../sim/ride.ts";
 import type { Action, Input } from "./input.ts";
 import { LEGS_BACK, PACE_LABELS } from "../shared/stamina.ts";
@@ -108,6 +110,7 @@ export class Hud {
   private branchKey = "";
   private swayInput!: HTMLInputElement;
   private swayOut!: HTMLElement;
+  private qualityOut: HTMLElement | null = null;
   private menu: HTMLElement;
   private menuBtn: HTMLButtonElement;
   private pauseEl: HTMLElement;
@@ -144,7 +147,7 @@ export class Hud {
   private settingsEls: {
     power: HTMLInputElement;
     powerOut: HTMLElement;
-    quality: HTMLSelectElement;
+    quality: HTMLInputElement;
     clock: HTMLSelectElement;
     hour: HTMLInputElement;
     hourOut: HTMLElement;
@@ -386,17 +389,20 @@ export class Hud {
     }
     camera.value = settings.camera;
     camera.addEventListener("change", () => this.onSettings({ camera: camera.value as CameraMode }));
+    // 画質のつまみ（左から 省エネ・軽・中・高。2026-12-06 のユーザーの指定。src/render/quality.ts）。
+    // 動かしている間は名前だけ変え、離した時に当てる（作り直しが重いので）
     const rq = row("画質");
-    const quality = h("select", "", "", rq);
-    for (const [v, l] of [
-      ["standard", "標準"],
-      ["light", "軽量"],
-    ]) {
-      const o = h("option", "", l, quality);
-      o.value = v;
-    }
-    quality.value = settings.quality;
-    quality.addEventListener("change", () => this.onSettings({ quality: quality.value as Quality }));
+    const quality = h("input", "quality-range", "", rq);
+    quality.type = "range";
+    quality.min = "0";
+    quality.max = String(QUALITIES.length - 1);
+    quality.step = "1";
+    quality.value = String(Math.max(0, QUALITIES.indexOf(settings.quality)));
+    const qualityOut = h("span", "menu-value", qualityName(settings.quality), rq);
+    const pickQuality = () => QUALITIES[Number(quality.value)] ?? "standard";
+    quality.addEventListener("input", () => (qualityOut.textContent = qualityName(pickQuality())));
+    quality.addEventListener("change", () => this.onSettings({ quality: pickQuality() }));
+    this.qualityOut = qualityOut;
     // 時刻と天候: 世界のものか、自分の画面だけ固定するか（概要仕様 3.7）
     const sel = (r: HTMLElement, options: [string, string][], value: string) => {
       const e = h("select", "", "", r);
@@ -594,7 +600,10 @@ export class Hud {
 
   syncSettings(s: Partial<Settings>) {
     if (s.camera) this.settingsEls.camera.value = s.camera;
-    if (s.quality) this.settingsEls.quality.value = s.quality;
+    if (s.quality) {
+      this.settingsEls.quality.value = String(Math.max(0, QUALITIES.indexOf(s.quality)));
+      if (this.qualityOut) this.qualityOut.textContent = qualityName(s.quality);
+    }
     if (s.clock) {
       this.settingsEls.clock.value = s.clock;
       this.settingsEls.hour.disabled = s.clock === "world";
