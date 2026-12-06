@@ -227,6 +227,20 @@
 - App Store に出すアプリを本番のサイトを読む形にした（ユーザーの決定「直してから出す」。`docs/ios-release.md`「サイトを読む形」）のに合わせ、試し用の読み先 `delivery-rivals-dev`（https://delivery-rivals-dev.kaerukun-dev.workers.dev、`wrangler.jsonc` の `env.dev`）を初めて出した。中身は `2c39755`（本番の 23 回目と同じ）。きれいな作業ツリーで組み立てた（島のデータとホームの曲は本体から写した。北海道のデータは入れていない）。`wrangler deploy --env dev` の版は `833dbf22`。
 - 確かめたこと: `/data/hokkaido/…` は 404、頁・`version.json`（`2c39755-mx8ma1pn`）・`radio/voice/script.json`・`/api/config`・`/legal/privacy` は 200。ログインは `not_configured`（秘密 `PASSWORD_PEPPER` がまだ無い。ユーザーが本番と同じ値を入れる）。作業ツリーはつなぎを先に外してから片付けた。
 
+### デプロイの記録（2026-12-06、37 回目。セーブの同期の直し。ユーザーの指定「プッシュしてデプロイも」）
+
+- `4486f54` まで。36 回目からの違いは 2 コミット:
+  - `2b94eb2`: 36 回目の記録
+  - `4486f54`: 送ったのに返事を受け取れなかったセーブを自分の物と見分け（同期の記録の `inflight`）、開くたびに食い違いの確認が出ないようにする。裏に回る時はゲームの保存の後に 1 回だけ送る（`docs/online.md`「セーブの同期」。アプリを開くたびに確認が出るというユーザーの報告）
+- このデプロイは App Store のアプリの全員にすぐ届く。今の版で返事を受け取れなかった分は指紋の記録が無いので、入れ替わった後に 1 回だけ確認が出ることがある。
+- 組み立て方は 36 回目と同じで、きれいな作業ツリーを使った。`dist/data/hokkaido` は無い。dist は 123.7MiB、1,536 ファイル。
+- 型の確かめが通った。単体の検査は本体で 666 件が通った。返事を切るサーバーでの確かめ（`scripts/save-echo-check.mjs`）と、食い違いを選ぶ画面の確かめ（`scripts/save-sync-check.mjs`）が開発サーバーで通った。`wrangler deploy` の版は `14b89784`。
+- 本番で確かめたこと
+  - `version.json` は `4486f54-mxbhg2ol`
+  - `/`・`/data/island/main/world.json`・`/api/config`・`/legal/privacy` は 200、`/data/hokkaido/…` は 404
+  - 配った JS に `inflight` が入っている
+- iPhone の実機で、開いた時に確認が出なくなったかは確かめていない。作業ツリーは、つなぎを先に外してから片付けた。
+
 ### デプロイの記録（2026-12-06、36 回目。画質の省エネの直し。ユーザーの指定「コミットしてデプロイも」）
 
 - `a448bed` まで。35 回目からの違いは 2 コミット:
