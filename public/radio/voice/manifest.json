@@ -1,5 +1,5 @@
 {
- "version": 22,
+ "version": 23,
  "credits": [
   "AivisSpeech: まお",
   "AivisSpeech: 阿井田 茂",
@@ -4049,32 +4049,32 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.econ.25.2": {
-   "dur": 19.1,
-   "src": "natural-100-v1"
+   "dur": 19,
+   "src": "reading-fix-2026-12-06-akari-yuki"
   },
   "trivia.radio.long.econ.25.3": {
    "dur": 19.4,
-   "src": "natural-100-v1"
+   "src": "reading-fix-2026-12-06-akari-yuki"
   },
   "trivia.radio.long.econ.25.4": {
-   "dur": 20.9,
-   "src": "natural-100-v1"
+   "dur": 21,
+   "src": "reading-fix-2026-12-06-akari-yuki"
   },
   "trivia.radio.long.econ.25.5": {
-   "dur": 18.4,
-   "src": "natural-100-v1"
+   "dur": 18.5,
+   "src": "reading-fix-2026-12-06-akari-yuki"
   },
   "trivia.radio.long.econ.25.6": {
    "dur": 14.8,
    "src": "natural-100-v1"
   },
   "trivia.radio.long.econ.25.7": {
-   "dur": 7.4,
-   "src": "natural-100-v1"
+   "dur": 7.3,
+   "src": "reading-fix-2026-12-06-akari-yuki"
   },
   "trivia.radio.long.econ.25.8": {
-   "dur": 12.3,
-   "src": "natural-100-v1"
+   "dur": 12.2,
+   "src": "reading-fix-2026-12-06-akari-yuki"
   },
   "trivia.radio.long.econ.26.1": {
    "dur": 13.4,
@@ -6433,9 +6433,9 @@
    "wavSig": "d23821621cd7"
   },
   "trivia.words.05.9": {
-   "dur": 17.2,
-   "sig": "2fa5d8844653",
-   "wavSig": "8631de9b7749"
+   "dur": 17.3,
+   "sig": "cedc6dd85958",
+   "wavSig": "acd1dfafd0a8"
   },
   "trivia.words.06.1": {
    "dur": 13.6,
