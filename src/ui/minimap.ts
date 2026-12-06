@@ -37,6 +37,8 @@ export interface MinimapInput {
   route?: number[] | null;
   /** 巡回しているパトカー（赤い☆。円の中だけ描く。2026-12-03） */
   police?: readonly { x: number; z: number }[];
+  /** 面接できる所（雇用の草案 13.5）。緑の丸に「面」。円の外なら縁に出す */
+  interviews?: readonly { x: number; z: number }[];
   /** 雇った配達員（顔の丸。円の中だけ描く。2026-12-04 のユーザーの指定） */
   crew?: readonly { x: number; z: number; img: HTMLImageElement; color: string }[];
   /** 今走っているほかの人（島で一緒に走る草案 O10）。所属の業者の色の小さな丸 */
@@ -314,6 +316,31 @@ export class Minimap {
       ctx.strokeStyle = "#08202a";
       ctx.lineWidth = 2 * dpr;
       ctx.stroke();
+    }
+    // 面接できる所: 緑の丸に白い「面」。円の外なら縁の内側へ寄せる
+    for (const p of m.interviews ?? []) {
+      let [sx, sy] = toScreen(p.x, p.z);
+      const ddx = sx - R, ddy = sy - R;
+      const d = Math.sqrt(ddx * ddx + ddy * ddy);
+      const lim = R - 8 * dpr;
+      if (d > lim) {
+        sx = R + (ddx / d) * lim;
+        sy = R + (ddy / d) * lim;
+      }
+      ctx.beginPath();
+      ctx.arc(sx, sy, 6.5 * dpr, 0, Math.PI * 2);
+      ctx.fillStyle = "#2fbf71";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.4 * dpr;
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 ${Math.round(8 * dpr)}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(L("面", "I"), sx, sy + 0.5 * dpr);
+      ctx.textAlign = "start";
+      ctx.textBaseline = "alphabetic";
     }
     // 雇った配達員: 業者の色の縁の顔の丸
     for (const c of m.crew ?? []) {

@@ -51,7 +51,7 @@ export class InterviewCard {
     this.call = null;
   }
 
-  /** 面接のダイアログ。決めたら onDecide（true で採用、false で不採用、null で後で）。why は採用できない理由（直下の枠・資金） */
+  /** 面接のダイアログ。決めたら onDecide（true で採用、false で不採用、null で後で）。why は採用できない理由（自分の組の枠・資金） */
   show(v: InterviewView, why: string | null, onDecide: (hire: boolean | null) => void) {
     this.hide();
     const root = document.createElement("div");
@@ -166,14 +166,14 @@ export class InterviewCard {
       sheet.append(r);
     };
     row(L("配達の力", "Delivery"), L(`速さ ${m.speed.toFixed(2)} 倍`, `Speed ×${m.speed.toFixed(2)}`));
-    row(L("統率", "Leadership"), L(`アルバイト ${m.cmd} 人まで束ねる`, `Leads up to ${m.cmd} part-timers`));
-    row(L("段取り", "Planning"), L(`組のアルバイトの件数 +${Math.round((m.prep ?? 0) * 100)}%`, `Team output +${Math.round((m.prep ?? 0) * 100)}%`));
-    row(L("土地読み", "Area sense"), [L("0 段（営業所の周りで働く）", "0 (works around depots)"), L("1 段（あふれた辺りへ寄せる）", "1 (moves toward overflow)"), L("2 段（取られかけた丁目も見る）", "2 (also defends slipping blocks)"), L("3 段（それに加えて届く距離 +15%）", "3 (plus reach +15%)")][m.read ?? 0]);
+    row(L("受け持ち", "Team size"), L(`アルバイト ${m.cmd} 人まで受け持てる`, `Up to ${m.cmd} part-timers`));
+    row(L("段取り", "Planning"), L(`チームのアルバイトの配達件数 +${Math.round((m.prep ?? 0) * 100)}%`, `Team deliveries +${Math.round((m.prep ?? 0) * 100)}%`));
+    row(L("土地読み", "Area sense"), [L("0 段（営業所の周りで働く）", "0 (works around depots)"), L("1 段（運びきれない注文の多い辺りへチームを回す）", "1 (sends the team where orders go undelivered)"), L("2 段（ほかの業者に取られそうな丁目も守る）", "2 (also defends blocks rivals are taking)"), L("3 段（2 段に加えて、配達できる距離 +15%）", "3 (level 2, plus delivery range +15%)")][m.read ?? 0]);
     row(L("日給", "Daily wage"), yen(m.wage));
     body.append(left, sheet);
     const line = document.createElement("div");
     line.className = "interview-line plain";
-    line.textContent = why ?? (joined > 0 ? L(`直下のアルバイト ${joined} 人がこの組に入った`, `${joined} part-timers joined this team`) : L("組はまだ空き。アルバイトを雇うと、この組に入る", "The team is empty. New part-timers will join it"));
+    line.textContent = why ?? (joined > 0 ? L(`自分のチームのアルバイト ${joined} 人がこのチームに移った`, `${joined} part-timers moved from your team to this one`) : L("チームはまだ空き。アルバイトを雇うと、このチームに入る", "The team is empty. New part-timers will join it"));
     const acts = document.createElement("div");
     acts.className = "interview-actions";
     const btn = (label: string, cls: string, run: () => void) => {

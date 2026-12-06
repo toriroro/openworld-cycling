@@ -123,6 +123,21 @@ r.callShown = await page.evaluate(async () => {
   return null;
 });
 await shot("8-interview-call");
+// 地図: 面接できる営業所の緑の「面」（寄った縮尺）
+await page.evaluate(() => {
+  const gm = window.__dev.game;
+  gm.toggleMap();
+});
+await page.waitForTimeout(300);
+await page.evaluate(() => {
+  const m = window.__dev.game.mapOverlay.map;
+  const p = window.__dev.game.ride.pose();
+  if (m) m.setView(p.x, p.z, 1.6);
+});
+await page.waitForTimeout(700);
+await shot("8b-map-interview");
+await page.evaluate(() => window.__dev.game.mapOverlay.close?.());
+await page.waitForTimeout(300);
 await page.evaluate(() => (document.querySelector(".interview-call") ? document.querySelector(".interview-call").click() : window.__dev.game.openInterview()));
 await page.waitForTimeout(400);
 await shot("9-interview-dialog");

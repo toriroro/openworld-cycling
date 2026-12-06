@@ -98,6 +98,8 @@ export interface GameMapLayer {
   areaShade?: () => { image: CanvasImageSource; x0: number; z0: number; x1: number; z1: number } | null;
   /** 業者の営業所 */
   depots?: () => { x: number; z: number; color: string; company: string }[];
+  /** 面接できる所（面接待ちがいる間の自分の営業所・事務所。緑の丸に「面」。雇用の草案 13.5） */
+  interviews?: () => { x: number; z: number; n: number }[];
   /** 雇った配達員（顔の丸。拡大時は名前。2026-12-04 のユーザーの指定） */
   crew?: () => { x: number; z: number; img: HTMLImageElement; color: string; name: string }[];
   /** 直近 2 日に自分が取った（took）・取られた丁目（経営と縄張り争いの草案 4.2） */
@@ -1189,6 +1191,28 @@ export class WorldMap {
         ctx.strokeRect(sx - 6, sy - 6, 12, 12);
         if (this.mpp <= 2.6) label(ctx, L(`${d.company} 営業所`, `${nm(d.company)} depot`), sx + 9, sy + 4, 12, "#202020");
       }
+    // 面接できる所: 緑の丸に白い「面」。拡大時は面接待ちの人数（縄張りの層を消していても出す）
+    for (const d of this.opts.game?.interviews?.() ?? []) {
+      if (d.x < v.x0 || d.x > v.x1 || d.z < v.z0 || d.z > v.z1) continue;
+      const [sx, sy] = toScreen(d.x, d.z);
+      const ix = sx + 10;
+      const iy = sy - 10;
+      ctx.beginPath();
+      ctx.arc(ix, iy, 9, 0, Math.PI * 2);
+      ctx.fillStyle = "#2fbf71";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(L("面", "I"), ix, iy + 0.5);
+      ctx.textAlign = "start";
+      ctx.textBaseline = "alphabetic";
+      if (this.mpp <= 2.6) label(ctx, L(`面接 ${d.n} 人`, `Interview ${d.n}`), ix + 12, iy + 4, 12, "#1d7a48");
+    }
     // 雇った配達員（顔の丸。拡大時は名前）
     for (const c of this.opts.game?.crew?.() ?? []) {
       if (c.x < v.x0 || c.x > v.x1 || c.z < v.z0 || c.z > v.z1) continue;

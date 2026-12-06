@@ -687,8 +687,8 @@ export class CompanyPanel {
     kpi(ck, L("配達員", "Couriers"), L(`${plan.slots.length} 人`, `${plan.slots.length}`), [fulls ? L(`正社員 ${fulls} 人`, `Full-time ${fulls}`) : "", plan.drivers.length ? L(`便の運転手 ${plan.drivers.length} 人`, `Freight drivers ${plan.drivers.length}`) : ""].filter(Boolean).join("  "));
     kpi(ck, tr("1 日に運べる"), cnt(Math.round(plan.cap)));
     kpi(ck, tr("給料 1 日"), yen(plan.wages));
-    if (plan.idle.length) h("div", "w-note company-meta tone-bad", L(`組の無いアルバイト ${plan.idle.length} 人（働いていない。日給は掛かる）。正社員の組か直下に空きを作ると働く`, `${plan.idle.length} part-timers have no team (not working, still paid). Make room in a team or under you`), this.list);
-    if (c.legacy) h("div", "w-note company-meta", L(`前からの配達員は、直下の枠（${DIRECT_MAX} 人）を超えても働く。正社員を雇って組に入れ、直下が ${DIRECT_MAX} 人に収まると、ほかの業者と同じ決まりになる`, `Couriers from before still work beyond the ${DIRECT_MAX} under you. Once full-time staff take them into teams and you're down to ${DIRECT_MAX}, the normal rule applies`), this.list);
+    if (plan.idle.length) h("div", "w-note company-meta tone-bad", L(`チームに入っていないアルバイト ${plan.idle.length} 人（日給は掛かるが働いていない）。正社員のチームか自分のチームに空きができると働く`, `${plan.idle.length} part-timers have no team (not working, still paid). Make room in a team or your own team`), this.list);
+    if (c.legacy) h("div", "w-note company-meta", L(`前からの配達員は、自分のチームの枠（${DIRECT_MAX} 人）を超えても働く。正社員を雇ってチームに入れ、自分のチームが ${DIRECT_MAX} 人に収まると、ほかの業者と同じ決まりになる`, `Couriers from before still work beyond your own team's ${DIRECT_MAX}. Once full-time staff take them into their teams and yours is down to ${DIRECT_MAX}, the normal rule applies`), this.list);
     if (plan.slots.length) this.renderAreas(ctx, c, plan.slots.map((sl) => sl.crew));
     const slotOf = new Map(plan.slots.map((sl) => [sl.crew.id, sl]));
     const driver = new Set(plan.drivers.map((m) => m.id));
@@ -702,13 +702,13 @@ export class CompanyPanel {
       const full = isFull(m);
       const team = full ? t.teams.find((x) => x.lead.id === m.id) : null;
       const chips: [string, Tone?][] = [];
-      if (full) chips.push([L(`統率 ${m.cmd} 人`, `Leads ${m.cmd}`), "accent"], [L(`段取り +${Math.round((m.prep ?? 0) * 100)}%`, `Planning +${Math.round((m.prep ?? 0) * 100)}%`), (m.prep ?? 0) > 0 ? "good" : "plain"], [L(`土地読み ${m.read ?? 0} 段`, `Area sense ${m.read ?? 0}`), (m.read ?? 0) > 0 ? "good" : "plain"]);
+      if (full) chips.push([L(`受け持ち ${m.cmd} 人`, `Team of ${m.cmd}`), "accent"], [L(`段取り: 配達件数 +${Math.round((m.prep ?? 0) * 100)}%`, `Planning: deliveries +${Math.round((m.prep ?? 0) * 100)}%`), (m.prep ?? 0) > 0 ? "good" : "plain"], [L(`土地読み ${m.read ?? 0} 段`, `Area sense ${m.read ?? 0}`), (m.read ?? 0) > 0 ? "good" : "plain"]);
       if (sl) chips.push([VEHICLES[sl.vehicle].label, "accent"], [gear], [L(`土地勘 +${Math.round(sl.skill * 100)}%`, `Local knowledge +${Math.round(sl.skill * 100)}%`), sl.skill > 0 ? "good" : "plain"], [areaOf(c, m) ? L(`働く辺り ${areaOf(c, m)}`, `Area ${nm(areaOf(c, m)!)}`) : L("営業所の周り", "Around depots")]);
       else if (driver.has(m.id)) chips.push(["便の運転手", "accent"]);
-      else chips.push([L("働いていない（組が無い）", "Not working (no team)"), "bad"]);
+      else chips.push([L("働いていない（チームに入っていない）", "Not working (no team)"), "bad"]);
       const meta: string[] = [];
       if (sl) meta.push(L(`1 日 ${Math.round(sl.cap)} 件`, `${Math.round(sl.cap)}/day`));
-      if (team) meta.push(L(`組 ${team.members.length}/${m.cmd} 人${m.zone && !c.area ? `。土地読みで${m.zone}の辺りへ寄せている` : ""}`, `Team ${team.members.length}/${m.cmd}${m.zone && !c.area ? `. Area sense: working around ${nm(m.zone)}` : ""}`));
+      if (team) meta.push(L(`チーム ${team.members.length}/${m.cmd} 人${m.zone && !c.area ? `。土地読みで${m.zone}の辺りへチームを回している` : ""}`, `Team ${team.members.length}/${m.cmd}${m.zone && !c.area ? `. Area sense: working around ${nm(m.zone)}` : ""}`));
       const act = this.item(L(who.ja, who.en), meta, undefined, {
         parent,
         face: crewFaceSvg(s.seed, m.id, c.color),
@@ -720,7 +720,7 @@ export class CompanyPanel {
       act.parentElement!.appendChild(act);
       // 組の入れ替え（3.1）: 空きのある所へ移す
       if (!full) {
-        const dests: [string | null, string][] = [[null, L("直下へ", "To you")], ...t.teams.map((x) => [x.lead.id, L(`${firstName(x.lead.id)}の組へ`, `To ${firstName(x.lead.id)}'s team`)] as [string, string])];
+        const dests: [string | null, string][] = [[null, L("自分のチームへ", "To your team")], ...t.teams.map((x) => [x.lead.id, L(`${firstName(x.lead.id)}のチームへ`, `To ${firstName(x.lead.id)}'s team`)] as [string, string])];
         for (const [lead, label] of dests) {
           if ((m.lead ?? null) === lead && !idle) continue;
           if (moveCheck(c, m.id, lead)) continue;
@@ -742,7 +742,7 @@ export class CompanyPanel {
           this.changed();
         };
         // 正社員は組のアルバイトが直下へ戻るので確かめる
-        if (team?.members.length) askConfirm({ title: L(`${who.ja}に辞めてもらう`, `Let ${who.en} go`), lines: [L(`組のアルバイト ${team.members.length} 人は直下へ移る。直下の枠（${DIRECT_MAX} 人）を超えた分は働かない`, `${team.members.length} team members move under you. Those beyond ${DIRECT_MAX} stop working`)], ok: L("辞めてもらう", "Let go"), danger: true }, go);
+        if (team?.members.length) askConfirm({ title: L(`${who.ja}に辞めてもらう`, `Let ${who.en} go`), lines: [L(`チームのアルバイト ${team.members.length} 人は自分のチームへ移る。自分のチームの枠（${DIRECT_MAX} 人）を超えた分は働かない`, `${team.members.length} team members move to your own team. Those beyond ${DIRECT_MAX} stop working`)], ok: L("辞めてもらう", "Let go"), danger: true }, go);
         else go();
       });
     };
@@ -751,11 +751,11 @@ export class CompanyPanel {
       this.sub(L("配達員", "Couriers"));
       h("div", "stamp-empty", "配達員がいない", this.list);
     } else {
-      this.sub(L(`経営者の直下 ${t.direct.length}/${DIRECT_MAX} 人`, `Under you ${t.direct.length}/${DIRECT_MAX}`));
+      this.sub(L(`自分のチーム ${t.direct.length}/${DIRECT_MAX} 人`, `Your team ${t.direct.length}/${DIRECT_MAX}`));
       for (const m of t.direct) card(m);
       for (const tm of t.teams) {
-        this.sub(L(`${crewName(s.seed, tm.lead.id).ja}（正社員）の組 ${tm.members.length}/${tm.lead.cmd} 人`, `${crewName(s.seed, tm.lead.id).en}'s team ${tm.members.length}/${tm.lead.cmd}`));
-        if (!tm.members.length) h("div", "stamp-empty", L("組のアルバイトはまだいない（雇うと空きのある組に入る）", "No members yet (new part-timers join teams with room)"), this.list);
+        this.sub(L(`${crewName(s.seed, tm.lead.id).ja}（正社員）のチーム ${tm.members.length}/${tm.lead.cmd} 人`, `${crewName(s.seed, tm.lead.id).en}'s team ${tm.members.length}/${tm.lead.cmd}`));
+        if (!tm.members.length) h("div", "stamp-empty", L("チームのアルバイトはまだいない（雇うと空きのあるチームに入る）", "No members yet (new part-timers join teams with room)"), this.list);
         for (const m of tm.members) card(m);
       }
       if (t.idle.length) {
@@ -786,7 +786,7 @@ export class CompanyPanel {
     // 求人の様子（4.1）
     const adLine = (k: "part" | "full") => {
       const a = ads.find((x) => x.kind === k);
-      if (!a) return L("求人は出していない。職業安定所で出すと、良い人が来やすい", "No job ad. Post one at a job center to attract better people");
+      if (!a) return L("求人は出していない。職業安定所で出すと応募が増える（アルバイトは速い人、正社員は能力が高めの人）", "No job ad. Post one at a job center for more applicants (faster part-timers, more capable full-timers)");
       const area = tr(ISLAND_AREAS.find((x) => x.id === a.area)?.name ?? "");
       return a.from > ctx.today
         ? L(`求人: ${area}の職業安定所。明日から ${a.until - a.from + 1} 日`, `Job ad: ${area} job center. From tomorrow, ${a.until - a.from + 1} days`)
@@ -796,7 +796,7 @@ export class CompanyPanel {
     if (this.appTab === "part") {
       const why = partCheck(c);
       const seat = partSeat(c);
-      h("div", `w-note company-meta${why ? " tone-bad" : ""}`, why ?? (seat ? L(`雇うと${crewName(s.seed, seat).ja}（正社員）の組に入る`, `New hires join ${crewName(s.seed, seat).en}'s team`) : L(`雇うと経営者の直下に入る（あと ${DIRECT_MAX - teamsOf({ ...c, legacy: false }).direct.length} 人）`, `New hires report to you (${DIRECT_MAX - teamsOf({ ...c, legacy: false }).direct.length} more)`)), this.list);
+      h("div", `w-note company-meta${why ? " tone-bad" : ""}`, why ?? (seat ? L(`雇うと${crewName(s.seed, seat).ja}（正社員）のチームに入る`, `New hires join ${crewName(s.seed, seat).en}'s team`) : L(`雇うと自分のチームに入る（あと ${DIRECT_MAX - teamsOf({ ...c, legacy: false }).direct.length} 人）`, `New hires join your team (${DIRECT_MAX - teamsOf({ ...c, legacy: false }).direct.length} more)`)), this.list);
       const list = applicants(s, c, ctx.today);
       if (!list.length) h("div", "stamp-empty", "今日の応募は無い", this.list);
       for (const a of list) {
@@ -829,7 +829,7 @@ export class CompanyPanel {
       return;
     }
     // 正社員（5.2）: 面接待ち、応募（履歴書を見る・面接に呼ぶ）
-    h("div", "w-note company-meta", L(`正社員は統率の数までアルバイトを束ね、組の件数を上げる。面接に呼ぶと、自分の営業所か事務所の近くで止まった時に面接できる（面接待ちは ${FULL.waitMax} 人・${FULL.wait} 日まで）。能力は採用するまで分からない`, `Full-time staff lead part-timers and raise their team's output. Call one in, then stop near your depot or office to interview (up to ${FULL.waitMax}, ${FULL.wait} days). Abilities show after hiring`), this.list);
+    h("div", "w-note company-meta", L(`正社員は受け持ちの人数までアルバイトのチームを持ち、チームの配達件数を上げる。面接に呼ぶと、自分の営業所か事務所の近くで止まった時に面接できる（面接待ちは ${FULL.waitMax} 人・${FULL.wait} 日まで。地図の緑の「面」）。能力は採用するまで分からない`, `Full-time staff run a team of part-timers and raise their team's output. Call one in, then stop near your depot or office to interview (up to ${FULL.waitMax}, ${FULL.wait} days). Abilities show after hiring`), this.list);
     const closed = s.companies.filter((x) => x.closed !== null).map((x) => x.name);
     const iv = c.interviews ?? [];
     if (iv.length) {

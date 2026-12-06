@@ -38,7 +38,7 @@ export const FULL = {
 /** 能力の 4 つ（並びは履歴書の欄の並び） */
 export const SKILLS = ["speed", "cmd", "prep", "read"] as const;
 export type Skill = (typeof SKILLS)[number];
-export const SKILL_LABELS: Record<Skill, string> = { speed: "配達の力", cmd: "統率", prep: "段取り", read: "土地読み" };
+export const SKILL_LABELS: Record<Skill, string> = { speed: "配達の力", cmd: "受け持ち", prep: "段取り", read: "土地読み" };
 
 /** 正社員の応募の id: f<日>-<番号>（求人の無い日）、f<日>-<番号>-<地区>（求人で来た人） */
 function parseFull(id: string): { day: number; i: number; area: string | null } | null {
@@ -247,7 +247,7 @@ export function resumeOf(seed: number, id: string, closed: readonly string[] = [
   const [ys, ls, ps, rs] = sh;
   // 前の勤め先: 廃業した業者があれば 3 割でそこ
   const place = closed.length && u(2) < 0.3 ? nm(pickOf(closed, u(3))) : two(pickOf(PLACES, u(4)));
-  const role = LED[ls] > 0 ? L(`${LED[ls]} 人のまとめ役`, `lead of ${LED[ls]}`) : L("配達員", "courier");
+  const role = LED[ls] > 0 ? L(`${LED[ls]} 人の班の担当`, `ran a team of ${LED[ls]}`) : L("配達員", "courier");
   const jobs = [L(`${place}　${role}（${YEARS[ys]} 年）`, `${place}: ${role} (${YEARS[ys]} yr)`)];
   if (u(5) < 0.6) jobs.push(L(`${two(pickOf(OTHER_JOBS, u(6)))}（${1 + Math.floor(u(7) * 4)} 年）`, `${two(pickOf(OTHER_JOBS, u(6)))} (${1 + Math.floor(u(7) * 4)} yr)`));
   const licenses = LICENSES.filter((_, k) => u(10 + k) < [0.8, 0.4, 0.25][k]).map(two);
@@ -263,7 +263,7 @@ export function resumeOf(seed: number, id: string, closed: readonly string[] = [
       : top === 0
         ? [[`前は 1 日 ${20 + 10 * ys} 件くらい回してました。`, `I used to do about ${20 + 10 * ys} drops a day.`]]
         : top === 1
-          ? [[`${LED[ls]} 人のまとめ役をしてました。新人の面倒も見られます。`, `I led a crew of ${LED[ls]}. Happy to look after new riders.`]]
+          ? [[`${LED[ls]} 人の班を受け持ってました。新人の面倒も見られます。`, `I ran a team of ${LED[ls]}. Happy to look after new riders.`]]
           : top === 2
             ? [["朝のうちに配達の順を組むのが得意です。", "I'm good at planning the day's route in the morning."]]
             : [[`${an}の道なら任せてください。`, `Leave the roads of ${an} to me.`]];

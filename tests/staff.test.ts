@@ -53,7 +53,7 @@ describe("アルバイトと正社員・組（雇用の草案 2・3 章）", () 
     const { s, c } = opened();
     hireN(s, c, 10);
     expect(c.crew).toHaveLength(DIRECT_MAX);
-    expect(partCheck(c)).toMatch(/束ねる人が足りない/);
+    expect(partCheck(c)).toMatch(/チームに空きが無い/);
     expect(c.crew!.every((m) => m.role === "part" && !m.lead)).toBe(true);
     expect(addFull(c, lead("f1-0", 6))).toBe(true);
     const t = teamsOf(c);
@@ -112,7 +112,7 @@ describe("アルバイトと正社員・組（雇用の草案 2・3 章）", () 
     expect(c2.legacy).toBe(true);
     expect(c2.crew!.every((m) => m.role === "part")).toBe(true);
     expect(crewPlan(c2, TODAY).slots).toHaveLength(8);
-    expect(partCheck(c2)).toMatch(/束ねる人が足りない/);
+    expect(partCheck(c2)).toMatch(/チームに空きが無い/);
     // 読み直しても印は残る（配達員に印が付いた後）
     expect(sanitizeEconomy(JSON.parse(JSON.stringify(back)))!.companies.find((x) => x.id === c.id)!.legacy).toBe(true);
     // 正社員を雇って枠に収まると、次の日の締めで印が外れる

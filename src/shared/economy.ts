@@ -1497,7 +1497,7 @@ export function partSeat(c: Company): string | null | undefined {
 /** アルバイトを雇えるか（できなければ理由） */
 export function partCheck(c: Company): string | null {
   if ((c.crew?.length ?? 0) >= MAX_CREW) return L(`配達員は ${MAX_CREW} 人まで`, `Up to ${MAX_CREW} couriers`);
-  if (partSeat(c) === undefined) return L(`束ねる人が足りない（直下は ${DIRECT_MAX} 人まで。正社員を雇うと組を作れる）`, `No room (${DIRECT_MAX} report to you. Hire full-time staff to form teams)`);
+  if (partSeat(c) === undefined) return L(`チームに空きが無い（自分のチームは ${DIRECT_MAX} 人まで。正社員を雇うと、その人のチームを作れる）`, `No room (your own team holds ${DIRECT_MAX}. Hire full-time staff to start their teams)`);
   if (c.cash < 0) return tr("資金が足りない");
   return null;
 }
@@ -1505,7 +1505,7 @@ export function partCheck(c: Company): string | null {
 /** 正社員を雇えるか（できなければ理由）。正社員は経営者の直下に入る */
 export function fullCheck(c: Company): string | null {
   if ((c.crew?.length ?? 0) >= MAX_CREW) return L(`配達員は ${MAX_CREW} 人まで`, `Up to ${MAX_CREW} couriers`);
-  if ((c.crew ?? []).filter(isFull).length >= DIRECT_MAX) return L(`正社員は直下に ${DIRECT_MAX} 人まで`, `Up to ${DIRECT_MAX} full-time staff`);
+  if ((c.crew ?? []).filter(isFull).length >= DIRECT_MAX) return L(`正社員は自分のチームに ${DIRECT_MAX} 人まで`, `Up to ${DIRECT_MAX} full-time staff`);
   if (c.cash < 0) return tr("資金が足りない");
   return null;
 }
@@ -1533,10 +1533,10 @@ export function moveCheck(c: Company, id: string, lead: string | null): string |
   const m = c.crew?.find((x) => x.id === id);
   if (!m || isFull(m)) return L("移せない", "Can't move");
   const t = teamsOf({ ...c, legacy: false, crew: (c.crew ?? []).filter((x) => x !== m) });
-  if (lead === null) return t.direct.length < DIRECT_MAX ? null : L(`直下は ${DIRECT_MAX} 人まで`, `Up to ${DIRECT_MAX} report to you`);
+  if (lead === null) return t.direct.length < DIRECT_MAX ? null : L(`自分のチームは ${DIRECT_MAX} 人まで`, `Your own team holds ${DIRECT_MAX}`);
   const team = t.teams.find((x) => x.lead.id === lead);
   if (!team) return L("移せない", "Can't move");
-  return team.members.length < (team.lead.cmd ?? 0) ? null : L(`この組は ${team.lead.cmd} 人まで`, `This team holds ${team.lead.cmd}`);
+  return team.members.length < (team.lead.cmd ?? 0) ? null : L(`このチームは ${team.lead.cmd} 人まで`, `This team holds ${team.lead.cmd}`);
 }
 
 /** アルバイトを経営者の直下か正社員の組へ移す */

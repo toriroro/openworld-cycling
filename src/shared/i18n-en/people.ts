@@ -4,17 +4,17 @@
 export const EN_PEOPLE: Readonly<Record<string, string>> = {
   // はじめの案内（説明役の言葉。文は src/game.ts の updateGuide、出すのは src/ui/coach.ts）
   分かった: "Got it",
-  "ペースのボタンを押すと、その速さで漕ぎ続けます。「止まる」で止まります。": "Tap a pace button and you'll keep pedaling at that speed. “Stop” brings you to a halt.",
-  "注文を押して受けます。受けると、受け取りの店まで経路を自動で引きます。": "Tap an order to take it. I'll draw the route to the pickup shop for you.",
-  "受け取り・届け先の円の中で止まると、降りて渡します。小地図の印が行き先です。": "Stop inside the pickup or drop-off circle to hop out and hand it over. The minimap marker shows where to go.",
-  "受け取り・届け先の円に入ると、減速して受け渡しをします。小地図の印が行き先です。": "Ride into the pickup or drop-off circle and you'll slow down for the handoff. The minimap marker shows where to go.",
-  "脚は急ぐ・上り坂で減り、ゆっくり走ると戻ります。尽きると速さが落ちます。": "Rushing and hills wear out your legs. Ease off and they recover. Run out and you'll slow down.",
-  "体力は走るほど減ります。自販機・店で食事をとると戻ります。場所は地図の「店」「自販機」で出せます。": "Riding uses up energy. Eat at a vending machine or shop to refill. Turn them on in the map filters to see where.",
-  "ここを押すと、地区の寄る所へ向かいます。寄ると地区が開いて、そこの注文も来ます。": "Tap here to head for the district's stop. Visit it and the district opens up, orders and all.",
+  "ペースのボタンを押すと、その速さで漕ぎ続けるよ。止まりたい時は「止まる」ね。": "Tap a pace button and you'll keep pedaling at that speed. Tap “Stop” to stop.",
+  "注文を押せば受けられるよ。受け取りの店までの経路は自動で出るからね。": "Tap an order to take it. The route to the pickup shop appears on its own.",
+  "受け取り・届け先の円の中で止まれば、降りて渡せるよ。行き先は小地図の印を見てね。": "Stop inside the pickup or drop-off circle to hop out and hand it over. Check the minimap marker for where to go.",
+  "受け取り・届け先の円に入ると、スピードを落として受け渡しするよ。行き先は小地図の印を見てね。": "Ride into the pickup or drop-off circle and you'll slow down for the handoff. Check the minimap marker for where to go.",
+  "脚は急いだり坂を上ったりすると減って、ゆっくり走れば戻るよ。尽きるとスピードが落ちるから気をつけてね。": "Rushing and climbing wear out your legs; easy riding brings them back. Run out and you'll slow down, so watch it.",
+  "体力は走るほど減って、自販機やお店で食べれば戻るよ。場所は地図の絞り込みの「店」「自販機」で出せるんだ。": "Riding uses up energy; eat at a vending machine or shop to refill. Turn on Shops and Vending in the map filters to see where.",
   "次の分岐の向きです。経路と違う向きを押すと、そちらへ曲がって経路を引き直します。": "That's your next turn. Tap a different direction to turn that way, and I'll redo the route.",
   "リアキャリアが買えます。メニューの「装備」で買うと、同時に 2 件持てます。": "You can buy a rear rack now! Get it under “Gear” in the menu to carry 2 orders at once.",
   "中古の軽自動車が買えます。メニューの「装備」から。車で 3 件、車の注文も受けられます。": "You can afford a used kei car! It's under “Gear” in the menu. It carries 3 orders and gets you car jobs too.",
-  "開業できます。メニューの「経営」で営業所を開くと、配達員を雇えます。": "You can start a company! Open an office under “Business” in the menu to hire couriers.",
+  "開業できるよ！ メニューの「経営」で営業所を開けば、配達員を雇えるんだ。": "You can start a company! Open a depot under “Business” in the menu to hire couriers.",
+  "ここを押すと、新しく開いた地区の決まった場所へ向かうよ。そこに寄れば手当がもらえるんだ。": "Tap here to head for the set stop in the newly opened area. Visit it for a bonus.",
 
   // マイページ
   期限内: "On time",

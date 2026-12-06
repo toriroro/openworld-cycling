@@ -1465,6 +1465,7 @@ export class Game {
       turfMarks: () => (this.feat.turf ? (this.market?.marks() ?? []) : []),
       freight: () => this.freightLayer(),
       crew: () => this.crewMarks(),
+      interviews: () => this.interviewSpots(),
       // 経営している業者は先頭に（凡例は 8 行まで）
       legend: () => {
         const mine = this.market?.own()?.id;
@@ -2953,6 +2954,23 @@ export class Game {
 
   /** 世界地図の便: 経路の線とトラックの位置（配達の草案 22.1 の 47） */
   /** 雇った配達員の今いる所と顔（地図と小地図。2026-12-04 のユーザーの指定。位置は crew-work.ts が時刻から決める） */
+  /** 面接できる所（雇用の草案 13.5）: 面接待ちがいる間、自分の営業所（丁目の中心）と事務所。n は面接待ちの人数 */
+  private interviewSpots(): { x: number; z: number; n: number }[] {
+    const m = this.market;
+    const c = m?.own();
+    if (!m || !c || this.mode !== "delivery") return [];
+    const today = this.worldToday();
+    const n = (c.interviews ?? []).filter((x) => x.until >= today).length;
+    if (!n) return [];
+    const out: { x: number; z: number; n: number }[] = [];
+    for (const d of c.depots) {
+      const ch = m.arena.chomes[m.arena.index.get(d) ?? -1];
+      if (ch) out.push({ x: ch.x, z: ch.z, n });
+    }
+    if (c.office) out.push({ x: c.office.x, z: c.office.z, n });
+    return out;
+  }
+
   private crewMarks() {
     const m = this.market;
     const c = m?.own();
@@ -4395,21 +4413,21 @@ export class Game {
       {
         id: "pace",
         when: () => this.manual.pace === 0 && !this.deliveries.length,
-        text: "ペースのボタンを押すと、その速さで漕ぎ続けます。「止まる」で止まります。",
+        text: "ペースのボタンを押すと、その速さで漕ぎ続けるよ。止まりたい時は「止まる」ね。",
         target: () => root.querySelectorAll<HTMLElement>(".pace-btn")[2] ?? null,
         done: () => this.manual.pace !== 0,
       },
       {
         id: "order",
         when: () => !this.deliveries.length && !!root.querySelector(".phone-item"),
-        text: "注文を押して受けます。受けると、受け取りの店まで経路を自動で引きます。",
+        text: "注文を押せば受けられるよ。受け取りの店までの経路は自動で出るからね。",
         target: () => root.querySelector<HTMLElement>(".phone-item"),
         done: () => this.deliveries.length > 0,
       },
       {
         id: "handoff",
         when: () => !!(head && z && pose && Math.hypot(pose.x - z.zone.x, pose.z - z.zone.z) < 150),
-        text: this.driving ? "受け取り・届け先の円の中で止まると、降りて渡します。小地図の印が行き先です。" : "受け取り・届け先の円に入ると、減速して受け渡しをします。小地図の印が行き先です。",
+        text: this.driving ? "受け取り・届け先の円の中で止まれば、降りて渡せるよ。行き先は小地図の印を見てね。" : "受け取り・届け先の円に入ると、スピードを落として受け渡しするよ。行き先は小地図の印を見てね。",
         target: () => this.minimap.root,
         done: () => !head || head.phase !== "pickup" || !this.deliveries.includes(head),
       },
@@ -4420,8 +4438,8 @@ export class Game {
         id: "turn-arrows",
         when: () => !this.driving && this.deliveries.length > 0 && root.querySelectorAll(".branch .choice").length >= 2,
         text: L(
-          "交差点の手前に出る矢印を押すと、そこで右や左に曲がれるよ。経路と違う向きなら、曲がった先から経路を引き直すよ。",
-          "Tap an arrow shown before a junction to turn left or right there. If it's off the route, the route is redrawn from there.",
+          "交差点の手前に出る矢印を押せば、そこで曲がれるよ。経路から外れても、曲がった先から引き直すから大丈夫。",
+          "Tap an arrow before a junction to turn there. If you leave the route, it's redrawn from where you turned.",
         ),
         target: () => root.querySelector<HTMLElement>(".branch"),
         // 交差点を過ぎたら閉じる（次の交差点で選べる向きが 2 つ未満、または消えた）
@@ -4432,7 +4450,7 @@ export class Game {
         // ラジオの紹介（2026-12-03 のユーザーの指定）: 初めて届け終えて、次の注文を受ける前。右上の印からラジオのアプリを開ける
         id: "radio",
         when: () => this.delivered >= 1 && !this.deliveries.length && !this.radioApp.station,
-        text: L("ラジオも聞けるよ！ 右上の印からラジオを開くと、曲・ニュース・雑学の局を選べるよ。", "You can listen to the radio too! Open Radio from the icon at the top right to pick music, news or trivia."),
+        text: L("ラジオも聞けるよ！ 右上の印から開いて、曲・ニュース・雑学の局を選んでね。", "You can listen to the radio too! Open Radio from the icon at the top right to pick music, news or trivia."),
         target: () => root.querySelector<HTMLElement>(".phone-apps-btn"),
         done: () => !!this.radioApp.station,
         seconds: 15,
@@ -4443,7 +4461,7 @@ export class Game {
         id: "turf-orders",
         when: () => !!this.market?.state.player.company && !this.deliveries.length && (!!root.querySelector(".phone-kind.turf-home:not(.hidden)") || this.delivered >= 8),
         text: L(
-          "届けた件数の多い丁目ほど、うちのアプリに注文がよく来るよ。いちばん多い丁目は「商圏」の札が付くよ。",
+          "たくさん届けた丁目ほど、うちのアプリに注文が来やすくなるよ。いちばん届けている丁目には「商圏」の札が付くんだ。",
           "The more you deliver to a block, the more orders our app gets there. Blocks where we lead get the “Territory” tag.",
         ),
         target: () => root.querySelector<HTMLElement>(".phone-kind.turf-home:not(.hidden)")?.closest<HTMLElement>(".phone-item") ?? root.querySelector<HTMLElement>(".phone-head"),
@@ -4453,7 +4471,7 @@ export class Game {
         // 小地図とスマホは動かせる（2026-12-05 のユーザーの指定「チュートリアルに追加しておきたい」）。2 件・3 件届けた後の、注文を受ける前
         id: "move-minimap",
         when: () => this.delivered >= 2 && !this.deliveries.length && !isPlaced("minimap"),
-        text: L("小地図は押したまま引くと、画面の好きな所へ動かせるよ。元に戻すのは設定から。", "Press and drag the minimap to move it anywhere on screen. Reset it from Settings."),
+        text: L("小地図は押したまま引けば、好きな所へ動かせるよ。元の場所に戻すのは設定から。", "Press and drag the minimap to move it anywhere on screen. Reset it from Settings."),
         target: () => this.minimap.wrap,
         done: () => isPlaced("minimap"),
         closeOnPress: false,
@@ -4471,14 +4489,14 @@ export class Game {
       {
         id: "legs",
         when: () => !this.driving && this.stamina.legsShare < 0.5,
-        text: "脚は急ぐ・上り坂で減り、ゆっくり走ると戻ります。尽きると速さが落ちます。",
+        text: "脚は急いだり坂を上ったりすると減って、ゆっくり走れば戻るよ。尽きるとスピードが落ちるから気をつけてね。",
         target: () => root.querySelector<HTMLElement>(".gauge-legs"),
         seconds: 12,
       },
       {
         id: "energy",
         when: () => !this.driving && this.stamina.energyShare < 0.5 && this.feat.shops,
-        text: "体力は走るほど減ります。自販機・店で食事をとると戻ります。場所は地図の「店」「自販機」で出せます。",
+        text: "体力は走るほど減って、自販機やお店で食べれば戻るよ。場所は地図の絞り込みの「店」「自販機」で出せるんだ。",
         target: () => root.querySelector<HTMLElement>(".gauge-energy"),
         seconds: 12,
       },
@@ -4489,7 +4507,7 @@ export class Game {
           if (ok) this.guideAreas = this.areas.size;
           return ok;
         },
-        text: "ここを押すと、開いた地区の寄る所へ向かいます。寄ると手当が出ます。",
+        text: "ここを押すと、新しく開いた地区の決まった場所へ向かうよ。そこに寄れば手当がもらえるんだ。",
         target: () => root.querySelector<HTMLElement>(".phone-tip.tappable"),
         done: () => this.areas.size > this.guideAreas,
       },
@@ -4497,7 +4515,7 @@ export class Game {
         // リアキャリアは自転車店で買う（2026-12-03 ユーザーの指定）。小地図の緑の丸が自転車店
         id: "carrier-shop",
         when: () => !own && !this.driving && this.gear === "bag" && this.wallet >= CARRIER_COST && this.feat.shops,
-        text: L(`自転車店でリアキャリア（${CARRIER_COST.toLocaleString("ja-JP")} 円）が買えるようになったよ！ 小地図の緑の丸が自転車店だよ。`, `You can get a rear rack at the bike shop now (${yen(CARRIER_COST)})! Bike shops are the green circles on the minimap.`),
+        text: L(`リアキャリア（${CARRIER_COST.toLocaleString("ja-JP")} 円）が買えるようになったよ！ 自転車店は小地図の緑の丸だよ。`, `You can get a rear rack at the bike shop now (${yen(CARRIER_COST)})! Bike shops are the green circles on the minimap.`),
         target: () => this.minimap.root,
         done: () => this.gear !== "bag" || this.restCard.stop?.kind === "bike",
         seconds: 15,
@@ -4514,7 +4532,7 @@ export class Game {
       {
         id: "open",
         when: () => !own && this.wallet >= OPEN_MONEY && this.delivered >= OPEN_DELIVERED && this.feat.company,
-        text: "開業できます。メニューの「経営」で営業所を開くと、配達員を雇えます。",
+        text: "開業できるよ！ メニューの「経営」で営業所を開けば、配達員を雇えるんだ。",
         target: () => this.menuTarget("経営"),
         closeOnPress: false,
         done: () => this.companyPanel.isOpen || !!this.market?.own(),
@@ -4523,7 +4541,7 @@ export class Game {
       {
         id: "hire-part",
         when: () => !!own && !own.crew?.length,
-        text: L("「経営」の「配達員」で、アプリに応募してきたアルバイトを雇えるよ。", "Hire part-time applicants from the app under Business > Couriers."),
+        text: L("アルバイトの応募は「経営」→「配達員」に来ているよ。速さと日給を見て雇ってね。", "Part-time applicants are waiting under Business > Couriers. Check speed and wage, then hire."),
         target: () => this.menuTarget("経営"),
         closeOnPress: false,
         done: () => this.companyPanel.isOpen || !!own?.crew?.length,
@@ -4531,7 +4549,7 @@ export class Game {
       {
         id: "idle-crew",
         when: () => !!own && crewPlan(own, this.worldToday()).idle.length > 0,
-        text: L("組の無いアルバイトは働いていないよ（日給は掛かる）。「経営」の「配達員」で組へ移すか、正社員を雇ってね。", "Part-timers without a team aren't working (still paid). Move them to a team under Business > Couriers, or hire full-time staff."),
+        text: L("チームに入っていないアルバイトは、日給は掛かるのに働いていないよ。「経営」→「配達員」でチームに移すか、正社員を雇ってね。", "Part-timers without a team aren't working (still paid). Move them to a team under Business > Couriers, or hire full-time staff."),
         target: () => this.menuTarget("経営"),
         closeOnPress: false,
         done: () => this.companyPanel.isOpen,
@@ -4539,7 +4557,7 @@ export class Game {
       {
         id: "team-full",
         when: () => !!own && !(own.crew ?? []).some(isFull) && (own.crew?.length ?? 0) >= DIRECT_MAX && !!partCheck(own),
-        text: L(`直下の ${DIRECT_MAX} 人がいっぱいだよ。正社員を雇うと組を作れて、もっと雇えるよ。`, `All ${DIRECT_MAX} slots under you are full. Hire full-time staff to form teams and grow.`),
+        text: L(`自分のチームが ${DIRECT_MAX} 人でいっぱいになったよ。正社員を雇えば新しいチームができて、もっと雇えるんだ。`, `Your own team of ${DIRECT_MAX} is full. Hire full-time staff to start their own teams and grow.`),
         target: () => this.menuTarget("経営"),
         closeOnPress: false,
         done: () => this.companyPanel.isOpen,
@@ -4547,7 +4565,7 @@ export class Game {
       {
         id: "jobs-near",
         when: () => !!own && this.staffGuideSeen && !own.ads?.length && this.restStops.some((s) => s.kind === "jobs"),
-        text: L(`近くに職業安定所があるよ（小地図の桃色の丸）。前で止まると求人を出せるよ（アルバイト ${yen(AD.partPrice)}・正社員 ${yen(AD.fullPrice)}）。`, `There's a job center nearby (pink dot on the minimap). Stop in front to post an ad (part-time ${yen(AD.partPrice)}, full-time ${yen(AD.fullPrice)}).`),
+        text: L(`近くに職業安定所があるよ（小地図のピンクの丸）。前で止まれば求人を出せるんだ。アルバイトは ${yen(AD.partPrice)}、正社員は ${yen(AD.fullPrice)}。`, `There's a job center nearby (pink dot on the minimap). Stop in front to post an ad (part-time ${yen(AD.partPrice)}, full-time ${yen(AD.fullPrice)}).`),
         target: () => this.minimap.root,
         done: () => this.restCard.stop?.kind === "jobs",
         seconds: 15,
@@ -4555,7 +4573,7 @@ export class Game {
       {
         id: "full-applicant",
         when: () => !!own && this.staffGuideSeen && !own.interviews?.length && !(own.crew ?? []).some(isFull) && !!this.market && fullApplicants(this.market.state, own, this.worldToday()).length > 0,
-        text: L("正社員の応募が来ているよ！「経営」→「配達員」の「正社員の応募」で履歴書を見てね。", "A full-time applicant is in! Check the résumé under Business > Couriers > Full-time."),
+        text: L("正社員の応募が来たよ！ 履歴書は「経営」→「配達員」の「正社員の応募」で見られるよ。", "A full-time applicant is in! Check the résumé under Business > Couriers > Full-time."),
         target: () => this.menuTarget("経営"),
         closeOnPress: false,
         done: () => this.companyPanel.isOpen,
@@ -4563,7 +4581,7 @@ export class Game {
       {
         id: "interview-wait",
         when: () => !!own?.interviews?.length,
-        text: L("面接待ちの人がいるよ。自分の営業所か事務所の近くで止まると、面接の釦が出るよ。", "Someone's waiting to interview. Stop near your depot or office to get the Interview button."),
+        text: L("面接を待っている人がいるよ。地図の緑の「面」の所で止まれば、面接できるんだ。", "Someone's waiting for an interview. Stop at a green “I” on the map to hold it."),
         target: () => this.minimap.root,
         done: () => !!this.interviewCard?.isOpen || !own?.interviews?.length,
         seconds: 15,
@@ -5223,8 +5241,8 @@ export class Game {
       const name = kind === "part" ? (has ? L("アルバイトの求人を延ばす", "Extend part-time ad") : L("アルバイトの求人を出す", "Post part-time ad")) : has ? L("正社員の求人を延ばす", "Extend full-time ad") : L("正社員の求人を出す", "Post full-time ad");
       const gain =
         kind === "part"
-          ? L(`${AD.days} 日・応募 1 日 ${AD.partCount} 人・速い人が来やすい`, `${AD.days} days, ${AD.partCount} applicants a day, faster riders`)
-          : L(`${AD.days} 日・応募 1 日 1〜2 人・良い人が来やすい`, `${AD.days} days, 1–2 full-time applicants a day, better people`);
+          ? L(`${AD.days} 日・応募 1 日 ${AD.partCount} 人・速さ ${AD.partSpeedMin.toFixed(2)} 倍以上`, `${AD.days} days, ${AD.partCount} applicants a day, speed ×${AD.partSpeedMin.toFixed(2)}+`)
+          : L(`${AD.days} 日・応募 1 日 1〜2 人・能力が高めの人`, `${AD.days} days, 1–2 full-time applicants a day, higher abilities`);
       return {
         name,
         price: yen(price),
@@ -6897,6 +6915,7 @@ export class Game {
         police: this.mode === "delivery" ? this.traffic.vehicles.filter((v) => v.type === "police") : [],
         others: this.togetherNow.map((p) => ({ x: p.x, z: p.z, color: p.look.company?.color ?? "#d9dde2" })),
         crew: this.mode === "delivery" ? this.crewMarks() : [],
+        interviews: this.interviewSpots(),
         online: this.settings.others ? (this.together?.count() ?? 0) : 0,
       });
       this.warnLowEnergy(pose);
