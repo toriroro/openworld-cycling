@@ -4,7 +4,7 @@
 //   npm run stats -- --json      まとめを JSON で出す
 //   npm run stats -- --days 30   日ごとの登録を何日分出すか（既定 14）
 // アカウントの ID・ログイン ID・セーブの中身は読み出さない（SQL の中で数と時刻にしてから受け取る）。
-// ゲスト（ログインしていない人）はサーバーに何も残らないので数えない（2026-12-06 のユーザーの決定。いずれ登録して遊ぶ形にする）。
+// ゲスト（ログインしていない人）は数えない（2026-12-06 のユーザーの決定。普及の段階なのでゲストで遊ぶ窓口は残すが、統計には含めない）。
 // まとめの計算は scripts/usage/summary.ts（tests/usage-stats.test.ts）。
 
 import { spawnSync } from "node:child_process";
