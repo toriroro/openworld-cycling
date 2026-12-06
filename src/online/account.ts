@@ -3,12 +3,17 @@
 // - 同期するのは、世界ごとの一人用の保存データ（save・save-hokkaido）。走った記録の書き出し用の記録は送らない。
 // - ログインしている間は、端末の保存の鍵の後ろに「@r<登録番号>」を付けて、ゲストの保存と分ける（scopeSuffix）。
 // - サーバーのセーブには rev（書くたびに +1）がある。端末は元にした rev と、その後に手元で変わったか（dirty）を覚える。
-// - 手元で保存が書き換わると少し待ってから送る。続けて遊んでいる間は 60 秒に 1 回まで。サーバーの rev が元と違えば上書きせず「競合」にする。
+// - 手元で保存が書き換わると少し待ってから送る。続けて遊んでいる間は 60 秒に 1 回まで、配達・お金が動いた後は 8 秒に 1 回まで
+//   （2026-12-06 のユーザーの指定「遊んでいる間はできるだけ同期」。間合いは src/shared/save-sync.ts）。
+//   サーバーの rev が元と違えば上書きせず「競合」にする。ほかの端末で進んでいないかは、起動の時と裏から戻った時に確かめる
+//   （遊んでいる間に時々確かめるのは、要求が増えるのでしない。2026-12-06 のユーザーの指定）。
+// - 食い違った時は、どちらが新しいかを pickNewer で決めて、アカウントの画面で新しい方を勧める（選ぶのは遊ぶ人。選んだ後にもう一度確かめる）。
 // - サーバーのセーブを手元に入れるのは、ゲームが保存を読む前（起動の時）か、読み込み直す直前だけ。遊んでいる間に入れると、
 //   遊んでいる状態の保存で上書きしてしまうため。
 
 import { platform } from "../platform/index.ts";
 import { type Account, type AuthResponse, CLOUD_DOC_VERSION, CLOUD_WORLDS, type CloudDoc, cleanCloudDoc, type CloudWorld } from "../shared/online.ts";
+import { docProgress, docSavedAt, isUrgentChange, nextPushAt, pickNewer, type Progress, retryDelay, type SyncPick } from "../shared/save-sync.ts";
 import { SAVE_KEYS } from "../world-choice.ts";
 import { api, ApiError } from "./api.ts";
 
@@ -24,6 +29,12 @@ interface SyncMeta {
   syncedAt: number;
   /** サーバーと同じ時のセーブ一式の指紋（保存し直しただけなら変わったとみなさない） */
   hash?: string;
+  /** 手元の中身の指紋（最後に書いた時。changedAt を動かすかの判断） */
+  localHash?: string;
+  /** 手元の中身が最後に変わった時刻（食い違いの時にどちらが新しいかを比べる。保存の時刻は変わらなくても進むので使わない） */
+  changedAt?: number;
+  /** 最後に送れた物の進み具合（配達・お金が動いたら早めに送る） */
+  sent?: Progress;
 }
 
 export interface Conflict {
@@ -49,13 +60,7 @@ export const SYNC_LABELS: Record<SyncState, string> = {
 
 const AUTH_KEY = "auth";
 const SYNC_KEY = "sync";
-/** 書いてから送るまで（続けて書いた分をまとめる） */
-const PUSH_DEBOUNCE_MS = 1500;
-/** 続けて遊んでいる間の、送ってから次に送るまで */
-const PUSH_GAP_MS = 60_000;
-/** 送れなかった時の、次に送り直すまで（続けて失敗するほど延ばす。送れたら戻す） */
-const RETRY_MS = [30_000, 60_000, 120_000, 300_000];
-/** 遊んでいる間に、ほかの端末で進んでいないか確かめる間隔の下限 */
+/** ほかの端末で進んでいないか確かめる間隔の下限（裏から戻った時などに続けて呼ばれても 1 回にする） */
 const CHECK_GAP_MS = 60_000;
 
 let auth: AuthStore = { token: null, account: null };
@@ -63,6 +68,7 @@ let state: SyncState = "off";
 let conflict: Conflict | null = null;
 let seq = 0;
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
+let pushTimerAt = 0;
 let pushing: Promise<void> | null = null;
 let lastPushAt = 0;
 let lastCheckAt = 0;
@@ -150,19 +156,31 @@ async function applyDoc(doc: CloudDoc, rev: number) {
     if (v) await platform.storage.save(SAVE_KEYS[w] + scope, JSON.stringify(v));
     else await platform.storage.remove(SAVE_KEYS[w] + scope);
   }
-  await writeMeta({ rev, dirty: false, syncedAt: Date.now(), hash: docHash(await localDoc()) });
+  const local = await localDoc();
+  const h = docHash(local);
+  await writeMeta({ rev, dirty: false, syncedAt: Date.now(), hash: h, localHash: h, changedAt: docSavedAt(local), sent: docProgress(local) });
   seq++;
   setState("synced");
 }
 
 // ---- 送る ----
 
-function schedulePush(ms = PUSH_DEBOUNCE_MS) {
-  const now = Date.now();
-  const at = retryAt > now ? retryAt : Math.max(now + ms, lastPushAt + PUSH_GAP_MS);
+function clearPushTimer() {
   if (pushTimer) clearTimeout(pushTimer);
+  pushTimer = null;
+  pushTimerAt = 0;
+}
+
+/** 次に送る時刻を決める。urgent: 配達・お金が動いた（短い間で送る）。もっと早く送る予定があれば、それを残す */
+function schedulePush(urgent = false) {
+  const now = Date.now();
+  const at = nextPushAt({ now, lastPushAt, retryAt, urgent });
+  if (pushTimer && pushTimerAt <= at) return;
+  clearPushTimer();
+  pushTimerAt = at;
   pushTimer = setTimeout(() => {
     pushTimer = null;
+    pushTimerAt = 0;
     void pushNow();
   }, at - now);
 }
@@ -170,14 +188,23 @@ function schedulePush(ms = PUSH_DEBOUNCE_MS) {
 /** ゲームが保存を書いた（game.ts の onSaved） */
 export async function noteLocalWrite() {
   if (!isLoggedIn() && state !== "expired") return;
-  const m = (await readMeta()) ?? { rev: 0, dirty: true, syncedAt: 0 };
-  if (!m.dirty && m.hash && m.hash === docHash(await localDoc())) return;
-  m.dirty = true;
-  await writeMeta(m);
-  seq++;
+  const m: SyncMeta = (await readMeta()) ?? { rev: 0, dirty: true, syncedAt: 0 };
+  const doc = await localDoc();
+  const h = docHash(doc);
+  if (!m.dirty && m.hash && m.hash === h) return;
+  // 送る前の分を、中身を変えずに保存し直しただけ（止まっている間の 10 秒ごとの保存など）: 時刻も送る予定も動かさない
+  const changed = !m.dirty || m.localHash !== h;
+  if (changed) {
+    m.dirty = true;
+    m.localHash = h;
+    // 食い違いを選んでいる間は、比べる時刻を動かさない（enterChoice）
+    if (state !== "conflict" && state !== "remote") m.changedAt = Date.now();
+    await writeMeta(m);
+    seq++;
+  }
   if (isLoggedIn() && state !== "conflict" && state !== "remote" && state !== "too_large") {
     setState("pending");
-    schedulePush();
+    schedulePush(isUrgentChange(m.sent, docProgress(doc)));
   }
 }
 
@@ -193,7 +220,7 @@ export async function pushNow(opts: { leaving?: boolean } = {}): Promise<void> {
 
 async function doPush(leaving: boolean) {
   if (!isLoggedIn() || state === "conflict" || state === "remote") return;
-  const m = (await readMeta()) ?? { rev: 0, dirty: true, syncedAt: 0 };
+  const m: SyncMeta = (await readMeta()) ?? { rev: 0, dirty: true, syncedAt: 0 };
   if (!m.dirty) return;
   const at = seq;
   const sc = scope;
@@ -206,15 +233,32 @@ async function doPush(leaving: boolean) {
     retryAt = 0;
     if (scope !== sc) return;
     const dirty = seq !== at;
-    await writeMeta({ rev: res.rev, dirty, syncedAt: Date.now(), hash: docHash(doc) });
+    // 送っている間に書いた分の指紋・時刻（localHash・changedAt）は、読み直した記録の物を残す
+    const now = (await readMeta()) ?? m;
+    await writeMeta({ ...now, rev: res.rev, dirty, syncedAt: Date.now(), hash: docHash(doc), sent: docProgress(doc) });
     setState(dirty ? "pending" : "synced");
     if (dirty) schedulePush();
   } catch (e) {
-    handleError(e, true);
+    await handleError(e, true);
   }
 }
 
-function handleError(e: unknown, retry: boolean) {
+/**
+ * 食い違い・ほかの端末で進んだ状態にする。この端末の「最後に変わった」時刻はここで止める（この後もゲームは保存し続けるので、
+ * 止めないと選ぶ画面を出している間にこの端末の方が新しく見えてくる。2026-12-06 の確かめで見つけた）。
+ * 前の版の同期の記録には changedAt が無いので、その時の保存の時刻で代えておく
+ */
+async function enterChoice(s: "conflict" | "remote", c: Conflict) {
+  const m = await readMeta();
+  if (m && !m.changedAt) {
+    const at = docSavedAt(await localDoc());
+    if (at) await writeMeta({ ...m, changedAt: at });
+  }
+  conflict = c;
+  setState(s);
+}
+
+async function handleError(e: unknown, retry: boolean) {
   if (!(e instanceof ApiError)) {
     setState("offline");
     return;
@@ -222,22 +266,22 @@ function handleError(e: unknown, retry: boolean) {
   if (e.status === 409 && e.body.data) {
     const data = cleanCloudDoc(e.body.data);
     if (data) {
-      conflict = { rev: Number(e.body.rev), updatedAt: Number(e.body.updatedAt), data };
-      setState("conflict");
+      await enterChoice("conflict", { rev: Number(e.body.rev), updatedAt: Number(e.body.updatedAt), data });
       return;
     }
   }
   if (e.status === 401) {
-    void expire();
+    await expire();
   } else if (e.status === 413) {
     setState("too_large");
   } else {
     // 通信できない・サーバーの一時のエラー: 間を延ばしながら送り直す
     setState("offline");
     if (retry) {
-      retryAt = Date.now() + RETRY_MS[Math.min(pushFails, RETRY_MS.length - 1)];
+      retryAt = Date.now() + retryDelay(pushFails);
       pushFails++;
-      schedulePush(0);
+      clearPushTimer();
+      schedulePush();
     }
   }
 }
@@ -292,15 +336,13 @@ export async function checkRemote(opts: { force?: boolean; apply?: boolean; boot
         await applyDoc(data, res.rev);
         return "updated";
       }
-      conflict = { rev: res.rev, updatedAt: res.updatedAt ?? 0, data };
-      setState("remote");
+      await enterChoice("remote", { rev: res.rev, updatedAt: res.updatedAt ?? 0, data });
       return "remote";
     }
-    conflict = { rev: res.rev, updatedAt: res.updatedAt ?? 0, data };
-    setState("conflict");
+    await enterChoice("conflict", { rev: res.rev, updatedAt: res.updatedAt ?? 0, data });
     return "conflict";
   } catch (e) {
-    handleError(e, false);
+    await handleError(e, false);
     const s = syncState();
     return s === "expired" ? "expired" : s === "conflict" ? "conflict" : "offline";
   }
@@ -313,6 +355,24 @@ function afterPush(): CheckResult {
 
 /** 食い違い・ほかの端末で進んだ保存の、サーバー側の中身 */
 export const remoteDoc = (): Conflict | null => (state === "conflict" || state === "remote" ? conflict : null);
+
+/** 食い違いを選ぶ画面に出す物: 両方の中身と、勧める方（新しい方） */
+export interface SyncChoice {
+  /** conflict: 両方で進んだ / remote: サーバーだけが進んだ */
+  kind: "conflict" | "remote";
+  server: Conflict;
+  local: CloudDoc;
+  pick: SyncPick;
+}
+
+export async function syncChoice(): Promise<SyncChoice | null> {
+  const c = remoteDoc();
+  if (!c) return null;
+  const kind = state === "conflict" ? "conflict" : "remote";
+  const local = await localDoc();
+  const m = await readMeta();
+  return { kind, server: c, local, pick: pickNewer({ kind, local, localChangedAt: m?.changedAt, server: c.data, serverUpdatedAt: c.updatedAt }) };
+}
 
 /** この端末の保存一式（食い違いの画面に出す） */
 export const localSnapshot = () => localDoc();
@@ -328,7 +388,11 @@ export async function resolveConflict(use: "server" | "local") {
   if (!c) return;
   if (use === "server") await applyDoc(c.data, c.rev);
   else {
-    await writeMeta({ rev: c.rev, dirty: true, syncedAt: Date.now() });
+    const m = await readMeta();
+    // 送った物の進み具合は分からなくなるので消す（次はすぐ送る）
+    await writeMeta({ ...m, rev: c.rev, dirty: true, syncedAt: Date.now(), sent: undefined });
+    lastPushAt = 0;
+    retryAt = 0;
     setState("pending");
     await pushNow();
   }
@@ -344,7 +408,7 @@ export async function initAccount(): Promise<void> {
       retryAt = 0;
       lastPushAt = 0;
       void readMeta().then((m) => {
-        if (isLoggedIn() && m?.dirty) schedulePush(500);
+        if (isLoggedIn() && m?.dirty && state !== "conflict" && state !== "remote") schedulePush(true);
       });
     });
     document.addEventListener("visibilitychange", () => {
@@ -371,7 +435,7 @@ export async function initAccount(): Promise<void> {
     await checkRemote({ force: true, boot: true });
   } catch (e) {
     // 通信できない時はログインしたまま手元で遊ぶ
-    handleError(e, false);
+    await handleError(e, false);
   }
 }
 

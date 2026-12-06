@@ -1,9 +1,11 @@
 // アカウントの画面（配達の草案 23.3、D6a）: ログイン・新しく作る・同期の状態・ログアウト・パスワードの変更・削除、
 // ほかの端末の保存との食い違い、ゲストの保存を移すか。文言は操作・状態・事実情報だけ（CLAUDE.md）。
+// 食い違いは、新しい方を先に・目立たせて並べ、選んだらもう一度確かめる（2026-12-06 のユーザーの指定。誤タップで違う方を上書きしないように）。
 
 import * as acc from "../online/account.ts";
 import { api, ApiError } from "../online/api.ts";
-import { type CloudDoc, CLOUD_WORLDS, loginIdProblem, PASSWORD_MAX, passwordProblem } from "../shared/online.ts";
+import { type CloudDoc, loginIdProblem, PASSWORD_MAX, passwordProblem } from "../shared/online.ts";
+import { type SyncPick, type SyncSide, summarizeDoc } from "../shared/save-sync.ts";
 import { WORLD_LABELS } from "../world-choice.ts";
 import { L, lang, tr, yen } from "../shared/i18n.ts";
 
@@ -24,21 +26,42 @@ const btn = (label: string, parent: HTMLElement, cls = "") => {
 /** 同期した時刻（「12/5 11:20」の形。0 は「—」）。ホームのアカウントの行でも使う */
 export const when = (ms: number) => (ms ? new Date(ms).toLocaleString(lang() === "en" ? "en-US" : "ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—");
 
-/** 保存一式の中身の要約（世界ごと）。読めない項目は飛ばす */
-export function docLines(d: CloudDoc): string[] {
+/** 保存一式の中身の要約（世界ごと）。読めない項目は飛ばす。time: 世界ごとの保存の時刻も出す */
+export function docLines(d: CloudDoc, time = true): string[] {
   const out: string[] = [];
-  for (const w of CLOUD_WORLDS) {
-    const s = d.worlds[w] as { odometer?: unknown; savedAt?: unknown; work?: { money?: unknown; delivered?: unknown } } | undefined;
-    if (!s) continue;
-    const parts = [tr(WORLD_LABELS[w])];
-    if (typeof s.odometer === "number") parts.push(`${(s.odometer / 1000).toFixed(1)} km`);
-    if (typeof s.work?.money === "number") parts.push(L(`所持金 ${Math.round(s.work.money).toLocaleString("ja-JP")} 円`, `Money ${yen(Math.round(s.work.money))}`));
-    if (typeof s.work?.delivered === "number") parts.push(L(`届けた ${s.work.delivered} 件`, `${s.work.delivered} delivered`));
-    if (typeof s.savedAt === "string" && s.savedAt) parts.push(L(`保存 ${when(Date.parse(s.savedAt))}`, `Saved ${when(Date.parse(s.savedAt))}`));
+  for (const s of summarizeDoc(d)) {
+    const parts = [tr(WORLD_LABELS[s.world])];
+    if (s.odometer !== null) parts.push(`${(s.odometer / 1000).toFixed(1)} km`);
+    if (s.money !== null) parts.push(L(`所持金 ${Math.round(s.money).toLocaleString("ja-JP")} 円`, `Money ${yen(Math.round(s.money))}`));
+    if (s.delivered !== null) parts.push(L(`届けた ${s.delivered} 件`, `${s.delivered} delivered`));
+    if (time && s.savedAt) parts.push(L(`保存 ${when(s.savedAt)}`, `Saved ${when(s.savedAt)}`));
     out.push(parts.join(L("・", " · ")));
   }
   return out.length ? out : ["保存なし"];
 }
+
+const SIDE_NAME: Record<SyncSide, [string, string]> = { local: ["この端末の保存", "This device's save"], server: ["サーバーの保存", "Server save"] };
+const sideName = (s: SyncSide) => L(...SIDE_NAME[s]);
+const other = (s: SyncSide): SyncSide => (s === "local" ? "server" : "local");
+
+/** 勧める理由（事実だけ） */
+function pickReason(p: SyncPick): string {
+  switch (p.reason) {
+    case "only":
+      return p.pick === "local" ? L("サーバーの保存は空", "The server save is empty") : L("この端末の保存は空", "This device's save is empty");
+    case "unchanged":
+      return L("前の同期の後、ほかの端末で進んだ", "Progress was made on another device after the last sync");
+    case "newer":
+      return L("最後に変わった日時が新しい", "Changed more recently");
+    case "progress":
+      return L("日時が近いので、届けた件数・走った距離の多い方", "Times are close: more deliveries / distance");
+    case "tie":
+      return L("決め手が無いので、サーバーの方", "No difference: the server's");
+  }
+}
+
+/** 再確認の「上書きする」を押せるようになるまで（選ぶボタンの連打がそのまま確定にならないように） */
+const CONFIRM_ARM_MS = 800;
 
 export class AccountPanel {
   readonly root: HTMLElement;
@@ -48,6 +71,8 @@ export class AccountPanel {
   private stale = false;
   /** ゲストの保存を移すかを聞いている間は描き直さない（答えると読み込み直す） */
   private asking = false;
+  /** 食い違いで選んだ方（もう一度確かめている間） */
+  private confirming: SyncSide | null = null;
   /** 読み込み直す。save: 今の状態を保存してから（false なら保存せずに。サーバーの保存を手元に入れた後） */
   onReload: (save: boolean) => void = () => {};
   /** 読み込み直さずに、今のゲームをログインしたアカウントの保存として続ける（ゲストの保存を移した時・アカウントの保存がまだ無い時） */
@@ -80,6 +105,7 @@ export class AccountPanel {
 
   close() {
     this.root.classList.add("hidden");
+    this.confirming = null;
   }
 
   private section(title: string) {
@@ -93,9 +119,11 @@ export class AccountPanel {
   }
 
   private async render() {
+    const choice = await acc.syncChoice();
     this.body.replaceChildren();
-    const remote = acc.remoteDoc();
-    if (remote) return this.renderRemote(remote);
+    this.root.classList.toggle("choosing", !!choice);
+    if (choice) return this.renderRemote(choice);
+    this.confirming = null;
     const a = acc.currentAccount();
     if (a) return await this.renderSignedIn();
     const expired = acc.expiredAccount();
@@ -296,24 +324,79 @@ export class AccountPanel {
     });
   }
 
-  /** ほかの端末で進んだ保存、または食い違い */
-  private async renderRemote(c: acc.Conflict) {
-    const conflict = acc.syncState() === "conflict";
+  /**
+   * ほかの端末で進んだ保存、または食い違い。新しい方（勧める方）を先に・目立たせて並べる。
+   * どちらかを押すと、何が消えるかを出してもう一度確かめる（renderConfirm）
+   */
+  private renderRemote(c: acc.SyncChoice) {
+    if (this.confirming) return this.renderConfirm(c, this.confirming);
     this.row("同期", acc.SYNC_LABELS[acc.syncState()]);
-    this.section(L(`サーバーの保存（${when(c.updatedAt)}）`, `Server save (${when(c.updatedAt)})`));
-    for (const l of docLines(c.data)) h("div", "account-note", l, this.body);
-    this.section("この端末の保存");
-    for (const l of docLines(await acc.localSnapshot())) h("div", "account-note", l, this.body);
-    const actions = h("div", "account-actions", "", this.body);
-    btn("サーバーの保存で読み込み直す", actions, "primary").addEventListener("click", () => void this.run(async () => {
-      await acc.resolveConflict("server");
-      this.onReload(false);
-    }));
-    if (conflict)
-      btn("この端末の保存でサーバーを上書き", actions, "danger").addEventListener("click", () => void this.run(async () => {
+    h(
+      "div",
+      "account-note",
+      c.kind === "conflict"
+        ? L("この端末とサーバーの両方で進んでいる。残す方を選ぶと、もう一方は消える。", "Both this device and the server have progress. Pick the one to keep; the other is erased.")
+        : L("ほかの端末で進んだ保存がサーバーにある。残す方を選ぶと、もう一方は消える。", "The server has progress from another device. Pick the one to keep; the other is erased."),
+      this.body,
+    );
+    const grid = h("div", "sync-choice", "", this.body);
+    for (const side of [c.pick.pick, other(c.pick.pick)]) {
+      const best = side === c.pick.pick;
+      const card = h("div", `sync-card${best ? " best" : ""}`, "", grid);
+      card.dataset.side = side;
+      const head = h("div", "sync-card-head", "", card);
+      h("span", "sync-card-title", sideName(side), head);
+      if (best) h("span", "sync-badge", ["newer", "unchanged", "only"].includes(c.pick.reason) ? L("新しい", "Newer") : L("おすすめ", "Suggested"), head);
+      const at = side === "local" ? c.pick.localAt : c.pick.serverAt;
+      h("div", "sync-card-when", L(`最後に変わった ${when(at)}`, `Last changed ${when(at)}`), card);
+      if (best) h("div", "sync-card-why", pickReason(c.pick), card);
+      for (const l of docLines(side === "local" ? c.local : c.server.data, false)) h("div", "account-note", l, card);
+      btn(L(`${sideName(side)}で上書き`, `Overwrite with ${sideName(side).toLowerCase()}`), card, best ? "primary" : "").addEventListener("click", () => {
+        if (this.busy) return;
+        this.confirming = side;
+        void this.render();
+      });
+    }
+  }
+
+  /** 選んだ方でもう一度確かめる: 何で上書きし、何が消えるか。「戻る」を先（左）に、「上書きする」は少し待ってから押せる */
+  private renderConfirm(c: acc.SyncChoice, keep: SyncSide) {
+    const lose = other(keep);
+    const doc = (s: SyncSide) => (s === "local" ? c.local : c.server.data);
+    const at = (s: SyncSide) => (s === "local" ? c.pick.localAt : c.pick.serverAt);
+    this.section(L(`${sideName(keep)}で上書きする`, `Overwrite with ${sideName(keep).toLowerCase()}`));
+    h("div", "account-note sync-warn", L(`${sideName(lose)}（最後に変わった ${when(at(lose))}）は消える。戻せない。`, `${sideName(lose)} (last changed ${when(at(lose))}) will be erased. This can't be undone.`), this.body);
+    if (keep !== c.pick.pick) h("div", "account-note sync-warn", L("新しい方（勧めた方）ではない方を選んでいる。", "You picked the one that is not suggested (not the newer one)."), this.body);
+    const grid = h("div", "sync-choice", "", this.body);
+    const card = (s: SyncSide, label: string, cls: string) => {
+      const el = h("div", `sync-card ${cls}`, "", grid);
+      el.dataset.side = s;
+      const head = h("div", "sync-card-head", "", el);
+      h("span", "sync-card-title", label, head);
+      h("div", "sync-card-when", `${sideName(s)}・${L(`最後に変わった ${when(at(s))}`, `last changed ${when(at(s))}`)}`, el);
+      for (const l of docLines(doc(s), false)) h("div", "account-note", l, el);
+    };
+    card(keep, L("残る", "Kept"), "keep");
+    card(lose, L("消える", "Erased"), "lose");
+    const actions = h("div", "account-actions sync-confirm", "", this.body);
+    btn("戻る", actions).addEventListener("click", () => {
+      if (this.busy) return;
+      this.confirming = null;
+      void this.render();
+    });
+    const ok = btn(L("上書きする", "Overwrite"), actions, "danger");
+    ok.disabled = true;
+    setTimeout(() => (ok.disabled = false), CONFIRM_ARM_MS);
+    ok.addEventListener("click", () => void this.run(async () => {
+      this.confirming = null;
+      if (keep === "server") {
+        await acc.resolveConflict("server");
+        this.onReload(false);
+      } else {
         await acc.resolveConflict("local");
         await this.render();
-      }));
+      }
+    }));
   }
 
   private async run(f: () => Promise<void>) {

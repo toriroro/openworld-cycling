@@ -1479,6 +1479,79 @@ html, body {
   gap: 6px;
   padding: 8px 0;
 }
+/* 食い違いを選ぶ画面（2026-12-06）: 2 つを横に並べるので広くする。新しい方を先（左）に、縁取りで目立たせる */
+.stamp-book.account.choosing {
+  width: min(640px, calc(100vw - 20px - var(--safe-l) - var(--safe-r)));
+  /* 後ろの表示（所持金など）が透けると、どちらの数か紛らわしい */
+  background: rgba(14, 18, 24, 0.985);
+}
+.sync-choice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  padding: 6px 0;
+}
+.sync-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.sync-card.best,
+.sync-card.keep {
+  border: 2px solid #4fd18b;
+  background: rgba(79, 209, 139, 0.1);
+}
+.sync-card.lose {
+  border-color: rgba(255, 110, 90, 0.7);
+  background: rgba(255, 110, 90, 0.08);
+}
+.sync-card .btn {
+  margin-top: auto;
+  min-height: 44px;
+}
+.sync-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sync-card-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.sync-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #4fd18b;
+  color: #0e1218;
+  font-size: 12px;
+  font-weight: 700;
+}
+.sync-card-when {
+  font-size: 13px;
+}
+.sync-card-why {
+  font-size: 12px;
+  color: #8fe6b6;
+}
+.sync-warn {
+  color: #ffcf4a;
+  opacity: 1;
+}
+.sync-confirm {
+  justify-content: space-between;
+}
+.sync-confirm .btn {
+  min-width: 120px;
+  min-height: 44px;
+}
+.sync-confirm .btn:disabled {
+  opacity: 0.45;
+}
 .title-account {
   margin-bottom: 12px;
 }
