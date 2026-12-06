@@ -248,6 +248,6 @@ function nativePlatform(web: Platform): Platform {
 }
 
 /** Capacitor の殻の中か（ネイティブのブリッジがある） */
-const isNativeApp = (): boolean => !!(globalThis as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
+export const isNativeApp = (): boolean => !!(globalThis as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
 
 export const platform: Platform = isNativeApp() ? nativePlatform(webPlatform()) : webPlatform();

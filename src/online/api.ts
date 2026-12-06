@@ -5,6 +5,7 @@
 import { platform } from "../platform/index.ts";
 import { type Account, type AuthResponse, type CloudDoc, deriveLoginKey, type SaveResponse } from "../shared/online.ts";
 import type { TrackWire } from "../shared/rider-track.ts";
+import { VISIT_HEADER } from "../shared/visit.ts";
 import { L } from "../shared/i18n.ts";
 
 export class ApiError extends Error {
@@ -25,8 +26,8 @@ export class ApiError extends Error {
 /** keepalive で送れる本文の大きさ（ブラウザの上限は 64KiB） */
 const KEEPALIVE_MAX_BYTES = 60_000;
 
-async function call<T>(method: string, path: string, opts: { token?: string | null; body?: unknown; timeoutMs?: number; keepalive?: boolean } = {}): Promise<T> {
-  const headers: Record<string, string> = {};
+async function call<T>(method: string, path: string, opts: { token?: string | null; body?: unknown; timeoutMs?: number; keepalive?: boolean; headers?: Record<string, string> } = {}): Promise<T> {
+  const headers: Record<string, string> = { ...opts.headers };
   if (opts.token) headers.Authorization = `Bearer ${opts.token}`;
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   const body = opts.body === undefined ? undefined : JSON.stringify(opts.body);
@@ -70,7 +71,8 @@ export const api = {
   putSave: (token: string, baseRev: number, data: CloudDoc, keepalive = false) => call<SaveResponse>("PUT", "/api/save", { token, body: { baseRev, data }, keepalive, timeoutMs: 20000 }),
   // 島でほかの人と走る（影。島でほかの人と走る草案 3 章）
   putTrack: (token: string, track: TrackWire) => call<{ rid: string }>("PUT", "/api/island/track", { token, body: { track }, timeoutMs: 10000 }),
-  // 設定とお知らせ（アプリ内更新の草案 1.1）。アカウントは要らない
-  getConfig: () => call<unknown>("GET", "/api/config", { timeoutMs: 6000 }),
+  // 設定とお知らせ（アプリ内更新の草案 1.1）。アカウントは要らない。
+  // visit: 遊んだ端末を 1 日 1 行だけ数えるための見出し（src/shared/visit.ts。2026-12-06 のユーザーの指定）
+  getConfig: (visit?: string | null) => call<unknown>("GET", "/api/config", { timeoutMs: 6000, headers: visit ? { [VISIT_HEADER]: visit } : undefined }),
   getRiders: (gen: number) => call<{ now: number; riders: { rid: string; at: number; track: unknown }[] }>("GET", `/api/island/riders?gen=${gen}`, { timeoutMs: 10000 }),
 };

@@ -16,6 +16,7 @@
     "db:migrate:local": "wrangler d1 migrations apply openworld-cycling --local",
     "db:migrate": "wrangler d1 migrations apply openworld-cycling --remote",
     "support:list": "wrangler d1 execute openworld-cycling --remote --command \"SELECT id, datetime(created_at / 1000, 'unixepoch', '+9 hours') AS jst, kind, reply_to, app_info, body FROM support_messages ORDER BY id DESC LIMIT 50\"",
+    "stats": "tsx scripts/usage-stats.ts",
     "world:report": "tsx scripts/world-report.ts",
     "world:origins": "tsx scripts/find-origins.ts"
   },
