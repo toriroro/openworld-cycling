@@ -175,7 +175,7 @@ export function verdictOf(seed: number, id: string): Verdict {
   return d >= 1 ? "above" : d <= -2 ? "below" : "match";
 }
 
-/** 前の勤め先（架空。CLAUDE.md） */
+/** 前の勤め先（架空。CLAUDE.md）。後ろの 16 は Dot の素材（handoff-claude/2026-12-06-staff-materials） */
 const PLACES: readonly [string, string][] = [
   ["うみねこ急便", "Umineko Express"],
   ["しろくま運送", "Shirokuma Transport"],
@@ -185,8 +185,24 @@ const PLACES: readonly [string, string][] = [
   ["つばめ配送", "Tsubame Delivery"],
   ["北のパン工房", "North Bakery"],
   ["こまち便", "Komachi Courier"],
+  ["波綴り配送", "Namitsuzuri Couriers"],
+  ["灯端ふ頭便", "Tomobata Wharf Courier"],
+  ["帆継ぎ小荷物", "Hotsugi Parcel Service"],
+  ["岬棚配送", "Misakidana Couriers"],
+  ["浜編み共同便", "Hamaami Shared Delivery"],
+  ["結び帆倉庫", "Musubi Sail Warehouse"],
+  ["里波青果便", "Satonami Produce Delivery"],
+  ["坂風仕出し", "Sakakaze Catering"],
+  ["風紐梱包所", "Kazehimo Packing House"],
+  ["こぐま朝便", "Little Bear Morning Delivery"],
+  ["汐垣配達所", "Shiogaki Parcel Depot"],
+  ["凪縫い食料品店", "Naginui Groceries"],
+  ["浜簿小荷物", "Hamabo Parcel Service"],
+  ["入江糸便", "Irieito Couriers"],
+  ["浜灯り共同配送", "Hamaakari Shared Delivery"],
+  ["坂渡り郵便代配所", "Sakawatari Mail Service"],
 ];
-/** 前の前の勤め（配達でない仕事） */
+/** 前の前の勤め（配達でない仕事）。後ろの 12 は Dot の素材 */
 const OTHER_JOBS: readonly [string, string][] = [
   ["ホテルの厨房", "Hotel kitchen"],
   ["港の荷役", "Dock work"],
@@ -194,18 +210,110 @@ const OTHER_JOBS: readonly [string, string][] = [
   ["工場の検品", "Factory inspection"],
   ["引っ越しの手伝い", "Moving crew"],
   ["スキー場の係", "Ski resort staff"],
+  ["港の倉庫で荷札の仕分け", "Sorted labels at a wharf warehouse"],
+  ["町の食堂で仕込み", "Prep cook at a town diner"],
+  ["自転車店で受付", "Front desk at a bicycle shop"],
+  ["集会所の会場設営", "Set up rooms at a community hall"],
+  ["漁具店で品出し", "Stocked shelves at a fishing supply shop"],
+  ["図書館の返却棚の整理", "Shelved returned books at a library"],
+  ["製パン所で箱詰め", "Packed boxes at a bakery"],
+  ["公園で遊歩道の手入れ", "Maintained paths at a park"],
+  ["青果店で入荷品の確認", "Checked incoming stock at a produce shop"],
+  ["宿のリネン係", "Handled linens at an inn"],
+  ["町工場で部品の袋詰め", "Bagged parts at a small factory"],
+  ["市場で開場前の清掃", "Cleaned a market before opening"],
 ];
 /** 配達の年数（配達の力の段ごと） */
 const YEARS = [1, 3, 6, 10];
 /** まとめた人数（統率の段ごと。0 は無し） */
 const LED = [0, 4, 8, 14];
-/** 得意なこと（段取りの段ごと） */
-const PREP_LINES: readonly [string, string][] = [
-  ["決まった道を間違えずに走る", "Sticks to set routes without mistakes"],
-  ["担当の地区の配達の順を組んでいた", "Planned delivery order for an area"],
-  ["店ごとの受け取りの時間に合わせて回る順を組んでいた", "Planned rounds around pickup times"],
-  ["毎朝 10 人分の配達の順を組んでいた", "Planned routes for 10 riders every morning"],
+/** 得意なこと（段取りの段ごと。外の配列が履歴書に書いた段 0〜3、中から 1 つ。Dot の素材。3 段の「10 人分」は便の段取りの数で、受け持ちの人数ではない） */
+const PREP_LINES: readonly (readonly [string, string][])[] = [
+  [
+    ["配達前に荷札と番地を照合していた", "Checked labels against street addresses before leaving"],
+    ["事務所で指示された順に回っていた", "Followed the route order set by the depot"],
+    ["受け渡しの控えを一件ずつ残していた", "Kept a record of each handover"],
+    ["出発前に当日の配達先を確認していた", "Checked the day's stops before leaving"],
+  ],
+  [
+    ["担当地区の届け先を通りごとに並べていた", "Grouped stops by street on the assigned route"],
+    ["同じ建物への荷物をまとめていた", "Bundled parcels for the same building"],
+    ["担当地区の荷物を回る順に積んでいた", "Loaded parcels in stop order for the assigned area"],
+    ["戻りの便で寄れる集荷先を選んでいた", "Picked collection stops along the return route"],
+  ],
+  [
+    ["店ごとの集荷時間に合わせて順路を変えていた", "Adjusted routes to match each shop's pickup window"],
+    ["受け取り先の店休日を見て順路を引き直していた", "Reworked routes around shop closing days"],
+    ["遅れが出た日は締切の早い便から回していた", "Prioritized early deadlines when rounds fell behind"],
+    ["混み合う時間帯を避けて集荷の順を組んでいた", "Ordered pickups to avoid busy periods"],
+  ],
+  [
+    ["毎朝 10 人分の配達順を組んでいた", "Planned rounds for 10 riders each morning"],
+    ["欠員の日も 10 人分の持ち場を組み直していた", "Reworked a ten-rider schedule when someone was out"],
+    ["集荷時間に合わせて 10 人分の出発順を決めていた", "Set departure order for 10 riders around pickup windows"],
+    ["10 人分の便を、積む順まで割り振っていた", "Planned rounds and loading order for 10 riders"],
+  ],
 ];
+/** 島の道（土地読みの段ごと。{area} は住まいの地区。Dot の素材） */
+const ROAD_LINES: readonly (readonly [string, string][])[] = [
+  [
+    ["島の道はまだ覚え始めたところ", "Just starting to learn the island roads"],
+    ["島で配達をするのは初めて", "New to delivering on the island"],
+    ["島の道は案内図を頼りに回る", "Relies on a map to get around the island"],
+    ["島の道はこれから覚える", "Still has the island roads to learn"],
+  ],
+  [
+    ["島暮らし 2 年。普段は大通りを使う", "Two years on the island; mostly uses main roads"],
+    ["島に来て 2 年。よく使う道は覚えた", "Two years on the island; knows the usual roads"],
+    ["島に住んで 2 年。生活圏の道が分かる", "Two years on the island; knows the roads near home"],
+    ["島暮らし 2 年。初めての道は地図で確認", "Two years on the island; checks a map on unfamiliar roads"],
+  ],
+  [
+    ["{area}に住んで 10 年。普段通る道を把握", "Ten years in {area}; knows the everyday routes"],
+    ["{area}で 10 年暮らし、近所の通りに詳しい", "Ten years in {area}; knows the local streets well"],
+    ["居住歴 10 年。{area}の生活道路が分かる", "Ten years in {area}; familiar with its neighborhood roads"],
+    ["{area}に 10 年。地区内の道をひととおり把握", "Ten years in {area}; knows the area's road network"],
+  ],
+  [
+    ["島育ち。{area}の裏道まで分かる", "Grew up on the island; knows the back streets of {area}"],
+    ["島で育ち、{area}は表通りから路地まで把握", "Grew up here; knows {area} from main roads to side lanes"],
+    ["島育ち。{area}では細い抜け道も使い分ける", "Raised on the island; knows how to use the lanes of {area}"],
+    ["生まれ育ちは島。{area}の入り組んだ路地にも詳しい", "Born and raised here; knows the winding lanes of {area}"],
+  ],
+];
+/** 本人の一言（いちばん高く書いた欄ごと。全部 0 段なら novice。{drops} は 1 日の件数、{led} は班の人数、{area} は住まい。Dot の素材） */
+const QUOTES: Record<"novice" | (typeof SKILLS)[number], readonly [string, string][]> = {
+  novice: [
+    ["配達はまだ日が浅いです。渡す前の確認なら任せてください。", "I'm new to delivery, but I always double-check a handover."],
+    ["まずは一軒ずつ、きっちり覚えます。", "I'll learn the stops one at a time and get them right."],
+    ["分からない道は最初に聞きます。配達先で迷うより早いので。", "I ask about unfamiliar roads before I set out. Better than getting lost on a round."],
+    ["まだ慣れていませんが、遅れそうなら早めに連絡します。", "I'm still learning, but I'll call ahead if I'm running late."],
+  ],
+  speed: [
+    ["前の職場では、一日にだいたい {drops} 件回っていました。", "At my last job I made about {drops} drops a day."],
+    ["前は一日 {drops} 件くらい。出発前の確認だけは急がないです。", "About {drops} drops a day at my old job. I never rushed the last check before leaving."],
+    ["前の便は一日 {drops} 件ほどでした。順番を崩さず回ってました。", "My old round was about {drops} drops a day. I kept to the stop order."],
+    ["一日 {drops} 件くらいが前の持ち場でした。", "My previous route ran to about {drops} drops a day."],
+  ],
+  cmd: [
+    ["前は {led} 人の班を見ていました。困ったら声をかけてもらうようにしてました。", "I led a team of {led}. I told everyone to speak up if they ran into trouble."],
+    ["前の店では {led} 人分の持ち場を見ていました。", "At my old shop I looked after the rounds for {led} people."],
+    ["{led} 人の班を担当してました。出発前に一声かけるようにしてます。", "I looked after a team of {led}. I like to check in with people before they leave."],
+    ["前は {led} 人の班でした。誰がどこを回るか、出る前に合わせていました。", "My old team had {led} people. We agreed on who was covering which stops before leaving."],
+  ],
+  prep: [
+    ["出発する前に、荷物を回る順に並べておくのが好きです。", "I like to lay the parcels out in stop order before I leave."],
+    ["朝いちばんに、今日の回り方を決めておきます。", "First thing in the morning, I work out the order of the day's stops."],
+    ["順番が決まっていると、戻る時間も読みやすいんです。", "Once the stops are in order, it's easier to tell when I'll be back."],
+    ["届け先を並べてから出るだけで、慌てずに済みます。", "Sorting the stops before I head out helps me stay calm."],
+  ],
+  read: [
+    ["{area}の道なら、少しはお役に立てると思います。", "I think I can help with the roads in {area}."],
+    ["{area}は普段から通っています。", "I go through {area} regularly."],
+    ["{area}の道なら、落ち着いて回れます。", "I feel comfortable doing rounds in {area}."],
+    ["{area}はよく行くので、出る前に道を思い浮かべられます。", "I'm in {area} often enough to picture the route before I leave."],
+  ],
+};
 /** 資格（飾り。H7） */
 const LICENSES: readonly [string, string][] = [
   ["普通免許", "Car license"],
@@ -251,22 +359,14 @@ export function resumeOf(seed: number, id: string, closed: readonly string[] = [
   const jobs = [L(`${place}　${role}（${YEARS[ys]} 年）`, `${place}: ${role} (${YEARS[ys]} yr)`)];
   if (u(5) < 0.6) jobs.push(L(`${two(pickOf(OTHER_JOBS, u(6)))}（${1 + Math.floor(u(7) * 4)} 年）`, `${two(pickOf(OTHER_JOBS, u(6)))} (${1 + Math.floor(u(7) * 4)} yr)`));
   const licenses = LICENSES.filter((_, k) => u(10 + k) < [0.8, 0.4, 0.25][k]).map(two);
-  const strengths = [two(PREP_LINES[ps])];
+  const fill = (t: string) => t.replaceAll("{area}", an).replaceAll("{drops}", String(20 + 10 * ys)).replaceAll("{led}", String(LED[ls]));
+  const strengths = [two(pickOf(PREP_LINES[ps], u(30)))];
   if (ls >= 2) strengths.push(L("新人の教え役をしていた", "Trained new riders"));
-  const roads = [L("島は初めて", "New to the island"), L("島に住んで 2 年", "On the island 2 years"), L(`${an}に 10 年`, `${an}, 10 years`), L(`島で育った。${an}の裏道まで分かる`, `Grew up here. Knows the back streets of ${an}`)][rs];
+  const roads = fill(two(pickOf(ROAD_LINES[rs], u(31))));
   // 本人の一言: いちばん高く書いた欄に結び付ける
   let top = 0;
   for (let k = 1; k < 4; k++) if (sh[k] > sh[top]) top = k;
-  const lines: [string, string][] =
-    sh[top] === 0
-      ? [["配達は始めたばかりですが、体力には自信あります！", "I'm new to delivery, but I've got stamina!"]]
-      : top === 0
-        ? [[`前は 1 日 ${20 + 10 * ys} 件くらい回してました。`, `I used to do about ${20 + 10 * ys} drops a day.`]]
-        : top === 1
-          ? [[`${LED[ls]} 人の班を受け持ってました。新人の面倒も見られます。`, `I ran a team of ${LED[ls]}. Happy to look after new riders.`]]
-          : top === 2
-            ? [["朝のうちに配達の順を組むのが得意です。", "I'm good at planning the day's route in the morning."]]
-            : [[`${an}の道なら任せてください。`, `Leave the roads of ${an} to me.`]];
+  const line = fill(two(pickOf(QUOTES[sh[top] === 0 ? "novice" : SKILLS[top]], u(32))));
   return {
     name: crewName(seed, id)[ja ? "ja" : "en"],
     age: 23 + Math.floor(u(20) * 32),
@@ -276,7 +376,7 @@ export function resumeOf(seed: number, id: string, closed: readonly string[] = [
     strengths,
     roads,
     wage: m.wage,
-    line: two(lines[0]),
+    line,
   };
 }
 

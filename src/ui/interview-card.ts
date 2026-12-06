@@ -98,7 +98,7 @@ export class InterviewCard {
     body.append(left, sheet);
     const line = document.createElement("div");
     line.className = "interview-line";
-    line.textContent = `「${v.resume.line}」`;
+    line.textContent = L(`「${v.resume.line}」`, `“${v.resume.line}”`);
     const acts = document.createElement("div");
     acts.className = "interview-actions";
     const btn = (label: string, cls: string, run: () => void) => {

@@ -20,6 +20,7 @@ import {
   teamsOf,
 } from "../src/shared/economy.ts";
 import { callCheck, callInterview, decideInterview, FULL, fullApplicants, fullOffer, pickJobOffices, placeAd, resumeOf, shownLevels, verdictOf } from "../src/shared/staff.ts";
+import { setLang } from "../src/shared/i18n.ts";
 import { AddressBook, type AddressPoint } from "../src/shared/world/address.ts";
 
 /** 120m 四方の丁目を 30 × 30 並べた町（company.test.ts と同じ） */
@@ -157,6 +158,29 @@ describe("正社員の応募・面接・履歴書（雇用の草案 5・6 章）
       expect(r.jobs.length).toBeGreaterThan(0);
       expect(r.line.length).toBeGreaterThan(0);
     }
+  });
+
+  it("履歴書の文は差し込みが残らず、日本語と英語で同じ文を選ぶ（Dot の素材 2026-12-06）", () => {
+    const pick = (id: string) => {
+      const r = resumeOf(7, id)!;
+      return [r.strengths[0], r.roads, r.line, ...r.jobs];
+    };
+    const lines = new Set<string>();
+    for (let i = 0; i < 80; i++) {
+      const id = `f${TODAY + i}-${i % 3}${i % 2 ? "-port" : ""}`;
+      setLang("ja");
+      const ja = pick(id);
+      setLang("en");
+      const en = pick(id);
+      setLang("ja");
+      for (const t of [...ja, ...en]) expect(t).not.toMatch(/[{}]/);
+      expect(en.length).toBe(ja.length);
+      // 英語は日本語を含まない（地区名も英語）
+      for (const t of en) expect(t).not.toMatch(/[ぁ-んァ-ヶ一-龠]/);
+      lines.add(ja[2]);
+    }
+    // 同じ一言ばかりにならない
+    expect(lines.size).toBeGreaterThan(8);
   });
 
   it("求人の無い時は 3〜4 日に 1 人ほど、正社員の求人を出すと 1 日 1〜2 人で、能力も上がる", () => {
