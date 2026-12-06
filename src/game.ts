@@ -30,7 +30,7 @@ import { BASKET_COMPANY, DEFAULT_OUTFIT, type Outfit } from "./shared/outfit.ts"
 import { OutfitPanel } from "./ui/outfit-panel.ts";
 import { OrbitDrag, orbitView } from "./ui/orbit-drag.ts";
 import type { WorldView } from "./render/world-view.ts";
-import { Hud, type Settings } from "./ui/hud.ts";
+import { type CutInArt, type CutInScene, Hud, type Settings } from "./ui/hud.ts";
 import { Input } from "./ui/input.ts";
 import { MapOverlay } from "./ui/map-overlay.ts";
 import { StampBook, StopPanel } from "./ui/cafe-panel.ts";
@@ -648,7 +648,7 @@ export class Game {
     this.traffic.signalAt = (x, z, dx, dz) => view.realSigns?.signalCodeFacing(x, z, dx, dz, 35) ?? null;
     const st = this.settings;
     const settings: Settings = { power: this.manual.setting, sway: st.sway, quality: view.quality, clock: st.clock, hour: st.hour, weather: st.weather, camera: this.camera };
-    this.hud = new Hud(this.input, settings, this.mode);
+    this.hud = new Hud(this.input, settings, this.mode, view.world.id === "island");
     // データの出典は、走っている画面には出さず、起動画面・世界地図・メニューに出す（北海道の草案 3.1 で起動画面・メニューのどれでもよい。配達の草案 27.6）
     if (view.world.attribution.length) this.hud.addMenuFooter(creditLine(view.world, "menu-credit"));
     this.hud.onSettings = (s) => this.applySettings(s, true);
@@ -3350,20 +3350,27 @@ export class Game {
     if (extra > 0) this.offer = { ...this.offer, limit: this.offer.limit + extra };
     const d = new Delivery(this.offer, ride.time, ride.odometer);
     this.deliveries.push(d);
-    // 受注のカットイン（配達の草案 28 章）
     const o = this.offer;
     this.sound.play("order");
-    this.hud.cutIn("受注！", L(`${o.pickedAtStart ? "その場で受け取り" : o.pickup.name} → ${o.dropoff.name}　${o.reward.toLocaleString("ja-JP")} 円${extra > 0 ? `　期限 +${Math.round(extra / 60)} 分` : ""}`, `${o.pickedAtStart ? "Pick up here" : placeName(o.pickup.name)} → ${placeName(o.dropoff.name)}  ${yen(o.reward)}${extra > 0 ? `  Time +${Math.round(extra / 60)} min` : ""}`));
     this.offer = null;
     this.deliveryPanel.hide();
-    // 2 件目は、今の行き先のまま（配達の画面で行き先を切り替えられる）
-    if (this.deliveries.length > 1) {
-      this.deliveryNote = { text: L(`${this.deliveries.length} 件目を受けた`, `Order ${this.deliveries.length} accepted`), until: performance.now() + 4000 };
-      return;
+    // 最初の注文は従来どおりに案内。追加注文の伝票では現在の案内は変えない。
+    const first = this.deliveries.length === 1;
+    const usesGuide = first && !this.wpNow;
+    if (first) { this.goalLandmark = null; this.guideTo(d.target); }
+    let mapRoute: number[] | undefined;
+    if (this.view.world.id === "island") {
+      if (usesGuide) mapRoute = ride.orderPreviewLine();
+      else mapRoute = ride.orderPreviewLine(this.spotOf(d.target) ?? d.target);
     }
-    // 地図で選んだ行き先・名所の行き先は消す（自分で道を選ぶ。案内は草案 3.3）。「経路を自動で引く」なら受け取りへの経路を引いて漕ぎ出す
-    this.goalLandmark = null;
-    this.guideTo(d.target);
+    this.hud.cutIn("受注！", {
+      from: o.pickedAtStart ? L("その場で受け取り", "Pick up here") : placeName(o.pickup.name),
+      to: placeName(o.dropoff.name),
+      reward: yen(o.reward),
+      mapRoute,
+      ...(extra > 0 && { extraTime: L("期限 +" + Math.round(extra / 60) + " 分", "Time +" + Math.round(extra / 60) + " min") }),
+    });
+    if (!first) this.deliveryNote = { text: L(this.deliveries.length + " 件目を受けた", "Order " + this.deliveries.length + " accepted"), until: performance.now() + 4000 };
   }
 
   /** 案内が「経路を自動で引く」なら、その丁目へ経路を引く。そうでなければ行き先を消す */
@@ -4200,9 +4207,75 @@ export class Game {
     this.hud.cutIn(
       L(`${a.name}へ通れる`, `${tr(a.name)} is open`),
       a.stop ? L(`注文も来る。${a.stopName}に寄ると手当 ${AREA_BONUS.toLocaleString("ja-JP")} 円`, `Orders come from there too. Stop at ${placeName(a.stopName)} for ${yen(AREA_BONUS)}`) : L("注文も来る", "Orders come from there too"),
+      "district",
+      this.areaScene([a.id], a),
     );
     void this.save();
     return true;
+  }
+
+  /** カットインの島の縮図に塗る升の大きさ（m） */
+  private static readonly CUTIN_CELL = 150;
+  private cutCells = new Map<string, number[]>();
+
+  /** 地区 ids の升（世界の x, z の中心の交互の並び）。島の縮図の範囲（東西 ±3200m・南北 ±2450m）を升で見る。住所を読む前は空 */
+  private areaCells(ids: readonly string[]): number[] {
+    const key = ids.slice().sort().join(",");
+    const hit = this.cutCells.get(key);
+    if (hit) return hit;
+    const set = new Set(ids);
+    const c = Game.CUTIN_CELL;
+    const out: number[] = [];
+    for (let z = -2450 + c / 2; z < 2450; z += c)
+      for (let x = -3200 + c / 2; x < 3200; x += c) {
+        const a = this.areaAt(x, z);
+        if (a && set.has(a)) out.push(x, z);
+      }
+    if (out.length) this.cutCells.set(key, out);
+    return out;
+  }
+
+  /** 地区のカットインの絵: その地区を塗り、寄る所に印（地区の開放の草案） */
+  private areaScene(ids: readonly string[], a?: AreaDef): CutInScene {
+    const st = a?.stop ? this.areaStop(a) : null;
+    return { map: { cells: this.areaCells(ids), cell: Game.CUTIN_CELL, marks: st ? [{ x: st.x, z: st.z, shape: "pin" }] : [] } };
+  }
+
+  /** 取った丁目のカットインの絵: 丁目の中心に自分の業者の色の輪 */
+  private chomeScene(names: readonly string[]): CutInScene {
+    const m = this.market;
+    const color = m?.own()?.color;
+    const marks = names.flatMap((n) => {
+      const ch = m?.arena.chomes[m.arena.index.get(n) ?? -1];
+      return ch ? [{ x: ch.x, z: ch.z, shape: "ring" as const, color }] : [];
+    });
+    return marks.length ? { map: { marks } } : { art: "turf" };
+  }
+
+  /** 自分の営業所の絵（無ければ建物の線画） */
+  private depotScene(): CutInScene {
+    const m = this.market;
+    const c = m?.own();
+    const marks = (c?.depots ?? []).flatMap((d) => {
+      const ch = m?.arena.chomes[m.arena.index.get(d) ?? -1];
+      return ch ? [{ x: ch.x, z: ch.z, shape: "square" as const, color: c?.color }] : [];
+    });
+    return marks.length ? { map: { marks } } : { art: "depot" };
+  }
+
+  /** 段が開いた時のカットインの絵（unlock.ts の STAGE_NOTICE） */
+  private stageScene(stage: number): CutInScene {
+    if (stage === 2) return this.areaScene([...this.areas]);
+    const art: Partial<Record<number, CutInArt>> = { 1: "shop", 3: "turf", 4: "phone", 5: "depot", 7: "truck" };
+    return { art: art[stage] ?? "depot" };
+  }
+
+  /** 経歴の段のカットインの絵（career.ts の id） */
+  private careerScene(id: string): CutInScene {
+    if (id === "open" || id === "mid") return this.depotScene();
+    if (id === "areas" || id === "mainland") return this.areaScene(this.areaRules.areas.map((a) => a.id));
+    const art: Partial<Record<string, CutInArt>> = { start: "bike", carrier: "carrier", car: "car", freight: "truck", large: "truck", t10: "truck" };
+    return { art: art[id] ?? "bike" };
   }
 
   /** 開いた地区の寄る所に寄った: 手当を出す */
@@ -4210,7 +4283,7 @@ export class Game {
     this.areaVisit.delete(a.id);
     this.money += AREA_BONUS;
     this.sound.play("stage");
-    this.hud.cutIn(a.stopName, L(`${a.name}の手当 ${AREA_BONUS.toLocaleString("ja-JP")} 円`, `${tr(a.name)} bonus ${yen(AREA_BONUS)}`));
+    this.hud.cutIn(a.stopName, L(`${a.name}の手当 ${AREA_BONUS.toLocaleString("ja-JP")} 円`, `${tr(a.name)} bonus ${yen(AREA_BONUS)}`), "district", this.areaScene([a.id], a));
     void this.save();
   }
 
@@ -4641,7 +4714,7 @@ export class Game {
         const n = STAGE_NOTICE[s as keyof typeof STAGE_NOTICE];
         if (!n) continue;
         this.sound.play("stage");
-        this.hud.cutIn(L(n.title, n.titleEn), L(n.text, n.textEn));
+        this.hud.cutIn(L(n.title, n.titleEn), L(n.text, n.textEn), "milestone", this.stageScene(s));
         // カットインが引いてから、説明役が何ができるようになったかを話す（説明の無い段は出さない）
         if (this.guideDefs().some((d) => d.stage === s)) this.stageGuidePending = { stage: s, at: now + STAGE_GUIDE_DELAY_MS, until: now + STAGE_GUIDE_DELAY_MS + 20000 };
         // 地区が開く知らせは、段の知らせの後（次の見張り）に出す
@@ -4872,7 +4945,7 @@ export class Game {
     const s = fresh[fresh.length - 1];
     if (s) {
       this.sound.play("stage");
-      this.hud.cutIn(s.title, s.unlocks);
+      this.hud.cutIn(s.title, s.unlocks, "milestone", this.careerScene(s.id));
     }
   }
 
@@ -6427,7 +6500,7 @@ export class Game {
       const done = this.stamps.filter((x) => isLandmarkStamp(x.poi)).length;
 
       this.sound.play("checkpoint");
-      this.hud.cutIn("チェックポイント", L(`${lm.name}  ${done} / ${list.length}${done === list.length ? "  すべて" : ""}`, `${nm(lm.name)}  ${done} / ${list.length}${done === list.length ? "  All" : ""}`));
+      this.hud.cutIn("チェックポイント", L(`${lm.name}  ${done} / ${list.length}${done === list.length ? "  すべて" : ""}`, `${nm(lm.name)}  ${done} / ${list.length}${done === list.length ? "  All" : ""}`), "checkpoint", { map: { marks: [{ x: lm.x, z: lm.z, shape: "pin" }] } });
       if (this.goalLandmark === lm) {
         this.goalLandmark = null;
         ride.setGoal(null);
@@ -6950,7 +7023,7 @@ export class Game {
       // 締めた日に順位を抜いた・丁目を取った時だけカットイン（経営と縄張り争いの草案 4.2）
       const fresh = this.market.fresh.splice(0);
       const hit = fresh.find((n) => n.kind === "rank" && n.text.includes("抜いた")) ?? fresh.find((n) => n.kind === "took");
-      if (hit) this.hud.cutIn(hit.kind === "rank" ? "順位" : "縄張り", newsText(hit.text));
+      if (hit) this.hud.cutIn(hit.kind === "rank" ? "順位" : "縄張り", newsText(hit.text), "rivalry", hit.kind === "rank" ? { art: "podium" } : this.chomeScene(hit.chomes ?? []));
       this.checkClosed();
       this.checkAway();
       // 便の画面のトラックの様子（5 秒ごと）

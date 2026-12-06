@@ -1,0 +1,72 @@
+{
+  "errors": [],
+  "shots": [
+    {
+      "name": "01-order",
+      "scene": "route"
+    },
+    {
+      "name": "02-district-open",
+      "scene": "map"
+    },
+    {
+      "name": "03-district-bonus",
+      "scene": "map"
+    },
+    {
+      "name": "04-checkpoint",
+      "scene": "map"
+    },
+    {
+      "name": "05-stage-areas",
+      "scene": "map"
+    },
+    {
+      "name": "06-stage-shops",
+      "scene": "art"
+    },
+    {
+      "name": "07-stage-turf",
+      "scene": "art"
+    },
+    {
+      "name": "08-stage-app",
+      "scene": "art"
+    },
+    {
+      "name": "09-career-carrier",
+      "scene": "art"
+    },
+    {
+      "name": "10-career-car",
+      "scene": "art"
+    },
+    {
+      "name": "11-career-open",
+      "scene": "map"
+    },
+    {
+      "name": "12-career-freight",
+      "scene": "art"
+    },
+    {
+      "name": "13-rank",
+      "scene": "art"
+    },
+    {
+      "name": "14-took",
+      "scene": "map"
+    },
+    {
+      "name": "15-career-start",
+      "scene": "art"
+    }
+  ],
+  "open": {
+    "depot": "南2条西1丁目",
+    "far": [
+      "北1条東10丁目",
+      "北1条東4丁目"
+    ]
+  }
+}

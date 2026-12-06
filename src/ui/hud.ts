@@ -13,7 +13,142 @@ import { PLAY_LABELS, type PlayMode } from "../world-choice.ts";
 import { L, nm, tr } from "../shared/i18n.ts";
 import { GaugeTrend, gaugeText } from "./gauge-trend.ts";
 import { MENU_ITEMS, menuIcon } from "./menu-icons.ts";
+import { ROUTE_COLOR } from "./world-map.ts";
 import "./ride-status.css";
+
+// 受注票と島の掲示札は同じカットインの時間・レイヤーを共有する。
+type CutInKind = "district" | "milestone" | "checkpoint" | "rivalry";
+/** 配達以外のカットインの右の絵の線画（場所の無い知らせ。2026-12-06 のユーザーの指定「ふさわしい素材を載せたい」） */
+export type CutInArt = "bike" | "carrier" | "car" | "depot" | "truck" | "shop" | "phone" | "podium" | "turf";
+/** 島の上の印: pin = 名所・寄る所、square = 営業所、ring = 丁目 */
+export type CutInMark = { x: number; z: number; shape: "pin" | "square" | "ring"; color?: string };
+/**
+ * 配達以外のカットインの右の絵。map: 島の縮図に、塗る升（世界の x, z の中心の交互の並びと升の大きさ m）と印。art: 線画。
+ * 無ければ島の縮図だけ
+ */
+export type CutInScene = { map: { cells?: readonly number[]; cell?: number; marks?: readonly CutInMark[] } } | { art: CutInArt };
+/** 世界の座標 (m) → 縮図の座標（cutInRoute と同じ。島がちょうど収まる） */
+const mapX = (x: number) => 71 + x * 0.022;
+const mapY = (z: number) => 54 + z * 0.022;
+type DispatchCutIn = { from: string; to: string; reward: string; extraTime?: string; mapRoute?: readonly number[] };
+type MapPoint = [number, number];
+// 縮図の1ピクセル未満の揺れだけを間引く。始点・終点・曲がり角は残す。
+function cutInRoute(road: readonly number[]): MapPoint[] {
+  const p: MapPoint[] = [];
+  for (let i = 0; i + 1 < road.length; i += 2) {
+    const x = 71 + road[i] * .022, y = 54 + road[i + 1] * .022;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x < 6 || x > 136 || y < 6 || y > 102) return [];
+    const last = p.at(-1);
+    if (!last || last[0] !== x || last[1] !== y) p.push([x, y]);
+  }
+  if (p.length < 2) return [];
+  const keep = new Set([0, p.length - 1]), work: MapPoint[] = [[0, p.length - 1]];
+  while (work.length) {
+    const [a, b] = work.pop()!;
+    const dx = p[b][0] - p[a][0], dy = p[b][1] - p[a][1], l = dx * dx + dy * dy;
+    let furthest = .42 * .42, at = -1;
+    for (let i = a + 1; i < b; i++) {
+      const x = p[i][0] - p[a][0], y = p[i][1] - p[a][1];
+      const u = l ? Math.max(0, Math.min(1, (x * dx + y * dy) / l)) : 0;
+      const d = (x - u * dx) ** 2 + (y - u * dy) ** 2;
+      if (d > furthest) { furthest = d; at = i; }
+    }
+    if (at >= 0) { keep.add(at); work.push([a, at], [at, b]); }
+  }
+  return p.filter((_, i) => keep.has(i));
+}
+
+const CUTIN_GLYPHS = {
+  dispatch: "M24 3C14 3 8 10 8 19c0 10 16 24 16 24s16-14 16-24C40 10 34 3 24 3Z M24 10l9 5v9l-9 5-9-5v-9l9-5Z M15 15l9 5 9-5m-9 5v9m-4.5-16.5 9 5",
+  district: "M4 13l13-6 14 6 13-6v29l-13 6-14-6-13 6V13Zm13-6v29m14-23v29M8 30l5-2m9-5 5 2m8-3 5-2",
+  milestone: "M10 43V6m1 2h26l-7 9 7 9H11m-6 17h16M24 9v6m-5 4v6",
+  checkpoint: "M24 4C14 4 8 11 8 20c0 10 16 23 16 23s16-13 16-23C40 11 34 4 24 4Z M17 20l5 5 9-10",
+  rivalry: "M5 38h38M8 35V25h7v10m7 0V18h7v17m7 0V9h7v26M6 17l10-8 9 3 13-9m-8 0h8v7",
+} as const;
+
+// 島生成の海岸線（seed 1128）の焼き込み。注文時に変えるのは集荷・配達先の SVG ピンだけ。
+// 経路の外接矩形を中央に合わせる。地形と経路に同じ変換をかけ、北向き・縦横比は維持。
+function cutInMapFrame(points: readonly MapPoint[]): string | null {
+  if (points.length < 2) return null;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const [x, y] of points) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    minX = Math.min(minX, x); minY = Math.min(minY, y);
+    maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+  }
+  // 142×108の表示枠。両端の丸を含む余白を取り、短い経路でも島を拡大しすぎない。
+  const zoom = Math.min(1.4, 110 / Math.max(1, maxX - minX), 76 / Math.max(1, maxY - minY));
+  return "translate(71 54) scale(" + zoom + ") translate(" +
+    -(minX + maxX) / 2 + " " + -(minY + maxY) / 2 + ")";
+}
+
+const CUTIN_MAP = '<svg viewBox="0 0 142 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+  + '<g class="cutin-map-scene">'
+  + '<path class="cutin-map-land" d="M117.0 54.0L116.4 56.5L115.4 59.0L112.1 61.0L112.1 63.4L112.1 65.9L112.1 68.4L112.1 71.0L112.1 73.8L112.1 76.7L112.5 80.1L111.2 82.5L109.2 84.5L106.7 85.9L103.8 86.8L100.8 87.4L98.0 87.8L95.4 88.3L92.9 88.9L90.6 89.4L88.3 89.8L85.9 90.1L83.6 90.1L81.4 90.0L79.0 89.2L77.0 89.2L75.0 89.2L73.0 89.2L71.0 89.2L69.0 89.2L67.0 89.2L65.0 89.2L63.0 89.2L60.9 89.2L58.7 89.2L56.4 89.2L54.0 89.2L51.5 89.2L48.9 89.2L43.5 92.7L40.9 91.8L38.5 90.4L36.6 88.4L35.2 86.0L34.3 83.3L33.7 80.5L33.2 77.8L32.5 75.3L31.7 72.9L30.9 70.6L30.1 68.3L29.6 65.9L29.4 63.5L29.5 61.0L29.9 58.6L30.3 56.3L30.6 54.0L30.7 51.7L30.5 49.4L30.2 47.1L29.8 44.6L29.7 42.1L29.9 39.6L30.4 37.2L31.2 34.8L32.1 32.5L32.9 30.1L33.7 27.5L34.4 24.8L35.3 22.1L36.5 19.5L38.2 17.3L40.4 15.6L43.0 14.5L45.8 13.9L48.7 13.6L51.5 13.6L54.2 13.5L56.8 13.3L59.2 13.1L61.7 13.0L64.1 13.2L66.5 13.7L68.8 14.5L71.0 15.6L73.1 16.7L75.1 17.7L77.0 18.4L79.0 18.8L81.2 18.7L83.4 18.4L85.9 18.1L88.4 17.9L90.9 18.0L93.4 18.3L95.9 18.9L98.5 19.5L101.1 20.3L103.8 21.2L106.6 22.2L109.1 23.6L111.2 25.5L112.8 27.8L113.6 30.4L113.9 33.3L113.8 36.3L113.8 39.0L114.1 41.6L114.9 44.0L115.9 46.4L116.7 48.9L117.1 51.4Z"/>'
+  + '<path class="cutin-map-road" d="M45 31h51M45 43h51M44 54h54M45 65h51M45 77h51M48 30v48M60 30v48M71 28v54M82 30v48M94 30v48"/>'
+  + '<g class="cutin-map-shade"></g><g class="cutin-map-marks"></g>'
+  + '<g class="cutin-map-stops"><path class="cutin-map-trace" pathLength="1"/><circle class="cutin-map-pickup" r="4.5"/><circle class="cutin-map-dropoff" r="3.8"/></g>'
+  + '</g>'
+  + '<g class="cutin-art"></g>'
+  + '</svg>';
+
+/** 線画（142×108 の枠。白い線と、知らせの色の塗り）。地面の線は共通 */
+const GROUND = '<path class="art-line" d="M18 86h106"/>';
+const CUTIN_ARTS: Record<CutInArt, string> = {
+  bike:
+    GROUND +
+    '<circle class="art-line" cx="44" cy="70" r="15"/><circle class="art-line" cx="98" cy="70" r="15"/>' +
+    '<path class="art-line" d="M44 70l18-24h24l12 24M62 46l10 24H44m28 0l14-24M60 46l-3-9m-5 0h11M86 46l-3-11h9"/>' +
+    '<rect class="art-fill" x="30" y="24" width="26" height="20" rx="2"/>',
+  carrier:
+    GROUND +
+    '<circle class="art-line" cx="44" cy="70" r="15"/><circle class="art-line" cx="98" cy="70" r="15"/>' +
+    '<path class="art-line" d="M44 70l18-24h24l12 24M62 46l10 24H44m28 0l14-24M60 46l-3-9m-5 0h11M86 46l-3-11h9M30 50h28"/>' +
+    '<rect class="art-fill" x="32" y="34" width="24" height="16" rx="2"/><rect class="art-fill" x="35" y="18" width="18" height="16" rx="2"/>',
+  car:
+    GROUND +
+    '<path class="art-line" d="M26 76V60l12-18h46l14 18h12a4 4 0 0 1 4 4v12Z"/>' +
+    '<path class="art-fill" d="M42 58l7-11h32l9 11Z"/>' +
+    '<circle class="art-dark" cx="48" cy="77" r="9"/><circle class="art-dark" cx="98" cy="77" r="9"/><path class="art-line" d="M66 47v11"/>',
+  truck:
+    GROUND +
+    '<rect class="art-fill" x="16" y="30" width="72" height="44" rx="2"/>' +
+    '<path class="art-line" d="M88 74V44h20l14 16v14Z M94 48h12l10 12H94Z"/>' +
+    '<circle class="art-dark" cx="34" cy="77" r="8"/><circle class="art-dark" cx="64" cy="77" r="8"/><circle class="art-dark" cx="106" cy="77" r="8"/>',
+  depot:
+    GROUND +
+    '<path class="art-line" d="M26 86V48l45-22 45 22v38"/>' +
+    '<rect class="art-fill" x="47" y="40" width="48" height="10" rx="1"/>' +
+    '<path class="art-line" d="M54 86V58h34v28M54 64h34M54 70h34M54 76h34"/>',
+  shop:
+    GROUND +
+    '<path class="art-line" d="M32 86V48h68v38M58 86V62h18v24"/>' +
+    '<path class="art-fill" d="M26 48l8-16h64l8 16Z"/>' +
+    '<path class="art-line" d="M118 86V30l14 7-14 7"/>',
+  phone:
+    '<rect class="art-line" x="50" y="14" width="42" height="80" rx="7"/>' +
+    '<rect class="art-fill" x="57" y="26" width="28" height="12" rx="2"/>' +
+    '<path class="art-line" d="M57 46h28M57 54h20M57 62h28M57 70h16M66 86h10"/>',
+  podium:
+    GROUND +
+    '<rect class="art-line" x="24" y="54" width="30" height="32"/><rect class="art-fill" x="56" y="38" width="30" height="48"/><rect class="art-line" x="88" y="62" width="30" height="24"/>' +
+    '<path class="art-fill" d="M71 12l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z"/>',
+  turf:
+    '<rect class="art-fill" x="30" y="20" width="24" height="22"/><rect class="art-line" x="58" y="20" width="24" height="22"/><rect class="art-alt" x="86" y="20" width="24" height="22"/>' +
+    '<rect class="art-alt" x="30" y="46" width="24" height="22"/><rect class="art-fill" x="58" y="46" width="24" height="22"/><rect class="art-fill" x="86" y="46" width="24" height="22"/>' +
+    '<rect class="art-line" x="30" y="72" width="24" height="18"/><rect class="art-alt" x="58" y="72" width="24" height="18"/><rect class="art-line" x="86" y="72" width="24" height="18"/>',
+};
+
+/** 島の上の印の SVG（縮図の座標） */
+function markSvg(m: CutInMark): string {
+  const x = mapX(m.x).toFixed(1);
+  const y = mapY(m.z).toFixed(1);
+  const fill = m.color ? ` style="fill:${m.color}"` : "";
+  if (m.shape === "square") return `<rect class="cutin-mark-square" x="${(mapX(m.x) - 4).toFixed(1)}" y="${(mapY(m.z) - 4).toFixed(1)}" width="8" height="8"${fill}/>`;
+  if (m.shape === "ring") return `<circle class="cutin-mark-ring" cx="${x}" cy="${y}" r="4.2"${m.color ? ` style="stroke:${m.color}"` : ""}/>`;
+  // 名所・寄る所: 先が場所を指す雫形
+  return `<path class="cutin-mark-pin" d="M${x} ${y}c-1.6-3.4-5.4-6.4-5.4-9.6a5.4 5.4 0 0 1 10.8 0c0 3.2-3.8 6.2-5.4 9.6Z"${fill}/>`;
+}
 
 /** メニューのボタンを置く欄 */
 export type MenuPlace = "main" | "mode" | "other";
@@ -119,6 +254,14 @@ export class Hud {
   private vignette!: HTMLElement;
   private flashTimer = 0;
   private cutEl!: HTMLElement;
+  private cutLabel!: HTMLElement;
+  private cutGlyph!: SVGPathElement;
+  private cutMapScene?: SVGGElement;
+  private cutTrace?: SVGPathElement;
+  private cutPins?: readonly [SVGCircleElement, SVGCircleElement];
+  private cutShade?: SVGGElement;
+  private cutMarks?: SVGGElement;
+  private cutArt?: SVGGElement;
   private cutMain!: HTMLElement;
   private cutSub!: HTMLElement;
   private cutTimer = 0;
@@ -171,6 +314,7 @@ export class Hud {
     private input: Input,
     settings: Settings,
     mode: PlayMode = "cycling",
+    private readonly cutIsland = false,
   ) {
     this.root = h("div", "hud-root");
     document.body.appendChild(this.root);
@@ -459,12 +603,29 @@ export class Hud {
     // 短い知らせ（受け取った・渡した・車に当たった）
     this.flashEl = h("div", "flash hidden", "", this.root);
     this.vignette = h("div", "hit-vignette hidden", "", this.root);
-    // 受注のカットイン（配達の草案 28 章）: 斜めの帯と大きな字が一瞬横切る
-    // 開業などは経営の画面・メニューを開いたまま流れるので、画面の上の層（body）に置いて、画面より前に出す（2026-12-03）
+    // 開業などは経営画面を開いたまま出るため、HUD の外（body）のレイヤーに置く。
     this.cutEl = h("div", "cutin hidden", "", document.body);
+    this.cutEl.toggleAttribute("data-island", this.cutIsland);
     const band = h("div", "cutin-band", "", this.cutEl);
-    this.cutMain = h("div", "cutin-main", "", band);
-    this.cutSub = h("div", "cutin-sub", "", band);
+    const seal = h("div", "cutin-seal", "", band);
+    seal.setAttribute("aria-hidden", "true");
+    seal.innerHTML = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" focusable="false"><path/></svg>';
+    this.cutGlyph = seal.querySelector("path")!;
+    const copy = h("div", "cutin-copy", "", band);
+    this.cutLabel = h("div", "cutin-label", "", copy);
+    this.cutMain = h("div", "cutin-main", "", copy);
+    this.cutSub = h("div", "cutin-sub", "", copy);
+    if (this.cutIsland) {
+      const map = h("div", "cutin-map", "", band);
+      map.style.setProperty("--cut-route", ROUTE_COLOR);
+      map.innerHTML = CUTIN_MAP;
+      this.cutMapScene = map.querySelector<SVGGElement>(".cutin-map-scene")!;
+      this.cutTrace = map.querySelector<SVGPathElement>(".cutin-map-trace")!;
+      this.cutPins = [map.querySelector<SVGCircleElement>(".cutin-map-pickup")!, map.querySelector<SVGCircleElement>(".cutin-map-dropoff")!];
+      this.cutShade = map.querySelector<SVGGElement>(".cutin-map-shade")!;
+      this.cutMarks = map.querySelector<SVGGElement>(".cutin-map-marks")!;
+      this.cutArt = map.querySelector<SVGGElement>(".cutin-art")!;
+    }
 
     // 一時停止の表示
     this.pauseEl = h("div", "pause-banner hidden", "一時停止中", this.root);
@@ -901,16 +1062,61 @@ export class Hud {
     }, 1600);
   }
 
-  /** カットイン（約 1.2 秒。押せない）。main は大きな字、sub は下の小さな行 */
-  /** カットインを出している */
+  /** カットインを出している（案内や結果通知が待つために使う） */
   get cutInShowing(): boolean {
     return !!this.cutEl && !this.cutEl.classList.contains("hidden");
   }
 
-  cutIn(main: string, sub: string) {
-    this.cutMain.textContent = tr(main);
-    this.cutSub.textContent = tr(sub);
+  /** カットインは約 1.2 秒。注文だけは経路と報酬を別の欄に印字する。 */
+  cutIn(main: string, sub: string | DispatchCutIn, kind: CutInKind = "milestone", scene?: CutInScene) {
     const el = this.cutEl;
+    const variant = typeof sub === "string" ? kind : "dispatch";
+    el.dataset.kind = variant;
+    // 右の絵: 配達は経路、ほかは島の縮図（塗る升・印）か線画
+    const sc = typeof sub === "string" ? scene : undefined;
+    el.dataset.scene = typeof sub !== "string" ? "route" : sc && "art" in sc ? "art" : "map";
+    if (this.cutArt) this.cutArt.innerHTML = sc && "art" in sc ? CUTIN_ARTS[sc.art] : "";
+    if (this.cutShade) {
+      const m = sc && "map" in sc ? sc.map : null;
+      const c = m?.cell ?? 0;
+      const w = (c * 0.022 + 0.3).toFixed(2);
+      let d = "";
+      const cells = m?.cells ?? [];
+      for (let i = 0; i + 1 < cells.length; i += 2) d += `M${(mapX(cells[i]) - (c * 0.022) / 2).toFixed(1)} ${(mapY(cells[i + 1]) - (c * 0.022) / 2).toFixed(1)}h${w}v${w}h-${w}Z`;
+      this.cutShade.innerHTML = d ? `<path d="${d}"/>` : "";
+      if (this.cutMarks) this.cutMarks.innerHTML = (m?.marks ?? []).map(markSvg).join("");
+    }
+    const points = typeof sub === "string" || !sub.mapRoute ? [] : cutInRoute(sub.mapRoute);
+    const frame = cutInMapFrame(points);
+    const hasRoute = frame !== null;
+    if (frame) this.cutMapScene?.setAttribute("transform", frame);
+    else this.cutMapScene?.removeAttribute("transform");
+    el.dataset.pins = hasRoute ? "yes" : "no";
+    this.cutTrace?.setAttribute("d", (hasRoute ? points : []).map(([x, y], i) => (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join(""));
+    if (hasRoute) this.cutPins?.forEach((pin, i) => {
+      const [x, y] = i ? points.at(-1)! : points[0];
+      pin.setAttribute("cx", x.toFixed(1));
+      pin.setAttribute("cy", y.toFixed(1));
+    });
+    this.cutGlyph.setAttribute("d", CUTIN_GLYPHS[variant]);
+    this.cutLabel.textContent = {
+      dispatch: L("配達伝票", "Dispatch slip"),
+      district: L("地区案内", "District bulletin"),
+      milestone: L("進行記録", "Milestone"),
+      checkpoint: L("名所スタンプ", "Landmark stamp"),
+      rivalry: L("商圏速報", "Turf bulletin"),
+    }[variant] + (this.cutIsland ? " / " + L("はまなす島", "Hamanasu Island") : "");
+    this.cutMain.textContent = tr(main);
+    this.cutSub.replaceChildren();
+    if (typeof sub === "string") {
+      this.cutSub.textContent = tr(sub);
+    } else {
+      const route = h("div", "cutin-route", "", this.cutSub);
+      route.textContent = sub.from + " → " + sub.to;
+      const figures = h("div", "cutin-figures", "", this.cutSub);
+      h("span", "cutin-reward", "", figures).textContent = sub.reward;
+      if (sub.extraTime) h("span", "cutin-extra", "", figures).textContent = sub.extraTime;
+    }
     el.classList.remove("hidden", "show");
     void el.offsetWidth;
     el.classList.add("show");

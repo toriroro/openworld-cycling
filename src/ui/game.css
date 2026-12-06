@@ -2337,98 +2337,176 @@ body.in-shop .phone {
   background: rgba(14, 18, 24, 0.96);
 }
 
-/* 受注のカットイン（配達の草案 28 章）: 斜めの帯が左から入り、字が少し遅れて飛び込み、右へ抜ける */
+/* はまなす島の配達伝票・掲示札。画面全面に幕を引かず、押す操作は背後へ通す。 */
 .cutin {
   position: fixed;
   inset: 0;
   pointer-events: none;
   /* メニュー・経営の画面（〜60）より前、読み込み直しの幕・「横にする」の幕（100）より後ろ */
   z-index: 90;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: max(8px, var(--safe-t)) max(14px, var(--safe-r)) max(8px, var(--safe-b)) max(14px, var(--safe-l));
   overflow: hidden;
+  --cut-ink: #0e1218;
+  /* 走行HUDのインク・操作色と、従来カットインの紙色。 */
+  --cut-paper: #fff3d2;
+  --cut-signal: var(--accent);
 }
+.cutin[data-kind="district"] { --cut-signal: #92cfcb; }
+.cutin[data-kind="milestone"] { --cut-signal: var(--accent); }
+.cutin[data-kind="checkpoint"] { --cut-signal: #b6d7a5; }
+.cutin[data-kind="rivalry"] { --cut-signal: #f9aa9d; }
 .cutin-band {
-  width: 140vw;
-  padding: 10px 0 12px;
-  transform: skewY(-6deg);
-  background: linear-gradient(90deg, rgba(232, 115, 26, 0) 0%, rgba(232, 115, 26, 0.94) 14%, rgba(255, 160, 40, 0.96) 50%, rgba(232, 115, 26, 0.94) 86%, rgba(232, 115, 26, 0) 100%);
-  border-top: 3px solid #fff3d2;
-  border-bottom: 3px solid #fff3d2;
-  text-align: center;
-  color: #fff;
-  text-shadow: 0 2px 0 rgba(90, 30, 0, 0.6);
+  display: grid;
+  grid-template-columns: clamp(52px, 11vw, 88px) minmax(0, 1fr) clamp(106px, 18vw, 154px);
+  width: min(100%, 624px);
+  box-sizing: border-box;
+  border: 1px solid var(--cut-ink);
+  box-shadow: 5px 5px 0 var(--cut-ink);
+  background: var(--cut-paper);
+  color: var(--cut-ink);
+}
+.cutin:not([data-island]) .cutin-band {
+  grid-template-columns: clamp(44px, 12vw, 88px) minmax(0, 1fr);
+  width: min(100%, 470px);
+}
+.cutin-seal {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-right: 1px dashed var(--cut-ink);
+  background: var(--cut-signal);
+}
+.cutin-seal::before,
+.cutin-seal::after {
+  content: "";
+  position: absolute;
+  left: 21%;
+  right: 21%;
+  height: 3px;
+  border-block: 1px solid var(--cut-ink);
+  opacity: .75;
+}
+.cutin-seal::before { top: 9px; }
+.cutin-seal::after { bottom: 9px; }
+.cutin-seal svg {
+  width: 66%;
+  max-width: 54px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cutin-copy {
+  align-self: center;
+  min-width: 0;
+  padding: 10px clamp(11px, 2.3vw, 21px) 11px;
+}
+.cutin-label {
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.35;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 .cutin-main {
-  font-size: clamp(40px, 11vmin, 84px);
+  margin-block: 3px 4px;
+  font-size: clamp(23px, 4.1vw, 36px);
   font-weight: 900;
-  letter-spacing: 0.08em;
-  line-height: 1.1;
-  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+}
+.cutin[data-kind="dispatch"] .cutin-main {
+  font-size: clamp(30px, 5.35vw, 48px);
+  letter-spacing: -.035em;
 }
 .cutin-sub {
-  font-size: clamp(12px, 3.4vmin, 18px);
-  font-weight: 700;
-  padding: 0 16px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: clamp(12px, 1.9vw, 15px);
+  line-height: 1.35;
+  font-weight: 670;
+  overflow-wrap: anywhere;
 }
+.cutin-route {
+  line-height: 1.28;
+}
+.cutin-figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 12px;
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(14, 18, 24, .28);
+  font-variant-numeric: tabular-nums;
+}
+.cutin-reward {
+  font-size: 1.33em;
+  font-weight: 900;
+}
+.cutin-extra {
+  font-size: .86em;
+}
+.cutin-map {
+  display: grid;
+  place-items: center;
+  background: var(--cut-ink);
+  border-left: 3px solid rgba(244, 244, 242, .18);
+}
+.cutin-map svg { display: block; width: 100%; height: auto; }
+.cutin-map-trace { fill: none; stroke: var(--cut-route); stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+.cutin.show .cutin-map-trace { stroke-dasharray: 1; animation: cutin-route-print 270ms 75ms ease-out both; }
+@keyframes cutin-route-print { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.cutin-map-land { fill: #1b222c; stroke: rgba(244, 244, 242, .43); stroke-width: 1; }
+.cutin-map-road { fill: none; stroke: var(--ink); stroke-width: .85; opacity: .30; }
+.cutin-map-pickup { fill: none; stroke: var(--cut-route); stroke-width: 2.3; }
+.cutin-map-dropoff { fill: var(--cut-route); stroke: var(--cut-ink); stroke-width: 1; }
+/* 配達以外の右の絵（2026-12-06）: 島の縮図に塗った地区・印、または線画 */
+.cutin-map-shade path { fill: var(--cut-signal); opacity: .78; }
+.cutin-mark-pin { fill: var(--cut-signal); stroke: var(--cut-ink); stroke-width: 1.1; }
+.cutin-mark-square { fill: var(--cut-signal); stroke: #f4f4f2; stroke-width: 1.4; }
+.cutin-mark-ring { fill: none; stroke: var(--cut-signal); stroke-width: 2.2; }
+.cutin.show .cutin-map-marks > * { animation: cutin-mark-drop 360ms 120ms cubic-bezier(.2,1.4,.4,1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes cutin-mark-drop { from { transform: translateY(-6px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.cutin-art .art-line { fill: none; stroke: #f4f4f2; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cutin-art .art-fill { fill: var(--cut-signal); stroke: var(--cut-ink); stroke-width: 1.2; }
+.cutin-art .art-alt { fill: #92cfcb; stroke: var(--cut-ink); stroke-width: 1.2; }
+.cutin-art .art-dark { fill: var(--cut-ink); stroke: #f4f4f2; stroke-width: 2.4; }
+.cutin[data-scene="art"] .cutin-map-scene { display: none; }
+.cutin:not([data-kind="dispatch"]) .cutin-map-stops,
+.cutin[data-kind="dispatch"][data-pins="no"] .cutin-map { display: none; }
+.cutin[data-kind="dispatch"][data-pins="no"] .cutin-band { grid-template-columns: clamp(44px, 12vw, 78px) minmax(0, 1fr); }
 .cutin.show .cutin-band {
-  animation: cutin-band 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: cutin-waybill 1.2s cubic-bezier(.18,.78,.3,1) both;
 }
-.cutin.show .cutin-main {
-  animation: cutin-word 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+@keyframes cutin-waybill {
+  0% { opacity: 0; transform: translateX(-18px); clip-path: inset(0 100% -6px 0); }
+  17%, 83% { opacity: 1; transform: none; clip-path: inset(0 -6px -6px 0); }
+  100% { opacity: 0; transform: translateX(12px); clip-path: inset(0 -6px -6px 0); }
 }
-@keyframes cutin-band {
-  0% {
-    transform: skewY(-6deg) translateX(-110vw);
-  }
-  18% {
-    transform: skewY(-6deg) translateX(0);
-  }
-  78% {
-    transform: skewY(-6deg) translateX(0);
-    opacity: 1;
-  }
-  100% {
-    transform: skewY(-6deg) translateX(110vw);
-    opacity: 0.6;
-  }
+@media (orientation: landscape) and (max-height: 410px) {
+  .cutin-copy { padding-block: 7px; }
+  .cutin-main { margin-block: 2px 3px; }
+  .cutin[data-kind="dispatch"] .cutin-main { font-size: clamp(28px, 4.25vw, 38px); }
+  .cutin-sub { font-size: clamp(12px, 1.8vw, 14px); }
+  .cutin-figures { margin-top: 4px; padding-top: 2px; line-height: 1.15; }
+  .cutin-map svg { width: 94%; }
 }
-@keyframes cutin-word {
-  0%,
-  10% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-  24% {
-    transform: scale(0.94);
-    opacity: 1;
-  }
-  32% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1);
-  }
+
+@media (max-width: 530px) {
+  .cutin-band { grid-template-columns: clamp(44px, 12vw, 62px) minmax(0, 1fr); }
+  .cutin-map { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cutin.show .cutin-band,
-  .cutin.show .cutin-main {
-    animation: cutin-fade 1.2s ease-out forwards;
-  }
+  .cutin.show .cutin-band { animation: cutin-still 1.2s linear both; }
+  .cutin.show .cutin-map-trace { animation: none; }
 }
-@keyframes cutin-fade {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  15%,
-  80% {
-    opacity: 1;
-  }
+@keyframes cutin-still {
+  0%, 100% { opacity: 0; }
+  9%, 89% { opacity: 1; }
 }
 
 /* 大きな画面（タッチなしの横画面）: 今いる所（住所と方位磁針）は上の中ほど、分岐の案内はその下（下の中ほどのペースの列と重なっていた。ユーザーの指定 2026-11-26）。

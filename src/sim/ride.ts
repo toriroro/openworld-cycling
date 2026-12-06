@@ -12,7 +12,7 @@ import { cornerCurve, junctionShape, type Vec3 } from "./junction-shape.ts";
 import type { PowerSource } from "./power.ts";
 import { RIDDEN_BIN, RiddenLog } from "./ridden.ts";
 import { type RoadNetwork, type RoadPosition, roadSpacing, sampleRoad } from "./road-network.ts";
-import { planRoute, type RoutePlan, type RouteStyle } from "./route-plan.ts";
+import { planPath, planRoute, type RoutePlan, type RouteStyle } from "./route-plan.ts";
 import { SPEED_LIMIT } from "./traffic/vehicle-types.ts";
 
 /** カーブで許す横加速度 (m/s²)【初期値】 */
@@ -289,6 +289,28 @@ export class Ride {
     this.goal = { x, z: z! };
     this.replan();
     return this.plan !== null;
+  }
+
+  /** 受注票用の道路線。案内や走行は変更しない。引き直した直後なら既存計画を再利用する。 */
+  orderPreviewLine(target?: { x: number; z: number }): number[] | undefined {
+    if (!this.road) return;
+    const dir: 1 | -1 = this.uTurnPending ? (this.pos.dir === 1 ? -1 : 1) : this.pos.dir;
+    let from: RoadPosition = { ...this.pos, dir };
+    const gate = this.gateOn() ? this.gate : null;
+    let plan = target ? planRoute(this.net, from, target.x, target.z, this.routeStyle, !!this.car, gate) : this.plan;
+    if (target && this.autoUTurn && !this.uTurnPending) {
+      const reverse: RoadPosition = { ...from, dir: dir === 1 ? -1 : 1 };
+      const back = planRoute(this.net, reverse, target.x, target.z, this.routeStyle, !!this.car, gate);
+      if (back && (!plan || back.length + UTURN_PLAN_GAIN < plan.length)) { plan = back; from = reverse; }
+    }
+    if (!plan || plan.length < 5) return;
+    const goal = this.net.roads.get(plan.goal.road);
+    if (!goal) return;
+    const pts = planPath(this.net, from, plan);
+    if (pts.length < 4) return;
+    const end = sampleRoad(goal, plan.goal.s);
+    if (Math.hypot(pts.at(-2)! - end.x, pts.at(-1)! - end.z) > 2) return;
+    return pts;
   }
 
   private replan() {
