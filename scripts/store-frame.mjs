@@ -2,19 +2,32 @@
 // 入力は artifacts/store/6.3/（store-shots.mjs で撮った物）、出力は artifacts/store/6.3-framed/。大きさは同じ 2622×1206。
 // 見出しは docs/app-store-1.0.md 4 章の「添える文」。短く事実で書く（CLAUDE.md の画面の文言の規則）。
 // node scripts/store-frame.mjs
+// 英語（2026-12-06 のユーザーの指定）: STORE_LANG=en npx tsx scripts/store-frame.mjs で artifacts/store/6.3-en/ から artifacts/store/6.3-en-framed/ へ。
+// 見出しは docs/app-store-1.0.md 4 章の英語の欄。業者の名前は画面と同じ英語の名前（i18n.ts の tr）にする。
 import { chromium } from "@playwright/test";
 import { mkdirSync, readFileSync } from "node:fs";
-const src = "artifacts/store/6.3", out = "artifacts/store/6.3-framed";
+const EN = process.env.STORE_LANG === "en";
+const src = EN ? "artifacts/store/6.3-en" : "artifacts/store/6.3", out = EN ? "artifacts/store/6.3-en-framed" : "artifacts/store/6.3-framed";
 const W = 2622, H = 1206;
 const items = [
-  ["1-orders.png", "注文を選んで受ける"],
-  ["2-accept.png", "店で受け取り、届け先へ"],
-  ["3-car.png", "車を買えば多く運べる"],
-  ["4-night.png", "昼と夜、雨と雪"],
-  ["5-map.png", "4 つのアプリで丁目の陣取り", "rivals"],
-  ["6-ranking.png", "全部の地区でシェア 1 位へ"],
-  ["7-radio.png", "曲・ニュース・雑学のラジオ"],
+  ["1-orders.png", "注文を選んで受ける", "Pick an order and take it"],
+  ["2-accept.png", "店で受け取り、届け先へ", "Pick up at the shop, then deliver"],
+  ["3-car.png", "車を買えば多く運べる", "Buy a car to carry more"],
+  ["4-night.png", "昼と夜、雨と雪", "Day and night, rain and snow"],
+  ["5-map.png", "4 つのアプリで丁目の陣取り", "4 apps compete for every block", "rivals"],
+  ["6-ranking.png", "全部の地区でシェア 1 位へ", "Top the share in every district"],
+  ["7-radio.png", "曲・ニュース・雑学のラジオ", "Radio: music, news and trivia"],
 ];
+// 枠に重ねる言葉（英語の時）
+const T = EN
+  ? { blocks: "Blocks", unit: "", gap: (n) => `Lead: ${n} blocks`, close: "Stripes: contested" }
+  : { blocks: "丁目の数", unit: "丁目", gap: (n) => `差 ${n} 丁目`, close: "縞は接戦" };
+let nameOf = (n) => n;
+if (EN) {
+  const i18n = await import("../src/shared/i18n.ts");
+  i18n.setLang("en");
+  nameOf = (n) => i18n.tr(n);
+}
 mkdirSync(out, { recursive: true });
 const BASE = `
     html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden}
@@ -33,9 +46,9 @@ function rivals(img) {
   const rows = es.map((e, i) => `
     <div class="row${i < 2 ? " top" : ""}">
       <span class="rk">${i + 1}</span><span class="chip" style="background:${e.color}"></span>
-      <span class="nm">${e.name}</span><span class="ct">${e.chomes}<small>丁目</small></span>
+      <span class="nm">${nameOf(e.name)}</span><span class="ct">${e.chomes}${T.unit ? `<small>${T.unit}</small>` : ""}</span>
       <span class="bar"><i style="width:${(e.chomes / es[0].chomes) * 100}%;background:${e.color}"></i></span>
-    </div>${i === 0 ? `<div class="vs">VS<small>差 ${es[0].chomes - es[1].chomes} 丁目</small></div>` : ""}`).join("");
+    </div>${i === 0 ? `<div class="vs">VS<small>${T.gap(es[0].chomes - es[1].chomes)}</small></div>` : ""}`).join("");
   return `
     .map{position:absolute;left:120px;top:330px;width:1560px;transform:rotate(-2.5deg);border-radius:40px;border:12px solid #fff;box-shadow:0 28px 70px rgba(0,0,0,.4);overflow:hidden}
     .map img{display:block;width:100%}
@@ -54,12 +67,13 @@ function rivals(img) {
   </style></head><body><div class="cap">CAPTION</div>
     <div class="map"><img src="${img}">
       <div class="ring" style="left:${(845 / 2160) * 100}%;top:${(720 / 992) * 100}%"></div>
-      <div class="tag" style="left:${(845 / 2160) * 100 - 5}%;top:${(720 / 992) * 100}%;transform:translate(-100%,-50%)">縞は接戦</div>
+      <div class="tag" style="left:${(845 / 2160) * 100 - 5}%;top:${(720 / 992) * 100}%;transform:translate(-100%,-50%)${EN ? ";font-size:42px;padding:6px 20px" : ""}">${T.close}</div>
     </div>
-    <div class="card"><h2>丁目の数</h2>${rows}</div>
+    <div class="card"><h2>${T.blocks}</h2>${rows}</div>
   </body></html>`;
 }
-for (const [file, caption, kind] of items) {
+for (const [file, ja, en, kind] of items) {
+  const caption = EN ? en : ja;
   const img = `data:image/png;base64,${readFileSync(`${src}/${file}`).toString("base64")}`;
   if (kind === "rivals") {
     await p.setContent(`<!doctype html><html><head><style>${BASE}${rivals(img).replace("CAPTION", caption)}`);

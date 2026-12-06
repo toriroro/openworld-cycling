@@ -173,7 +173,7 @@ What's New (template): First release. / Deliver by bike and car, start a company
 
 - 2026-12-05、ユーザーの指定（「そのままではなく、少し編集して」）で、上に見出しの帯（青の地に白の字、上の表の「添える文」）を足し、画面を白い縁の角丸で少し縮めて置いた版を作った。`node scripts/store-frame.mjs` で `artifacts/store/6.3/` から `artifacts/store/6.3-framed/`（同じ 2622×1206、RGB）へ。上げるのはこちら。同じ日に 5 の地図を寄せ、7 のラジオを足した（ユーザーの指定）。
 - 【オンライン】ほかの人が走っている絵を 1 枚足す（オンラインが出来てから）。
-- 英語のスクリーンショットは、言語を英語にして同じ物を撮る（まだ）。
+- 英語のスクリーンショット（2026-12-06、ユーザーの指定）: 言語を英語にして同じ 7 枚を撮り（`STORE_SIZE=6.3 STORE_LANG=en node scripts/store-shots.mjs` → `artifacts/store/6.3-en/`）、見出しの帯を英語で足す（`STORE_LANG=en npx tsx scripts/store-frame.mjs` → `artifacts/store/6.3-en-framed/`）。上げる先は App Store Connect の英語（U.S.）の版 1.0 の頁。見出しは 1 から順に Pick an order and take it / Pick up at the shop, then deliver / Buy a car to carry more / Day and night, rain and snow / 4 apps compete for every block / Top the share in every district / Radio: music, news and trivia。5 の地図の枠は Blocks・Lead: n blocks・Stripes: contested、業者の名前は画面と同じ英語の名前。
 - 小さな地図の右下の拠点・目印、地図の「はまなす島」の名札に印が重なる所がある。気になれば撮り直す。
 
 ## 5. 審査へのメモ（App Review Information）

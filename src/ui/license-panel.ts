@@ -3,6 +3,7 @@
 // 中身: 使っているライブラリ（three.js、MIT）の全文と、素材の出所（public/assets/LICENSES.txt。CC0 の素材の記録）。
 // Capacitor とプラグインを足した時は、ここに全文を足す。
 // ラジオの話し手の声（VOICEVOX）のクレジットは、声の目録（public/radio/voice/manifest.json）から出す（声の草案 9 章）。
+// 英語の声のクレジットは英語の目録（public/radio/voice-en/manifest.json）から。
 
 import threeLicense from "../../node_modules/three/LICENSE?raw";
 import { L, tr } from "../shared/i18n.ts";
@@ -62,9 +63,13 @@ export class LicensePanel {
         this.loaded = false;
         this.assets.textContent = tr("読み込めなかった");
       });
-    fetch(res("radio/voice/manifest.json"))
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((m: { credits?: string[] }) => (this.voices.textContent = (m.credits ?? []).join("\n")))
+    // 日本語の声と英語の声（2026-12-06。Kokoro-82M）の両方を出す。ライセンスの一覧なので、どちらの言語の時も両方
+    const credits = (folder: string): Promise<string[]> =>
+      fetch(res(`radio/${folder}/manifest.json`))
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((m: { credits?: string[] }) => m.credits ?? []);
+    Promise.all([credits("voice"), credits("voice-en").catch(() => [])])
+      .then(([ja, en]) => (this.voices.textContent = [...ja, ...en].join("\n")))
       .catch(() => (this.voices.textContent = tr("読み込めなかった")));
   }
 

@@ -1,0 +1,5329 @@
+{
+ "version": "en-23-70591b52ce3b",
+ "sourceVersion": 23,
+ "credits": [
+  "English radio voices: Kokoro-82M (hexgrad, Apache License 2.0). https://huggingface.co/hexgrad/Kokoro-82M"
+ ],
+ "items": {
+  "shiokaze.ident.1": {
+   "dur": 6.92,
+   "sig": "af925d613fd5fee77da57bdd5ecd7b6fcbe60f6530399d31622a8eec4f7280e3"
+  },
+  "shiokaze.ident.2": {
+   "dur": 5.92,
+   "sig": "f92a2959088b6e1321a4e715133c22c601313b4b4520c24d8f05212235de195f"
+  },
+  "shiokaze.ident.3": {
+   "dur": 7.82,
+   "sig": "f02aea89b537bf4ca369656c0ca79ad62f098716ea8a5b4873950df5ff14616b"
+  },
+  "shiokaze.time.morning.1": {
+   "dur": 5.52,
+   "sig": "4671d7fb2829cc2854b69fa5d6063db8778a2ea0abe6e7d8e19e6dcbb35689aa"
+  },
+  "shiokaze.time.morning.2": {
+   "dur": 5.52,
+   "sig": "7a4da12e4606f0b592ec85c1921fc26679988b16c2875ad91ac848c8a39fac46"
+  },
+  "shiokaze.time.noon.1": {
+   "dur": 5.42,
+   "sig": "90a9a84c13a98f00e3842197ff18fd756690e74da567d8cee26adc8311ecf548"
+  },
+  "shiokaze.time.noon.2": {
+   "dur": 6.02,
+   "sig": "12b26b4521f1ac73f1691f616496e6f41bb218a031450e10e69167083e803b7c"
+  },
+  "shiokaze.time.evening.1": {
+   "dur": 6.62,
+   "sig": "8fa34e1f681f3a895955efee3e8c68b26440e1dd1cd6427011c2968e52cb8e40"
+  },
+  "shiokaze.time.evening.2": {
+   "dur": 6.12,
+   "sig": "a69d07fa29bce6e15a43e25f566e4fa3ee3c8a59060af00717d77a7a3a328157"
+  },
+  "shiokaze.time.night.1": {
+   "dur": 4.52,
+   "sig": "63b9a4b4b62a4af589f16660bcca844e413c191c7ec1baf1b1ac3dbb07391822"
+  },
+  "shiokaze.time.night.2": {
+   "dur": 5.32,
+   "sig": "f8dc38053e148c91e51a9a4aaf8557f850e37c985ed06c174865bc7884f17047"
+  },
+  "shiokaze.time.late.1": {
+   "dur": 6.22,
+   "sig": "6d594fc788267c7d518798ce99b3c3bd926b9763933eff279861d6f30d3a42a0"
+  },
+  "shiokaze.time.late.2": {
+   "dur": 6.52,
+   "sig": "240a2ef3671f3dcfea945a2ca04f981c0163109124d3f10baaa975005af45027"
+  },
+  "shiokaze.weather_now.clear.1": {
+   "dur": 5.42,
+   "sig": "80c8657a3d309563699bd1ccb17f955206c19593d90164a2f49c0204a36aec09"
+  },
+  "shiokaze.weather_now.clear.2": {
+   "dur": 6.72,
+   "sig": "3de2fac505e7dc005262e9c1731675d44f70e9b038e632c3a3840692bbbb98ad"
+  },
+  "shiokaze.weather_now.cloudy.1": {
+   "dur": 6.92,
+   "sig": "c793ce9a0254642ee43904402c90c290bc7bc6bee60a1f991709dad3516eb9b3"
+  },
+  "shiokaze.weather_now.cloudy.2": {
+   "dur": 6.92,
+   "sig": "5e5a3ecc15e506091a0cc11a9e5847741dbd9889fe0922be431709b7c6711a22"
+  },
+  "shiokaze.weather_now.fog.1": {
+   "dur": 5.32,
+   "sig": "9e2a75029aa5693a51e3871bb21f819a8fb1dcc9e56055c6f26e9671181cd3b6"
+  },
+  "shiokaze.weather_now.fog.2": {
+   "dur": 6.42,
+   "sig": "39974654316884aa549622b792bf2cb5a38e6d8bdc9c4efe323693829c4e3483"
+  },
+  "shiokaze.weather_now.rain.1": {
+   "dur": 6.22,
+   "sig": "dea41e35cbff9f36d1c0d6950a70b1d07769269c2c3714881b08401430466aac"
+  },
+  "shiokaze.weather_now.rain.2": {
+   "dur": 4.72,
+   "sig": "6bdc4d27c5b6fa4b496627b393a86a0174ab8a52dfa77c5d0d3cb9bd75c5ff6a"
+  },
+  "shiokaze.weather_now.snow.1": {
+   "dur": 5.72,
+   "sig": "7a63e87e9d2f967af46b9609d2c95108bdf669a4cde9f2fc2a446573912df6a5"
+  },
+  "shiokaze.weather_now.snow.2": {
+   "dur": 6.42,
+   "sig": "8e9d259d2ff500bd1784e68fbce1fbaee65dd88295d4be7be43be31641e7692a"
+  },
+  "shiokaze.weather_change.clear.1": {
+   "dur": 6.22,
+   "sig": "5c3a558b10fc25957a9ebe10d8bdb2c7687715c08cb7583c5b9ba47cb6f632fc"
+  },
+  "shiokaze.weather_change.cloudy.1": {
+   "dur": 6.42,
+   "sig": "9c7fcb06b4c2ee0319917f305de8d6f6366d7b11f90dbb2a1d0c8cda8600fdf0"
+  },
+  "shiokaze.weather_change.fog.1": {
+   "dur": 6.32,
+   "sig": "a73e0ad80b6070c11fc13120b62ebada825f8d32b28a5dbf06925dcf3f0b76db"
+  },
+  "shiokaze.weather_change.rain.1": {
+   "dur": 7.32,
+   "sig": "92163a3c45deb77feb7f4ddc7ad0e5cbd19de70916e2a91cd7eda90390882a41"
+  },
+  "shiokaze.weather_change.snow.1": {
+   "dur": 6.32,
+   "sig": "2e817cc274c0c1d8e1082f8b33ec3c672b7bca570e234b5ff647ca1b36f8951b"
+  },
+  "shiokaze.goals.none.1": {
+   "dur": 6.42,
+   "sig": "afc9b22dcdc55d38bf0a1bb0eeb8e55db03ea0d90e5ee891741caab6e58dd4f5"
+  },
+  "shiokaze.goals.some.1": {
+   "dur": 7.02,
+   "sig": "d6cf921ed600a186a6b06ed32d5f7f19a8b2a88ca6774bb21077f64b03fc0b66"
+  },
+  "shiokaze.goals.all_done.1": {
+   "dur": 6.12,
+   "sig": "f368b6687bf89388b56b59aa42364d9b51c86975092b15b4332993a3803e5997"
+  },
+  "shiokaze.ride.bike.1": {
+   "dur": 5.02,
+   "sig": "80b2fa26f1e2413ef975dd23c8c5ce083d0c711963ced4152daf0f4d78a45b4c"
+  },
+  "shiokaze.ride.car.1": {
+   "dur": 6.02,
+   "sig": "900ffa833a0a499dc568eb4242ad75d24e70642bf9eb5bf40c99e164493a2046"
+  },
+  "shiokaze.ride.any.1": {
+   "dur": 6.42,
+   "sig": "bd6f3be1aaefb6f04ed50de4d95a8e01f3a1847a5c996c4acf8393dceff50642"
+  },
+  "shiokaze.song_intro.0.1": {
+   "dur": 4.72,
+   "sig": "0a6a8963488c352f6c27790b674418390e92d259581eaf220a0f62303e39874f"
+  },
+  "shiokaze.song_intro.1.1": {
+   "dur": 5.72,
+   "sig": "860e28de4c273da44547f98e091d36dd939b7db720ed9f5026bd89a7dad74bd0"
+  },
+  "shiokaze.song_intro.2.1": {
+   "dur": 4.12,
+   "sig": "bec5adae2a220d1e913551221465e3e5ac5fa559dab4bfcd6d19844ad4c717ae"
+  },
+  "shiokaze.song_intro.3.1": {
+   "dur": 5.32,
+   "sig": "538c1a8f44985ecb54b044d0ce35fbbf27bcb7eb51e0c93079c55e6289d8202b"
+  },
+  "shiokaze.song_intro.4.1": {
+   "dur": 5.82,
+   "sig": "348f2161ca661c21556b521758265e1e6615b08d503b30c2842a7cf2fc7529b6"
+  },
+  "shiokaze.song_intro.5.1": {
+   "dur": 5.82,
+   "sig": "c12bc8f75c0f5e53bc33d31fea5c72059768df308554a00f90764834591ffd14"
+  },
+  "shiokaze.song_intro.6.1": {
+   "dur": 5.42,
+   "sig": "8680dafe7163bf611928b3e9901c956b003779a7b14cfe1f561e38afde0784e2"
+  },
+  "shiokaze.song_intro.7.1": {
+   "dur": 5.52,
+   "sig": "bb5f44e563d93d1fe66363766737538e75c070503cc5926f2cc2e5fefbf221bd"
+  },
+  "shiokaze.lead.mail.1": {
+   "dur": 4.42,
+   "sig": "2c3055085cbdba73839e6a97c9e8a32f70a8317e67fdc740464d031c48d374b6"
+  },
+  "shiokaze.lead.mail.2": {
+   "dur": 4.62,
+   "sig": "02dbf30942db17095cf050097f528b995a7a94ce06813f386c9453a079f487e6"
+  },
+  "shiokaze.lead.mail.3": {
+   "dur": 5.52,
+   "sig": "5511de3d4d408002bb9625436076728ba715ff0eaa2de2dd196ea7628b6e3aa9"
+  },
+  "shiokaze.lead.town.1": {
+   "dur": 4.12,
+   "sig": "f5455b5ad3827d830be9db32bee8452f3b234172e2663d52d22c4fbd1b933d26"
+  },
+  "shiokaze.lead.town.2": {
+   "dur": 4.92,
+   "sig": "af2f6c57f443b9e15db95cd949bb378899c8136d56fc100b6dc28ffbac658171"
+  },
+  "shiokaze.lead.song.1": {
+   "dur": 4.42,
+   "sig": "e31826e2387d19380c205a2ca5c71a9ad8f1fb9e878e87a5c21c9d3a96239fa9"
+  },
+  "shiokaze.lead.song.2": {
+   "dur": 3.52,
+   "sig": "8ba019a121809bc17cca7cdead7af1aaa083b5ff3f9475aadf018230cb97beb0"
+  },
+  "shiokaze.lead.delivery.1": {
+   "dur": 5.62,
+   "sig": "09654c51e7b50d035bc494af5c8cad90e81463d3be0bcb99ba8b30fb40558ae2"
+  },
+  "shiokaze.lead.delivery.2": {
+   "dur": 3.72,
+   "sig": "aa32e0fd9a4f205ba7e055aa5fe8ea1de4aa1e46037522f181ef6676b5d22934"
+  },
+  "shiokaze.talk.mail.1.1": {
+   "dur": 7.72,
+   "sig": "95b0cd15ebea2afa12efca60f0545dcd2c75103cca6f28cec62d822ac5f3c24f"
+  },
+  "shiokaze.talk.mail.1.2": {
+   "dur": 4.62,
+   "sig": "f29f05457e6f23a9a39464cfbf5d34d7ea00736adf6c657e094d6bce27dad51d"
+  },
+  "shiokaze.talk.mail.1.3": {
+   "dur": 5.92,
+   "sig": "981a05bbf8de1a3fcde95542931a26d3842fcd8f928d1475b55749533afbceb1"
+  },
+  "shiokaze.talk.mail.1.4": {
+   "dur": 5.02,
+   "sig": "bfe6eedc2da9fd1ba8d75fd98b67e46681657f596e0df3f46933c58e8b2056c1"
+  },
+  "shiokaze.talk.mail.1.5": {
+   "dur": 5.92,
+   "sig": "bcb09144d92c21cfd6929320f5c60274f9a25f0f6dae78d34c0047ae05663776"
+  },
+  "shiokaze.talk.mail.1.6": {
+   "dur": 4.02,
+   "sig": "679713a581fe2ec9dd8404d31dcb4f0950128075620467c3872ff1b46ec39426"
+  },
+  "shiokaze.talk.mail.2.1": {
+   "dur": 7.22,
+   "sig": "b90e2d51a673f106d2ab7ea80580b538f919be8c2e61646f0add6d966bd37f85"
+  },
+  "shiokaze.talk.mail.2.2": {
+   "dur": 5.32,
+   "sig": "d09cbf6e0c6421bfab7c6b15978e2a2a9c357f87511811cccbfa43130a2efd38"
+  },
+  "shiokaze.talk.mail.2.3": {
+   "dur": 7.32,
+   "sig": "6fa1ec98086c84ce33f5bad70d8349df8a1c4ae0291c4c2e713307e259282f95"
+  },
+  "shiokaze.talk.mail.2.4": {
+   "dur": 3.92,
+   "sig": "62b0269a5cb924f3f5a7e43a8944195b7a57a6ee8dac96b3ebac5b833ffd212c"
+  },
+  "shiokaze.talk.mail.2.5": {
+   "dur": 6.72,
+   "sig": "13111c7c1c4b63b3302c7d44af6867c1b40517b118df4a3c9385523e14a20f7e"
+  },
+  "shiokaze.talk.mail.2.6": {
+   "dur": 4.72,
+   "sig": "75c5070db6e43bd2a9cca311c2759a951ea4bf02dc5098d0bf45489f24ca53fe"
+  },
+  "shiokaze.talk.mail.3.1": {
+   "dur": 8.02,
+   "sig": "05ae2694a46163016e2103fcc47a1e9b04c691154ac6259d74a8ad2a5eab7ac6"
+  },
+  "shiokaze.talk.mail.3.2": {
+   "dur": 4.62,
+   "sig": "5a0e577949222f48ef76941dc11deba0c8c179f1b4c4fd2dfb28b61f620ad023"
+  },
+  "shiokaze.talk.mail.3.3": {
+   "dur": 6.62,
+   "sig": "f25701a8ebfbe93177d0cc0f4d9a018d217967aa1235cee192bdaea859e250eb"
+  },
+  "shiokaze.talk.mail.3.4": {
+   "dur": 4.92,
+   "sig": "50ab06249b31fa598cf8aa9d28e7c6f632509135c10cde92ed3bad5641ea7033"
+  },
+  "shiokaze.talk.mail.3.5": {
+   "dur": 6.12,
+   "sig": "284d88ffc10daa40d193d7119aa8dd10fc85292167714aa57917ee91d241eec2"
+  },
+  "shiokaze.talk.mail.3.6": {
+   "dur": 4.92,
+   "sig": "8e6938a142543699a8e9c7bf8b2a702b0c860fbdbf6b854bb1491e262b20353c"
+  },
+  "shiokaze.talk.town.1.1": {
+   "dur": 5.82,
+   "sig": "f34d8703bf4f01e357d94f7203b4daf196d47507de74486d34eb57257a2d6143"
+  },
+  "shiokaze.talk.town.1.2": {
+   "dur": 4.72,
+   "sig": "9bd9918b8ac3d571ff22329e6070015540218c8b06b8e61900ad53b1eb6bddc2"
+  },
+  "shiokaze.talk.town.1.3": {
+   "dur": 6.32,
+   "sig": "f739512c1dea4442ba51a12ca81b9610c017beac5d3b085e2fbd1f6e2d6063f1"
+  },
+  "shiokaze.talk.town.1.4": {
+   "dur": 4.82,
+   "sig": "b54f19994f73675a46751e92a8ea506f1afa63d851f6f0b2d4699e2fff162903"
+  },
+  "shiokaze.talk.town.1.5": {
+   "dur": 6.02,
+   "sig": "ec77c6719e19e85320da531e2d52a02aee66e4a90c8ffe01eadc994ff21f597f"
+  },
+  "shiokaze.talk.town.1.6": {
+   "dur": 5.02,
+   "sig": "2419e41cf7326926cb095e6a6a0cebb0fbc6578399785db060bc17826fd6ec17"
+  },
+  "shiokaze.talk.town.2.1": {
+   "dur": 6.42,
+   "sig": "1b3a16ff3639206e69712bb1ad07ff740c27bee02049f67fbc53a38e76bcd6ae"
+  },
+  "shiokaze.talk.town.2.2": {
+   "dur": 4.52,
+   "sig": "c66c9d8926c7be55dca8e050ebbff36b89468ba49105af640fb04b53503c220b"
+  },
+  "shiokaze.talk.town.2.3": {
+   "dur": 7.22,
+   "sig": "18a022ab128a4d476ee1849b8fc087ec56c76622444e289f9185e37fbfca2591"
+  },
+  "shiokaze.talk.town.2.4": {
+   "dur": 4.92,
+   "sig": "0d83e63122af0a264838483a0ffb9821633cde9fde5666613838a1f225d60725"
+  },
+  "shiokaze.talk.town.2.5": {
+   "dur": 5.62,
+   "sig": "f98dee38cfa082765b05645094e1b445b1d6d07f670b3903db8f16ecf53b2da4"
+  },
+  "shiokaze.talk.town.2.6": {
+   "dur": 4.82,
+   "sig": "b230f775b3bde55c9b919ef88f0288891ca9095dbe55b661f68edd2058a17529"
+  },
+  "shiokaze.talk.town.3.1": {
+   "dur": 7.72,
+   "sig": "42413d2da2ba0ec8d175c79e99c14fb73bb6504b95c35831987f41cb518eaa03"
+  },
+  "shiokaze.talk.town.3.2": {
+   "dur": 5.02,
+   "sig": "79f5e4bcf222bc71e9fbc90aaeeb38a9c5d73c7b50124dde320c1756f1a1e059"
+  },
+  "shiokaze.talk.town.3.3": {
+   "dur": 6.42,
+   "sig": "29465713e1b003e3868827ebd8e35778d086baf896f713c3aa79fc67caa3638e"
+  },
+  "shiokaze.talk.town.3.4": {
+   "dur": 5.22,
+   "sig": "b3ccb90192a714756392399bdca97786dd036cf1e90ca8ccfd1b8b1b733d40c9"
+  },
+  "shiokaze.talk.town.3.5": {
+   "dur": 7.02,
+   "sig": "a59583269cb710545e9a7a91ff5345d09e41ded037b43e99810ee531feef91cb"
+  },
+  "shiokaze.talk.town.3.6": {
+   "dur": 4.52,
+   "sig": "b933d0cd40ba5b257670419d33c8053045c2bc0f608ea57a3e8aed99539ce621"
+  },
+  "shiokaze.talk.song.1.1": {
+   "dur": 7.92,
+   "sig": "3ead781ce168b56070725e9b6d9e464df40faf8faabc282b1fc332061943460f"
+  },
+  "shiokaze.talk.song.1.2": {
+   "dur": 4.82,
+   "sig": "7d01abb64b7d9875c37464cc32dc70356ee58c5780d75e2c07e54686746e8f08"
+  },
+  "shiokaze.talk.song.1.3": {
+   "dur": 6.22,
+   "sig": "3ed2f32bee6be39a1b9014741247dccf920213545c113aa0b0e378f5d535c3d6"
+  },
+  "shiokaze.talk.song.1.4": {
+   "dur": 4.12,
+   "sig": "11fbcba7a99e661142ed35fd694935f0ad72a298a5ba87dd088008716d04cc0a"
+  },
+  "shiokaze.talk.song.1.5": {
+   "dur": 6.82,
+   "sig": "a6816ee88344b7b17ea0cc27e216c7c729c7a2b5183b892f35ca555b94d692ff"
+  },
+  "shiokaze.talk.song.1.6": {
+   "dur": 4.62,
+   "sig": "f88af201580a4330d554f1fc0508c53064e057335435f2a82429a8fd0ccfc88c"
+  },
+  "shiokaze.talk.song.2.1": {
+   "dur": 7.02,
+   "sig": "17108a9019f54d7bef514ae017dcc61ff489021eed70fab861b4d147018e64bd"
+  },
+  "shiokaze.talk.song.2.2": {
+   "dur": 4.02,
+   "sig": "bb9126e5d5615643824e3d1ccc4eb45bb8f11e4d7cbde2c78c7054aedb8e9915"
+  },
+  "shiokaze.talk.song.2.3": {
+   "dur": 6.52,
+   "sig": "c9de3e4afa1cf1caeaf01ffb42e683c077da4638eab8330ed9f0ac89e6c8c715"
+  },
+  "shiokaze.talk.song.2.4": {
+   "dur": 4.72,
+   "sig": "8624b44b68471f2305dfe15dfd650336391260b8e51be4708baf4fecb6338483"
+  },
+  "shiokaze.talk.song.2.5": {
+   "dur": 4.42,
+   "sig": "3ee9fd7c1f7146a7c160177ecd854bdd54193b8ec5d1413a5540ea749f761ea8"
+  },
+  "shiokaze.talk.song.2.6": {
+   "dur": 4.12,
+   "sig": "7f49d1282f7a31ff60baa61ce7f66d3825f7db8a4de1aa30389df9bfc5f1d5a4"
+  },
+  "shiokaze.talk.delivery.1.1": {
+   "dur": 7.42,
+   "sig": "ee79cc548977b92b6f905c594c4fbd5d9cc51d6976d062e1abb1aa11a17d63ca"
+  },
+  "shiokaze.talk.delivery.1.2": {
+   "dur": 5.12,
+   "sig": "7d51cb06b5a356ffd23a294a33d6afc26f26abde8b2e29e4055cdcf469127e4e"
+  },
+  "shiokaze.talk.delivery.1.3": {
+   "dur": 7.02,
+   "sig": "3fbd6efe87d3815062800ff7b224698642995acb1f6fa911a7219c7064a14285"
+  },
+  "shiokaze.talk.delivery.1.4": {
+   "dur": 5.32,
+   "sig": "94d3ff477ba691e25f0210afd7d0844485fc8abfba0c9fcbce9febfdb735a043"
+  },
+  "shiokaze.talk.delivery.1.5": {
+   "dur": 6.52,
+   "sig": "ec23fe76fe6b78dc9d02d5ae91c82557b62de2000054d6d0bd41ba30c7f6c220"
+  },
+  "shiokaze.talk.delivery.1.6": {
+   "dur": 5.02,
+   "sig": "6c27430776e6ab20e75fed93b341c379e4a323b0c3b7f5e7f6120897468aabe2"
+  },
+  "shiokaze.talk.delivery.2.1": {
+   "dur": 7.12,
+   "sig": "6e08e29e5793d3b3d86d4c1559ca8f37cdade054309acacd32389f78ef488dc5"
+  },
+  "shiokaze.talk.delivery.2.2": {
+   "dur": 5.02,
+   "sig": "4bc9ca6320d23c5849c3e21c4f12242c4f69119c17bee3188daafa73710c414c"
+  },
+  "shiokaze.talk.delivery.2.3": {
+   "dur": 5.72,
+   "sig": "d362c2a36f48ed301a1b8a8385c33bcb2ccdaae394aec979ad540fce686715ab"
+  },
+  "shiokaze.talk.delivery.2.4": {
+   "dur": 5.42,
+   "sig": "1205b511fefc548a921bbc16d082d905096f36acac8395f49bdaf2eef780b4d2"
+  },
+  "shiokaze.talk.delivery.2.5": {
+   "dur": 6.62,
+   "sig": "6a02c3d60b493a28a57b173e1a6c124b295bc1290c0064a266061fff6852259b"
+  },
+  "shiokaze.talk.delivery.2.6": {
+   "dur": 4.52,
+   "sig": "d6030772e63c9ad877eb3c22e3bb8db9ef2158301cd47aabadf1bf8f115a4366"
+  },
+  "shiokaze.talk.mail.4.1": {
+   "dur": 7.42,
+   "sig": "7b7806b714c3fc8059f976e0fdf1920fdd6693e864b00060b476542980868bb9"
+  },
+  "shiokaze.talk.mail.4.2": {
+   "dur": 5.02,
+   "sig": "9ebe6b443600cd25128fd72423e0b0e8ffdaedbd367d67e6396e8ef2b652fe4b"
+  },
+  "shiokaze.talk.mail.4.3": {
+   "dur": 7.92,
+   "sig": "187c5d8d383f7ddad42727152ac2e0d75447791369b084cca03be530d59ead67"
+  },
+  "shiokaze.talk.mail.4.4": {
+   "dur": 5.02,
+   "sig": "a68b8ca04b19b266a60d831fa030afb98207e9bf1f5f73d0587b4f3fff9675a0"
+  },
+  "shiokaze.talk.mail.4.5": {
+   "dur": 6.32,
+   "sig": "de37289eb929c9b94702d52095dde755c37373e07e32ea329ae3b3db8d599570"
+  },
+  "shiokaze.talk.mail.4.6": {
+   "dur": 5.42,
+   "sig": "9744943ef3b3e976260c466a267c7208c904d2186d8b91a51e0d5b0a84dd48a9"
+  },
+  "shiokaze.talk.mail.5.1": {
+   "dur": 7.32,
+   "sig": "158283106ede61f5e654dfdf05e58129bd5b5939217f7d91c4121d9e44f26ba0"
+  },
+  "shiokaze.talk.mail.5.2": {
+   "dur": 4.52,
+   "sig": "31a27378a9e32190a68ecb2a3fd3d32ae3c79c44d97509e0e34fe6449558b6e5"
+  },
+  "shiokaze.talk.mail.5.3": {
+   "dur": 7.52,
+   "sig": "8289c5ab732f0042fc8bb1a490918f23b6ba41f6b739b964e3d6c43461afe24c"
+  },
+  "shiokaze.talk.mail.5.4": {
+   "dur": 4.92,
+   "sig": "fd62c9ea8926da087268486c747aa591c50197070614bd3dbbc419b4f71eca46"
+  },
+  "shiokaze.talk.mail.5.5": {
+   "dur": 7.42,
+   "sig": "a88ac33bc4c81b69b0a9125a9c9e4ff0d298328eb4265b0e9b20034ba73cd3d7"
+  },
+  "shiokaze.talk.mail.5.6": {
+   "dur": 5.22,
+   "sig": "4ec6c1cce573a62ae95839ab689c09f4e43e34543b9e487019f6934f8e59f333"
+  },
+  "shiokaze.talk.mail.6.1": {
+   "dur": 8.23,
+   "sig": "5d00d5735768de42d962c6bbbf9146848460757dac676602511117f854466528"
+  },
+  "shiokaze.talk.mail.6.2": {
+   "dur": 5.12,
+   "sig": "7114caf991c620acc3ccdd496756f8b4b353a2123f5022d1ea04cc4bbe51d3c3"
+  },
+  "shiokaze.talk.mail.6.3": {
+   "dur": 7.62,
+   "sig": "d1c93b92d2cc75ca3047e4312ac29d8710549ff1eb55a850560dc230b4b20bca"
+  },
+  "shiokaze.talk.mail.6.4": {
+   "dur": 5.32,
+   "sig": "83fe9ea358ff914d3f2d08d3320cd67c9eb52833796577364a97b90d65d22555"
+  },
+  "shiokaze.talk.mail.6.5": {
+   "dur": 6.72,
+   "sig": "ebc3fd8b1a29f838193c5a12549a9d20d5d14d56e744da6800ea7fdea6ff70e4"
+  },
+  "shiokaze.talk.mail.6.6": {
+   "dur": 5.02,
+   "sig": "4e2da698ec083efa3a39d45649ff2791cc3e85345ed6b1a3aac6dc1fc2b40a4e"
+  },
+  "shiokaze.talk.mail.7.1": {
+   "dur": 6.82,
+   "sig": "add12667f06ff5ef998aa02c5a45503b3ee9088e468fc3421a26f5456ca54d05"
+  },
+  "shiokaze.talk.mail.7.2": {
+   "dur": 5.42,
+   "sig": "ef9633f48ec191303628b79f14f95a583e86ca1270a0d828d9d1c7ae2b2fd1bd"
+  },
+  "shiokaze.talk.mail.7.3": {
+   "dur": 7.22,
+   "sig": "1fdb978c5c3912104ae4d2faa25ac3beb3fd03fb6c10598687029a12a5b6ac27"
+  },
+  "shiokaze.talk.mail.7.4": {
+   "dur": 5.22,
+   "sig": "20cf44e0a3b868bc77879ef163447becc046ec294ddb16f9dacedc8601717f5e"
+  },
+  "shiokaze.talk.mail.7.5": {
+   "dur": 5.82,
+   "sig": "3af4a2af23704e40f20dce1545d124d315c5ea72dafe60ca15ea2ad604ce76f1"
+  },
+  "shiokaze.talk.mail.7.6": {
+   "dur": 5.22,
+   "sig": "03e67d9de4d6a37432479733c94a9e1a2b66b00780f4c69b9744c3800124aa1d"
+  },
+  "shiokaze.talk.mail.8.1": {
+   "dur": 7.42,
+   "sig": "459967884fcab9c2cd3fae01fdb08319c765952084d2fe3108a4a4377fd4aa23"
+  },
+  "shiokaze.talk.mail.8.2": {
+   "dur": 4.52,
+   "sig": "57de88633cb1864eebb6d0e484a25f131373339ce9b2b5279b066863d3e3ed3d"
+  },
+  "shiokaze.talk.mail.8.3": {
+   "dur": 7.62,
+   "sig": "5f1cb5be9abd7fddb128c5234f23fcaec42b400304f7151df8fee3f3203cc1ed"
+  },
+  "shiokaze.talk.mail.8.4": {
+   "dur": 5.22,
+   "sig": "7fc74dd93a41aaffbddb7a1448e7138a0e578e2c4c17c2a6ba72f7bb0e4d3929"
+  },
+  "shiokaze.talk.mail.8.5": {
+   "dur": 7.82,
+   "sig": "b3b05f51913fcf10b229c16842f79b28dcad7917b081ecc3c85de1b57592d830"
+  },
+  "shiokaze.talk.mail.8.6": {
+   "dur": 5.02,
+   "sig": "7e7907bc0104b182ed81f4900358f5cdc0cc59cb2f08c03aaaf884eda99313c4"
+  },
+  "shiokaze.talk.mail.9.1": {
+   "dur": 6.72,
+   "sig": "2a6e61ace7e13ed8fc8f1812e73274b5cf89792c44b945fc388942c292fe0046"
+  },
+  "shiokaze.talk.mail.9.2": {
+   "dur": 4.92,
+   "sig": "9ae2711f59bbae37dbe20650377794e54aff92ef145fcdec74b27dfe5c69ca45"
+  },
+  "shiokaze.talk.mail.9.3": {
+   "dur": 7.22,
+   "sig": "fb44c430eeee58c40b7eb7868c88da5decb10a626b57a8120e60e21ec884cf75"
+  },
+  "shiokaze.talk.mail.9.4": {
+   "dur": 5.22,
+   "sig": "4a3b12f296d9ecd8b9f8e3d13fe58caf8c556296e0fb87bac0f49d57beef3604"
+  },
+  "shiokaze.talk.mail.9.5": {
+   "dur": 7.42,
+   "sig": "d37e9bbbfb43545c356dfebc49148a7f133b41bc036cabdbf844d9d3d82d3e01"
+  },
+  "shiokaze.talk.mail.9.6": {
+   "dur": 5.12,
+   "sig": "f7976b27ea0431b7126ff246ce24d83f2619e815bfe574a4e2d6f36948aed903"
+  },
+  "shiokaze.talk.mail.10.1": {
+   "dur": 8.12,
+   "sig": "a31dc870fa0848ee487bd6ae76aeaf2765ee79b145e9e61343ac37d50e400491"
+  },
+  "shiokaze.talk.mail.10.2": {
+   "dur": 5.62,
+   "sig": "62baaf97813f58036c3b3fa1a62b62454f80cbee2653362293efcfe20444e49c"
+  },
+  "shiokaze.talk.mail.10.3": {
+   "dur": 6.62,
+   "sig": "8588b8ec3222ced518d1aec7625cb2a5e3a2a2bbea4584c5a3a95c61d8d1058d"
+  },
+  "shiokaze.talk.mail.10.4": {
+   "dur": 4.72,
+   "sig": "ff2f9a5a717c259370bf592a4bcd20f1ebed518e7054fe81b485486339976637"
+  },
+  "shiokaze.talk.mail.10.5": {
+   "dur": 6.72,
+   "sig": "0814e4cbaffb67a6139e38cfba9cc3a46a8c47b5b9939fc01281a79b9d6759f3"
+  },
+  "shiokaze.talk.mail.10.6": {
+   "dur": 5.02,
+   "sig": "ea69674dae2d31822f57ed9e5fe403ac917473ddd309455e0b4f3a7dd0e39c93"
+  },
+  "shiokaze.talk.mail.11.1": {
+   "dur": 7.82,
+   "sig": "17d0fa4d4fc0c2e0b9f2fbbf19c8d8505f3257bfc220649d494690c193cbc86f"
+  },
+  "shiokaze.talk.mail.11.2": {
+   "dur": 5.32,
+   "sig": "b488e51aee8e96ccf2f1be46631ef7eb4f7f01077f62419ba9176906e9910a93"
+  },
+  "shiokaze.talk.mail.11.3": {
+   "dur": 7.42,
+   "sig": "99dfef40e765d09e8fd33a9b67fd783ed20f48d0cc56938081bc2a19726a58e9"
+  },
+  "shiokaze.talk.mail.11.4": {
+   "dur": 6.12,
+   "sig": "1ea938c914b3ecef13f6386df5c2d43c6bdaa6f52078d88bb8c3a9dd302b050e"
+  },
+  "shiokaze.talk.mail.11.5": {
+   "dur": 6.52,
+   "sig": "52f2923fd22c520b82acdcdffdaef26abf4539aa90e459b98049e2148b8b918f"
+  },
+  "shiokaze.talk.mail.11.6": {
+   "dur": 4.82,
+   "sig": "5e90396b9a70a44154bc520049db01d5f83a257b04996abf51c0340f6d5f5050"
+  },
+  "shiokaze.talk.mail.12.1": {
+   "dur": 6.72,
+   "sig": "7f41c4a7539ca9f43ad39489c58f5ec9bb4278fb43b73fb8529107c87dda04e2"
+  },
+  "shiokaze.talk.mail.12.2": {
+   "dur": 5.32,
+   "sig": "6f5456f7e73415fd9b3ad51ae21f47dab172ae5cbb8a6fa670db72ac8fd09ac6"
+  },
+  "shiokaze.talk.mail.12.3": {
+   "dur": 7.32,
+   "sig": "69507bf69565f7b7db2e00ab3d01c8d660c760f92db0cc3559cecad91d760e5a"
+  },
+  "shiokaze.talk.mail.12.4": {
+   "dur": 4.22,
+   "sig": "0b09a371038fb739e990f0eb405839f7914e1bfa899b6c101b58619aecf44d2b"
+  },
+  "shiokaze.talk.mail.12.5": {
+   "dur": 5.82,
+   "sig": "adbf03ac997280e82f6d533ff55162e2be46d5844e3be977b9e50dacb094ea2b"
+  },
+  "shiokaze.talk.mail.12.6": {
+   "dur": 4.82,
+   "sig": "417b43019242c82f43043063fbcc57ffa865d88fb98708d66f272ec70c25967a"
+  },
+  "shiokaze.talk.mail.13.1": {
+   "dur": 7.42,
+   "sig": "8700d3132911757bc18bdede53717705c35cad63493c91347b8ac86f5218b9b1"
+  },
+  "shiokaze.talk.mail.13.2": {
+   "dur": 4.62,
+   "sig": "9c223145a0a413566465b8f330b98a9bc93f32d7b87c9ab578499b58ec80b6d0"
+  },
+  "shiokaze.talk.mail.13.3": {
+   "dur": 7.12,
+   "sig": "34409435e4b8a980e2b1e1b6356a27e8d76d52cdd0453deeeea66663c646f5cb"
+  },
+  "shiokaze.talk.mail.13.4": {
+   "dur": 4.12,
+   "sig": "90041025e69e08707abd4fa6f95cde7369fde99b6a4a436ee445b5a703663929"
+  },
+  "shiokaze.talk.mail.13.5": {
+   "dur": 7.92,
+   "sig": "d232deae00c270fd94a2c35286014de7567f8740413a030eeae0dfe78109a32f"
+  },
+  "shiokaze.talk.mail.13.6": {
+   "dur": 5.52,
+   "sig": "6e2093e467e64c960e48fc516062efb8fd9e2e8c455b76200b75decc08416da5"
+  },
+  "shiokaze.talk.mail.14.1": {
+   "dur": 6.32,
+   "sig": "7ebc3c1ba830b5a7ad5b890134597360846a5a5cd718735d6364c61dfcb0b5ec"
+  },
+  "shiokaze.talk.mail.14.2": {
+   "dur": 5.02,
+   "sig": "1fd48f1f28e1d36aaf7c69f971a98182b445af085c6e8968617bd9ace9de0175"
+  },
+  "shiokaze.talk.mail.14.3": {
+   "dur": 7.32,
+   "sig": "0ff31b6c8fcbaf757a2532ea7583a9c720022c2d9b602d7ed418e641011c4985"
+  },
+  "shiokaze.talk.mail.14.4": {
+   "dur": 5.22,
+   "sig": "8f76d09cb2b0b8e00ae42596761badf208dbc08a9a78bbeab1074f139ee647f4"
+  },
+  "shiokaze.talk.mail.14.5": {
+   "dur": 7.12,
+   "sig": "6afe5642198e80f535f4386017cfdea2f08e4dcb1871969f4f360446b189919c"
+  },
+  "shiokaze.talk.mail.14.6": {
+   "dur": 5.32,
+   "sig": "68d9bec0efee4b19831c1fbfd92bc866ae5ead05dbbdcabd4f0fbc0f6aab4e13"
+  },
+  "shiokaze.talk.mail.15.1": {
+   "dur": 6.52,
+   "sig": "1ead6a2b32c7acfe8d46433d6e94cbdee41e73552a0af715ed3f9d2b1de65728"
+  },
+  "shiokaze.talk.mail.15.2": {
+   "dur": 5.62,
+   "sig": "b5c3e74dda297fd895ea715adab053af4526cf6ca662e1bdf325bcb647fada6f"
+  },
+  "shiokaze.talk.mail.15.3": {
+   "dur": 7.12,
+   "sig": "0894885bdfe84818963d7b7c993e43bb5ba2091db9c0d62a3b20a5d3f9ea9b8b"
+  },
+  "shiokaze.talk.mail.15.4": {
+   "dur": 4.52,
+   "sig": "555e91f877651fd50d63ccb2abe4fd9f6daab1f13433aecc967a4043752c9c45"
+  },
+  "shiokaze.talk.mail.15.5": {
+   "dur": 6.72,
+   "sig": "5e9e7509d1a2f7b78c1e2060a694d704ee667694beae2d8fc8f8b3e3ac8c3650"
+  },
+  "shiokaze.talk.mail.15.6": {
+   "dur": 4.72,
+   "sig": "75e81d60b96017503bf67d84de842a69ea6576786a7746ff6aa5cc9b13238e14"
+  },
+  "news.ident.1": {
+   "dur": 4.62,
+   "sig": "ceab039a903f496278eff43d0c5a68a8e39323d55637af847d2f3f0e7505973c"
+  },
+  "news.ident.2": {
+   "dur": 4.12,
+   "sig": "5fa5a6260fb7ef45ccf91ab73cf26e4957292a2cd16289b1a0065dc86d3d4884"
+  },
+  "news.ident.3": {
+   "dur": 3.82,
+   "sig": "bb10fa5b468936fd42cabbee8a1c4a874dfa315ec5fbe00cf1d2e0f8984c8778"
+  },
+  "news.corner.town.1": {
+   "dur": 3.52,
+   "sig": "ecc485fc7a52fb3bfc2ece63229006bb4d1e3d0e025b5a52808c042d567e53d3"
+  },
+  "news.corner.town.2": {
+   "dur": 3.92,
+   "sig": "eef8722fb9c53d6223f38c5d079c076da7ab372fb11d24421b6cf093324f20f5"
+  },
+  "news.corner.town.3": {
+   "dur": 2.7,
+   "sig": "d6191bce476637d2e4599ceae19a50b8d364dc8b849a1fcc87a08ed0abfb8587"
+  },
+  "news.corner.weather.1": {
+   "dur": 4.72,
+   "sig": "312c73abe2ef220b223fd7eef1fac26462aedc4c719c5ae99a164e6e178c5b22"
+  },
+  "news.corner.weather.2": {
+   "dur": 4.42,
+   "sig": "4553c68b040f1c6e0ed7dbb140fbf030b93637f1d65d65d0d86476183cd3e39e"
+  },
+  "news.corner.weather.3": {
+   "dur": 4.52,
+   "sig": "e548977bc41b5831de6518959ecef63a07f2cdf8442ee7ba7f98fba0d450dfe7"
+  },
+  "news.corner.econ.1": {
+   "dur": 3.52,
+   "sig": "48fffbb5c7bf4d7244b4390807d2435135ddfdcf159e9ab9747c81b6b4cd6f7c"
+  },
+  "news.corner.econ.2": {
+   "dur": 4.22,
+   "sig": "94e0a34c575303b8cfe6db99c051da8bafbb23a160d5ff217acc7e739e4bcf38"
+  },
+  "news.corner.econ.3": {
+   "dur": 4.12,
+   "sig": "a842deca7f11b5f90671d3bcc302a217f937f3c0ee302cf70fd3075192afc4bd"
+  },
+  "news.outro.town.1": {
+   "dur": 3.22,
+   "sig": "13012d0dcb9edff699465c78e4160c143761c9cd75767a83efbcd69df309dfb2"
+  },
+  "news.outro.town.2": {
+   "dur": 2.82,
+   "sig": "8ac3bdad0420a20f3b4b32dfed48616423001924162e48871042004538368753"
+  },
+  "news.outro.weather.1": {
+   "dur": 4.32,
+   "sig": "8e70cc903c0a70e3f31256af1e3e64a737afcb75546869b0036880841d68f665"
+  },
+  "news.outro.weather.2": {
+   "dur": 4.12,
+   "sig": "2eef2be4fa96fe8ae7ccca204a16e706320446b86371ae45793e49f0e2ea9eaa"
+  },
+  "news.outro.econ.1": {
+   "dur": 3.82,
+   "sig": "e55d7851ba960863d6bd7cdf4dadaf29e39b914d6a52c4c219ed6e88246e4e8c"
+  },
+  "news.outro.econ.2": {
+   "dur": 3.92,
+   "sig": "9fd71eb91c6abc94d22624bc880f7687799b4e4026acb92d3670316663df1f6d"
+  },
+  "news.news.town.1": {
+   "dur": 18.22,
+   "sig": "756ea64fc8e959b8b5b5376c037ff3915cf3a710e925b15718b9c0898a8a2e5b"
+  },
+  "news.news.town.2": {
+   "dur": 18.02,
+   "sig": "565aa4d2bc397c57f7ebddb8e81a65ab3d4fd191e23906b273401fea5388dd8a"
+  },
+  "news.news.town.3": {
+   "dur": 20.92,
+   "sig": "be0d449ab7cd579fad411566af2f8b55010c91434644975b0636bd90cc87c5e7"
+  },
+  "news.news.town.4": {
+   "dur": 19.22,
+   "sig": "8ccbd946577b94cbf47af57ddd5c660bff5b9f67b56475750de49494116cc26c"
+  },
+  "news.news.town.5": {
+   "dur": 22.42,
+   "sig": "4f7be1bb1bc70088480d95f9f863b69ef2ff6c57c1f3a86724f575dfd9c02235"
+  },
+  "news.news.town.6": {
+   "dur": 19.72,
+   "sig": "d2c6f78706b1e36bb3d481894b6a33d16720093ce2b6d144a155367102c35f5e"
+  },
+  "news.news.town.7": {
+   "dur": 21.92,
+   "sig": "435a63edd0f389efb88b902e2fb459018ff8907703c87f60e2ebf8246e432d11"
+  },
+  "news.news.town.8": {
+   "dur": 21.52,
+   "sig": "72c79a87c462a89082b42517f45a157ed796e4e6fb86440213b0f2046f5fbadf"
+  },
+  "news.news.town.9": {
+   "dur": 24.22,
+   "sig": "69f66853cbc1ce3b4a659f6c0679e64fb905d2beaa5360f6ba69c2d2439cfa40"
+  },
+  "news.news.town.10": {
+   "dur": 22.12,
+   "sig": "900290d1e911e14ef45d87f71c8eddf99f28c6bbc84e2b28853e8abaae9a07e4"
+  },
+  "news.news.town.11": {
+   "dur": 21.42,
+   "sig": "eff727d61983838f270b912cfeeeeec590ef1cc2bcb22f4bd7651d9672536e0b"
+  },
+  "news.news.town.12": {
+   "dur": 21.62,
+   "sig": "6cea5bc61ddcdd07266c4ca4750ddb11d32f8823099f4004f383fd68bb2e9499"
+  },
+  "news.news.town.13": {
+   "dur": 20.72,
+   "sig": "0b702768c9e41fd1bdd17361e2ed61fb9a0f482c07e1381fd6cec92336b646ab"
+  },
+  "news.news.town.14": {
+   "dur": 23.52,
+   "sig": "4426dfaacbbb5aad43668a7387fcc5358c07209548950c4e7fd530a94c220952"
+  },
+  "news.news.town.15": {
+   "dur": 23.12,
+   "sig": "98313525e7e53d02b59aed40bdbed22305c3b50c0e8bb22316bf9e2f7d678b30"
+  },
+  "news.news.town.16": {
+   "dur": 25.12,
+   "sig": "33aa8f2ba7923261444b7c5f3a1f4107c8e6c4e791c55e63ac831074cfcd6735"
+  },
+  "news.news.town.17": {
+   "dur": 22.02,
+   "sig": "d02391cc62b99d31c8299b020883ca517d3f881876e70681adf679b4314028dd"
+  },
+  "news.news.town.18": {
+   "dur": 20.92,
+   "sig": "815ea3bfbddfd73d772de8cd991adbd4e22ab7c7ccb9d0222807d1d7ed916f87"
+  },
+  "news.news.town.19": {
+   "dur": 25.62,
+   "sig": "3c6912e69cb725664304fdfc0bfb3d7cb6f46a67cf3d180f5b8e08eb2da2f435"
+  },
+  "news.news.town.20": {
+   "dur": 24.42,
+   "sig": "15df074679e5b27ea64a1efec5b29a4090413813d6ff0f91b9ff46584cf86f8e"
+  },
+  "news.news.town.21": {
+   "dur": 22.52,
+   "sig": "88eb17ca96ee34f2aef6beecd22aea8faee36c60ef46986d339ef43fd31cb66c"
+  },
+  "news.news.town.22": {
+   "dur": 20.82,
+   "sig": "f4465c37a4bd49e386f51f1f83dfe1b3984536653234777dd9106b1204168af7"
+  },
+  "news.news.town.23": {
+   "dur": 22.92,
+   "sig": "4bee7125af69a4b800c813639b52cf02e02e98a93b23b404c28f033181514942"
+  },
+  "news.news.town.24": {
+   "dur": 21.72,
+   "sig": "1749cd9f3fc71a115904a97856182437a8431ea941ae41328adf1b697d749c96"
+  },
+  "news.news.town.25": {
+   "dur": 23.62,
+   "sig": "9fa2e052b330beb779c2f7759eb254408b6d6a39a813f99337f7fa40ff032c17"
+  },
+  "news.news.town.26": {
+   "dur": 23.02,
+   "sig": "daa4896e10dcd5f114cfd6c1287f2286b110b506352c0aa4f910c805d9b67142"
+  },
+  "news.news.town.27": {
+   "dur": 19.72,
+   "sig": "0bdb45b47fdfbfb4f516434c99a86991f98b638eed137fd7d217948591efa49e"
+  },
+  "news.news.town.28": {
+   "dur": 23.12,
+   "sig": "b8eec5b595736c0b519f204560038f8575477cdb0a53d77ca5bfd7aa32dcc8cc"
+  },
+  "news.news.town.29": {
+   "dur": 24.12,
+   "sig": "b5f191eca347d3aa83e06d5b8bc71fb7f60d8e2edf98fc5480115f9e8519cd75"
+  },
+  "news.news.town.30": {
+   "dur": 23.92,
+   "sig": "426d2c8d5202efb1125dcc9bc9ae16f3142a441802ac1f448d3e66db0519137d"
+  },
+  "news.news.town.31": {
+   "dur": 20.72,
+   "sig": "2c1677dc42a7bdb7cb0f4767613e5a3b064a317ffacc9ac92d37148f07310aab"
+  },
+  "news.news.town.32": {
+   "dur": 21.02,
+   "sig": "be435251d8f9f9ae443f72b711e84e7f6205bb523159746347bc23d972dfc638"
+  },
+  "news.news.town.33": {
+   "dur": 22.02,
+   "sig": "3626baaaf38678f42b1689bf0520eb7eb7aeee75f216f046d0dd04ba708f5b26"
+  },
+  "news.news.town.34": {
+   "dur": 24.12,
+   "sig": "6260e960103daf5a45a9aa60593efc6968b715612ed187543fd3f1f63c4beb65"
+  },
+  "news.news.town.35": {
+   "dur": 22.82,
+   "sig": "b41a265fe9f8c20a5b8bd9af7d1382320743ddaa5c7c4bbf6cb8edaf1f6f3d68"
+  },
+  "news.news.town.36": {
+   "dur": 21.72,
+   "sig": "dfcebb3821eaa38c70ec63604d8ec0e0a41751d7634f2bf6155a947bbdae9ff7"
+  },
+  "news.news.town.37": {
+   "dur": 23.12,
+   "sig": "51837613d63885c1789330aab93f2e58ebcd53ce58f59b4115a070500a780501"
+  },
+  "news.news.town.38": {
+   "dur": 23.32,
+   "sig": "e191af8fc16c504461965cccae07439cc7fd79d6d5bcfc819e4185ebd97ac523"
+  },
+  "news.news.town.39": {
+   "dur": 23.02,
+   "sig": "5977627571a3fbfd3c416664c2892f5fc7b0799297a3b454125f0f4c8425fe94"
+  },
+  "news.news.town.40": {
+   "dur": 20.12,
+   "sig": "673bd61c2e2aac630d63280fa1b91fb02b6c7ad1e95439186b64ca1948590cfc"
+  },
+  "news.news.econ.1": {
+   "dur": 11.72,
+   "sig": "140f3309c074556964126892c200a1b86ee0029531c47ee6cce6abd644bcf846"
+  },
+  "news.news.econ.2": {
+   "dur": 10.42,
+   "sig": "b28674ab5de499b9df4fd61780ec09a19cdadf637c995ca167f30fd0c011ae99"
+  },
+  "news.news.econ.3": {
+   "dur": 10.72,
+   "sig": "18fedaf8466db28d3807dfea9c3c42a6311d5162f75080c1b6e7b7407366d754"
+  },
+  "news.news.econ.4": {
+   "dur": 9.32,
+   "sig": "157b0452698b19a63dc4f4fd409c1f0da3162c7ac36663d83f238fa7d7e913c7"
+  },
+  "news.news.econ.5": {
+   "dur": 9.62,
+   "sig": "6f2a36b6e9bf04032dd8546e21833e692c3bb66ddd041953be3d726f5af29292"
+  },
+  "news.news.econ.6": {
+   "dur": 8.73,
+   "sig": "6adefabb60754705713a32bbb01b1c9fe610f385d381edc47d3853cc73120756"
+  },
+  "news.news.econ.7": {
+   "dur": 11.42,
+   "sig": "013aecdd0efab68ff70bbf294802728bf619d950b2f50a2147037e84082df940"
+  },
+  "news.news.econ.8": {
+   "dur": 11.32,
+   "sig": "d83656a2dd6611260bfaa3daaca0443c0b944e1cc91533ce0e1ae81c8b2f9b57"
+  },
+  "news.news.econ.9": {
+   "dur": 9.62,
+   "sig": "b4c52d4f7bd0714b4c3544c8dc377de6c68895f446c4c13aa6011ab06df0b49c"
+  },
+  "news.news.econ.10": {
+   "dur": 12.02,
+   "sig": "10b1afa06bc71cec90c863d04fb332c1182e0e037f4848132cb5b9c23eba5d85"
+  },
+  "news.news.econ.11": {
+   "dur": 11.42,
+   "sig": "6bb3f4b249f9756a37536816f3939d8ad23662b3f109554ab213ecddac01b85b"
+  },
+  "news.news.econ.12": {
+   "dur": 10.52,
+   "sig": "0654fb3a1457acdebe97c461ee7e65d162276dff471cc91ce9eacb2a166dd97d"
+  },
+  "news.news.econ.13": {
+   "dur": 10.02,
+   "sig": "23d69017c218a4334421ca1f50ef193d1ca06dd8dc8a031d41a6f9a2e08b9988"
+  },
+  "news.news.econ.14": {
+   "dur": 9.62,
+   "sig": "17cf51c6ec75747e8bb57318773ac57381958579273c454b1acb61af196a6ac6"
+  },
+  "news.news.econ.15": {
+   "dur": 12.22,
+   "sig": "d324977b5ae36dbf185dc3dc5343971b9cc5dca37f763da42d58d5fd8d8a0c1c"
+  },
+  "news.news.econ.16": {
+   "dur": 9.32,
+   "sig": "39ef42c541148dbb4c87dafc78406462583a4057fb17f14259b21a34aa86380b"
+  },
+  "news.game_econ.territory.1": {
+   "dur": 4.12,
+   "sig": "8eb9b2925e86f36fae2e46f8b825a82125312d398edbae1cb4900704df523f7a"
+  },
+  "news.game_econ.territory.2": {
+   "dur": 4.52,
+   "sig": "12a5ecd4bbdca59aea08bc91be6ee101624b3908f0cad8868a8bea519793e62f"
+  },
+  "news.game_econ.rank.1": {
+   "dur": 4.72,
+   "sig": "d5b3083a60569e5e1ef189c827e7abb430947c99a6985f1822ebdbfd62f1fec5"
+  },
+  "news.game_econ.rank.2": {
+   "dur": 5.92,
+   "sig": "f6f9c6544ff6cec3bc7427f74f39bd8e4fe00a1a0b218a44504679a448861926"
+  },
+  "news.game_econ.open.1": {
+   "dur": 4.22,
+   "sig": "20aa0bede4a6e79bdd743bfc09469c521c02174b85b4d04fa995051a7c671512"
+  },
+  "news.game_econ.open.2": {
+   "dur": 4.72,
+   "sig": "7ae68b74c7f2a5bcab78c6ec2b8f14e8fb2120625489cf17be355a84d9c42770"
+  },
+  "news.game_econ.close.1": {
+   "dur": 4.42,
+   "sig": "d40844a8b672f405fc26157a4b978157b7361e18d3d08af157eb77955773f3ef"
+  },
+  "news.game_econ.close.2": {
+   "dur": 5.22,
+   "sig": "4ff432ad8005ed7f6dcdef5ac63b4a1a004cb2daa8615ff726333624c637e057"
+  },
+  "news.game_econ.price.1": {
+   "dur": 5.22,
+   "sig": "b19f55ebc3209424a31d3472ff2f2a80079124cffdefb4546ebb04d6691cf380"
+  },
+  "news.game_econ.price.2": {
+   "dur": 4.02,
+   "sig": "15d3de5cd0f9d1491e60efdd8d966c1f8cf79d464ce17316b963ba91a487b3bf"
+  },
+  "news.game_econ.freight.1": {
+   "dur": 4.32,
+   "sig": "bbbb346787751e45b4d20840cb8541160e7de1d9eadbd679999501a7c03a5fd7"
+  },
+  "news.game_econ.freight.2": {
+   "dur": 3.92,
+   "sig": "3ccb602e6f60bfc139d2e16470fe62e8a0be52895e1dc7a0215bb6277c886cd3"
+  },
+  "news.game_econ.quiet.1": {
+   "dur": 5.32,
+   "sig": "339980e471c2a88bf94ad479613a1f559ef9bf423a6b071da41ce3f3b94e7400"
+  },
+  "news.game_econ.quiet.2": {
+   "dur": 5.82,
+   "sig": "c3fe55d613dfc4a636e53b6eaa53ad561556ab9dd29e68705b47ef65a0b740c5"
+  },
+  "news.weather_now.clear.1": {
+   "dur": 5.82,
+   "sig": "86856303aea57e6203ee35aaba90de860e824ecd4f27969ae3f9153adc95d675"
+  },
+  "news.weather_now.clear.2": {
+   "dur": 4.32,
+   "sig": "c2fabf5266d2b0dd2622347c300fd97bcd223f072d5740523a1d9def8b89dc9b"
+  },
+  "news.weather_now.cloudy.1": {
+   "dur": 4.42,
+   "sig": "94a0e3a56995a269e372158a82625c0dbbc19ec99b26674c42832941b1bcc00a"
+  },
+  "news.weather_now.cloudy.2": {
+   "dur": 5.02,
+   "sig": "ff0074738d49729b944df08918494445559b0c9afd36f071718b747e343bf203"
+  },
+  "news.weather_now.fog.1": {
+   "dur": 4.82,
+   "sig": "f2ecdc35aa6784f3d3523d2bcc437ef3ef38a600ed405fb26675f5b252186778"
+  },
+  "news.weather_now.fog.2": {
+   "dur": 4.52,
+   "sig": "e20884330dc3ecc5b0969c986b2063360080964a9743754f0839fd9ade8ebe5e"
+  },
+  "news.weather_now.rain.1": {
+   "dur": 4.32,
+   "sig": "b6b252cc2b8da93a2d7e2060ce0a847590b02d0ca032ff9dce00ae33aed84df9"
+  },
+  "news.weather_now.rain.2": {
+   "dur": 3.92,
+   "sig": "7ace8f57c4b0d021ef7d5fb262ee13629a557e5ae37ad290cc3565ddb777a0ca"
+  },
+  "news.weather_now.snow.1": {
+   "dur": 4.82,
+   "sig": "b989c2d2006bf020e5767b2cba36e130bd68b2ffadfdd22f1142434d1d9e88a8"
+  },
+  "news.weather_now.snow.2": {
+   "dur": 5.42,
+   "sig": "64b118f7139dd90f01fb26df866ba2625dcd76ea46feb42cd50cc9b71a724832"
+  },
+  "news.weather_change.clear.1": {
+   "dur": 5.12,
+   "sig": "ca32e73c19b687408f21c1fe570165d285400ce8d632f5718f9929a0523d41c6"
+  },
+  "news.weather_change.clear.2": {
+   "dur": 5.42,
+   "sig": "6c7f51ddadb80f61e8a3d17bf0bdc3ea093395237f20db968fdaf50e09974441"
+  },
+  "news.weather_change.cloudy.1": {
+   "dur": 3.62,
+   "sig": "786e46dbd6a4215bee54f029c7d751315582ef923b5f2f8cf02fbca983b6de17"
+  },
+  "news.weather_change.cloudy.2": {
+   "dur": 4.82,
+   "sig": "dd286dc14de2e684c124fe8a652e782440cf5015b877fa8c92098c9fac0269c3"
+  },
+  "news.weather_change.fog.1": {
+   "dur": 5.02,
+   "sig": "29b4764012d034e31b6d49d96b3688cd80b7a4335bc6ff552a617047c7ea50f5"
+  },
+  "news.weather_change.fog.2": {
+   "dur": 5.72,
+   "sig": "9450b1d1af21f8a0f085aba09c228558fc310d24de3ccda83f75c5bf88739e1b"
+  },
+  "news.weather_change.rain.1": {
+   "dur": 5.02,
+   "sig": "37365805b43fd08cf791fff290281744b65196df9a88d2cdec3ecd6bcaf58c53"
+  },
+  "news.weather_change.rain.2": {
+   "dur": 4.32,
+   "sig": "6f80f7160a7368ed2745281cb1c5a57a740605542127b8f5a3ab75714fd8d23b"
+  },
+  "news.weather_change.snow.1": {
+   "dur": 5.02,
+   "sig": "788be34b61ef161cbf1998b8766528e55a4f6c9f6fdac93ab970130b8477059e"
+  },
+  "news.weather_change.snow.2": {
+   "dur": 5.72,
+   "sig": "5415f87f98d20592c69234327c2103862db4823db18cb7e514593ee3adee4b63"
+  },
+  "news.ride.bike.1": {
+   "dur": 4.12,
+   "sig": "46234fc7466117b708e20690ded256651537020dce52dda62a10312c552fc335"
+  },
+  "news.ride.bike.2": {
+   "dur": 4.22,
+   "sig": "99e58c138043d491a1cf65b3da3a9086713a6af3fc698a0f93f61fd22b69190a"
+  },
+  "news.ride.car.1": {
+   "dur": 4.92,
+   "sig": "6e5317cd5e1cb37a113278cea079d10134b67501746f2cd5ca2374a70557574f"
+  },
+  "news.ride.car.2": {
+   "dur": 4.72,
+   "sig": "fa9cd2964f58fb0dd0e2492131cacd1e10742ed46550454a50bd467940044a4d"
+  },
+  "news.ride.any.1": {
+   "dur": 4.32,
+   "sig": "e71a7650ea1855e3d98fed620bfba045abbd67eebaa05bf12611134996e02ca4"
+  },
+  "news.ride.any.2": {
+   "dur": 5.32,
+   "sig": "f985f41e5a0c4606a4ca9cc9d6144853a7433b4cdcd79b1bef4b4fb3957f3353"
+  },
+  "chill.ident.1": {
+   "dur": 3.42,
+   "sig": "e0ed0a9a66da77cb1fdb7fa8897ca30c3a6d3b7ad3d4105523c08df05196481c"
+  },
+  "chill.ident.2": {
+   "dur": 3,
+   "sig": "70ce1c58939d5735636c5108ffcb2bbdd370dcdb866b78b800313ee32a73a9ad"
+  },
+  "chill.ident.3": {
+   "dur": 3.52,
+   "sig": "81a873a1b53e56d44aa26afe8366036b8307f3e92b333363273b5746a805d359"
+  },
+  "chill.ident.4": {
+   "dur": 2.8,
+   "sig": "2611f43591aecea9f3cccc85b3c69db6c9ccca8496dfc303d3cf793e5a6e76d1"
+  },
+  "chill.ident.5": {
+   "dur": 3.62,
+   "sig": "1ca7c310cfd5ec6d0ea6740554ca5a99bb6f77c78bb6a0dfcf59cce5b1c54a87"
+  },
+  "chill.ident.6": {
+   "dur": 3.82,
+   "sig": "8b4db878e0d6ca4ea162ce9ffc22a363144fd7b12d741707af2022fc4a5af986"
+  },
+  "chill.ident.7": {
+   "dur": 4.32,
+   "sig": "03db2e2f0b99963406b3cf44a9af46ca0c776acda94d4dc53fe5e656d8c6dae1"
+  },
+  "chill.ident.8": {
+   "dur": 3.42,
+   "sig": "e4a4d587f16031004662b030644dcd537d74c52ce4ffb5b43f611d351de08552"
+  },
+  "chill.hour.0.1": {
+   "dur": 3.82,
+   "sig": "f46b7d48b40468af1bc19878cc62cf3ba2ebdadee4e3b191672caf95d251bd36"
+  },
+  "chill.hour.1.1": {
+   "dur": 4.22,
+   "sig": "16ec60036d308740effa8359744a6cd74c7dc6800696de986c48334336303b36"
+  },
+  "chill.hour.2.1": {
+   "dur": 4.12,
+   "sig": "08204ba211d5ce6ddd4b32e6c419bc1536b88fea7fde2afb05fae9cd45bbc9c1"
+  },
+  "chill.hour.3.1": {
+   "dur": 4.12,
+   "sig": "00a5090073781b1614b823c9f93fba4da9bd68c0184f3f95fc34019d933b097a"
+  },
+  "chill.hour.4.1": {
+   "dur": 4.12,
+   "sig": "6d466f3e2c1ac4f004a64b8d44659536e6add5147830c79b9c31f9c6fc2e7f85"
+  },
+  "chill.hour.5.1": {
+   "dur": 4.22,
+   "sig": "977719705c2b6108df0fc020ba2dc2c3d28a7c0bac5c3259f86a6456ec806ee3"
+  },
+  "chill.hour.6.1": {
+   "dur": 4.12,
+   "sig": "9b280716abdc8f253ef5085c0503b49e6ea30c488565e8db7c1b0c500ac7850e"
+  },
+  "chill.hour.7.1": {
+   "dur": 4.22,
+   "sig": "b43ff4bc5a03673e58b3f8e337b17f5bd20c67db1c2c4014e8779fcb678328e7"
+  },
+  "chill.hour.8.1": {
+   "dur": 4.12,
+   "sig": "413c4164b56c7662b641b2d8f37b20c72d8b64929e1cdb184d7ba384409bdb8f"
+  },
+  "chill.hour.9.1": {
+   "dur": 4.32,
+   "sig": "d3d9314c7867dc107f380af9676efe9df95bd1347d9f7ac0cf10ddc7098e8688"
+  },
+  "chill.hour.10.1": {
+   "dur": 4.12,
+   "sig": "9f3e366cf66d1b4c2863281cfab7a43ec693d4e234c52d0855ce326e5fd79efd"
+  },
+  "chill.hour.11.1": {
+   "dur": 4.42,
+   "sig": "71fb6af86ffb63fec65882d15e677126c39e86ea8a4a06cd46209996b93a2476"
+  },
+  "chill.hour.12.1": {
+   "dur": 3.62,
+   "sig": "4b4bef0267938a2c3b914dcea235923413385f96c02584cfe55855549e58a325"
+  },
+  "chill.hour.13.1": {
+   "dur": 4.12,
+   "sig": "7e8a47d9450d8f224fec5c5081b3c19950415ede0eb54b4fa88195b8c89b0b15"
+  },
+  "chill.hour.14.1": {
+   "dur": 4.12,
+   "sig": "d2b64137fdf3c492d1b1d3f880f119afba0c2b69a425c4d63719c8a58b889920"
+  },
+  "chill.hour.15.1": {
+   "dur": 4.22,
+   "sig": "ea7bbe0aa7c5374e6d54fdf36b8f8d343a1a88c4d1aa01d60662af8010364417"
+  },
+  "chill.hour.16.1": {
+   "dur": 4.12,
+   "sig": "57e8c5798944126e8c53b46a84e6365c4500a2711ad6c88164ae799688458c23"
+  },
+  "chill.hour.17.1": {
+   "dur": 4.22,
+   "sig": "8281910c7effbaaba71a53b85143a0ec4c6ec0bb7a2f46d8014c758e51efde51"
+  },
+  "chill.hour.18.1": {
+   "dur": 4.12,
+   "sig": "e22705057b2272f081d04cee43857b4029cbd18f3e34a894e5b1c9ecdce3a122"
+  },
+  "chill.hour.19.1": {
+   "dur": 4.22,
+   "sig": "21fee93eac2f4df123b655fffd744a9be27ce106c400ef6d048181b651eb8d93"
+  },
+  "chill.hour.20.1": {
+   "dur": 4.22,
+   "sig": "a3e9252ed038072da4b9819ad53c3ec34855c4a0ef4557c936645efa1be78234"
+  },
+  "chill.hour.21.1": {
+   "dur": 4.32,
+   "sig": "98dbfec7793a35acabfeed5d8cef5a63c27ed877784f878bb22ccb6b0d4c98fd"
+  },
+  "chill.hour.22.1": {
+   "dur": 4.12,
+   "sig": "0ca01c8fcbac6f66c4ece7048068d2c56a2d232088f290d0e4f757c4a080c941"
+  },
+  "chill.hour.23.1": {
+   "dur": 4.32,
+   "sig": "52e39bd9c2bcac8e0237fc30484547375df4231de0e0bc7d72ea47c27d9bbaad"
+  },
+  "news.bridge.town.1": {
+   "dur": 5.02,
+   "sig": "6db90c1127edc21f9b79841be770b99bef56231a0e8a14b76c03cbef8eb6b74b"
+  },
+  "news.bridge.town.2": {
+   "dur": 4.22,
+   "sig": "d3dc860dcd309060f5a887887e32f01844e1ec35f9a0991ced070e0a81b9bbb7"
+  },
+  "news.bridge.town.3": {
+   "dur": 4.32,
+   "sig": "7109de50ab14e9a580f4d0aa39e1abfa48aa2af87b1e3542801f31716dce2efd"
+  },
+  "news.bridge.town.4": {
+   "dur": 3.82,
+   "sig": "16d953fc2ff679f52dac77f769f78a192148ae0e542b104c9dda5463e82e8454"
+  },
+  "news.bridge.town.5": {
+   "dur": 5.02,
+   "sig": "de9ac001b7ddf38936123e73d08ad7f04c24368cf9f668816a2f61289860f559"
+  },
+  "news.bridge.town.6": {
+   "dur": 3.82,
+   "sig": "1b1063f93a12e0a3280d5ad717c243a24339ce48c193abf2ba2e5784bd7b9aad"
+  },
+  "news.bridge.town.7": {
+   "dur": 4.72,
+   "sig": "cdf07e4f3b0d78e327e717951cad4d6d1d00bebe1e7823e55c6f69843ed74acd"
+  },
+  "news.bridge.town.8": {
+   "dur": 3.62,
+   "sig": "d20cb6f695808065353ebabe5cc292bfc88305c31a6d558decb32735ec71462b"
+  },
+  "news.bridge.town.9": {
+   "dur": 5.02,
+   "sig": "8a5f0b5a5b7d919272be2a772c7d9b96f6d474027a45a44863df060ba76eca7f"
+  },
+  "news.bridge.town.10": {
+   "dur": 4.12,
+   "sig": "84cc7ba1dd2c95d174e157949fe93427393ef5038ba0ff38904329396c3bcec8"
+  },
+  "news.bridge.town.11": {
+   "dur": 4.42,
+   "sig": "ae2f9aa81a32435a57a4db1e5f9172c9c139eee751f4fe845c1b4a84205f7b56"
+  },
+  "news.bridge.town.12": {
+   "dur": 3.82,
+   "sig": "056abd965659533750adc2ae954516b5f5a6702d4b24ed90a939cfe81d3ae0eb"
+  },
+  "news.bridge.town.13": {
+   "dur": 5.52,
+   "sig": "35d6ec17ef9c64d38df87d8b0d5ee7f7208f9b448eb660057fbe9c63ade0a803"
+  },
+  "news.bridge.town.14": {
+   "dur": 3.72,
+   "sig": "ca8000c650457d824040fbc7ec67d9321955b4d682df43897edda4897a1872f0"
+  },
+  "news.bridge.town.15": {
+   "dur": 4.62,
+   "sig": "68094fa0d34695585992bf96a4179441e4c3720ec6cd952e550442862a2d6b3d"
+  },
+  "news.bridge.town.16": {
+   "dur": 4.62,
+   "sig": "24affea95078c47c40c82a0c9bfdc5154a67ad8e723ede1faeaa0c01e8f21061"
+  },
+  "news.bridge.town.17": {
+   "dur": 5.22,
+   "sig": "e4e4b237444dfaa2ea46176d647e0ddfee827e3848f6f15af0d5937f735478ae"
+  },
+  "news.bridge.town.18": {
+   "dur": 4.02,
+   "sig": "494abfecf7a6dba8e3d0f9dd4ad93125f3718a44275c52a2346c91134d4b94a5"
+  },
+  "news.bridge.town.19": {
+   "dur": 4.52,
+   "sig": "491b92ff42d1615bfb7c4b92469ea256093295a0225914e512527e510a408c28"
+  },
+  "news.bridge.town.20": {
+   "dur": 4.92,
+   "sig": "a7eb19f282e576c6da8c1f04c956caf4137a4ede23063e9cba5138e3a4d005fb"
+  },
+  "news.bridge.town.21": {
+   "dur": 6.22,
+   "sig": "aa25cca6e417c63d7675a5ea23a103adf9b84dd69ebe1da9f5794bedeafd96da"
+  },
+  "news.bridge.town.22": {
+   "dur": 4.92,
+   "sig": "d1a79195ab9e577212547b8a414e4642fa95323ac75045cadbb6cdbce1decda0"
+  },
+  "news.bridge.town.23": {
+   "dur": 5.22,
+   "sig": "2c4e0ed5f28d74841b3bb9170ee2a2ea6b5267ff2c830022d4438be81ae50274"
+  },
+  "news.bridge.town.24": {
+   "dur": 3.82,
+   "sig": "ca69cda1683c60098db762e9da6a719e8192c1a6559e9c1335313c7cbe9bd7fd"
+  },
+  "news.bridge.town.25": {
+   "dur": 6.02,
+   "sig": "d8ed0046d5395c0a83611d4fc1bc9fcb4cd44c3b1e4f5bf1c62217a121c4c75a"
+  },
+  "news.bridge.town.26": {
+   "dur": 5.02,
+   "sig": "63e9df930081a15fa32e054a407ead6c1198374771c292f35e93cf963c0a75e6"
+  },
+  "news.bridge.town.27": {
+   "dur": 4.22,
+   "sig": "6feb01f17fdef0bdae58124610e8e9881e02923cd3059c19e01d51a9d27ab8b1"
+  },
+  "news.bridge.town.28": {
+   "dur": 3.72,
+   "sig": "e5b4ac6094bb16be0366852c037f955a2af6fe6bc60e02d7539dc06c525bd0fb"
+  },
+  "news.bridge.town.29": {
+   "dur": 6.62,
+   "sig": "406defe67449fd2063c79cbec0628af12af3cc02cc0dc38ec62d7d2af1de9b48"
+  },
+  "news.bridge.town.30": {
+   "dur": 4.62,
+   "sig": "adbc0947346850ab5afe8358ca18abc43e61eca6cce74bb5380d13a18b29ffd0"
+  },
+  "news.bridge.town.31": {
+   "dur": 4.52,
+   "sig": "7fa305c7ce7c23d0cb520acd4dd9b7dfd5adfaf16dc598480b334de4a5ce4adf"
+  },
+  "news.bridge.town.32": {
+   "dur": 4.72,
+   "sig": "f6fc698ea3c90af2a4f8db69350275ee9065ff1d02f3b2b5fcbf34fcca4cb1aa"
+  },
+  "news.bridge.town.33": {
+   "dur": 4.82,
+   "sig": "ce80f1bf73281f9028147eeb750dd70b393a2a2cc6e4376e7e2938ad65629b78"
+  },
+  "news.bridge.town.34": {
+   "dur": 4.52,
+   "sig": "b757e5c68618f190bf42db3b53590d4f1ac53a20fe344f438781f8281e2200e3"
+  },
+  "news.bridge.town.35": {
+   "dur": 4.12,
+   "sig": "a91960c3a308d2b1bd121b87e7ffab21d714e5566baedd12cc27b098233b51e4"
+  },
+  "news.bridge.town.36": {
+   "dur": 5.02,
+   "sig": "67e78611fe5f223a32afb57a2bc37ce976a981d1a42c5460c5fb0e75de25342e"
+  },
+  "news.bridge.town.37": {
+   "dur": 5.52,
+   "sig": "91b83f6f467c036f24b857f1fdf8c58bac543658d644c60381cdc2b0117d89e0"
+  },
+  "news.bridge.town.38": {
+   "dur": 4.22,
+   "sig": "630bf1acc1008a218cbe6baa472d7b2de18a87785e0c4ccfff8a49bd55df31ce"
+  },
+  "news.bridge.town.39": {
+   "dur": 4.52,
+   "sig": "ebb785cbedf67f4c9aedfc8d9ee2566f438d52259890f8ea7cee8cc7a8530c42"
+  },
+  "news.bridge.town.40": {
+   "dur": 3.92,
+   "sig": "356a67e17ff701a9fa318be60e44d9c73b009ce9e8d133f23816ae413f5c0580"
+  },
+  "news.bridge.econ.1": {
+   "dur": 2.87,
+   "sig": "307f01aee7973c8f30f9fb7dcf0e7464afdb3ebeeb39ff4133bbad2ecee8f07f"
+  },
+  "news.bridge.econ.2": {
+   "dur": 3.22,
+   "sig": "17d6898e78fdef05d33ba30ebcce5973b20dd33b7fac2f67cead35ee28cb7dc5"
+  },
+  "news.bridge.econ.3": {
+   "dur": 3.62,
+   "sig": "916ddeea72c0a1bd50136496057e5925b2db913f55c313bdb8627d91f2b7e0db"
+  },
+  "news.bridge.econ.4": {
+   "dur": 3.62,
+   "sig": "289c44499eb76452e5ec64dac88c27b1aa852da4f8a46ad0b70683fabb09e82e"
+  },
+  "news.bridge.econ.5": {
+   "dur": 3.42,
+   "sig": "1ad8b2c12acff4c0f2a09f2589e1376fb54a44ca9db5ca39ea24b3262635b7ac"
+  },
+  "news.bridge.econ.6": {
+   "dur": 4.32,
+   "sig": "af0b863f10beb282b098b674673f5f39c616f0e12ed310b626e64a13b0806bef"
+  },
+  "news.bridge.econ.7": {
+   "dur": 3.42,
+   "sig": "2220bd026d127e45d4e702eb936da841eb874b08618660e7ed820870d05b3a6d"
+  },
+  "news.bridge.econ.8": {
+   "dur": 4.62,
+   "sig": "de4b9663dc800a040340889ad3e446bffa03c7bbba4b1be0644fc342153d646e"
+  },
+  "news.bridge.econ.9": {
+   "dur": 2.77,
+   "sig": "4db2faf07d04ae027b17e84c1d3ac9c4e683075ca28d9ef518ad69aef7efe17a"
+  },
+  "news.bridge.econ.10": {
+   "dur": 3.72,
+   "sig": "b8a57de05fe4bc5c65358a4a15a09ec6c6441e19b69e2855503df9d32a857e9e"
+  },
+  "news.bridge.econ.11": {
+   "dur": 3.72,
+   "sig": "96bfb46a7d2058a538afc1a470a54cf2fdbe9b8af1b3a7e7345ab4e71adc1bd9"
+  },
+  "news.bridge.econ.12": {
+   "dur": 3.62,
+   "sig": "e1518af77ca70c56dc1842b6306351c03f0417699b855ed09adf511567dea76e"
+  },
+  "news.bridge.econ.13": {
+   "dur": 3.22,
+   "sig": "13d81c01dea4900ecb1c000eebb5728fd2660cf6819940a8826139c1492aade5"
+  },
+  "news.bridge.econ.14": {
+   "dur": 4.22,
+   "sig": "218a93e0514785e0257898bac3f4e54f045220fefb2b60ea5b605caa14525b98"
+  },
+  "news.bridge.econ.15": {
+   "dur": 3.52,
+   "sig": "d290c92b4fddd104e969f62bb31bc444d1fac026669dbbda863027bed05d8570"
+  },
+  "news.bridge.econ.16": {
+   "dur": 3.22,
+   "sig": "ffd66ef6fcb4795eeffb42ec8540f7e97994597359e8b6c0796e4de453cb851c"
+  },
+  "news.bridge.weather_change.1": {
+   "dur": 2.02,
+   "sig": "6cbd7253d02f8f22ea576ef12022725d5a8a726c0e82d7d4107f3699b6a62bcb"
+  },
+  "news.bridge.weather_change.2": {
+   "dur": 2.5,
+   "sig": "84bf762bacdb802b4761ca9f77fc3f5efc6d30588dc116998ba8b3ad38f79ca6"
+  },
+  "news.bridge.ride.1": {
+   "dur": 2.48,
+   "sig": "aa1ab1b66fed597e3882bcdb9141c87c47dbdd7226c644a875df69a6bf6e7cbc"
+  },
+  "news.bridge.ride.2": {
+   "dur": 2.07,
+   "sig": "4e73a76ee5bd459b6b6afff70bcb28f4ccd41ce3321c3e0f3bfa4a9f3050b535"
+  },
+  "shiokaze.close.mail.1": {
+   "dur": 2.52,
+   "sig": "91b8ead470a7cdf4dcb608a3bcf35ff0115ee6c20e20a203eed9541f731e268b"
+  },
+  "shiokaze.close.mail.2": {
+   "dur": 3.52,
+   "sig": "14d8496d5297ec777f042cf9edaa6128a03c58ab156e6b6ede76b0b248f82de3"
+  },
+  "shiokaze.close.town.1": {
+   "dur": 3.72,
+   "sig": "812b584da726a88c67bf1fa0667aa84bbcb422251fa4f362669ac5d1c916f34f"
+  },
+  "shiokaze.close.town.2": {
+   "dur": 2.85,
+   "sig": "b31cea00664a603ed9c6c4fb77e37e6d1ba45ca278d87fc5980055221ffa0ffb"
+  },
+  "shiokaze.close.song.1": {
+   "dur": 3.82,
+   "sig": "e49bfcb5745b288508ec327be4e0cd3b904a1dae5d44e44c2ee008ff802aad53"
+  },
+  "shiokaze.close.song.2": {
+   "dur": 3.07,
+   "sig": "a21d6747b9f08b902ee34aa8967e5b666a96a456d1597ece1229fbdffb7ebcd6"
+  },
+  "shiokaze.close.delivery.1": {
+   "dur": 3.92,
+   "sig": "2e70de8a42f38222163bceea84cf38f2c7c895602492b1d24ed4bc1dd31c78a5"
+  },
+  "shiokaze.close.delivery.2": {
+   "dur": 2.75,
+   "sig": "c6dabf13915e853fb071c5fa94435dbaefb98532be4655809a1b1f7995e05635"
+  },
+  "trivia.animal.01.1": {
+   "dur": 12.92,
+   "sig": "cba9b3aafb11673672ee66eb555f2c275acaee1fe96858d971eb874c5055cb0c"
+  },
+  "trivia.animal.01.2": {
+   "dur": 13.42,
+   "sig": "49ab58fd8cd36d534afafd0d6b382e4a026a880a6b1bd0b1c80adfd4d024e472"
+  },
+  "trivia.animal.01.3": {
+   "dur": 16.62,
+   "sig": "55aab938546b3b5a6459ebf157b16ec6d74da4f48e1c81429f35ad968b4d52e8"
+  },
+  "trivia.animal.01.4": {
+   "dur": 14.12,
+   "sig": "15c846bd5d84759236d99c6f0286958d0d7996904c727cf1b9432392d637ce71"
+  },
+  "trivia.animal.01.5": {
+   "dur": 13.52,
+   "sig": "f398d8fc5abcf4a5a8971a2a545457488bb36b7ce3fe22687ec9728963c3a98c"
+  },
+  "trivia.animal.01.6": {
+   "dur": 14.42,
+   "sig": "117dba9e97acba348bccb4966f0b1cf8bcbfc51090074278892afd08d3199ff7"
+  },
+  "trivia.animal.01.7": {
+   "dur": 13.02,
+   "sig": "792437de8f31c6ccaf68e0c955374a8aaf8276235b3828fc657c38f1520d7a34"
+  },
+  "trivia.animal.01.8": {
+   "dur": 14.62,
+   "sig": "3e88d468cfa7018ffc6aea87099bd99b41820b4726f4e028573fc2de3b2ee5fa"
+  },
+  "trivia.animal.01.9": {
+   "dur": 14.62,
+   "sig": "d6ceb82496e56285e0ec202b061de720a094b52b8c76ec6e69645d67233c3fed"
+  },
+  "trivia.animal.02.1": {
+   "dur": 14.02,
+   "sig": "6b2f9d3edaf403d4cf9e2ba93da2730e73290046a3e74d642c86ca932d0d65a8"
+  },
+  "trivia.animal.02.2": {
+   "dur": 15.12,
+   "sig": "0e95b0611c6a68dbaae07d96f07c3c3087225315b42620107eb8d80db27b0236"
+  },
+  "trivia.animal.02.3": {
+   "dur": 14.62,
+   "sig": "50a6b9169b250e8415f7685db934013575052ec00354cb802427f03ebf74de4b"
+  },
+  "trivia.animal.02.4": {
+   "dur": 14.82,
+   "sig": "88440c78e7e5736a077ef96af5b59c3abd0aa5606a081f52d71fff9a451724cf"
+  },
+  "trivia.animal.02.5": {
+   "dur": 16.12,
+   "sig": "192e885f2c31b93bb0603fbe4e9ebab163eff15fd0d2ec9dac778b803dbc2265"
+  },
+  "trivia.animal.02.6": {
+   "dur": 16.52,
+   "sig": "730cb6d369552fdb987385ec6bf8db8601d295c30efc6f12d1ee8dc73ce8bd78"
+  },
+  "trivia.animal.02.7": {
+   "dur": 17.12,
+   "sig": "46fbbd7929253f92d6e45f682adea1cc163c9737e81e0b9ec280e253af1e1893"
+  },
+  "trivia.animal.02.8": {
+   "dur": 15.82,
+   "sig": "a8b8d67c01271e76282689be39ea69ee9538ec2586f3181e669b7dc77731a9bf"
+  },
+  "trivia.animal.02.9": {
+   "dur": 13.62,
+   "sig": "b7eef950abc455a6316277f351a7f96e229ca7dbdf95be6c6def9a1050dc36d0"
+  },
+  "trivia.animal.03.1": {
+   "dur": 14.92,
+   "sig": "6adffb9c84bb89f63281a5dd90974a5eb5157febcd19a33d44e641dde63a5e9a"
+  },
+  "trivia.animal.03.2": {
+   "dur": 15.32,
+   "sig": "3c0d098cb379a0e119f9e6384130a7cb2f2159ee1c5b9a052c96dda6a7f467a2"
+  },
+  "trivia.animal.03.3": {
+   "dur": 15.82,
+   "sig": "3a57e45548b780c8da8a11db287fcab64dbca01b9681ddf328456a17054690f3"
+  },
+  "trivia.animal.03.4": {
+   "dur": 16.22,
+   "sig": "971f79a0ef1c3bd285aa9557418c39f0e60d444dca2a18b86e30369e73f5d1fe"
+  },
+  "trivia.animal.03.5": {
+   "dur": 14.62,
+   "sig": "7bb26869b3c9c4f1c53ea0bbbdec50e4bd24edd4df354d89b2ac0cf9a9a23659"
+  },
+  "trivia.animal.03.6": {
+   "dur": 15.72,
+   "sig": "724414c199aca65ebf422b62a8fbd0f037b8db1f2f31f9ea285cd627f9d8f374"
+  },
+  "trivia.animal.03.7": {
+   "dur": 14.52,
+   "sig": "52864e94c73ce09cf7b5aed42e7ca2df18ce439e44c93dfbc5cddd6b56276c93"
+  },
+  "trivia.animal.03.8": {
+   "dur": 15.52,
+   "sig": "a05ec3b46d75f6261657d7782234b8f8d7d77df723faae28f8903148c191cee1"
+  },
+  "trivia.animal.03.9": {
+   "dur": 14.52,
+   "sig": "06c2e1a964047beb9cbc105b8c61fb7f61ff33a61b58f3088e27d77c5e0d2325"
+  },
+  "trivia.animal.04.1": {
+   "dur": 13.72,
+   "sig": "06f5702fab96f583cdd63c58a75201aeee6caaa5cbf7ab1864b9794e68eba338"
+  },
+  "trivia.animal.04.2": {
+   "dur": 14.12,
+   "sig": "3207addca1544fee8caaa9f0e975148a063582370115d28bfdd47e4f1ddaa1f5"
+  },
+  "trivia.animal.04.3": {
+   "dur": 13.72,
+   "sig": "9308cceaac69877ced908d69f01a1543c99a45dd6207fca2082846a2a0445b45"
+  },
+  "trivia.animal.04.4": {
+   "dur": 15.82,
+   "sig": "5ae554efb447d6ae4a6208f314c12e07bcaaf0bf6d2995442dddfc125c2b5987"
+  },
+  "trivia.animal.04.5": {
+   "dur": 16.22,
+   "sig": "cebdab3be3bbebc326db20373f2b003747c01b9dfcafa9c7f0002e3b63b5e509"
+  },
+  "trivia.animal.04.6": {
+   "dur": 16.43,
+   "sig": "cc851e0a8763822260da08203c9276e392600ac81a39c3e446a55378db308eef"
+  },
+  "trivia.animal.04.7": {
+   "dur": 16.12,
+   "sig": "2517f2ce4c3094559a27f5189d7b0821dcbe4ab64c818facd57d446d940bbcfb"
+  },
+  "trivia.animal.04.8": {
+   "dur": 16.22,
+   "sig": "e5c6c5868f32a097694270a7ee8542101f0110fb2fbbb2f8b2d0128cc8707243"
+  },
+  "trivia.animal.04.9": {
+   "dur": 13.22,
+   "sig": "9e72a09b8cf0a4417ce072742b56a1cd430f1eb169a3b27cffa632c4774d1cf6"
+  },
+  "trivia.animal.05.1": {
+   "dur": 15.62,
+   "sig": "2c476813cafa213b2bd627e789762ed9ad415d4d91f143f55dcb6ab6939df44a"
+  },
+  "trivia.animal.05.2": {
+   "dur": 16.32,
+   "sig": "af87cdc213b87ff5306248d345056daf3fb65a1f615edf4395b73c92a5bbcc9d"
+  },
+  "trivia.animal.05.3": {
+   "dur": 16.62,
+   "sig": "e7cd4a9c94ba1249eb44a2f53ad4a6e9a153d5710f9b7189fb470efdb5ab1943"
+  },
+  "trivia.animal.05.4": {
+   "dur": 17.02,
+   "sig": "7dee100b5ec783aa09792c3aec20e187fb0be6398e3d5688a3dcb44f2f778806"
+  },
+  "trivia.animal.05.5": {
+   "dur": 16.82,
+   "sig": "2ba4da0831cc7e2849a15ed7a20298143b719cbf553818705289bc90d039fce5"
+  },
+  "trivia.animal.05.6": {
+   "dur": 17.62,
+   "sig": "95fec44f3f5fe9631090dd991f17fe6e9ee043e6e31d33efb73d279315148585"
+  },
+  "trivia.animal.05.7": {
+   "dur": 16.93,
+   "sig": "aac6b6de7031a1f930f6fb56689893ea18ae8ef190e88a946ea5f19eaeda1fd1"
+  },
+  "trivia.animal.05.8": {
+   "dur": 18.43,
+   "sig": "0e5191415e1748f99244f0e73dd95db196e61d11496e3d58cf57d0e9a36b6227"
+  },
+  "trivia.animal.05.9": {
+   "dur": 15.52,
+   "sig": "e84927fa0d04dd793215b116306470d155b74c1fcb4a524c516298f0c5ec3fe9"
+  },
+  "trivia.animal.06.1": {
+   "dur": 15.92,
+   "sig": "3f17e95d44d3607489666fb0c5538d81e02b64914d1547104b3abbcb884f19e3"
+  },
+  "trivia.animal.06.2": {
+   "dur": 15.12,
+   "sig": "f3816133259dd8fe7695a7945ba4600713d4f35e385617aac84f9cf91882650b"
+  },
+  "trivia.animal.06.3": {
+   "dur": 16.62,
+   "sig": "b892e696a372b21fa3dd2a0343691a69ff23b27dcf5ff1a908778f7f2eafefd2"
+  },
+  "trivia.animal.06.4": {
+   "dur": 15.42,
+   "sig": "30ac0ca54f9b3e371bd27d80fa7ed0129771dab894f899c28b677f5da57470b5"
+  },
+  "trivia.animal.06.5": {
+   "dur": 15.72,
+   "sig": "61c95a59fd720e18bcf6bffdc33f7bc89f1749dd4ab163f44bd80c69c7d58940"
+  },
+  "trivia.animal.06.6": {
+   "dur": 13.62,
+   "sig": "53cd52335b09cd51ae2b0395a5dc7b8c08e3509c5c3686ccebb37a7b2cf3d60c"
+  },
+  "trivia.animal.06.7": {
+   "dur": 16.22,
+   "sig": "09a26d51dae815d21b3401cbbd8c765f7b9b39d0c04a8034adf766d8da4bb5bb"
+  },
+  "trivia.animal.06.8": {
+   "dur": 14.42,
+   "sig": "31b0eafb95c742a8cc1be36206d8092091907157648c66c6c65decf4301da4a3"
+  },
+  "trivia.animal.06.9": {
+   "dur": 13.72,
+   "sig": "10ff730378cb6466afcf7083b4a8eec33c90c63001330958a04815790b72102c"
+  },
+  "trivia.animal.07.1": {
+   "dur": 15.52,
+   "sig": "00fbfdfc9bafc83f2a003a5ac9690d2c71f0427d67c860a277c68e97107c6e30"
+  },
+  "trivia.animal.07.2": {
+   "dur": 15.22,
+   "sig": "67de5abb360a608ccfc7282248d7c8afcef0fb44e9ba28fd80d9860902163aea"
+  },
+  "trivia.animal.07.3": {
+   "dur": 15.82,
+   "sig": "1345c8933e11c7785fab8c82b791f59220c77585909625e881c20de801eddc74"
+  },
+  "trivia.animal.07.4": {
+   "dur": 14.22,
+   "sig": "24fbf8665223db1c071f436176106b658bf3c74427d478530c256258255483c8"
+  },
+  "trivia.animal.07.5": {
+   "dur": 16.32,
+   "sig": "0cdec35fff69f221d63d41faa82340991391bbbe11749dfc088c7f38e67dc287"
+  },
+  "trivia.animal.07.6": {
+   "dur": 14.82,
+   "sig": "857af0bd7238564e170800aad776cd4f27a99f0a882f27ffe6b8df93b8564e57"
+  },
+  "trivia.animal.07.7": {
+   "dur": 15.72,
+   "sig": "a24675ae8cf0aa2ac7551eb13916509dede3bf30caf78a0591ca69ac00c61c72"
+  },
+  "trivia.animal.07.8": {
+   "dur": 16.32,
+   "sig": "752ed787947a7f44d00d79c2ed9fbaa8eea7046a403f6382b45642d5b790b361"
+  },
+  "trivia.animal.07.9": {
+   "dur": 14.82,
+   "sig": "3c0f4f016bccaec749f3ca1371b8668ed313543cb8da5dad0a789c46af6ae6d7"
+  },
+  "trivia.animal.08.1": {
+   "dur": 16.12,
+   "sig": "161e60ea4debbd64e04a1fc35bc77a3003fac6f2dfc5f6da09e26ebe623e0166"
+  },
+  "trivia.animal.08.2": {
+   "dur": 16.52,
+   "sig": "6acedd5423bde6193ff0718de5423a8ed98d8ad7e817846863f3260e2e9c857f"
+  },
+  "trivia.animal.08.3": {
+   "dur": 15.72,
+   "sig": "9270877ec568b74ebe0542d215bc82508114662bf412c6323d4299e1ed5aa9ad"
+  },
+  "trivia.animal.08.4": {
+   "dur": 15.52,
+   "sig": "24a9b12110bc894b0dfeea714923c0dde9f8f6ef86a8437b4008e0962f6332dd"
+  },
+  "trivia.animal.08.5": {
+   "dur": 14.72,
+   "sig": "fb551b28d028f75a75569a2fe84cc0fe5676f0f94eca14d54eb2c8ac448d18a0"
+  },
+  "trivia.animal.08.6": {
+   "dur": 14.22,
+   "sig": "931a96d87fc4b900d593a8703e508acf046a704691f8aa854142a4880c31bdbc"
+  },
+  "trivia.animal.08.7": {
+   "dur": 18.52,
+   "sig": "d002fb315340f56b33dcd398051498e943e536be93d184d4825053ac2a92bb69"
+  },
+  "trivia.animal.08.8": {
+   "dur": 15.62,
+   "sig": "428046191933103c1178e9354c0f0bedc35fe0e5e28974b8a4c98c1f89afb0c1"
+  },
+  "trivia.animal.08.9": {
+   "dur": 16.12,
+   "sig": "e207499f17387a31b128749e808fe8d52974118b5124ca812ce01de965c263f4"
+  },
+  "trivia.animal.09.1": {
+   "dur": 15.42,
+   "sig": "2958913cf0d04c520d5d54f9f56e89fa2fd846f931387b5206f2f53ddc616114"
+  },
+  "trivia.animal.09.2": {
+   "dur": 17.62,
+   "sig": "6db0ff24c344d5be586b5eb68b389aa0b349a0dfd029b090e0e9cd65874ad49c"
+  },
+  "trivia.animal.09.3": {
+   "dur": 15.92,
+   "sig": "ce99da677c90898d4163b2d66ed530cd90872ecd03779a2bceb999c9027240e7"
+  },
+  "trivia.animal.09.4": {
+   "dur": 17.02,
+   "sig": "3d0526982ec1d429f94d9c0c59dba980ecdcf22386267f08a668e31775818f11"
+  },
+  "trivia.animal.09.5": {
+   "dur": 15.32,
+   "sig": "eb10b74294cc237ec4d4d62910fd26ef8877f9d16828967368c4804a3feea993"
+  },
+  "trivia.animal.09.6": {
+   "dur": 15.72,
+   "sig": "30b8ebfb1982e0271c8428f7cc532316ddde3e68645526d622918cbd81e171e6"
+  },
+  "trivia.animal.09.7": {
+   "dur": 16.82,
+   "sig": "71784543f415f3dd8b8c7864276cb7309a8108d283f47294ebbd36e6c89d97f6"
+  },
+  "trivia.animal.09.8": {
+   "dur": 16.02,
+   "sig": "396efaf02f14282921f71ae043fbd5c14b80d5fb0065c67592933fc54d43af3c"
+  },
+  "trivia.animal.09.9": {
+   "dur": 15.42,
+   "sig": "084d091089c38c038d6321a89130545fcae144ae7365169091e67d03500e7455"
+  },
+  "trivia.animal.10.1": {
+   "dur": 16.32,
+   "sig": "39bdecf7d3dbd46edd246fbdf4baa6c03c905c742481120a199f026187cfb92b"
+  },
+  "trivia.animal.10.2": {
+   "dur": 14.22,
+   "sig": "707bfeba6e912f9dca398ed088a580b9aec3fd19bef1060211be286fc0089c95"
+  },
+  "trivia.animal.10.3": {
+   "dur": 16.02,
+   "sig": "a0fddda7800a4de5bc983585c388e91b6c16be16ef18619414283144bb36d9d2"
+  },
+  "trivia.animal.10.4": {
+   "dur": 14.32,
+   "sig": "9746cf4065b4f79db4656a6474d3a9ea24ee3fe596ba25efecdf9de52e66fe58"
+  },
+  "trivia.animal.10.5": {
+   "dur": 16.32,
+   "sig": "382271643ec242f1de0bb8bb292c7eba335970829c9083847eb3f9148e4823a3"
+  },
+  "trivia.animal.10.6": {
+   "dur": 15.72,
+   "sig": "82c80b88b9071f479adf326a80b1918f037e504310d4ef9da02372a60003af8f"
+  },
+  "trivia.animal.10.7": {
+   "dur": 18.52,
+   "sig": "e4f92a93f02f8d17c26728aab7e152d6514a70ff5a2c6da3ac5341304809c629"
+  },
+  "trivia.animal.10.8": {
+   "dur": 14.92,
+   "sig": "16ffa986f2866bfc7ca8b362ad1e6acbfebd430a9751e631086642dd8dfdde99"
+  },
+  "trivia.animal.10.9": {
+   "dur": 17.32,
+   "sig": "73e4f814a4389a1dcccae4d9d1badc0a2ada1813d87be03bfa8b632f6bd69bfa"
+  },
+  "trivia.food.01.1": {
+   "dur": 12.72,
+   "sig": "d7f0f7e14fe7806f5f641e76da221d334ed48b174488206e23d4fbcf6d021529"
+  },
+  "trivia.food.01.2": {
+   "dur": 13.72,
+   "sig": "af4b3f77772ce19452f110c33ec01e3926a3943152f83dbc8b2d6c53abc2d2dc"
+  },
+  "trivia.food.01.3": {
+   "dur": 12.52,
+   "sig": "eb8db779572c89b06aa4161b8c30f5ac9053d7460e5d5d2cb3788405fe3484e0"
+  },
+  "trivia.food.01.4": {
+   "dur": 12.72,
+   "sig": "9f468134345c7564b946483b3eefed7723c81f8cca1a4872a68c7420a000fab3"
+  },
+  "trivia.food.01.5": {
+   "dur": 14.42,
+   "sig": "6e3c6dddbd413e230400bbfa3b62223590a1baf3a8d1a1183214e64386f11027"
+  },
+  "trivia.food.01.6": {
+   "dur": 13.82,
+   "sig": "7b340441825b2f4982aeaf6319144a4e317c041a2c33138d18416197ac7547ed"
+  },
+  "trivia.food.01.7": {
+   "dur": 14.12,
+   "sig": "fc433b45a48e2a05a54ffed76d32d50325e8f095a803186e9004dec12a676583"
+  },
+  "trivia.food.01.8": {
+   "dur": 12.42,
+   "sig": "07a8399d05d7a6a186f4a5c4e7f2869321430ebc5edf98e6b2f58862e67755c7"
+  },
+  "trivia.food.01.9": {
+   "dur": 11.82,
+   "sig": "b725baa0e4f484bbe4473417b2c1e70632ab72c31c2d641ed03a1f2a101eecd1"
+  },
+  "trivia.food.02.1": {
+   "dur": 11.42,
+   "sig": "2fa5c4b9e60d9052a59f5a442048e9d51d6e5df56b1765bd00dfdd5c932dc0a7"
+  },
+  "trivia.food.02.2": {
+   "dur": 14.22,
+   "sig": "7c5bb1b4882a276b99983d8bf67392d7ef48c4966c256aa84745ec22f038548c"
+  },
+  "trivia.food.02.3": {
+   "dur": 14.82,
+   "sig": "b76338fceeb352ef66f90d8b3c65e9225c65c647d51a539e9d46f4de8399e5f8"
+  },
+  "trivia.food.02.4": {
+   "dur": 13.42,
+   "sig": "a5640f34034d9f39d7718df7842832746596c284296330e36bb11e0a626771cd"
+  },
+  "trivia.food.02.5": {
+   "dur": 13.92,
+   "sig": "c18a485dc4aee4d319af3fdc0096cc1b08d9b3eb4c40c52cb1563fc44682d78f"
+  },
+  "trivia.food.02.6": {
+   "dur": 14.62,
+   "sig": "6276a6ed5896c9fe927afd338671f6da631c7aa40af13a8c7677962a6c25848b"
+  },
+  "trivia.food.02.7": {
+   "dur": 13.22,
+   "sig": "f932e28517e3bddb507426fd34e4e88f47a3c0c60483b17e80ec68d67b95ff41"
+  },
+  "trivia.food.02.8": {
+   "dur": 15.42,
+   "sig": "a926588cfd85a07c21431fe43b074b3b04eba005a4ad27426ae2c14b3eb7cf80"
+  },
+  "trivia.food.02.9": {
+   "dur": 14.12,
+   "sig": "29dd0429ffcb1b90461d793213025afe2ce39f430826d4a5803ec501bca865c3"
+  },
+  "trivia.food.03.1": {
+   "dur": 12.82,
+   "sig": "df48663fc4ef7527dde9678e2ab25a71cc377ee507ac9682284ac4a71da73dcf"
+  },
+  "trivia.food.03.2": {
+   "dur": 13.12,
+   "sig": "0b650c82583fa5dbd377906ba626531b3dcc6967d81398472507948f53fdc874"
+  },
+  "trivia.food.03.3": {
+   "dur": 14.42,
+   "sig": "ae621cec46909209cbf9ef32a3b33f78d664e67f9c2902a1559bee27bea14acf"
+  },
+  "trivia.food.03.4": {
+   "dur": 15.32,
+   "sig": "61429575772dd29c5267f2434723aa198991ac2d5ffac2c36d0f06d46ef01869"
+  },
+  "trivia.food.03.5": {
+   "dur": 14.92,
+   "sig": "167a801ab945058aaf88e096e73eed94eefce60025f2aa79cd97a02659b77b6f"
+  },
+  "trivia.food.03.6": {
+   "dur": 13.32,
+   "sig": "1db6cb0176f6177ce86d52ce5c216407e5ede6ff0322dc43364cd4dc26495456"
+  },
+  "trivia.food.03.7": {
+   "dur": 16.12,
+   "sig": "9e2cf05922440491b819e677a359812e1a36ca288fb8fdf6f6c7831b428d761e"
+  },
+  "trivia.food.03.8": {
+   "dur": 13.92,
+   "sig": "22efcfd65d65874511d335e7821e640d137aa862b7faefe27e7b2713c74d046d"
+  },
+  "trivia.food.03.9": {
+   "dur": 14.72,
+   "sig": "253628fe121945ae366c4779ab9dda79f64bca22e9a5bef5ed30495bc39050b6"
+  },
+  "trivia.food.04.1": {
+   "dur": 10.62,
+   "sig": "7a9d27b768bb9b819a25a5f0783fd466c51b259690a023684f567206a4444a79"
+  },
+  "trivia.food.04.2": {
+   "dur": 11.52,
+   "sig": "e29d8a32437c9941e916e4756baa5d45ec1c2cc5af1c7b1a56207b0588e524de"
+  },
+  "trivia.food.04.3": {
+   "dur": 14.62,
+   "sig": "3d29c37e511e44f29a8a3208ff4e73ef8dd9106e4f2f091de403a5b6ed410434"
+  },
+  "trivia.food.04.4": {
+   "dur": 13.92,
+   "sig": "f9fcb7259aee491bc714a1b6d3c1e72b746ee22a415652064434caa86baf371f"
+  },
+  "trivia.food.04.5": {
+   "dur": 15.22,
+   "sig": "e87a787b0e55241ba25dafba7648f7b47ba38f5855bc055eadf2917064c8b5db"
+  },
+  "trivia.food.04.6": {
+   "dur": 15.22,
+   "sig": "77230522f8db6f1e96f20eacdf1b81908ab35f2014feae0214b6e43a5029f63a"
+  },
+  "trivia.food.04.7": {
+   "dur": 14.82,
+   "sig": "2ed94b3300e173cade20f1d53f371d8ea2dae399d9a4a20b2d1059bf0f1ce017"
+  },
+  "trivia.food.04.8": {
+   "dur": 15.32,
+   "sig": "f4b61dcaee35f76a0e8ecab4fa24926f41b68d9d8951afad3ba74d7dcbc74466"
+  },
+  "trivia.food.04.9": {
+   "dur": 13.92,
+   "sig": "cfbdcc55a72d822596342bf7ca1cf756d0ad32586af41ff47c3050396290e35e"
+  },
+  "trivia.food.05.1": {
+   "dur": 13.62,
+   "sig": "6264fa42afcbd19da02c02b35465dec4edfe7e670bfb3b40642038052475b5f7"
+  },
+  "trivia.food.05.2": {
+   "dur": 12.02,
+   "sig": "c0a88729f1d57d8164c268aabd3211da935849f4e7391cc6d1ef1bdf504d995d"
+  },
+  "trivia.food.05.3": {
+   "dur": 17.32,
+   "sig": "baf5135f4e9bff9adfe70e74c5d43169789dd7bd4405c5bda127798d4074b105"
+  },
+  "trivia.food.05.4": {
+   "dur": 17.52,
+   "sig": "1e46afc75afa706afca9ea6b663350b08beff1f010ac19eaf24a4720ae51fb13"
+  },
+  "trivia.food.05.5": {
+   "dur": 15.32,
+   "sig": "3e67671185d5ed8e1f10d236db31f24772adfb2161d61f8d5cdb6c235beb51a9"
+  },
+  "trivia.food.05.6": {
+   "dur": 14.52,
+   "sig": "ac5ece92ab686d14eab87c52a1e44b7777e95474702890a18eae45d1f90e1111"
+  },
+  "trivia.food.05.7": {
+   "dur": 15.32,
+   "sig": "9551643b2ace6daf12d578399b383d7e3a60e2d6c0d201ef10ca758471ea4e2f"
+  },
+  "trivia.food.05.8": {
+   "dur": 14.02,
+   "sig": "e07b7cde923eadd26191a70d92f2fdb90a831c76a44658dae29e8cb3877a55cf"
+  },
+  "trivia.food.05.9": {
+   "dur": 14.82,
+   "sig": "80dfe0e20967bcb168e33d949f9bee4eb66de4fa6b9f94b1c30168b3e39a7640"
+  },
+  "trivia.food.07.1": {
+   "dur": 13.72,
+   "sig": "9df95fad7895c17bee31eaba1f3e1bd42e7893901acb6772b445714455262c36"
+  },
+  "trivia.food.07.2": {
+   "dur": 16.93,
+   "sig": "01f1fa18ff5e27bbf6e1b23affd203b757e1c9c1630f0d2b0d3aa3af982f0f52"
+  },
+  "trivia.food.07.3": {
+   "dur": 15.62,
+   "sig": "a4f6502f0eb40f57ef5ca0fc2da9f7b5a1b71ffc2bf263b2490cd74780e336f3"
+  },
+  "trivia.food.07.4": {
+   "dur": 17.32,
+   "sig": "42c7ea644089068378fa7bb27be624e6683018ec60849e1a358040d060634169"
+  },
+  "trivia.food.07.5": {
+   "dur": 11.22,
+   "sig": "214de57f1168d25a7e33effa5143006a68d0d608b3ffe049f88c12f6133067f5"
+  },
+  "trivia.food.07.6": {
+   "dur": 15.22,
+   "sig": "cd189ba4ea232a86de11673bdcda88910a65fb1aff47815e3ca290cdf9a81085"
+  },
+  "trivia.food.07.7": {
+   "dur": 18.12,
+   "sig": "ae9af1233734a7f383d566db9b14a886b339eebb3cc7491a55d9d102049f150c"
+  },
+  "trivia.food.07.8": {
+   "dur": 15.32,
+   "sig": "c8da555a8d13ce1d42dd0defa68308bf29f5e889fbe3f86f80544c6cb8879471"
+  },
+  "trivia.food.07.9": {
+   "dur": 15.12,
+   "sig": "038553809237e0706459b4bc3b464c1a320d7d98956db41ab45fb25040fade02"
+  },
+  "trivia.food.08.1": {
+   "dur": 13.82,
+   "sig": "fc47549521975a5872a43474f9ba3ca896b94cd3d70aaf500a1d8bd50119b0e5"
+  },
+  "trivia.food.08.2": {
+   "dur": 15.12,
+   "sig": "f4a8ac8db9046380d9262a411b7480edcfc5e0cd4c7290dec1a31eebf58af091"
+  },
+  "trivia.food.08.3": {
+   "dur": 14.82,
+   "sig": "8661309cb1664c00a82b9e235ab0707c048b2a3192595f907acbdea95d66e685"
+  },
+  "trivia.food.08.4": {
+   "dur": 14.72,
+   "sig": "d40c74b7d6bd082538793fba4b66eae5746f0951af69cf87d5353c5df5c7b409"
+  },
+  "trivia.food.08.5": {
+   "dur": 15.22,
+   "sig": "6799fa7d13d2de693e4c734fdf39423854d362c90cd5da3878841f77e24da319"
+  },
+  "trivia.food.08.6": {
+   "dur": 15.72,
+   "sig": "2aeeb9d78f86243cbc74ca798fc604c072d6eb04413beb7f660bce258f1f17af"
+  },
+  "trivia.food.08.7": {
+   "dur": 16.93,
+   "sig": "34bcd550346881d447e72acb72863fdc8c280655f7b69766dac85609ee9712f9"
+  },
+  "trivia.food.08.8": {
+   "dur": 17.43,
+   "sig": "dfb622fb05039d9b47f4e94725fadf2199ec44e20dd52709d0bb45eeb7b23389"
+  },
+  "trivia.food.08.9": {
+   "dur": 16.52,
+   "sig": "432fd34fc8052e72362d098849357b4d3ab4df8f3a8258f0fb20e63953d0caca"
+  },
+  "trivia.food.09.1": {
+   "dur": 15.72,
+   "sig": "76a6f9b920b0007c8042af15d2e6be32e1993d254d3c2acd978c571c3a1c8bfd"
+  },
+  "trivia.food.09.2": {
+   "dur": 17.82,
+   "sig": "09febe8c498ba44ff78376a7b87a14c0ba703e39ac45c97244d66e94f2a03953"
+  },
+  "trivia.food.09.3": {
+   "dur": 14.72,
+   "sig": "36fc889fd59fcc3baacff2486d234eb2653901fdca8df1b42ab002d2dabea828"
+  },
+  "trivia.food.09.4": {
+   "dur": 19.32,
+   "sig": "eebde1a44a8ae59b4d8779c37d4f9ad9f1eede7d8997eadbd8c51b4647305a00"
+  },
+  "trivia.food.09.5": {
+   "dur": 17.32,
+   "sig": "fd1d720f7f194639e5f036cb538b006a759a0da9e7ce5316228630351f63fc90"
+  },
+  "trivia.food.09.6": {
+   "dur": 17.52,
+   "sig": "87c88118aa046e7a5105f3b0e70a3551fcc6f9fac79bc63c3e0b1ba6ff46b2f0"
+  },
+  "trivia.food.09.7": {
+   "dur": 14.42,
+   "sig": "c30e0b40c297188ad42d4d753ed8ffd9385f2e2bf382cc62fa9f16351f11690c"
+  },
+  "trivia.food.09.8": {
+   "dur": 16.32,
+   "sig": "4f69595ec43f19a0f92f3d81d3ed4cd2acbfe379a3c6366e0d74e23dc5213a28"
+  },
+  "trivia.food.09.9": {
+   "dur": 16.43,
+   "sig": "2c7ad78792af8d8eff891f85e47df84e375e4e82f92e8e91d051f41c426c8b88"
+  },
+  "trivia.radio.long.econ.01.1": {
+   "dur": 14.32,
+   "sig": "75366bd4054ba17a459df192f3316bf516c2cbf93e93d34bf112e9a3e7abb70f"
+  },
+  "trivia.radio.long.econ.01.2": {
+   "dur": 13.32,
+   "sig": "e66199a7dec2cd2e7ebbf2816900ccd9282381c088d4fedc070587a9c0a50752"
+  },
+  "trivia.radio.long.econ.01.3": {
+   "dur": 13.52,
+   "sig": "fb22a4790b421131b7f7b17b7320edfd39c8dfe6dc64ecf700a78bea7b23e4ec"
+  },
+  "trivia.radio.long.econ.01.4": {
+   "dur": 19.43,
+   "sig": "9b81c58ad5c267bd6e764b9a58838e00312858fc803feb96c13f3fef5cb2aabd"
+  },
+  "trivia.radio.long.econ.01.5": {
+   "dur": 18.43,
+   "sig": "038d8a5edf47389ce34eed04f335d15e0c5d63395dc6226fa2cd6719de3dacc5"
+  },
+  "trivia.radio.long.econ.01.6": {
+   "dur": 15.62,
+   "sig": "491e9f3bc1c27c8ca988917484942bd308d069333916cd309ee932dfb29c899b"
+  },
+  "trivia.radio.long.econ.01.7": {
+   "dur": 15.42,
+   "sig": "e0792ba5325112c98e7b534568fda6059d42e95f2b3fab880a582c2e3ef6962b"
+  },
+  "trivia.radio.long.econ.02.1": {
+   "dur": 15.12,
+   "sig": "c9f396fa4b3efe9fbbb347ba16e1edd197e0ecbaa62067e82653944ce751df8f"
+  },
+  "trivia.radio.long.econ.02.2": {
+   "dur": 20.72,
+   "sig": "3ba581ae5401c0cf14eaa97094f96141d761888d457c0395893ff9ca6b5da713"
+  },
+  "trivia.radio.long.econ.02.3": {
+   "dur": 19.02,
+   "sig": "9931fab4f2f87beca8425dd657e5015af9a4f631478e2f23e6a4b81084f096b8"
+  },
+  "trivia.radio.long.econ.02.4": {
+   "dur": 11.62,
+   "sig": "ff1cabd25c230a4179146b546d642f33d0e9f3e27c729ae0553737555789f71b"
+  },
+  "trivia.radio.long.econ.02.5": {
+   "dur": 14.62,
+   "sig": "91d91e426e24dadb16a3a3cc2b2d1679dd827641ddbcba3e4514549377668106"
+  },
+  "trivia.radio.long.econ.02.6": {
+   "dur": 16.12,
+   "sig": "312dd949982a3b874e0bf0f5bf56327242057eb8f4b38d4548dda072200b5b6b"
+  },
+  "trivia.radio.long.econ.02.7": {
+   "dur": 17.32,
+   "sig": "5f69d13b1a075b28d74b0b2cdb9819597ef6d1db07f98ecd9fa5ef31ae40eca2"
+  },
+  "trivia.radio.long.econ.03.1": {
+   "dur": 12.42,
+   "sig": "0bd2d57e008cd068d9c4c241f842605b58d607f66c52a336b9bee73bde222e64"
+  },
+  "trivia.radio.long.econ.03.2": {
+   "dur": 20.22,
+   "sig": "d14a7aaa0f17ef093cd2726471592c29d2fa05e816a4221e9a1822764b6616a1"
+  },
+  "trivia.radio.long.econ.03.3": {
+   "dur": 14.62,
+   "sig": "399f04369a145018a9cb99796229d00a288bae5dc7a63e12f94a0c7007e77a7e"
+  },
+  "trivia.radio.long.econ.03.4": {
+   "dur": 15.72,
+   "sig": "f2345a12cc13046a73a4c2f4b3815f0746885c4ed828eaf742db2e6026b14778"
+  },
+  "trivia.radio.long.econ.03.5": {
+   "dur": 20.22,
+   "sig": "0ad9cf751d5f6ddb427747f401fcc66163f14d81b44a4d1d35d72f066b981d35"
+  },
+  "trivia.radio.long.econ.03.6": {
+   "dur": 16.22,
+   "sig": "d40d6a28c14e11d1f9b65e1328fc41cb31a44ffed26dc79cd652e0a39630e7af"
+  },
+  "trivia.radio.long.econ.03.7": {
+   "dur": 14.92,
+   "sig": "3da4fe731606672a8b1dc339d5641264e9afbb0633869d72cb832a7a1adf6cf4"
+  },
+  "trivia.radio.long.econ.04.1": {
+   "dur": 12.42,
+   "sig": "8d6e983e21b64fa1358c076fb7c1c4dd5a69ebad8af7a7778fab5b11fb4ec6eb"
+  },
+  "trivia.radio.long.econ.04.2": {
+   "dur": 19.82,
+   "sig": "ae51015a161bf3ea6816388cb43fc1cd25637f2c31befe814799273f1f90b3cb"
+  },
+  "trivia.radio.long.econ.04.3": {
+   "dur": 20.02,
+   "sig": "967b9536ea64eacd9bae33f5bede685c8d40801d2cb8c93615a97a149edf08ef"
+  },
+  "trivia.radio.long.econ.04.4": {
+   "dur": 16.82,
+   "sig": "8a6be44ecaa5a188affffeffd517a548d0275059e0987d32e1a9091fbe7b33d3"
+  },
+  "trivia.radio.long.econ.04.5": {
+   "dur": 10.12,
+   "sig": "eb0cc24cb8647efdf628d6965238f1d94bd1225ba158496fe406bca5dfe3cd8f"
+  },
+  "trivia.radio.long.econ.04.6": {
+   "dur": 15.22,
+   "sig": "40b4d068a09baf27d0cfa430aad2c50f8fb92a454d2cf401e8a84b9cedf2c542"
+  },
+  "trivia.radio.long.econ.04.7": {
+   "dur": 14.02,
+   "sig": "0de93f90fb525256979658ebb25044015dd3fdced6fe9969612855e9ecd4c16f"
+  },
+  "trivia.radio.long.econ.05.1": {
+   "dur": 14.82,
+   "sig": "f56a487c586ab1e533e6a67872be703dad84bfe1ef44b36f3e26930807db427f"
+  },
+  "trivia.radio.long.econ.05.2": {
+   "dur": 14.42,
+   "sig": "87ff32a25f12db6fe566e63d2401d8a285642ebee4ce8d3f4647f3dd795f6808"
+  },
+  "trivia.radio.long.econ.05.3": {
+   "dur": 14.92,
+   "sig": "d637a6f7a37e39fd28f992b745d2de3e691ad1ed7546d706844ebae04b919793"
+  },
+  "trivia.radio.long.econ.05.4": {
+   "dur": 21.22,
+   "sig": "ea25cfac1fa1b6b131f3cd87fed32960d4ee580e1dfcf416b9ffca706ef7912e"
+  },
+  "trivia.radio.long.econ.05.5": {
+   "dur": 20.82,
+   "sig": "0c64e2199883d570d316dec734ab3cb0107cc19e4ecdb0be2823265c90788464"
+  },
+  "trivia.radio.long.econ.05.6": {
+   "dur": 13.92,
+   "sig": "96adafd2b354263088a0983f638736b17c1fe0d5b6b5cb9f7c7dc73a6098eece"
+  },
+  "trivia.radio.long.econ.05.7": {
+   "dur": 14.12,
+   "sig": "3c80281c5bf29ba8c3841e3f313ab42b6aeb07e7b2e75085bc36792d93afa643"
+  },
+  "trivia.radio.long.econ.06.1": {
+   "dur": 13.92,
+   "sig": "5b9a3aaf27054bdf7fd90af92827209266d8920ab2fe72baf3ec412cd33bbbb9"
+  },
+  "trivia.radio.long.econ.06.2": {
+   "dur": 14.82,
+   "sig": "dddb667a266f6e625fcf39de5befff64dde8e8bbfcc843789b1a7d66742d0231"
+  },
+  "trivia.radio.long.econ.06.3": {
+   "dur": 17.02,
+   "sig": "50b5d98714cecdeff873f7d352769bcff396c0a68ce89be3d8b970330c355ba1"
+  },
+  "trivia.radio.long.econ.06.4": {
+   "dur": 18.43,
+   "sig": "143be8e9ca7373a4e246e5b2f1dc7e12e387082dc6d88dbdcbd1b24a130ac664"
+  },
+  "trivia.radio.long.econ.06.5": {
+   "dur": 20.12,
+   "sig": "2d0e12121a9d679d080c88c47201dc87e3544bd9860c7f413a3cbe4121e1e1a8"
+  },
+  "trivia.radio.long.econ.06.6": {
+   "dur": 15.62,
+   "sig": "482256217827b27a8083042fdf44d1aed881ac149e0a415b9ea1280578f37d47"
+  },
+  "trivia.radio.long.econ.06.7": {
+   "dur": 14.92,
+   "sig": "143d36a462cd35e3e343f8d8329e485913a867c0221bef30521202f643b9cedb"
+  },
+  "trivia.radio.long.econ.07.1": {
+   "dur": 15.82,
+   "sig": "26dbc562fcae62cce9638e7f8e1fbda284a5966ee2923b757eb62b7cde3722ee"
+  },
+  "trivia.radio.long.econ.07.2": {
+   "dur": 19.62,
+   "sig": "3e6cb76eb9c4907a508bb3fdfca22790373899ad08729d416a65e1f1ce31d752"
+  },
+  "trivia.radio.long.econ.07.3": {
+   "dur": 16.43,
+   "sig": "b5c26e721386c46a16089c9f6ae2523fef9b299db8380679135ecc76867f4c9c"
+  },
+  "trivia.radio.long.econ.07.4": {
+   "dur": 13.52,
+   "sig": "3c57bd2b4f230d3ffb79960f6840cdfb9286ad59d05fd1cd89e2a9717299d319"
+  },
+  "trivia.radio.long.econ.07.5": {
+   "dur": 19.02,
+   "sig": "c1daa80d5c56a06b923dbabc1186ae715475512b6ecd9d80fb0724e950d96e37"
+  },
+  "trivia.radio.long.econ.07.6": {
+   "dur": 16.22,
+   "sig": "74978c90cb42717aba71388b2daa677f8ef97c4ab37d785bebe01406c40ee3f9"
+  },
+  "trivia.radio.long.econ.07.7": {
+   "dur": 16.22,
+   "sig": "f58118092f76d42d38c5e6aeb7e65aa2cd4896ef9161e931e1c7d820de7d5c5d"
+  },
+  "trivia.radio.long.econ.08.1": {
+   "dur": 13.12,
+   "sig": "b2043ec5d60459356f5d55a6ee44ea1cc69ff5033343cdcd3749f9c2473875e4"
+  },
+  "trivia.radio.long.econ.08.2": {
+   "dur": 20.62,
+   "sig": "5460e8e984863eba6ba187404620b3e14a70d949e998b3d9f0ea7bdd9482d300"
+  },
+  "trivia.radio.long.econ.08.3": {
+   "dur": 18.52,
+   "sig": "4c99ebe9db8bae60821f8c089e8b17f97265d9e0ff739f52fe76eedb5fa4419c"
+  },
+  "trivia.radio.long.econ.08.4": {
+   "dur": 14.12,
+   "sig": "b206ef0e96c55f3842a7034fa3b19313d1f50b9f49e481a13ce929d2cc92dd67"
+  },
+  "trivia.radio.long.econ.08.5": {
+   "dur": 11.62,
+   "sig": "97025474dc8bf49425de09abc9c48c818cc02db215329d124b7e602c116642e8"
+  },
+  "trivia.radio.long.econ.08.6": {
+   "dur": 14.32,
+   "sig": "420665f90c532162d0493180b872df7a8e2ddfd23acba82e319b1aca83e4b408"
+  },
+  "trivia.radio.long.econ.08.7": {
+   "dur": 13.92,
+   "sig": "e6a3fdc07930c959429f819a9b52cdba632ddf172fa5847a7f7557e6a7593300"
+  },
+  "trivia.radio.long.econ.09.1": {
+   "dur": 11.82,
+   "sig": "7987459c4c7e13c9c9ee0d466411db8bbe416fee4249f57fd49cae18da309540"
+  },
+  "trivia.radio.long.econ.09.2": {
+   "dur": 20.32,
+   "sig": "1ed6b7bc450262ae693992f7d93fd915d023bea0adcba5aa9606e0c48ffecb57"
+  },
+  "trivia.radio.long.econ.09.3": {
+   "dur": 9.32,
+   "sig": "5c0e73aa0c4128c62d46beeaa3f50fa11bb6b04a4ef40ec0c7b76ffca2f2014c"
+  },
+  "trivia.radio.long.econ.09.4": {
+   "dur": 17.93,
+   "sig": "c40070d4f7650642d1c701fbdb37b76cadcee5be01f4fb56e21b1334a1ea980e"
+  },
+  "trivia.radio.long.econ.09.5": {
+   "dur": 20.72,
+   "sig": "85e22018f71b25548bf5413fd59c36cbed41017321b2d6b0a5500fe71b261e29"
+  },
+  "trivia.radio.long.econ.09.6": {
+   "dur": 13.62,
+   "sig": "68c94e0f8ff8f8ef7bc0fc3f11586ac9578df3510ca77d1a820d745a09ed9fc4"
+  },
+  "trivia.radio.long.econ.09.7": {
+   "dur": 17.22,
+   "sig": "7f6fffdeb9da796e96101f57eb23a52b9962d63755620c8924c9e437394f8ab9"
+  },
+  "trivia.radio.long.econ.10.1": {
+   "dur": 8.02,
+   "sig": "23ff13ca5874e0f04347f9d0f05f63cee9a1a59b00a5b7a690017ae47abd2ba1"
+  },
+  "trivia.radio.long.econ.10.2": {
+   "dur": 21.82,
+   "sig": "a03a2f328bfdced962c69d55411053388ea93bbc3d2111782e92feeebaf1cc13"
+  },
+  "trivia.radio.long.econ.10.3": {
+   "dur": 16.02,
+   "sig": "57e8ae46ef2e104874c7573e916b750b955ee56e5a1427c45dbcd9d96664fa0c"
+  },
+  "trivia.radio.long.econ.10.4": {
+   "dur": 19.82,
+   "sig": "894c61617bacf97b35080a225872dc509b59abe64f427f4f3037b7c68621f2e0"
+  },
+  "trivia.radio.long.econ.10.5": {
+   "dur": 19.93,
+   "sig": "2ae7aea092e13ef3bbf1d567df8ddcf924cda6ed16ce7950155b87ebac8d9a59"
+  },
+  "trivia.radio.long.econ.10.6": {
+   "dur": 17.02,
+   "sig": "8100e8d08b13e6c884e93d3ee8596743650316c5bc032e27b511d093a984c912"
+  },
+  "trivia.radio.long.econ.10.7": {
+   "dur": 15.12,
+   "sig": "45dd581a3b5b4e24e9021b07011db9b039209ad38072ff0b121232464a1cdd9e"
+  },
+  "trivia.radio.long.econ.11.1": {
+   "dur": 14.42,
+   "sig": "237161799c57869f7f7a56d4f57f118557236008cc415e536d351909f3ed9f69"
+  },
+  "trivia.radio.long.econ.11.2": {
+   "dur": 19.52,
+   "sig": "c9b71212aad453bb4f3f5b44c216ae2e58005f372bf21e7b91036f3e3e08d535"
+  },
+  "trivia.radio.long.econ.11.3": {
+   "dur": 17.12,
+   "sig": "58c6c0a743a3b435fea6f4adf6ba1678bc56d617944c49f13d92ffb428d2c550"
+  },
+  "trivia.radio.long.econ.11.4": {
+   "dur": 15.52,
+   "sig": "d4237263a0bda56a2176c9e7e5f586e9fb3ecca34c2be0f213462c1eb96b3148"
+  },
+  "trivia.radio.long.econ.11.5": {
+   "dur": 19.93,
+   "sig": "12a111cc3520b2666a12ea9825bd8396c9f1fd1c4cfbeef822cdd2538b475a91"
+  },
+  "trivia.radio.long.econ.11.6": {
+   "dur": 14.22,
+   "sig": "161c57a2d1684372c035988321a7be2b95d120a57f1b30f03162f065bff25fba"
+  },
+  "trivia.radio.long.econ.11.7": {
+   "dur": 19.52,
+   "sig": "47c8e688f59ab87ec9963e8d566b5520f7bd040dfb677f2816bd3b8489e07d70"
+  },
+  "trivia.radio.long.econ.12.1": {
+   "dur": 11.92,
+   "sig": "55e85f93f3846009c791029adc598429dae4c8044816bf9c56633920787398ae"
+  },
+  "trivia.radio.long.econ.12.2": {
+   "dur": 15.42,
+   "sig": "0e9dac43612e79c1429d25e1279afa877083da7590c9d8beb6364f7b33a6d7a6"
+  },
+  "trivia.radio.long.econ.12.3": {
+   "dur": 13.92,
+   "sig": "337c74c83c502819adfa813715b644dba97492f16e931cf6d806d97061e93b10"
+  },
+  "trivia.radio.long.econ.12.4": {
+   "dur": 19.32,
+   "sig": "36201f1c5b42d54dc4aa15aebcec4e460a285b77d925d2de34d4a7eec24b77a2"
+  },
+  "trivia.radio.long.econ.12.5": {
+   "dur": 19.22,
+   "sig": "c2aa4ad839335ab6e72ff395ea4752e639f46fd628f29180be4e69ced37a4e8e"
+  },
+  "trivia.radio.long.econ.12.6": {
+   "dur": 17.82,
+   "sig": "15980ace30aeda8505383762ff66d59c3e7d4c8237e4ad5523212ef855dc5b9e"
+  },
+  "trivia.radio.long.econ.12.7": {
+   "dur": 16.02,
+   "sig": "e28a9314f3c4c3280ad3c6735d84fb5ab1a01e4959705df6d73af508a3e42f67"
+  },
+  "trivia.radio.long.econ.13.1": {
+   "dur": 12.32,
+   "sig": "a2467d88aef94191021722d1c5efd40ffa31b049f5a742dbd2ab49ae44fa3ce3"
+  },
+  "trivia.radio.long.econ.13.2": {
+   "dur": 19.22,
+   "sig": "90d522ead3a995ae4beb4cc195c0d1621d43dde277f99e73d3c5267f411dc737"
+  },
+  "trivia.radio.long.econ.13.3": {
+   "dur": 18.12,
+   "sig": "d1225c3d55ee17fd2f27e94b6f738442a47bcdd138ef3dd2ca7f17afc0c98811"
+  },
+  "trivia.radio.long.econ.13.4": {
+   "dur": 18.12,
+   "sig": "159d483e23de90ad17ade7b93389ce70f0f9fb75e4ba6f79ade5a4ab5895c698"
+  },
+  "trivia.radio.long.econ.13.5": {
+   "dur": 18.43,
+   "sig": "58ea4ffdb84cbf93adc38fc371f9b6d2fa4b06c7e0d53d922d34f19916a4f7bf"
+  },
+  "trivia.radio.long.econ.13.6": {
+   "dur": 16.93,
+   "sig": "40f2fe9119fa10b02cc3c74cd56a374a1164fd5d2c9ba9f4820d25efce45cb12"
+  },
+  "trivia.radio.long.econ.13.7": {
+   "dur": 10.32,
+   "sig": "e809889ad966acba5a8c8af65945195f85a9bcf34a1de831f636e6ed246935b4"
+  },
+  "trivia.radio.long.econ.13.8": {
+   "dur": 16.02,
+   "sig": "68c22802a0cbbe0ab7f878d2e21b0d5998fd0d3649bc1eca3db0fe92c2ecd3f1"
+  },
+  "trivia.radio.long.econ.14.1": {
+   "dur": 15.22,
+   "sig": "97923c5ad9661836891391ea5c78ab2aef00c7a7c2c1d04fb9e403edc95ea56c"
+  },
+  "trivia.radio.long.econ.14.2": {
+   "dur": 19.72,
+   "sig": "cfb9a0bd54679be602e3538b2b87ae51e7f1a20bc7db13bbfdc85e78265407ab"
+  },
+  "trivia.radio.long.econ.14.3": {
+   "dur": 19.72,
+   "sig": "099ec81261cc4fcc43813060eeeff512a6585e511249f7cf1f42e0610b73e29e"
+  },
+  "trivia.radio.long.econ.14.4": {
+   "dur": 18.62,
+   "sig": "58b8a886577e18e2eb2d39b5f8a651af51d75d83387c275abfe65903defca4e4"
+  },
+  "trivia.radio.long.econ.14.5": {
+   "dur": 16.82,
+   "sig": "925e904ccefcce256b84ce98072cba29fcac0a947c9f143b3cead4f2e4aaf970"
+  },
+  "trivia.radio.long.econ.14.6": {
+   "dur": 16.52,
+   "sig": "6c4f46926ac2f0285f2343032ea7ed05875f424898ab1ebb7dbf3b7f475e6f27"
+  },
+  "trivia.radio.long.econ.14.7": {
+   "dur": 9.12,
+   "sig": "8fabd88bcabea0ad1b48bac5295b8031786895b3266e551157261a360f43fe00"
+  },
+  "trivia.radio.long.econ.14.8": {
+   "dur": 11.62,
+   "sig": "3e9020221751db495cd83da0333d7af5d0b1cd53c835f2eb597a45311e38475a"
+  },
+  "trivia.radio.long.econ.15.1": {
+   "dur": 10.32,
+   "sig": "1e88e26c76a59b7413f089d8a2634c33a53973afaf1541b731f144a6dedf426f"
+  },
+  "trivia.radio.long.econ.15.2": {
+   "dur": 21.02,
+   "sig": "3bc79bc82c293617f505f286602575671af1effb775d0bfb8dc64a7566b27490"
+  },
+  "trivia.radio.long.econ.15.3": {
+   "dur": 17.43,
+   "sig": "ae382cca9ae1543d0ac116571044f6d2fd056f2dbc36a94c516b59f6a439277d"
+  },
+  "trivia.radio.long.econ.15.4": {
+   "dur": 15.82,
+   "sig": "85c70d9a99237bca79bfac5332e19266ed4a82dc0e1fdf0f4cf1948e4d4a5de1"
+  },
+  "trivia.radio.long.econ.15.5": {
+   "dur": 19.72,
+   "sig": "a210caf5111fcb42688cacd371e52eabbea7e95ee736c790e6b1dcf09277a4fb"
+  },
+  "trivia.radio.long.econ.15.6": {
+   "dur": 18.02,
+   "sig": "7e3ce2f53c6d12a47dc6a3d3fd7078439d31fccb7891216925fe0b283556c4e6"
+  },
+  "trivia.radio.long.econ.15.7": {
+   "dur": 9.82,
+   "sig": "21ecfb54e6d46f1903671e48770e5ffd36ddddc4de0c5e930bb8eb24ab3cc803"
+  },
+  "trivia.radio.long.econ.15.8": {
+   "dur": 16.62,
+   "sig": "dad7821fb77aa6443f2eab485c84cd7696c62ebad7903f84c1f35ec97a478bbe"
+  },
+  "trivia.radio.long.econ.16.1": {
+   "dur": 14.62,
+   "sig": "23d53e1e3456f8aee7950fe6cbb58219124b53ff8b7eb751446e6366f7b5c370"
+  },
+  "trivia.radio.long.econ.16.2": {
+   "dur": 17.22,
+   "sig": "d0dbc9f69e65b9c55800e2e625333eb6cf394ae93aa58bb3db49726ce10f2b3a"
+  },
+  "trivia.radio.long.econ.16.3": {
+   "dur": 20.02,
+   "sig": "0a37ebb986934158917332f48a005a8b46d9ed937652977baa9d05406d2c0f0f"
+  },
+  "trivia.radio.long.econ.16.4": {
+   "dur": 19.32,
+   "sig": "c4b51c3266e066788482988880022ec7a8c9dea2b7473ca0eaf2b14809387161"
+  },
+  "trivia.radio.long.econ.16.5": {
+   "dur": 18.93,
+   "sig": "2294330c1d8cd37844cb018f377b3f05012209cfdf5b6deb8574ca3d316151f9"
+  },
+  "trivia.radio.long.econ.16.6": {
+   "dur": 16.12,
+   "sig": "5bc522a3a9b3b09acc79092c6ab03a1e3aac9ea42f53fb810e649775cf7d0d0d"
+  },
+  "trivia.radio.long.econ.16.7": {
+   "dur": 9.92,
+   "sig": "55d95ad05d1600f5b6de8d49ad0d027080dd5e0631922e7e13e859dc452da534"
+  },
+  "trivia.radio.long.econ.16.8": {
+   "dur": 14.52,
+   "sig": "dc0fb3315b18957de3af812d5bd04eccc2a6c403853e1006b6580cc55157d900"
+  },
+  "trivia.radio.long.econ.17.1": {
+   "dur": 11.92,
+   "sig": "91bce51e095fe1797305e966f66b5d0262afc0171ef0b2a3c5314f56d0c28121"
+  },
+  "trivia.radio.long.econ.17.2": {
+   "dur": 19.52,
+   "sig": "d3977c6993edf2f869c59029d49712819d5f1c3b3a2dec50e41a91f34e8a94d2"
+  },
+  "trivia.radio.long.econ.17.3": {
+   "dur": 16.22,
+   "sig": "37513aaf526527c3ad76338372079701f2c516eead1a7da75bf2bee60f4fab7e"
+  },
+  "trivia.radio.long.econ.17.4": {
+   "dur": 15.82,
+   "sig": "a08759373227cc2582eceea9383364761c3c85068f1b7523e7c370671235d7ce"
+  },
+  "trivia.radio.long.econ.17.5": {
+   "dur": 19.93,
+   "sig": "cfa4232fd26679d02674094699c7a91ccbda88d36d31208f87db9924d507ad1e"
+  },
+  "trivia.radio.long.econ.17.6": {
+   "dur": 18.82,
+   "sig": "0ce3eeae842b8ce1a1eea3abfba2ef84744ef019ea691b40d4bbf31b75722b75"
+  },
+  "trivia.radio.long.econ.17.7": {
+   "dur": 13.12,
+   "sig": "aa2b513570319d2d12f1f00991b095ac4256ba73f76e127580d27e842b4add09"
+  },
+  "trivia.radio.long.econ.17.8": {
+   "dur": 14.82,
+   "sig": "346532f3842011cdccd9daf0cb45a17d8e687c6952e32c8a9c718d2e9e0ef96d"
+  },
+  "trivia.radio.long.econ.18.1": {
+   "dur": 12.62,
+   "sig": "9fc5fb2a4a505b8029304ed3cdb4ca20a7d538e9698ed9df2f357a961510ac6c"
+  },
+  "trivia.radio.long.econ.18.2": {
+   "dur": 18.52,
+   "sig": "1e71785a88742066d51a53fdf33c3b491713dbdb9a324feae2386cfb5008fffb"
+  },
+  "trivia.radio.long.econ.18.3": {
+   "dur": 17.82,
+   "sig": "5fdd29f2734a5aaa54251be72b5c9c1948d11570d583bb730cb42fb5975b40f7"
+  },
+  "trivia.radio.long.econ.18.4": {
+   "dur": 17.72,
+   "sig": "175faada720a1f328251c721dd5d8055edec85e97af497fba78513ed81eb920b"
+  },
+  "trivia.radio.long.econ.18.5": {
+   "dur": 19.82,
+   "sig": "0a504996ce979ed3c64b193663f03d327a30ac0149b0f1227d5717c75bd6525a"
+  },
+  "trivia.radio.long.econ.18.6": {
+   "dur": 13.82,
+   "sig": "6dcd50c6dfd886eebb43258c318d06bbf58e8d89e1503df2433ccb24f745b084"
+  },
+  "trivia.radio.long.econ.18.7": {
+   "dur": 14.42,
+   "sig": "aa31444e1e05ae8b927ef515e368496aaa70f70087bb895f51228bf78e54557f"
+  },
+  "trivia.radio.long.econ.19.1": {
+   "dur": 11.12,
+   "sig": "e3b128164a43534e750d0937a738fbef0200d34462583e7b0503908206d42664"
+  },
+  "trivia.radio.long.econ.19.2": {
+   "dur": 18.93,
+   "sig": "ac3ca593ddfe5923dba17a872148c56ad6a70ce2954c799fd5911ffea32862d4"
+  },
+  "trivia.radio.long.econ.19.3": {
+   "dur": 19.12,
+   "sig": "5b88a3c8d48f48f143112ed7b4a410c07228432fb1bdd4740b66d3c4d64afd47"
+  },
+  "trivia.radio.long.econ.19.4": {
+   "dur": 17.02,
+   "sig": "6e75039849a863ab0b1dfb88402cb4e9e9d60280e006929d182a9edd4a8098cc"
+  },
+  "trivia.radio.long.econ.19.5": {
+   "dur": 16.43,
+   "sig": "621992d49129d50d26131e16ad1ca2451be1796624f5b34b3c1de8d79acd00e3"
+  },
+  "trivia.radio.long.econ.19.6": {
+   "dur": 16.12,
+   "sig": "704ba066e56c6c208c1fb90ebeb7f518a54fdd73d4891c802bd63c755d324376"
+  },
+  "trivia.radio.long.econ.19.7": {
+   "dur": 15.02,
+   "sig": "6c4053107836f90c27606f2396153999196224f7133390d976da0e53bd0ef50b"
+  },
+  "trivia.radio.long.econ.20.1": {
+   "dur": 13.52,
+   "sig": "5664f0647d569bc96aa357687867574befdf5602e91d4341253526cfd3fcdf26"
+  },
+  "trivia.radio.long.econ.20.2": {
+   "dur": 21.42,
+   "sig": "8f9e7c36623edb40999fd9c5e7582c60ed110b9193ca8800afd0cad4de6510f9"
+  },
+  "trivia.radio.long.econ.20.3": {
+   "dur": 19.52,
+   "sig": "75db8c9e56f99a532571c0ebc74dbc8b14ebf80942147a51388082b23f669f8c"
+  },
+  "trivia.radio.long.econ.20.4": {
+   "dur": 18.82,
+   "sig": "b14b2f37f3188d41c216d8277e68bcc50da3ff6a64c3115f85633ac97a742b2b"
+  },
+  "trivia.radio.long.econ.20.5": {
+   "dur": 18.62,
+   "sig": "be36559ba6b0809ec6d807b0d454f32968112bf3b25d9f1e1d6b3cae4c6b996c"
+  },
+  "trivia.radio.long.econ.20.6": {
+   "dur": 10.23,
+   "sig": "2a8b3bd1753c7cf46514bcd050d4c68939214526c57c4743633e6180f54a76af"
+  },
+  "trivia.radio.long.econ.20.7": {
+   "dur": 14.82,
+   "sig": "02ac8fdb912fb1728e9ace5a15401e87d95437ed901d1657b4cb3b090ffde00a"
+  },
+  "trivia.radio.long.econ.21.1": {
+   "dur": 14.02,
+   "sig": "9e08fc26838fda2d56822bc1342e53c1bf304ba9a754584790d9333f03f3059b"
+  },
+  "trivia.radio.long.econ.21.2": {
+   "dur": 21.52,
+   "sig": "9a19fe48b1b661ef060179d7c5b4d40f9227eb2c73b89e1263a442a65478b7ae"
+  },
+  "trivia.radio.long.econ.21.3": {
+   "dur": 19.12,
+   "sig": "9b90bee23434afc633b652ad31d996bc7303e3301efd4817d875cd475736868f"
+  },
+  "trivia.radio.long.econ.21.4": {
+   "dur": 16.82,
+   "sig": "370abc14acbd3ad938c5697ac1111b7adc97ef9a6080cd01e98c5651ff210540"
+  },
+  "trivia.radio.long.econ.21.5": {
+   "dur": 18.22,
+   "sig": "7ebc54095346bf17364e5390a4f5cd709ec69a373977e251c4770cd5d08400d7"
+  },
+  "trivia.radio.long.econ.21.6": {
+   "dur": 16.72,
+   "sig": "446e9cd7578ff6721ae219533ca40db599c82606eed7681c8584779682fecbb5"
+  },
+  "trivia.radio.long.econ.21.7": {
+   "dur": 7.12,
+   "sig": "ddbc4b9085a19f6cfbc690957eeb4418bbc8fd11aaa22a234af106eeb9da56cc"
+  },
+  "trivia.radio.long.econ.21.8": {
+   "dur": 15.12,
+   "sig": "4bb5459879e12cf4709863f6e2da43d85567b2ebd60c776e183789bb06dc3cab"
+  },
+  "trivia.radio.long.econ.22.1": {
+   "dur": 10.72,
+   "sig": "5e50872cd04b760beb0bbd69e6563a2a4600808c6fba165e78d5cdbf873df0fb"
+  },
+  "trivia.radio.long.econ.22.2": {
+   "dur": 20.32,
+   "sig": "804fa481c6d3991ffcf7c8b2b77ce56d7f630c6bcdf827b16a3e43ab9866204b"
+  },
+  "trivia.radio.long.econ.22.3": {
+   "dur": 19.22,
+   "sig": "a8c8f7e5bd8158c66d50358267626b142145bee7b27154a66a55f18ad73c5633"
+  },
+  "trivia.radio.long.econ.22.4": {
+   "dur": 19.02,
+   "sig": "fd38428e2fcd27e7fc914c52eaf017b7745730480034c3c9a5485a59945e9a0f"
+  },
+  "trivia.radio.long.econ.22.5": {
+   "dur": 18.32,
+   "sig": "1f4383c47e1646b323a01549facfc9a7fe4563ba29c3c8b23ac06dc15fa82cbd"
+  },
+  "trivia.radio.long.econ.22.6": {
+   "dur": 10.32,
+   "sig": "0de46692a27e73762bec90cb2fba49a652e424f67d93a65f7ceaa30eaf6d3dda"
+  },
+  "trivia.radio.long.econ.22.7": {
+   "dur": 15.42,
+   "sig": "58d677a65c7e45dc87f58a37dfa19ad41a5fb4188517fd12fb82c4dffd30c555"
+  },
+  "trivia.radio.long.econ.23.1": {
+   "dur": 12.72,
+   "sig": "444cf002abcf02f1c24134a4cae7489d19e5979e712642375de6fb5eac3ad49b"
+  },
+  "trivia.radio.long.econ.23.2": {
+   "dur": 19.82,
+   "sig": "a87494c92c6342e5341d6b6e395e79d8c007b162d2de9351d7625be7c2cb1f85"
+  },
+  "trivia.radio.long.econ.23.3": {
+   "dur": 19.72,
+   "sig": "7c51c8559e310258b84f7cf85ef96a777d805a78ccce5fb4445c074fc9490ea7"
+  },
+  "trivia.radio.long.econ.23.4": {
+   "dur": 19.22,
+   "sig": "4962150ab41ee160c79c972892aa5ba7b2c314ee04ede1844ae5aa1c64766fba"
+  },
+  "trivia.radio.long.econ.23.5": {
+   "dur": 16.82,
+   "sig": "df4f2a149b79ce5d6ab11e6e3e485b0723a16a9c2fc2041a7f43ca32ad3491c1"
+  },
+  "trivia.radio.long.econ.23.6": {
+   "dur": 13.72,
+   "sig": "ecd8cae035734cfb46780344c364d6bd697f8b298d3d24c2f3da4acef5f770d6"
+  },
+  "trivia.radio.long.econ.23.7": {
+   "dur": 6.42,
+   "sig": "b02545fd603e14f8dca9f1a2f98d93acb5dd94622434e2aca8c3afef80e70f07"
+  },
+  "trivia.radio.long.econ.23.8": {
+   "dur": 12.22,
+   "sig": "41e1520b2961e099688b1e101d539907dac1dfe5ddc662dfdc75dc4c8fd9486f"
+  },
+  "trivia.radio.long.econ.24.1": {
+   "dur": 14.42,
+   "sig": "d130c065e6af0f8c5a26bda4a6c4beb82b1ec262f22ecf6e3d471a18191876b1"
+  },
+  "trivia.radio.long.econ.24.2": {
+   "dur": 19.22,
+   "sig": "719aa402d8ea692ee10c10054c1ec19f200023e5ff3f2db8b18b11b1f8fcd2f7"
+  },
+  "trivia.radio.long.econ.24.3": {
+   "dur": 19.43,
+   "sig": "dbbb38f9ef9ecbbae7bbd226c04bac8103cd695ae18870f0dcf02977debc9eff"
+  },
+  "trivia.radio.long.econ.24.4": {
+   "dur": 19.93,
+   "sig": "ed5f6fd69f411522ca990d281fcfac9f594d3b2d80dc658f1291f9ef91ab0406"
+  },
+  "trivia.radio.long.econ.24.5": {
+   "dur": 14.72,
+   "sig": "8010aaa5c33fb02c4fce640c255a4ab2e4991b1b5781a0cbefe209a21fb96795"
+  },
+  "trivia.radio.long.econ.24.6": {
+   "dur": 12.62,
+   "sig": "ff0ed00ccc8972d49b6c8b20a9c21e06e72192e23ecce4e639a8142fd7ee5f56"
+  },
+  "trivia.radio.long.econ.24.7": {
+   "dur": 11.52,
+   "sig": "fb656eaf201b1ec50832d3445647f0fffff579fa5aeafe47ac1490a48269b2ba"
+  },
+  "trivia.radio.long.econ.25.1": {
+   "dur": 12.62,
+   "sig": "335825cc6e3d07991747e335e2a7897cf37fa523b1835bb7282ba8f8fbe4ca9f"
+  },
+  "trivia.radio.long.econ.25.2": {
+   "dur": 16.43,
+   "sig": "73f6d5d16f2c90f5240550191512545fa46de64b8d5497753d040378a60ff0cd"
+  },
+  "trivia.radio.long.econ.25.3": {
+   "dur": 17.52,
+   "sig": "35b57b78a40ce4e14091e6ee0d5ff692671ecedba99bc3a3310eff5a4151df8a"
+  },
+  "trivia.radio.long.econ.25.4": {
+   "dur": 18.32,
+   "sig": "bf8bf5b0e719e148bdeb11faec088a0c7a1bc9ca3087cbd4742d879578538309"
+  },
+  "trivia.radio.long.econ.25.5": {
+   "dur": 17.72,
+   "sig": "a025bf95a2b9308c51937a1a5349b67d1d3023662cc2861a7e45e5b962c8447f"
+  },
+  "trivia.radio.long.econ.25.6": {
+   "dur": 16.22,
+   "sig": "58c17799a7518a64864d949c18347724c5731036786ec8ecab26802b1eb1b2b5"
+  },
+  "trivia.radio.long.econ.25.7": {
+   "dur": 8.23,
+   "sig": "c8acbef042d17ad588604fbb188dbd92e96e8f1e18a5848e200287b332b10132"
+  },
+  "trivia.radio.long.econ.25.8": {
+   "dur": 10.42,
+   "sig": "d6cd306820205c52b117925c74ee4d10c47f155e15991eb454e639809c4de9e3"
+  },
+  "trivia.radio.long.econ.26.1": {
+   "dur": 13.52,
+   "sig": "48b4527b2710705d2b32bb3155f09cd262f60f7d5daaaa84205aad9d6b7884d1"
+  },
+  "trivia.radio.long.econ.26.2": {
+   "dur": 18.62,
+   "sig": "af2b76f99f80d73422ca7a351fd9fd5f2865d30e5fed92af053469cebc12ef98"
+  },
+  "trivia.radio.long.econ.26.3": {
+   "dur": 19.93,
+   "sig": "c526a10178e7da1e79d4e92305f71e7c98c95384572df1bcba6b91a90107a8e7"
+  },
+  "trivia.radio.long.econ.26.4": {
+   "dur": 16.32,
+   "sig": "047078d8d13bb0bab95fffca8eedf3e2d6e56cbcf096ed71ff24953bd67cf7d4"
+  },
+  "trivia.radio.long.econ.26.5": {
+   "dur": 18.02,
+   "sig": "d391b65fad72ec06ee57028a056e4c031cc4a8e28a7fa8d8d3ef8b126ce07c7e"
+  },
+  "trivia.radio.long.econ.26.6": {
+   "dur": 14.62,
+   "sig": "d3a2a91cfb24b836e3806cc62f29278d3395f19a77e37866571c009d4bc8db41"
+  },
+  "trivia.radio.long.econ.26.7": {
+   "dur": 10.82,
+   "sig": "7239ec9f9b6ac721bae29649fd44dc89a59730411d0bac8a5d94180d6a6c33d1"
+  },
+  "trivia.radio.long.econ.26.8": {
+   "dur": 11.82,
+   "sig": "b0efe446a750432a572bcfe3d365d745e75f9f8c777e5ead613552bdc593929e"
+  },
+  "trivia.radio.long.econ.27.1": {
+   "dur": 12.82,
+   "sig": "d8d0f506ed8d3dcb33ab25c969f68d10f62ec4eadc269fe335060df90c41e37d"
+  },
+  "trivia.radio.long.econ.27.2": {
+   "dur": 18.72,
+   "sig": "f639d20e06edde7156402cee85e6aedee615d683c7635eb45b8ff2e938d27a31"
+  },
+  "trivia.radio.long.econ.27.3": {
+   "dur": 16.62,
+   "sig": "a372bca82501ba7cb2edb3e0b1e9db6f4636f3ce69b3a82445547e087bb0be24"
+  },
+  "trivia.radio.long.econ.27.4": {
+   "dur": 17.82,
+   "sig": "183599a56f2a77bd73abe174742628c75e13393434d084e44b03fd64aed1338d"
+  },
+  "trivia.radio.long.econ.27.5": {
+   "dur": 19.52,
+   "sig": "e5c071a179fb7da70f71476671f8d9599c6cf79e5a567b3a03a7b2664ae83946"
+  },
+  "trivia.radio.long.econ.27.6": {
+   "dur": 12.32,
+   "sig": "04186a367c234646b67d1a8a9fb8a487011b7b01ce649acdc70f0a3a95840282"
+  },
+  "trivia.radio.long.econ.27.7": {
+   "dur": 8.12,
+   "sig": "3624495e6b4ff303ece4691393c22008016fc312c1d1d05f95d3f2d6dbfa9861"
+  },
+  "trivia.radio.long.econ.27.8": {
+   "dur": 12.02,
+   "sig": "cc6d160af21c489bc970d7ef9d9c25da0bba6a7ea50d5332e554e4567674c645"
+  },
+  "trivia.radio.long.econ.28.1": {
+   "dur": 17.43,
+   "sig": "0103df809db00f31de25f2bfd65f20ec5262249dc9f1036927b0ad4fa5dd2180"
+  },
+  "trivia.radio.long.econ.28.2": {
+   "dur": 20.62,
+   "sig": "b7b7e41d7c00391750e6319920ea48cd355f1b96c686c430348950c76fa9d91a"
+  },
+  "trivia.radio.long.econ.28.3": {
+   "dur": 17.82,
+   "sig": "6cc857a7f9fa61109e0aed1778dfb822148ea976ff74f2d7a1cec85c6f042373"
+  },
+  "trivia.radio.long.econ.28.4": {
+   "dur": 20.22,
+   "sig": "dd5fd4003202c475a8872402c98eb03ebea503aa29e85f0ee503fa06a53e3caf"
+  },
+  "trivia.radio.long.econ.28.5": {
+   "dur": 16.52,
+   "sig": "058d289d6f4115c99c5e8791daa13a9e588804e31c5f8a3610fee8faf47bc50e"
+  },
+  "trivia.radio.long.econ.28.6": {
+   "dur": 7.52,
+   "sig": "8e82f67b95110712f571e7a26fd34ea1552465a126885c0251b861c22645a382"
+  },
+  "trivia.radio.long.econ.28.7": {
+   "dur": 16.43,
+   "sig": "89c776140473f3f3ecb0a60135b8ff725f98db97fa7da45e935b8fd04be59c70"
+  },
+  "trivia.radio.long.econ.29.1": {
+   "dur": 15.12,
+   "sig": "b2f768ccce2f0b3a7db271626e39e2f2fe05dff63077310bbe590b627902e79b"
+  },
+  "trivia.radio.long.econ.29.2": {
+   "dur": 18.62,
+   "sig": "86e4c82ece0dd83db9eb45e747a5ef470c4d7a09a79e03c96f55fcff51195930"
+  },
+  "trivia.radio.long.econ.29.3": {
+   "dur": 19.32,
+   "sig": "0943127e418188952b07993e8a5924559fb6f5f2008f2cfd5b5eb174051439ea"
+  },
+  "trivia.radio.long.econ.29.4": {
+   "dur": 20.12,
+   "sig": "370253fc512e5f23d0dbd51c03332c0d683bce13f56be9f7a72673467815ab0c"
+  },
+  "trivia.radio.long.econ.29.5": {
+   "dur": 19.12,
+   "sig": "8de6f1768e5267e9e426dbf747571cb65665b369510ef6d3c450d1d675a3c36f"
+  },
+  "trivia.radio.long.econ.29.6": {
+   "dur": 18.12,
+   "sig": "ecaac32b86361fe0d4a3636c7ef9695bc7505aab65c66ea973cbf85db40a449e"
+  },
+  "trivia.radio.long.econ.29.7": {
+   "dur": 12.42,
+   "sig": "6b34b74628f9bff17797ff5077586e0a11ca0b06bdbb0fe5e566c3ac5ac9b4d5"
+  },
+  "trivia.radio.long.econ.30.1": {
+   "dur": 14.52,
+   "sig": "b6ec827affe7ab97e824e9e73dc29c27ef18fc45d9f1faa4716dc1e1a12ac1ba"
+  },
+  "trivia.radio.long.econ.30.2": {
+   "dur": 16.12,
+   "sig": "f7d860c1c1afc4d3333af89cacda9f606adbe85f08dbc220009ccb75fd071d4b"
+  },
+  "trivia.radio.long.econ.30.3": {
+   "dur": 20.12,
+   "sig": "bb5a6b18b270f4e1a2d56bc4f19b7efa58189ae4520f31d5e60227bcb3e06842"
+  },
+  "trivia.radio.long.econ.30.4": {
+   "dur": 17.62,
+   "sig": "83af7b16a1a3366c181e9d1e43e4de432823a9b087373fbcfb57edaad7a606b7"
+  },
+  "trivia.radio.long.econ.30.5": {
+   "dur": 18.72,
+   "sig": "f18bd21de79dba9929dd6780c17f2c232251f10753e1df936a43d92e6f077296"
+  },
+  "trivia.radio.long.econ.30.6": {
+   "dur": 14.52,
+   "sig": "fea86039c5dbf111f35905a2b42f64956b10fd2153a1e5c1cce52065cc95e3d4"
+  },
+  "trivia.radio.long.econ.30.7": {
+   "dur": 18.52,
+   "sig": "e4c3a445ee37460a10ead5a8d7c4ac09287d07f7a00ace1f72adaee82b32e963"
+  },
+  "trivia.radio.long.econ.31.1": {
+   "dur": 15.32,
+   "sig": "c2283b7af2dc2b551da677c80ddac91b2323099c92a35099ba657cb289bcd37c"
+  },
+  "trivia.radio.long.econ.31.2": {
+   "dur": 20.43,
+   "sig": "0b314e706abbc88a6db2d13738f7fcce05e448c9f5f2a1c9a32a4962befd3724"
+  },
+  "trivia.radio.long.econ.31.3": {
+   "dur": 18.93,
+   "sig": "287c44a302be3889117c0de48b79714924a8f003d26fe09a9a6d323375823b0e"
+  },
+  "trivia.radio.long.econ.31.4": {
+   "dur": 18.82,
+   "sig": "e19ebe6fd9617006ba920b7244a38f8accf2592315bd82c7c8c967a300f0b476"
+  },
+  "trivia.radio.long.econ.31.5": {
+   "dur": 19.93,
+   "sig": "233ca7db899f4c25ca504d88a6ba9ac9f8487821e9e7b1094a42a965648b232f"
+  },
+  "trivia.radio.long.econ.31.6": {
+   "dur": 8.12,
+   "sig": "fb0771cb4e8f87b5c49682409174ffc1d15d434b8887fb4a630404dc6e224efd"
+  },
+  "trivia.radio.long.econ.31.7": {
+   "dur": 17.62,
+   "sig": "2b5648f4467522c4aa66a3999d9aa38d6b66bf614007f35f96c7bacc94deadca"
+  },
+  "trivia.radio.long.econ.32.1": {
+   "dur": 14.82,
+   "sig": "253062a8dce4c676b8273fde4a45e75dcbfbb240b1480c96130c3c8db0c6e91b"
+  },
+  "trivia.radio.long.econ.32.2": {
+   "dur": 21.12,
+   "sig": "df281000ee8df7fbc2646de473e7db0f85e63aa4bea4838b5ef28579a682a123"
+  },
+  "trivia.radio.long.econ.32.3": {
+   "dur": 17.43,
+   "sig": "9b86883f9a0aef950586ab547c525192afaeeb9c0d76f831a8c077b5d9d4af8a"
+  },
+  "trivia.radio.long.econ.32.4": {
+   "dur": 19.62,
+   "sig": "7aa25fcef103cbc2fe26f5b11d824863f71ae515ae57eafc2021f73afc7c6f9c"
+  },
+  "trivia.radio.long.econ.32.5": {
+   "dur": 17.62,
+   "sig": "eafe095953024b77cfbb118b4ac8d6e9d0f375be68189ea95b724d1cabc0e8bb"
+  },
+  "trivia.radio.long.econ.32.6": {
+   "dur": 11.82,
+   "sig": "b8c24af70722cf82afb5926e4b5d85822f1abbdafc50da74f2151922f0345ba8"
+  },
+  "trivia.radio.long.econ.32.7": {
+   "dur": 17.93,
+   "sig": "419162c114299b85ee448cc270195fc38aead00c751e0e8dafce01065faf895c"
+  },
+  "trivia.radio.long.econ.33.1": {
+   "dur": 15.72,
+   "sig": "bb30419dd67e07724ba2a76a8000726848a17912ab760832346ce594bad4a2d3"
+  },
+  "trivia.radio.long.econ.33.2": {
+   "dur": 20.12,
+   "sig": "196576296bb711533dfed8faec991fb25b5cabf4ec3386fb8f6f40b0c7cd64f2"
+  },
+  "trivia.radio.long.econ.33.3": {
+   "dur": 16.93,
+   "sig": "4dfa5e8a48f8f3269e2a9303bab603765a6b18d0c54a9ca67c96021cc20c71b8"
+  },
+  "trivia.radio.long.econ.33.4": {
+   "dur": 16.82,
+   "sig": "25d4e815aad8adbd318a966881b5c1462cf5bbde0b310f0fbf9bb74646463854"
+  },
+  "trivia.radio.long.econ.33.5": {
+   "dur": 20.32,
+   "sig": "0a0d0e69437e5b46620a4c0ff7f34e363cf9a5c108519195bda6227c8e57970d"
+  },
+  "trivia.radio.long.econ.33.6": {
+   "dur": 11.02,
+   "sig": "a8aae11d9a81d40ded23f39c50ceb8d55edf0390c11223a66b3838785896c58a"
+  },
+  "trivia.radio.long.econ.33.7": {
+   "dur": 9.73,
+   "sig": "6c0ba4de0b5b400ba50b9ef6bad6b7b24cef12e67e9ad20ebf8dbb58497dc712"
+  },
+  "trivia.radio.long.econ.33.8": {
+   "dur": 12.92,
+   "sig": "f7857dd5a2903f3357ca620ff15961bfc81b701a726c122afc1d55700697388b"
+  },
+  "trivia.radio.long.econ.34.1": {
+   "dur": 14.02,
+   "sig": "9006fd4c8d3af915c05e5db7f37d57e4fcde212bc6d89f73f2909c4511ebd5a1"
+  },
+  "trivia.radio.long.econ.34.2": {
+   "dur": 19.93,
+   "sig": "83f5b184be53b8b4442f9adc4d771df7adf3011ded9f3b2166047cfaa596d072"
+  },
+  "trivia.radio.long.econ.34.3": {
+   "dur": 19.52,
+   "sig": "96594760fc3d762c0842b9baeaa529ddfff73cdcf0c44eb193a5e3528903cb85"
+  },
+  "trivia.radio.long.econ.34.4": {
+   "dur": 15.22,
+   "sig": "372a056fa545073a0e82bf59af6a65214d88d66c10021ec3efa1fea135db393d"
+  },
+  "trivia.radio.long.econ.34.5": {
+   "dur": 17.72,
+   "sig": "ab19a1e877191edff0c8271e4d1c7623aeb6d569a583d3c7331c0205fa574513"
+  },
+  "trivia.radio.long.econ.34.6": {
+   "dur": 14.82,
+   "sig": "3dc4858c7efe0332a3e8de92a0d2766d2b3274ce938d553ee72e1db3f664d79a"
+  },
+  "trivia.radio.long.econ.34.7": {
+   "dur": 9.23,
+   "sig": "5843f6d41ebe3cd00a5d2e94bcd5f6df95f13a6b73be35fc59a9a75a9a5446df"
+  },
+  "trivia.radio.long.econ.34.8": {
+   "dur": 13.22,
+   "sig": "b957311c3e59cce09c81dd449f80521a8f5a5ac405b22e322abe3dc2306750a0"
+  },
+  "trivia.radio.long.space.01.1": {
+   "dur": 21.62,
+   "sig": "f522db240008111c7a0ac85687ae0a8f194bf2f6ff3f5fa904940323f9b4a9cb"
+  },
+  "trivia.radio.long.space.01.2": {
+   "dur": 13.12,
+   "sig": "fd8e7183c0f9c6b51b3f892729ebb14b33c9d4dd0680f9253b75fc936fa0cbd4"
+  },
+  "trivia.radio.long.space.01.3": {
+   "dur": 15.82,
+   "sig": "ef63751a7a9e5f05d050dd39e55336fba9ead6aa8507fc8eb52b012c9e97302f"
+  },
+  "trivia.radio.long.space.01.4": {
+   "dur": 21.42,
+   "sig": "2f6b5cbbc9b4bbc6cc87ab8bf14dd485dd54dae8123049c0309c7fc773ddf180"
+  },
+  "trivia.radio.long.space.01.5": {
+   "dur": 14.52,
+   "sig": "b0ab906ecc9a7a9202c4cbf21f91f2d92f9bb7b40d7c6dd2b70d3ce864e40a92"
+  },
+  "trivia.radio.long.space.01.6": {
+   "dur": 16.72,
+   "sig": "e432e11ef192284341dfd0cf55276f45ef5cd94492f9be78d81d4daa39130e09"
+  },
+  "trivia.radio.long.space.01.7": {
+   "dur": 14.12,
+   "sig": "be1db927fa4e15ae9a094d4364e9f0a9b654b2ad9f4d1c4b1d94270a92729015"
+  },
+  "trivia.radio.long.space.02.1": {
+   "dur": 18.82,
+   "sig": "e2c8a637c2c079e515f5536fbffe26f2e4ecc9282ffe889332b5862c428bcad1"
+  },
+  "trivia.radio.long.space.02.2": {
+   "dur": 23.32,
+   "sig": "dc8bd381d404d5d97781725f3c27192a962144949018d0dea986e302d77ae39f"
+  },
+  "trivia.radio.long.space.02.3": {
+   "dur": 16.72,
+   "sig": "e2667005a621007d317c970d02e2098c845036681333e5d01991ea8e2786cd18"
+  },
+  "trivia.radio.long.space.02.4": {
+   "dur": 12.52,
+   "sig": "6657490b138cb14c6f37eb7245975304cae919c511fc4fc41e5e06aa511dcf7d"
+  },
+  "trivia.radio.long.space.02.5": {
+   "dur": 20.62,
+   "sig": "7a1e9951a4de2b8cd9ce5eff608977f34a6717ed384cfabb6aa941628f0f529e"
+  },
+  "trivia.radio.long.space.02.6": {
+   "dur": 13.12,
+   "sig": "17ec4e2ec79f708d94a645e25b3078da093f1732a0bef6d3153ecef190aa38d1"
+  },
+  "trivia.radio.long.space.02.7": {
+   "dur": 25.02,
+   "sig": "744631a9d00dff3a60a82eef8516d3827e145890fd8ee1765e3ab7aebbbd657e"
+  },
+  "trivia.radio.long.space.03.1": {
+   "dur": 19.02,
+   "sig": "21b27d62309e6354336b7d9dda36c875c28d397123d71ff7eb68ed5f0f42e051"
+  },
+  "trivia.radio.long.space.03.2": {
+   "dur": 13.62,
+   "sig": "478da8c2a260bfcb11e693ef28fd078eccf11996593af297f260328c26ae78ab"
+  },
+  "trivia.radio.long.space.03.3": {
+   "dur": 20.32,
+   "sig": "30b70928236723e25b2607deb71b4fe81cf700fc6087e2a4f3f9e106d8e7de3e"
+  },
+  "trivia.radio.long.space.03.4": {
+   "dur": 13.92,
+   "sig": "8385287b2d5d2478160e06a0a424923b36092b3a958057923216ea1de06403c6"
+  },
+  "trivia.radio.long.space.03.5": {
+   "dur": 14.72,
+   "sig": "894ed2b466dd6e9c7d3b90e4bf96c4450ab3192fdbc4b6d10edf2e324f44f60b"
+  },
+  "trivia.radio.long.space.03.6": {
+   "dur": 26.32,
+   "sig": "932b944ff0b12b36083a0711fe9d48e72d9f7f5cf6ccfa964ef42424d9dba722"
+  },
+  "trivia.radio.long.space.03.7": {
+   "dur": 14.12,
+   "sig": "7670bc4c802415d7a1f3fba4eb80f68705cc0656a400b70ee7075878b5c66185"
+  },
+  "trivia.radio.long.space.03.8": {
+   "dur": 16.72,
+   "sig": "c5a8f43f0b48f3286f57f5f510f06bc311e2985f72c6d9d385ade031c36a2110"
+  },
+  "trivia.radio.long.space.04.1": {
+   "dur": 19.62,
+   "sig": "f918ba1716bb8f5beeb6faedaad78d744f142b61a44c6a4ddd82ea4a397a3e2a"
+  },
+  "trivia.radio.long.space.04.2": {
+   "dur": 22.12,
+   "sig": "f91fe9ddb24c9d0ecc671f793bea16e3d049cbb8b414b89e7b70e664c9ecdbb5"
+  },
+  "trivia.radio.long.space.04.3": {
+   "dur": 24.62,
+   "sig": "cc5ad16982d73f4fcc16e0f53e1e1ecb61f2f7d763b7b783e8a05817c24e7353"
+  },
+  "trivia.radio.long.space.04.4": {
+   "dur": 16.02,
+   "sig": "ac3731ebfb0a683099315c3ae0c66198184f9dbf2fc51d9624c598f222d3748d"
+  },
+  "trivia.radio.long.space.04.5": {
+   "dur": 12.02,
+   "sig": "19fa626ab9ca7c97008bb684186c9fee03ce55835e0bca3648437f690c3ae46a"
+  },
+  "trivia.radio.long.space.04.6": {
+   "dur": 15.42,
+   "sig": "def30bcbc6527bfafb58c363a5f07ac20a6ef9b58b44c86bc434571d7358c9bb"
+  },
+  "trivia.radio.long.space.04.7": {
+   "dur": 11.62,
+   "sig": "3a3df640f9a3a2838aa707c775c87c8a231b7df4a7d93c215e414625b7d23969"
+  },
+  "trivia.radio.long.space.05.1": {
+   "dur": 20.02,
+   "sig": "9751748f2fa5b2eda30ca72a7a8e06b0371783843fc10dd9078354a7156ffb55"
+  },
+  "trivia.radio.long.space.05.2": {
+   "dur": 17.72,
+   "sig": "35a88957112277249ecfc69f3d84e89c9e2bb0b1e040004dc6b85aad852ea1ca"
+  },
+  "trivia.radio.long.space.05.3": {
+   "dur": 14.12,
+   "sig": "bede3d398a59f730b0695bff2d3724a123ad7cb42f993725ad399507854fe363"
+  },
+  "trivia.radio.long.space.05.4": {
+   "dur": 22.12,
+   "sig": "b2ac44493c2a24089278610b1fe966768a587784b9ecf98158eace7034806958"
+  },
+  "trivia.radio.long.space.05.5": {
+   "dur": 22.02,
+   "sig": "68f1052274432874b25170a335748daee7eaebd5cc810f5aa0189cf5744a5dcd"
+  },
+  "trivia.radio.long.space.05.6": {
+   "dur": 11.92,
+   "sig": "b212e598c0623adf740ec2c34752f118e37330b69ca2c3bfec32bbc260a5457f"
+  },
+  "trivia.radio.long.space.05.7": {
+   "dur": 14.72,
+   "sig": "63c01b80453d6c0079cd9dd5f00cf67a50eebd66d2182c64b67f1ee402fd379f"
+  },
+  "trivia.radio.long.space.06.1": {
+   "dur": 22.72,
+   "sig": "7a1e0ca977f25fc0f096ba205909794483e6d9801ee2492d13789a39dfed2d34"
+  },
+  "trivia.radio.long.space.06.2": {
+   "dur": 15.02,
+   "sig": "73b11a416929e0e2541f380e9735497e445b48976d9ad526574a81943426bf0e"
+  },
+  "trivia.radio.long.space.06.3": {
+   "dur": 18.02,
+   "sig": "ebb092ebc9d7a28b6ba8da2f36764e1db9efb4006d0b5fea7980adedf6586318"
+  },
+  "trivia.radio.long.space.06.4": {
+   "dur": 25.72,
+   "sig": "85a8d07f56b9208c93394e55d61017fe7d17a37fc7d3213d8b0eabfaafbfe54d"
+  },
+  "trivia.radio.long.space.06.5": {
+   "dur": 15.72,
+   "sig": "6981a3f4ac25599d2ff378369a29a4120cefa8b700ec490e671579c6b229609b"
+  },
+  "trivia.radio.long.space.06.6": {
+   "dur": 13.82,
+   "sig": "4eb334696347f85bf1437d265960b58b11ba8fbf35a5f339535c854c5376b010"
+  },
+  "trivia.radio.long.space.06.7": {
+   "dur": 20.52,
+   "sig": "0eee4acd1f4f6bc5c632074d76dc158f40b98d2cbe942480c57459223dd0feea"
+  },
+  "trivia.radio.long.space.06.8": {
+   "dur": 10.32,
+   "sig": "44d8c2f7bd106c1d1abc807d636c07d827cdac97fc44750efc818c0b1c62330d"
+  },
+  "trivia.radio.long.space.07.1": {
+   "dur": 14.72,
+   "sig": "e77446719c8b0ab22c80f5fb0c6fd80ffdcc619be8a1e3dae0213ebe503c4787"
+  },
+  "trivia.radio.long.space.07.2": {
+   "dur": 14.32,
+   "sig": "95a2d3e5785572d1880633e9a89d6b9cf9917cd00bb7efdd555aa71db7f58d73"
+  },
+  "trivia.radio.long.space.07.3": {
+   "dur": 23.72,
+   "sig": "7423f5f47476181b0f2f7bdaa149bed7f9c7d6d6e84df32d34657d77c097b483"
+  },
+  "trivia.radio.long.space.07.4": {
+   "dur": 12.02,
+   "sig": "6197db0913b922ea037466dc48ed2102d406a46cd5796fd022c9292246cb1975"
+  },
+  "trivia.radio.long.space.07.5": {
+   "dur": 13.52,
+   "sig": "684524cc3c2f15eea8939b4e2c6e100faa9178010248622f0cad7de550d80598"
+  },
+  "trivia.radio.long.space.07.6": {
+   "dur": 12.32,
+   "sig": "d1b2f2e257520294373204a01d6ad97677e1ab2c60cf2adf15fe1f9849bcb473"
+  },
+  "trivia.radio.long.space.07.7": {
+   "dur": 23.92,
+   "sig": "a34e7db8e3eddfc505d05aec30db9e327cf0a6ad958bd3f575c995442918e35a"
+  },
+  "trivia.radio.long.space.08.1": {
+   "dur": 21.42,
+   "sig": "a948096cec1c03d7a906cf4871fd29d858b4cbae75361985c2033d0c23310daf"
+  },
+  "trivia.radio.long.space.08.2": {
+   "dur": 18.22,
+   "sig": "f3b0fdd82b34bd37825484a52cf3b2157bc6d41d5f742841b06a225e6ff2d543"
+  },
+  "trivia.radio.long.space.08.3": {
+   "dur": 11.92,
+   "sig": "0771d36ddf5c62d47d5dcbbda472d80f2021d9fac803dde81cebe26165ac3b35"
+  },
+  "trivia.radio.long.space.08.4": {
+   "dur": 11.92,
+   "sig": "0160f38fa8d842bf5467574dbcff83dcbe750dd9ba808e89fdbf6c0b7c85a271"
+  },
+  "trivia.radio.long.space.08.5": {
+   "dur": 11.92,
+   "sig": "65ed66a8effaf00117ed25e38009badbbe303a124c87db75c708a5420bfdf817"
+  },
+  "trivia.radio.long.space.08.6": {
+   "dur": 15.92,
+   "sig": "95687dca7ffc224748d9016158a2785785626ca88593fde3b07ea6c3cb040492"
+  },
+  "trivia.radio.long.space.08.7": {
+   "dur": 26.82,
+   "sig": "63112dfc5ad48994c1294de978d3822ae0e3496df975f35cc7670e501e468a8e"
+  },
+  "trivia.radio.long.space.09.1": {
+   "dur": 14.12,
+   "sig": "35c5dc852daf2c24b0b892c4747b7b0db2af7ee8a9deb24ae505b5a7e3638fef"
+  },
+  "trivia.radio.long.space.09.2": {
+   "dur": 13.92,
+   "sig": "3d136fd62facfacef4e1d3d064e140f8d2b500d9db8245b2f0efd6af392bd47f"
+  },
+  "trivia.radio.long.space.09.3": {
+   "dur": 15.02,
+   "sig": "3e7d920d9b6150f1332222ed22443916ae38d4a78eb169ad3e33893d56424105"
+  },
+  "trivia.radio.long.space.09.4": {
+   "dur": 12.12,
+   "sig": "5e5e112d9d11a426b518cc665a47ea26162c639bd7f2a9e49881f06e4910e123"
+  },
+  "trivia.radio.long.space.09.5": {
+   "dur": 23.42,
+   "sig": "1dbec430d260c644dfd0b35ac44e860dfbb111f6e86ab36387d722dcb9872578"
+  },
+  "trivia.radio.long.space.09.6": {
+   "dur": 20.43,
+   "sig": "17e66c3d05e9fa6d98b4c76a94e711bffb9741294cd8783d9e7eeec06e48bdeb"
+  },
+  "trivia.radio.long.space.09.7": {
+   "dur": 13.92,
+   "sig": "7876bbba0550e094b6700abb795c19c2704e9114d54c2fb83594e2f8c1a31eb3"
+  },
+  "trivia.radio.long.space.09.8": {
+   "dur": 14.32,
+   "sig": "2744d003db7d82c7072c3fadef3a7ae39fe7e858a404f21789cb1b4adac8b529"
+  },
+  "trivia.radio.long.space.10.1": {
+   "dur": 21.92,
+   "sig": "63da3220730a2bed60e54f10346937000b1fd63738d32326e8bb2f48085c9fa8"
+  },
+  "trivia.radio.long.space.10.2": {
+   "dur": 23.62,
+   "sig": "4e30e90a63014d1b916c4e1d1db83cbae79d387996a0af56c6c7e98dcd617e37"
+  },
+  "trivia.radio.long.space.10.3": {
+   "dur": 13.52,
+   "sig": "9186195e229f76e3944d05d1e3a92eec1262db22b0fad580dd2cdeecf38429f4"
+  },
+  "trivia.radio.long.space.10.4": {
+   "dur": 13.52,
+   "sig": "d52f2c58ff168723a4ece1b3429d7169f03669d7db325dc126312df2eda529b7"
+  },
+  "trivia.radio.long.space.10.5": {
+   "dur": 15.82,
+   "sig": "a59340ccca5998cc3725cbd5a2eabcf70e7c559ac32b32bb79d844f4fb7a485b"
+  },
+  "trivia.radio.long.space.10.6": {
+   "dur": 16.32,
+   "sig": "602d98cc3b2cc45a5285a525f3eb7740d94e6a6eb096fc812ad346160ad36015"
+  },
+  "trivia.radio.long.space.10.7": {
+   "dur": 16.32,
+   "sig": "13dd6e26ebfacc183ed95aae8970f9c00bb981ec841536c9ccc4a3b71f275ce7"
+  },
+  "trivia.radio.long.space.11.1": {
+   "dur": 18.82,
+   "sig": "ac28014853c9259ed48b58ac35b12c324fc3c6bc139e6c03a5d76458e4646f89"
+  },
+  "trivia.radio.long.space.11.2": {
+   "dur": 13.82,
+   "sig": "8eaac0e2269f288aca44798468230535e000496777727f0575308336a09900e3"
+  },
+  "trivia.radio.long.space.11.3": {
+   "dur": 17.02,
+   "sig": "4ebda7f3dd325255283f094416e560979ffe96aee45a81a2db90dfccd826a07f"
+  },
+  "trivia.radio.long.space.11.4": {
+   "dur": 26.12,
+   "sig": "3494f65aad5e894f4421a61a989d526992c74795e8cbdf1eec165acd593d488c"
+  },
+  "trivia.radio.long.space.11.5": {
+   "dur": 18.12,
+   "sig": "5fd4ea93fbd842e66fcd0469830a15bc29e206bc3916ca46769d8d2bcddb0bf6"
+  },
+  "trivia.radio.long.space.11.6": {
+   "dur": 15.32,
+   "sig": "95ef128421c9fbb7dd63db4a8a9a2d103dd5b463fbb0f415d81fc86e68f3b2f5"
+  },
+  "trivia.radio.long.space.11.7": {
+   "dur": 15.32,
+   "sig": "2977841d263cb8f760d37b43cc708dcd4f0b7636076dbe23fa653f9144f1d8c6"
+  },
+  "trivia.radio.long.space.12.1": {
+   "dur": 22.72,
+   "sig": "02626492d8c44aa4959c5ad9d979ba6fa44f963ca01904a12a5632e8a6c78b0a"
+  },
+  "trivia.radio.long.space.12.2": {
+   "dur": 16.52,
+   "sig": "217dd695a196c3b0ac12c07189dff8497d92c88c6d2eafb513471f1f110a2d2f"
+  },
+  "trivia.radio.long.space.12.3": {
+   "dur": 13.92,
+   "sig": "6ce77e3172d82596e9d181267dbccb972c61b3fbe0c3b099356e56423dcdb429"
+  },
+  "trivia.radio.long.space.12.4": {
+   "dur": 12.02,
+   "sig": "0ce9a8f06b6e2cf3a188d80daa44e18f6243dc3115458232aa04ae9b10a96942"
+  },
+  "trivia.radio.long.space.12.5": {
+   "dur": 16.32,
+   "sig": "7c900c2a472fb0b3d273a9abbaf81e932ad06e6240eb0364e51d58483ef5c26d"
+  },
+  "trivia.radio.long.space.12.6": {
+   "dur": 14.32,
+   "sig": "a00954219e65ec4abfdf13675703612cb077d7af65c1d7cd0f02cac519c58fac"
+  },
+  "trivia.radio.long.space.12.7": {
+   "dur": 13.32,
+   "sig": "40805935dd6caab06f755f3aa2b200bbe2f9752fe68081b7153eb2eec0b047a0"
+  },
+  "trivia.radio.long.space.12.8": {
+   "dur": 19.52,
+   "sig": "4214e34b2fb5ae0bba9ca2de1c1369543434e016c409a54210713b6be07e16c9"
+  },
+  "trivia.radio.long.space.13.1": {
+   "dur": 24.72,
+   "sig": "1a8a22bd44f506051df11a2edf9124b268eeaa1c90fb90bdcecbee5accbb3e8a"
+  },
+  "trivia.radio.long.space.13.2": {
+   "dur": 24.22,
+   "sig": "eae341820bf3d334cd7ec1d1499411509f34d2840ea9d241fef288e93df88485"
+  },
+  "trivia.radio.long.space.13.3": {
+   "dur": 12.12,
+   "sig": "f2e898f476cb58837e3228e087dfe04eeb1bf18ebde19c1c76a91a31fa9cae8f"
+  },
+  "trivia.radio.long.space.13.4": {
+   "dur": 13.32,
+   "sig": "641872e9a13f9846823a5c2da0e592c6914a845a7a2cff93594ffc86bfabc2a9"
+  },
+  "trivia.radio.long.space.13.5": {
+   "dur": 21.32,
+   "sig": "1d61fc609857c689394af82861d55254f6164510ad2827e40e07d7776710b1d0"
+  },
+  "trivia.radio.long.space.13.6": {
+   "dur": 16.72,
+   "sig": "4fa1ad2e13f0718ccfee04f1fcdd1fa935ecbf96fd9e8e665a2370856fbdf371"
+  },
+  "trivia.radio.long.space.13.7": {
+   "dur": 14.72,
+   "sig": "bc27afb8b56750c8572595fb1054ad84418bd151797a00ac7118d5fd1640ce05"
+  },
+  "trivia.radio.long.space.14.1": {
+   "dur": 14.82,
+   "sig": "0bfce4fa67b45fd779502e21d813bd8ae672bdfd682adca7d713e781afce8cc0"
+  },
+  "trivia.radio.long.space.14.2": {
+   "dur": 19.02,
+   "sig": "5a94cfc50e1d4c7139ee2fc6b2b8705b4851da347b0828109b1c4273fb707cc7"
+  },
+  "trivia.radio.long.space.14.3": {
+   "dur": 27.82,
+   "sig": "1fe98230c814c0384f7b636aacfd55456749a2c761980fb5b87010e062e2ad31"
+  },
+  "trivia.radio.long.space.14.4": {
+   "dur": 17.02,
+   "sig": "e023967f41309614c849fab4aaeba46c8974d661e88991d81c0b11fc126bd124"
+  },
+  "trivia.radio.long.space.14.5": {
+   "dur": 12.92,
+   "sig": "e237dd82969ae50657f551cf0180f6af03b913feaac7a2f693eacef5a768cf73"
+  },
+  "trivia.radio.long.space.14.6": {
+   "dur": 16.52,
+   "sig": "bc80c407f7ddbe05d46d78f1756054d727a77da44ba5ddb4a300551c59d57133"
+  },
+  "trivia.radio.long.space.14.7": {
+   "dur": 22.42,
+   "sig": "63e8469a1c45d022dbe36b09ae4af60835f7b9869e594fb70169e64ac4802645"
+  },
+  "trivia.radio.long.space.15.1": {
+   "dur": 23.02,
+   "sig": "e374d3ba4d47265cc8130a28a7061405fd35c4c505b0e6d29f8d0638ffd6499a"
+  },
+  "trivia.radio.long.space.15.2": {
+   "dur": 14.32,
+   "sig": "316138f68d727abf55f04ed81c964c100c698d270c2fbeb1ec054cd2c1b8bc85"
+  },
+  "trivia.radio.long.space.15.3": {
+   "dur": 14.62,
+   "sig": "245a91084851862b7984db09a3a6b7f93cdab8c3b53a75497f413d48a9f8aace"
+  },
+  "trivia.radio.long.space.15.4": {
+   "dur": 13.22,
+   "sig": "3497965f5d3a736d83a3f75bce7c790336fd0df4996457c067cc9b495fe7e029"
+  },
+  "trivia.radio.long.space.15.5": {
+   "dur": 14.52,
+   "sig": "01542b9403ae4f11f9ba6007aba5cdb8f3d13afcd1059f1c90b19ae40a6cf0f0"
+  },
+  "trivia.radio.long.space.15.6": {
+   "dur": 22.32,
+   "sig": "381bcea061ac82a147474b5811e5aed572c70c505d1f218c04713fb5a7ebd744"
+  },
+  "trivia.radio.long.space.15.7": {
+   "dur": 12.62,
+   "sig": "9ffb3683fdfa8112d9dce9454756a51c59a1c370d3d822a24ac1ac5d199f34d3"
+  },
+  "trivia.radio.long.space.15.8": {
+   "dur": 13.32,
+   "sig": "9addc990bd617b8fce4bad0e23c759185a2805a8577356e484807ea5ee9aa0df"
+  },
+  "trivia.radio.long.space.16.1": {
+   "dur": 23.32,
+   "sig": "f4bd5412296bf7166f50ca3272653a8ca519082df0ec9daec172c762244c2d27"
+  },
+  "trivia.radio.long.space.16.2": {
+   "dur": 28.02,
+   "sig": "4ef1043cfdc039c6b83c3ca6c90b39c3cbe80597d210b7f8716e2732a37313ae"
+  },
+  "trivia.radio.long.space.16.3": {
+   "dur": 20.52,
+   "sig": "8d49efef61a45303964a257a0a4b222b11073b5dec0602552d007913cc329436"
+  },
+  "trivia.radio.long.space.16.4": {
+   "dur": 13.52,
+   "sig": "61166c7a1bde9ad4d04fb889ca778c3f07b31e78e0a1e518f7c8e49983b17c7a"
+  },
+  "trivia.radio.long.space.16.5": {
+   "dur": 13.32,
+   "sig": "a160b339fc2a583e87df28f8214196ac0b78a4f755b4f9bd5e833c9cfb68e8e5"
+  },
+  "trivia.radio.long.space.16.6": {
+   "dur": 13.52,
+   "sig": "1feb120105c256e22931dc91ebff88ea1bd689e07830e50f228bc45d9c1c2811"
+  },
+  "trivia.radio.long.space.16.7": {
+   "dur": 15.42,
+   "sig": "ade77b663ebb9c5a4b31551ac88de174b1f22bebbd7c3428b43ba9af0a1ce26f"
+  },
+  "trivia.radio.long.space.17.1": {
+   "dur": 11.82,
+   "sig": "4c4ba6968d1271f4965621384598184df0f5b177ac0f536b170738266647e974"
+  },
+  "trivia.radio.long.space.17.2": {
+   "dur": 14.82,
+   "sig": "b205a614351c0649ec079f0b6b1f2d7a8cc22db34df2efc64db00c066c0dd389"
+  },
+  "trivia.radio.long.space.17.3": {
+   "dur": 18.12,
+   "sig": "3e71e2d6bf5653b90df645bb814dbcd413787f338f6c394ca7ccbda6d3850df5"
+  },
+  "trivia.radio.long.space.17.4": {
+   "dur": 13.02,
+   "sig": "b5be86219804d885df2199caff27c08df279f6694a4c127611dadfabf5bb9c40"
+  },
+  "trivia.radio.long.space.17.5": {
+   "dur": 26.52,
+   "sig": "633dad39e917eb9d2a84c2f53c8253e9f28ce5da46fc123f564faad1853ec5b5"
+  },
+  "trivia.radio.long.space.17.6": {
+   "dur": 24.72,
+   "sig": "f903c57dc4b128aedd677acbf1ee165fd0e96c22a12082070c2679d5eac92d5d"
+  },
+  "trivia.radio.long.space.17.7": {
+   "dur": 12.42,
+   "sig": "fb6e1422f0989a41a1df62c9c42edf6b74cec3ab289651d57b5aafd89843fec7"
+  },
+  "trivia.radio.long.space.18.1": {
+   "dur": 14.32,
+   "sig": "3789dbb1cf58f8b318e4965643912385834e48aa7f6d86ecaea60f800b8cfa91"
+  },
+  "trivia.radio.long.space.18.2": {
+   "dur": 15.82,
+   "sig": "b969ba92a8952a749d49b5280d6797e587c57696e4dc2c189f5299a377bb6af1"
+  },
+  "trivia.radio.long.space.18.3": {
+   "dur": 27.02,
+   "sig": "01295e7fd1fda7ca037075944fc49b9967c9df125be6217f6efb6c9afda9e5f4"
+  },
+  "trivia.radio.long.space.18.4": {
+   "dur": 15.52,
+   "sig": "eac0f8e715b213815007eb16d881ec1a057c1199017f63ec1b7fc335c0617e32"
+  },
+  "trivia.radio.long.space.18.5": {
+   "dur": 13.32,
+   "sig": "2a51e78f623680594320bd62623913889d994de89a06a0fe9e9af1d4ab3ce180"
+  },
+  "trivia.radio.long.space.18.6": {
+   "dur": 19.62,
+   "sig": "8bf2d0b27aa3c946d6d08c6bdc85e3f96862cb9f403500c99e1848ba5eff6b0a"
+  },
+  "trivia.radio.long.space.18.7": {
+   "dur": 18.52,
+   "sig": "bb75ce058a33d410143bb8891701f636acd2b0961d42faafff2718ccc898aabb"
+  },
+  "trivia.radio.long.space.18.8": {
+   "dur": 14.62,
+   "sig": "3430d74da0d3147aa84d1e500144dae039badf3ed3bc10486a6e52f9fa832ebe"
+  },
+  "trivia.radio.long.space.19.1": {
+   "dur": 14.52,
+   "sig": "bfe0db9a6377cfb1103af1b08c2b6ccee00132f2d7ada7678ecb4be6b7e0e608"
+  },
+  "trivia.radio.long.space.19.2": {
+   "dur": 13.82,
+   "sig": "524c4560265537786c86a3879fb9b985af64009586f61d748460c76c728d36ad"
+  },
+  "trivia.radio.long.space.19.3": {
+   "dur": 26.22,
+   "sig": "c5d1872b3287a9ad636e980ac69baba118deff7b9bf03eb8495cf73baafd4578"
+  },
+  "trivia.radio.long.space.19.4": {
+   "dur": 14.52,
+   "sig": "7134d95367d6bf7eb2b60a373cf0349be70e1d7cb484dd358c3f3272a4958d19"
+  },
+  "trivia.radio.long.space.19.5": {
+   "dur": 16.32,
+   "sig": "baf3c611ba7bdaf904d552f6ea383c462d82746473ac04e66318f76096aae815"
+  },
+  "trivia.radio.long.space.19.6": {
+   "dur": 17.12,
+   "sig": "f2112904c2b0991efb2f6b7f77d74d046788662c53e473ad4aa387382faa6c1a"
+  },
+  "trivia.radio.long.space.19.7": {
+   "dur": 26.52,
+   "sig": "8a655d6c730ef5ccf9c47ea757f6c61fd8274e9da1034725300bd5096c5fe056"
+  },
+  "trivia.radio.long.space.20.1": {
+   "dur": 22.22,
+   "sig": "0bc5e9c3b577505ca6fcef694e2cebd8ba5fb0c136689a8e7887956db9fb4755"
+  },
+  "trivia.radio.long.space.20.2": {
+   "dur": 15.12,
+   "sig": "da149dab561c6102bd0754e7f631dcdd8dc699987a4c01d6a749d395f82f6c07"
+  },
+  "trivia.radio.long.space.20.3": {
+   "dur": 13.72,
+   "sig": "909928a932498e69f31279ce017e082cc531fa6a6352927d007fdb2e15520036"
+  },
+  "trivia.radio.long.space.20.4": {
+   "dur": 14.52,
+   "sig": "e99bc070b610f15677f9b3a71bce10720ea36d447dd100ee7bd85e4ae6dc8617"
+  },
+  "trivia.radio.long.space.20.5": {
+   "dur": 14.22,
+   "sig": "ffd8f44ac27de6f5c4cdbc516ee5f5dc37ef1fcb51485ac6b5e76f9249886967"
+  },
+  "trivia.radio.long.space.20.6": {
+   "dur": 20.02,
+   "sig": "4b837b65b1b1e3e023566e8217b0adce430b43896d5a5513f04c515aced9fa26"
+  },
+  "trivia.radio.long.space.20.7": {
+   "dur": 24.02,
+   "sig": "cdb5c1f4cde14dca1e2d33d8cf3db9f2e40b4bef9482e348a9ddc75e4e99da22"
+  },
+  "trivia.radio.long.space.21.1": {
+   "dur": 14.32,
+   "sig": "bb2841cc6885a194e2072e14e48379a02f056aef7b1c58d5c821ba136598e815"
+  },
+  "trivia.radio.long.space.21.2": {
+   "dur": 14.12,
+   "sig": "82c200bf1063bdb0224093141a48b2ea9ad6e0c4b4d81d2d45cb9f1231ecf503"
+  },
+  "trivia.radio.long.space.21.3": {
+   "dur": 12.72,
+   "sig": "b918aef38e384de9797591f3af3a7c0d359076a965a16ea4772d8b6a63cbd197"
+  },
+  "trivia.radio.long.space.21.4": {
+   "dur": 11.92,
+   "sig": "9451c55dafb33e6f70583f5261200db1084c7289b5cc1c5683aa2232d341462d"
+  },
+  "trivia.radio.long.space.21.5": {
+   "dur": 24.22,
+   "sig": "f237f2c2c611a55db1906b88c10a33b760963e608c549b927ddfa4203667e3a3"
+  },
+  "trivia.radio.long.space.21.6": {
+   "dur": 15.02,
+   "sig": "c25a0e418ff63fc2930b50a69af8aba806bf1d141cbc663f55866dac55a27587"
+  },
+  "trivia.radio.long.space.21.7": {
+   "dur": 14.42,
+   "sig": "f3909107465f5d69a15e21d7d97418eca9f3fc59ac9759ef7bdb875c9924429a"
+  },
+  "trivia.radio.long.space.21.8": {
+   "dur": 11.72,
+   "sig": "7129c9fae5f5c6d5e0ec4501a146618d62023943bff1d56f3ba5e3f206e824ee"
+  },
+  "trivia.radio.long.space.22.1": {
+   "dur": 17.43,
+   "sig": "ca80c0c6546583e5a043e1d47fedb88a0acb34200d4aa5c282323bee5ea75bc9"
+  },
+  "trivia.radio.long.space.22.2": {
+   "dur": 14.52,
+   "sig": "8441765851e9478b124195e2c401460eee946ee34ea0bcb05ce53a773f8977c7"
+  },
+  "trivia.radio.long.space.22.3": {
+   "dur": 26.72,
+   "sig": "91fd109afc1bd15271ebb5c982b514e0b09d52416d2bfed438c2203942e1d002"
+  },
+  "trivia.radio.long.space.22.4": {
+   "dur": 23.12,
+   "sig": "4f8a67bb3392d8dc48a5b4783cadc877848d35491daa23229bd892aff5eec673"
+  },
+  "trivia.radio.long.space.22.5": {
+   "dur": 17.93,
+   "sig": "1389008e5f9536f2d1ec8946dd23d970e6cd621edd57b35f60d18a14c1f5b16e"
+  },
+  "trivia.radio.long.space.22.6": {
+   "dur": 12.52,
+   "sig": "59d8804eebfd6357f1837c86ec4c1338899fa22b0403f274f4ce0104258b8480"
+  },
+  "trivia.radio.long.space.22.7": {
+   "dur": 16.02,
+   "sig": "b9a155a3e574050ed7dbf5577220c63bbf927881566f372a77bdfd2c40cbd8a0"
+  },
+  "trivia.radio.long.space.23.1": {
+   "dur": 22.82,
+   "sig": "07edab6378cef871528b8baac70cde2472bc7bd683c02b8423df7b5dca069546"
+  },
+  "trivia.radio.long.space.23.2": {
+   "dur": 21.82,
+   "sig": "33f2ce29d34a2bb3d1910ecc493667186d7d3f2b221e098de82122421a78c80d"
+  },
+  "trivia.radio.long.space.23.3": {
+   "dur": 14.52,
+   "sig": "8aaac8810391c1f34a078182609412179960b1fa9941f91a98abccedbf9f1249"
+  },
+  "trivia.radio.long.space.23.4": {
+   "dur": 16.93,
+   "sig": "4b26a1dad1900a6868397820652eac81ee9edebde2a97e1bb5b3ecff4e259dfd"
+  },
+  "trivia.radio.long.space.23.5": {
+   "dur": 16.93,
+   "sig": "adfb4aa3f519cc4e9b50128542a04aa4d06c5d8dd6f2ba1f0fbbc529aed10d07"
+  },
+  "trivia.radio.long.space.23.6": {
+   "dur": 14.52,
+   "sig": "73c3ff5838477f3eddc6b99783ea9e16d412dc2a60fff24db49d3048ad142fd6"
+  },
+  "trivia.radio.long.space.23.7": {
+   "dur": 15.62,
+   "sig": "7c50369d28285d6078edadc75b81a88d031c0a252449cfc7234e10c8ebb48ede"
+  },
+  "trivia.radio.long.space.24.1": {
+   "dur": 13.52,
+   "sig": "b73c103d54a511a9082ad9cefeca92d7c66db42f73644ba2de80e5c1dc535ee1"
+  },
+  "trivia.radio.long.space.24.2": {
+   "dur": 9.62,
+   "sig": "a8982fbe6d407721909fa7b1ae73f423ec6aa9c74a593c39062a9e599720ac6e"
+  },
+  "trivia.radio.long.space.24.3": {
+   "dur": 24.42,
+   "sig": "f3ffc8c0cf382f0d30213076e66157d47cfb40043006bcdb685594a98ce43ca7"
+  },
+  "trivia.radio.long.space.24.4": {
+   "dur": 13.42,
+   "sig": "5db884f479617459ba657dfede503d8f2e02d69c2d367cedb121d64b01608ae1"
+  },
+  "trivia.radio.long.space.24.5": {
+   "dur": 14.22,
+   "sig": "b0cf94d0656329b97d3d074231af6c2074c40b1ee1e33d19deb3d53ba344707d"
+  },
+  "trivia.radio.long.space.24.6": {
+   "dur": 23.72,
+   "sig": "bc2c7f3a7b6398c3e4de4b711b3e8cd4466e6cf68103a9cae17781f079e21753"
+  },
+  "trivia.radio.long.space.24.7": {
+   "dur": 14.32,
+   "sig": "ca5174f10c858bfe7ab52f20810a99c1bea1ce4e6fb8c47475530efa9c22b6c3"
+  },
+  "trivia.radio.long.space.24.8": {
+   "dur": 17.52,
+   "sig": "4ad60ccb339b27e9cdfae301c6dceb6dca3c651db2ed0967718fe78b31d526e0"
+  },
+  "trivia.radio.long.space.25.1": {
+   "dur": 23.12,
+   "sig": "a6b7d059156092d4bde7d477745f5fce2edee957a043abd07abe48f06b54910f"
+  },
+  "trivia.radio.long.space.25.2": {
+   "dur": 17.12,
+   "sig": "fd151aa10a79c892d97102f3250d3cf31cd9c49dab3652e65b93b841277003d1"
+  },
+  "trivia.radio.long.space.25.3": {
+   "dur": 11.92,
+   "sig": "e17b0d7b389a0c545b260a6906d049aaaa6efc600a868b240896dc41935ab4e5"
+  },
+  "trivia.radio.long.space.25.4": {
+   "dur": 14.12,
+   "sig": "62f7ce0d6c424a21854547aa86b6280edbd227581d893c8ff5404a33f6f7f8c1"
+  },
+  "trivia.radio.long.space.25.5": {
+   "dur": 12.42,
+   "sig": "ec17d382ac248c73ab7436fb2ac23a9c3b3cdb6cc31ce48b546a9c3ee7565a51"
+  },
+  "trivia.radio.long.space.25.6": {
+   "dur": 26.32,
+   "sig": "8e10fe3a7dbc6111e36da45dc9880ba9f3117ec2ee8646e3960e73c9e4c55bca"
+  },
+  "trivia.radio.long.space.25.7": {
+   "dur": 16.02,
+   "sig": "0b48011ced235557b6b3ae0b39b51db39e7d4741c387d4c47e82f5b57cbfceba"
+  },
+  "trivia.radio.long.space.26.1": {
+   "dur": 20.32,
+   "sig": "4c79bcc65b4bc7ac7c35dc21dd7acd47bb1e75a26cbd641ae455f017d4c7a745"
+  },
+  "trivia.radio.long.space.26.2": {
+   "dur": 11.92,
+   "sig": "e0e929b9746419436c9db2b4fa5edbc874849eccefbc4e6d96c6f7dccc85b4fe"
+  },
+  "trivia.radio.long.space.26.3": {
+   "dur": 14.02,
+   "sig": "0fd323c65dc87baa219040bead87c119a6c85f10c35db4fb4b79afdab7dbe7a5"
+  },
+  "trivia.radio.long.space.26.4": {
+   "dur": 24.42,
+   "sig": "395da39972fbca2bab64c9f0ee8da9a1b289e825b180e6c669b4e5742afc40bd"
+  },
+  "trivia.radio.long.space.26.5": {
+   "dur": 24.42,
+   "sig": "a79aa656ac46bd8d0063e5b6d2a337ca4c4135f95662a8fb7598c66b3b8b7e98"
+  },
+  "trivia.radio.long.space.26.6": {
+   "dur": 15.72,
+   "sig": "ea7e1cc3d2a19b66b3c1b9b6c601c6f6b2058efc61c6c21b4f5e7601848edb8c"
+  },
+  "trivia.radio.long.space.26.7": {
+   "dur": 15.72,
+   "sig": "0b243f4452f617791804b01df1f25bc7b27f93890cb5e392fba871c138e6eaf2"
+  },
+  "trivia.radio.long.space.27.1": {
+   "dur": 13.22,
+   "sig": "e67e5d3cbcbf4e87ab5dfa30d7cb976c7bc7d759086fba87623160ea9397498f"
+  },
+  "trivia.radio.long.space.27.2": {
+   "dur": 14.02,
+   "sig": "f3990703d4229feb66b5617adc5da12816231d5bb4fc162337610b6dab137921"
+  },
+  "trivia.radio.long.space.27.3": {
+   "dur": 28.22,
+   "sig": "c766271734009a9216609f5300344efe5e93ae1d8478ad6fc8ae96216d342b5f"
+  },
+  "trivia.radio.long.space.27.4": {
+   "dur": 15.22,
+   "sig": "ec31813053b8d6aaa9e38056a5e985eba9951bc1e2cf394c55b1b7504ffa7468"
+  },
+  "trivia.radio.long.space.27.5": {
+   "dur": 14.52,
+   "sig": "40938fba50fe17b3d699055224711bf6009fe53b3f848921cc5169a5432b5966"
+  },
+  "trivia.radio.long.space.27.6": {
+   "dur": 23.72,
+   "sig": "de290866ea764f457b7a4336431840b10a94a958f3449f2b54b920dda478baec"
+  },
+  "trivia.radio.long.space.27.7": {
+   "dur": 12.72,
+   "sig": "d45fa76d85bbe846564526d885a7ff4147c9e0d8eb96ef28cff69278e56f1444"
+  },
+  "trivia.radio.long.space.27.8": {
+   "dur": 15.62,
+   "sig": "5fed138a38a43c324166db79fbc9912240d857935f1eb52cd6512b7e7802c7f4"
+  },
+  "trivia.radio.long.space.28.1": {
+   "dur": 24.02,
+   "sig": "129ad80c0078a2da20b3aaa662af372b6dee5b122515aae268104a4a531d4151"
+  },
+  "trivia.radio.long.space.28.2": {
+   "dur": 13.52,
+   "sig": "8a318650378e04826d93cf6c2cb9d01de99c4488533d138a503fef11d93431fe"
+  },
+  "trivia.radio.long.space.28.3": {
+   "dur": 15.22,
+   "sig": "6f9edb76058972f1bc4aa311d0bd28e45851689e3f68a7d8a154cf5760010d7c"
+  },
+  "trivia.radio.long.space.28.4": {
+   "dur": 24.12,
+   "sig": "8511175786c12ca5a73adfd4eb3a290b4e830a049577a645d2981d8398b6b9fb"
+  },
+  "trivia.radio.long.space.28.5": {
+   "dur": 19.72,
+   "sig": "2ef3ff1ff8ad68635e7989c2d7e7b3ec5974c607c08690db4036f961af8a4b89"
+  },
+  "trivia.radio.long.space.28.6": {
+   "dur": 15.02,
+   "sig": "5e75fc08e84406ebc19b58524df7bb4bde722fc182b1897035b71433bc433920"
+  },
+  "trivia.radio.long.space.28.7": {
+   "dur": 19.02,
+   "sig": "ba7c9be0e57e1380a19b468d62b9a61355eefcdf0fe551ff73dde1ac906adfe3"
+  },
+  "trivia.radio.long.space.29.1": {
+   "dur": 21.72,
+   "sig": "444da846720661a7f32e2811b0da93a055c49e0d0422408730c02c626f9587ab"
+  },
+  "trivia.radio.long.space.29.2": {
+   "dur": 26.12,
+   "sig": "befaa8150506f1c9485bb6b55d39e7cea6c9bb1fbc17e14dbdaf65230e33c609"
+  },
+  "trivia.radio.long.space.29.3": {
+   "dur": 26.92,
+   "sig": "14e9de123510098f6a186538e089302ffd2b363521098884fb3f57f5e863e68c"
+  },
+  "trivia.radio.long.space.29.4": {
+   "dur": 16.72,
+   "sig": "77afa32f8b2eeee2b6850b73d1cd22ce741d6597c6acda59599fb580d8708c3f"
+  },
+  "trivia.radio.long.space.29.5": {
+   "dur": 13.52,
+   "sig": "34241502d75689e23735311b1a81b6c0accfab7b4b8b878746a527dbbf84b2f2"
+  },
+  "trivia.radio.long.space.29.6": {
+   "dur": 17.82,
+   "sig": "26f3b02dbbfdaf6e8b0e4fc5e46bc29fe1b168bb7d8e211f4cc885b7b7d41068"
+  },
+  "trivia.radio.long.space.29.7": {
+   "dur": 11.02,
+   "sig": "3a711a9482f2be4a0fea471367299803003bd38f48815e698b0b6b4e967f87e8"
+  },
+  "trivia.radio.long.space.30.1": {
+   "dur": 11.12,
+   "sig": "6630e19096c1c3be563bd0dc54b1f2dc4260da8bcb9db4d666df807b55f15df9"
+  },
+  "trivia.radio.long.space.30.2": {
+   "dur": 16.82,
+   "sig": "0f5b8b809d18ce6f8201e4127a4f8c2c79529de41d93bda9d5e29d49496cbedc"
+  },
+  "trivia.radio.long.space.30.3": {
+   "dur": 14.42,
+   "sig": "82b4bf25bee90bca9e74cd662aa9ebb74869fdbad0e79dd7cf875612f6e52a17"
+  },
+  "trivia.radio.long.space.30.4": {
+   "dur": 12.42,
+   "sig": "5add69db26ca34f831233bab0545c4cf92877e4098d711edcfefbfe503225ed2"
+  },
+  "trivia.radio.long.space.30.5": {
+   "dur": 26.82,
+   "sig": "29b26f2a2d1312c76054efc234e5c654dc61e526bbcebf965068f062e073b6c0"
+  },
+  "trivia.radio.long.space.30.6": {
+   "dur": 12.72,
+   "sig": "a1d06bbca135c0689bce096b6aa7a97fcb51da63ab38c0833b078f0f12825be5"
+  },
+  "trivia.radio.long.space.30.7": {
+   "dur": 19.22,
+   "sig": "663bca957c309e0b087ea33eb343c1c673ea952dc834e16f77fa39e41d662bce"
+  },
+  "trivia.radio.long.space.30.8": {
+   "dur": 16.72,
+   "sig": "6b1116911137cdd10484d3e93132fa10665e316bfef73410b88eee3d48d71dee"
+  },
+  "trivia.radio.long.space.31.1": {
+   "dur": 11.62,
+   "sig": "f18ee8129289210f881bb31af27acdf49f35f17026e6d1fc9808972ea07b2af3"
+  },
+  "trivia.radio.long.space.31.2": {
+   "dur": 14.42,
+   "sig": "b1dc5c93324b6376a2b31875465b723e14762a71f3ef9b4af0d7dc4e3779802d"
+  },
+  "trivia.radio.long.space.31.3": {
+   "dur": 25.82,
+   "sig": "96a4f28dd2efcc0f553d72ea4cad7b87997a756af85c2e825e9087fa35ec6bed"
+  },
+  "trivia.radio.long.space.31.4": {
+   "dur": 24.22,
+   "sig": "b5f173dd611c300092a0e02030c66cb1f9dff6c390f1f135c9080c9e989d6757"
+  },
+  "trivia.radio.long.space.31.5": {
+   "dur": 19.82,
+   "sig": "bb625b3379d95437c2cb4a320650e73dc92f8e2a09b8914be08b30220df7acff"
+  },
+  "trivia.radio.long.space.31.6": {
+   "dur": 16.52,
+   "sig": "47c57fc897933a0b78e8cf0a00f9ee0ba42525fee4a497d41ffc778e8b4c7c65"
+  },
+  "trivia.radio.long.space.31.7": {
+   "dur": 17.43,
+   "sig": "9aa9c91588d725c24161a1eeeeaf862a1ee40e7f725c45918e733f9b9e65d944"
+  },
+  "trivia.radio.long.space.32.1": {
+   "dur": 22.92,
+   "sig": "a2f9fca8a5d14cbc5b5894463eae4213c0c3b1e2c399cdefe7349328f1b78530"
+  },
+  "trivia.radio.long.space.32.2": {
+   "dur": 11.12,
+   "sig": "8df8bc53c1439a44a152e1015deb19c9555187a27fdff607c86f6d8425fc34a5"
+  },
+  "trivia.radio.long.space.32.3": {
+   "dur": 17.12,
+   "sig": "e6172ba73898c9d845f750a9b348049863ecb5bd2560c287f276030cb6d8c6e1"
+  },
+  "trivia.radio.long.space.32.4": {
+   "dur": 16.93,
+   "sig": "db8281cfe2da51e4c69903380d272fd3b82aac44e4756196075376661a55c6cf"
+  },
+  "trivia.radio.long.space.32.5": {
+   "dur": 14.12,
+   "sig": "a20f226e64f5104f6c1d2e5754f4ec90f473b1c5b89342a2fa8349a100482368"
+  },
+  "trivia.radio.long.space.32.6": {
+   "dur": 21.52,
+   "sig": "b174d76bf6a5386d59da20d2cd9fceea8e22041bbace0dbab00b76aaa220f5a4"
+  },
+  "trivia.radio.long.space.32.7": {
+   "dur": 24.62,
+   "sig": "5f2ccc28c24516b870764323ba6d2b0ee279affc84e862934bf280c4201b52d4"
+  },
+  "trivia.radio.long.space.33.1": {
+   "dur": 11.32,
+   "sig": "05e4624ec7af690408b80a6897ff8e2822ac339f64666fe95d3ead0d12b3c725"
+  },
+  "trivia.radio.long.space.33.2": {
+   "dur": 15.42,
+   "sig": "d910ae31f5dd753062d1e3db1523fb68576cc84c1d4788108eab6a87c652d9c1"
+  },
+  "trivia.radio.long.space.33.3": {
+   "dur": 15.02,
+   "sig": "4b88031f4de29e0e79053e1d867534c2bfa9e63258717e3aaf646d2612f3d360"
+  },
+  "trivia.radio.long.space.33.4": {
+   "dur": 15.82,
+   "sig": "e58d3a56c710a116ba1ef758bdcdcf38e56def81de1a87ff66dbbbc8a3d3b34a"
+  },
+  "trivia.radio.long.space.33.5": {
+   "dur": 27.62,
+   "sig": "6bff46f643b098257729963a4075f57bcefa010ee48ede0b84d528a6e9bb616e"
+  },
+  "trivia.radio.long.space.33.6": {
+   "dur": 21.72,
+   "sig": "6d576d8987f98a307361f127d2b1eb95407589bfd9d2ed83712f0a339f574875"
+  },
+  "trivia.radio.long.space.33.7": {
+   "dur": 21.02,
+   "sig": "55decfbd4cc9a504cb3356ed715d5b3f8dfea3680dd3e6987dd1462947f6f226"
+  },
+  "trivia.radio.long.space.33.8": {
+   "dur": 17.02,
+   "sig": "f8eb0b8cf57f9aec540f71d936b86a63d2aa2edeb3dd755989c1d62edfdd50ee"
+  },
+  "trivia.plant.01.1": {
+   "dur": 14.32,
+   "sig": "aeac7c2e2022d9d368532c2078a9ae691b3a73965104623dec1ba8690fa0279c"
+  },
+  "trivia.plant.01.2": {
+   "dur": 14.22,
+   "sig": "49b834873b26cf1275e8215d1067186ff16690ff8a6620e159aa44d0461eefc9"
+  },
+  "trivia.plant.01.3": {
+   "dur": 12.72,
+   "sig": "b046d5410b12ab4164afb927f3d8006d7719862e2704b8a41ec050cbca9fad07"
+  },
+  "trivia.plant.01.4": {
+   "dur": 13.62,
+   "sig": "8d89d0c6f3364c07220469d9981a6d157b499da9e42c06a321d07d8c11df615c"
+  },
+  "trivia.plant.01.5": {
+   "dur": 14.02,
+   "sig": "b1208372ab90c1e18cd720b037c67121cef9fb89164673efc05211149bd6e15f"
+  },
+  "trivia.plant.01.6": {
+   "dur": 12.92,
+   "sig": "86369648853f2dc57870f267072dcb498d4fce2dd212bcd07d06483629a99883"
+  },
+  "trivia.plant.01.7": {
+   "dur": 15.42,
+   "sig": "6220b6b1a0cfe2a3299d7ba2770bdc1a88e61693906612e5a1ffa9ede00297f8"
+  },
+  "trivia.plant.01.8": {
+   "dur": 13.42,
+   "sig": "b78fa9ca7927b59f2ca93a899615ebd56089f9b77697fbd512e0454eb27e664d"
+  },
+  "trivia.plant.01.9": {
+   "dur": 14.22,
+   "sig": "1692927a4e1450ad50a88d1664d470ec0b7dcabbb56b8ff0d841cb59c7b99405"
+  },
+  "trivia.plant.02.1": {
+   "dur": 10.12,
+   "sig": "0adc982802176a77286c4a5a3570e908e1521e8c2ad15b75a7dee38956094750"
+  },
+  "trivia.plant.02.2": {
+   "dur": 13.52,
+   "sig": "1f447a273cdf2fde40e5d6d7de3fb7fdb5c8de2c1926df9a8bef3de2279b9fad"
+  },
+  "trivia.plant.02.3": {
+   "dur": 14.42,
+   "sig": "6bb87d69f93eee840b857f1b94334feb015904ea85462b513071ab10be844135"
+  },
+  "trivia.plant.02.4": {
+   "dur": 14.32,
+   "sig": "b1e3e2001489bb09f4dfa09313db366cbb8a711c94928a21cf1fc3d620643921"
+  },
+  "trivia.plant.02.5": {
+   "dur": 11.62,
+   "sig": "541d97a57d16c8bec66c3d1f3cae350df0b9d1b507b3b3ce58c6a9bb0d7153ea"
+  },
+  "trivia.plant.02.6": {
+   "dur": 13.42,
+   "sig": "96756624587692769569f5820b5bfc1c1fa6a48e12910c8fb742b1ce1034cb40"
+  },
+  "trivia.plant.02.7": {
+   "dur": 15.12,
+   "sig": "4fd7ad7fa088e2cb53b0959961d7f71fefa71fcc6be70232264796295fec5886"
+  },
+  "trivia.plant.02.8": {
+   "dur": 12.92,
+   "sig": "9b1abf51e9efe56869ef0d044b11f661c1538374e181b59b7c736b5fa3588baf"
+  },
+  "trivia.plant.02.9": {
+   "dur": 12.42,
+   "sig": "5e0a81b6d85cc60c32b4af2481449a46fc4e6bbcc77eb62d8137eb1f8d91b0ab"
+  },
+  "trivia.plant.03.1": {
+   "dur": 11.62,
+   "sig": "c5ba695a781fb795ce03adcae69fd39d1e491006c1f9a5c24e73553a87799c4a"
+  },
+  "trivia.plant.03.2": {
+   "dur": 11.12,
+   "sig": "0829b83c9f445dc039570231b41dc5419a96af29299026926ae4d8e3c310a8a3"
+  },
+  "trivia.plant.03.3": {
+   "dur": 13.62,
+   "sig": "f980395b5f3578589b1b09680ab0beadb7e7f3f2083e5b98a427a743bd773acd"
+  },
+  "trivia.plant.03.4": {
+   "dur": 13.82,
+   "sig": "030dfecf949bcf2f58ebe700f32ae6513e369221deb4d4723c08c22a72549dc8"
+  },
+  "trivia.plant.03.5": {
+   "dur": 14.52,
+   "sig": "0d41027fc9c88ad015ee4571bee1e86f093368f91edb50c2d2c6bdcdca112877"
+  },
+  "trivia.plant.03.6": {
+   "dur": 11.62,
+   "sig": "c77b9bf9d944eec7fa2999d9f969a9f5ac386e0a6ebb3eec54d81f299625d1d6"
+  },
+  "trivia.plant.03.7": {
+   "dur": 15.02,
+   "sig": "f2c45e8578429dce41d90828679aa49b11f6c562585563b662aef2d9ccac832b"
+  },
+  "trivia.plant.03.8": {
+   "dur": 14.72,
+   "sig": "dbb075d649c40aa700365299d0fada0bc04e69c70e1894fa846eceb59de48a14"
+  },
+  "trivia.plant.03.9": {
+   "dur": 14.12,
+   "sig": "7099710b9e0e2507f246e64fa91037db9baef9960fe1b327a6172b3431efd116"
+  },
+  "trivia.plant.04.1": {
+   "dur": 13.52,
+   "sig": "ef9310a8e26d55a0f567a231a5c2a168d59aa2838e558e13c17ee5cfb156e3f9"
+  },
+  "trivia.plant.04.2": {
+   "dur": 15.62,
+   "sig": "f6fb98099372912fe31443c73a4edde0a2bdc2c1d7b3610a2530f1afb022ee19"
+  },
+  "trivia.plant.04.3": {
+   "dur": 12.82,
+   "sig": "4452b16eea95c8b005107f2d37078498250414fd04f201c0416b174adc7b8b46"
+  },
+  "trivia.plant.04.4": {
+   "dur": 14.02,
+   "sig": "95a3ea3e7dadadadb63c63e2b1218db2b2ffc93425c2b549aa2931a77cc05b9e"
+  },
+  "trivia.plant.04.5": {
+   "dur": 14.92,
+   "sig": "a3616140d98fe39cb4562dd6464d3d59af6fa1dd48e064e78616bacfd4db7e71"
+  },
+  "trivia.plant.04.6": {
+   "dur": 14.62,
+   "sig": "b85cb140f96f2dadbcc00d53974155c793129064d646be27ff047814efebb69b"
+  },
+  "trivia.plant.04.7": {
+   "dur": 14.92,
+   "sig": "ef98cd4a2a3e62b262d4e5abaaf724d6c85c9bf3e6105390ded78be956038843"
+  },
+  "trivia.plant.04.8": {
+   "dur": 14.52,
+   "sig": "9ef294474c37cc1ca77b55da6f0ba9066902038cbdbe4c3d68af1df600a003a0"
+  },
+  "trivia.plant.04.9": {
+   "dur": 14.82,
+   "sig": "fa81bf104be74d12d14c21881b2f5b5d91c403d990fe47a7420c8774559f283e"
+  },
+  "trivia.plant.05.1": {
+   "dur": 12.22,
+   "sig": "279cec1c90728ff6e1a56e57bd2581f354f5a3fabf01a3c5c0321e9b81fc87f0"
+  },
+  "trivia.plant.05.2": {
+   "dur": 14.72,
+   "sig": "f17dddec9c78f4d8dc440f8901d5a606726253c3d80c91bc27480123fc7642d4"
+  },
+  "trivia.plant.05.3": {
+   "dur": 13.02,
+   "sig": "b8f9708871659f496c9958088bff2431d5b9282db1f41f2cb24265ba99fcb2c6"
+  },
+  "trivia.plant.05.4": {
+   "dur": 14.82,
+   "sig": "d90a3b7a07d4e4ad2777e79edcef54403a50e2613ac254ed2f18a5e1d362bb1c"
+  },
+  "trivia.plant.05.5": {
+   "dur": 14.12,
+   "sig": "78822f10ee293e21baf70b33c4ade89a6827fba6a41223727da8457f4f36c9d4"
+  },
+  "trivia.plant.05.6": {
+   "dur": 14.72,
+   "sig": "fdb6ca17abac35ebf3a5c71a058a45440cb7165082911e1d7ab075363d5eb435"
+  },
+  "trivia.plant.05.7": {
+   "dur": 14.82,
+   "sig": "31fa81967ce671a7a112ff997bdb71a312307682cec6330d31e441e96702fad5"
+  },
+  "trivia.plant.05.8": {
+   "dur": 14.22,
+   "sig": "81d93219d72aee0cb943e35b8e941b57622d1a2be12865bc394cb7dc6675ab58"
+  },
+  "trivia.plant.05.9": {
+   "dur": 13.92,
+   "sig": "41b12689fdea9a4815b99bb12daa5306b54fda978acf587e9975fc4e987d27e1"
+  },
+  "trivia.plant.06.1": {
+   "dur": 8.42,
+   "sig": "62469dc5c7376f7e80803f88d2afdef3a775163a675661c9820a1e3f342424db"
+  },
+  "trivia.plant.06.2": {
+   "dur": 15.02,
+   "sig": "f8a5872c5dacc9fbbd05f1ed8a27a19abbed840581bbd4ff89b2b3369222ce48"
+  },
+  "trivia.plant.06.3": {
+   "dur": 14.02,
+   "sig": "43f7c10102148ba39efb8a62e15daf3c35551bc1fcbfd67148afe95b76572dfd"
+  },
+  "trivia.plant.06.4": {
+   "dur": 15.22,
+   "sig": "4403ccdb92733120d22bba5076bca71c31b8bace8ceef768c279f7af27dc7da3"
+  },
+  "trivia.plant.06.5": {
+   "dur": 14.82,
+   "sig": "a0b22bfa60b2f14da83d35ab4707a3e098008f92668db85b2c464b7ee2503045"
+  },
+  "trivia.plant.06.6": {
+   "dur": 15.22,
+   "sig": "59919bb6896d7a5c13af06c7b971c7fcae8a3cd6fb4ea3075aeb57a3625351ec"
+  },
+  "trivia.plant.06.7": {
+   "dur": 15.22,
+   "sig": "6d7656c87d47f0857ed3bb0efd493f7bb59f08d1b55143abf55cb26619937fde"
+  },
+  "trivia.plant.06.8": {
+   "dur": 15.82,
+   "sig": "6f066b3b54448a5bd50e8d3d07695b6965a60e03958a50eaab089dbd5611386c"
+  },
+  "trivia.plant.06.9": {
+   "dur": 16.62,
+   "sig": "30eff46e729dacadf23476a8bca1bd1b86b021d6da449e6aed37aed20f3390bd"
+  },
+  "trivia.plant.07.1": {
+   "dur": 12.42,
+   "sig": "36dd4fcb528b5305b13eecee0346939e58c2a820b9225f92f725c6d47973d53d"
+  },
+  "trivia.plant.07.2": {
+   "dur": 15.22,
+   "sig": "d22b5c462117e9f1c138a13599173b98a5aa188e69c45038de69c9eb76ff903d"
+  },
+  "trivia.plant.07.3": {
+   "dur": 15.42,
+   "sig": "f42f36ecd9e2e140b51b4ca12c0a2a9347501fa28b8e5f55072e3d5d2176aa9b"
+  },
+  "trivia.plant.07.4": {
+   "dur": 14.02,
+   "sig": "786e3b45519dcf5501b3ab983b8e2a861a2d112a8e5a1ea0d73fa6604fac608c"
+  },
+  "trivia.plant.07.5": {
+   "dur": 14.72,
+   "sig": "a00c4b2df14ac07660eb83ae983a13b0b967d6fd7adefe65444820d770fbda73"
+  },
+  "trivia.plant.07.6": {
+   "dur": 16.32,
+   "sig": "77bf827ec2d3f7c7b7899b57f165ff16925ea4c1434efa5ab738168ed21a1efc"
+  },
+  "trivia.plant.07.7": {
+   "dur": 17.62,
+   "sig": "7a26d9be4df932688f9af1e944ff139cbab8fce2c41ffcc96f9ec0f2e208c81c"
+  },
+  "trivia.plant.07.8": {
+   "dur": 13.92,
+   "sig": "8dc007ed017b8fd4f68dd60f4aa9a348acea0e75252d7eed98d72b852493cf6f"
+  },
+  "trivia.plant.07.9": {
+   "dur": 15.32,
+   "sig": "820a8b6dd24798aaea4f8e7fcfba0008b38c142f0a79b7b2bcd889f928d71bc0"
+  },
+  "trivia.plant.08.1": {
+   "dur": 15.92,
+   "sig": "530b863e0b189eeb394e1541fbd53abd52b13d68df1cfe0279d99f81a014354a"
+  },
+  "trivia.plant.08.2": {
+   "dur": 13.02,
+   "sig": "8553d6243198935902751bb8ed2ac2135059a071b69bb05ec026b4c646eb0434"
+  },
+  "trivia.plant.08.3": {
+   "dur": 14.42,
+   "sig": "f4870a7a9fe6bbd7cf3c9ff1917b035956d0934f71683a18316b33d30be86456"
+  },
+  "trivia.plant.08.4": {
+   "dur": 13.62,
+   "sig": "9b0d581e30b779ef4aa95c7687837469988220565de929a4a1a21a7500aba8a0"
+  },
+  "trivia.plant.08.5": {
+   "dur": 16.82,
+   "sig": "5f3108ba828b1860e3eb59225b35cd1e2778a2d80c0c84a97ca2b28abdc4bb79"
+  },
+  "trivia.plant.08.6": {
+   "dur": 16.82,
+   "sig": "7888f236c29f4b798f99b3436fc702b604b3510fb8aff307da7ca49a412d1b75"
+  },
+  "trivia.plant.08.7": {
+   "dur": 14.62,
+   "sig": "92b5c4b7be48c19c18aea360470ebc01344641911ec1572846bb78001051afd0"
+  },
+  "trivia.plant.08.8": {
+   "dur": 15.92,
+   "sig": "e5580f310867bb7f53ec2c3a27138c11cc0db9fd964d533b95ec67b212c3a239"
+  },
+  "trivia.plant.08.9": {
+   "dur": 16.12,
+   "sig": "02f41c6fd72ab1f62304e3dc5fc4160c7548fbda34addac360c4651750d8410f"
+  },
+  "trivia.plant.09.1": {
+   "dur": 14.72,
+   "sig": "49ea33645f506e9f2796437e70e1ae851836da1c4f4f574876988e2631b178ee"
+  },
+  "trivia.plant.09.2": {
+   "dur": 15.12,
+   "sig": "31e37184e6f458081ade260ab26b93c490d77f04a26b49a4c44cb258e708cbe8"
+  },
+  "trivia.plant.09.3": {
+   "dur": 16.22,
+   "sig": "2c93b7af48a4967b9ed335039b7c503ba2705431306e3467ff4499d445d1bcbb"
+  },
+  "trivia.plant.09.4": {
+   "dur": 14.22,
+   "sig": "9894511b198ea8f2a5efd3ba7eb757c453decca55fe93fd4387bb4b4389af946"
+  },
+  "trivia.plant.09.5": {
+   "dur": 17.43,
+   "sig": "040b05ab426d7ef15fd016ce7bdf21b611fea86ff47d74e7516b340f682e685f"
+  },
+  "trivia.plant.09.6": {
+   "dur": 16.12,
+   "sig": "e1de532723d2499b4c4ea64de4d9969768381fc8af4c1ab01ef8c34de71ff529"
+  },
+  "trivia.plant.09.7": {
+   "dur": 16.22,
+   "sig": "13abee10ac05fcbd0d3e718986c3bfb7708e55737e53303e2706c28fa02bc3e7"
+  },
+  "trivia.plant.09.8": {
+   "dur": 16.82,
+   "sig": "134873ab5a4e2188af3f12c194514c6a2ba5bc14a7c26b2dac33843bf809f54e"
+  },
+  "trivia.plant.09.9": {
+   "dur": 15.52,
+   "sig": "c8245ef92b64e25585c1a68da44ab371b3759ce19965f4550046a04cd28b2d43"
+  },
+  "trivia.plant.10.1": {
+   "dur": 14.72,
+   "sig": "c8a4ed82ffecce730702b441ea6ca7f3447b392f977615461f04e9c137370dd8"
+  },
+  "trivia.plant.10.2": {
+   "dur": 12.22,
+   "sig": "528cb3ee10b6d83955811813a0dfac81822bd28df2e1eb8a3ffc4b329f463c29"
+  },
+  "trivia.plant.10.3": {
+   "dur": 14.02,
+   "sig": "c840d8a5f2e09ad29dd3cec55ac96b98af94c0b9168c96f613a38dcda2fbf38e"
+  },
+  "trivia.plant.10.4": {
+   "dur": 16.43,
+   "sig": "3111af8375647bb0321cbb038d2dcc9169dbb0e8ba4d1033307df24783a2201b"
+  },
+  "trivia.plant.10.5": {
+   "dur": 14.72,
+   "sig": "620c828b05ff3cdb47d8f300bcc24067e7be45a2b7a639afc70b8eefbe0ddae3"
+  },
+  "trivia.plant.10.6": {
+   "dur": 18.32,
+   "sig": "40d26b91e68de3b32fb884559440d5a48ad6f75b452f90533b864419c2a4bf5e"
+  },
+  "trivia.plant.10.7": {
+   "dur": 17.52,
+   "sig": "9e3a12f456c0871f68269671ae2e7f2ecd1d343849e4a2bd781c605435cf0663"
+  },
+  "trivia.plant.10.8": {
+   "dur": 16.62,
+   "sig": "1d17c7235193b075ad8a2f2d6aaa7773149c347c717e3dcef6505063a73ec4c8"
+  },
+  "trivia.plant.10.9": {
+   "dur": 13.92,
+   "sig": "ad48d617945f37ebb2935b3108efdc4948b584314220108c30e2283a49ed873b"
+  },
+  "trivia.sea.01.1": {
+   "dur": 10.92,
+   "sig": "533a48e68e7b9fb41adc5c5119a2d7c57d9926d5c3f46ef091a7512f67c75a6d"
+  },
+  "trivia.sea.01.2": {
+   "dur": 13.02,
+   "sig": "e68ae30da2bc26cc247b47b0ace67a14d4b9c599b2ad4dc9cde4107357b647f7"
+  },
+  "trivia.sea.01.3": {
+   "dur": 15.12,
+   "sig": "523e38368db3a525d445495ecf072e1cea8465f67850c48603fe1cc4d6583b8c"
+  },
+  "trivia.sea.01.4": {
+   "dur": 13.22,
+   "sig": "e5cc126976218f2b346696de9c5ef192f14f6156af550e2af8a3c3ea05b6ee04"
+  },
+  "trivia.sea.01.5": {
+   "dur": 15.22,
+   "sig": "450d4dae7f97c0fdeb2b8a145d1e6ea444b3a7bbd2fa9f2fb6eafb2972d3af9b"
+  },
+  "trivia.sea.01.6": {
+   "dur": 17.72,
+   "sig": "6bf5bd59f88ef81d23f8f324d359849f1a4f1d7f410bc6445c2b2fcecf5fbd0d"
+  },
+  "trivia.sea.01.7": {
+   "dur": 16.22,
+   "sig": "1eec9c2b1ed065668c48c09d4658f2c2cadb9abd91cf32cc2ff21985c4817950"
+  },
+  "trivia.sea.01.8": {
+   "dur": 13.32,
+   "sig": "77cacd998ee7807d081522e0e403c375cb05d1251a947545565a49d619cfe00d"
+  },
+  "trivia.sea.01.9": {
+   "dur": 12.92,
+   "sig": "113736bbeb820c4db72c2329e1d6f8bc09fa49419b6557ac866df3ca6ab3c87f"
+  },
+  "trivia.sea.02.1": {
+   "dur": 11.12,
+   "sig": "04bdfffa16e5d1db062607455e534dfb46a9490500ac9c79497f621709599417"
+  },
+  "trivia.sea.02.2": {
+   "dur": 13.02,
+   "sig": "2f91c9d6b48db54dca47693c969c71c877efdb6eb6ba8aa247dc443b507cb4e9"
+  },
+  "trivia.sea.02.3": {
+   "dur": 14.72,
+   "sig": "cad2c4ca9da7210cd6025b89fc4a750af34a712ef454028d1efa6b22156598f8"
+  },
+  "trivia.sea.02.4": {
+   "dur": 13.12,
+   "sig": "8cd75bae7dc233251beed108c0bb393960a7b22f43ffd9ec88176c152c0bd26b"
+  },
+  "trivia.sea.02.5": {
+   "dur": 16.22,
+   "sig": "0a21b4da1f4eda54db22bb46065af66ac6859b53c36791ab038a30dc77cf5968"
+  },
+  "trivia.sea.02.6": {
+   "dur": 15.52,
+   "sig": "7b6fe760584f5ea94a9f902d3d1eef23e526b31cdecfa6d5c94585ca92e2e303"
+  },
+  "trivia.sea.02.7": {
+   "dur": 11.62,
+   "sig": "1d344a64ca714b0c849e5d49507dd842742568bccbef059737d38db90bf3cc0f"
+  },
+  "trivia.sea.02.8": {
+   "dur": 15.72,
+   "sig": "0a9e63f3488d3900a622b39cb862f16f93f1db8b60fa50cd19fcccc906f17a5a"
+  },
+  "trivia.sea.02.9": {
+   "dur": 16.72,
+   "sig": "13602b46dde425d26e3ef2a5e551e6337c96ecdbf7ff27a8db1771615fef88c3"
+  },
+  "trivia.sea.03.1": {
+   "dur": 12.12,
+   "sig": "25a8fdba2117aa2977722ceef0a2e38cc5ea9dfd2df7206e5275435390ac62dd"
+  },
+  "trivia.sea.03.2": {
+   "dur": 15.42,
+   "sig": "e9a4bc5b55bb8c84e33b499689560ee2a1f50005f6b0dfae604c2c02e53125d7"
+  },
+  "trivia.sea.03.3": {
+   "dur": 16.93,
+   "sig": "7ca391fdf90ad64fbb4ca1ef8d852192ba92e329330474125418dff4bb131c66"
+  },
+  "trivia.sea.03.4": {
+   "dur": 13.72,
+   "sig": "45b2074bea7245ebff6cb846be51b1a9f19b425acb153795d79e972bf77b41b9"
+  },
+  "trivia.sea.03.5": {
+   "dur": 17.72,
+   "sig": "f7fc24e61e968b784abd25b1a8fd9f4e28c8a10b22bcc7bee837cd9649ff8dae"
+  },
+  "trivia.sea.03.6": {
+   "dur": 15.42,
+   "sig": "96b6a67bb92d6abdd7294337843d3dcba4168685c279b0a7a905d5bf97ba8dfe"
+  },
+  "trivia.sea.03.7": {
+   "dur": 16.12,
+   "sig": "5ea9637bc30a64924f2de5e95332f16fda73e52676d56b5e95300dd05665d387"
+  },
+  "trivia.sea.03.8": {
+   "dur": 14.32,
+   "sig": "b68a1177d670aea317d2161b025ae7756f547af588021ae5cceb269ba03f9811"
+  },
+  "trivia.sea.03.9": {
+   "dur": 14.12,
+   "sig": "f14482017ada49244b1b2c7952dba7bcee1230ccaa7440bdf944d754b746994a"
+  },
+  "trivia.sea.04.1": {
+   "dur": 11.52,
+   "sig": "ea7ed84856d2dd185a65e8c64bd7af7ce2701e16cc19957e94046c1418a4093e"
+  },
+  "trivia.sea.04.2": {
+   "dur": 14.82,
+   "sig": "d9187633344905c415cd06f6c35dcea96f6298db7fb48e84548c67bc79f247ca"
+  },
+  "trivia.sea.04.3": {
+   "dur": 13.42,
+   "sig": "30da3ed352a52d75c944bd57064b95da03511fff9b4b65970a0b147ab2e66183"
+  },
+  "trivia.sea.04.4": {
+   "dur": 17.82,
+   "sig": "ea92735a2ee3fdac71c8d0bbbe9fbb69b28f7d873381fade9f20471786ba7f82"
+  },
+  "trivia.sea.04.5": {
+   "dur": 13.72,
+   "sig": "9af4e566fdcafe23e09aa61dd5d40d86df39e4b5207a9ec54028b4971147f14d"
+  },
+  "trivia.sea.04.6": {
+   "dur": 16.02,
+   "sig": "a246be08fe1bf6cf8011a4d1dfeb698e4397465690039033580ab7bc9fe9c898"
+  },
+  "trivia.sea.04.7": {
+   "dur": 14.92,
+   "sig": "19b22e8c6ec95d78edbaf6e5741d837eda04f6680090d5e808fdf3a323bbd742"
+  },
+  "trivia.sea.04.8": {
+   "dur": 16.12,
+   "sig": "36e3b5352dcbbbe93d2a2647ce286a48793bd89313d3d70af54516f16a29082c"
+  },
+  "trivia.sea.04.9": {
+   "dur": 13.42,
+   "sig": "b7522257128678f0040e5f7ced0c9cdfd53e8fa43682846154707b232a975570"
+  },
+  "trivia.sea.05.1": {
+   "dur": 13.82,
+   "sig": "8a1f49c77e6723268fc21bdd6536e61688c2a48a9bcea2611891a351d904e407"
+  },
+  "trivia.sea.05.2": {
+   "dur": 14.92,
+   "sig": "7523db7e67ac5c2cf82b7b7e7e1c393859058a7efbf02eda8145dd9468650961"
+  },
+  "trivia.sea.05.3": {
+   "dur": 17.72,
+   "sig": "a9d4f0ca8d6f48358a3c5b767dae25a6a4015dcc86261ed097f08d45973f65a5"
+  },
+  "trivia.sea.05.4": {
+   "dur": 14.02,
+   "sig": "370c9e70f97a5b4a97a51f5aee6f2666e76da728fc21cbc0eed2582245d1c463"
+  },
+  "trivia.sea.05.5": {
+   "dur": 12.42,
+   "sig": "3236137f973b64845d9c928212e5f667f24305b2e6777b5834d25999eee2675f"
+  },
+  "trivia.sea.05.6": {
+   "dur": 14.52,
+   "sig": "4c6b97233439749a1d8305934de519ef846de4907630cc85b17a35bf5e13ebef"
+  },
+  "trivia.sea.05.7": {
+   "dur": 14.42,
+   "sig": "5fd7ff9107737686d1bf9ee52da7aa641fe200adfe3eac787f5bfcb72e4b7540"
+  },
+  "trivia.sea.05.8": {
+   "dur": 15.32,
+   "sig": "dd98f85cb7a10f16020fd29ef3ee6a4cb40540dc0c092bb9670ad5293acfde11"
+  },
+  "trivia.sea.05.9": {
+   "dur": 14.32,
+   "sig": "b1dc22d8aa5ab2c50be55093236f25fb469d592d66b509795312f6e81da83cc7"
+  },
+  "trivia.sea.06.1": {
+   "dur": 11.32,
+   "sig": "3f6f667d3f7f03cdb513130dad7c38581e0ad69a6d751350ba3a9048dccea30e"
+  },
+  "trivia.sea.06.2": {
+   "dur": 15.12,
+   "sig": "ef14cf8fb77833d7c608661bc59b3245c2e4f15a0dcfd139708b56fc1d29b78d"
+  },
+  "trivia.sea.06.3": {
+   "dur": 12.12,
+   "sig": "55724852bfeee58602d8bd5b7dd603df964598bd7bd026202f1a61b7f99b1c03"
+  },
+  "trivia.sea.06.4": {
+   "dur": 14.82,
+   "sig": "86ff459c5252c8de60f421daf3a10479e41ca0b42c618155b27eda68f94c53f2"
+  },
+  "trivia.sea.06.5": {
+   "dur": 13.12,
+   "sig": "0e6b3214ff3ed1e623fc48ade3fd7ec25b5dfbd7180bc7bb89a69655c875d9d4"
+  },
+  "trivia.sea.06.6": {
+   "dur": 15.02,
+   "sig": "cbe584cea20e4fbee8fd0e3599ede67ed47ac5e4fb390734aead68e140574a48"
+  },
+  "trivia.sea.06.7": {
+   "dur": 15.82,
+   "sig": "125aa04b3f93b388b90ab505635242fa8813429aa704094cce60f6e06cae82cc"
+  },
+  "trivia.sea.06.8": {
+   "dur": 15.52,
+   "sig": "9bd20e91709ca6184e3c524f8f34e8520acf7aaabb10e8567254ff2ca561fafe"
+  },
+  "trivia.sea.06.9": {
+   "dur": 11.02,
+   "sig": "16e42f94b4b7ccd235306fb6a4baee68096af7078a15667dbcdf9c65b4c3ccea"
+  },
+  "trivia.sea.07.1": {
+   "dur": 12.62,
+   "sig": "d3c4bd67eb44fa09317092e28a43af8c4429bb6ce091bbdd4427cc05508c4c50"
+  },
+  "trivia.sea.07.2": {
+   "dur": 15.22,
+   "sig": "e43f8b5c764caf8f6e17549549b1a19ac3a8025be80266d9715ece8e78888f31"
+  },
+  "trivia.sea.07.3": {
+   "dur": 15.02,
+   "sig": "7d0a45e4996b09b522e23713a94917d260e52b34975b8fee57a8092f90a230dc"
+  },
+  "trivia.sea.07.4": {
+   "dur": 13.52,
+   "sig": "b0061cc21566acc2c4f74556175e25e13a2cf579034432b18d289c7c59ffbcd9"
+  },
+  "trivia.sea.07.5": {
+   "dur": 14.92,
+   "sig": "ec301d4e68928ea5b9f363f79866ddcc94f6e31591cc310b1b7937fc48abfa4c"
+  },
+  "trivia.sea.07.6": {
+   "dur": 15.22,
+   "sig": "8569da93fbf73e8990efb2d0c5a6d582b75a806afebd66287824caf4bf7b3d72"
+  },
+  "trivia.sea.07.7": {
+   "dur": 14.92,
+   "sig": "d436d71679e011a7ae54d6737fe4c2bd4dc4e248b6e3ead511317ecf4f10ee2d"
+  },
+  "trivia.sea.07.8": {
+   "dur": 13.32,
+   "sig": "2f935acb4d9f88b3c0c03a87d50a9da8e9a4b4bafc20fcfb6d395df4ede19b1d"
+  },
+  "trivia.sea.07.9": {
+   "dur": 12.32,
+   "sig": "723be20efb86a9d6ae337747531baf10fbd696af297a1473fd5ed2c20c53cc20"
+  },
+  "trivia.sea.08.1": {
+   "dur": 12.92,
+   "sig": "3286c80f7d95974913086886bcebf24b50b05706ebe88df1637a18e684b14e15"
+  },
+  "trivia.sea.08.2": {
+   "dur": 16.12,
+   "sig": "d9cd4b8e8685f4cdc3d0fc1fc9d86eb0531d0645f89a38c7e0a6c510555837d7"
+  },
+  "trivia.sea.08.3": {
+   "dur": 13.52,
+   "sig": "569848a3671698c74fd1bd3482102eba1f5a1bb05ece3a6630fd73f2311fa5df"
+  },
+  "trivia.sea.08.4": {
+   "dur": 15.02,
+   "sig": "30b72be6efa0e87d6c2cb4fead1d839fb09cf7036a219910ad89734f23f45ec2"
+  },
+  "trivia.sea.08.5": {
+   "dur": 17.22,
+   "sig": "ab96ee0e6b01be0164f8a1041d29c8af572a17e69c0c9f4afb784cf55418163d"
+  },
+  "trivia.sea.08.6": {
+   "dur": 14.62,
+   "sig": "02f362a6dec26c2783e3f842ea33ad9d8b48db44b7f6467a33a1f76105d2d13c"
+  },
+  "trivia.sea.08.7": {
+   "dur": 15.62,
+   "sig": "b5023d2b9547927ba4da1ef27d2706a239a16d0cee3c57b6f4c391707747cd50"
+  },
+  "trivia.sea.08.8": {
+   "dur": 13.32,
+   "sig": "35a30a2623a20697e4cdeb9a13ffff7d740c56fe83dcc5e73aa08ccfb548e03f"
+  },
+  "trivia.sea.08.9": {
+   "dur": 11.32,
+   "sig": "ce8e22348ee413532a21a1c4415f7dbc12e60dba646e4a3ce6874dcde9f2ada7"
+  },
+  "trivia.sea.09.1": {
+   "dur": 10.82,
+   "sig": "8df25e8a0493cbb1bc5c830a6c5d1d97b1c151d1d47fccab178c379b1fe6dbb4"
+  },
+  "trivia.sea.09.2": {
+   "dur": 17.43,
+   "sig": "73e7b2199f9524bf097004fa4caf96c5a4cea5c769114a5bef9270cb012af094"
+  },
+  "trivia.sea.09.3": {
+   "dur": 17.02,
+   "sig": "c40390c96b2ed4874867942c9f02e6c9d8e42394a98fe5540ba78a752c0c0b89"
+  },
+  "trivia.sea.09.4": {
+   "dur": 15.52,
+   "sig": "7aa83a8ef40b8720ea9288fd9e6a5ac8aa59b588cfb9235ffa55e7a779e7ff6f"
+  },
+  "trivia.sea.09.5": {
+   "dur": 14.42,
+   "sig": "6800e0e077d222cd00e3c84666d1a3956d8d67b89312140c9ca168884f914a45"
+  },
+  "trivia.sea.09.6": {
+   "dur": 14.32,
+   "sig": "86ba0fc0d6fe6d03ea9bdcaf4d4100630bad6a4471acc17b2dd57b43ccc15403"
+  },
+  "trivia.sea.09.7": {
+   "dur": 16.62,
+   "sig": "fbbe81cda4d0b1fd9e1cda5a5a579288bd115c803c432c2643146e7dfb216efc"
+  },
+  "trivia.sea.09.8": {
+   "dur": 14.02,
+   "sig": "b9b53635b8c3cd22e0f3e960190d7961b5d46dac9b1ef0db9bf89dbf82473bdb"
+  },
+  "trivia.sea.09.9": {
+   "dur": 13.92,
+   "sig": "b61966174a2a7e4db722cfb69fcc496853afd92773dae47031813c57095028a2"
+  },
+  "trivia.sea.10.1": {
+   "dur": 11.92,
+   "sig": "92206da670ad67f96d056087219d3af3ff88186c2043f9b2411c34c2e954543b"
+  },
+  "trivia.sea.10.2": {
+   "dur": 15.42,
+   "sig": "4f2b5672a557674cbc3151c46d971969ae1efc1707e12603d5bdb4cf8507e37e"
+  },
+  "trivia.sea.10.3": {
+   "dur": 15.82,
+   "sig": "4ec68b7693f9f08bc3af7def8937325a6bee39a26b8dcd9f6a978bf20932307f"
+  },
+  "trivia.sea.10.4": {
+   "dur": 13.92,
+   "sig": "7f6b59fd13d952ad5ffa092cdfe2f377c2ce93b720fbc71eb29906e9f491d3b9"
+  },
+  "trivia.sea.10.5": {
+   "dur": 15.12,
+   "sig": "d44547d27649ce9c4e9750bfd037e03f172e85d19adb5bb0c958df5caaa3ba27"
+  },
+  "trivia.sea.10.6": {
+   "dur": 15.82,
+   "sig": "b7e6ffb82a9d7bfc11fa9dfe64982ad83630fc75472e8333eed18f9e91ef5f6b"
+  },
+  "trivia.sea.10.7": {
+   "dur": 16.93,
+   "sig": "6e5ded1baafe79b8aa530e1bd98da96606e64c664bb9dfa8a9757abbde53107f"
+  },
+  "trivia.sea.10.8": {
+   "dur": 18.02,
+   "sig": "062362280af2c499b215ce519ac8fe73f212675b6544a81a2d52deb3c0df67fb"
+  },
+  "trivia.sea.10.9": {
+   "dur": 15.72,
+   "sig": "cf73edcadf1f30784621acb5f84d1f9a3df342867cd28db7b31060ea69be4baf"
+  },
+  "trivia.sky.01.1": {
+   "dur": 13.52,
+   "sig": "5e26c23d7b878cd9d3d4204acd553c985b844896ad92a2ea06efdbd7f8f2d69a"
+  },
+  "trivia.sky.01.2": {
+   "dur": 16.02,
+   "sig": "b37bacc7da2ae435272b1d14f3d64afdcc0aeb27b76785314324dc4c9f15bc37"
+  },
+  "trivia.sky.01.3": {
+   "dur": 15.42,
+   "sig": "6c7f58f29b37be457e4d332c33eaffdbf534ef687c317ce67c91264aeeb04873"
+  },
+  "trivia.sky.01.4": {
+   "dur": 14.22,
+   "sig": "29b24f4117d7eca0ab84ea5b524f19d40ed12f19d1480f28c054d94614b4674c"
+  },
+  "trivia.sky.01.5": {
+   "dur": 15.32,
+   "sig": "ac23e9619c0bca2d96bb7e3a9d0747e47a96f29dbf4cbde25471eb9a91120dc8"
+  },
+  "trivia.sky.01.6": {
+   "dur": 16.22,
+   "sig": "27d3ed0e922e7ac939972dcb47872c556d2f89daae5cca1d7e5e36ed55556cf4"
+  },
+  "trivia.sky.01.7": {
+   "dur": 15.72,
+   "sig": "863ae51475d458c499427cf7d3d571bc6fd69737179f58fa6f4db279d5b3b533"
+  },
+  "trivia.sky.01.8": {
+   "dur": 14.22,
+   "sig": "52d6680ad12ce2f7ef93e80b1f6f5807c5d7fb2ba58fe3f707caed0bbfd1eb90"
+  },
+  "trivia.sky.01.9": {
+   "dur": 14.02,
+   "sig": "4209cc8292971b8905380106404583393409f4f1f2a63f9fa425888a8fae8961"
+  },
+  "trivia.sky.02.1": {
+   "dur": 12.42,
+   "sig": "a9da979f988c4dcd74fd53ee98411c300805b094e6899acf44ffcc46a4b31b70"
+  },
+  "trivia.sky.02.2": {
+   "dur": 15.02,
+   "sig": "62b4bfe595fd938c54af21abda6a471493156c3bf3397b3f2dd3c8904e7f6519"
+  },
+  "trivia.sky.02.3": {
+   "dur": 17.22,
+   "sig": "58bc32413bc1083283cb4465c5a323fa0749439c0f2ba4e580afa5fff93f4b45"
+  },
+  "trivia.sky.02.4": {
+   "dur": 14.32,
+   "sig": "30c9fdce305668e63d83d075804c035ecc82d06fe96d71276ac90f50faf437c4"
+  },
+  "trivia.sky.02.5": {
+   "dur": 14.62,
+   "sig": "aa06592e0aa4cdcad60c5294ac59353d0371c136403f8b5c9b28f9b91cbcba6e"
+  },
+  "trivia.sky.02.6": {
+   "dur": 12.62,
+   "sig": "171676dfbf27a474e494f6207aa3f39f8b4cd6fe03b3e039be2f0b1e33cde040"
+  },
+  "trivia.sky.02.7": {
+   "dur": 15.82,
+   "sig": "dfe23a7060f91db5bc56b034ebaf26820324e4989aa742c36270b41b71afaa19"
+  },
+  "trivia.sky.02.8": {
+   "dur": 16.52,
+   "sig": "c9267fa78f2327a23eb7b4a524c260c112cfe5acce4e4c7f70eeb6fa8d28fde3"
+  },
+  "trivia.sky.02.9": {
+   "dur": 12.42,
+   "sig": "5fcbe4f4dce2efdaca35fcb71e9fc695e7333d9fed7972c07a23a73e83e40be5"
+  },
+  "trivia.sky.03.1": {
+   "dur": 12.82,
+   "sig": "a5b3183571c6d8544d7b185ac68d89d3dec3b8e46212cf1707b784ab3e50a1c5"
+  },
+  "trivia.sky.03.2": {
+   "dur": 15.42,
+   "sig": "f7ece39ef86fff68e97c3286eb5fb0c344d6905eff0166229bcce0f40a4a7822"
+  },
+  "trivia.sky.03.3": {
+   "dur": 14.62,
+   "sig": "7fb4c04978c2ad6c206584e7d865e892def77abb8ff493e913b74a167f6ef704"
+  },
+  "trivia.sky.03.4": {
+   "dur": 16.72,
+   "sig": "45bdcfdba9dd8df03fa150988563dd536e808512bf6aa47c37f4c037b2fe16be"
+  },
+  "trivia.sky.03.5": {
+   "dur": 17.62,
+   "sig": "463bf078a3257753edf064997bf00b4c15df467316005164248e9b3eded411e0"
+  },
+  "trivia.sky.03.6": {
+   "dur": 17.12,
+   "sig": "421208f3a81cceaff6de4254b5f8318654467971bf5f97456c76be3afe7d04dd"
+  },
+  "trivia.sky.03.7": {
+   "dur": 15.82,
+   "sig": "cef48cd7ccdce4071bfbe3fae1a235f2b07b88d5935144816852a6109c1bd6c5"
+  },
+  "trivia.sky.03.8": {
+   "dur": 16.12,
+   "sig": "142fc3052652d32b6778fcdc520094ba3a183e5b0e6cf25b7ccb2152740e7cb2"
+  },
+  "trivia.sky.03.9": {
+   "dur": 14.22,
+   "sig": "8c9fd7c335de57232fbbced776a47e95dd278800711b2b56cdfafa4ce7a1207c"
+  },
+  "trivia.sky.04.1": {
+   "dur": 13.62,
+   "sig": "9684a793ebb5f565f404c93dfe3cbe9eb010892cec61d1d0507f7d96ad78c573"
+  },
+  "trivia.sky.04.2": {
+   "dur": 13.42,
+   "sig": "6b86b535671f822e3c6574c69a7f3ded8b39e76ce83c155d0deb498130b117f9"
+  },
+  "trivia.sky.04.3": {
+   "dur": 14.22,
+   "sig": "430cd5b8cf08c0fcbc041065cf3a644f511b6c56a23d80a5b350ebdbebcbedcc"
+  },
+  "trivia.sky.04.4": {
+   "dur": 13.42,
+   "sig": "53fedbdbff6b1f255c7d3aca9a67b5827aaca9b5305fe8f9bfd168b303927a05"
+  },
+  "trivia.sky.04.5": {
+   "dur": 12.82,
+   "sig": "00e76d03fbda5b65396353be1ab9b19603571666888c59b1caa90bffe58dd306"
+  },
+  "trivia.sky.04.6": {
+   "dur": 14.82,
+   "sig": "07a43cc51784b254bca9b0e44adaedc26a95500b9da3288e9f2aac1a74a73a3d"
+  },
+  "trivia.sky.04.7": {
+   "dur": 12.52,
+   "sig": "411c49c0849e8acd4c2a3202794c3aa66e2573aaccc61789d53534495e5637f1"
+  },
+  "trivia.sky.04.8": {
+   "dur": 14.32,
+   "sig": "0c901e70ae06d9f7f4723c8d0714b458bf03540e1741c95afefee8c555761b52"
+  },
+  "trivia.sky.04.9": {
+   "dur": 13.62,
+   "sig": "0331fead5b1210c1cbdb50bd58ef3bb582d499ad13017d6645d5e7866e76296f"
+  },
+  "trivia.sky.05.1": {
+   "dur": 13.62,
+   "sig": "b34c06c94a54e4ec9bec968123c98cb1737ddcff2f331f07ed24b825e7aecf0a"
+  },
+  "trivia.sky.05.2": {
+   "dur": 16.43,
+   "sig": "09ea1d2c4d95b1bf33ef940380d71414e7c0a98d6a839dac15080f890ef1df60"
+  },
+  "trivia.sky.05.3": {
+   "dur": 15.42,
+   "sig": "7bb6b32afeab6d4a4f2e8a104a4e733b1ee6c42d8fcc39aad8fb582b48a33090"
+  },
+  "trivia.sky.05.4": {
+   "dur": 15.72,
+   "sig": "c547fffa7486e82642e34fd242822a6cdd1de890e42119a70a0339619f8e7ed2"
+  },
+  "trivia.sky.05.5": {
+   "dur": 15.82,
+   "sig": "097e398858e9eee4ee721ef444f800b1bd9775cec51c05c2663871facc2b427f"
+  },
+  "trivia.sky.05.6": {
+   "dur": 17.32,
+   "sig": "54f63b87cbd71c341b1a017697387de80e22880aa646439c15f4ebc7be1ff93e"
+  },
+  "trivia.sky.05.7": {
+   "dur": 15.62,
+   "sig": "304c2670ba0897b2b806d260db3428ced8a981b2acf5c1bdabb64a001044455c"
+  },
+  "trivia.sky.05.8": {
+   "dur": 15.82,
+   "sig": "bf1589c484bd7e54aa6aabeeb4e63896e30260ed8209884a84eb71a326e06a18"
+  },
+  "trivia.sky.05.9": {
+   "dur": 16.93,
+   "sig": "644754a5b82f50bb1cf51b992656635db76cbfb84ee5f3f38810ec5b1baf3abf"
+  },
+  "trivia.sky.06.1": {
+   "dur": 11.62,
+   "sig": "ae2652c031da10bb29d4c90eb42ca4a49aad673f1e181941c2041ae33656339e"
+  },
+  "trivia.sky.06.2": {
+   "dur": 18.02,
+   "sig": "6b5129e1387b566d3945f2cf57986899a2f5cd92a5c1efb22510be0e16c755f4"
+  },
+  "trivia.sky.06.3": {
+   "dur": 17.82,
+   "sig": "76812727b43a10272ac85dcd8b56a159bdac8b0f16b05d3da3f5ba1d6320ef95"
+  },
+  "trivia.sky.06.4": {
+   "dur": 16.32,
+   "sig": "5f7ae9a9ae1b955af4fb0813b3e3ce368cd3d0bfbb27792e680027af99356c37"
+  },
+  "trivia.sky.06.5": {
+   "dur": 16.62,
+   "sig": "2119e057fb72b67ffff892bad106e21f3e4e165f6fc6112006f85411188037cf"
+  },
+  "trivia.sky.06.6": {
+   "dur": 15.22,
+   "sig": "3f1ffe821b56d49d3eea14049535814133b950a376cb804fad65256b226cc74c"
+  },
+  "trivia.sky.06.7": {
+   "dur": 16.43,
+   "sig": "27423f74d5f18652c1228afccf1fd4f26c10a1a69c9889c2d9f2b3c07857b855"
+  },
+  "trivia.sky.06.8": {
+   "dur": 16.22,
+   "sig": "7af2d3f2e385f2823b2912c5c47c4573f21edf029e332deedb4f422c8689260e"
+  },
+  "trivia.sky.06.9": {
+   "dur": 14.62,
+   "sig": "b34a6a56655cd72e57aa99e41782e21c3642f31889e8b79e83813f12b1b45409"
+  },
+  "trivia.sky.07.1": {
+   "dur": 14.12,
+   "sig": "a80a0faaea9443c486d6f930ecc3ba486ad0beedfc1eac771b22dba8f9cb944e"
+  },
+  "trivia.sky.07.2": {
+   "dur": 15.22,
+   "sig": "1477fc7af8a0ff5f4ba07ac11346c278baba63ef8de763b15ea9cb7feae0708e"
+  },
+  "trivia.sky.07.3": {
+   "dur": 17.12,
+   "sig": "e5c540978f9b73d1cd0506b83c93d91fe218784603a8fdd0caee48fdb71b8ff1"
+  },
+  "trivia.sky.07.4": {
+   "dur": 15.82,
+   "sig": "73858a082cb537881fc49433aaebf81d13856c861075425199115e98bfc6cac5"
+  },
+  "trivia.sky.07.5": {
+   "dur": 15.32,
+   "sig": "a01438e6fd070eca90e815840d09935037fd921de67486a37d1f4f428487a0de"
+  },
+  "trivia.sky.07.6": {
+   "dur": 15.82,
+   "sig": "d62559f5933d98fa298161233ca96f5099b14135e3cde4056cff79ccec8e8b85"
+  },
+  "trivia.sky.07.7": {
+   "dur": 16.22,
+   "sig": "4a006fbe152ddd82d8632bab8618c919c8fe4617d88461aa6000e038af94e561"
+  },
+  "trivia.sky.07.8": {
+   "dur": 16.62,
+   "sig": "b7f649a00da100f3ce4ec4031fa82472793a560180cb72d34b4cc6f401d48c34"
+  },
+  "trivia.sky.07.9": {
+   "dur": 16.72,
+   "sig": "432e90be37f101f83ad51ca5ee38eb8f8450a689b51198247ec34bd963a6ecbf"
+  },
+  "trivia.sky.08.1": {
+   "dur": 14.92,
+   "sig": "afef5ca2964cdd5168fb28f5329fe4b800848eda03029c026816104b64f1d06d"
+  },
+  "trivia.sky.08.2": {
+   "dur": 15.92,
+   "sig": "cab263812c7bed7a1cfd36506db170f0b79d8861695a00399a0fd3d49c50cfe3"
+  },
+  "trivia.sky.08.3": {
+   "dur": 17.02,
+   "sig": "9f1339e942650d0b3d3cc1c0b5c77fbd2c5530deddfcef0c52ab885e2a2f5e44"
+  },
+  "trivia.sky.08.4": {
+   "dur": 17.43,
+   "sig": "6556e536579dccde063183c91347358deb22b82ed8d0debc9c85ee886bbcbca0"
+  },
+  "trivia.sky.08.5": {
+   "dur": 17.52,
+   "sig": "77439d98f5ee1eb523293f6d9ce4b9dd7335407151cb4e9e0521abdc5eab73aa"
+  },
+  "trivia.sky.08.6": {
+   "dur": 15.92,
+   "sig": "3da1428c8a0a0f4f166e2a16cc26b93b4c7fa352ed999354d506cf360c4fcc34"
+  },
+  "trivia.sky.08.7": {
+   "dur": 17.62,
+   "sig": "3c5b21aff5a21fa38d06ed1fad15b842ea4d2acca6aae50217f7db0a2a7bbf8e"
+  },
+  "trivia.sky.08.8": {
+   "dur": 17.32,
+   "sig": "71ebcd3071bc5b7339024a19b979eb47660b5c4ae6715dc1fb37d4db88fa3fcf"
+  },
+  "trivia.sky.08.9": {
+   "dur": 15.72,
+   "sig": "b79c32ab077956aaa08ac6adead0aaa0fdf90b6bc3e1e39698e9417d9162d005"
+  },
+  "trivia.sky.09.1": {
+   "dur": 14.02,
+   "sig": "186bb07f8e65fdc66156d186990cb2ddb7c4ed2a524d0c7d962892193ba17a86"
+  },
+  "trivia.sky.09.2": {
+   "dur": 14.32,
+   "sig": "3f25df43c0f37c6d024ac9601184b71b6281a03513877ff2be5b9f57c99b9b83"
+  },
+  "trivia.sky.09.3": {
+   "dur": 15.02,
+   "sig": "d4d43f187bbebaef02e71839238ea9745357b866357673dbfdebece43ef3856b"
+  },
+  "trivia.sky.09.4": {
+   "dur": 15.22,
+   "sig": "60550ccebd3b66df2e951bb59c64bb319d3b4f02124037df77ae207dd901b876"
+  },
+  "trivia.sky.09.5": {
+   "dur": 16.52,
+   "sig": "a9887caa00306cbc90f1f4daa5ce8a97efbe8530eb494b1cc94d934d34a9d277"
+  },
+  "trivia.sky.09.6": {
+   "dur": 13.72,
+   "sig": "cd78f5667b5e474906abd2892c0b0c3ad138e803a253e924cad98616ad0c6998"
+  },
+  "trivia.sky.09.7": {
+   "dur": 15.72,
+   "sig": "7351ed8574e74339c99b67345b6bd31b310ec3b8bfbbe677a58d10daa6cad250"
+  },
+  "trivia.sky.09.8": {
+   "dur": 18.12,
+   "sig": "b464ea1be333afaa862ec8da8f309553f4ce3cdecffc188828ba2bc0bcc41deb"
+  },
+  "trivia.sky.09.9": {
+   "dur": 15.12,
+   "sig": "414d9b8d1bbc7047b80cd784467ba9f212c078c0f53e8fd553cd9c137164e85b"
+  },
+  "trivia.sky.10.1": {
+   "dur": 14.82,
+   "sig": "32549706f48af51ee770a9ba00d4f2873e4e6d2892862fa646db01da03a60a06"
+  },
+  "trivia.sky.10.2": {
+   "dur": 15.62,
+   "sig": "04dd3fc5357d254e960751789c852aa4b642ec6dc45840e839e3a4dbd243ed43"
+  },
+  "trivia.sky.10.3": {
+   "dur": 16.82,
+   "sig": "abd88ccd5ed4fd7053300954fea28b9a88634a07da1396f06ff98afdfe2d036a"
+  },
+  "trivia.sky.10.4": {
+   "dur": 16.52,
+   "sig": "53e6a2d25b4445a8dcd9ea5c95b68d1946ad30e07b157186c288115bee79a76c"
+  },
+  "trivia.sky.10.5": {
+   "dur": 15.42,
+   "sig": "71e8b5549e0807f296ac6c6d5ebdee2abfcf1b3fa38e7f87cbc9336f0932b715"
+  },
+  "trivia.sky.10.6": {
+   "dur": 16.12,
+   "sig": "baa9bf88720dd96635d1369293d4d47e9933f9bddef7d2768a778bca4440a70c"
+  },
+  "trivia.sky.10.7": {
+   "dur": 17.32,
+   "sig": "9a779e775bead9fc667529586e6cf8b21127ba8da6223c71825dc4b27b7ffdfb"
+  },
+  "trivia.sky.10.8": {
+   "dur": 15.32,
+   "sig": "59c72c9733ba3676658fb7a540aa43b22ee1d68225c14ec61afc82f3d3878c3f"
+  },
+  "trivia.sky.10.9": {
+   "dur": 17.43,
+   "sig": "b9b90e2917cd2a824350dac5327ce80dd3c0ee3272cc22b24948042696a39a06"
+  },
+  "trivia.words.09.1": {
+   "dur": 13.42,
+   "sig": "2e3c8627097dd283239d5cd3eb131a86dbb6de0b2f986f6c52e9cee322747a36"
+  },
+  "trivia.words.09.2": {
+   "dur": 16.62,
+   "sig": "83289f556675cb6baa82124f97357c85033d8c91326f75bb2742ef92155ba70b"
+  },
+  "trivia.words.09.3": {
+   "dur": 14.42,
+   "sig": "3c98c4ea9490573d30b7d013d1ddf83b1aaa4f022a0c93aa6ce8c832ef39d814"
+  },
+  "trivia.words.09.4": {
+   "dur": 17.82,
+   "sig": "05d7f8249caea5c96fb39d0af67f3254334f4db978a9c4c25bf47da7b3ab1a1b"
+  },
+  "trivia.words.09.5": {
+   "dur": 16.12,
+   "sig": "e4fb8460eab19510c2674debf5f618ed11dc28bd3135c944345075b7d561abba"
+  },
+  "trivia.words.09.6": {
+   "dur": 17.62,
+   "sig": "e8ffc9c5b235cc716e600bbf3e7edeacb649b21967a6363ff7390c3f2060759f"
+  },
+  "trivia.words.09.7": {
+   "dur": 16.82,
+   "sig": "7a6fc3e29b435057a4d3f02f882aac2271fe7cff425ef17e9f42ca93f7197c50"
+  },
+  "trivia.words.09.8": {
+   "dur": 17.52,
+   "sig": "c966a803d525b9b5bb23c1c9f5074a3932b58097d2400d0df6767ef9b72dcf27"
+  },
+  "trivia.words.09.9": {
+   "dur": 14.62,
+   "sig": "f7c3dae6494054c89bed06ca0b39cdcca3c79d2609835e7e9712456ef87f6222"
+  }
+ }
+}

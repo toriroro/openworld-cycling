@@ -4,6 +4,8 @@
 
 import { hash, hashString } from "../shared/world/hash.ts";
 import TRIVIA_PLAN from "./radio-trivia-plan.json";
+import TRIVIA_PLAN_EN from "./radio-trivia-plan-en.json";
+import { lang } from "../shared/i18n.ts";
 
 // 局は 3 つ（2026-12-01 のユーザーの決定。声の草案 14 章）: 雑学の局・ニュースの局・チルの曲の局。
 // お便りの局（しおかぜ便り）は 2026-12-02 に隠して雑学の局（はまなす雑学室）に替えた（声の草案 15 章・17 章）。定義と台本は残す
@@ -241,17 +243,36 @@ export const TRIVIA_ORDER: readonly TriviaPlanPiece[] = [...(TRIVIA_PLAN.pieces 
   (a, b) => hashString(`trivia-order:${a.id}`) - hashString(`trivia-order:${b.id}`) || (a.id < b.id ? -1 : 1),
 );
 
+// 英語のラジオ（2026-12-06。Codex の Dot の受け渡し 2026-12-06-radio-en。声の草案 21 章）。
+// 英語の時だけ使う。日本語の時は TRIVIA_ORDER をそのまま使い、日本語の局の進み方は前と同じ。
+// 英語の版の元（sourceVersion）が日本語の版と違えば、英語の並びは日本語と同じにする（古い長さで曲の間を決めない）。
+const EN_FRESH = TRIVIA_PLAN_EN.sourceVersion === TRIVIA_PLAN.version;
+const EN_PARTS = new Map((EN_FRESH ? TRIVIA_PLAN_EN.pieces : []).map((p) => [p.id, p.parts]));
+/** 英語では語らない本（日本語の言葉・食べ物が分からないと伝わらない 11 本） */
+const EN_EXCLUDED = new Set(EN_FRESH ? TRIVIA_PLAN_EN.excluded : []);
+/** 今の言語で語ってよい本か */
+export function triviaAllowed(id: string): boolean {
+  return lang() !== "en" || !EN_EXCLUDED.has(id);
+}
+const TRIVIA_ORDER_EN: readonly TriviaPlanPiece[] = TRIVIA_ORDER.filter((p) => !EN_EXCLUDED.has(p.id)).map((p) => {
+  const en = EN_PARTS.get(p.id);
+  if (!en || en.length !== p.parts.length) return p;
+  // 英語の声を読めずに日本語の声へ戻っても曲にかぶらないよう、長い方の間を取る
+  return triviaGap(en) >= triviaGap(p.parts) ? { ...p, parts: en } : p;
+});
+
 const mod = (i: number, n: number) => ((i % n) + n) % n;
 
 /** index 番目の曲の後に語る雑学の本（並びの上の本。季節に合わない時の差し替えは radio-script.ts） */
 export function triviaAt(index: number): TriviaPlanPiece | null {
-  const n = TRIVIA_ORDER.length;
-  return n ? TRIVIA_ORDER[mod(index, n)] : null;
+  const order = lang() === "en" ? TRIVIA_ORDER_EN : TRIVIA_ORDER;
+  return order.length ? order[mod(index, order.length)] : null;
 }
 
 /** 局の 1 巡りの曲の数（雑学の局は 曲 8 × 本の数） */
 export function slotsOf(station: StationId): number {
-  return STATIONS[station].program === "trivia" && TRIVIA_ORDER.length ? SONGS_PER_STATION * TRIVIA_ORDER.length : SONGS_PER_STATION;
+  const length = (lang() === "en" ? TRIVIA_ORDER_EN : TRIVIA_ORDER).length;
+  return STATIONS[station].program === "trivia" && length ? SONGS_PER_STATION * length : SONGS_PER_STATION;
 }
 
 /** index 番目の曲の後が、トークの入る長い曲の間か */
@@ -398,13 +419,14 @@ export function song(station: StationId, index: number): RadioSong {
 }
 
 /** 局の 1 巡りの、曲ごとの頭の時刻（巡りの頭からの秒。最後に 1 巡りの長さ）。覚えておく */
-const startsCache = new Map<StationId, number[]>();
+const startsCache = new Map<string, number[]>();
 function starts(station: StationId): number[] {
-  let a = startsCache.get(station);
+  const cacheKey = lang() + ":" + station;
+  let a = startsCache.get(cacheKey);
   if (!a) {
     a = [0];
     for (let i = 0; i < slotsOf(station); i++) a.push(a[i] + song(station, i).dur + gapAfter(station, i));
-    startsCache.set(station, a);
+    startsCache.set(cacheKey, a);
   }
   return a;
 }

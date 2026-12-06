@@ -9,14 +9,34 @@ import type { RadioBreak } from "./radio-synth.ts";
 import { type RadioInfo, STATIONS, type StationId, gapAfter, radioAt, radioClock } from "./radio.ts";
 import { type BreakMemo, type RadioScript, type VoiceCue, newMemo, pickTrivia, planBreak } from "./radio-script.ts";
 import { res } from "../res.ts";
+import { lang } from "../shared/i18n.ts";
 
 interface Manifest {
   version: number;
   credits: string[];
   items: Record<string, { dur: number }>;
 }
+/** 英語の声の目録（public/radio/voice-en/manifest.json）。sourceVersion は元にした日本語の版 */
+interface EnglishManifest {
+  version: string;
+  sourceVersion: number;
+  credits: string[];
+  items: Record<string, { dur: number }>;
+}
 
 const BASE = res("radio/voice/");
+/**
+ * 英語の声（2026-12-06。Codex の Dot が Kokoro-82M で作った。声の草案 21 章）。言語が英語の時だけ読む。
+ * 日本語の時は英語の目録も声も読まない（日本語で遊ぶ人に英語の声を流さない。ユーザーの指定）。
+ * 英語の目録の元の版が日本語の台本・目録の版と違う時（日本語を作り直した後など）は、英語の目録を使わず日本語の声を流す
+ */
+const EN_BASE = res("radio/voice-en/");
+
+const getJson = async (url: string) => {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+};
 /** 同時に読み込む数 */
 const PARALLEL = 4;
 /** 声の大きさ（曲と釣り合わせる。BGM の系統の中で） */
@@ -31,6 +51,8 @@ export class RadioVoice {
   enabled = true;
   script: RadioScript | null = null;
   manifest: Manifest | null = null;
+  /** 英語の声の目録（英語の時に読めて、版が合った時だけ） */
+  english: EnglishManifest | null = null;
   /**
    * 読み込んだ声は圧縮したまま（m4a のバイト）持ち、鳴らす前に開く（2026-12-04）。前は読み込んだ声を全部開いて（1 秒 192KB）持ち続け、
    * ニュースの局だけで約 250MB、潮風で約 185MB になり、長く遊ぶと iPhone でアプリが落ちる元になっていた（ユーザーの報告「30 分〜1 時間でホーム画面に飛ばされる」）
@@ -110,14 +132,32 @@ export class RadioVoice {
   /** 台本と目録を読む（1 回だけ） */
   private loadMeta(): Promise<void> {
     this.meta ??= (async () => {
-      const [s, m] = await Promise.all([fetch(`${BASE}script.json`).then((r) => r.json()), fetch(`${BASE}manifest.json`).then((r) => r.json())]);
+      const en = lang() === "en";
+      const [s, m, e] = await Promise.all([
+        getJson(`${BASE}script.json`),
+        getJson(`${BASE}manifest.json`),
+        en ? getJson(`${EN_BASE}manifest.json`).catch(() => null) : Promise.resolve(null),
+      ]);
       this.script = s as RadioScript;
       this.manifest = m as Manifest;
+      const ok = en && e && typeof e.version === "string" && e.items && e.sourceVersion === m.version && e.sourceVersion === s.version;
+      this.english = ok ? (e as EnglishManifest) : null;
     })().catch((e) => {
       this.meta = null;
       throw e;
     });
     return this.meta;
+  }
+
+  /** 声の長さ (s)。英語の声がある台詞は英語の長さ */
+  private dur(k: string): number | undefined {
+    return (this.english?.items[k] ?? this.manifest?.items[k])?.dur;
+  }
+
+  /** 声のファイルの場所。英語の声は、英語の時に英語の目録にある台詞だけ */
+  private url(station: StationId, k: string): string {
+    if (this.english?.items[k] && lang() === "en") return `${EN_BASE}${station}/${k}.m4a?v=${encodeURIComponent(this.english.version)}`;
+    return `${BASE}${station}/${k}.m4a?v=${this.manifest!.version}`;
   }
 
   /** 局の台本と声を後ろで読み込む（点けた時に呼ぶ） */
@@ -152,15 +192,14 @@ export class RadioVoice {
   private async fetchTrivia(station: StationId, indexes: number[]) {
     const info = this.info();
     if (!this.script || !info) return;
-    const items = this.manifest?.items ?? {};
-    const dur = (k: string) => items[k]?.dur;
+    const dur = (k: string) => this.dur(k);
     const ids = indexes.map((i) => pickTrivia(this.script!, i, gapAfter(station, i), info, dur)).filter((t) => !!t);
     const keep = new Set(ids.flatMap((t) => t.parts.map((_, n) => `${station}/${t.id}.${n + 1}`)));
     this.triviaKeep = keep;
     for (const k of [...this.bytes.keys()]) if (k.startsWith(`${station}/`) && !keep.has(k)) this.bytes.delete(k);
     for (const k of [...this.buffers.keys()]) if (k.startsWith(`${station}/`) && !keep.has(k)) this.buffers.delete(k);
     this.triviaLoaded = ids.map((t) => t.id);
-    const keys = [...keep].map((k) => k.slice(station.length + 1)).filter((k) => items[k] && !this.bytes.has(`${station}/${k}`));
+    const keys = [...keep].map((k) => k.slice(station.length + 1)).filter((k) => this.dur(k) !== undefined && !this.bytes.has(`${station}/${k}`));
     return this.fetchKeys(station, keys);
   }
 
@@ -170,7 +209,7 @@ export class RadioVoice {
       while (next < keys.length) {
         const k = keys[next++];
         try {
-          const buf = await fetch(`${BASE}${station}/${k}.m4a?v=${this.manifest!.version}`).then((r) => {
+          const buf = await fetch(this.url(station, k)).then((r) => {
             if (!r.ok) throw new Error(String(r.status));
             return r.arrayBuffer();
           });
@@ -198,7 +237,6 @@ export class RadioVoice {
   onBreak(station: StationId, b: RadioBreak, info: RadioInfo): VoiceCue[] {
     if (!this.script) return [];
     this.out.gain.setValueAtTime(VOICE_GAIN * (STATIONS[station].voiceLevel ?? 1), this.ctx.currentTime);
-    const items = this.manifest?.items ?? {};
     const r = planBreak({
       script: this.script,
       station,
@@ -207,7 +245,7 @@ export class RadioVoice {
       gap: b.gap,
       info,
       memo: this.memo.get(station) ?? newMemo(),
-      dur: (k) => items[k]?.dur,
+      dur: (k) => this.dur(k),
     });
     this.memo.set(station, r.memo);
     // 雑学の局: 次の曲の間に語る本を、今のうちに読んでおく
@@ -272,6 +310,6 @@ export class RadioVoice {
 
   /** クレジット（ライセンスの画面とラジオのアプリに出す） */
   get credits(): string[] {
-    return this.manifest?.credits ?? [];
+    return (this.english ?? this.manifest)?.credits ?? [];
   }
 }

@@ -3,12 +3,14 @@
 // MAP_BASE（既定 5180）。node scripts/store-shots.mjs [番号…]。結果は artifacts/store/
 // STORE_SIZE=6.3 で中型（Dynamic Island 搭載 iPhone の中型。横 2622×1206 = 874×402 の 3 倍）を artifacts/store/6.3/ へ。
 // App Store Connect が必須にしているのは中型（2026-12-05 に提出の確かめで分かった）。
+// STORE_LANG=en で英語の画面を撮り、出力の場所の後ろに -en を付ける（artifacts/store/6.3-en/。2026-12-06 のユーザーの指定）。
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 const base = process.env.MAP_BASE ?? "http://localhost:5180";
 const SIZES = { "6.9": { w: 956, h: 440, dir: "artifacts/store" }, "6.3": { w: 874, h: 402, dir: "artifacts/store/6.3" } };
 const size = SIZES[process.env.STORE_SIZE ?? "6.9"];
-const out = size.dir;
+const LANG = process.env.STORE_LANG === "en" ? "en" : "ja";
+const out = LANG === "en" ? `${size.dir}-en` : size.dir;
 mkdirSync(out, { recursive: true });
 const only = process.argv.slice(2).map(Number);
 const b = await chromium.launch({ channel: "chrome" });
@@ -16,12 +18,12 @@ const b = await chromium.launch({ channel: "chrome" });
 async function start(time, extra = "", dpr = 3) {
   const p = await (await b.newContext({ viewport: { width: size.w, height: size.h }, deviceScaleFactor: dpr, hasTouch: true })).newPage();
   await p.routeWebSocket(/.*/, () => {});
-  await p.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=${time}&weather=clear&touch=1${extra}`);
+  await p.goto(`${base}/?fresh=1&unlock=all&notitle=1&time=${time}&weather=clear&touch=1&lang=${LANG}${extra}`);
   await p.addStyleTag({ content: ":root{--safe-l:62px !important;--safe-r:62px !important;--safe-b:10px !important}" });
   await p.waitForFunction(() => window.__dev?.state().ready && window.__dev.state().settled && window.__dev.game.ride?.road, null, { timeout: 240000 });
   await p.waitForSelector(".join-card .join-choice", { timeout: 8000 }).catch(() => {});
   await p.click(".join-card .join-choice").catch(() => {});
-  await p.getByText("配達に戻る").click({ timeout: 3000 }).catch(() => {});
+  await p.getByText(/^(配達に戻る|Back to delivery)$/).click({ timeout: 3000 }).catch(() => {});
   await p.waitForFunction(() => !window.__dev.game.shopOut, null, { timeout: 30000 }).catch(() => {});
   await p.evaluate(() => { const gm = window.__dev.game; gm.coach?.setOff(true); gm.carGuideSeen = true; gm.wallet = 12_400; });
   await p.waitForTimeout(1500);
@@ -94,7 +96,7 @@ const shots = {
     const p = await start(11, "", 8);
     await g(p, () => { const gm = window.__dev.game; gm.phone.setOpen(false, false); gm.toggleMap(); });
     await p.waitForTimeout(2500);
-    for (const t of ["住所", "頼み事", "縄張り"]) {
+    for (const t of LANG === "en" ? ["Addresses", "Request", "Territory"] : ["住所", "頼み事", "縄張り"]) {
       const c = p.getByText(t, { exact: true }).first();
       if (await c.isVisible().catch(() => false)) await c.click();
       await p.waitForTimeout(300);

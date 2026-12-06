@@ -8,7 +8,7 @@
 
 import { type News, type NewsKind, newsText } from "../shared/news.ts";
 import { hashString } from "../shared/world/hash.ts";
-import { type RadioInfo, SONGS_PER_STATION, STATIONS, type StationId, TRIVIA_HEAD_S, TRIVIA_PARA_S, TRIVIA_TAIL_S, type WeatherCode, isTalkGap, song, triviaAt } from "./radio.ts";
+import { type RadioInfo, SONGS_PER_STATION, STATIONS, type StationId, TRIVIA_HEAD_S, TRIVIA_PARA_S, TRIVIA_TAIL_S, type WeatherCode, isTalkGap, song, triviaAllowed, triviaAt } from "./radio.ts";
 
 /** 話す人: 局の話し手・相方と、雑学の局の語り手（ジャンルで分ける。声の草案 15.2） */
 export type Speaker = "host" | "partner" | "kotoha" | "bungo";
@@ -341,7 +341,7 @@ function triviaParts(t: ScriptTrivia, dur: (key: string) => number | undefined):
  * 声を読み込む係（radio-voice.ts）も、先に読む本をこれで決める
  */
 export function pickTrivia(script: RadioScript, index: number, gap: number, info: RadioInfo, dur: (key: string) => number | undefined): ScriptTrivia | null {
-  const all = script.trivia ?? [];
+  const all = (script.trivia ?? []).filter((t) => triviaAllowed(t.id));
   const slot = triviaAt(index);
   const planned = slot ? all.find((t) => t.id === slot.id) : undefined;
   const ok = (t: ScriptTrivia) => !t.fit || fits(t.fit, info);
