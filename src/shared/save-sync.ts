@@ -56,6 +56,22 @@ export function docProgress(d: CloudDoc): Progress {
   return p;
 }
 
+/** サーバーの方がこの差より多く走っていれば、先に進んでいるとみなす（m。同じ端末の送り遅れは数十 m） */
+export const AHEAD_ODOMETER_M = 100;
+
+/**
+ * サーバーの保存が、この端末の保存より先に進んでいるか（ほかの端末で遊んだ）。届けた件数が多いか、走った距離が AHEAD_ODOMETER_M より長い。
+ * 進んでいなければ、食い違って見えてもこの端末の保存を正としてサーバーを上書きし、選ぶ画面を出さない
+ * （2026-12-06 のユーザーの指定「端末のセーブを正として上書きしていく。サーバーが遅れている時に上書きするかをいちいち出さない」）
+ */
+export function serverAhead(local: CloudDoc, server: CloudDoc): boolean {
+  if (Object.keys(server.worlds).length === 0) return false;
+  if (Object.keys(local.worlds).length === 0) return true;
+  const lp = docProgress(local);
+  const sp = docProgress(server);
+  return sp.delivered > lp.delivered || sp.odometer > lp.odometer + AHEAD_ODOMETER_M;
+}
+
 // ---- いつ送るか ----
 
 export const SYNC_TIMING = {

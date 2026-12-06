@@ -13,10 +13,15 @@
 // - 送る前に、元にした rev と送る中身の指紋を覚える（inflight）。送った物はサーバーに届いたのに、返事を受け取る前にアプリが
 //   止まると（iPhone で裏に回った時）、手元の rev が古いまま残る。次にサーバーの rev が 1 つ進んでいて中身が覚えた指紋と同じなら、
 //   自分が送った物として受け入れ、食い違いにしない（2026-12-06: アプリを開くたびに食い違いの確認が出た。ユーザーの報告）。
+// - 同期の記録（rev など）の読み書きは withMeta で 1 つずつにする。前は保存の時（noteLocalWrite）と送った後（doPush）が
+//   それぞれ読んでから書いていて、送った後に進めた rev を、保存の時の古い記録で書き戻していた。次に送ると自分の送った物と
+//   食い違って見え、遊んでいる間に何度も選ぶ画面が出た（2026-12-06 のユーザーの報告）。
+// - 食い違って見えても、サーバーの方が先に進んでいなければ（serverAhead）、この端末の保存を正として確かめずに上書きする。
+//   選ぶ画面は、ほかの端末で遊んでサーバーの方が進んでいる時だけ（2026-12-06 のユーザーの指定）。
 
 import { platform } from "../platform/index.ts";
 import { type Account, type AuthResponse, CLOUD_DOC_VERSION, CLOUD_WORLDS, type CloudDoc, cleanCloudDoc, type CloudWorld } from "../shared/online.ts";
-import { docProgress, docSavedAt, isUrgentChange, nextPushAt, pickNewer, type Progress, retryDelay, type SyncPick } from "../shared/save-sync.ts";
+import { docProgress, docSavedAt, isUrgentChange, nextPushAt, pickNewer, type Progress, retryDelay, serverAhead, type SyncPick } from "../shared/save-sync.ts";
 import { SAVE_KEYS } from "../world-choice.ts";
 import { api, ApiError } from "./api.ts";
 
@@ -131,6 +136,17 @@ const saveAuth = () => platform.storage.save(AUTH_KEY, JSON.stringify(auth));
 const readMeta = async (): Promise<SyncMeta | null> => parse<SyncMeta | null>(await platform.storage.load(SYNC_KEY + scope), null);
 const writeMeta = (m: SyncMeta) => platform.storage.save(SYNC_KEY + scope, JSON.stringify(m));
 
+let metaLock: Promise<unknown> = Promise.resolve();
+/**
+ * 同期の記録を読んでから書くまでを 1 つずつにする（間にほかの所が書いた物を、古い記録で書き戻さない）。
+ * f の中では通信を待たない・withMeta を呼ばない（止まる）
+ */
+function withMeta<T>(f: () => Promise<T>): Promise<T> {
+  const run = metaLock.then(f);
+  metaLock = run.catch(() => undefined);
+  return run;
+}
+
 /** サーバーへ最後に送れた時刻（ms。まだなら 0） */
 export const lastSyncedAt = async (): Promise<number> => (await readMeta())?.syncedAt ?? 0;
 
@@ -161,9 +177,11 @@ async function applyDoc(doc: CloudDoc, rev: number) {
     if (v) await platform.storage.save(SAVE_KEYS[w] + scope, JSON.stringify(v));
     else await platform.storage.remove(SAVE_KEYS[w] + scope);
   }
-  const local = await localDoc();
-  const h = docHash(local);
-  await writeMeta({ rev, dirty: false, syncedAt: Date.now(), hash: h, localHash: h, changedAt: docSavedAt(local), sent: docProgress(local) });
+  await withMeta(async () => {
+    const local = await localDoc();
+    const h = docHash(local);
+    await writeMeta({ rev, dirty: false, syncedAt: Date.now(), hash: h, localHash: h, changedAt: docSavedAt(local), sent: docProgress(local) });
+  });
   seq++;
   setState("synced");
 }
@@ -193,20 +211,25 @@ function schedulePush(urgent = false) {
 /** ゲームが保存を書いた（game.ts の onSaved） */
 export async function noteLocalWrite() {
   if (!isLoggedIn() && state !== "expired") return;
-  const m: SyncMeta = (await readMeta()) ?? { rev: 0, dirty: true, syncedAt: 0 };
-  const doc = await localDoc();
-  const h = docHash(doc);
-  if (!m.dirty && m.hash && m.hash === h) return;
-  // 送る前の分を、中身を変えずに保存し直しただけ（止まっている間の 10 秒ごとの保存など）: 時刻も送る予定も動かさない
-  const changed = !m.dirty || m.localHash !== h;
-  if (changed) {
-    m.dirty = true;
-    m.localHash = h;
-    // 食い違いを選んでいる間は、比べる時刻を動かさない（enterChoice）
-    if (state !== "conflict" && state !== "remote") m.changedAt = Date.now();
-    await writeMeta(m);
-    seq++;
-  }
+  const r = await withMeta(async () => {
+    const m: SyncMeta = (await readMeta()) ?? { rev: 0, dirty: true, syncedAt: 0 };
+    const doc = await localDoc();
+    const h = docHash(doc);
+    if (!m.dirty && m.hash && m.hash === h) return null;
+    // 送る前の分を、中身を変えずに保存し直しただけ（止まっている間の 10 秒ごとの保存など）: 時刻も送る予定も動かさない
+    const changed = !m.dirty || m.localHash !== h;
+    if (changed) {
+      m.dirty = true;
+      m.localHash = h;
+      // 食い違いを選んでいる間は、比べる時刻を動かさない（enterChoice）
+      if (state !== "conflict" && state !== "remote") m.changedAt = Date.now();
+      await writeMeta(m);
+      seq++;
+    }
+    return { m, doc };
+  });
+  if (!r) return;
+  const { m, doc } = r;
   if (isLoggedIn() && state !== "conflict" && state !== "remote" && state !== "too_large") {
     setState("pending");
     schedulePush(isUrgentChange(m.sent, docProgress(doc)));
@@ -225,26 +248,33 @@ export async function pushNow(opts: { leaving?: boolean } = {}): Promise<void> {
 
 async function doPush(leaving: boolean) {
   if (!isLoggedIn() || state === "conflict" || state === "remote") return;
-  const m: SyncMeta = (await readMeta()) ?? { rev: 0, dirty: true, syncedAt: 0 };
-  if (!m.dirty) return;
-  const at = seq;
   const sc = scope;
-  const doc = await localDoc();
+  // 返事を受け取れなかった時に自分の物と分かるように、送る前に覚える（同じ rev から送り直した物も残す）
+  const pre = await withMeta(async () => {
+    const m: SyncMeta = (await readMeta()) ?? { rev: 0, dirty: true, syncedAt: 0 };
+    if (!m.dirty) return null;
+    const doc = await localDoc();
+    const h = docHash(doc);
+    const before = m.inflight?.baseRev === m.rev ? m.inflight.hashes.filter((x) => x !== h) : [];
+    await writeMeta({ ...m, inflight: { baseRev: m.rev, hashes: [...before, h].slice(-4) } });
+    return { base: m.rev, doc, h, at: seq };
+  });
+  if (!pre) return;
+  const { base, doc, h, at } = pre;
   lastPushAt = Date.now();
   setState("syncing");
-  // 返事を受け取れなかった時に自分の物と分かるように、送る前に覚える（同じ rev から送り直した物も残す）
-  const h = docHash(doc);
-  const before = m.inflight?.baseRev === m.rev ? m.inflight.hashes.filter((x) => x !== h) : [];
-  await writeMeta({ ...((await readMeta()) ?? m), inflight: { baseRev: m.rev, hashes: [...before, h].slice(-4) } });
   try {
-    const res = await api.putSave(token(), m.rev, doc, leaving);
+    const res = await api.putSave(token(), base, doc, leaving);
     pushFails = 0;
     retryAt = 0;
     if (scope !== sc) return;
-    const dirty = seq !== at;
     // 送っている間に書いた分の指紋・時刻（localHash・changedAt）は、読み直した記録の物を残す
-    const now = (await readMeta()) ?? m;
-    await writeMeta({ ...now, rev: res.rev, dirty, syncedAt: Date.now(), hash: h, sent: docProgress(doc), inflight: undefined });
+    const dirty = await withMeta(async () => {
+      const now: SyncMeta = (await readMeta()) ?? { rev: base, dirty: true, syncedAt: 0 };
+      const d = seq !== at;
+      await writeMeta({ ...now, rev: res.rev, dirty: d, syncedAt: Date.now(), hash: h, sent: docProgress(doc), inflight: undefined });
+      return d;
+    });
     setState(dirty ? "pending" : "synced");
     if (dirty) schedulePush();
   } catch (e) {
@@ -258,13 +288,43 @@ async function doPush(leaving: boolean) {
  * 前の版の同期の記録には changedAt が無いので、その時の保存の時刻で代えておく
  */
 async function enterChoice(s: "conflict" | "remote", c: Conflict) {
-  const m = await readMeta();
-  if (m && !m.changedAt) {
-    const at = docSavedAt(await localDoc());
-    if (at) await writeMeta({ ...m, changedAt: at });
+  if (!serverAhead(await localDoc(), c.data)) {
+    await takeLocal(c);
+    return;
   }
+  await withMeta(async () => {
+    const m = await readMeta();
+    if (m && !m.changedAt) {
+      const at = docSavedAt(await localDoc());
+      if (at) await writeMeta({ ...m, changedAt: at });
+    }
+  });
   conflict = c;
   setState(s);
+}
+
+/**
+ * サーバーの方が進んでいない食い違い: この端末の保存を正として、確かめずにサーバーを上書きする（2026-12-06 のユーザーの指定）。
+ * 中身が同じなら送らずに rev だけ合わせる。送っている途中（doPush の中）からも呼ばれるので、送るのは待たずに予定に入れる
+ */
+async function takeLocal(c: Conflict) {
+  const same = await withMeta(async () => {
+    const m: SyncMeta = (await readMeta()) ?? { rev: c.rev, dirty: true, syncedAt: 0 };
+    const h = docHash(await localDoc());
+    const eq = docHash(c.data) === h;
+    await writeMeta({ ...m, rev: c.rev, dirty: !eq, syncedAt: Date.now(), hash: eq ? h : m.hash, sent: eq ? docProgress(c.data) : undefined, inflight: undefined });
+    return eq;
+  });
+  conflict = null;
+  seq++;
+  if (same) {
+    setState("synced");
+    return;
+  }
+  lastPushAt = 0;
+  retryAt = 0;
+  setState("pending");
+  schedulePush(true);
 }
 
 async function handleError(e: unknown, retry: boolean) {
@@ -314,13 +374,17 @@ async function expire() {
  * あれば pending にする）。違えば false
  */
 async function adoptOwn(rev: number, updatedAt: number, data: CloudDoc): Promise<boolean> {
-  const m = await readMeta();
-  const f = m?.inflight;
-  if (!m || !f || rev !== f.baseRev + 1) return false;
-  const h = docHash(data);
-  if (!f.hashes.includes(h)) return false;
-  const dirty = docHash(await localDoc()) !== h;
-  await writeMeta({ ...m, rev, dirty, syncedAt: updatedAt || Date.now(), hash: h, sent: docProgress(data), inflight: undefined });
+  const dirty = await withMeta(async () => {
+    const m = await readMeta();
+    const f = m?.inflight;
+    if (!m || !f || rev !== f.baseRev + 1) return null;
+    const h = docHash(data);
+    if (!f.hashes.includes(h)) return null;
+    const d = docHash(await localDoc()) !== h;
+    await writeMeta({ ...m, rev, dirty: d, syncedAt: updatedAt || Date.now(), hash: h, sent: docProgress(data), inflight: undefined });
+    return d;
+  });
+  if (dirty === null) return false;
   seq++;
   setState(dirty ? "pending" : "synced");
   return true;
@@ -341,14 +405,19 @@ export async function checkRemote(opts: { force?: boolean; apply?: boolean; boot
   if (!opts.force && Date.now() - lastCheckAt < CHECK_GAP_MS) return "same";
   lastCheckAt = Date.now();
   if (pushing) await pushing;
-  const m = await readMeta();
+  const m0 = await readMeta();
   try {
-    const res = await api.getSave(token(), m?.rev ?? -1, 6000);
+    const res = await api.getSave(token(), m0?.rev ?? -1, 6000);
+    // 聞いている間に送った分があれば、その後の記録で比べる
+    if (pushing) await pushing;
+    const m = await readMeta();
     const local = await localDoc();
+    // 聞いた後に送って rev が進んだ: サーバーの返事の方が古い
+    if (m && res.rev > 0 && res.rev < m.rev) return afterPush();
     if (res.rev === 0) {
       // サーバーにまだ無い: 手元にあれば送る
       if (hasData(local)) {
-        await writeMeta({ rev: 0, dirty: true, syncedAt: m?.syncedAt ?? 0 });
+        await withMeta(async () => writeMeta({ rev: 0, dirty: true, syncedAt: (await readMeta())?.syncedAt ?? 0 }));
         await pushNow();
       } else setState("synced");
       return afterPush();
@@ -370,7 +439,8 @@ export async function checkRemote(opts: { force?: boolean; apply?: boolean; boot
       return afterPush();
     }
     if (!m || !m.dirty || !hasData(local)) {
-      if (opts.apply || (opts.boot && !started)) {
+      // サーバーの方が進んでいなければ、手元を正として上書きする（enterChoice の takeLocal）
+      if ((opts.apply || (opts.boot && !started)) && serverAhead(local, data)) {
         await applyDoc(data, res.rev);
         return "updated";
       }
@@ -426,9 +496,11 @@ export async function resolveConflict(use: "server" | "local") {
   if (!c) return;
   if (use === "server") await applyDoc(c.data, c.rev);
   else {
-    const m = await readMeta();
     // 送った物の進み具合は分からなくなるので消す（次はすぐ送る）
-    await writeMeta({ ...m, rev: c.rev, dirty: true, syncedAt: Date.now(), sent: undefined });
+    await withMeta(async () => {
+      const m: SyncMeta = (await readMeta()) ?? { rev: c.rev, dirty: true, syncedAt: 0 };
+      await writeMeta({ ...m, rev: c.rev, dirty: true, syncedAt: Date.now(), sent: undefined, inflight: undefined });
+    });
     lastPushAt = 0;
     retryAt = 0;
     setState("pending");

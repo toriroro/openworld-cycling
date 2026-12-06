@@ -6,6 +6,8 @@
 //   B. 起動の時に食い違う・サーバーが新しい（前の版の同期の記録で、changedAt が無い）: サーバーの方が先。ゲームが保存し続けても
 //      この端末の「最後に変わった」は進まず、勧める方が入れ替わらない。選んで上書きすると読み込み直して、サーバーの所持金になる
 //   C. 遊んでいる間: 所持金が動いた保存は 8 秒の間で送る（30 秒を待たない）
+//   D. 食い違って見えても、サーバーの方が進んでいない（この端末 153 件・383.7 km、サーバー 151 件・378.1 km）: 選ぶ画面を出さず、
+//      この端末の保存でサーバーを上書きする（baseRev = サーバーの rev）。2026-12-06 のユーザーの報告と指定
 // 開発サーバーが動いている前提（MAP_BASE、既定 5186）。node scripts/save-sync-check.mjs。結果は artifacts/save-sync。
 
 import { chromium } from "@playwright/test";
@@ -187,6 +189,37 @@ const H = 3600_000;
   const puts = C.log.filter((l) => l.m === "PUT");
   r.C = { firstPuts, putsAfter12s: puts.length, gapsMs: puts.map((p) => p.t - t0), secondAfterMs: puts[1] ? puts[1].t - t1 : null };
   await C.ctx.close();
+}
+
+// D. サーバーが遅れているだけ: 選ぶ画面を出さずに上書き
+{
+  const local = variant(0, 153, now - 60_000, 383_700);
+  const server = variant(0, 151, now - 60_000, 378_100);
+  let serverRev = 4;
+  const puts = [];
+  const D = await device(
+    "D",
+    { [saveKey]: local, "owc:sync@r1": { rev: 3, dirty: true, syncedAt: now - 2 * 60_000, changedAt: now - 60_000 } },
+    {
+      get: () => ({ rev: serverRev, updatedAt: now - 60_000, data: { v: 1, worlds: { [world]: server } } }),
+      put: (body) => {
+        puts.push(body.baseRev);
+        if (body.baseRev !== serverRev) return { status: 409, json: { error: "conflict", rev: serverRev, updatedAt: now - 60_000, data: { v: 1, worlds: { [world]: server } } } };
+        serverRev++;
+        return { status: 200, json: { rev: serverRev, updatedAt: Date.now() } };
+      },
+    },
+  );
+  await ready(D.page);
+  await D.page.waitForTimeout(6000);
+  r.D = {
+    choiceShown: await D.page.evaluate(() => !!document.querySelector(".account .sync-card")),
+    puts,
+    serverRev,
+    sync: await D.page.evaluate(() => JSON.parse(localStorage.getItem("owc:sync@r1") ?? "null")),
+  };
+  await D.page.screenshot({ path: `${out}/D-1-no-choice.png` });
+  await D.ctx.close();
 }
 
 writeFileSync(`${out}/result.json`, JSON.stringify(r, null, 2));

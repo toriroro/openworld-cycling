@@ -1,7 +1,7 @@
 // 端末の保存とサーバーの保存の同期の判断（src/shared/save-sync.ts。2026-12-06 のユーザーの指定）
 import { describe, expect, it } from "vitest";
 import type { CloudDoc } from "../src/shared/online.ts";
-import { docProgress, docSavedAt, isUrgentChange, NEAR_MS, nextPushAt, pickNewer, retryDelay, summarizeDoc, SYNC_TIMING } from "../src/shared/save-sync.ts";
+import { AHEAD_ODOMETER_M, docProgress, docSavedAt, isUrgentChange, NEAR_MS, nextPushAt, pickNewer, retryDelay, serverAhead, summarizeDoc, SYNC_TIMING } from "../src/shared/save-sync.ts";
 
 const T = Date.parse("2026-12-06T05:00:00Z");
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -88,5 +88,22 @@ describe("どちらが新しいか", () => {
   it("サーバーの中身に保存の時刻が無ければ、サーバーが受けた時刻で比べる", () => {
     const bare = doc({ island: { work: { money: 1, delivered: 1 } } });
     expect(pickNewer({ kind: "conflict", local: doc({ island: save(T, 0, 0) }), server: bare, serverUpdatedAt: T + 3_600_000 })).toMatchObject({ pick: "server", reason: "newer", serverAt: T + 3_600_000 });
+  });
+});
+
+describe("サーバーが先に進んでいるか（進んでいなければ、この端末の保存で上書きして選ぶ画面を出さない）", () => {
+  it("同じ中身・サーバーの方が少し遅れている（送り遅れ）は、進んでいない", () => {
+    // 2026-12-06 のユーザーの画面: この端末 153 件・383.7 km、サーバー 151 件・378.1 km
+    expect(serverAhead(doc({ island: save(T, 0, 153, 383_700) }), doc({ island: save(T, 0, 151, 378_100) }))).toBe(false);
+    expect(serverAhead(doc({ island: save(T, 0, 153, 383_700) }), doc({ island: save(T, 0, 153, 383_700) }))).toBe(false);
+  });
+  it("届けた件数が多いか、走った距離がはっきり長いと、先に進んでいる（ほかの端末で遊んだ）", () => {
+    expect(serverAhead(doc({ island: save(T, 0, 10, 5000) }), doc({ island: save(T, 0, 11, 5000) }))).toBe(true);
+    expect(serverAhead(doc({ island: save(T, 0, 10, 5000) }), doc({ island: save(T, 0, 10, 5000 + AHEAD_ODOMETER_M + 1) }))).toBe(true);
+    expect(serverAhead(doc({ island: save(T, 0, 10, 5000) }), doc({ island: save(T, 0, 10, 5000 + AHEAD_ODOMETER_M) }))).toBe(false);
+  });
+  it("片方が空: サーバーが空なら進んでいない、この端末が空なら進んでいる", () => {
+    expect(serverAhead(doc({ island: save(T, 0, 1) }), EMPTY)).toBe(false);
+    expect(serverAhead(EMPTY, doc({ island: save(T, 0, 1) }))).toBe(true);
   });
 });
