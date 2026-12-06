@@ -10,6 +10,9 @@
 // - 食い違った時は、どちらが新しいかを pickNewer で決めて、アカウントの画面で新しい方を勧める（選ぶのは遊ぶ人。選んだ後にもう一度確かめる）。
 // - サーバーのセーブを手元に入れるのは、ゲームが保存を読む前（起動の時）か、読み込み直す直前だけ。遊んでいる間に入れると、
 //   遊んでいる状態の保存で上書きしてしまうため。
+// - 送る前に、元にした rev と送る中身の指紋を覚える（inflight）。送った物はサーバーに届いたのに、返事を受け取る前にアプリが
+//   止まると（iPhone で裏に回った時）、手元の rev が古いまま残る。次にサーバーの rev が 1 つ進んでいて中身が覚えた指紋と同じなら、
+//   自分が送った物として受け入れ、食い違いにしない（2026-12-06: アプリを開くたびに食い違いの確認が出た。ユーザーの報告）。
 
 import { platform } from "../platform/index.ts";
 import { type Account, type AuthResponse, CLOUD_DOC_VERSION, CLOUD_WORLDS, type CloudDoc, cleanCloudDoc, type CloudWorld } from "../shared/online.ts";
@@ -35,6 +38,8 @@ interface SyncMeta {
   changedAt?: number;
   /** 最後に送れた物の進み具合（配達・お金が動いたら早めに送る） */
   sent?: Progress;
+  /** 送ったが返事をまだ受け取っていない物: 元にした rev と、その rev から送った中身の指紋（新しい 4 つまで） */
+  inflight?: { baseRev: number; hashes: string[] };
 }
 
 export interface Conflict {
@@ -227,6 +232,10 @@ async function doPush(leaving: boolean) {
   const doc = await localDoc();
   lastPushAt = Date.now();
   setState("syncing");
+  // 返事を受け取れなかった時に自分の物と分かるように、送る前に覚える（同じ rev から送り直した物も残す）
+  const h = docHash(doc);
+  const before = m.inflight?.baseRev === m.rev ? m.inflight.hashes.filter((x) => x !== h) : [];
+  await writeMeta({ ...((await readMeta()) ?? m), inflight: { baseRev: m.rev, hashes: [...before, h].slice(-4) } });
   try {
     const res = await api.putSave(token(), m.rev, doc, leaving);
     pushFails = 0;
@@ -235,7 +244,7 @@ async function doPush(leaving: boolean) {
     const dirty = seq !== at;
     // 送っている間に書いた分の指紋・時刻（localHash・changedAt）は、読み直した記録の物を残す
     const now = (await readMeta()) ?? m;
-    await writeMeta({ ...now, rev: res.rev, dirty, syncedAt: Date.now(), hash: docHash(doc), sent: docProgress(doc) });
+    await writeMeta({ ...now, rev: res.rev, dirty, syncedAt: Date.now(), hash: h, sent: docProgress(doc), inflight: undefined });
     setState(dirty ? "pending" : "synced");
     if (dirty) schedulePush();
   } catch (e) {
@@ -265,6 +274,11 @@ async function handleError(e: unknown, retry: boolean) {
   }
   if (e.status === 409 && e.body.data) {
     const data = cleanCloudDoc(e.body.data);
+    // 前に送って返事を受け取れなかった物が届いていた: 自分の物として受け入れ、残りを送る
+    if (data && (await adoptOwn(Number(e.body.rev), Number(e.body.updatedAt), data))) {
+      if (syncState() === "pending") schedulePush();
+      return;
+    }
     if (data) {
       await enterChoice("conflict", { rev: Number(e.body.rev), updatedAt: Number(e.body.updatedAt), data });
       return;
@@ -294,6 +308,23 @@ async function expire() {
 }
 
 // ---- サーバーとの突き合わせ ----
+
+/**
+ * サーバーの物が、この端末が送ったのに返事を受け取れなかった物なら、自分の物として受け入れる（rev を進め、まだ送っていない分が
+ * あれば pending にする）。違えば false
+ */
+async function adoptOwn(rev: number, updatedAt: number, data: CloudDoc): Promise<boolean> {
+  const m = await readMeta();
+  const f = m?.inflight;
+  if (!m || !f || rev !== f.baseRev + 1) return false;
+  const h = docHash(data);
+  if (!f.hashes.includes(h)) return false;
+  const dirty = docHash(await localDoc()) !== h;
+  await writeMeta({ ...m, rev, dirty, syncedAt: updatedAt || Date.now(), hash: h, sent: docProgress(data), inflight: undefined });
+  seq++;
+  setState(dirty ? "pending" : "synced");
+  return true;
+}
 
 export type CheckResult = "same" | "updated" | "conflict" | "remote" | "offline" | "expired";
 
@@ -331,6 +362,13 @@ export async function checkRemote(opts: { force?: boolean; apply?: boolean; boot
     }
     const data = res.data ? cleanCloudDoc(res.data) : null;
     if (!data) return "same";
+    if (await adoptOwn(res.rev, res.updatedAt ?? 0, data)) {
+      if (syncState() === "pending") {
+        if (opts.force) await pushNow();
+        else if (!pushTimer) schedulePush();
+      }
+      return afterPush();
+    }
     if (!m || !m.dirty || !hasData(local)) {
       if (opts.apply || (opts.boot && !started)) {
         await applyDoc(data, res.rev);
@@ -414,9 +452,15 @@ export async function initAccount(): Promise<void> {
     document.addEventListener("visibilitychange", () => {
       if (!isLoggedIn()) return;
       if (document.visibilityState === "hidden") {
-        void readMeta().then((m) => {
-          if (m?.dirty) void pushNow({ leaving: true });
-        });
+        // 裏に回る時は、ゲームが最後の保存を書いてから送る（main.ts の onSaved）。先にここで送ると、最後の数秒が載らない
+        // 古い中身を送ってから、もう一度送ることになる。ゲームが保存しなかった時（遊ぶ画面を読む前など）だけ、少し待ってここで送る
+        const at = seq;
+        setTimeout(() => {
+          if (document.visibilityState !== "hidden" || pushing || seq !== at) return;
+          void readMeta().then((m) => {
+            if (m?.dirty) void pushNow({ leaving: true });
+          });
+        }, 300);
       } else void checkRemote();
     });
   }
