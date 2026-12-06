@@ -6,7 +6,7 @@
 //   2. 配達員の数で運べる分だけ運び（あふれた分は失い、信頼が下がる）、売上と費用から資金が動く
 //   3. 儲かれば配達員・営業所を増やし、運びきれなければ減らす。資金がマイナス、またはシェア 0.5% 未満が 1 か月（28 日）続けば廃業（17.1）
 //   4. 業者が少なければ新しい個人業者が開業する（6.7 のスリザリオの形。上限あり）
-// 縄張り: 丁目ごとに、直近 1 か月の配達の件数がいちばん多い業者が持つ（14.5・17.2）。プレイヤーの配達は所属の業者（無ければ「個人」）の件数に入る。
+// 縄張り: 丁目ごとに、直近 BALANCE.turfDays 日（2026-12-06 に 28 → 7 日）の配達の件数がいちばん多い業者が持つ（14.5・17.2）。プレイヤーの配達は所属の業者（無ければ「個人」）の件数に入る。
 
 import type { CompanyOffice, OfficeStage } from "./company-office.ts";
 import { L, nm, tr, yen } from "./i18n.ts";
@@ -52,8 +52,10 @@ const LOW_SHARE = 0.005;
  * npcDepotGap: NPC が営業所を開く時に、ほかの業者の営業所から離す距離 (m)。playerDepotGap: プレイヤーの業者の営業所からは、この距離 (m)。
  * shrinkUtil: NPC が配達員を減らし始める、運べる件数に対する使った割合。closeDays: 資金のマイナス・シェアの低さが続くと廃業する日数
  * playerDepotMax: プレイヤーの業者の営業所の上限（個人・中堅・大手。25.3 の 62 で 2・4・8 → 4・6・8）
+ * turfDays: 縄張り（丁目の持ち主）と自分のアプリの取り分を数える日数（直近。1〜MONTH。売上の 1 か月は MONTH のまま）
+ * 2026-12-06（アプリの奪い合いの草案 22 章）: npcStaffMax 30 → 20（NPC 4 社で注文を埋め切らず、新しく開いた業者の入る隙間を残す）、turfDays 28 → 7（商圏を取りやすく、手を抜くと取られやすく）
  */
-export const BALANCE = { depotCost: DEPOT_COST, staffRoot: 4, npcStaffMax: 30, npcDepotGap: 300, playerDepotGap: 300, shrinkUtil: 0.6, closeDays: MONTH, playerDepotMax: [4, 6, 8], contractMax: [0, 8, 12], kindStaff: [7, 20], priceExp: 2 as 1.5 | 2, rideTrust: 0.001 };
+export const BALANCE = { depotCost: DEPOT_COST, staffRoot: 4, npcStaffMax: 20, npcDepotGap: 300, playerDepotGap: 300, shrinkUtil: 0.6, closeDays: MONTH, playerDepotMax: [4, 6, 8], contractMax: [0, 8, 12], kindStaff: [7, 20], priceExp: 2 as 1.5 | 2, rideTrust: 0.001, turfDays: WEEK as number };
 
 export type CompanyKind = "large" | "mid" | "solo";
 export type Policy = "cheap" | "fast" | "wide";
@@ -645,7 +647,7 @@ function ownersAt(arena: Arena, s: EconomyState, end: number): (string | null)[]
   // 同じ形（日・履歴の終わり・業者・自分の配達の件数）なら前の答えを使う（見込みの計算で何度も呼ぶため）
   let n = 0;
   for (const d of s.player.days) if (d.day <= end) for (const v of Object.values(d.counts)) n += v;
-  const key = `${end}|${active(s).map((c) => c.id).join(",")}|${n}`;
+  const key = `${end}|${active(s).map((c) => c.id).join(",")}|${n}|${BALANCE.turfDays}`;
   const last = s.history.at(-1);
   const memo = ownersMemo.get(s);
   if (memo && memo.key === key && memo.last === last) return memo.out;
@@ -1188,7 +1190,7 @@ export interface Territory {
   /** 丁目ごとの持ち主（entities の番号。−1 は無し） */
   owner: Int16Array;
   /**
-   * 丁目ごとの、自分（所属・経営の業者。個人の時は無し）の件数の取り分（0〜1。直近 1 か月に件数の無い丁目は NaN）と、
+   * 丁目ごとの、自分（所属・経営の業者。個人の時は無し）の件数の取り分（0〜1。直近 BALANCE.turfDays 日に件数の無い丁目は NaN）と、
    * 件数のある丁目のならし。配達アプリに自分のアプリの注文が来る割合に使う（app-orders.ts。アプリの奪い合いの草案 19 章）
    */
   mine?: { share: Float32Array; avg: number };
@@ -1217,6 +1219,8 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
   const C = arena.chomes.length;
   const E = ents.length;
   const count = new Float64Array(C * E);
+  // 件数を数える窓（BALANCE.turfDays）。売上は 1 か月のまま
+  const turfFrom = end - Math.max(1, Math.min(MONTH, BALANCE.turfDays));
   for (const h of s.history) {
     if (h.day > end || h.day <= end - MONTH) continue;
     let a = cache.get(h.day);
@@ -1227,7 +1231,7 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
     a.ids.forEach((id, k) => {
       const e = at.get(id);
       if (e === undefined) return;
-      for (let c = 0; c < C; c++) count[c * E + e] += a.served[c * a.ids.length + k];
+      if (h.day > turfFrom) for (let c = 0; c < C; c++) count[c * E + e] += a.served[c * a.ids.length + k];
       ents[e].byLine.town.month += a.revenue[k];
       if (h.day > end - WEEK) ents[e].byLine.town.week += a.revenue[k];
     });
@@ -1238,7 +1242,7 @@ export function territory(arena: Arena, s: EconomyState, end: number, cache: Map
       const bar = key.indexOf("|");
       const e = at.get(key.slice(0, bar));
       const c = arena.index.get(key.slice(bar + 1));
-      if (e === undefined || c === undefined) continue;
+      if (e === undefined || c === undefined || d.day <= turfFrom) continue;
       count[c * E + e] += n;
     }
     for (const [id, yen] of Object.entries(d.sales)) {

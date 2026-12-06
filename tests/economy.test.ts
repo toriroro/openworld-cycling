@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advance, allocate, Arena, CATCHUP_FULL, createEconomy, MONTH, recordPlayer, sanitizeEconomy, SELF, stepDay, territory, OLD_LINEUP, COMPANY_NAMES, kindOf } from "../src/shared/economy.ts";
+import { advance, allocate, Arena, BALANCE, CATCHUP_FULL, createEconomy, MONTH, recordPlayer, sanitizeEconomy, SELF, stepDay, territory, OLD_LINEUP, COMPANY_NAMES, kindOf } from "../src/shared/economy.ts";
 import { AddressBook, type AddressPoint } from "../src/shared/world/address.ts";
 import { Market } from "../src/sim/market.ts";
 
@@ -68,7 +68,7 @@ describe("経済の場（配達の草案 18 章）", () => {
     expect(al.revenue[0]).toBeCloseTo(al.total[0] * 520, 6);
   });
 
-  it("縄張り: 丁目ごとに直近 1 か月の件数が最多の業者が持つ。売上は 1 週 ≤ 1 か月", () => {
+  it("縄張り: 丁目ごとに直近の件数（BALANCE.turfDays 日）が最多の業者が持つ。売上は 1 週 ≤ 1 か月", () => {
     const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
     const t = territory(arena, s, TODAY, new Map());
     const owned = t.entities.reduce((n, e) => n + e.chomes, 0);
@@ -106,6 +106,31 @@ describe("経済の場（配達の草案 18 章）", () => {
     // 便の運転手（業態の草案 B-1）も従業員に入る
     const drivers = (co.hauls ?? []).reduce((p, h) => p + (h.from <= TODAY && TODAY <= h.until ? h.trucks : 0), 0);
     expect(t.entities.find((e) => e.id === co.id)!.staff).toBe(co.staff + 1 + drivers);
+  });
+
+  it("商圏の件数は直近 BALANCE.turfDays 日（7 日）だけを数え、売上は 1 か月のまま（アプリの奪い合いの草案 22 章）", () => {
+    expect(BALANCE.turfDays).toBe(7);
+    const s = createEconomy(arena, 7, TODAY, OLD_LINEUP);
+    const name = "c0_29";
+    const at = arena.index.get(name)!;
+    // 10 日前に多く届けても、7 日の窓の外なので持ち主にならない。売上の 1 か月には入る
+    for (let i = 0; i < 400; i++) recordPlayer(s, TODAY - 10, name, 500);
+    let t = territory(arena, s, TODAY, new Map());
+    expect(t.owner[at] < 0 ? "" : t.entities[t.owner[at]].id).not.toBe(SELF);
+    expect(t.entities.find((e) => e.id === SELF)!.salesMonth).toBe(400 * 500);
+    // 窓を 28 日にすると持ち主になる（前の決まり）
+    const was = BALANCE.turfDays;
+    BALANCE.turfDays = MONTH;
+    try {
+      t = territory(arena, s, TODAY, new Map());
+      expect(t.entities[t.owner[at]].id).toBe(SELF);
+    } finally {
+      BALANCE.turfDays = was;
+    }
+    // 3 日前に届けた分は窓の内
+    for (let i = 0; i < 400; i++) recordPlayer(s, TODAY - 3, name, 500);
+    t = territory(arena, s, TODAY, new Map());
+    expect(t.entities[t.owner[at]].id).toBe(SELF);
   });
 
   it("資金がマイナスのまま 1 か月で廃業し（その前に営業所を売り切れば身売りで）、業者が減ると新しい業者が開業する", () => {

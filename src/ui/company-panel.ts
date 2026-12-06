@@ -19,7 +19,6 @@ import {
   setDepotPrice,
   vacantList,
   CARRIER_FACTOR,
-  MONTH,
   reachOf,
   CARRIER_PRICE,
   chomeInfo,
@@ -990,8 +989,8 @@ export class CompanyPanel {
       "div",
       "w-note",
       L(
-        `丁目ごとに、直近 ${MONTH} 日の配達の件数が 1 位の業者が持つ。持っている丁目は次の日から取りやすさ +${homePct}%（ほかの業者も同じ）。接戦は 1 位と 2 位の差が ${gapPct}% 以内`,
-        `Each block goes to the company with the most deliveries there in the last ${MONTH} days. Owned blocks get +${homePct}% pull from the next day (same for rivals). Close: 1st and 2nd within ${gapPct}%`,
+        `丁目ごとに、直近 ${BALANCE.turfDays} 日の配達の件数が 1 位の業者が持つ。持っている丁目は次の日から取りやすさ +${homePct}%（ほかの業者も同じ）。接戦は 1 位と 2 位の差が ${gapPct}% 以内`,
+        `Each block goes to the company with the most deliveries there in the last ${BALANCE.turfDays} days. Owned blocks get +${homePct}% pull from the next day (same for rivals). Close: 1st and 2nd within ${gapPct}%`,
       ),
       head,
     );
@@ -1060,7 +1059,7 @@ export class CompanyPanel {
       if (o >= 0 && r >= 0 && t.lead[i] - t.second[i] <= CLOSE_GAP * t.lead[i]) chips.push([L("接戦", "Close"), "warn"]);
       this.item(
         nm(ch.name),
-        [L(`持ち主 ${line(o, t.lead[i])}`, `Owner ${line(o, t.lead[i])}`), L(`2 番手 ${line(r, t.second[i])}`, `2nd ${line(r, t.second[i])}`), L(`件数は直近 ${MONTH} 日。注文 約 ${ch.base.toFixed(1)} 件/日（平日）`, `Counts over the last ${MONTH} days. ~${ch.base.toFixed(1)} orders/day (weekday)`)],
+        [L(`持ち主 ${line(o, t.lead[i])}`, `Owner ${line(o, t.lead[i])}`), L(`2 番手 ${line(r, t.second[i])}`, `2nd ${line(r, t.second[i])}`), L(`件数は直近 ${BALANCE.turfDays} 日。注文 約 ${ch.base.toFixed(1)} 件/日（平日）`, `Counts over the last ${BALANCE.turfDays} days. ~${ch.base.toFixed(1)} orders/day (weekday)`)],
         o >= 0 ? t.entities[o].color : undefined,
         { chips, parent: info },
       );
@@ -1076,7 +1075,7 @@ export class CompanyPanel {
     const list = [...fights].sort((p, q) => Math.abs(p.mine - p.other) - Math.abs(q.mine - q.other) || (p.chome < q.chome ? -1 : 1)).slice(0, 8);
     for (const f of list) {
       const gap = Math.round(Math.abs(f.mine - f.other));
-      const act = this.item(nm(f.chome), [L(`自分 ${Math.round(f.mine)} 件・${f.otherName} ${Math.round(f.other)} 件（${MONTH} 日）`, `You ${Math.round(f.mine)}, ${nm(f.otherName)} ${Math.round(f.other)} (${MONTH} days)`)], undefined, {
+      const act = this.item(nm(f.chome), [L(`自分 ${Math.round(f.mine)} 件・${f.otherName} ${Math.round(f.other)} 件（${BALANCE.turfDays} 日）`, `You ${Math.round(f.mine)}, ${nm(f.otherName)} ${Math.round(f.other)} (${BALANCE.turfDays} days)`)], undefined, {
         right: L(`差 ${gap} 件`, `Gap ${gap}`),
         tone: f.leading ? "good" : "warn",
         chips: [[f.leading ? L("持っている", "Yours") : L("2 番手", "2nd"), f.leading ? "good" : "warn"]],

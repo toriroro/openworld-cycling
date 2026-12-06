@@ -98,7 +98,7 @@ export interface CloseFight {
   chome: string;
   /** 自分が 1 番か */
   leading: boolean;
-  /** 自分と相手の件数（直近 1 か月） */
+  /** 自分と相手の件数（直近 BALANCE.turfDays 日） */
   mine: number;
   other: number;
   otherId: string;
