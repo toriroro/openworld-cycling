@@ -27,6 +27,8 @@ const READING = [
 ];
 const FFMPEG = process.env.FFMPEG ?? "ffmpeg";
 const FFPROBE = process.env.FFPROBE ?? "ffprobe";
+const overridesPath = "assets-source/radio/reading-overrides.json";
+const readingOverrides = existsSync(overridesPath) ? JSON.parse(readFileSync(overridesPath, "utf8")) : {};
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 const force = process.argv.includes("--force");
 
@@ -89,9 +91,12 @@ const encOf = (job) => (job.station === "trivia" ? ["-ar", "24000", "-b:a", "32k
 
 /** エンジンに渡す文（VOICEVOX は読み、AivisSpeech は読み違いを直した漢字の文） */
 function input(job, v) {
+  const override = readingOverrides[job.key];
+  if (override && override.text !== job.text) throw new Error("読み上げの補正を確認してください: " + job.key);
+  if (override && engineOf(v) === "voicevox") return override.tts;
   // 雑学の本には読みが無いので、VOICEVOX にも漢字の文を渡す（エンジンが読みを付ける。声の草案 15.2）
   if (engineOf(v) === "voicevox") return job.kana ?? job.text;
-  return READING.reduce((t, [re, to]) => t.replace(re, to), job.text);
+  return READING.reduce((t, [re, to]) => t.replace(re, to), override?.tts ?? job.text);
 }
 
 /** 16 bit のモノラル WAV の data（PCM）と標本化の速さを取り出す */
@@ -200,7 +205,7 @@ const t0 = Date.now();
 for (const job of jobs) {
   const v = voices[`${job.station}.${job.who}`];
   const wavSig = createHash("sha1")
-    .update(JSON.stringify(engineOf(v) === "voicevox" ? [job.kana ?? job.text, v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : []), ...(v.pause !== undefined ? [{ pause: v.pause }] : []), ...(v.gaps ? [{ gaps: v.gaps }] : [])]))
+    .update(JSON.stringify(engineOf(v) === "voicevox" ? [input(job, v), v.speaker, v.speed, v.pitch, v.intonation, v.shape ?? null] : ["aivis", input(job, v), v.model, v.modelStyle, v.speed, ...(v.emotion !== undefined ? [v.emotion] : []), ...(v.pause !== undefined ? [{ pause: v.pause }] : []), ...(v.gaps ? [{ gaps: v.gaps }] : [])]))
     .digest("hex")
     .slice(0, 12);
   const enc = encOf(job);

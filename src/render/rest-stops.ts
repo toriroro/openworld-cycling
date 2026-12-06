@@ -73,21 +73,62 @@ function vendingBody(): THREE.BufferGeometry {
   return merge([box(1.0, 1.83, 0.72, 0, 0.915, 0, "#ffffff"), box(1.04, 0.08, 0.76, 0, 1.87, 0.0, "#ffffff")]);
 }
 
-/** 自販機の表（飲み物の並ぶ窓・押しボタン・取り出し口）。光る面は MeshBasic で描く */
+/**
+ * 自販機の表（光る面は MeshBasic で描く。+z が道の側）: 缶とペットボトルを形と色で描き分けた 3 段の窓、右の操作の面、下の取り出し口。
+ * 2026-12-06 Codex の Dot の試作（表 84 → 74 三角形）
+ */
 function vendingFace(): THREE.BufferGeometry {
-  const parts = [
-    // 飲み物の並ぶ窓（明るい）
-    box(0.86, 0.78, 0.02, 0, 1.36, 0.365, "#e9f4ff"),
-    // 飲み物の段（色の帯）
-    box(0.8, 0.07, 0.025, 0, 1.6, 0.37, "#d2473a"),
-    box(0.8, 0.07, 0.025, 0, 1.36, 0.37, "#3a8ad2"),
-    box(0.8, 0.07, 0.025, 0, 1.12, 0.37, "#e0b23a"),
-    // 押しボタンの列
-    box(0.8, 0.04, 0.025, 0, 0.94, 0.37, "#ffd34d"),
-    // お金の口と取り出し口（暗い）
-    box(0.16, 0.22, 0.02, 0.3, 0.72, 0.365, "#2a2d30"),
-    box(0.7, 0.18, 0.03, 0, 0.26, 0.365, "#1b1d20"),
+  const parts: THREE.BufferGeometry[] = [];
+  const plate = (
+    w: number,
+    h: number,
+    x: number,
+    y: number,
+    z: number,
+    color: string,
+  ) => {
+    const g = new THREE.PlaneGeometry(w, h).toNonIndexed();
+    g.translate(x, y, z);
+    parts.push(colored(g, color));
+  };
+  plate(0.9, 1.02, 0, 1.275, 0.364, "#34404a");
+  plate(0.627, 0.866, -0.112, 1.283, 0.367, "#c7d4d9");
+  plate(0.627, 0.09, -0.112, 1.719, 0.37, "#315570");
+  const drinks = [
+    "#b6574e",
+    "#507486",
+    "#b5894d",
+    "#60805a",
+    "#7772a0",
+    "#a6aab1",
   ];
+  for (let row = 0; row < 3; row++) {
+    const y = 1.045 + row * 0.244;
+    plate(0.62, 0.024, -0.112, y - 0.087, 0.371, "#5c6c74");
+    plate(0.62, 0.026, -0.112, y - 0.119, 0.37, "#d9d9c8");
+    for (let col = 0; col < 5; col++) {
+      const x = -0.352 + col * 0.12;
+      const bottle = (col + row) % 3 === 1;
+      const w = bottle ? 0.05 : 0.066;
+      plate(
+        w,
+        bottle ? 0.157 : 0.12,
+        x,
+        bottle ? y + 0.008 : y - 0.01,
+        0.371,
+        drinks[(col + row * 2) % drinks.length],
+      );
+      if (bottle) plate(0.029, 0.024, x, y + 0.091, 0.374, "#e6e2d6");
+    }
+  }
+  plate(0.154, 0.57, 0.328, 1.155, 0.368, "#273741");
+  plate(0.088, 0.062, 0.328, 1.349, 0.373, "#789a8a");
+  plate(0.077, 0.03, 0.328, 1.232, 0.373, "#111c22");
+  plate(0.096, 0.07, 0.328, 1.092, 0.373, "#91adb9");
+  plate(0.07, 0.04, 0.328, 0.987, 0.373, "#20292c");
+  plate(0.69, 0.244, 0, 0.347, 0.366, "#55636c");
+  plate(0.637, 0.187, 0, 0.351, 0.369, "#1a2229");
+  plate(0.61, 0.047, 0, 0.405, 0.371, "#303e49");
   return merge(parts);
 }
 
@@ -147,6 +188,137 @@ function rod(a: [number, number, number], b: [number, number, number], r: number
 
 /** 自転車店の店先に止める自転車（配達の草案 40 章）: 前かごと荷台の付いた町乗りの自転車。+z が前、原点は前後の車輪の間の地面 */
 const PARKED_FRONT = 0.53;
+/** 車輪の縁（平たい輪。2026-12-06 Codex の Dot の試作） */
+function draftRim(z: number): THREE.BufferGeometry {
+  const p: number[] = [];
+  const put = (x: number, r: number, i: number) => {
+    const a = (i * Math.PI) / 8;
+    p.push(x, 0.33 + r * Math.cos(a), z + r * Math.sin(a));
+  };
+  for (let i = 0; i < 16; i++)
+    for (const x of [-0.014, 0.014]) {
+      const n = x > 0 ? i : i + 1,
+        m = x > 0 ? i + 1 : i;
+      put(x, 0.291, n);
+      put(x, 0.291, m);
+      put(x, 0.272, m);
+      put(x, 0.291, n);
+      put(x, 0.272, m);
+      put(x, 0.272, n);
+    }
+  const g = new THREE.BufferGeometry().setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(p, 3),
+  );
+  g.computeVertexNormals();
+  return colored(g, "#b9bcc0");
+}
+/** a から b への細い帯（スポーク・かごの針金）。plane は帯の面 */
+function bikeStrip(
+  parts: THREE.BufferGeometry[],
+  a: [number, number, number],
+  b: [number, number, number],
+  width: number,
+  c: string,
+  plane: "xy" | "yz",
+) {
+  const d = new THREE.Vector3(
+    b[0] - a[0],
+    b[1] - a[1],
+    b[2] - a[2],
+  ).normalize();
+  const n =
+    plane === "xy" ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+  const j = d.cross(n).multiplyScalar(width / 2);
+  const p = new THREE.Vector3(...a),
+    q = new THREE.Vector3(...b);
+  const ps = [
+    p.clone().sub(j),
+    p.clone().add(j),
+    q.clone().add(j),
+    q.clone().sub(j),
+  ];
+  const g = new THREE.BufferGeometry().setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(
+      [0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0].flatMap((i) => ps[i].toArray()),
+      3,
+    ),
+  );
+  g.computeVertexNormals();
+  parts.push(colored(g, c));
+}
+/** 車輪に沿う泥よけ（片面の材なので表と裏を作る） */
+function draftFender(z: number, rear: boolean): THREE.BufferGeometry {
+  const points: number[] = [];
+  const r = 0.365,
+    start = rear ? -0.94 : -0.93,
+    span = rear ? 2.02 : 1.69;
+  function put(x: number, a: number) {
+    points.push(x, 0.33 + r * Math.cos(a), z + r * Math.sin(a));
+  }
+  for (let i = 0; i < 6; i++) {
+    const a = start + i * (span / 6),
+      b = a + span / 6;
+    put(-0.041, a);
+    put(-0.041, b);
+    put(0.041, b);
+    put(-0.041, a);
+    put(0.041, b);
+    put(0.041, a);
+    put(0.041, b);
+    put(-0.041, b);
+    put(-0.041, a);
+    put(0.041, a);
+    put(0.041, b);
+    put(-0.041, a);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+  g.computeVertexNormals();
+  return colored(g, "#ffffff");
+}
+
+/** 中の見える網の前かご（底は板、上は開く。ハンドルの軸へ金具でつなぐ） */
+function draftBasket(parts: THREE.BufferGeometry[]) {
+  const C = "#4c5158",
+    H = "#767e88";
+  parts.push(rod([0, 0.744, 0.64], [0, 0.8, 0.41], 0.015, C));
+
+  for (const x of [-0.167, 0.167]) {
+    parts.push(box(0.013, 0.014, 0.263, x, 0.958, 0.64, H));
+    parts.push(box(0.013, 0.01, 0.243, x, 0.854, 0.64, C));
+    for (const z of [0.53, 0.587, 0.64, 0.693, 0.75])
+      bikeStrip(parts, [x, 0.749, z], [x, 0.958, z], 0.01, C, "yz");
+  }
+  for (const z of [0.509, 0.771]) {
+    parts.push(box(0.338, 0.014, 0.013, 0, 0.958, z, H));
+    parts.push(box(0.338, 0.01, 0.011, 0, 0.854, z, C));
+    for (const x of [-0.165, -0.11, -0.055, 0, 0.055, 0.11, 0.165])
+      bikeStrip(parts, [x, 0.749, z], [x, 0.958, z], 0.01, C, "xy");
+  }
+  parts.push(box(0.334, 0.014, 0.262, 0, 0.754, 0.64, C));
+}
+
+/** 右のチェーンカバー、向かい合うペダル、かごの下の前照灯、荷台の下の赤い反射板 */
+function draftDrive(parts: THREE.BufferGeometry[]) {
+  const C = "#4d5155",
+    A = "#747a7e",
+    S = "#28292a";
+  parts.push(rod([-0.095, 0.3, 0.02], [0.086, 0.3, 0.02], 0.034, A));
+  parts.push(
+    rod([-0.09, 0.317, -PARKED_FRONT], [-0.09, 0.32, 0.023], 0.019, C),
+  );
+  parts.push(rod([-0.095, 0.3, 0.02], [-0.102, 0.203, 0.129], 0.011, A));
+  parts.push(rod([0.087, 0.3, 0.02], [0.104, 0.397, -0.089], 0.011, A));
+  parts.push(box(0.085, 0.022, 0.076, -0.141, 0.203, 0.129, S));
+  parts.push(box(0.085, 0.022, 0.076, 0.142, 0.397, -0.089, S));
+  parts.push(box(0.09, 0.055, 0.065, 0, 0.705, 0.704, C));
+  parts.push(box(0.072, 0.034, 0.007, 0, 0.705, 0.739, "#f1e5c6"));
+  parts.push(box(0.08, 0.043, 0.038, 0, 0.753, -0.607, C));
+  parts.push(box(0.064, 0.024, 0.007, 0, 0.753, -0.63, "#ab362d"));
+}
+
 /** 車体の管と泥よけ（インスタンスの色で塗る。白で作る） */
 function parkedFrame(): THREE.BufferGeometry {
   const W = "#ffffff";
@@ -163,24 +335,38 @@ function parkedFrame(): THREE.BufferGeometry {
     rod(seat, [-0.05, 0.33, -F], 0.011, W),
     rod(head, [0.04, 0.33, F], 0.012, W),
     rod(head, [-0.04, 0.33, F], 0.012, W),
-    box(0.07, 0.015, 0.45, 0, 0.7, F - 0.08, W),
-    box(0.07, 0.015, 0.45, 0, 0.7, -F + 0.08, W),
+    draftFender(F, false),
+    draftFender(-F, true),
   ]);
 }
-/** 車輪・サドル・ハンドル・前かご・荷台・スタンド（色は決まった物） */
+/** 車輪・サドル・ハンドル・網の前かご・ペダル・灯り・荷台・たたんだスタンド（色は決まった物。2026-12-06 Codex の Dot の試作、1,356 → 1,304 三角形） */
 function parkedParts(): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
   for (const z of [PARKED_FRONT, -PARKED_FRONT]) {
-    const tire = new THREE.TorusGeometry(0.32, 0.028, 5, 20).toNonIndexed();
+    const tire = new THREE.TorusGeometry(0.305, 0.025, 4, 16).toNonIndexed();
     tire.rotateY(Math.PI / 2);
     tire.translate(0, 0.33, z);
     parts.push(colored(tire, "#1c1d1f"));
-    const rim = new THREE.TorusGeometry(0.29, 0.01, 4, 20).toNonIndexed();
-    rim.rotateY(Math.PI / 2);
-    rim.translate(0, 0.33, z);
-    parts.push(colored(rim, "#b9bcc0"));
-    parts.push(rod([0, 0.04, z], [0, 0.62, z], 0.006, "#a9acb0"));
-    parts.push(rod([0, 0.33, z - 0.29], [0, 0.33, z + 0.29], 0.006, "#a9acb0"));
+    parts.push(draftRim(z));
+    parts.push(box(0.122, 0.038, 0.038, 0, 0.33, z, "#747a7e"));
+    bikeStrip(parts, [0, 0.048, z], [0, 0.612, z], 0.008, "#a9acb0", "yz");
+    bikeStrip(
+      parts,
+      [0, 0.33, z - 0.282],
+      [0, 0.33, z + 0.282],
+      0.008,
+      "#a9acb0",
+      "yz",
+    );
+    for (const sign of [-1, 1])
+      bikeStrip(
+        parts,
+        [0, 0.33 - 0.199, z - 0.199 * sign],
+        [0, 0.33 + 0.199, z + 0.199 * sign],
+        0.006,
+        "#a9acb0",
+        "yz",
+      );
   }
   parts.push(rod([0, 0.82, -0.2], [0, 0.92, -0.23], 0.014, "#a9acb0"));
   parts.push(box(0.17, 0.06, 0.26, 0, 0.95, -0.24, "#2b2420"));
@@ -190,20 +376,18 @@ function parkedParts(): THREE.BufferGeometry {
   parts.push(rod([-0.3, 1.0, 0.24], [0, 1.0, 0.36], 0.012, "#a9acb0"));
   parts.push(rod([0.3, 1.0, 0.24], [0.33, 1.0, 0.13], 0.016, "#2b2420"));
   parts.push(rod([-0.3, 1.0, 0.24], [-0.33, 1.0, 0.13], 0.016, "#2b2420"));
-  // 前かご（針金のかごを、明るい灰色の底と 4 面で）
-  const B = "#9a9ea3";
-  parts.push(box(0.36, 0.02, 0.28, 0, 0.74, 0.62, B));
-  parts.push(box(0.36, 0.24, 0.015, 0, 0.86, 0.48, B));
-  parts.push(box(0.36, 0.24, 0.015, 0, 0.86, 0.76, B));
-  parts.push(box(0.015, 0.24, 0.28, 0.18, 0.86, 0.62, B));
-  parts.push(box(0.015, 0.24, 0.28, -0.18, 0.86, 0.62, B));
+  draftBasket(parts);
+  draftDrive(parts);
   // 荷台
   parts.push(box(0.16, 0.02, 0.4, 0, 0.78, -0.4, "#7f8388"));
-  parts.push(rod([0.07, 0.78, -0.56], [0.06, 0.33, -PARKED_FRONT], 0.008, "#7f8388"));
-  parts.push(rod([-0.07, 0.78, -0.56], [-0.06, 0.33, -PARKED_FRONT], 0.008, "#7f8388"));
-  // スタンド
-  parts.push(rod([0.08, 0.3, -0.5], [0.12, 0.0, -0.62], 0.01, "#7f8388"));
-  parts.push(rod([-0.08, 0.3, -0.5], [-0.12, 0.0, -0.62], 0.01, "#7f8388"));
+  parts.push(
+    rod([0.07, 0.78, -0.56], [0.06, 0.33, -PARKED_FRONT], 0.008, "#7f8388"),
+  );
+  parts.push(
+    rod([-0.07, 0.78, -0.56], [-0.06, 0.33, -PARKED_FRONT], 0.008, "#7f8388"),
+  );
+  // ラックに前輪を差すので、スタンドは左のチェーンステーに沿ってたたむ
+  parts.push(box(0.028, 0.021, 0.16, 0.084, 0.275, -0.38, "#64676a"));
   return merge(parts);
 }
 

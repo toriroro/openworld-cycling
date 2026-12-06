@@ -44,28 +44,56 @@ function boxAt(cx: number, cy: number, cz: number, sx: number, sy: number, sz: n
 
 /** バス停の標柱（原点は根元、+x が道路から離れる向き） */
 function stopPole(): THREE.BufferGeometry {
-  const pole = new THREE.CylinderGeometry(0.04, 0.05, 2.4, 8).toNonIndexed();
-  pole.translate(0, 1.2, 0);
-  const plate = new THREE.CylinderGeometry(0.27, 0.27, 0.04, 20).toNonIndexed();
-  plate.rotateZ(Math.PI / 2);
-  plate.rotateY(Math.PI / 2);
-  plate.translate(0, 2.25, 0);
-  const ring = new THREE.CylinderGeometry(0.3, 0.3, 0.03, 20).toNonIndexed();
-  ring.rotateZ(Math.PI / 2);
-  ring.rotateY(Math.PI / 2);
-  ring.translate(0, 2.25, 0);
-  const base = new THREE.CylinderGeometry(0.22, 0.25, 0.12, 12).toNonIndexed();
+  const parts: THREE.BufferGeometry[] = [];
+  const pole = new THREE.CylinderGeometry(0.04, 0.05, 2.012, 8).toNonIndexed();
+  pole.translate(0, 1.006, 0);
+  parts.push(tinted(pole, "#c9ccc8"));
+  const base = new THREE.CylinderGeometry(0.22, 0.25, 0.12, 10).toNonIndexed();
   base.translate(0, 0.06, 0);
-  const parts = [
-    tinted(pole, "#c9ccc8"),
-    tinted(ring, "#c23a2e"),
-    tinted(plate, "#f1efe6"),
-    tinted(base, "#5d6062"),
-    // 時刻表の板
-    boxAt(0, 1.35, 0, 0.04, 0.5, 0.38, "#f4f2ea"),
-  ];
-  const g = mergeAll(parts);
-  return g;
+  parts.push(tinted(base, "#5d6062"));
+  const disk = (r: number, z: number, depth: number, c: string) => {
+    const g = new THREE.CylinderGeometry(r, r, depth, 14).toNonIndexed();
+    g.rotateX(Math.PI / 2);
+    g.translate(0, 2.25, z);
+    parts.push(tinted(g, c));
+  };
+  const teal = "#396d6c",
+    warm = "#f1ede0",
+    ink = "#29444a";
+  disk(0.3, 0, 0.043, teal);
+  disk(0.262, 0, 0.052, warm);
+  const plane = (
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    rot: number,
+    color: string,
+  ) => {
+    const g = new THREE.PlaneGeometry(w, h).toNonIndexed();
+    g.rotateY(rot);
+    g.translate(x, y, z);
+    parts.push(tinted(g, color));
+  };
+  // 丸い板の両面にバスの印（道のどちらから来ても見える。架空の路線・時刻は載せない。2026-12-06 Codex の Dot の試作）
+  for (const s of [-1, 1]) {
+    const rot = s === 1 ? 0 : Math.PI;
+    plane(0, 2.27, s * 0.029, 0.253, 0.211, rot, ink);
+    plane(0, 2.287, s * 0.031, 0.19, 0.094, rot, "#a2bfc1");
+    plane(0, 2.222, s * 0.033, 0.18, 0.019, rot, "#e0d6a6");
+    for (const x of [-0.087, 0.087])
+      plane(x, 2.148, s * 0.029, 0.052, 0.054, rot, ink);
+  }
+  // 時刻表の板（表題と罫線。歩道の側の面にも）
+  parts.push(boxAt(0, 1.35, 0, 0.048, 0.5, 0.38, teal));
+  for (const s of [-1, 1]) {
+    plane(s * 0.026, 1.335, 0, 0.331, 0.414, (s * Math.PI) / 2, warm);
+    plane(s * 0.028, 1.487, 0, 0.331, 0.08, (s * Math.PI) / 2, ink);
+    for (const y of [1.398, 1.334, 1.27, 1.207])
+      plane(s * 0.028, y, 0, 0.258, 0.015, (s * Math.PI) / 2, "#8a9591");
+  }
+  return mergeAll(parts);
 }
 
 /** 待合所（雪国の小屋型。道路側の面が開いている。原点は道路側の縁の中央、+x が奥） */
