@@ -26,7 +26,6 @@
 | `src/online/account.ts` | ログインの状態とセーブの同期 |
 | `src/ui/account-panel.ts` | アカウントの画面（起動画面とメニューの「アカウント」） |
 | `migrations/0001_accounts.sql` | D1 の表 |
-| `src/shared/visit.ts`・`src/online/visit.ts`・`worker/visit.ts`・`migrations/0004_device_days.sql` | 遊んだ端末を 1 日 1 行だけ数える（ゲストも。下の「遊んだ端末を数える」） |
 | `scripts/usage-stats.ts`・`scripts/usage/summary.ts` | 利用状況のまとめ `npm run stats`（読むだけ） |
 | `worker/support.ts`・`migrations/0003_support.sql`・`public/legal/` | 問い合わせ `POST /api/support`（ログイン不要）とサポート・問い合わせ・プライバシーの頁（門の外。[App Store の草案](history/specs/2026-11-28-app-store-draft.md) 7.5・7.8） |
 | `worker/riders.ts`・`migrations/0002_rider_tracks.sql` | 島でほかの人と走る（影）: 記録を置く `PUT /api/island/track`・読む `GET /api/island/riders`（[草案](history/specs/2026-11-29-online-riding-draft.md)） |
@@ -104,23 +103,11 @@ Vite の開発サーバー（5180）には API が無い。ゲストのままな
 - 表を足した時: `npm run db:migrate`（本番の D1 に当てる）
 - 問い合わせを読む: `npm run support:list`（新しい 50 件）
 - 利用状況を見る: `npm run stats`（2026-12-06 に足した。`scripts/usage-stats.ts`、まとめの計算は `scripts/usage/summary.ts`）。本番の D1 を読むだけで、何も書かない。出す物:
-  - 遊んだ端末（ゲストも。下の「遊んだ端末を数える」）: 今日・7 日・30 日の数、30 日の内訳（アプリ・ウェブ、ゲスト・ログイン）、日ごとの遊んだ数とはじめて来た数、また来た割合（次の日・7 日のうち）、段の分かっている最新の段と届けた件数。`device_days` の表がまだ無い時は「まだ記録の表が無い」と出す
   - アカウントの総数、新しい登録（24 時間・7 日・30 日と日ごとの数。日本時間）、遊んだアカウント（セーブを送った時刻か、ログイン中の端末が来た時刻の新しい方）
   - 世界ごとのセーブの数
   - 島の進み具合: 段（`src/shared/unlock.ts`）ごとの人数、届けた件数の分布と中央・平均・最大、期限内の割合、所持金、走った距離、開いた地区、業者（出前アプリ）に所属、中古の軽自動車
   - 影を送った人の数、問い合わせの数
   - 引数: `-- --local`（手元の D1）、`-- --json`、`-- --days 30`（日ごとの登録の日数）
-  - アカウントの ID・ログイン ID・セーブの中身・端末の ID は読み出さない（SQL の中で数と時刻と通し番号にしてから受け取る）。D1 の読みは 1 回にアカウントの数と `device_days` の行の数ほどで、費用はほぼ無い。
-  - 数にはユーザー自身の試しのアカウント・端末も入る。
-
-## 遊んだ端末を数える
-
-2026-12-06 のユーザーの指定「ゲストも数える」。ゲストはセーブを送らないので、アカウントだけではゲストを数えられなかった。
-
-- 端末は、起動の時と裏から 10 分以上たって戻った時に取る `GET /api/config` に、見出し `X-Visit` を乗せる（要求は増えない）。中身は `d`＝端末で作った乱数の ID（`src/online/visit.ts`、保存の鍵 `device-id`）、`p`＝`ios` か `web`、`a`＝ログイン中か、島で遊んでいる時だけ `s`＝段・`n`＝届けた件数。形と検査は `src/shared/visit.ts`。
-- 起動の最初の取りに行きは、端末の保存を読み終わるまで待つ（長くても 20 秒。`LiveUpdate.firstCheckAfter`）。段が分かってから送るため。保存してある設定・お知らせはすぐ使う。
-- サーバー（`worker/visit.ts`）は `device_days`（`migrations/0004_device_days.sql`）に、日本時間の日と ID ごとに 1 行だけ置く。同じ日の 2 回目からは、段がまだ分かっていなかった行に段を入れる時だけ書く。**書き込みは 1 台につき 1 日に 1〜2 行**。要求の 0.2% で 400 日より古い行を消す。IP は置かない。置けなくても設定は返す。
-- ID は名前・アカウント・広告の識別子・端末の識別番号と結び付かない。アプリを消す・ブラウザの保存を消すと作り直すので、同じ人が 2 台に数えられることがある。
-- プライバシーポリシーの 2 章（`public/legal/privacy.html`・`en/privacy.html`）に書いた。App Store Connect の「App のプライバシー」の答えは、ユーザーが合わせる（利用状況のデータ・ユーザーに結び付かない）。
-- 本番では、デプロイの前に `npm run db:migrate` で表を作る（表が無くても設定は返し、数えないだけ）。
+  - アカウントの ID・ログイン ID・セーブの中身は読み出さない（SQL の中で数と時刻にしてから受け取る）。D1 の読みは 1 回にアカウントの数ほどの行で、費用はほぼ無い。
+  - **ゲストは数えない**（ゲストはサーバーに何も残さない）。ゲストを数える仕組みは作らないと決めた（2026-12-06 のユーザーの決定。いずれゲストを無くし、登録して遊ぶ形にする）。数にはユーザー自身の試しのアカウントも入る。
 - 止める: `npx wrangler secret put ONLINE_STOP` に `riders`（影だけ）、`together`（一緒に走る部屋だけ）か `all`（`/api` すべて）。戻す: `npx wrangler secret delete ONLINE_STOP`

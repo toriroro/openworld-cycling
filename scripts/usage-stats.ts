@@ -1,17 +1,16 @@
-// 利用状況（遊んだ端末・アカウントの数・遊んだ人・島の進み具合）を D1 から読んで出す。読むだけで、何も書かない。
+// 利用状況（アカウントの数・遊んだ人・島の進み具合）を D1 から読んで出す。読むだけで、何も書かない。
 //   npm run stats                本番の D1（wrangler のログインが要る）
 //   npm run stats -- --local     手元の D1（.wrangler/ の写し）
 //   npm run stats -- --json      まとめを JSON で出す
-//   npm run stats -- --days 30   日ごとの数を何日分出すか（既定 14）
+//   npm run stats -- --days 30   日ごとの登録を何日分出すか（既定 14）
 // アカウントの ID・ログイン ID・セーブの中身は読み出さない（SQL の中で数と時刻にしてから受け取る）。
-// 遊んだ端末（ゲストも）は device_days（1 日 1 行。src/shared/visit.ts）から。端末の ID も読み出さず、SQL の中で通し番号に換える。
+// ゲスト（ログインしていない人）はサーバーに何も残らないので数えない（2026-12-06 のユーザーの決定。いずれ登録して遊ぶ形にする）。
 // まとめの計算は scripts/usage/summary.ts（tests/usage-stats.test.ts）。
 
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { visitDay } from "../src/shared/visit.ts";
-import { type AccountRow, type DeviceRow, formatUsage, summarizeUsage } from "./usage/summary.ts";
+import { type AccountRow, formatUsage, summarizeUsage } from "./usage/summary.ts";
 
 const argv = process.argv.slice(2);
 const local = argv.includes("--local");
@@ -37,30 +36,23 @@ const SQL = [
    FROM users u LEFT JOIN saves s ON s.user_id = u.id`,
   "SELECT updated_at AS t FROM rider_tracks",
   "SELECT created_at AS t FROM support_messages",
-  "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'device_days'",
 ].join(";\n");
 
 // npx を通すとシェルが SQL の引用符を崩すので、wrangler を node で直に起こす
 const require = createRequire(import.meta.url);
 const wrangler = join(dirname(require.resolve("wrangler/package.json")), "bin", "wrangler.js");
-function d1(sql: string): { results: Record<string, unknown>[] }[] {
-  const res = spawnSync(process.execPath, [wrangler, "d1", "execute", "openworld-cycling", local ? "--local" : "--remote", "--json", "--command", sql], {
-    encoding: "utf8",
-    maxBuffer: 256 * 1024 * 1024,
-  });
-  const out = res.stdout ?? "";
-  const start = out.indexOf("[");
-  if (res.status !== 0 || start < 0) {
-    console.error("D1 を読めなかった（wrangler login が要るかもしれない）");
-    console.error((res.stderr || out).slice(-2000));
-    process.exit(1);
-  }
-  return JSON.parse(out.slice(start));
+const res = spawnSync(process.execPath, [wrangler, "d1", "execute", "openworld-cycling", local ? "--local" : "--remote", "--json", "--command", SQL], {
+  encoding: "utf8",
+  maxBuffer: 64 * 1024 * 1024,
+});
+const out = res.stdout ?? "";
+const start = out.indexOf("[");
+if (res.status !== 0 || start < 0) {
+  console.error("D1 を読めなかった（wrangler login が要るかもしれない）");
+  console.error((res.stderr || out).slice(-2000));
+  process.exit(1);
 }
-
-const sets = d1(SQL);
-const now = Date.now();
-const today = visitDay(now);
+const sets = JSON.parse(out.slice(start)) as { results: Record<string, unknown>[] }[];
 const nOrNull = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const accounts: AccountRow[] = sets[0].results.map((r) => ({
   created: Number(r.created),
@@ -81,25 +73,6 @@ const accounts: AccountRow[] = sets[0].results.map((r) => ({
 }));
 const times = (k: number) => sets[k].results.map((r) => Number(r.t)).filter(Number.isFinite);
 
-// 遊んだ端末: 日ごと・また来た割合に要る分（30 日と 7 日の余り）だけ読む。はじめて来た日は表の全部から決める
-let devices: DeviceRow[] | null = null;
-if (Number(sets[3].results[0]?.n) > 0) {
-  const from = today - Math.max(days, 30) - 8;
-  devices = d1(
-    `SELECT day, k, first, platform, account, stage, delivered FROM (
-       SELECT day, dense_rank() OVER (ORDER BY device) AS k, min(day) OVER (PARTITION BY device) AS first, platform, account, stage, delivered FROM device_days
-     ) WHERE day >= ${from}`,
-  )[0].results.map((r) => ({
-    day: Number(r.day),
-    k: Number(r.k),
-    first: Number(r.first),
-    platform: String(r.platform),
-    account: Number(r.account) || 0,
-    stage: nOrNull(r.stage),
-    delivered: nOrNull(r.delivered),
-  }));
-}
-
-const summary = summarizeUsage({ now, accounts, tracks: times(1), support: times(2), devices }, days);
+const summary = summarizeUsage({ now: Date.now(), accounts, tracks: times(1), support: times(2) }, days);
 console.log(asJson ? JSON.stringify(summary, null, 2) : formatUsage(summary));
 if (!asJson) console.log(`\n（${local ? "手元" : "本番"}の D1。読むだけ）`);

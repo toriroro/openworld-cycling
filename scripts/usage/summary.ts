@@ -23,7 +23,7 @@ export interface AccountRow {
   odometer: number | null;
   /** 開いた地区の数 */
   areas: number | null;
-  /** 業者に所属している（1 / 0） */
+  /** 業者（出前アプリ）に所属している（1 / 0） */
   company: number;
   /** 中古の軽自動車を持っている（1 / 0） */
   ownCar: number;
@@ -36,44 +36,6 @@ export interface UsageInput {
   tracks: number[];
   /** 問い合わせを受けた時刻 (ms) */
   support: number[];
-  /** 遊んだ端末の 1 日 1 行（device_days。表がまだ無ければ null） */
-  devices?: DeviceRow[] | null;
-}
-
-/** 遊んだ端末の 1 日 1 行（src/shared/visit.ts）。端末の ID の代わりに、SQL の中で振った通し番号 */
-export interface DeviceRow {
-  /** 日本時間の日の通し番号 */
-  day: number;
-  /** 端末の通し番号（この読み出しの中だけで同じ端末を指す） */
-  k: number;
-  /** その端末がはじめて来た日 */
-  first: number;
-  platform: string;
-  account: number;
-  stage: number | null;
-  delivered: number | null;
-}
-
-/** 遊んだ端末の数（今日・7 日・30 日。日本時間の日で数える） */
-export interface DeviceRecent {
-  today: number;
-  week: number;
-  month: number;
-}
-
-export interface DeviceSummary {
-  active: DeviceRecent;
-  /** 30 日の内訳（ログインは 30 日のうちに 1 度でもログインしていた端末） */
-  month: { ios: number; web: number; guest: number; account: number };
-  /** 日ごとの遊んだ端末と、はじめて来た端末（古い順） */
-  byDay: { date: string; active: number; new: number }[];
-  /** はじめて来た次の日にも来た割合（30 日のうちに来はじめた端末で。n は数えた台数） */
-  nextDay: { rate: number | null; n: number };
-  /** はじめて来た日から 7 日のうちにまた来た割合 */
-  week: { rate: number | null; n: number };
-  /** 30 日に遊んだ端末の、分かっている最新の島の段と届けた件数 */
-  stages: { stage: number | null; label: string; count: number }[];
-  delivered: Spread;
 }
 
 const H = 3_600_000;
@@ -159,62 +121,6 @@ export interface UsageSummary {
   };
   riders: Recent;
   support: Recent & { total: number };
-  /** 遊んだ端末（ゲストも）。表がまだ無ければ null */
-  devices: DeviceSummary | null;
-}
-
-const stageLabel = (stage: number | null) => (stage === null ? "段が分からない" : (STAGE_LABEL[stage] ?? `段 ${stage}`));
-
-/** 遊んだ端末のまとめ。today は日本時間の日の通し番号 */
-export function summarizeDevices(rows: DeviceRow[], today: number, days = 14): DeviceSummary {
-  const within = (from: number) => new Set(rows.filter((r) => r.day > today - from && r.day <= today).map((r) => r.k));
-  const monthRows = rows.filter((r) => r.day > today - 30 && r.day <= today);
-  const month = new Set(monthRows.map((r) => r.k));
-  const acct = new Set(monthRows.filter((r) => r.account).map((r) => r.k));
-  const ios = new Set(monthRows.filter((r) => r.platform === "ios").map((r) => r.k));
-
-  const byDay = Array.from({ length: days }, (_, j) => {
-    const d = today - (days - 1 - j);
-    const on = rows.filter((r) => r.day === d);
-    return { date: jstDate(d * DAY - JST + 1), active: new Set(on.map((r) => r.k)).size, new: new Set(on.filter((r) => r.first === d).map((r) => r.k)).size };
-  });
-
-  // 来はじめた日ごとに、その後に来たか
-  const seen = new Map<number, Set<number>>();
-  const firstOf = new Map<number, number>();
-  for (const r of rows) {
-    firstOf.set(r.k, r.first);
-    let s = seen.get(r.k);
-    if (!s) seen.set(r.k, (s = new Set()));
-    s.add(r.day);
-  }
-  const back = (after: number) => {
-    // after 日のうちに来たかが分かる（その日が過ぎた）端末だけを数える
-    const cohort = [...firstOf.entries()].filter(([, f]) => f > today - 30 && f + after < today);
-    const hit = cohort.filter(([k, f]) => [...(seen.get(k) ?? [])].some((d) => d > f && d <= f + after)).length;
-    return { rate: cohort.length ? hit / cohort.length : null, n: cohort.length };
-  };
-
-  // 30 日に遊んだ端末の、段の分かっている最新の行
-  const latest = new Map<number, DeviceRow>();
-  for (const r of monthRows) {
-    const cur = latest.get(r.k);
-    const known = r.stage !== null;
-    if (!cur || (known && (cur.stage === null || r.day > cur.day))) latest.set(r.k, r);
-  }
-  const counts = new Map<number | null, number>();
-  for (const r of latest.values()) counts.set(r.stage, (counts.get(r.stage) ?? 0) + 1);
-  const stages = [...counts.entries()].sort((x, y) => (x[0] ?? -1) - (y[0] ?? -1)).map(([stage, count]) => ({ stage, label: stageLabel(stage), count }));
-
-  return {
-    active: { today: within(1).size, week: within(7).size, month: month.size },
-    month: { ios: ios.size, web: month.size - ios.size, guest: month.size - acct.size, account: acct.size },
-    byDay,
-    nextDay: back(1),
-    week: back(7),
-    stages,
-    delivered: spread([...latest.values()].filter((r) => r.delivered !== null).map((r) => r.delivered as number)),
-  };
 }
 
 export function summarizeUsage(i: UsageInput, days = 14): UsageSummary {
@@ -269,7 +175,6 @@ export function summarizeUsage(i: UsageInput, days = 14): UsageSummary {
     },
     riders: recent(i.tracks, now),
     support: { ...recent(i.support, now), total: i.support.length },
-    devices: i.devices ? summarizeDevices(i.devices, today, days) : null,
   };
 }
 
@@ -282,24 +187,8 @@ const sp = (s: Spread, f: (v: number) => string, unit: string) => `中央 ${f(s.
 export function formatUsage(s: UsageSummary): string {
   const at = new Date(s.now + JST).toISOString().replace("T", " ").slice(0, 16);
   const L: string[] = [];
-  L.push(`利用状況（${at} 日本時間）`, "");
-  const d = s.devices;
-  L.push("■ 遊んだ端末（ゲストも。起動の時に 1 日 1 回の記録）");
-  if (!d) L.push("  まだ記録の表が無い（npm run db:migrate と、記録を送る版のデプロイの後に出る）");
-  else {
-    const pct = (r: { rate: number | null; n: number }) => (r.rate === null ? "-" : `${n1(r.rate * 100)}%（${r.n} 台のうち）`);
-    L.push(`  今日 ${d.active.today} ／ 7 日 ${d.active.week} ／ 30 日 ${d.active.month}`);
-    L.push(`  30 日の内訳: アプリ ${d.month.ios} ／ ウェブ ${d.month.web} ／ ゲスト ${d.month.guest} ／ ログイン ${d.month.account}`);
-    L.push(`  日ごと（遊んだ／はじめて）: ${d.byDay.map((x) => `${x.date} ${x.active}/${x.new}`).join("  ")}`);
-    L.push(`  また来た: 次の日 ${pct(d.nextDay)} ／ 7 日のうち ${pct(d.week)}`);
-    if (d.stages.length) {
-      L.push("  島の段（30 日に遊んだ端末の、分かっている最新）:");
-      for (const st of d.stages) L.push(`    ${st.stage === null ? "-" : st.stage} ${st.label}: ${st.count}`);
-      if (d.delivered.n) L.push(`  届けた件数: ${sp(d.delivered, n0, " 件")}`);
-    }
-  }
-  L.push("");
-  L.push("■ アカウント（ここから下はログインしたアカウントだけ）");
+  L.push(`利用状況（${at} 日本時間。ログインしたアカウントだけ。ゲストは数えていない）`, "");
+  L.push("■ アカウント");
   L.push(`  総数 ${s.accounts.total}${s.accounts.inactive ? `（止めた ${s.accounts.inactive}）` : ""}`);
   L.push(`  新しく登録: ${rec(s.accounts.created)}`);
   L.push(`  日ごとの登録: ${s.accounts.byDay.map((d) => `${d.date} ${d.count}`).join("  ")}`);

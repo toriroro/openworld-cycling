@@ -10,7 +10,6 @@ import { api } from "./api.ts";
 const CONFIG_KEY = "live-config";
 const DISMISSED_KEY = "live-dismissed";
 const RECHECK_MS = 10 * 60 * 1000;
-const FIRST_WAIT_MS = 20_000;
 
 export const BUILD: BuildInfo = typeof __BUILD__ === "undefined" ? { id: "dev", time: 0 } : __BUILD__;
 
@@ -23,10 +22,6 @@ export class LiveUpdate {
   onChange: () => void = () => {};
   /** 新しい版が出ている（tooOld: 設定の下限より古い） */
   onNewBuild: (tooOld: boolean) => void = () => {};
-  /** 設定を取る時に乗せる、遊んだ端末の見出し（src/shared/visit.ts）。無ければ乗せない */
-  visit: (() => Promise<string | null>) | null = null;
-  /** 最初に設定を取るのを、これ（ゲストの段が分かる時。世界の読み込み）まで待つ。長くても FIRST_WAIT_MS。保存した設定はすぐ使う */
-  firstCheckAfter: Promise<unknown> | null = null;
 
   async start() {
     try {
@@ -41,7 +36,6 @@ export class LiveUpdate {
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && performance.now() - this.lastCheck > RECHECK_MS) void this.check();
       });
-    if (this.firstCheckAfter) await Promise.race([this.firstCheckAfter.catch(() => {}), new Promise((r) => setTimeout(r, FIRST_WAIT_MS))]);
     await this.check();
   }
 
@@ -54,8 +48,7 @@ export class LiveUpdate {
 
   private async fetchConfig() {
     try {
-      const visit = this.visit ? await this.visit().catch(() => null) : null;
-      const raw = await api.getConfig(visit);
+      const raw = await api.getConfig();
       this.config = parseLiveConfig(raw);
       await platform.storage.save(CONFIG_KEY, JSON.stringify(this.config));
       this.onChange();

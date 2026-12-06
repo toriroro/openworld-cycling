@@ -11,7 +11,7 @@ import { startPerfOverlay } from "./ui/perf-overlay.ts";
 import { Game } from "./game.ts";
 import * as account from "./online/account.ts";
 import { AccountPanel, when } from "./ui/account-panel.ts";
-import { isNativeApp, platform } from "./platform/index.ts";
+import { platform } from "./platform/index.ts";
 import { groundProbe, rayCheck } from "./render/raycheck.ts";
 import { WorldView } from "./render/world-view.ts";
 import { parseQuality } from "./render/quality.ts";
@@ -21,8 +21,6 @@ import { RoadClient } from "./workers/road-client.ts";
 import { generatedWorld, hokkaidoWorld, islandWorld, PLAY_KEY, type PlayMode, type WorldChoice } from "./world-choice.ts";
 import { TITLE_CHOICES, type TitleChoice } from "./ui/title.ts";
 import { LiveUpdate } from "./online/live.ts";
-import { deviceId } from "./online/visit.ts";
-import { formatVisit } from "./shared/visit.ts";
 import { LicensePanel } from "./ui/license-panel.ts";
 import { Opening } from "./ui/opening.ts";
 import { initLang } from "./ui/lang.ts";
@@ -218,13 +216,6 @@ if (q.get("mode") === "m2" && devTools) {
   live.onNewBuild = (required) => {
     newBuild = { required };
     showLive();
-  };
-  // 遊んだ端末を 1 日 1 行だけ数える（ゲストも。src/shared/visit.ts、2026-12-06 のユーザーの指定）。段は保存を読んでから送る
-  let saveRead = false;
-  live.firstCheckAfter = game.ready.then(() => (saveRead = true));
-  live.visit = async () => {
-    const island = view.world.id === "island" && saveRead;
-    return formatVisit({ device: await deviceId(), platform: isNativeApp() ? "ios" : "web", account: account.isLoggedIn(), stage: island ? game.unlockStage : null, delivered: island ? game.delivered : null });
   };
   void live.start();
   // ライセンス・サポート・プライバシー（App Store の草案 4.3・5 章）。頁は worker/site.ts がそのまま渡す

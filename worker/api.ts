@@ -10,7 +10,6 @@ import { getLiveConfig } from "./live-config.ts";
 import { getRiders, putTrack } from "./riders.ts";
 import { getSave, putSave } from "./save.ts";
 import { postSupport } from "./support.ts";
-import { recordVisit } from "./visit.ts";
 import { type DoNamespace, handleTogether } from "./together.ts";
 
 import type { RateLimiter } from "./site.ts";
@@ -77,7 +76,7 @@ export async function serveApi(req: Request, env: ApiGateEnv, now: number): Prom
     if (!cors) return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
     return new Response(null, {
       status: 204,
-      headers: { ...cors, "Access-Control-Allow-Methods": "GET, POST, PUT", "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Visit", "Access-Control-Max-Age": "86400" },
+      headers: { ...cors, "Access-Control-Allow-Methods": "GET, POST, PUT", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400" },
     });
   }
   const res = await guarded(req, env, now);
@@ -104,11 +103,7 @@ export async function handleApi(req: Request, env: { DB?: D1Like; PASSWORD_PEPPE
   const route = ROUTES[`${req.method} ${path}`];
   try {
     // 設定とお知らせ（アプリ内更新の草案 1.1）は D1 が無くても返す
-    // 遊んだ端末を 1 日 1 行だけ数える（X-Visit の見出し。src/shared/visit.ts）。数えられなくても設定は返す
-    if (req.method === "GET" && path === "/api/config") {
-      if (env.DB) await recordVisit(req, env.DB, now).catch((e) => console.error("visit error", e));
-      return getLiveConfig();
-    }
+    if (req.method === "GET" && path === "/api/config") return getLiveConfig();
     if (!route) throw new HttpError(404, "not_found", "無い窓口");
     if (!env.DB) throw new HttpError(503, "not_configured", "サーバーの設定が無い（D1）");
     return await route(req, { DB: env.DB, PASSWORD_PEPPER: env.PASSWORD_PEPPER }, now);
