@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "credits": [
   "AivisSpeech: まお",
   "AivisSpeech: 阿井田 茂",
@@ -2170,9 +2170,9 @@
    "wavSig": "1668f1a6cd41"
   },
   "trivia.animal.04.9": {
-   "dur": 18.45,
-   "sig": "889805f8f44e",
-   "wavSig": "2a98924abc95"
+   "dur": 20.12,
+   "sig": "58172c7ec414",
+   "wavSig": "1df7f0b4503d"
   },
   "trivia.animal.05.1": {
    "dur": 17.41,
@@ -3397,8 +3397,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.econ.02.7": {
-   "dur": 16.2,
-   "src": "natural-100-v1"
+   "dur": 14.62,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.econ.03.1": {
    "dur": 12.9,
@@ -3733,8 +3733,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.econ.14.6": {
-   "dur": 15,
-   "src": "reading-fix-2026-12-06"
+   "dur": 13.5,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.econ.14.7": {
    "dur": 6.2,
@@ -3873,8 +3873,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.econ.19.2": {
-   "dur": 21.6,
-   "src": "natural-100-v1"
+   "dur": 21.01,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.econ.19.3": {
    "dur": 21.9,
@@ -3913,8 +3913,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.econ.20.5": {
-   "dur": 18.2,
-   "src": "reading-fix-2026-12-06"
+   "dur": 18.8,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.econ.20.6": {
    "dur": 10,
@@ -3949,8 +3949,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.econ.21.7": {
-   "dur": 6.4,
-   "src": "natural-100-v1"
+   "dur": 6.5,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.econ.21.8": {
    "dur": 13.9,
@@ -4133,8 +4133,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.econ.27.7": {
-   "dur": 6,
-   "src": "natural-100-v1"
+   "dur": 7.5,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.econ.27.8": {
    "dur": 12,
@@ -4409,8 +4409,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.space.03.3": {
-   "dur": 29.9,
-   "src": "natural-100-v1"
+   "dur": 31,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.space.03.4": {
    "dur": 19.2,
@@ -4461,8 +4461,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.space.05.1": {
-   "dur": 26.9,
-   "src": "natural-100-v1"
+   "dur": 27.1,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.space.05.2": {
    "dur": 22.5,
@@ -4989,8 +4989,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.space.23.1": {
-   "dur": 42.8,
-   "src": "natural-100-v1"
+   "dur": 43.2,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.space.23.2": {
    "dur": 35.91,
@@ -5041,8 +5041,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.space.24.7": {
-   "dur": 19.41,
-   "src": "natural-100-v1"
+   "dur": 20,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.space.24.8": {
    "dur": 26.56,
@@ -5097,8 +5097,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.space.26.6": {
-   "dur": 21.9,
-   "src": "natural-100-v1"
+   "dur": 21.73,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.space.26.7": {
    "dur": 19.07,
@@ -5209,8 +5209,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.space.30.5": {
-   "dur": 36.6,
-   "src": "natural-100-v1"
+   "dur": 40.4,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.space.30.6": {
    "dur": 16.17,
@@ -5254,7 +5254,7 @@
   },
   "trivia.radio.long.space.32.1": {
    "dur": 31.2,
-   "src": "natural-100-v1"
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.space.32.2": {
    "dur": 14.2,
@@ -5305,8 +5305,8 @@
    "src": "natural-100-v1"
   },
   "trivia.radio.long.space.33.7": {
-   "dur": 27.32,
-   "src": "natural-100-v1"
+   "dur": 26.63,
+   "src": "script-fix-2026-12-06"
   },
   "trivia.radio.long.space.33.8": {
    "dur": 20.3,
@@ -5328,9 +5328,9 @@
    "wavSig": "7d11a3b86985"
   },
   "trivia.sea.01.4": {
-   "dur": 19.3,
-   "sig": "50ac6c6221c7",
-   "wavSig": "f760cd6673d2"
+   "dur": 20.9,
+   "sig": "bf1d2446b9e2",
+   "wavSig": "e5b50534aa9e"
   },
   "trivia.sea.01.5": {
    "dur": 19.13,
@@ -5858,9 +5858,9 @@
    "wavSig": "94712f7d8523"
   },
   "trivia.sky.03.2": {
-   "dur": 20.76,
-   "sig": "dc19c5364f65",
-   "wavSig": "abfda579dbe8"
+   "dur": 20.39,
+   "sig": "dbe259f9421f",
+   "wavSig": "6aff76577ae2"
   },
   "trivia.sky.03.3": {
    "dur": 20.9,

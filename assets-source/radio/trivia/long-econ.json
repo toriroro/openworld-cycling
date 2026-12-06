@@ -69,8 +69,8 @@
           "en": "Weight isn't the only measure. For detergent, the amount needed for one wash can be a useful basis for comparison, and for a drink, the amount that makes one cup. Rather than using one unit for everything, picture how you'll use it and choose your measure to match."
         },
         {
-          "text": "ちなみに、よく使うものを大袋で買う人と、少しずつ別の味を楽しむ人では、同じ棚の前で別の答えになって自然です。値札に一つ、小さなものさしを添えておけば、今日はどっちにしようと迷う時間も、案外楽しいかもしれません。",
-          "en": "Someone who regularly uses a lot of one thing and someone who likes to try different flavors a little at a time can reasonably choose different packets from the same shelf. With a little yardstick to go with the price tag, deciding which one to take today might even be enjoyable."
+          "text": "ちなみに、よく使うものを大袋で買う人と、少しずつ別の味を楽しむ人では、同じ棚の前で別の答えになって自然です。値札に一つ、小さなものさしを添えておけば、今日はどちらが合うか、比べやすくなります。",
+          "en": "Someone who regularly uses a lot of one thing and someone who likes to try different flavors a little at a time can reasonably choose different packets from the same shelf. With a little yardstick to go with the price tag, it's easier to compare which one suits you today."
         }
       ]
     },
@@ -513,8 +513,8 @@
           "en": "What if the shop cuts the price just in the afternoon, when tea sells well? Each cup leaves less money. With the same number of sales the shop would keep less, but the lower price might attract enough extra buyers. The price cut alone can't tell us whether the balance has improved."
         },
         {
-          "text": "店が混み合ってきて、一人だけでは同じ時間に十一杯以上いれられないとしたら、人を増やすか、作り方を工夫する必要も出ます。売れる数が変わっても費用の条件がそのまま、というのは、計算を分かりやすくする前提です。",
-          "en": "Suppose the shop gets busy and one person can't brew eleven or more cups in the time available. The shop may need another pair of hands or a different way to brew. Assuming costs behave the same way as sales change keeps the arithmetic simple."
+          "text": "店が混み合ってきて、一人では注文に追いつかなくなったら、人を増やすか、作り方を工夫する必要も出ます。売れる数が変わっても費用の条件がそのまま、というのは、計算を分かりやすくする前提です。",
+          "en": "Suppose the shop gets busy and one person can no longer keep up with the orders. The shop may need another pair of hands or a different way to brew. Assuming costs behave the same way as sales change keeps the arithmetic simple."
         },
         {
           "text": "雨の日だけ場所代が違う契約なら、同じ十杯を目標にしても足りない日があるかもしれません。",
@@ -698,8 +698,8 @@
           "en": "There are two roads to the harbor, and neither charges a toll. Do they really cost you the same? Today, we're looking at how a choice can have a cost even when you don't pay for it."
         },
         {
-          "text": "島を借りたたとえをしましょう。近道なら、配達を終えて、約束していた図書館の本を返す時間があります。海沿いなら遠回りですが、途中で文具店に寄って、切れかけた封筒を受け取れます。閉店までに間に合うのは片方だけ。二つある大事な用事を、一つの時間の中にどう並べるか考えます。",
-          "en": "Let's use the island as an example. Take the shortcut after your delivery and you'll have time to return the library book you said you'd bring back. The coastal road is longer, but you can stop at the stationery shop for envelopes you're running low on. You only have time for one before closing, so where do you fit two important errands into the same stretch of time?"
+          "text": "島を借りたたとえをしましょう。近道なら、配達を終えて、約束していた図書館の本を返す時間があります。海沿いなら遠回りですが、途中で文具店に寄って、切れかけた封筒を受け取れます。閉店までに間に合うのは片方だけ。どちらも大事な用事ですが、どちらかを選ぶことになります。",
+          "en": "Let's use the island as an example. Take the shortcut after your delivery and you'll have time to return the library book you said you'd bring back. The coastal road is longer, but you can stop at the stationery shop for envelopes you're running low on. There's only time for one before closing. Both errands matter, but you have to choose between them."
         },
         {
           "text": "ここで海沿いを選んだら、手放すのは、近道でできたはずの用事です。これを経済では、機会費用と呼びます。小銭が減ったかどうかでなく、選ばなかったもののうち、いちばん惜しいものを考えます。図書館の次の返却日がいつでもよければ小さな代わりですし、読みたい人が待っていると分かっていれば、少し重くなります。",
@@ -747,8 +747,8 @@
           "en": "The key question is what we counted as getting the job done. Skip checking the destination and you might put more boxes on shelves that day. Put them on the wrong shelves, though, and someone else has to move them. If saving three minutes at one stage leaves the next person hunting for boxes, that's hardly a better way to work."
         },
         {
-          "text": "荷札を読みやすくするにも、小さな準備が必要でした。別の色の札を用意する、新しい置き方を伝える。始めた日だけ見ると、かえって時間がかかることがあります。そのあと何度も使う仕組みなら、一日ではなく、続けて使う期間で比べたくなります。",
-          "en": "Making the labels easier to read takes a bit of preparation, too: getting labels of a different color and telling people how to place the parcels. On the first day, that can actually take more time. If you'll use the system again and again, it's worth comparing how it works over that whole period instead of just one day."
+          "text": "荷札を読みやすくするにも、小さな準備が必要でした。棚の向きを変える。荷物の新しい置き方を伝える。始めた日だけ見ると、かえって時間がかかることがあります。そのあと何度も使う仕組みなら、一日ではなく、続けて使う期間で比べたくなります。",
+          "en": "Making the labels easier to read takes a bit of preparation, too: turning the shelves around and showing people the new way to set down the parcels. On the first day, that can actually take more time. If you'll use the system again and again, it's worth comparing how it works over that whole period instead of just one day."
         },
         {
           "text": "働く人が休憩を取れるか、覚えたばかりの人も間違わずにできるか。こうしたことも、少し長い目で見ると、成果が続くかに関わります。",
@@ -756,7 +756,7 @@
         },
         {
           "text": "わたしがいいと思う工夫は、作業した人以外にも、前より扱いやすくなったと分かる工夫です。速さを求めるときほど、手を速くする前に、手が迷っている場所を見つけるのが面白いところです。",
-          "en": "The changes I like are the ones that make things easier in a way people beyond the person doing the work can see. When you want to speed up, the interesting part is finding where people have to pause and think before asking them to move faster."
+          "en": "I like changes that make the work easier in ways other people can see, too. When you want to speed up, the interesting part is finding where people have to pause and think before asking them to move faster."
         }
       ]
     },
@@ -792,8 +792,8 @@
           "en": "If you're working together, you'll also need to decide how to handle costs and whom to contact if there's a delay. Taking one vehicle off the road frees up some capacity, but don't forget how much work it takes if you have to coordinate everything from scratch each time."
         },
         {
-          "text": "帰り道の便に荷物を足せるなら、出発するときと帰るときで、空いた場所の使い方が変わります。",
-          "en": "If you can pick up a load on the way back, you can use the empty space differently on the way out and on the way home."
+          "text": "帰り道の便に荷物を足せるなら、行きと帰りで、荷台の空きをどう使うか、それぞれ考えられます。",
+          "en": "If you can pick up a load on the way back, you can plan how to use the spare space in the truck separately for the trip out and the trip back."
         },
         {
           "text": "地図の上で、二本の線を一本へまとめるのは簡単です。その一本を気持ちよく走れるように、箱の向きから店の時計まで見ている人がいます。隙間を分け合うのは、荷台の中だけでないのですね。",
@@ -1030,8 +1030,8 @@
           "en": "Look at how many people benefit, but even if it's just a few, don't overlook whether they have an alternative. In most towns, people don't use all the same things the same number of times."
         },
         {
-          "text": "目の前の案内板を読まなかった日にも、迷わず運ばれた荷物の中身を受け取ることはあります。",
-          "en": "Even on a day you don't read the sign, you might receive the contents of a parcel that got to you because someone found the right way."
+          "text": "自分では案内板を読まない日でも、その案内板のおかげで運転手が迷わず届けた荷物を、受け取っているかもしれません。",
+          "en": "Even on a day you never read the sign, it may help a driver find the way and get a parcel to you."
         },
         {
           "text": "わたしがお店から受け取るレシートには、買ったものの名が一行ずつ並びます。町全体で分け合う買い物にも、何を選び、誰にどう届いたかを確かめる習慣があるとよいですね。",

@@ -1,6 +1,6 @@
 {
- "version": "en-23-70591b52ce3b",
- "sourceVersion": 23,
+ "version": "en-24-42c9bded9629",
+ "sourceVersion": 24,
  "credits": [
   "English radio voices: Kokoro-82M (hexgrad, Apache License 2.0). https://huggingface.co/hexgrad/Kokoro-82M"
  ],
@@ -1734,12 +1734,12 @@
    "sig": "e5c6c5868f32a097694270a7ee8542101f0110fb2fbbb2f8b2d0128cc8707243"
   },
   "trivia.animal.04.9": {
-   "dur": 13.22,
-   "sig": "9e72a09b8cf0a4417ce072742b56a1cd430f1eb169a3b27cffa632c4774d1cf6"
+   "dur": 15.72,
+   "sig": "087d5125b02279ffcfc7e7fda2ffe59592bd4368c7fb925ec88bbd1d7de5c08a"
   },
   "trivia.animal.05.1": {
-   "dur": 15.62,
-   "sig": "2c476813cafa213b2bd627e789762ed9ad415d4d91f143f55dcb6ab6939df44a"
+   "dur": 17.32,
+   "sig": "6fa689c847510e533baee82ecb6036cd6356f0cbbd9cfb4c08f63eb2fb01eae0"
   },
   "trivia.animal.05.2": {
    "dur": 16.32,
@@ -2294,8 +2294,8 @@
    "sig": "312dd949982a3b874e0bf0f5bf56327242057eb8f4b38d4548dda072200b5b6b"
   },
   "trivia.radio.long.econ.02.7": {
-   "dur": 17.32,
-   "sig": "5f69d13b1a075b28d74b0b2cdb9819597ef6d1db07f98ecd9fa5ef31ae40eca2"
+   "dur": 16.93,
+   "sig": "61ac26fdcf117466b7fe91e4819937588c96456e441a5746abfea08a3eb52c90"
   },
   "trivia.radio.long.econ.03.1": {
    "dur": 12.42,
@@ -2630,8 +2630,8 @@
    "sig": "925e904ccefcce256b84ce98072cba29fcac0a947c9f143b3cead4f2e4aaf970"
   },
   "trivia.radio.long.econ.14.6": {
-   "dur": 16.52,
-   "sig": "6c4f46926ac2f0285f2343032ea7ed05875f424898ab1ebb7dbf3b7f475e6f27"
+   "dur": 15.52,
+   "sig": "7c62f6216f6865d310f1e6ad656118df01af53c5fd45962f88ae2f25994c82a4"
   },
   "trivia.radio.long.econ.14.7": {
    "dur": 9.12,
@@ -2770,8 +2770,8 @@
    "sig": "e3b128164a43534e750d0937a738fbef0200d34462583e7b0503908206d42664"
   },
   "trivia.radio.long.econ.19.2": {
-   "dur": 18.93,
-   "sig": "ac3ca593ddfe5923dba17a872148c56ad6a70ce2954c799fd5911ffea32862d4"
+   "dur": 19.43,
+   "sig": "3745fc2a17fd945113578f74f887c916ae19bd165ac78e74b111c2bfd421048a"
   },
   "trivia.radio.long.econ.19.3": {
    "dur": 19.12,
@@ -2810,16 +2810,16 @@
    "sig": "b14b2f37f3188d41c216d8277e68bcc50da3ff6a64c3115f85633ac97a742b2b"
   },
   "trivia.radio.long.econ.20.5": {
-   "dur": 18.62,
-   "sig": "be36559ba6b0809ec6d807b0d454f32968112bf3b25d9f1e1d6b3cae4c6b996c"
+   "dur": 18.93,
+   "sig": "164a181a5a36ba07a3aa8e92d1bd7cbd4bb88df51a991d635b6d539813d0576e"
   },
   "trivia.radio.long.econ.20.6": {
    "dur": 10.23,
    "sig": "2a8b3bd1753c7cf46514bcd050d4c68939214526c57c4743633e6180f54a76af"
   },
   "trivia.radio.long.econ.20.7": {
-   "dur": 14.82,
-   "sig": "02ac8fdb912fb1728e9ace5a15401e87d95437ed901d1657b4cb3b090ffde00a"
+   "dur": 13.02,
+   "sig": "74d0d96f2fa7c56ea14357235236731172d9524bb786a9dd6307018f46fa6978"
   },
   "trivia.radio.long.econ.21.1": {
    "dur": 14.02,
@@ -2846,8 +2846,8 @@
    "sig": "446e9cd7578ff6721ae219533ca40db599c82606eed7681c8584779682fecbb5"
   },
   "trivia.radio.long.econ.21.7": {
-   "dur": 7.12,
-   "sig": "ddbc4b9085a19f6cfbc690957eeb4418bbc8fd11aaa22a234af106eeb9da56cc"
+   "dur": 8.52,
+   "sig": "4230413dfc09ae8447dc58d99f92dfdd3e490c015d444dc86228d15d985d5576"
   },
   "trivia.radio.long.econ.21.8": {
    "dur": 15.12,
@@ -3030,8 +3030,8 @@
    "sig": "04186a367c234646b67d1a8a9fb8a487011b7b01ce649acdc70f0a3a95840282"
   },
   "trivia.radio.long.econ.27.7": {
-   "dur": 8.12,
-   "sig": "3624495e6b4ff303ece4691393c22008016fc312c1d1d05f95d3f2d6dbfa9861"
+   "dur": 6.42,
+   "sig": "0291315faf8476433446edd8ff8ba73660ef279724a0bc46cc25b14811e129a2"
   },
   "trivia.radio.long.econ.27.8": {
    "dur": 12.02,
@@ -3306,8 +3306,8 @@
    "sig": "478da8c2a260bfcb11e693ef28fd078eccf11996593af297f260328c26ae78ab"
   },
   "trivia.radio.long.space.03.3": {
-   "dur": 20.32,
-   "sig": "30b70928236723e25b2607deb71b4fe81cf700fc6087e2a4f3f9e106d8e7de3e"
+   "dur": 21.02,
+   "sig": "8a4a2c417518d59eb45a4bfcb29887c5310a7819b358eb0e88850752c34db383"
   },
   "trivia.radio.long.space.03.4": {
    "dur": 13.92,
@@ -3359,7 +3359,7 @@
   },
   "trivia.radio.long.space.05.1": {
    "dur": 20.02,
-   "sig": "9751748f2fa5b2eda30ca72a7a8e06b0371783843fc10dd9078354a7156ffb55"
+   "sig": "4d06f02aa5e699665b36a14a8ebbfc60862ae8698598b5af551808fc9e77228b"
   },
   "trivia.radio.long.space.05.2": {
    "dur": 17.72,
@@ -3670,8 +3670,8 @@
    "sig": "01542b9403ae4f11f9ba6007aba5cdb8f3d13afcd1059f1c90b19ae40a6cf0f0"
   },
   "trivia.radio.long.space.15.6": {
-   "dur": 22.32,
-   "sig": "381bcea061ac82a147474b5811e5aed572c70c505d1f218c04713fb5a7ebd744"
+   "dur": 23.22,
+   "sig": "4c0800e637725566d09de26c44846ab7c70138772402d78f5a893c11d875a859"
   },
   "trivia.radio.long.space.15.7": {
    "dur": 12.62,
@@ -3766,12 +3766,12 @@
    "sig": "bb75ce058a33d410143bb8891701f636acd2b0961d42faafff2718ccc898aabb"
   },
   "trivia.radio.long.space.18.8": {
-   "dur": 14.62,
-   "sig": "3430d74da0d3147aa84d1e500144dae039badf3ed3bc10486a6e52f9fa832ebe"
+   "dur": 16.12,
+   "sig": "2ecd3314eeb49c59a39d0b792c9401bfaf3ad712919aa97ab7a2bc475ab1cb24"
   },
   "trivia.radio.long.space.19.1": {
-   "dur": 14.52,
-   "sig": "bfe0db9a6377cfb1103af1b08c2b6ccee00132f2d7ada7678ecb4be6b7e0e608"
+   "dur": 14.92,
+   "sig": "7d3a60a30aac6788d9b7eefa40dfb10586173fff932820e4c0584f0a7d226e23"
   },
   "trivia.radio.long.space.19.2": {
    "dur": 13.82,
@@ -3886,8 +3886,8 @@
    "sig": "b9a155a3e574050ed7dbf5577220c63bbf927881566f372a77bdfd2c40cbd8a0"
   },
   "trivia.radio.long.space.23.1": {
-   "dur": 22.82,
-   "sig": "07edab6378cef871528b8baac70cde2472bc7bd683c02b8423df7b5dca069546"
+   "dur": 23.12,
+   "sig": "3bfd76fcb2c186aee168e431ff70641876249d7d7c9535327916fa09a28a6557"
   },
   "trivia.radio.long.space.23.2": {
    "dur": 21.82,
@@ -3938,8 +3938,8 @@
    "sig": "bc2c7f3a7b6398c3e4de4b711b3e8cd4466e6cf68103a9cae17781f079e21753"
   },
   "trivia.radio.long.space.24.7": {
-   "dur": 14.32,
-   "sig": "ca5174f10c858bfe7ab52f20810a99c1bea1ce4e6fb8c47475530efa9c22b6c3"
+   "dur": 14.82,
+   "sig": "c01c57402d8254c95cf9854c6e4806d8b3acb1aa0dcc68f7ef3bb0513564b565"
   },
   "trivia.radio.long.space.24.8": {
    "dur": 17.52,
@@ -3994,8 +3994,8 @@
    "sig": "a79aa656ac46bd8d0063e5b6d2a337ca4c4135f95662a8fb7598c66b3b8b7e98"
   },
   "trivia.radio.long.space.26.6": {
-   "dur": 15.72,
-   "sig": "ea7e1cc3d2a19b66b3c1b9b6c601c6f6b2058efc61c6c21b4f5e7601848edb8c"
+   "dur": 15.92,
+   "sig": "3e9d8437c49c15e3d1d47a3a49cd93e9d4169fdc65929f307d7e013d2e2c442c"
   },
   "trivia.radio.long.space.26.7": {
    "dur": 15.72,
@@ -4106,8 +4106,8 @@
    "sig": "5add69db26ca34f831233bab0545c4cf92877e4098d711edcfefbfe503225ed2"
   },
   "trivia.radio.long.space.30.5": {
-   "dur": 26.82,
-   "sig": "29b26f2a2d1312c76054efc234e5c654dc61e526bbcebf965068f062e073b6c0"
+   "dur": 28.22,
+   "sig": "6ef3b335c76b0f3fee09f1f6c73b21caa02ee530b8f4d8a15a15b5624beb0079"
   },
   "trivia.radio.long.space.30.6": {
    "dur": 12.72,
@@ -4150,8 +4150,8 @@
    "sig": "9aa9c91588d725c24161a1eeeeaf862a1ee40e7f725c45918e733f9b9e65d944"
   },
   "trivia.radio.long.space.32.1": {
-   "dur": 22.92,
-   "sig": "a2f9fca8a5d14cbc5b5894463eae4213c0c3b1e2c399cdefe7349328f1b78530"
+   "dur": 22.63,
+   "sig": "272b335db2844e62dc6b720a56038085a6e985b828e568d4ed0db2b060f97676"
   },
   "trivia.radio.long.space.32.2": {
    "dur": 11.12,
@@ -4202,8 +4202,8 @@
    "sig": "6d576d8987f98a307361f127d2b1eb95407589bfd9d2ed83712f0a339f574875"
   },
   "trivia.radio.long.space.33.7": {
-   "dur": 21.02,
-   "sig": "55decfbd4cc9a504cb3356ed715d5b3f8dfea3680dd3e6987dd1462947f6f226"
+   "dur": 20.72,
+   "sig": "da0854128642c0f2b508242f2f673e6fca907f82aea0178a9baac4ad9bfecbf1"
   },
   "trivia.radio.long.space.33.8": {
    "dur": 17.02,
@@ -4582,16 +4582,16 @@
    "sig": "523e38368db3a525d445495ecf072e1cea8465f67850c48603fe1cc4d6583b8c"
   },
   "trivia.sea.01.4": {
-   "dur": 13.22,
-   "sig": "e5cc126976218f2b346696de9c5ef192f14f6156af550e2af8a3c3ea05b6ee04"
+   "dur": 13.12,
+   "sig": "a433ef0a23c9fc071c1585dc1ed6ff5c6e26a219c9ad10cb40f298570c805935"
   },
   "trivia.sea.01.5": {
    "dur": 15.22,
    "sig": "450d4dae7f97c0fdeb2b8a145d1e6ea444b3a7bbd2fa9f2fb6eafb2972d3af9b"
   },
   "trivia.sea.01.6": {
-   "dur": 17.72,
-   "sig": "6bf5bd59f88ef81d23f8f324d359849f1a4f1d7f410bc6445c2b2fcecf5fbd0d"
+   "dur": 17.93,
+   "sig": "f4dcb6f55cfb864d598b91ab0d04b26e3b5a9e8909ffc515c75674f0c2200a9e"
   },
   "trivia.sea.01.7": {
    "dur": 16.22,
@@ -4906,8 +4906,8 @@
    "sig": "4ec68b7693f9f08bc3af7def8937325a6bee39a26b8dcd9f6a978bf20932307f"
   },
   "trivia.sea.10.4": {
-   "dur": 13.92,
-   "sig": "7f6b59fd13d952ad5ffa092cdfe2f377c2ce93b720fbc71eb29906e9f491d3b9"
+   "dur": 14.42,
+   "sig": "7377117e816d8c426fb615e862dfadb7f97e0c5b7a255dbfe888039cb66e4041"
   },
   "trivia.sea.10.5": {
    "dur": 15.12,
@@ -4958,8 +4958,8 @@
    "sig": "863ae51475d458c499427cf7d3d571bc6fd69737179f58fa6f4db279d5b3b533"
   },
   "trivia.sky.01.8": {
-   "dur": 14.22,
-   "sig": "52d6680ad12ce2f7ef93e80b1f6f5807c5d7fb2ba58fe3f707caed0bbfd1eb90"
+   "dur": 18.43,
+   "sig": "a68d29a5ad2e0e4a32208d21ebd5260e12a85e8ee4f577a072243a2a663ee2e2"
   },
   "trivia.sky.01.9": {
    "dur": 14.02,
@@ -5006,8 +5006,8 @@
    "sig": "a5b3183571c6d8544d7b185ac68d89d3dec3b8e46212cf1707b784ab3e50a1c5"
   },
   "trivia.sky.03.2": {
-   "dur": 15.42,
-   "sig": "f7ece39ef86fff68e97c3286eb5fb0c344d6905eff0166229bcce0f40a4a7822"
+   "dur": 15.32,
+   "sig": "f766e15d2df2798f5e59cc59b26a23c5ccbb5ae1d248bf3b0030a7b6f60fb2d8"
   },
   "trivia.sky.03.3": {
    "dur": 14.62,

@@ -90,8 +90,8 @@
           "en": "In a lunar eclipse, Earth is between the Sun and the Moon, and the Moon passes through Earth's shadow. If you could watch a solar eclipse from the Moon, the thing to see would be the shadow sweeping across Earth's surface."
         },
         {
-          "text": "それなら、新月と満月のたびに起きてもよさそうですよね。ところが月が地球を回る道は、地球が太陽を回る道の面に対して、少し傾いています。月の影が地球の上を外れたり、満月が地球の影の下を通り過ぎたりすることの方が多いのです。三つの天体がちょうどいい位置までそろう日が来て、ようやく食になります。",
-          "en": "You might expect an eclipse at every new moon and full moon. But the Moon's orbit around Earth is tilted slightly relative to Earth's orbit around the Sun. Most of the time, the Moon's shadow misses Earth, or the full Moon passes below Earth's shadow. There is an eclipse only when all three bodies line up just right."
+          "text": "それなら、新月と満月のたびに起きてもよさそうですよね。ところが月が地球を回る道は、地球が太陽を回る道の面に対して、少し傾いています。月の影が地球の上を外れたり、満月が地球の影の上や下を通り過ぎたりすることの方が多いのです。三つの天体がちょうどいい位置までそろう日が来て、ようやく食になります。",
+          "en": "You might expect an eclipse at every new moon and full moon. But the Moon's orbit around Earth is tilted slightly relative to Earth's orbit around the Sun. Most of the time, the Moon's shadow misses Earth, or the full Moon passes above or below Earth's shadow. There is an eclipse only when all three bodies line up just right."
         },
         {
           "text": "皆既月食では、地球の影に入った月が、黒く消えずに赤っぽく見えることがあります。月から地球を見上げるつもりで想像してみましょう。地球の顔の向こうに太陽が隠れ、地球の縁を細い光が取り巻きます。",
@@ -160,8 +160,8 @@
       "facts": [],
       "parts": [
         {
-          "text": "岩でできた月の地面は、遠目には何百年も音を立てずに眠っているようです。けれども、人が月を訪ねたアポロ計画で地震計を残してみると、月でも地面が揺れることが分かりました。空気のほとんどない場所で音を聞いたという話ではありません。地面に触れた装置が、その動きを記録したのです。",
-          "en": "From a distance, the Moon's rocky ground looks like it has slept quietly for hundreds of years. But when Apollo astronauts left seismometers on the Moon, the instruments showed that its ground shakes, too. They weren't listening to sound in a place with almost no air. The instruments touched the ground and recorded its movement."
+          "text": "岩でできた月の地面は、遠目には何十億年も音を立てずに眠っているようです。けれども、人が月を訪ねたアポロ計画で地震計を残してみると、月でも地面が揺れることが分かりました。空気のほとんどない場所で音を聞いたという話ではありません。地面に触れた装置が、その動きを記録したのです。",
+          "en": "From a distance, the Moon's rocky ground looks like it has slept quietly for billions of years. But when Apollo astronauts left seismometers on the Moon, the instruments showed that its ground shakes, too. They weren't listening to sound in a place with almost no air. The instruments touched the ground and recorded its movement."
         },
         {
           "text": "月の揺れにも、いくつかの種類があります。地下深いところでは、地球の引力が月をわずかに変形させる働きに合わせて、繰り返し起こる揺れがあります。昼と夜の温度の違いで、地面や置かれたものが伸び縮みして生じる細かい振動もあります。",
@@ -563,7 +563,7 @@
         },
         {
           "text": "太陽から遠ざかっていく彗星を見ていると、尾がまるで進む先に伸びたように見えることさえあります。彗星の行く手に先回りして尾が生えたような絵でも、光や粒が来る方角を置いてみれば、ちっともおかしくないのです。尾の向きと中心の動きを別々に描いてみると、太陽からはたらく力が、どんな場所でも同じ側を向くと気づけます。",
-          "en": "On a comet heading away from the Sun, the tail can even appear to point in the direction the comet is going. It may look as though the tail has jumped out in front, but that makes sense once you see where the light and particles are coming from. Sketch the tail's direction and the core's motion separately, and you'll see that the Sun's push is always away from the Sun."
+          "en": "On a comet heading away from the Sun, the tail can even appear to point in the direction the comet is going. It may look as though the tail has jumped out in front, but that makes sense once you see where the light and particles are coming from. Sketch the tail's direction and the core's motion separately, and you'll see the tail point away from the Sun, whichever way the comet itself is moving."
         },
         {
           "text": "写真を二枚見比べるときは、写真の上がいつも同じ方角とは限らないので、尾だけで追いかけるより、写っている星を先に目印にすると違いが分かりやすくなります。",
@@ -686,7 +686,7 @@
         },
         {
           "text": "地図の北の矢印はどこでも同じ向きに印刷できますが、空でほとんど動かない目印を誰かと一緒に探すときは、まずよく動いて見える形に道を聞く。わたしはその探し方が好きです。",
-          "en": "The north arrow on a map can always be printed the same way. But if you're looking for that almost still point in the sky with someone, you start by asking a pattern that seems to move quite a bit to show you the way. That's the part I like."
+          "en": "The north arrow on a map can always be printed the same way. But if you're looking for that almost still point in the sky with someone, you can start with a pattern that swings through the sky, like the Big Dipper, and use it to point the way. That's the part I like."
         }
       ]
     },
@@ -699,7 +699,7 @@
       "parts": [
         {
           "text": "冬の空に、等間隔に近い三つの明るい点を見つけたら、オリオン座の帯かもしれません。そこを目印に、斜め上の赤みを帯びたベテルギウスと、反対の側の青白いリゲルへ目を移せます。",
-          "en": "If you spot three bright points, almost evenly spaced, in the winter sky, you might be looking at Orion's Belt. From there, look up to one side for reddish Betelgeuse, or across to the other side for blue-white Rigel."
+          "en": "If you spot three bright points, almost evenly spaced, in the winter sky, you might be looking at Orion's Belt. From there, look up and to one side for reddish Betelgeuse, or down and to the other side for blue-white Rigel."
         },
         {
           "text": "頭の中で線を描くと、人の姿が浮かんできます。でも、その線は空に引かれているのでも、星たちが同じ距離のところに並んでいるのでもありません。地球から眺めた方向を、平らな絵にしたものです。",
@@ -850,8 +850,8 @@
       "facts": [],
       "parts": [
         {
-          "text": "「五光年」と聞いて、五年かかる、とだけ思っていませんか。光年は時間ではなく、距離を表す単位です。真空の中で、光が一年で進む距離を一光年と呼びます。遠くの星までの道のりをひとまとめにするには、何億、何兆とキロメートルを積み重ねるより、光が走って何年分か、と言う方が便利です。歩いて五分の道、と聞いて、時計の表示と同時に、だいたいの近さも思い浮かべるのに似ています。",
-          "en": "When you hear ‘five light-years,’ you may think only of the five years. A light-year measures distance: it's how far light travels in one year in a vacuum. For faraway stars, counting years of light travel is handier than reeling off hundreds of millions or trillions of kilometers. It's like picturing how far away something is when you hear it's a five-minute walk."
+          "text": "「五光年」と聞いて、五年かかる、とだけ思っていませんか。光年は時間ではなく、距離を表す単位です。真空の中で、光が一年で進む距離を一光年と呼びます。遠くの星までの道のりをひとまとめにするには、何十兆、何百兆とキロメートルを積み重ねるより、光が走って何年分か、と言う方が便利です。歩いて五分の道、と聞いて、時計の表示と同時に、だいたいの近さも思い浮かべるのに似ています。",
+          "en": "When you hear ‘five light-years,’ you may think only of the five years. A light-year measures distance: it's how far light travels in one year in a vacuum. For faraway stars, counting years of light travel is handier than reeling off tens or hundreds of trillions of kilometers. It's like picturing how far away something is when you hear it's a five-minute walk."
         },
         {
           "text": "光は一秒でおよそ三十万キロメートル進みます。地球から月までなら、光が片道進むのに一秒あまり。太陽から地球までだと、八分ちょっとです。窓に太陽の光が差し始めたとき、その光は今そこで生まれたのではなく、太陽の表面を八分ほど前に離れています。日なたへ出たときの光にも、ごく短いけれど、出発してから到着するまでの時間があるんです。",
@@ -911,8 +911,8 @@
           "en": "This method favors planets whose orbits take them in front of their stars as seen from Earth. If we see the orbit from above, the planet can go around again and again without ever covering the star's face. Planets with shorter orbits leave more clues in the same observing time. The planets we find reflect both what our telescopes can see and what this method is good at picking up."
         },
         {
-          "text": "星の光がゆっくり明るくなりかけたところで、また雲が通って隠れたら、観測の記録には抜けた時間ができます。短い通過を見つけるには、望遠鏡がよく見えることと同じくらい、いつ測り続けられるかも大事です。",
-          "en": "If another cloud passes in front just as the star starts to brighten again, it leaves a gap in the record. To catch a short transit, being able to keep taking measurements at the right time matters as much as getting a clear view."
+          "text": "星の光がゆっくり明るくなりかけたところで、地上の空を雲が通って隠れたら、観測の記録には抜けた時間ができます。短い通過を見つけるには、望遠鏡がよく見えることと同じくらい、いつ測り続けられるかも大事です。",
+          "en": "If a cloud in our sky passes in front just as the star starts to brighten again, it leaves a gap in the record. To catch a short transit, being able to keep taking measurements at the right time matters as much as getting a clear view."
         },
         {
           "text": "わたしは、すばらしく明るい一枚より、同じ明るさを長く測り続けた記録に、こんな発見があることに驚きます。光が足りなくなったところを、時間まで含めて丁寧に読む。星の隣に新しい点が写らなくても、その向こうにある世界について分かることが、少しずつ増えていくのですね。",
@@ -985,8 +985,8 @@
           "en": "Warm things give off infrared light, so if sunlight warms the telescope, its own infrared glow can mix with faint light from distant objects. Webb uses a large sunshield to block light and heat from the Sun and other sources and keep the telescope cold. To make the most of a mirror this big, it has to unfold, align precisely and stay free of unwanted light around it."
         },
         {
-          "text": "運ぶためだけなら、折りたたんだところで目的は果たせます。でも観測には、開いたあとで、ばらばらの面が正しい位置に止まることまで必要です。設計図に描いた一枚の大きな鏡を、現地で初めてつなぎ合わせるのに近い仕事です。",
-          "en": "Folding the mirror is all it takes to make it fit for launch. To observe, though, every segment has to settle into the right position once it's unfolded. It's like assembling the single large mirror in the blueprints for the first time on-site."
+          "text": "打ち上げのときは、鏡を折りたたんでロケットに収めました。でも観測には、開いたあとで、ばらばらの面が正しい位置に止まることまで必要です。設計図に描いた一枚の大きな鏡を、現地で初めてつなぎ合わせるのに近い仕事です。",
+          "en": "For launch, the mirror was folded to fit inside the rocket. To observe, though, every segment has to settle into the right position once it's unfolded. It's like assembling the single large mirror in the blueprints for the first time on-site."
         },
         {
           "text": "わたしは写真が公開されるたび、そこに写る星とは別に、最初の試し撮りを思い出します。一つのはずの星がいくつにも見えた記録は失敗写真ではなく、十八枚を一枚分の仕事にまとめるための地図だったのです。",
@@ -1133,8 +1133,8 @@
           "en": "A single image shows the size and shape of distant clouds, but it doesn't tell you where they're headed. Compare images taken at different times and you can watch the weather beyond the sea move."
         },
         {
-          "text": "昼の画像では雲が日光を反射する様子を、ふだんの写真に近いしかたで写せます。夜は日光がないので、代わりに雲や地表が出す赤外線を測ります。たとえば高く発達した雲の上の方は、たいてい周囲より冷たく、その違いが赤外線の画像に表れます。雲の明るさを読むときは、光を反射して白いのか、温度が低い場所を白く描いたものなのかで、見えている性質が違います。",
-          "en": "By day, Himawari can capture sunlight reflected by clouds, much like an ordinary camera. At night, with no sunlight, it measures infrared radiation given off by clouds and the ground. The tops of tall clouds are usually colder than their surroundings, and that difference shows up in infrared images. A bright patch can mean reflected sunlight or a cold area shown in white; the two images tell you different things."
+          "text": "昼の画像では雲が日光を反射する様子を、ふだんの写真に近いしかたで写せます。夜は日光がないので、雲や地表が出す赤外線が頼りになります。赤外線は昼も夜も測っています。たとえば高く発達した雲の上の方は、たいてい周囲より冷たく、その違いが赤外線の画像に表れます。雲の明るさを読むときは、光を反射して白いのか、温度が低い場所を白く描いたものなのかで、見えている性質が違います。",
+          "en": "By day, Himawari can capture sunlight reflected by clouds, much like an ordinary camera. At night, with no sunlight, it relies on the infrared radiation given off by clouds and the ground, which it measures day and night. The tops of tall clouds are usually colder than their surroundings, and that difference shows up in infrared images. A bright patch can mean reflected sunlight or a cold area shown in white; the two images tell you different things."
         },
         {
           "text": "同じ方向から地球を見続ける仕組みでは、丸い地球の反対側は一度に見えません。広く見る方法にも、よく見える範囲と、斜めから見るので細かく分かりにくい範囲があるんですね。",
@@ -1195,8 +1195,8 @@
       "facts": [],
       "parts": [
         {
-          "text": "遠くの探査機に地球から呼びかけると、返事はどれくらいで来るのでしょう。月の近くなら、電波は片道一秒あまりで届きます。しかし、太陽系のずっと外へ向かったボイジャーほど遠くなると、片道だけで何時間もかかります。探査機がすぐ答えを送ったとしても、地球で返事を受け取るまでには、行きと帰りの両方の時間が必要です。",
-          "en": "How long does it take to hear back when Earth calls a far-off spacecraft? Near the Moon, a radio signal takes a little over a second to get there. For a spacecraft like Voyager, which set out on a journey far beyond the solar system, the one-way trip alone takes hours. Even if it replies right away, we still have to wait for the signal to travel both ways."
+          "text": "遠くの探査機に地球から呼びかけると、返事はどれくらいで来るのでしょう。月の近くなら、電波は片道一秒あまりで届きます。しかし、太陽風が届く範囲を抜けたボイジャーほど遠くなると、片道だけで何時間もかかります。探査機がすぐ答えを送ったとしても、地球で返事を受け取るまでには、行きと帰りの両方の時間が必要です。",
+          "en": "How long does it take to hear back when Earth calls a far-off spacecraft? Near the Moon, a radio signal takes a little over a second to get there. For a spacecraft like Voyager, which has traveled beyond the reach of the solar wind, the one-way trip alone takes hours. Even if it replies right away, we still have to wait for the signal to travel both ways."
         },
         {
           "text": "電波を送る機械が古いから遅いわけではありません。電波は光と同じ速さで進みます。それでも離れている場所が遠ければ、着くまでの時間は長くなります。",
@@ -1256,8 +1256,8 @@
           "en": "The vivid colors in a photo may look different to the naked eye. Our eyes have trouble telling colors apart in the dark, while a camera can collect light for longer and pick up colors in a ribbon that looked almost white to us. But the flutter of the curtain's edge might be easier to remember from seeing it in person than from looking at a single photo."
         },
         {
-          "text": "北半球と南半球の高い緯度には、それぞれオーロラが起きます。地球の北だけの特別な照明ではありません。宇宙から地球を眺めた画像では、極を囲う緑の弧として見えることもあります。光った帯の形は、地球の回転だけでは決まりません。そのときの太陽側の条件でも変わります。",
-          "en": "Auroras occur at high latitudes in both the Northern and Southern Hemispheres. The north doesn't have the light show to itself; from space, an aurora can look like a green arc around a pole. Earth's rotation alone doesn't determine the shape of that glowing band. It also changes with conditions on the Sun's end."
+          "text": "北半球と南半球の高い緯度には、それぞれオーロラが起きます。地球の北だけの特別な照明ではありません。宇宙から地球を眺めた画像では、極を囲う緑の弧として見えることもあります。光った帯の形は一定ではありません。そのときの太陽風と地球の磁場の状態によって変わります。",
+          "en": "Auroras occur at high latitudes in both the Northern and Southern Hemispheres. The north doesn't have the light show to itself; from space, an aurora can look like a green arc around a pole. The shape of that glowing band isn't fixed. It changes with conditions in the solar wind and Earth's magnetic field."
         },
         {
           "text": "わたしは、空が派手に見えたという話より、普段は見えない太陽の流れと地球の磁場に、光でたどれるところがあるという話に、いちばん惹かれます。緑の端が揺れた向こうにも、まだ光らない動きが続いているんですね。",

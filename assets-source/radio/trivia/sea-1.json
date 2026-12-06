@@ -26,8 +26,8 @@
           "en": "Tides are driven mainly by the gravity of the Moon and the Sun. Their gravitational pull varies slightly from one part of Earth to another. Those differences set ocean water in motion and cause sea levels to rise and fall."
         },
         {
-          "text": "月は太陽よりもずっと小さい天体ですが、地球の近くにあるため、潮汐には太陽よりも大きく影響します。海の満ち引きを考えるときには、天体の大きさだけではなく、地球からの距離も関係してくるのです。",
-          "en": "The Moon is much smaller than the Sun, but because it is so much closer to Earth, it has a greater effect on the tides. Both the size of a celestial body and its distance from Earth matter here."
+          "text": "月は太陽よりもずっと小さい天体ですが、地球の近くにあるため、潮汐には太陽よりも大きく影響します。海の満ち引きを考えるときには、天体の質量、つまり重さだけではなく、地球からの距離も関係してくるのです。",
+          "en": "The Moon is much smaller than the Sun, but because it is so much closer to Earth, it has a greater effect on the tides. Both the mass of a celestial body and its distance from Earth matter here."
         },
         {
           "text": "多くの海岸では、一日のうちに満潮と干潮がそれぞれ二回ほど訪れます。ただし、月も地球の周りを移動しているので、満潮は毎日まったく同じ時刻になるわけではありません。回数が異なる場所もあります。",
@@ -35,7 +35,7 @@
         },
         {
           "text": "満月や新月のころには、太陽と月による潮汐の作用が重なります。満潮と干潮の水面の差が大きくなる時期で、これを大潮と呼びます。満月と新月では月の見え方が違いますが、どちらも大潮になるころです。",
-          "en": "Around the full and new moons, the tidal effects of the Sun and Moon reinforce each other. The difference between high and low water grows larger, a period known as spring tides. Both lunar phases bring spring tides, despite their very different appearances."
+          "en": "Around the full and new moons, the tidal effects of the Sun and Moon reinforce each other. The difference between high and low water grows larger, an effect known as spring tides. The name has nothing to do with the season: both lunar phases bring spring tides."
         },
         {
           "text": "月が半分ほど明るく見える上弦や下弦のころには、月と太陽の作用が一部打ち消し合います。この時期は小潮と呼ばれます。ただし、実際の海では、湾の形や海底の深さによっても潮の高さや時刻は変わります。",
